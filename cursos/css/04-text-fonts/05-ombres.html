@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ombres · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Les ombres de CSS: text-shadow per al text i box-shadow per a les caixes, amb desplaçament, difuminat, expansió, color, ombres interiors i diverses ombres alhora, i com fer-les servir amb mesura.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-04-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Ombres</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="30"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com afegir ombra al text amb <code>text-shadow</code>.</li>
+          <li>Com afegir ombra a una caixa amb <code>box-shadow</code>.</li>
+          <li>Què fan el difuminat, l'expansió i <code>inset</code>.</li>
+          <li>Com combinar diverses ombres.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="text-shadow">text-shadow</h2>
+      <p><code>text-shadow</code> dibuixa una ombra darrere del text. Els valors, en ordre:</p>
+      <pre><code>h1 {
+  text-shadow: 2px 2px 4px rgb(0 0 0 / 40%);
+  /*           x   y   difuminat  color */
+}</code></pre>
+      <ul>
+  <li><strong>x</strong>: desplaçament horitzontal (positiu, cap a la dreta; negatiu, cap a l'esquerra).</li>
+  <li><strong>y</strong>: desplaçament vertical (positiu, cap avall).</li>
+  <li><strong>Difuminat</strong> (opcional): com més gran, més suau. Amb 0, l'ombra té les vores nítides.</li>
+  <li><strong>Color</strong> (opcional): si no n'hi poses, fa servir el color del text. Pot anar al principi o al final.</li>
+</ul>
+      <p>Pots posar <strong>diverses ombres</strong> separades per comes. La primera queda a sobre:</p>
+      <pre><code>.neon {
+  color: white;
+  text-shadow: 0 0 4px #22d3ee, 0 0 12px #0891b2;
+}</code></pre>
+      <div class="caixa caixa-avis"><p class="caixa-titol">Ombres i llegibilitat</p><p>Una ombra forta fa el text més difícil de llegir. Fes-les servir en títols, no en paràgrafs. Una ombra fosca suau sí que pot <strong>ajudar</strong> a llegir text clar sobre una imatge, però no substitueix un fons amb prou contrast.</p></div>
+      <h2 id="box-shadow">box-shadow</h2>
+      <p><code>box-shadow</code> dibuixa una ombra al voltant de la <strong>caixa</strong> de l'element. Té un valor més que el text, l'<strong>expansió</strong> (<em>spread</em>):</p>
+      <pre><code>.targeta {
+  box-shadow: 0 4px 12px 0 rgb(0 0 0 / 15%);
+  /*          x  y  difuminat  expansió  color */
+}</code></pre>
+      <ul>
+  <li><strong>Expansió</strong> (opcional): fa l'ombra més gran (positiva) o més petita (negativa) que la caixa.</li>
+  <li><code>inset</code> (opcional, al principi o al final): l'ombra es dibuixa <strong>a dins</strong> de la caixa, com si estigués enfonsada.</li>
+</ul>
+      <p>Detalls importants:</p>
+      <ul>
+  <li>L'ombra segueix el <code>border-radius</code>.</li>
+  <li><strong>No ocupa espai</strong>: no mou els altres elements (com l'<code>outline</code>).</li>
+  <li>També accepta diverses ombres separades per comes. Combinar-ne una de petita i nítida amb una de gran i suau dona un efecte més natural.</li>
+</ul>
+      <pre><code>.targeta {
+  border-radius: 12px;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 10%),
+    0 8px 24px rgb(0 0 0 / 12%);
+}
+
+.camp {
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 15%);
+}</code></pre>
+      <p>Amb x i y a 0, difuminat 0 i una expansió, <code>box-shadow</code> fa una <strong>vora falsa</strong> que no ocupa espai: <code>box-shadow: 0 0 0 3px #f59e0b;</code>.</p>
+      <h2 id="mesura">Ombres amb mesura</h2>
+      <ul>
+  <li>Fes servir colors <strong>semitransparents</strong> (<code>rgb(0 0 0 / 15%)</code>) en lloc de negre o gris opac: s'adapten millor a qualsevol fons.</li>
+  <li>Imagina que la llum ve de dalt: les ombres solen anar cap <strong>avall</strong> (y positiu) i poc cap als costats.</li>
+  <li>Totes les ombres d'una web haurien de seguir el mateix criteri.</li>
+</ul>
+      <h2 id="filter">Una alternativa: drop-shadow()</h2>
+      <p><code>box-shadow</code> sempre fa l'ombra de la <strong>caixa</strong> rectangular (o arrodonida). Si vols l'ombra de la <strong>forma</strong> d'una imatge PNG o SVG amb transparència, fes servir el filtre <code>filter: drop-shadow(2px 4px 6px rgb(0 0 0 / 30%))</code>, que veuràs a la lliçó «Filtres».</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia els quatre números de les ombres. Prova un desplaçament negatiu, un difuminat de 0 o treu <code>inset</code> del camp.</p>
+      <div class="editor" data-titol="Prova-ho: ombres de text i de caixa">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    background-color: #f8fafc;
+    padding: 10px;
+  }
+  h1 {
+    color: #1d4ed8;
+    text-shadow: 2px 2px 4px rgb(0 0 0 / 30%);
+  }
+  .neon {
+    background-color: #0f172a;
+    color: white;
+    padding: 10px;
+    font-size: 1.5rem;
+    text-shadow: 0 0 4px #22d3ee, 0 0 12px #0891b2;
+  }
+  .targeta {
+    background-color: white;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px 0;
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 10%),
+      0 8px 24px rgb(0 0 0 / 12%);
+  }
+  .camp {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 8px;
+    box-shadow: inset 0 2px 4px rgb(0 0 0 / 15%);
+  }
+  .vora-falsa {
+    margin-top: 16px;
+    padding: 8px;
+    box-shadow: 0 0 0 3px #f59e0b;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Ombres en CSS&lt;/h1&gt;
+&lt;p class="neon"&gt;Efecte neó amb dues ombres&lt;/p&gt;
+&lt;div class="targeta"&gt;Targeta amb dues ombres: una de petita i una de gran.&lt;/div&gt;
+&lt;input class="camp" value="Camp amb ombra interior"&gt;
+&lt;div class="vora-falsa"&gt;Vora falsa feta amb box-shadow&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Expansió a text-shadow</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>h1 { text-shadow: 2px 2px 4px 2px black; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>h1 { text-shadow: 2px 2px 4px black; }</code></pre>
+          <p><code>text-shadow</code> no té expansió: amb quatre mides, la declaració és invàlida.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Ombres negres i opaques</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.targeta { box-shadow: 5px 5px 0 black; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.targeta { box-shadow: 0 4px 12px rgb(0 0 0 / 15%); }</code></pre>
+          <p>Una ombra suau i semitransparent sembla més natural.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Ombra en el text de lectura</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>p { text-shadow: 1px 1px 2px gray; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>h1 { text-shadow: 1px 1px 2px rgb(0 0 0 / 25%); }</code></pre>
+          <p>En el text llarg, l'ombra el fa més borrós i costa de llegir.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar que l'ombra ocupi espai</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.targeta { box-shadow: 0 20px 40px rgb(0 0 0 / 30%); }  /* tapa l'element de sota */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.targeta { box-shadow: 0 20px 40px rgb(0 0 0 / 30%); margin-bottom: 40px; }</code></pre>
+          <p>L'ombra no ocupa espai: si és gran, deixa marge perquè no es fiqui a sobre d'altres elements.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>text-shadow: x y difuminat color</code>; diverses ombres separades per comes.</li>
+          <li><code>box-shadow: x y difuminat expansió color</code>, amb <code>inset</code> per a les ombres interiors.</li>
+          <li>Les ombres no ocupen espai i segueixen el <code>border-radius</code>.</li>
+          <li>Colors semitransparents, ombres cap avall i el mateix criteri a tota la web.</li>
+          <li>Per a l'ombra de la forma d'una imatge transparent, <code>filter: drop-shadow()</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": "h1", "propietat": "text-shadow", "valor": "1px 1px 2px rgb(0 0 0 / 25%)", "missatge": "h1 amb text-shadow: 1px 1px 2px rgb(0 0 0 / 25%)"},
+          {"css": ".tasca", "propietat": "box-shadow", "valor": "0 2px 8px rgb(0 0 0 / 15%)", "missatge": ".tasca amb box-shadow: 0 2px 8px rgb(0 0 0 / 15%)"},
+          {"css": [".tasca.urgent", ".urgent"], "propietat": "box-shadow", "valors": ["0 0 0 3px crimson, 0 2px 8px rgb(0 0 0 / 15%)", "0 2px 8px rgb(0 0 0 / 15%), 0 0 0 3px crimson"], "missatge": ".tasca.urgent amb les dues ombres (0 0 0 3px crimson i 0 2px 8px rgb(0 0 0 / 15%))"},
+          {"css": "input", "propietat": "box-shadow", "valor": "inset 0 2px 4px rgb(0 0 0 / 15%)", "missatge": "input amb box-shadow: inset 0 2px 4px rgb(0 0 0 / 15%)"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">El tauler de l'aplicació de deures</h3>
+        <p><strong>Enunciat:</strong> afegeix ombres a l'aplicació de deures:
+<ol>
+  <li><code>h1</code>: <code>text-shadow: 1px 1px 2px rgb(0 0 0 / 25%)</code>.</li>
+  <li><code>.tasca</code>: <code>box-shadow: 0 2px 8px rgb(0 0 0 / 15%)</code>.</li>
+  <li><code>.tasca.urgent</code>: dues ombres separades per una coma: <code>0 0 0 3px crimson</code> (una vora falsa) i <code>0 2px 8px rgb(0 0 0 / 15%)</code>.</li>
+  <li><code>input</code>: una ombra interior: <code>inset 0 2px 4px rgb(0 0 0 / 15%)</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    background-color: #f8fafc;
+  }
+  .tasca {
+    background-color: white;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+  input {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 8px;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Els meus deures&lt;/h1&gt;
+&lt;div class="tasca"&gt;Exercicis de bases de dades (dijous)&lt;/div&gt;
+&lt;div class="tasca urgent"&gt;Pràctica de JavaScript (demà!)&lt;/div&gt;
+&lt;label for="nova"&gt;Nova tasca&lt;/label&gt;
+&lt;input id="nova"&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Les ombres múltiples es separen amb una coma, dins de la mateixa declaració <code>box-shadow</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>inset</code> va al principi: <code>box-shadow: inset 0 2px 4px rgb(0 0 0 / 15%);</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>.tasca.urgent</code> sobreescriu el <code>box-shadow</code> de <code>.tasca</code>, per això cal tornar a posar-hi l'ombra suau.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    background-color: #f8fafc;
+  }
+  h1 {
+    text-shadow: 1px 1px 2px rgb(0 0 0 / 25%);
+  }
+  .tasca {
+    background-color: white;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
+  }
+  .tasca.urgent {
+    box-shadow: 0 0 0 3px crimson, 0 2px 8px rgb(0 0 0 / 15%);
+  }
+  input {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 8px;
+    box-shadow: inset 0 2px 4px rgb(0 0 0 / 15%);
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Els meus deures&lt;/h1&gt;
+&lt;div class="tasca"&gt;Exercicis de bases de dades (dijous)&lt;/div&gt;
+&lt;div class="tasca urgent"&gt;Pràctica de JavaScript (demà!)&lt;/div&gt;
+&lt;label for="nova"&gt;Nova tasca&lt;/label&gt;
+&lt;input id="nova"&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Com que <code>.tasca.urgent</code> té més especificitat que <code>.tasca</code>, el seu <code>box-shadow</code> substitueix el primer sencer. Per això cal escriure-hi les dues ombres: la vora falsa carmesí, que no ocupa espai, i l'ombra suau de les altres targetes.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin és l'ordre dels valors de <code>box-shadow</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> color, x, y</label>
+          <label><input type="radio" name="q1" value="b"> x, y, difuminat, expansió, color</label>
+          <label><input type="radio" name="q1" value="c"> difuminat, x, y, color</label>
+          <p class="explicacio">El color pot anar al principi o al final; les mides, en aquest ordre.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Què fa <code>inset</code> a <code>box-shadow</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Dibuixa l'ombra a dins de la caixa</label>
+          <label><input type="radio" name="q2" value="b"> Fa l'ombra més gran</label>
+          <label><input type="radio" name="q2" value="c"> Treu l'ombra</label>
+          <p class="explicacio">Sembla que l'element estigui enfonsat.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quin valor <strong>no</strong> existeix a <code>text-shadow</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> El difuminat</label>
+          <label><input type="radio" name="q3" value="b"> L'expansió</label>
+          <label><input type="radio" name="q3" value="c"> El color</label>
+          <p class="explicacio">L'expansió només és de <code>box-shadow</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Una caixa té una ombra molt gran. Empeny els elements del voltant?</legend>
+          <label><input type="radio" name="q4" value="a"> Sí</label>
+          <label><input type="radio" name="q4" value="b"> No, l'ombra no ocupa espai</label>
+          <p class="explicacio">Es dibuixa per sobre, com l'outline.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-shadow">text-shadow</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-shadow">box-shadow</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

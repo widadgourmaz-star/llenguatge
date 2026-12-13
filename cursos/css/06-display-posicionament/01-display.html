@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>display · Curs de CSS · CodiClar</title>
+  <meta name="description" content="La propietat display decideix com es col·loca una caixa: en bloc (una a sota de l&#x27;altra) o en línia (dins del text). També serveix per amagar elements, i és la porta d&#x27;entrada a Flexbox i Grid.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-06-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>display</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Quina diferència hi ha entre un element de bloc i un element en línia.</li>
+          <li>Com canviar el comportament d'un element amb <code>display</code>.</li>
+          <li>Com amagar un element amb <code>display: none</code> i en què es diferencia de <code>visibility: hidden</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="bloc-linia">Bloc i en línia</h2>
+      <p>Cada element HTML té un valor de <code>display</code> per defecte. Els dos més habituals són:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th></th><th><code>display: block</code></th><th><code>display: inline</code></th></tr></thead>
+  <tbody>
+    <tr><td>On comença</td><td>Sempre en una línia nova.</td><td>Al mateix lloc del text, sense saltar de línia.</td></tr>
+    <tr><td>Amplada</td><td>Ocupa tota l'amplada disponible.</td><td>Només la que necessita el contingut.</td></tr>
+    <tr><td><code>width</code> i <code>height</code></td><td>S'apliquen.</td><td>S'ignoren.</td></tr>
+    <tr><td>Marges, padding i vores verticals</td><td>Aparten els elements de sobre i de sota.</td><td>S'apliquen, però no aparten les línies de sobre i de sota (el padding i la vora poden tapar-les).</td></tr>
+    <tr><td>Exemples</td><td><code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code>-<code>&lt;h6&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;li&gt;</code>, <code>&lt;form&gt;</code>, <code>&lt;section&gt;</code></td><td><code>&lt;span&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;code&gt;</code>, <code>&lt;img&gt;</code>*</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>* Una <code>&lt;img&gt;</code> és en línia, però com que és un element <strong>substituït</strong> (el navegador hi posa una imatge), sí que accepta <code>width</code> i <code>height</code>. Els <code>&lt;button&gt;</code> i els <code>&lt;input&gt;</code> funcionen per defecte com a <code>inline-block</code>, que veuràs en una altra lliçó d'aquest mòdul.</p>
+      <h2 id="canviar">Canviar el display</h2>
+      <p>Pots fer que qualsevol element es comporti d'una altra manera. Un cas molt habitual: posar els elements d'una llista l'un al costat de l'altre per fer un menú.</p>
+      <pre><code>.menu li {
+  display: inline;      /* els &lt;li&gt; deixen de saltar de línia */
+}
+.menu a {
+  display: block;       /* tot l'enllaç es pot clicar, no només el text */
+}</code></pre>
+      <div class="caixa caixa-nota"><p class="caixa-titol">El display no canvia l'HTML</p><p>Un <code>&lt;span&gt;</code> amb <code>display: block</code> continua sent un <code>&lt;span&gt;</code>: només canvia com es dibuixa. Les regles de l'HTML (per exemple, que un <code>&lt;p&gt;</code> no pot contenir un <code>&lt;div&gt;</code>) no canvien.</p></div>
+      <h2 id="altres">Altres valors</h2>
+      <p><code>display</code> té molts més valors. Els més importants, que aprendràs al seu moment:</p>
+      <ul>
+  <li><code>inline-block</code>: es col·loca en línia, però accepta amplada, alçada i marges com un bloc (en aquest mòdul).</li>
+  <li><code>flex</code> i <code>inline-flex</code>: Flexbox, per alinear elements en una fila o en una columna (mòdul de Flexbox).</li>
+  <li><code>grid</code> i <code>inline-grid</code>: Grid, per fer graelles de files i columnes (mòdul de Grid).</li>
+  <li><code>list-item</code>: es comporta com un <code>&lt;li&gt;</code>, amb marcador.</li>
+  <li><code>table</code>, <code>table-row</code>, <code>table-cell</code>...: es comporta com les parts d'una taula.</li>
+  <li><code>contents</code>: la caixa de l'element desapareix i els seus fills es col·loquen com si fossin fills del pare.</li>
+</ul>
+      <h2 id="amagar">Amagar elements: display: none</h2>
+      <p><code>display: none</code> treu l'element del tot: no es veu, <strong>no ocupa espai</strong> i els lectors de pantalla tampoc el llegeixen. És el mateix efecte que l'atribut HTML <code>hidden</code>.</p>
+      <p><code>visibility: hidden</code> fa una cosa diferent: l'element no es veu, però <strong>continua ocupant el seu lloc</strong>, com si fos transparent.</p>
+      <pre><code>.no-hi-es {
+  display: none;          /* desapareix i els altres ocupen el seu lloc */
+}
+.invisible {
+  visibility: hidden;     /* desapareix però deixa el forat */
+}</code></pre>
+      <div class="caixa caixa-avis"><p class="caixa-titol">Amagar no és esborrar</p><p>El contingut amagat amb CSS continua dins de l'HTML: qualsevol pot veure'l amb «Mostra el codi font». No hi amaguis mai res privat.</p></div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia el <code>display</code> del <code>span</code> i dels <code>li</code>. Després canvia <code>visibility: hidden</code> per <code>display: none</code> i fixa't en el forat.</p>
+      <div class="editor" data-titol="Prova-ho: bloc, en línia i amagat">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  span {
+    background: #fde68a;
+    display: inline;
+  }
+  .menu {
+    padding: 0;
+    list-style: none;
+  }
+  .menu li {
+    display: inline;
+    margin-right: 12px;
+  }
+  .caixa {
+    padding: 8px;
+    margin: 4px 0;
+    background: #ccfbf1;
+  }
+  .invisible {
+    visibility: hidden;
+  }
+&lt;/style&gt;
+
+&lt;p&gt;Aquest text té un &lt;span&gt;span de color&lt;/span&gt; enmig.&lt;/p&gt;
+
+&lt;ul class="menu"&gt;
+  &lt;li&gt;&lt;a href="#"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="#"&gt;Cursos&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="#"&gt;Glossari&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div class="caixa"&gt;Caixa 1&lt;/div&gt;
+&lt;div class="caixa invisible"&gt;Caixa 2&lt;/div&gt;
+&lt;div class="caixa"&gt;Caixa 3&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>width en un element en línia</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>span { width: 200px; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>span { display: inline-block; width: 200px; }</code></pre>
+          <p>Els elements en línia ignoren <code>width</code> i <code>height</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Amagar contingut privat</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p style="display: none"&gt;Contrasenya: 1234&lt;/p&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;!-- Les dades privades no van a l'HTML --&gt;</code></pre>
+          <p>El contingut amagat continua al codi font.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Confondre display: none i visibility: hidden</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.invisible { visibility: hidden; }  /* i esperar que no ocupi espai */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.no-hi-es { display: none; }</code></pre>
+          <p><code>visibility: hidden</code> deixa el forat; <code>display: none</code> no.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>block</code>: línia nova, tota l'amplada, accepta <code>width</code> i <code>height</code>.</li>
+          <li><code>inline</code>: dins del text, només l'amplada del contingut, ignora <code>width</code> i <code>height</code>.</li>
+          <li>Canviar el <code>display</code> no canvia l'element HTML, només com es dibuixa.</li>
+          <li><code>display: none</code> treu l'element (no es veu ni ocupa espai); <code>visibility: hidden</code> el fa invisible però deixa el forat.</li>
+          <li>Altres valors: <code>inline-block</code>, <code>flex</code>, <code>grid</code>, <code>contents</code>...</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".menu li", "propietat": "display", "valor": "inline", "missatge": ".menu li amb display: inline"},
+          {"css": ".etiqueta", "propietat": "display", "valor": "block", "missatge": ".etiqueta amb display: block"},
+          {"css": ".avis-antic", "propietat": "display", "valor": "none", "missatge": ".avis-antic amb display: none"},
+          {"css": ".reservat", "propietat": "visibility", "valor": "hidden", "missatge": ".reservat amb visibility: hidden"},
+          {"css": ".reservat", "propietat": "display", "valor": "none", "cap": true, "missatge": "que .reservat no tingui display: none (perdria el seu espai)"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">La capçalera de la web del club de lectura</h3>
+        <p><strong>Enunciat:</strong> arregla la capçalera:
+<ol>
+  <li><code>.menu li</code>: <code>display: inline</code> (els enllaços del menú en una sola línia).</li>
+  <li><code>.etiqueta</code>: <code>display: block</code> (l'etiqueta «Novetat» ha d'anar en una línia a part).</li>
+  <li><code>.avis-antic</code>: <code>display: none</code> (l'avís antic ha de desaparèixer sense deixar forat).</li>
+  <li><code>.reservat</code>: <code>visibility: hidden</code> (aquesta línia ha de quedar invisible, però ha de conservar el seu espai).</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  .menu {
+    padding: 0;
+    list-style: none;
+  }
+  .etiqueta {
+    background: #fde68a;
+  }
+&lt;/style&gt;
+
+&lt;ul class="menu"&gt;
+  &lt;li&gt;&lt;a href="#"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="#"&gt;Llibres&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="#"&gt;Trobades&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h1&gt;Club de lectura de l'Institut Exemple&lt;/h1&gt;
+&lt;p&gt;&lt;span class="etiqueta"&gt;Novetat&lt;/span&gt; Aquest mes llegim una novel·la de ciència-ficció.&lt;/p&gt;
+&lt;p class="avis-antic"&gt;La trobada de setembre s'ha ajornat.&lt;/p&gt;
+&lt;p class="reservat"&gt;Espai reservat per a la propera trobada.&lt;/p&gt;
+&lt;p&gt;Coordina: Marta Vidal&lt;/p&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Escriu les regles noves dins del <code>&lt;style&gt;</code> que ja hi ha.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>display: none</code> treu l'element; <code>visibility: hidden</code> el deixa ocupant espai.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  .menu {
+    padding: 0;
+    list-style: none;
+  }
+  .menu li {
+    display: inline;
+  }
+  .etiqueta {
+    background: #fde68a;
+    display: block;
+  }
+  .avis-antic {
+    display: none;
+  }
+  .reservat {
+    visibility: hidden;
+  }
+&lt;/style&gt;
+
+&lt;ul class="menu"&gt;
+  &lt;li&gt;&lt;a href="#"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="#"&gt;Llibres&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="#"&gt;Trobades&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h1&gt;Club de lectura de l'Institut Exemple&lt;/h1&gt;
+&lt;p&gt;&lt;span class="etiqueta"&gt;Novetat&lt;/span&gt; Aquest mes llegim una novel·la de ciència-ficció.&lt;/p&gt;
+&lt;p class="avis-antic"&gt;La trobada de setembre s'ha ajornat.&lt;/p&gt;
+&lt;p class="reservat"&gt;Espai reservat per a la propera trobada.&lt;/p&gt;
+&lt;p&gt;Coordina: Marta Vidal&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Els <code>&lt;li&gt;</code> en línia posen el menú en una sola fila. L'etiqueta, ara de bloc, ocupa la seva pròpia línia i tota l'amplada (per això el fons groc arriba fins al final). L'avís antic desapareix sense deixar rastre, i la línia reservada és invisible però manté el seu lloc abans de «Coordina».</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin d'aquests elements és de bloc per defecte?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>&lt;span&gt;</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>&lt;p&gt;</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>&lt;a&gt;</code></label>
+          <p class="explicacio"><code>&lt;span&gt;</code> i <code>&lt;a&gt;</code> són en línia.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què passa si poses <code>width: 200px</code> a un <code>&lt;span&gt;</code> sense canviar-ne el <code>display</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Fa 200 píxels d'amplada</label>
+          <label><input type="radio" name="q2" value="b"> No té cap efecte</label>
+          <label><input type="radio" name="q2" value="c"> Passa a ser un bloc</label>
+          <p class="explicacio">Els elements en línia ignoren <code>width</code> i <code>height</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quina diferència hi ha entre <code>display: none</code> i <code>visibility: hidden</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Cap</label>
+          <label><input type="radio" name="q3" value="b"> <code>display: none</code> no deixa espai; <code>visibility: hidden</code> sí</label>
+          <label><input type="radio" name="q3" value="c"> <code>visibility: hidden</code> també l'esborra de l'HTML</label>
+          <p class="explicacio">Amb <code>visibility: hidden</code> l'element continua ocupant el seu lloc.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Un <code>&lt;span&gt;</code> amb <code>display: block</code>...</legend>
+          <label><input type="radio" name="q4" value="a"> ...passa a ser un <code>&lt;div&gt;</code></label>
+          <label><input type="radio" name="q4" value="b"> ...es dibuixa com un bloc però continua sent un <code>&lt;span&gt;</code></label>
+          <label><input type="radio" name="q4" value="c"> ...no és vàlid</label>
+          <p class="explicacio">El CSS canvia com es dibuixa, no l'element.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/display">display</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/Inline-level_content">Elements de bloc i en línia</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/visibility">visibility</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

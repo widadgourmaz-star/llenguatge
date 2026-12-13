@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transformacions 2D · Curs de CSS · CodiClar</title>
+  <meta name="description" content="La propietat transform mou, gira, escala i inclina un element sense afectar la resta de la pàgina: translate(), rotate(), scale() i skew(), l&#x27;ordre de les funcions, el punt d&#x27;origen amb transform-origin i les propietats individuals translate, rotate i scale.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-11-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Transformacions 2D</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què fan <code>translate()</code>, <code>rotate()</code>, <code>scale()</code> i <code>skew()</code>.</li>
+          <li>Per què l'ordre de les funcions importa.</li>
+          <li>Com canviar el punt de gir amb <code>transform-origin</code>.</li>
+          <li>Què aporten les propietats individuals <code>translate</code>, <code>rotate</code> i <code>scale</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="transform">transform</h2>
+      <p><code>transform</code> canvia com es <strong>dibuixa</strong> un element: el mou, el gira, l'amplia o l'inclina. Els altres elements <strong>no se n'assabenten</strong>: l'espai que ocupava al flux continua igual, i no empeny res.</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Funció</th><th>Exemple</th><th>Què fa</th></tr></thead>
+  <tbody>
+    <tr><td><code>translate(x, y)</code></td><td><code>translate(20px, -10px)</code></td><td>Mou: 20px a la dreta i 10px amunt. També <code>translateX()</code> i <code>translateY()</code>. Els % són de la mida de l'<strong>element</strong>.</td></tr>
+    <tr><td><code>rotate(angle)</code></td><td><code>rotate(45deg)</code></td><td>Gira en el sentit de les agulles del rellotge (negatiu, al revés). Unitats: <code>deg</code>, <code>turn</code> (1turn = 360deg), <code>rad</code>.</td></tr>
+    <tr><td><code>scale(x, y)</code></td><td><code>scale(1.2)</code></td><td>Amplia (més d'1) o redueix (menys d'1). Amb un valor, igual en les dues direccions. També <code>scaleX()</code> i <code>scaleY()</code>; un valor negatiu fa un mirall.</td></tr>
+    <tr><td><code>skew(x, y)</code></td><td><code>skew(10deg)</code></td><td>Inclina. També <code>skewX()</code> i <code>skewY()</code>.</td></tr>
+    <tr><td><code>matrix(...)</code></td><td></td><td>Totes les anteriors en una matriu de 6 números. Gairebé mai s'escriu a mà.</td></tr>
+  </tbody>
+</table>
+</div>
+      <pre><code>.targeta:hover {
+  transform: translateY(-4px) scale(1.02);   /* s'aixeca una mica */
+}
+.fletxa {
+  transform: rotate(90deg);
+}</code></pre>
+      <h2 id="ordre">L'ordre importa</h2>
+      <p>Diverses funcions van a la <strong>mateixa</strong> declaració, separades per espais. S'apliquen de <strong>dreta a esquerra</strong>, cadascuna sobre el sistema de coordenades que ha deixat l'anterior:</p>
+      <pre><code>transform: rotate(45deg) translateX(100px);  /* es mou en diagonal */
+transform: translateX(100px) rotate(45deg);  /* es mou a la dreta i gira allà */</code></pre>
+      <p>I si escrius dues declaracions <code>transform</code>, la segona <strong>substitueix</strong> la primera: un <code>:hover</code> amb <code>transform: scale(1.1)</code> treu el <code>rotate()</code> que hi hagués abans.</p>
+      <h2 id="origin">transform-origin</h2>
+      <p>Per defecte, els girs i les escales es fan des del <strong>centre</strong> de l'element. <code>transform-origin</code> canvia aquest punt:</p>
+      <pre><code>.porta {
+  transform-origin: left center;   /* gira com una porta, des de la frontissa */
+  transform: rotate(-20deg);
+}</code></pre>
+      <p>Accepta paraules clau (<code>top</code>, <code>left</code>, <code>center</code>...), percentatges i longituds, com <code>background-position</code>.</p>
+      <h2 id="individuals">Propietats individuals: translate, rotate i scale</h2>
+      <p>Hi ha tres <strong>propietats</strong> amb el mateix nom que les funcions:</p>
+      <pre><code>.icona {
+  rotate: 45deg;
+  scale: 1.2;
+  translate: 10px 0;
+}
+.icona:hover {
+  scale: 1.5;        /* només canvia l'escala: la rotació es manté */
+}</code></pre>
+      <p>Avantatges: cadascuna es pot canviar o animar <strong>per separat</strong>, sense haver de repetir les altres. S'apliquen sempre en un ordre fix: primer <code>translate</code>, després <code>rotate</code>, després <code>scale</code>, i després el <code>transform</code>. Funcionen a tots els navegadors actuals des del 2022.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Passa el ratolí per sobre de cada caixa. Canvia els valors i l'<code>transform-origin</code> de la porta. Fixa't que els veïns no es mouen.</p>
+      <div class="editor" data-titol="Prova-ho: transformacions">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .fila {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 24px;
+  }
+  .caixa {
+    display: grid;
+    place-items: center;
+    width: 90px;
+    height: 90px;
+    border-radius: 8px;
+    background: #0f766e;
+    color: white;
+    font-size: 0.85rem;
+    transition: transform 0.3s;
+  }
+  .t:hover { transform: translate(20px, -10px); }
+  .r:hover { transform: rotate(45deg); }
+  .s:hover { transform: scale(1.3); }
+  .k:hover { transform: skew(15deg); }
+  .porta {
+    transform-origin: left center;
+  }
+  .porta:hover { transform: rotate(-25deg); }
+&lt;/style&gt;
+
+&lt;div class="fila"&gt;
+  &lt;div class="caixa t"&gt;translate&lt;/div&gt;
+  &lt;div class="caixa r"&gt;rotate&lt;/div&gt;
+  &lt;div class="caixa s"&gt;scale&lt;/div&gt;
+  &lt;div class="caixa k"&gt;skew&lt;/div&gt;
+  &lt;div class="caixa porta"&gt;porta&lt;/div&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Dues declaracions transform</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.icona { transform: rotate(45deg); }
+.icona:hover { transform: scale(1.2); }  /* perd el gir */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.icona:hover { transform: rotate(45deg) scale(1.2); }
+/* o: rotate: 45deg; i scale: 1.2; */</code></pre>
+          <p>La segona declaració substitueix tota la primera.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Funcions separades per comes</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>transform: rotate(45deg), scale(1.2);</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>transform: rotate(45deg) scale(1.2);</code></pre>
+          <p>Van separades per espais.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar que translate empenyi els veïns</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.caixa { transform: translateX(100px); }  /* i esperar que els altres es moguin */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.caixa { margin-left: 100px; }</code></pre>
+          <p><code>transform</code> no canvia el flux: els veïns no es mouen.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Unitats als angles</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>transform: rotate(45);</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>transform: rotate(45deg);</code></pre>
+          <p>Els angles necessiten unitat: <code>deg</code>, <code>turn</code> o <code>rad</code>.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>transform</code> canvia com es dibuixa un element, sense afectar el flux.</li>
+          <li><code>translate()</code>, <code>rotate()</code>, <code>scale()</code>, <code>skew()</code>; diverses en una declaració, separades per espais.</li>
+          <li>L'ordre importa, i una segona declaració <code>transform</code> substitueix la primera.</li>
+          <li><code>transform-origin</code> canvia el punt de gir i d'escala (per defecte, el centre).</li>
+          <li>Propietats individuals <code>translate</code>, <code>rotate</code> i <code>scale</code>: es canvien per separat.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".targeta:hover", "propietat": "transform", "valors": ["translateY(-6px)", "translate(0, -6px)", "translate(0px, -6px)"], "missatge": ".targeta:hover amb transform: translateY(-6px)"},
+          {"css": ".nou", "propietat": "transform", "valor": "rotate(-8deg)", "missatge": ".nou amb transform: rotate(-8deg)"},
+          {"css": ".icona", "propietat": "transform-origin", "valors": ["bottom center", "center bottom", "50% 100%", "bottom"], "missatge": ".icona amb transform-origin: bottom center"},
+          {"css": ".targeta:hover .icona", "propietat": "transform", "valor": "scale(1.2)", "missatge": ".targeta:hover .icona amb transform: scale(1.2)"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Les targetes dels tallers de la jornada</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>.targeta:hover</code>: <code>transform: translateY(-6px)</code>.</li>
+  <li><code>.nou</code>: <code>transform: rotate(-8deg)</code> (l'etiqueta, inclinada).</li>
+  <li><code>.icona</code>: <code>transform-origin: bottom center</code>.</li>
+  <li><code>.targeta:hover .icona</code>: <code>transform: scale(1.2)</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .tallers {
+    display: flex;
+    gap: 16px;
+    padding: 24px;
+  }
+  .targeta {
+    position: relative;
+    width: 160px;
+    padding: 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    text-align: center;
+    transition: transform 0.2s;
+  }
+  .icona {
+    width: 48px;
+    transition: transform 0.2s;
+  }
+  .nou {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    padding: 2px 8px;
+    background: #f59e0b;
+    border-radius: 4px;
+    font-size: 0.8rem;
+  }
+&lt;/style&gt;
+
+&lt;div class="tallers"&gt;
+  &lt;div class="targeta"&gt;
+    &lt;span class="nou"&gt;Nou&lt;/span&gt;
+    &lt;img class="icona" src="exemple/logo.svg" alt=""&gt;
+    &lt;h2&gt;Web&lt;/h2&gt;
+  &lt;/div&gt;
+  &lt;div class="targeta"&gt;
+    &lt;img class="icona" src="exemple/servidor.svg" alt=""&gt;
+    &lt;h2&gt;Xarxes&lt;/h2&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Un valor negatiu a <code>translateY()</code> mou cap amunt.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Les regles amb <code>:hover</code> van a part; les transicions ja hi són.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .tallers {
+    display: flex;
+    gap: 16px;
+    padding: 24px;
+  }
+  .targeta {
+    position: relative;
+    width: 160px;
+    padding: 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    text-align: center;
+    transition: transform 0.2s;
+  }
+  .targeta:hover {
+    transform: translateY(-6px);
+  }
+  .icona {
+    width: 48px;
+    transform-origin: bottom center;
+    transition: transform 0.2s;
+  }
+  .targeta:hover .icona {
+    transform: scale(1.2);
+  }
+  .nou {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    padding: 2px 8px;
+    background: #f59e0b;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    transform: rotate(-8deg);
+  }
+&lt;/style&gt;
+
+&lt;div class="tallers"&gt;
+  &lt;div class="targeta"&gt;
+    &lt;span class="nou"&gt;Nou&lt;/span&gt;
+    &lt;img class="icona" src="exemple/logo.svg" alt=""&gt;
+    &lt;h2&gt;Web&lt;/h2&gt;
+  &lt;/div&gt;
+  &lt;div class="targeta"&gt;
+    &lt;img class="icona" src="exemple/servidor.svg" alt=""&gt;
+    &lt;h2&gt;Xarxes&lt;/h2&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> En passar el ratolí, la targeta puja 6 píxels i la icona creix des de la base (no des del centre), així no s'enfila per sobre de la vora. L'etiqueta «Nou» queda inclinada. Res d'això mou les altres targetes, perquè <code>transform</code> no canvia el flux.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què passa amb els elements veïns quan un element té <code>transform: translateX(50px)</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Es desplacen</label>
+          <label><input type="radio" name="q1" value="b"> No es mouen: l'espai original es manté</label>
+          <label><input type="radio" name="q1" value="c"> Desapareixen</label>
+          <p class="explicacio"><code>transform</code> només canvia com es dibuixa.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Un <code>:hover</code> amb <code>transform: scale(1.1)</code> en un element que tenia <code>transform: rotate(10deg)</code>...</legend>
+          <label><input type="radio" name="q2" value="a"> ...gira i escala</label>
+          <label><input type="radio" name="q2" value="b"> ...només escala: perd el gir</label>
+          <label><input type="radio" name="q2" value="c"> ...no fa res</label>
+          <p class="explicacio">Escriu-los junts, o fes servir les propietats individuals.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Des de quin punt gira un element per defecte?</legend>
+          <label><input type="radio" name="q3" value="a"> Des de la cantonada de dalt a l'esquerra</label>
+          <label><input type="radio" name="q3" value="b"> Des del centre</label>
+          <label><input type="radio" name="q3" value="c"> Des de baix</label>
+          <p class="explicacio">Es canvia amb <code>transform-origin</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. En <code>translate(50%, 0)</code>, de què és el 50%?</legend>
+          <label><input type="radio" name="q4" value="a"> De l'amplada del pare</label>
+          <label><input type="radio" name="q4" value="b"> De l'amplada del mateix element</label>
+          <label><input type="radio" name="q4" value="c"> De la finestra</label>
+          <p class="explicacio">Per això <code>translate(-50%, -50%)</code> serveix per centrar.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transform">transform</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transforms/Using">Fer servir transformacions (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/rotate">rotate (propietat)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

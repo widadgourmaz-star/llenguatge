@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vídeos adaptables · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Vídeos que s&#x27;adapten a la pantalla: video amb max-width i height: auto, vídeos incrustats (YouTube, Vimeo, mapes) amb aspect-ratio, el truc antic del padding, vídeos de fons amb object-fit, i el que cal per fer-los accessibles: controls, subtítols, sense so automàtic i amb manera d&#x27;aturar-los.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/multimedia.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-14-06">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Vídeos adaptables</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Fer adaptable un <code>&lt;video&gt;</code> i un vídeo incrustat amb <code>&lt;iframe&gt;</code>.</li>
+          <li>Fer servir <code>aspect-ratio</code> per mantenir la proporció 16:9.</li>
+          <li>Reconèixer el truc antic de <code>padding-top: 56.25%</code>.</li>
+          <li>Aplicar les pautes d'accessibilitat dels vídeos (WCAG 1.4.2 i 2.2.2).</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="video">L'element video</h2>
+      <p>Igual que les imatges:</p>
+      <pre><code>video {
+  max-width: 100%;
+  height: auto;
+}</code></pre>
+      <p>Amb els atributs <code>width</code> i <code>height</code> a l'HTML, el navegador també en coneix la proporció i reserva l'espai. L'atribut <code>poster</code> mostra una imatge mentre el vídeo no es reprodueix.</p>
+      <h2 id="iframe">Vídeos incrustats</h2>
+      <p>YouTube, Vimeo o Google Maps donen un codi amb un <code>&lt;iframe&gt;</code> de mida fixa, per exemple <code>width="560" height="315"</code>. Un <code>&lt;iframe&gt;</code>, a diferència d'un vídeo, <strong>no té proporció pròpia</strong>: amb <code>width: 100%</code> i prou, l'amplada s'adapta però l'alçada es queda a 315 píxels.</p>
+      <p>La solució moderna és <code>aspect-ratio</code>:</p>
+      <pre><code>.video-extern iframe {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}</code></pre>
+      <p>16:9 és la proporció de la majoria de vídeos actuals (1920×1080, 1280×720...). Recorda que un <code>&lt;iframe&gt;</code> ha de tenir un <code>title</code> que digui què conté.</p>
+      <h3>El truc antic del padding</h3>
+      <p>Abans d'<code>aspect-ratio</code> (que funciona a tots els navegadors des del 2021), es feia així. El trobaràs en molt de codi i en tutorials antics:</p>
+      <pre><code>.video-extern {
+  position: relative;
+  padding-top: 56.25%;   /* 9 / 16 = 0,5625: el padding en % es calcula sobre l'AMPLADA */
+}
+.video-extern iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}</code></pre>
+      <p>Funciona perquè el <code>padding</code> vertical en percentatge es calcula sobre l'amplada del contenidor. Avui és millor <code>aspect-ratio</code>: és més curt i s'entén.</p>
+      <h2 id="fons">Vídeo de fons</h2>
+      <p>Per a un vídeo decoratiu que ompli una capçalera:</p>
+      <pre><code>.portada video {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;   /* omple sense deformar, retallant el que sobri */
+}</code></pre>
+      <h2 id="accessibilitat">Accessibilitat</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Pauta</th><th>Com</th></tr></thead>
+  <tbody>
+    <tr><td>Que es pugui controlar</td><td>Atribut <code>controls</code> (botons del navegador), o controls propis accessibles amb el teclat.</td></tr>
+    <tr><td>Subtítols per a qui no sent el so</td><td><code>&lt;track kind="captions"&gt;</code> o <code>kind="subtitles"</code> amb un fitxer <code>.vtt</code> (curs d'HTML).</td></tr>
+    <tr><td>Sense so automàtic</td><td><strong>WCAG 1.4.2 Control de l'àudio</strong> (A): si un so comença sol i dura més de 3 segons, s'ha de poder aturar o baixar-ne el volum. A més, els navegadors bloquegen la reproducció automàtica amb so; amb <code>autoplay</code> només funciona si és <code>muted</code>.</td></tr>
+    <tr><td>Que el moviment es pugui aturar</td><td><strong>WCAG 2.2.2</strong> (mòdul d'efectes): un vídeo de fons que es mou sol més de 5 segons necessita una manera de posar-lo en pausa. Amb <code>controls</code>, o amb un botó propi (JavaScript).</td></tr>
+  </tbody>
+</table>
+</div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Fes la vista prèvia estreta i ampla. Els dos <code>&lt;iframe&gt;</code> tenen <code>width: 100%</code>, però només el segon té <code>aspect-ratio: 16 / 9</code>. (El contingut és un exemple fet amb <code>srcdoc</code>, en lloc d'un vídeo de YouTube.)</p>
+      <div class="editor" data-titol="Prova-ho: iframe amb i sense aspect-ratio">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  iframe {
+    width: 100%;
+    border: 2px solid #0f766e;
+    border-radius: 6px;
+  }
+  .amb-proporcio {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+&lt;/style&gt;
+
+&lt;p&gt;Sense aspect-ratio:&lt;/p&gt;
+&lt;iframe width="560" height="315" title="Exemple sense proporció" srcdoc="&lt;p style='font:16px sans-serif;text-align:center'&gt;Vídeo incrustat&lt;/p&gt;"&gt;&lt;/iframe&gt;
+&lt;p&gt;Amb aspect-ratio: 16 / 9:&lt;/p&gt;
+&lt;iframe class="amb-proporcio" width="560" height="315" title="Exemple amb proporció" srcdoc="&lt;p style='font:16px sans-serif;text-align:center'&gt;Vídeo incrustat&lt;/p&gt;"&gt;&lt;/iframe&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Només width: 100% a un iframe</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>iframe { width: 100%; }   /* l'alçada es queda a 315px */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>iframe { width: 100%; height: auto; aspect-ratio: 16 / 9; }</code></pre>
+          <p>Un <code>&lt;iframe&gt;</code> no té proporció pròpia.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Autoplay amb so</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;video src="promo.mp4" autoplay&gt;&lt;/video&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;video src="promo.mp4" controls&gt;&lt;/video&gt;
+&lt;!-- o, si és decoratiu: autoplay muted loop, i una manera d'aturar-lo --&gt;</code></pre>
+          <p>Els navegadors el bloquegen i incompleix la WCAG 1.4.2.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Vídeo sense subtítols</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;video src="xerrada.mp4" controls&gt;&lt;/video&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;video src="xerrada.mp4" controls&gt;
+  &lt;track kind="captions" src="xerrada.vtt" srclang="ca" label="Català"&gt;
+&lt;/video&gt;</code></pre>
+          <p>Sense subtítols, qui no sent el so no té accés a la informació.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>iframe sense title</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;iframe src="https://..."&gt;&lt;/iframe&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;iframe src="https://..." title="Vídeo: com configurar el router"&gt;&lt;/iframe&gt;</code></pre>
+          <p>El lector de pantalla anuncia el <code>title</code> en arribar-hi.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>video { max-width: 100%; height: auto; }</code>, amb <code>width</code> i <code>height</code> a l'HTML.</li>
+          <li>Els <code>&lt;iframe&gt;</code> no tenen proporció pròpia: <code>width: 100%; height: auto; aspect-ratio: 16 / 9;</code>.</li>
+          <li>El truc antic: <code>padding-top: 56.25%</code> i l'iframe en posició absoluta.</li>
+          <li>Vídeo de fons: <code>object-fit: cover</code>.</li>
+          <li><code>controls</code>, subtítols amb <code>&lt;track&gt;</code>, sense so automàtic (1.4.2) i manera d'aturar el moviment (2.2.2).</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": "video", "propietat": "max-width", "valor": "100%", "missatge": "video amb max-width: 100%"},
+          {"css": "video", "propietat": "height", "valor": "auto", "missatge": "video amb height: auto"},
+          {"selector": "video[controls]", "missatge": "El vídeo amb l’atribut controls"},
+          {"selector": "video track[kind=\"captions\"][src=\"exemple/subtitols.vtt\"][srclang=\"ca\"]", "missatge": "El vídeo amb un track de subtítols (kind=\"captions\", srclang=\"ca\")"},
+          {"css": ".video-extern iframe", "propietat": "width", "valor": "100%", "missatge": ".video-extern iframe amb width: 100%"},
+          {"css": ".video-extern iframe", "propietat": "height", "valor": "auto", "missatge": ".video-extern iframe amb height: auto"},
+          {"css": ".video-extern iframe", "propietat": "aspect-ratio", "valor": "16 / 9", "missatge": ".video-extern iframe amb aspect-ratio: 16 / 9"},
+          {"selector": "iframe[title]:not([title=\"\"])", "missatge": "L’iframe amb un title"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Els vídeos del taller de xarxes</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>video</code>: <code>max-width: 100%</code> i <code>height: auto</code>.</li>
+  <li>Al <code>&lt;video&gt;</code>, afegeix l'atribut <code>controls</code> i, a dins, un <code>&lt;track kind="captions" src="exemple/subtitols.vtt" srclang="ca" label="Català"&gt;</code>.</li>
+  <li><code>.video-extern iframe</code>: <code>width: 100%</code>, <code>height: auto</code> i <code>aspect-ratio: 16 / 9</code>.</li>
+  <li>A l'<code>&lt;iframe&gt;</code>, afegeix <code>title="Vídeo: com connectar el router"</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    padding: 16px;
+  }
+  .video-extern iframe {
+    border: 0;
+    border-radius: 6px;
+    background: #e2e8f0;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Taller de xarxes&lt;/h1&gt;
+&lt;h2&gt;Benvinguda&lt;/h2&gt;
+&lt;video src="exemple/video.mp4" width="640" height="360" poster="exemple/poster.jpg"&gt;
+&lt;/video&gt;
+
+&lt;h2&gt;Com connectar el router&lt;/h2&gt;
+&lt;div class="video-extern"&gt;
+  &lt;iframe width="560" height="315" srcdoc="&lt;p style='font:16px sans-serif;text-align:center'&gt;Aquí aniria el vídeo incrustat&lt;/p&gt;"&gt;&lt;/iframe&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>controls</code> és un atribut booleà: n'hi ha prou amb escriure'l.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>El <code>&lt;track&gt;</code> va entre <code>&lt;video ...&gt;</code> i <code>&lt;/video&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Sense <code>height: auto</code>, l'atribut <code>height="315"</code> guanyaria a <code>aspect-ratio</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    padding: 16px;
+  }
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+  .video-extern iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 6px;
+    background: #e2e8f0;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Taller de xarxes&lt;/h1&gt;
+&lt;h2&gt;Benvinguda&lt;/h2&gt;
+&lt;video src="exemple/video.mp4" width="640" height="360" poster="exemple/poster.jpg" controls&gt;
+  &lt;track kind="captions" src="exemple/subtitols.vtt" srclang="ca" label="Català"&gt;
+&lt;/video&gt;
+
+&lt;h2&gt;Com connectar el router&lt;/h2&gt;
+&lt;div class="video-extern"&gt;
+  &lt;iframe width="560" height="315" title="Vídeo: com connectar el router" srcdoc="&lt;p style='font:16px sans-serif;text-align:center'&gt;Aquí aniria el vídeo incrustat&lt;/p&gt;"&gt;&lt;/iframe&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> El vídeo mai és més ample que la pàgina i manté la proporció; té els controls del navegador i subtítols en català. El vídeo incrustat ocupa tota l'amplada disponible i la seva alçada es calcula sola amb la proporció 16:9. El <code>title</code> diu al lector de pantalla què hi ha dins de l'iframe.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>1. Per què un <code>&lt;iframe&gt;</code> amb només <code>width: 100%</code> no manté la proporció?</legend>
+          <label><input type="radio" name="q1" value="a"> Perquè no té proporció pròpia: l'alçada es queda amb l'atribut height</label>
+          <label><input type="radio" name="q1" value="b"> Perquè els iframes no accepten CSS</label>
+          <label><input type="radio" name="q1" value="c"> Perquè cal <code>display: block</code></label>
+          <p class="explicacio">Cal <code>aspect-ratio</code> (i <code>height: auto</code>).</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. D'on surt el 56.25% del truc antic?</legend>
+          <label><input type="radio" name="q2" value="a"> De 9 / 16</label>
+          <label><input type="radio" name="q2" value="b"> De 16 / 9</label>
+          <label><input type="radio" name="q2" value="c"> És un número qualsevol</label>
+          <p class="explicacio">El padding vertical en % es calcula sobre l'amplada.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Un vídeo promocional comença sol i amb so. Què diu la WCAG 1.4.2?</legend>
+          <label><input type="radio" name="q3" value="a"> Res</label>
+          <label><input type="radio" name="q3" value="b"> Si dura més de 3 segons, s'ha de poder aturar o baixar el volum</label>
+          <label><input type="radio" name="q3" value="c"> Que ha de tenir menys de 10 segons</label>
+          <p class="explicacio">A més, els navegadors bloquegen l'autoplay amb so.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quin element afegeix subtítols a un <code>&lt;video&gt;</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>&lt;caption&gt;</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>&lt;track&gt;</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>&lt;subtitle&gt;</code></label>
+          <p class="explicacio">Amb un fitxer WebVTT (<code>.vtt</code>).</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/aspect-ratio">aspect-ratio</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video"><video> (MDN)</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/audio-control.html">WCAG 1.4.2 Control de l'àudio</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

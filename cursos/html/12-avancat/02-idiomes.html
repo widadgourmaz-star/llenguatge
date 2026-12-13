@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Idiomes · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Com s&#x27;indica l&#x27;idioma en HTML: l&#x27;atribut lang a la pàgina i als fragments en altres llengües, els codis d&#x27;idioma (BCP 47), hreflang per a enllaços a traduccions, la direcció del text amb dir i bdi, i translate=&quot;no&quot;.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-12-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Idiomes</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Per què cal indicar l'idioma i a qui ajuda.</li>
+          <li>Com fer servir <code>lang</code> a l'<code>&lt;html&gt;</code> i als fragments en altres llengües.</li>
+          <li>Com s'escriuen els codis d'idioma (<code>ca</code>, <code>en-GB</code>, <code>pt-BR</code>...).</li>
+          <li>Com fer un selector d'idioma amb <code>hreflang</code>.</li>
+          <li>Com controlar la direcció del text (<code>dir</code>, <code>&lt;bdi&gt;</code>) i la traducció automàtica (<code>translate</code>).</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="per-que">Per què indicar l'idioma</h2>
+      <p>El navegador no endevina en quina llengua està escrita una pàgina. Si li ho dius:</p>
+      <ul>
+  <li>Els <strong>lectors de pantalla</strong> pronuncien el text amb la veu i l'accent correctes. Sense <code>lang</code>, un text en català es pot llegir amb pronunciació anglesa i no s'entén.</li>
+  <li>Els <strong>traductors automàtics</strong> saben de quina llengua han de traduir.</li>
+  <li>El <strong>CSS</strong> pot aplicar regles de la llengua, com la partició de paraules automàtica (<code>hyphens: auto</code>) o estils amb el selector <code>:lang()</code>.</li>
+  <li>Els <strong>cercadors</strong> entenen millor el contingut.</li>
+</ul>
+      <p>Les WCAG ho demanen en dos criteris: <strong>3.1.1 Idioma de la pàgina</strong> (nivell A) i <strong>3.1.2 Idioma de les parts</strong> (nivell AA).</p>
+      <h2 id="lang">L'atribut lang</h2>
+      <p><strong>A tota la pàgina</strong>, a l'element <code>&lt;html&gt;</code>:</p>
+      <pre><code>&lt;html lang="ca"&gt;</code></pre>
+      <p><strong>Als fragments en una altra llengua</strong>, amb <code>lang</code> a l'element que els conté. Si no hi ha cap element adequat, un <code>&lt;span&gt;</code>:</p>
+      <pre><code>&lt;p&gt;El lema de l'empresa és &lt;span lang="en"&gt;Keep it simple&lt;/span&gt;.&lt;/p&gt;
+
+&lt;blockquote lang="es"&gt;
+  &lt;p&gt;Caminante, no hay camino, se hace camino al andar.&lt;/p&gt;
+&lt;/blockquote&gt;</code></pre>
+      <p>Els elements <strong>hereten</strong> l'idioma del pare: si l'<code>&lt;html&gt;</code> té <code>lang="ca"</code>, tota la pàgina és en català, llevat dels elements que diguin una altra cosa. No cal marcar les paraules d'una altra llengua que ja fem servir habitualment en català (com «web» o «software»).</p>
+      <h2 id="codis">Els codis d'idioma</h2>
+      <p>El valor de <code>lang</code> és un codi segons l'estàndard <strong>BCP 47</strong>. El més habitual és el codi de la llengua sol; si cal, s'hi afegeix la regió o l'escriptura, separats per guions:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Codi</th><th scope="col">Llengua</th></tr></thead>
+    <tbody>
+      <tr><td><code>ca</code></td><td>Català</td></tr>
+      <tr><td><code>es</code>, <code>es-ES</code>, <code>es-419</code></td><td>Castellà; castellà d'Espanya; castellà d'Amèrica Llatina</td></tr>
+      <tr><td><code>en</code>, <code>en-GB</code>, <code>en-US</code></td><td>Anglès; britànic; dels Estats Units</td></tr>
+      <tr><td><code>fr</code></td><td>Francès</td></tr>
+      <tr><td><code>pt-BR</code></td><td>Portuguès del Brasil</td></tr>
+      <tr><td><code>zh-Hans</code></td><td>Xinès en escriptura simplificada</td></tr>
+      <tr><td><code>ar</code></td><td>Àrab</td></tr>
+    </tbody>
+  </table>
+</div>
+      <ul>
+  <li>Fes servir el codi més curt que sigui correcte: normalment <code>ca</code>, no <code>ca-ES</code>.</li>
+  <li><code>lang=""</code> vol dir «idioma desconegut». Un codi inventat no és vàlid.</li>
+  <li>Amb CSS, <code>:lang(es)</code> selecciona tant <code>lang="es-ES"</code> com <code>lang="es-419"</code>.</li>
+</ul>
+      <h2 id="hreflang">Enllaços a les traduccions: hreflang</h2>
+      <p>Si la web té versions en diverses llengües, l'atribut <code>hreflang</code> diu en quina llengua és la pàgina enllaçada. En un selector d'idioma, posa també <code>lang</code> a cada enllaç, perquè el nom de cada llengua està escrit en aquella llengua:</p>
+      <pre><code>&lt;nav aria-label="Idioma"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="/ca/" hreflang="ca" lang="ca" aria-current="page"&gt;Català&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/es/" hreflang="es" lang="es"&gt;Español&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/en/" hreflang="en" lang="en"&gt;English&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+      <p>Escriu cada llengua en la seva pròpia llengua («Español», no «Castellà») i no facis servir banderes: una bandera és d'un país, no d'una llengua.</p>
+      <h2 id="dir">La direcció del text: dir i bdi</h2>
+      <p>Algunes llengües, com l'àrab o l'hebreu, s'escriuen de dreta a esquerra. L'atribut <code>dir</code> indica la direcció:</p>
+      <ul>
+  <li><code>dir="ltr"</code>: d'esquerra a dreta (el valor per defecte).</li>
+  <li><code>dir="rtl"</code>: de dreta a esquerra.</li>
+  <li><code>dir="auto"</code>: el navegador ho decideix a partir del text, normalment pel primer caràcter amb una direcció clara. Útil per a text que escriu l'usuari.</li>
+</ul>
+      <pre><code>&lt;html lang="ar" dir="rtl"&gt;</code></pre>
+      <p>Com que la direcció forma part del contingut i no de l'aspecte, MDN recomana fer servir l'atribut <code>dir</code> i no la propietat CSS <code>direction</code>.</p>
+      <p>Quan dins d'un text insereixes un fragment de direcció desconeguda (com un nom d'usuari), l'element <code>&lt;bdi&gt;</code> l'aïlla perquè no desordeni la resta: és com un <code>&lt;span&gt;</code> amb <code>dir="auto"</code>.</p>
+      <pre><code>&lt;li&gt;Usuari &lt;bdi&gt;إيمان&lt;/bdi&gt;: 3 missatges&lt;/li&gt;</code></pre>
+      <h2 id="translate">No traduir: translate="no"</h2>
+      <p>L'atribut <code>translate="no"</code> demana als traductors automàtics que no tradueixin un element: noms de marques, de productes, codi… No tots els navegadors el tenen en compte, però els sistemes de traducció automàtica com Google Translate sí.</p>
+      <pre><code>&lt;p&gt;Aprèn a programar amb &lt;span translate="no"&gt;CodiClar&lt;/span&gt;.&lt;/p&gt;</code></pre>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Mira com el CSS aplica estils segons l'idioma amb <code>:lang()</code>, i com canvia la llista amb <code>dir="rtl"</code>. Prova de canviar <code>dir="rtl"</code> per <code>dir="ltr"</code>.</p>
+      <div class="editor" data-titol="Prova-ho: llengües, direcció i :lang()">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  :lang(en) { font-style: italic; }
+  :lang(es) { color: #9a3412; }
+  .rtl { border: 1px solid #9ca3af; padding: .5rem; }
+&lt;/style&gt;
+
+&lt;p&gt;El lema de l'equip és &lt;span lang="en"&gt;Keep it simple&lt;/span&gt;.&lt;/p&gt;
+&lt;p&gt;Un vers famós: &lt;q lang="es"&gt;Caminante, no hay camino&lt;/q&gt;.&lt;/p&gt;
+&lt;p&gt;Aprèn amb &lt;span translate="no"&gt;CodiClar&lt;/span&gt;.&lt;/p&gt;
+
+&lt;nav aria-label="Idioma"&gt;
+  &lt;a href="#" hreflang="ca" lang="ca" aria-current="page"&gt;Català&lt;/a&gt; |
+  &lt;a href="#" hreflang="es" lang="es"&gt;Español&lt;/a&gt; |
+  &lt;a href="#" hreflang="en" lang="en"&gt;English&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;div class="rtl" lang="ar" dir="rtl"&gt;
+  &lt;p&gt;مرحبا بكم&lt;/p&gt;
+  &lt;ol&gt;
+    &lt;li&gt;واحد&lt;/li&gt;
+    &lt;li&gt;اثنان&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/div&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;Usuari &lt;bdi&gt;Marta&lt;/bdi&gt;: 3 missatges&lt;/li&gt;
+  &lt;li&gt;Usuari &lt;bdi&gt;إيمان&lt;/bdi&gt;: 5 missatges&lt;/li&gt;
+&lt;/ul&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>No posar lang a la pàgina</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;html&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;html lang="ca"&gt;</code></pre>
+          <p>Sense <code>lang</code>, els lectors de pantalla poden llegir el català amb una pronunciació d'una altra llengua.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Posar el nom de la llengua en lloc del codi</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;html lang="català"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;html lang="ca"&gt;</code></pre>
+          <p>El valor és un codi BCP 47, com <code>ca</code>, <code>es</code> o <code>en-GB</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>No marcar els fragments en una altra llengua</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p&gt;El lema és Keep it simple.&lt;/p&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p&gt;El lema és &lt;span lang="en"&gt;Keep it simple&lt;/span&gt;.&lt;/p&gt;</code></pre>
+          <p>Així el lector de pantalla canvia la pronunciació en aquell fragment (WCAG 3.1.2).</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir CSS per a la direcció del text</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;div style="direction: rtl"&gt;مرحبا&lt;/div&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;div lang="ar" dir="rtl"&gt;مرحبا&lt;/div&gt;</code></pre>
+          <p>La direcció és part del contingut: fes servir l'atribut <code>dir</code>.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Indica sempre l'idioma: <code>&lt;html lang="ca"&gt;</code>. Ajuda lectors de pantalla, traductors, CSS i cercadors.</li>
+          <li>Marca amb <code>lang</code> els fragments en una altra llengua (WCAG 3.1.1 i 3.1.2).</li>
+          <li>Els codis segueixen BCP 47: <code>ca</code>, <code>es</code>, <code>en-GB</code>, <code>pt-BR</code>, <code>zh-Hans</code>.</li>
+          <li><code>hreflang</code> indica la llengua de la pàgina enllaçada; als selectors d'idioma, posa també <code>lang</code>.</li>
+          <li><code>dir</code> (<code>ltr</code>, <code>rtl</code>, <code>auto</code>) i <code>&lt;bdi&gt;</code> controlen la direcció; <code>translate="no"</code> evita la traducció automàtica.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "html[lang=\"ca\"]", "missatge": "L’element html amb lang=\"ca\""},
+          {"selector": "head > meta[charset]", "missatge": "Un meta charset al head"},
+          {"selector": "head > title", "noBuit": true, "missatge": "Un title"},
+          {"selector": "nav a[hreflang][lang]", "minim": 3, "missatge": "Un nav amb 3 enllaços amb hreflang i lang"},
+          {"selector": "nav a[hreflang=\"es\"][lang=\"es\"]", "missatge": "L’enllaç Español amb hreflang=\"es\" i lang=\"es\""},
+          {"selector": "nav a[hreflang=\"en\"][lang=\"en\"]", "missatge": "L’enllaç English amb hreflang=\"en\" i lang=\"en\""},
+          {"selector": "nav a[hreflang=\"ca\"][aria-current=\"page\"]", "missatge": "L’enllaç del català amb aria-current=\"page\""},
+          {"selector": "p [lang=\"en\"]", "noBuit": true, "missatge": "El lema en anglès marcat amb lang=\"en\" dins del paràgraf"},
+          {"selector": "span[translate=\"no\"]", "noBuit": true, "missatge": "Un span amb translate=\"no\" per a Erasmus+"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">La web del viatge d'intercanvi</h3>
+        <p><strong>Enunciat:</strong> fes la pàgina d'un viatge d'intercanvi amb un institut de Dublín.
+<ol>
+  <li>Document complet amb <code>&lt;html lang="ca"&gt;</code>, <code>&lt;meta charset="utf-8"&gt;</code> i <code>&lt;title&gt;</code>.</li>
+  <li>Un <code>&lt;nav&gt;</code> amb un selector d'idioma de 3 enllaços (Català, Español, English), cadascun amb <code>hreflang</code> i <code>lang</code> del seu idioma. L'enllaç del català ha de tenir <code>aria-current="page"</code>.</li>
+  <li>Un paràgraf en català que inclogui el lema de l'institut de Dublín, «Learning together», marcat com a anglès.</li>
+  <li>El nom del programa, «Erasmus+», dins d'un <code>&lt;span&gt;</code> amb <code>translate="no"</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;!DOCTYPE html&gt;
+</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Mira el selector d'idioma de l'explicació: és gairebé igual.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Per al lema: <code>&lt;span lang="en"&gt;Learning together&lt;/span&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>&lt;span translate="no"&gt;Erasmus+&lt;/span&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Intercanvi amb Dublín&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;nav aria-label="Idioma"&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="/ca/" hreflang="ca" lang="ca" aria-current="page"&gt;Català&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="/es/" hreflang="es" lang="es"&gt;Español&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="/en/" hreflang="en" lang="en"&gt;English&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+  &lt;h1&gt;Viatge d'intercanvi a Dublín&lt;/h1&gt;
+  &lt;p&gt;Aquest curs participem en el programa &lt;span translate="no"&gt;Erasmus+&lt;/span&gt; amb un institut de Dublín, que té com a lema &lt;span lang="en"&gt;Learning together&lt;/span&gt;.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>lang="ca"</code> a l'<code>&lt;html&gt;</code> diu que la pàgina és en català, i el <code>&lt;span lang="en"&gt;</code> fa que el lema es llegeixi en anglès. Cada enllaç del selector té <code>hreflang</code> (la llengua de la pàgina enllaçada) i <code>lang</code> (la llengua del text de l'enllaç), i <code>aria-current</code> marca la versió actual. <code>translate="no"</code> evita que es tradueixi el nom del programa.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin és el codi correcte per a una pàgina en català?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>lang="cat"</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>lang="ca"</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>lang="català"</code></label>
+          <p class="explicacio">Els codis segueixen BCP 47: <code>ca</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Una pàgina en català cita una frase en anglès. Què fas?</legend>
+          <label><input type="radio" name="q2" value="a"> Res</label>
+          <label><input type="radio" name="q2" value="b"> Envolto la frase amb un element amb <code>lang="en"</code></label>
+          <label><input type="radio" name="q2" value="c"> Canvio el <code>lang</code> de l'<code>&lt;html&gt;</code> a <code>en</code></label>
+          <p class="explicacio">Ho demana el criteri WCAG 3.1.2.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Què indica <code>hreflang="es"</code> en un enllaç?</legend>
+          <label><input type="radio" name="q3" value="a"> Que la pàgina enllaçada és en castellà</label>
+          <label><input type="radio" name="q3" value="b"> Que el text de l'enllaç és en castellà</label>
+          <label><input type="radio" name="q3" value="c"> Que l'enllaç s'obre a Espanya</label>
+          <p class="explicacio">Per a la llengua del text de l'enllaç, es fa servir <code>lang</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quin valor de <code>dir</code> fas servir per a l'àrab?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>dir="ltr"</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>dir="rtl"</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>dir="right"</code></label>
+          <p class="explicacio">De dreta a esquerra (<em>right to left</em>).</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. Per a què serveix <code>translate="no"</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> Perquè els traductors automàtics no tradueixin aquell element</label>
+          <label><input type="radio" name="q5" value="b"> Per amagar l'element</label>
+          <label><input type="radio" name="q5" value="c"> Perquè l'element no es pugui copiar</label>
+          <p class="explicacio">Útil per a noms de marques o codi.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/lang">L'atribut lang</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/dir">L'atribut dir</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/translate">L'atribut translate</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

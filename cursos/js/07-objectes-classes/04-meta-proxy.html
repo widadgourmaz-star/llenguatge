@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meta i Proxy · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Metaprogramació: codi que canvia com es comporten els objectes. Symbol i els símbols predefinits, el protocol d&#x27;iteració amb Symbol.iterator, Proxy per interceptar lectures i assignacions, i Reflect.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-07-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Meta i Proxy</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="60"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Crear símbols i conèixer els símbols predefinits més útils.</li>
+          <li>Fer que un objecte o una classe es pugui recórrer amb <code>for...of</code> i <code>...</code> (protocol d'iteració).</li>
+          <li>Interceptar operacions sobre un objecte amb un <code>Proxy</code> per validar o registrar canvis.</li>
+          <li>Fer servir <code>Reflect</code> per fer l'operació original dins d'un <code>Proxy</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="meta">Què és la metaprogramació</h2>
+      <p>Normalment el codi treballa amb dades: llegeix propietats, crida funcions... La <strong>metaprogramació</strong> és escriure codi que canvia <strong>com funcionen</strong> aquestes operacions: què passa quan es llegeix una propietat, quan es recorre un objecte o quan es converteix en text. JavaScript ho permet amb tres eines: els <strong>símbols</strong> predefinits, <strong><code>Proxy</code></strong> i <strong><code>Reflect</code></strong>.</p>
+      <p>No ho faràs servir cada dia, però ho trobaràs dins de biblioteques i frameworks (Vue, per exemple, fa servir <code>Proxy</code> per saber quan canvien les dades i actualitzar la pàgina).</p>
+      <h2 id="symbol">Symbol</h2>
+      <p>Un <strong><code>Symbol</code></strong> és un tipus primitiu que crea un valor <strong>únic</strong>. La descripció només serveix per identificar-lo quan el mostres:</p>
+      <pre><code>const a = Symbol("id");
+const b = Symbol("id");
+a === b;          // false: cada Symbol és únic
+a.description;    // "id"</code></pre>
+      <p>Com vas veure a objectes avançats, els símbols serveixen de claus que no xoquen amb cap altra i que no surten a <code>Object.keys</code>, <code>for...in</code> ni <code>JSON.stringify</code>.</p>
+      <p><code>Symbol.for("clau")</code> és diferent: busca en un registre global i torna sempre el mateix símbol per a la mateixa clau (<code>Symbol.for("a") === Symbol.for("a")</code> és <code>true</code>).</p>
+      <h2 id="predefinits">Símbols predefinits</h2>
+      <p>JavaScript fa servir uns quants símbols per saber com s'ha de comportar un objecte en certes situacions. Si els defineixes, canvies aquest comportament:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Símbol</th><th>Quan es fa servir</th></tr></thead>
+  <tbody>
+    <tr><td><code>Symbol.iterator</code></td><td>En recórrer l'objecte amb <code>for...of</code>, <code>...</code>, <code>Array.from</code>...</td></tr>
+    <tr><td><code>Symbol.asyncIterator</code></td><td>En recórrer-lo amb <code>for await...of</code></td></tr>
+    <tr><td><code>Symbol.toPrimitive</code></td><td>En convertir-lo en número o en text</td></tr>
+    <tr><td><code>Symbol.toStringTag</code></td><td>El nom que surt a <code>Object.prototype.toString</code> (<code>[object Nom]</code>)</td></tr>
+    <tr><td><code>Symbol.hasInstance</code></td><td>El resultat d'<code>instanceof</code></td></tr>
+  </tbody>
+</table>
+</div>
+      <h2 id="iteracio">El protocol d'iteració</h2>
+      <p><code>for...of</code> i <code>...</code> funcionen amb arrays, textos, Maps i Sets perquè tots tenen un mètode amb la clau <strong><code>Symbol.iterator</code></strong>. Aquest mètode torna un <strong>iterador</strong>: un objecte amb un mètode <code>next()</code> que, cada vegada que es crida, torna <code>{ value, done }</code>. És exactament el que fan els generadors (lliçó de funcions avançades).</p>
+      <p>La manera més fàcil de fer que un objecte teu sigui <strong>iterable</strong> és definir <code>[Symbol.iterator]</code> com un generador (<code>*</code>):</p>
+      <pre><code>class Rang {
+  constructor(inici, fi) {
+    this.inici = inici;
+    this.fi = fi;
+  }
+
+  *[Symbol.iterator]() {
+    for (let i = this.inici; i &lt;= this.fi; i++) {
+      yield i;
+    }
+  }
+}
+
+const r = new Rang(1, 5);
+for (const n of r) {
+  console.log(n);           // 1, 2, 3, 4, 5
+}
+[...r];                     // [1, 2, 3, 4, 5]
+Math.max(...new Rang(3, 7)); // 7</code></pre>
+      <p>Els claudàtors de <code>[Symbol.iterator]</code> indiquen que el nom del mètode és el valor d'aquell símbol (un nom calculat).</p>
+      <p>Des d'ES2025, els <strong>iteradors</strong> (els objectes que tornen <code>values()</code>, <code>entries()</code>, els generadors...) també tenen mètodes semblants als dels arrays: <code>map</code>, <code>filter</code>, <code>take</code>, <code>drop</code>, <code>toArray</code>... Treballen element a element, sense crear arrays intermedis, i funcionen a tots els navegadors actuals des del 2025:</p>
+      <pre><code>[1, 2, 3, 4].values().map((n) =&gt; n * 10).toArray();   // [10, 20, 30, 40]</code></pre>
+      <h2 id="proxy">Proxy</h2>
+      <p>Un <strong><code>Proxy</code></strong> embolcalla un objecte (l'<strong>objectiu</strong>) i deixa <strong>interceptar</strong> les operacions que s'hi fan. Es crea amb l'objectiu i un <strong>gestor</strong> (<em>handler</em>): un objecte amb funcions anomenades <strong>trampes</strong> (<em>traps</em>):</p>
+      <pre><code>const alumne = { nom: "Pau", nota: 7 };
+
+const vigilat = new Proxy(alumne, {
+  get(objectiu, clau) {
+    console.log("Llegint " + clau);
+    return objectiu[clau];
+  }
+});
+
+vigilat.nom;   // mostra "Llegint nom" i torna "Pau"</code></pre>
+      <p>Qui fa servir <code>vigilat</code> no nota la diferència, però cada lectura passa per la trampa <code>get</code>. Les trampes més habituals:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Trampa</th><th>Intercepta</th></tr></thead>
+  <tbody>
+    <tr><td><code>get(objectiu, clau, receptor)</code></td><td>Llegir una propietat</td></tr>
+    <tr><td><code>set(objectiu, clau, valor, receptor)</code></td><td>Assignar una propietat. Ha de tornar <code>true</code> si s'accepta</td></tr>
+    <tr><td><code>has(objectiu, clau)</code></td><td>L'operador <code>in</code></td></tr>
+    <tr><td><code>deleteProperty(objectiu, clau)</code></td><td><code>delete</code></td></tr>
+    <tr><td><code>ownKeys(objectiu)</code></td><td><code>Object.keys</code>, <code>for...in</code>...</td></tr>
+    <tr><td><code>apply</code> / <code>construct</code></td><td>Cridar una funció / fer <code>new</code></td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Les operacions que no tenen trampa passen directament a l'objectiu.</p>
+      <h2 id="validacio">Exemple: validar</h2>
+      <p>El cas d'ús més clar és <strong>validar</strong> les assignacions:</p>
+      <pre><code>const alumne = new Proxy({ nom: "Pau", nota: 7 }, {
+  set(objectiu, clau, valor) {
+    if (clau === "nota" &amp;&amp; (typeof valor !== "number" || valor &lt; 0 || valor &gt; 10)) {
+      console.warn("Nota no vàlida:", valor);
+      return false;           // rebutjada
+    }
+    objectiu[clau] = valor;
+    return true;              // acceptada
+  }
+});
+
+alumne.nota = 9;    // d'acord
+alumne.nota = 15;   // avís a la consola, i la nota continua sent 9</code></pre>
+      <p>Si la trampa <code>set</code> torna <code>false</code>, l'assignació no es fa. En mode estricte (mòduls, classes), a més, es llança un <code>TypeError</code>; fora del mode estricte, s'ignora en silenci.</p>
+      <p>Un altre exemple: valors per defecte en lloc d'<code>undefined</code>:</p>
+      <pre><code>const traduccions = new Proxy({ hola: "hello" }, {
+  get(objectiu, clau) {
+    return clau in objectiu ? objectiu[clau] : "[" + clau + "?]";
+  }
+});
+traduccions.adeu;   // "[adeu?]"</code></pre>
+      <h2 id="reflect">Reflect</h2>
+      <p><strong><code>Reflect</code></strong> és un objecte amb mètodes estàtics que fan les operacions bàsiques dels objectes, amb el mateix nom i els mateixos paràmetres que les trampes de <code>Proxy</code>: <code>Reflect.get</code>, <code>Reflect.set</code>, <code>Reflect.has</code>, <code>Reflect.deleteProperty</code>, <code>Reflect.ownKeys</code>...</p>
+      <p>Dins d'una trampa, és la manera correcta de fer "l'operació normal":</p>
+      <pre><code>const registrat = new Proxy(alumne, {
+  set(objectiu, clau, valor, receptor) {
+    console.log(clau + " = " + valor);
+    return Reflect.set(objectiu, clau, valor, receptor);   // torna true o false
+  }
+});</code></pre>
+      <p>Fora dels Proxy també és útil: <code>Reflect.ownKeys(obj)</code> torna totes les claus pròpies, també les que són Symbol.</p>
+      <h2 id="cost">Quan no fer-ho servir</h2>
+      <p>Un Proxy fa cada operació més lenta i el codi més difícil de seguir, perquè una assignació normal pot amagar lògica. Per validar una o dues propietats, un setter o un camp privat de classe són més clars. El Proxy té sentit quan has d'aplicar la mateixa regla a <strong>totes</strong> les propietats o a objectes que no controles.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia els límits del rang, o fes que vagi de 2 en 2.</p>
+      <div class="editor" data-titol="Prova-ho: un objecte iterable" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  class Rang {
+    constructor(inici, fi) {
+      this.inici = inici;
+      this.fi = fi;
+    }
+
+    *[Symbol.iterator]() {
+      for (let i = this.inici; i &lt;= this.fi; i++) {
+        yield i;
+      }
+    }
+  }
+
+  for (const n of new Rang(1, 3)) {
+    console.log("Volta", n);
+  }
+  console.log([...new Rang(5, 10)]);
+  console.log("Màxim:", Math.max(...new Rang(3, 7)));
+  console.log([1, 2, 3, 4].values().map((n) =&gt; n * 10).toArray());
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Prova d'assignar altres notes i propietats.</p>
+      <div class="editor" data-titol="Prova-ho: un Proxy que valida" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const alumne = new Proxy({ nom: "Pau", nota: 7 }, {
+    set(objectiu, clau, valor, receptor) {
+      if (clau === "nota" &amp;&amp; (typeof valor !== "number" || valor &lt; 0 || valor &gt; 10)) {
+        console.warn("Nota no vàlida:", valor);
+        return false;
+      }
+      console.log(clau + " = " + valor);
+      return Reflect.set(objectiu, clau, valor, receptor);
+    },
+    get(objectiu, clau, receptor) {
+      return clau in objectiu ? Reflect.get(objectiu, clau, receptor) : "(no hi ha " + String(clau) + ")";
+    }
+  });
+
+  alumne.nota = 9;
+  alumne.nota = 15;
+  alumne.nota = "deu";
+  console.log("Nota:", alumne.nota);
+  console.log("Email:", alumne.email);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Els símbols no surten a <code>Object.keys</code> ni a JSON.</p>
+      <div class="editor" data-titol="Prova-ho: símbols" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const id = Symbol("id");
+  const alumne = { nom: "Laia", [id]: 1234 };
+
+  console.log(alumne[id], Object.keys(alumne), JSON.stringify(alumne));
+  console.log(Reflect.ownKeys(alumne));
+  console.log(Symbol("a") === Symbol("a"), Symbol.for("a") === Symbol.for("a"));
+
+  class Termometre {
+    get [Symbol.toStringTag]() {
+      return "Termometre";
+    }
+  }
+  console.log(Object.prototype.toString.call(new Termometre()));
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar el return true de set</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>set(objectiu, clau, valor) {
+  objectiu[clau] = valor;
+}   // torna undefined: en mode estricte, TypeError</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>set(objectiu, clau, valor) {
+  objectiu[clau] = valor;
+  return true;
+}</code></pre>
+          <p>La trampa <code>set</code> ha de dir si s'ha acceptat l'assignació.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Modificar l'objecte original en lloc del Proxy</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const dades = { nota: 5 };
+const p = new Proxy(dades, gestor);
+dades.nota = 50;   // no passa per la validació</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>p.nota = 50;   // passa per la trampa set</code></pre>
+          <p>Només les operacions fetes a través del Proxy s'intercepten.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Symbol.iterator sense asterisc</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>[Symbol.iterator]() {
+  yield 1;   // SyntaxError
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>*[Symbol.iterator]() {
+  yield 1;
+}</code></pre>
+          <p>Per fer servir <code>yield</code>, el mètode ha de ser generador.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Cada <code>Symbol()</code> és únic; <code>Symbol.for(clau)</code> és compartit.</li>
+          <li>Els símbols predefinits (<code>Symbol.iterator</code>, <code>Symbol.toPrimitive</code>...) canvien el comportament dels objectes.</li>
+          <li>Un objecte amb <code>*[Symbol.iterator]() { yield ... }</code> es pot recórrer amb <code>for...of</code> i <code>...</code>.</li>
+          <li><code>new Proxy(objectiu, gestor)</code> intercepta operacions amb trampes com <code>get</code>, <code>set</code>, <code>has</code> o <code>deleteProperty</code>.</li>
+          <li>La trampa <code>set</code> torna <code>true</code> per acceptar i <code>false</code> per rebutjar.</li>
+          <li><code>Reflect</code> fa l'operació normal; és el complement natural de les trampes.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "alumne.nom === &#39;Pau Soler&#39; &amp;&amp; alumne.nota === 5", "missatge": "alumne comença amb nom «Pau Soler» i nota 5"},
+          {"js": "alumne.nota = 8.5; alumne.nom = &#39;Pau Soler Puig&#39;; alumne.nota === 8.5 &amp;&amp; alumne.nom === &#39;Pau Soler Puig&#39; &amp;&amp; rebutjats.length === 0", "missatge": "Les assignacions vàlides es guarden"},
+          {"js": "alumne.nota = 11; alumne.nota === 8.5 &amp;&amp; rebutjats.at(-1) === &#39;nota&#39;", "missatge": "nota = 11 es rebutja i s&#39;apunta a rebutjats"},
+          {"js": "alumne.nota = &#39;7&#39;; alumne.nota === 8.5 &amp;&amp; rebutjats.at(-1) === &#39;nota&#39; &amp;&amp; rebutjats.length === 2", "missatge": "Una nota en text es rebutja"},
+          {"js": "alumne.nota = 0; alumne.nota === 0 &amp;&amp; rebutjats.length === 2", "missatge": "La nota 0 s&#39;accepta"},
+          {"js": "alumne.nom = &#39;   &#39;; alumne.nom === &#39;Pau Soler Puig&#39; &amp;&amp; rebutjats.at(-1) === &#39;nom&#39;", "missatge": "Un nom buit es rebutja"},
+          {"js": "alumne.email = &#39;pau@exemple.cat&#39;; alumne.email === undefined &amp;&amp; rebutjats.at(-1) === &#39;email&#39;", "missatge": "Les propietats que no són nom ni nota es rebutgen"},
+          {"js": "typeof Rang === &#39;function&#39; &amp;&amp; [...new Rang(1, 5)].join(&#39;,&#39;) === &#39;1,2,3,4,5&#39;", "missatge": "[...new Rang(1, 5)] dona [1, 2, 3, 4, 5]"},
+          {"js": "[...new Rang(0, 10, 5)].join(&#39;,&#39;) === &#39;0,5,10&#39; &amp;&amp; [...new Rang(1, 10, 4)].join(&#39;,&#39;) === &#39;1,5,9&#39;", "missatge": "Amb pas: [0, 5, 10] i [1, 5, 9]"},
+          {"js": "(function(){ let s = 0; for (const n of new Rang(1, 4)) s += n; return s === 10 &amp;&amp; [...new Rang(5, 1)].length === 0; })()", "missatge": "Funciona amb for...of i un rang buit no dona res"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">Una fitxa vigilada i un rang</h3>
+        <p><strong>1. Proxy.</strong> Crea <code>alumne</code> com un <code>Proxy</code> de l'objecte <code>{ nom: "Pau Soler", nota: 5 }</code> amb una trampa <code>set</code> que:</p>
+      <ul>
+        <li>Només accepti les propietats <code>nom</code> i <code>nota</code>.</li>
+        <li>Accepti <code>nom</code> només si és un text que no estigui buit (després de <code>trim()</code>).</li>
+        <li>Accepti <code>nota</code> només si és un número entre 0 i 10 (inclosos).</li>
+        <li>Quan rebutgi una assignació, afegeixi el nom de la propietat a l'array <code>rebutjats</code> i torni <code>false</code>. Quan l'accepti, la guardi i torni <code>true</code>.</li>
+      </ul>
+      <p><strong>2. Iterable.</strong> Crea una classe <code>Rang(inici, fi, pas)</code> (amb <code>pas</code> per defecte <code>1</code>) que es pugui recórrer amb <code>for...of</code> i <code>...</code>: <code>[...new Rang(0, 10, 5)]</code> dona <code>[0, 5, 10]</code>.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  const rebutjats = [];
+
+  const alumne = new Proxy({ nom: "Pau Soler", nota: 5 }, {
+    // trampa set aquí
+
+  });
+
+  class Rang {
+
+  }
+
+  // console.log([...new Rang(0, 10, 5)]);
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>La trampa: <code>set(objectiu, clau, valor) { let valid = false; ... }</code>. Decideix <code>valid</code> segons la clau.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Per a <code>nom</code>: <code>typeof valor === "string" &amp;&amp; valor.trim() !== ""</code>. Per a <code>nota</code>: <code>typeof valor === "number" &amp;&amp; valor &gt;= 0 &amp;&amp; valor &lt;= 10</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Si no és vàlid: <code>rebutjats.push(clau); return false;</code>. Si ho és: <code>objectiu[clau] = valor; return true;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 4</summary>
+          <div><p>Rang: <code>constructor(inici, fi, pas = 1)</code> i <code>*[Symbol.iterator]() { for (let i = this.inici; i &lt;= this.fi; i += this.pas) yield i; }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  const rebutjats = [];
+
+  const alumne = new Proxy({ nom: "Pau Soler", nota: 5 }, {
+    set(objectiu, clau, valor) {
+      let valid = false;
+      if (clau === "nom") {
+        valid = typeof valor === "string" &amp;&amp; valor.trim() !== "";
+      } else if (clau === "nota") {
+        valid = typeof valor === "number" &amp;&amp; valor &gt;= 0 &amp;&amp; valor &lt;= 10;
+      }
+
+      if (!valid) {
+        rebutjats.push(clau);
+        return false;
+      }
+      objectiu[clau] = valor;
+      return true;
+    }
+  });
+
+  class Rang {
+    constructor(inici, fi, pas = 1) {
+      this.inici = inici;
+      this.fi = fi;
+      this.pas = pas;
+    }
+
+    *[Symbol.iterator]() {
+      for (let i = this.inici; i &lt;= this.fi; i += this.pas) {
+        yield i;
+      }
+    }
+  }
+
+  console.log([...new Rang(0, 10, 5)]);
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Cada assignació a <code>alumne</code> passa per la trampa <code>set</code>, que decideix si és vàlida abans de tocar l'objecte original. Tornar <code>false</code> fa que l'assignació no es faci (en aquest script, que no és en mode estricte, sense error). La classe <code>Rang</code> és iterable perquè té un mètode generador amb la clau <code>Symbol.iterator</code>: <code>for...of</code> i <code>...</code> el criden i van demanant valors fins que el bucle s'acaba.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què val <code>Symbol("x") === Symbol("x")</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> true</label>
+          <label><input type="radio" name="q1" value="b"> false</label>
+          <label><input type="radio" name="q1" value="c"> Error</label>
+          <label><input type="radio" name="q1" value="d"> undefined</label>
+          <p class="explicacio">Cada Symbol és únic.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què ha de tenir un objecte per poder-lo recórrer amb <code>for...of</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Una propietat length</label>
+          <label><input type="radio" name="q2" value="b"> Un mètode amb la clau Symbol.iterator</label>
+          <label><input type="radio" name="q2" value="c"> Ser un array</label>
+          <label><input type="radio" name="q2" value="d"> Un mètode forEach</label>
+          <p class="explicacio">És el protocol d'iteració.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quina trampa d'un Proxy intercepta <code>obj.x = 5</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> get</label>
+          <label><input type="radio" name="q3" value="b"> set</label>
+          <label><input type="radio" name="q3" value="c"> has</label>
+          <label><input type="radio" name="q3" value="d"> apply</label>
+          <p class="explicacio">get intercepta les lectures.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què ha de tornar la trampa <code>set</code> per acceptar l'assignació?</legend>
+          <label><input type="radio" name="q4" value="a"> El valor</label>
+          <label><input type="radio" name="q4" value="b"> true</label>
+          <label><input type="radio" name="q4" value="c"> undefined</label>
+          <label><input type="radio" name="q4" value="d"> L'objectiu</label>
+          <p class="explicacio">false la rebutja.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Per a què serveix <code>Reflect.set</code> dins d'una trampa?</legend>
+          <label><input type="radio" name="q5" value="a"> Per crear un Proxy nou</label>
+          <label><input type="radio" name="q5" value="b"> Per fer l'assignació normal</label>
+          <label><input type="radio" name="q5" value="c"> Per esborrar la propietat</label>
+          <label><input type="radio" name="q5" value="d"> Per congelar l'objecte</label>
+          <p class="explicacio">Reflect té un mètode per a cada trampa.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Meta_programming">MDN: Metaprogramació (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy">MDN: Proxy</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Reflect">MDN: Reflect</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol">MDN: Symbol</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols">MDN: Protocols d'iteració</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

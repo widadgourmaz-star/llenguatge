@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alineació i centrat · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Totes les maneres de centrar (i alinear) en CSS, ordenades per cas: text, blocs, imatges, i el famós centrat vertical, amb els mètodes moderns de Grid i Flexbox.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-06-08">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Alineació i centrat</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Quin mètode fer servir per centrar cada tipus d'element.</li>
+          <li>Com centrar un bloc en horitzontal amb <code>margin: auto</code>.</li>
+          <li>Com centrar alguna cosa en vertical i en horitzontal alhora.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="text">Centrar text i elements en línia</h2>
+      <p><code>text-align: center</code> centra el <strong>contingut en línia</strong> d'un bloc: el text, les imatges en línia, els enllaços, els elements <code>inline-block</code>. Es posa al <strong>pare</strong>, no a l'element que vols centrar.</p>
+      <pre><code>.portada {
+  text-align: center;   /* centra el text i els botons inline-block de dins */
+}</code></pre>
+      <h2 id="bloc">Centrar un bloc en horitzontal</h2>
+      <p>Un bloc ocupa tota l'amplada, així que no hi ha res a centrar. Si li limites l'amplada, <code>margin-left: auto</code> i <code>margin-right: auto</code> reparteixen l'espai sobrant a parts iguals:</p>
+      <pre><code>.contingut {
+  max-width: 40rem;
+  margin: 0 auto;       /* 0 a dalt i a baix, auto als costats */
+}</code></pre>
+      <ul>
+  <li>Sense <code>width</code> o <code>max-width</code>, no hi ha espai sobrant i no es veu cap canvi.</li>
+  <li><code>margin-inline: auto</code> és l'equivalent lògic.</li>
+</ul>
+      <p><strong>Una imatge</strong> és en línia: per centrar-la amb marges, primer fes-la de bloc.</p>
+      <pre><code>.logo {
+  display: block;
+  margin: 0 auto;
+}</code></pre>
+      <h2 id="costats">Alinear a l'esquerra o a la dreta</h2>
+      <ul>
+  <li>Un bloc a la dreta: <code>margin-left: auto</code> (tot l'espai sobrant a l'esquerra).</li>
+  <li>Un element enganxat a un costat del seu pare: <code>position: absolute</code> amb <code>right: 0</code> (lliçó de desplaçaments).</li>
+  <li>Text a la dreta: <code>text-align: right</code> (o <code>end</code>, que s'adapta a la direcció del text).</li>
+</ul>
+      <h2 id="vertical">Centrar en vertical (i en horitzontal)</h2>
+      <p>Durant anys va ser difícil. Ara hi ha maneres senzilles:</p>
+      <p><strong>Amb Grid</strong> (la més curta):</p>
+      <pre><code>.portada {
+  display: grid;
+  place-items: center;  /* centra els fills en les dues direccions */
+  min-height: 300px;
+}</code></pre>
+      <p><strong>Amb Flexbox</strong>:</p>
+      <pre><code>.portada {
+  display: flex;
+  justify-content: center;  /* horitzontal */
+  align-items: center;      /* vertical */
+  min-height: 300px;
+}</code></pre>
+      <p><strong>En un bloc normal</strong>, sense Grid ni Flexbox, <code>align-content: center</code> centra el contingut en vertical (funciona als navegadors actuals des del 2024).</p>
+      <p>Altres trucs que trobaràs en codi existent:</p>
+      <ul>
+  <li><strong>Padding igual a dalt i a baix</strong>: el contingut queda centrat perquè la caixa no té alçada fixa.</li>
+  <li><strong><code>line-height</code> igual a l'alçada</strong>: centra una <strong>sola línia</strong> de text (si en té dues, es trenca).</li>
+  <li><strong><code>position: absolute</code> amb <code>top: 50%</code>, <code>left: 50%</code> i <code>transform: translate(-50%, -50%)</code></strong> (lliçó de desplaçaments).</li>
+</ul>
+      <div class="caixa caixa-nota"><p class="caixa-titol">Quin faig servir?</p><p>Text → <code>text-align: center</code>. Un bloc amb amplada → <code>margin: 0 auto</code>. Centrar en vertical o les dues coses → <code>display: grid</code> + <code>place-items: center</code>, o Flexbox. Flexbox i Grid tenen un mòdul sencer cadascun.</p></div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Treu <code>max-width</code> de <code>.targeta</code>: el <code>margin: auto</code> deixa de notar-se. Canvia el <code>display: grid</code> de <code>.portada</code> per Flexbox.</p>
+      <div class="editor" data-titol="Prova-ho: maneres de centrar">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    margin: 0;
+  }
+  .portada {
+    display: grid;
+    place-items: center;
+    min-height: 180px;
+    background: #0f766e;
+    color: white;
+  }
+  .targeta {
+    max-width: 18rem;
+    margin: 16px auto;
+    padding: 12px;
+    border: 1px solid #94a3b8;
+    text-align: center;
+  }
+  .logo {
+    display: block;
+    width: 64px;
+    margin: 0 auto;
+  }
+&lt;/style&gt;
+
+&lt;section class="portada"&gt;
+  &lt;h1&gt;Centrat en les dues direccions&lt;/h1&gt;
+&lt;/section&gt;
+
+&lt;div class="targeta"&gt;
+  &lt;img class="logo" src="exemple/logo.svg" alt="Logotip"&gt;
+  &lt;p&gt;Bloc centrat amb margin: auto i text centrat amb text-align.&lt;/p&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>margin: auto sense amplada</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.contingut { margin: 0 auto; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.contingut { max-width: 40rem; margin: 0 auto; }</code></pre>
+          <p>Un bloc sense amplada limitada ja ocupa tota l'amplada.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>text-align per centrar un bloc</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.caixa { text-align: center; }  /* la caixa no es mou */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.caixa { max-width: 20rem; margin: 0 auto; }</code></pre>
+          <p><code>text-align</code> centra el contingut en línia de dins, no la caixa.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>margin: auto en una imatge en línia</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>img { margin: 0 auto; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>img { display: block; margin: 0 auto; }</code></pre>
+          <p>Els marges automàtics horitzontals no centren elements en línia.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>line-height per a diverses línies</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.boto { height: 40px; line-height: 40px; }  /* el text fa dues línies */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.boto { display: grid; place-items: center; min-height: 40px; }</code></pre>
+          <p>El truc de <code>line-height</code> només funciona amb una sola línia.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Text i elements en línia: <code>text-align: center</code> al pare.</li>
+          <li>Un bloc: amplada (<code>max-width</code>) + <code>margin: 0 auto</code>. Una imatge: abans, <code>display: block</code>.</li>
+          <li>Vertical i horitzontal: <code>display: grid; place-items: center</code> o Flexbox amb <code>justify-content</code> i <code>align-items</code>.</li>
+          <li>Altres: padding simètric, <code>line-height</code> (una línia), <code>absolute</code> + <code>translate</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".portada", "propietat": "display", "valor": "grid", "missatge": ".portada amb display: grid"},
+          {"css": ".portada", "propietat": "align-items", "valor": "center", "missatge": ".portada amb place-items: center"},
+          {"css": ".portada", "propietat": "justify-items", "valor": "center", "missatge": ".portada amb place-items: center (també en horitzontal)"},
+          {"css": ".portada", "propietat": ["min-height", "height"], "valor": "200px", "missatge": ".portada amb min-height: 200px"},
+          {"css": ".info", "propietat": ["max-width", "width"], "valor": "30rem", "missatge": ".info amb max-width: 30rem"},
+          {"css": ".info", "propietat": ["margin-left", "margin-inline-start"], "valor": "auto", "missatge": ".info amb margin: 0 auto"},
+          {"css": ".info", "propietat": ["margin-right", "margin-inline-end"], "valor": "auto", "missatge": ".info amb margin-right automàtic"},
+          {"css": ".info h2", "propietat": "text-align", "valor": "center", "missatge": ".info h2 amb text-align: center"},
+          {"css": ".mapa", "propietat": "display", "valor": "block", "missatge": ".mapa amb display: block"},
+          {"css": ".mapa", "propietat": ["margin-left", "margin-inline-start"], "valor": "auto", "missatge": ".mapa amb margin: 0 auto"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La pàgina d'inici de la jornada de portes obertes</h3>
+        <p><strong>Enunciat:</strong> centra-ho tot:
+<ol>
+  <li><code>.portada</code>: <code>display: grid</code>, <code>place-items: center</code> i <code>min-height: 200px</code> (el títol, al mig en les dues direccions).</li>
+  <li><code>.info</code>: <code>max-width: 30rem</code> i <code>margin: 0 auto</code> (el bloc, centrat a la pàgina).</li>
+  <li><code>.info h2</code>: <code>text-align: center</code>.</li>
+  <li><code>.mapa</code>: <code>display: block</code> i <code>margin: 0 auto</code> (la imatge, centrada).</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .portada {
+    background: #4338ca;
+    color: white;
+  }
+  .mapa {
+    width: 200px;
+  }
+&lt;/style&gt;
+
+&lt;section class="portada"&gt;
+  &lt;h1&gt;Jornada de portes obertes&lt;/h1&gt;
+&lt;/section&gt;
+
+&lt;div class="info"&gt;
+  &lt;h2&gt;Dissabte 14 de març, de 10 a 13 h&lt;/h2&gt;
+  &lt;img class="mapa" src="exemple/planta.svg" alt="Plànol de la planta baixa: aula 1, aula 2 i biblioteca"&gt;
+  &lt;p&gt;Vine a conèixer els cicles formatius d'informàtica. Hi haurà tallers de programació i xarxes.&lt;/p&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>place-items: center</code> és la drecera de <code>align-items</code> i <code>justify-items</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>margin: 0 auto</code> només centra si el bloc té una amplada limitada.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Una imatge és en línia: abans de centrar-la amb marges, fes-la de bloc.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .portada {
+    display: grid;
+    place-items: center;
+    min-height: 200px;
+    background: #4338ca;
+    color: white;
+  }
+  .info {
+    max-width: 30rem;
+    margin: 0 auto;
+  }
+  .info h2 {
+    text-align: center;
+  }
+  .mapa {
+    display: block;
+    width: 200px;
+    margin: 0 auto;
+  }
+&lt;/style&gt;
+
+&lt;section class="portada"&gt;
+  &lt;h1&gt;Jornada de portes obertes&lt;/h1&gt;
+&lt;/section&gt;
+
+&lt;div class="info"&gt;
+  &lt;h2&gt;Dissabte 14 de març, de 10 a 13 h&lt;/h2&gt;
+  &lt;img class="mapa" src="exemple/planta.svg" alt="Plànol de la planta baixa: aula 1, aula 2 i biblioteca"&gt;
+  &lt;p&gt;Vine a conèixer els cicles formatius d'informàtica. Hi haurà tallers de programació i xarxes.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Cada cas fa servir l'eina adequada: Grid centra el títol en les dues direccions dins de la portada; el bloc d'informació té una amplada màxima i els marges automàtics el posen al mig; <code>text-align</code> centra el text del títol; i la imatge, ara de bloc, es centra amb marges.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Per centrar un <code>&lt;div&gt;</code> de 400px d'ample dins de la pàgina, què fas servir?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>text-align: center</code> al div</label>
+          <label><input type="radio" name="q1" value="b"> <code>margin: 0 auto</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>vertical-align: middle</code></label>
+          <p class="explicacio">Els marges automàtics reparteixen l'espai sobrant.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. On es posa <code>text-align: center</code> per centrar un botó <code>inline-block</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Al botó</label>
+          <label><input type="radio" name="q2" value="b"> Al pare del botó</label>
+          <label><input type="radio" name="q2" value="c"> Al <code>body</code> sempre</label>
+          <p class="explicacio"><code>text-align</code> centra el contingut en línia de l'element on es posa.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Quina parella centra els fills en les dues direccions?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>display: grid; place-items: center</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>display: block; margin: auto</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>text-align: center; vertical-align: middle</code></label>
+          <p class="explicacio">Amb Flexbox: <code>justify-content</code> i <code>align-items</code> a <code>center</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Per què <code>margin: 0 auto</code> no centra una <code>&lt;img&gt;</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Perquè les imatges no tenen marges</label>
+          <label><input type="radio" name="q4" value="b"> Perquè és en línia: cal <code>display: block</code></label>
+          <label><input type="radio" name="q4" value="c"> Perquè cal <code>float</code></label>
+          <p class="explicacio">Els marges automàtics horitzontals no centren elements en línia.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/How_to/Layout_cookbook/Center_an_element">Centrar un element (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/place-items">place-items</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/align-content">align-content</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

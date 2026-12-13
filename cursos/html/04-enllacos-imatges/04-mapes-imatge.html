@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapes d'imatge · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Mapes d'imatge amb map i area: zones clicables rectangulars, circulars i poligonals dins d'una imatge, i les seves limitacions.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-04-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Mapes d'imatge</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="15"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com fer que diferents zones d'una imatge portin a llocs diferents.</li>
+          <li>Com funcionen <code>&lt;map&gt;</code>, <code>&lt;area&gt;</code> i l'atribut <code>usemap</code>.</li>
+          <li>Com s'escriuen les coordenades d'un rectangle, un cercle i un polígon.</li>
+          <li>Les limitacions dels mapes d'imatge i quan és millor una altra solució.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="idea">La idea</h2>
+      <p>Un <strong>mapa d'imatge</strong> defineix zones clicables dins d'una imatge: per exemple, cada aula del plànol d'un edifici porta a la pàgina d'aquella aula. Es fa amb tres peces:</p>
+      <ol>
+        <li>Un element <code>&lt;map&gt;</code> amb un atribut <code>name</code>.</li>
+        <li>Dins del <code>&lt;map&gt;</code>, un element <code>&lt;area&gt;</code> per cada zona, amb la forma, les coordenades, l'enllaç i un text alternatiu.</li>
+        <li>A la imatge, l'atribut <code>usemap</code> amb el nom del mapa precedit de <code>#</code>.</li>
+      </ol>
+<pre><code>&lt;img src="img/planta.png" alt="Plànol de la planta baixa" width="600" height="300" usemap="#planta"&gt;
+
+&lt;map name="planta"&gt;
+  &lt;area shape="rect" coords="0,0,200,300" href="aula1.html" alt="Aula 1"&gt;
+  &lt;area shape="rect" coords="200,0,400,300" href="aula2.html" alt="Aula 2"&gt;
+  &lt;area shape="rect" coords="400,0,600,300" href="biblioteca.html" alt="Biblioteca"&gt;
+&lt;/map&gt;</code></pre>
+      <p><code>&lt;area&gt;</code> és un element buit, com <code>&lt;img&gt;</code>. Funciona com un enllaç: admet <code>href</code>, <code>target</code> i <code>download</code>.</p>
+
+      <h2 id="coordenades">Formes i coordenades</h2>
+      <p>Les coordenades són en píxels i es compten des de la <strong>cantonada superior esquerra</strong> de la imatge: <var>x</var> cap a la dreta i <var>y</var> cap avall.</p>
+      <div class="taula-contenidor">
+        <table class="taula">
+          <thead>
+            <tr><th scope="col"><code>shape</code></th><th scope="col"><code>coords</code></th><th scope="col">Exemple</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>rect</code></td><td>Cantonada superior esquerra i inferior dreta: <var>x1</var>,<var>y1</var>,<var>x2</var>,<var>y2</var></td><td><code>coords="0,0,200,300"</code></td></tr>
+            <tr><td><code>circle</code></td><td>Centre i radi: <var>x</var>,<var>y</var>,<var>r</var></td><td><code>coords="300,150,50"</code></td></tr>
+            <tr><td><code>poly</code></td><td>Els vèrtexs del polígon, un darrere l'altre: <var>x1</var>,<var>y1</var>,<var>x2</var>,<var>y2</var>,...</td><td><code>coords="0,0,100,0,50,80"</code> (un triangle)</td></tr>
+            <tr><td><code>default</code></td><td>Cap: és tota la imatge (la resta de zones)</td><td><code>shape="default"</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Per saber les coordenades, obre la imatge en un editor d'imatges (molts mostren la posició del ratolí en píxels) o fes servir un generador de mapes d'imatge en línia.</p>
+
+      <h2 id="alt">L'alt de cada zona</h2>
+      <p>Cada <code>&lt;area&gt;</code> amb <code>href</code> necessita un <code>alt</code>: és el text de l'enllaç per als lectors de pantalla, igual que el text d'un <code>&lt;a&gt;</code>. La imatge també necessita el seu propi <code>alt</code>, que descrigui el conjunt.</p>
+
+      <h2 id="limitacions">Limitacions</h2>
+      <ul>
+        <li><strong>No s'adapten a la mida:</strong> les coordenades no canvien si la imatge es mostra més petita (per exemple, amb <code>max-width: 100%</code> en un mòbil), i les zones deixen de coincidir amb el dibuix.</li>
+        <li><strong>Les zones no es veuen:</strong> l'usuari no sap on pot clicar fins que hi passa el ratolí, i en una pantalla tàctil no pot passar-hi el ratolí.</li>
+      </ul>
+      <p>Per això avui sovint es fan servir altres solucions: una llista d'enllaços normal al costat de la imatge, o un SVG amb enllaços a dins (ho veuràs al mòdul 9). Els mapes d'imatge són vàlids i útils en casos senzills, però és bo oferir sempre els mateixos enllaços en text.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Passa el ratolí per sobre del plànol: el cursor canvia a les zones. Fes-hi clic: el resultat baixa fins a la sala que has triat.</p>
+      <div class="editor" data-titol="Prova-ho: mapa d'imatge">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false"><img src="exemple/planta.svg" alt="Plànol amb l'Aula 1, l'Aula 2 i la biblioteca" width="600" height="300" usemap="#planta">
+
+<map name="planta">
+  <area shape="rect" coords="0,0,200,300" href="#aula1" alt="Aula 1">
+  <area shape="rect" coords="200,0,400,300" href="#aula2" alt="Aula 2">
+  <area shape="circle" coords="500,150,80" href="#biblioteca" alt="Biblioteca">
+</map>
+
+<h2 id="aula1">Aula 1</h2>
+<p>Aula d'ordinadors, 30 llocs.</p>
+<h2 id="aula2">Aula 2</h2>
+<p>Laboratori de xarxes.</p>
+<h2 id="biblioteca">Biblioteca</h2>
+<p>Oberta de 8 a 20 h. Fixa't que aquí la zona és un cercle: les cantonades de la biblioteca no són clicables.</p></textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar el # a usemap</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;img src="planta.png" alt="Plànol" usemap="planta"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;img src="planta.png" alt="Plànol" usemap="#planta"&gt;</code></pre>
+          <p>A <code>usemap</code> el nom va amb <code>#</code>; al <code>name</code> del <code>&lt;map&gt;</code>, sense.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Zones sense alt</h3>
+          <p>Una <code>&lt;area&gt;</code> amb <code>href</code> i sense <code>alt</code> és un enllaç sense nom per a un lector de pantalla.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Coordenades d'un rectangle mal ordenades</h3>
+          <p>Per a <code>rect</code>, els dos primers nombres són la cantonada superior esquerra i els dos últims, la inferior dreta. Si les barreges, la zona no és la que esperes.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>&lt;img usemap="#nom"&gt;</code> + <code>&lt;map name="nom"&gt;</code> amb elements <code>&lt;area&gt;</code>.</li>
+          <li><code>shape</code>: <code>rect</code> (x1,y1,x2,y2), <code>circle</code> (x,y,r), <code>poly</code> (vèrtexs) o <code>default</code>.</li>
+          <li>Coordenades en píxels des de la cantonada superior esquerra.</li>
+          <li>Cada <code>&lt;area&gt;</code> amb enllaç necessita <code>alt</code>.</li>
+          <li>No s'adapten a la mida de la imatge: ofereix també els enllaços en text.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "img[usemap=\"#edifici\"][alt]:not([alt=\"\"])", "missatge": "La imatge amb usemap=\"#edifici\" i un alt"},
+          {"selector": "map[name=\"edifici\"]", "missatge": "Un map amb name=\"edifici\""},
+          {"selector": "map[name=\"edifici\"] area", "minim": 3, "missatge": "Tres zones area dins del mapa"},
+          {"selector": "area:not([alt])", "minim": 0, "maxim": 0, "missatge": "Totes les zones amb alt"},
+          {"selector": "area[shape=\"rect\"][coords=\"0,0,200,300\"]", "missatge": "La zona de l’Aula 1: rectangle 0,0,200,300"},
+          {"selector": "area[shape=\"rect\"][coords=\"200,0,400,300\"]", "missatge": "La zona de l’Aula 2: rectangle 200,0,400,300"},
+          {"selector": "area[shape=\"rect\"][coords=\"400,0,600,300\"]", "missatge": "La zona de la biblioteca: rectangle 400,0,600,300"},
+          {"selector": "a", "minim": 3, "noBuit": true, "missatge": "Els mateixos enllaços en text (almenys tres a)"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">El plànol de l'institut</h3>
+        <p><strong>Enunciat:</strong> la imatge <code>exemple/planta.svg</code> fa 600 × 300 píxels i té tres sales de la mateixa amplada, una al costat de l'altra: l'Aula 1 (a l'esquerra), l'Aula 2 (al mig) i la Biblioteca (a la dreta).</p>
+        <ol>
+          <li>Mostra la imatge amb un <code>alt</code> que descrigui el plànol.</li>
+          <li>Fes un mapa anomenat <code>edifici</code> amb una zona rectangular per sala, que enllaci a <code>aula1.html</code>, <code>aula2.html</code> i <code>biblioteca.html</code>.</li>
+          <li>Sota la imatge, posa els mateixos tres enllaços en text, per als usuaris que no poden fer servir el mapa.</li>
+        </ol>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Si les tres sales fan la mateixa amplada en 600 píxels, cadascuna fa 200. La primera va de x = 0 a x = 200, i totes van de y = 0 a y = 300.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Escriu les coordenades sense espais: <code>coords="0,0,200,300"</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;img src="exemple/planta.svg" alt="Plànol: Aula 1, Aula 2 i Biblioteca, d'esquerra a dreta"
+     width="600" height="300" usemap="#edifici"&gt;
+
+&lt;map name="edifici"&gt;
+  &lt;area shape="rect" coords="0,0,200,300" href="aula1.html" alt="Aula 1"&gt;
+  &lt;area shape="rect" coords="200,0,400,300" href="aula2.html" alt="Aula 2"&gt;
+  &lt;area shape="rect" coords="400,0,600,300" href="biblioteca.html" alt="Biblioteca"&gt;
+&lt;/map&gt;
+
+&lt;p&gt;
+  &lt;a href="aula1.html"&gt;Aula 1&lt;/a&gt; ·
+  &lt;a href="aula2.html"&gt;Aula 2&lt;/a&gt; ·
+  &lt;a href="biblioteca.html"&gt;Biblioteca&lt;/a&gt;
+&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> el nom del mapa coincideix amb <code>usemap</code> (amb <code>#</code>), cada zona cobreix exactament un terç de la imatge i té el seu <code>alt</code>. Els enllaços en text garanteixen que tothom pot arribar a les tres pàgines, fins i tot si la imatge es mostra més petita i les zones deixen de coincidir.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>1. Com s'uneix una imatge amb el seu mapa?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>usemap="#nom"</code> a la imatge i <code>name="nom"</code> al <code>&lt;map&gt;</code></label>
+          <label><input type="radio" name="q1" value="b"> Posant l'<code>&lt;img&gt;</code> dins del <code>&lt;map&gt;</code></label>
+          <label><input type="radio" name="q1" value="c"> Amb <code>href="#nom"</code> a la imatge</label>
+          <p class="explicacio">L'atribut <code>usemap</code> fa referència al nom del mapa amb <code>#</code>.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Què indiquen les coordenades <code>coords="300,150,50"</code> amb <code>shape="circle"</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Un rectangle de 300 × 150</label>
+          <label><input type="radio" name="q2" value="b"> Tres vèrtexs d'un triangle</label>
+          <label><input type="radio" name="q2" value="c"> Un cercle amb centre a (300, 150) i radi 50</label>
+          <p class="explicacio">Per a <code>circle</code>: x i y del centre, i el radi.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Per què és recomanable oferir també els enllaços en text?</legend>
+          <label><input type="radio" name="q3" value="a"> Perquè els mapes d'imatge estan prohibits a HTML5</label>
+          <label><input type="radio" name="q3" value="b"> Perquè les zones no es veuen i no s'adapten si la imatge canvia de mida</label>
+          <label><input type="radio" name="q3" value="c"> Perquè <code>&lt;area&gt;</code> no admet <code>href</code></label>
+          <p class="explicacio">Els mapes són vàlids, però tenen aquestes limitacions.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Què necessita cada <code>&lt;area&gt;</code> amb <code>href</code> per ser accessible?</legend>
+          <label><input type="radio" name="q4" value="a"> Un atribut <code>alt</code></label>
+          <label><input type="radio" name="q4" value="b"> Un atribut <code>title</code></label>
+          <label><input type="radio" name="q4" value="c"> Una etiqueta de tancament <code>&lt;/area&gt;</code></label>
+          <p class="explicacio">L'<code>alt</code> és el text de l'enllaç. <code>&lt;area&gt;</code> és un element buit.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/map">L'element map</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/area">L'element area</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

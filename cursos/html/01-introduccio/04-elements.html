@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elements · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="L'arbre d'elements d'un document HTML, els elements buits, la barra final i les etiquetes de tancament opcionals.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-01-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Elements</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="20"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com s'organitzen els elements en un arbre: pares, fills i germans.</li>
+          <li>Quins són els elements buits més habituals i com s'escriuen.</li>
+          <li>Per què <code>&lt;div/&gt;</code> no tanca un element en HTML.</li>
+          <li>Què fa el navegador quan falta una etiqueta de tancament.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="repas">Repàs ràpid</h2>
+      <p>Ja saps que un <strong>element</strong> està format per una etiqueta d'obertura, un contingut i una etiqueta de tancament, i que els elements es poden niuar uns dins dels altres. En aquesta lliçó veuràs com encaixen tots plegats en un document.</p>
+
+      <h2 id="arbre">L'arbre d'elements</h2>
+      <p>Com que els elements van uns dins dels altres, un document HTML té forma d'<strong>arbre</strong>. Mira aquest document:</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+  &lt;head&gt;
+    &lt;title&gt;Arbre&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Horari&lt;/h1&gt;
+    &lt;p&gt;Dilluns tenim &lt;strong&gt;programació&lt;/strong&gt;.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <p>L'arbre que en resulta és aquest:</p>
+<pre><code>html
+├── head
+│   └── title
+└── body
+    ├── h1
+    └── p
+        └── strong</code></pre>
+      <p>Per parlar de l'arbre es fan servir paraules de família:</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Terme</th><th scope="col">Significat</th><th scope="col">Exemple de l'arbre</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Pare</strong></td><td>L'element que en conté directament un altre</td><td><code>p</code> és el pare de <code>strong</code></td></tr>
+          <tr><td><strong>Fill</strong></td><td>Un element que és directament dins d'un altre</td><td><code>h1</code> i <code>p</code> són fills de <code>body</code></td></tr>
+          <tr><td><strong>Germans</strong></td><td>Elements que tenen el mateix pare</td><td><code>head</code> i <code>body</code> són germans</td></tr>
+          <tr><td><strong>Descendent</strong></td><td>Qualsevol element que és a dins, a qualsevol nivell</td><td><code>strong</code> és descendent de <code>body</code></td></tr>
+          <tr><td><strong>Avantpassat</strong></td><td>Qualsevol element que el conté, a qualsevol nivell</td><td><code>html</code> és avantpassat de tots</td></tr>
+        </tbody>
+      </table>
+      <p>Aquest vocabulari és molt important: el faràs servir a CSS (per exemple, "els <code>strong</code> que són dins d'un <code>p</code>") i a JavaScript, on el navegador representa la pàgina com un arbre anomenat <strong>DOM</strong> (<em>Document Object Model</em>). Pots veure aquest arbre a la pestanya <em>Elements</em> (Chrome i Edge) o <em>Inspector</em> (Firefox) de les eines per a desenvolupadors.</p>
+
+      <h2 id="buits">Els elements buits</h2>
+      <p>Els <strong>elements buits</strong> (<em>void elements</em>) no poden tenir cap contingut: ni text ni altres elements. Per això només tenen etiqueta d'obertura i <strong>no poden tenir</strong> etiqueta de tancament. Aquests són els que faràs servir més sovint:</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Element</th><th scope="col">Què fa</th><th scope="col">On el veuràs</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>&lt;br&gt;</code></td><td>Salt de línia dins d'un text</td><td>Mòdul 2</td></tr>
+          <tr><td><code>&lt;hr&gt;</code></td><td>Separació temàtica entre paràgrafs (es mostra com una línia)</td><td>Mòdul 2</td></tr>
+          <tr><td><code>&lt;img&gt;</code></td><td>Insereix una imatge</td><td>Mòdul 4</td></tr>
+          <tr><td><code>&lt;input&gt;</code></td><td>Camp d'un formulari</td><td>Mòdul 8</td></tr>
+          <tr><td><code>&lt;meta&gt;</code></td><td>Informació sobre la pàgina, al <code>&lt;head&gt;</code></td><td>Lliçó anterior</td></tr>
+          <tr><td><code>&lt;link&gt;</code></td><td>Enllaça un recurs extern, com un full d'estils</td><td>Mòdul 3</td></tr>
+          <tr><td><code>&lt;source&gt;</code></td><td>Indica un fitxer d'àudio, vídeo o imatge alternativa</td><td>Mòdul 9</td></tr>
+        </tbody>
+      </table>
+      <div class="caixa caixa-nota">
+        <p class="caixa-titol">Element buit no és el mateix que element sense contingut</p>
+        <p><code>&lt;p&gt;&lt;/p&gt;</code> és un paràgraf sense contingut, però no és un element buit: el <code>&lt;p&gt;</code> <em>pot</em> tenir contingut i té etiqueta de tancament. Un element buit, com <code>&lt;br&gt;</code>, no en pot tenir mai.</p>
+      </div>
+
+      <h2 id="barra">La barra final: <code>&lt;br /&gt;</code></h2>
+      <p>Sovint veuràs codi amb una barra al final dels elements buits: <code>&lt;br /&gt;</code> o <code>&lt;meta charset="utf-8" /&gt;</code>. És un costum que ve de XHTML i que alguns formatadors de codi afegeixen. En HTML, el navegador <strong>ignora</strong> aquesta barra, així que <code>&lt;br&gt;</code> i <code>&lt;br /&gt;</code> són exactament el mateix.</p>
+      <p>El que és important és saber que en HTML <strong>no existeixen les etiquetes autotancades</strong>. Si poses la barra en un element que no és buit, no el tanca:</p>
+<pre><code>&lt;div/&gt;Aquest text queda DINS del div</code></pre>
+      <p>El navegador ignora la barra i llegeix <code>&lt;div&gt;</code>: l'element continua obert. A CodiClar escriurem els elements buits sense barra, però si la trobes en codi d'altres persones, ja saps què vol dir.</p>
+
+      <h2 id="tancament">Quan falta una etiqueta de tancament</h2>
+      <p>Els navegadors són molt tolerants amb els errors: quan troben HTML incorrecte, intenten arreglar-lo. Per exemple, un paràgraf es tanca automàticament si a dins hi comença un altre element de bloc, com un títol:</p>
+<pre><code>&lt;p&gt;Text del paràgraf
+&lt;h2&gt;Un títol&lt;/h2&gt;
+Més text&lt;/p&gt;</code></pre>
+      <p>El navegador ho interpreta com un <code>&lt;p&gt;</code> tancat just abans del <code>&lt;h2&gt;</code>, un <code>&lt;h2&gt;</code>, el text "Més text" fora de qualsevol paràgraf i un <code>&lt;/p&gt;</code> sobrant que genera un paràgraf buit nou. La pàgina es veu, però l'estructura no és la que volies, i això et donarà problemes quan apliquis CSS o JavaScript.</p>
+      <p>Per evitar sorpreses, a CodiClar <strong>sempre tancarem tots els elements que no són buits</strong>, encara que en alguns casos l'especificació permeti ometre l'etiqueta de tancament.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Al resultat, obre les eines per a desenvolupadors amb <kbd>F12</kbd> i inspecciona com ha quedat l'arbre. Després prova de treure el <code>&lt;/strong&gt;</code> i observa què passa amb la resta del text.</p>
+      <div class="editor" data-titol="Prova-ho: arbre i elements buits">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false"><h1>Horari de dilluns</h1>
+<p>A primera hora tenim <strong>programació</strong>.</p>
+<hr>
+<p>Aula 12<br>Segona planta</p></textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Escriure una etiqueta de tancament en un element buit</h3>
+          <p>Els elements buits no es tanquen. Una etiqueta <code>&lt;/br&gt;</code> o <code>&lt;/img&gt;</code> és un error.</p>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p&gt;Primera línia&lt;br&gt;&lt;/br&gt;Segona línia&lt;/p&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p&gt;Primera línia&lt;br&gt;Segona línia&lt;/p&gt;</code></pre>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Fer servir la barra per "tancar" un element normal</h3>
+          <p>En HTML la barra final s'ignora. Un element que no és buit sempre necessita la seva etiqueta de tancament.</p>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p/&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p&gt;&lt;/p&gt;</code></pre>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Posar un títol dins d'un paràgraf</h3>
+          <p>Un <code>&lt;p&gt;</code> només pot contenir text i elements de text, com <code>&lt;strong&gt;</code>. Si hi poses un títol o un altre bloc, el paràgraf es tanca abans d'hora.</p>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p&gt;&lt;h2&gt;Novetats&lt;/h2&gt;Avui no hi ha classe.&lt;/p&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;h2&gt;Novetats&lt;/h2&gt;
+&lt;p&gt;Avui no hi ha classe.&lt;/p&gt;</code></pre>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Els elements formen un arbre. Pare, fill, germà, descendent i avantpassat descriuen les relacions entre ells.</li>
+          <li>Els elements buits (<code>br</code>, <code>hr</code>, <code>img</code>, <code>input</code>, <code>meta</code>, <code>link</code>, <code>source</code>...) no tenen contingut ni etiqueta de tancament.</li>
+          <li>En HTML la barra final (<code>&lt;br /&gt;</code>) s'ignora: no existeixen les etiquetes autotancades.</li>
+          <li>El navegador corregeix l'HTML incorrecte pel seu compte, i el resultat pot no ser el que esperaves. Tanca sempre els elements.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "h1", "noBuit": true, "missatge": "Un títol h1 amb text"},
+          {"selector": "p", "minim": 3, "noBuit": true, "missatge": "Almenys tres paràgrafs p amb text"},
+          {"selector": "hr", "missatge": "Un separador hr"},
+          {"selector": "p strong", "noBuit": true, "missatge": "Un strong dins d’un paràgraf"},
+          {"selector": "p br", "missatge": "Un salt de línia br dins d’un paràgraf"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Reconstrueix l'arbre</h3>
+        <p><strong>Enunciat:</strong> escriu el codi HTML que correspon a aquest arbre. Inventa't el text de cada element sobre la teva setmana a l'institut.</p>
+<pre><code>h1
+p
+    └── strong
+hr
+p
+    └── br
+p</code></pre>
+        <p>Els cinc elements de la columna de l'esquerra són germans: tots tenen el mateix pare (el <code>body</code>).</p>
+        <p><strong>Resultat esperat:</strong> un títol, un paràgraf amb una paraula destacada, una línia de separació, un paràgraf de dues línies i un últim paràgraf.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Llegeix l'arbre de dalt a baix: cada línia sense sagnat és un element nou al mateix nivell. Les línies sagnades són fills de l'element de sobre.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>&lt;hr&gt;</code> i <code>&lt;br&gt;</code> són elements buits: s'escriuen una sola vegada i no es tanquen. <code>&lt;strong&gt;</code> sí que es tanca.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;La meva setmana&lt;/h1&gt;
+&lt;p&gt;El dilluns és el dia més &lt;strong&gt;llarg&lt;/strong&gt;.&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;Dimecres: pràctiques&lt;br&gt;Dijous: examen de bases de dades&lt;/p&gt;
+&lt;p&gt;El divendres sortim abans.&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> els cinc elements principals estan al mateix nivell, l'un darrere de l'altre. El <code>&lt;strong&gt;</code> és fill del primer paràgraf perquè s'obre i es tanca a dins, i el <code>&lt;br&gt;</code> és fill del segon paràgraf. <code>&lt;hr&gt;</code> i <code>&lt;br&gt;</code> no es tanquen perquè són elements buits.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Al codi <code>&lt;body&gt;&lt;p&gt;Hola &lt;strong&gt;món&lt;/strong&gt;&lt;/p&gt;&lt;/body&gt;</code>, quina relació hi ha entre <code>body</code> i <code>strong</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>body</code> és el pare de <code>strong</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>body</code> és avantpassat de <code>strong</code>, però no el seu pare</label>
+          <label><input type="radio" name="q1" value="c"> Són germans</label>
+          <p class="explicacio">El pare de <code>strong</code> és <code>p</code>. <code>body</code> el conté, però a través del <code>p</code>, així que n'és avantpassat.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Quin d'aquests elements és buit?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>&lt;p&gt;</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>&lt;title&gt;</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>&lt;img&gt;</code></label>
+          <p class="explicacio"><code>&lt;img&gt;</code> no pot tenir contingut i no té etiqueta de tancament.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Què passa si escrius <code>&lt;div/&gt;Text</code> en un document HTML?</legend>
+          <label><input type="radio" name="q3" value="a"> La barra s'ignora i el text queda dins del <code>div</code>, que continua obert</label>
+          <label><input type="radio" name="q3" value="b"> El <code>div</code> es tanca i el text queda fora</label>
+          <label><input type="radio" name="q3" value="c"> El navegador mostra un error i no carrega la pàgina</label>
+          <p class="explicacio">En HTML no existeixen les etiquetes autotancades: la barra final s'ignora.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. <code>&lt;br&gt;</code> i <code>&lt;br /&gt;</code>...</legend>
+          <label><input type="radio" name="q4" value="a"> Són diferents: el segon fa un salt de línia doble</label>
+          <label><input type="radio" name="q4" value="b"> Són el mateix en HTML</label>
+          <label><input type="radio" name="q4" value="c"> El primer és incorrecte</label>
+          <p class="explicacio">En un element buit, la barra final s'ignora. Totes dues formes són vàlides.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/Void_element">Void element</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/p">L'element p (vegeu "Tag omission")</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax">Basic HTML syntax</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

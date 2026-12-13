@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Depuració · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Depurar és trobar i corregir errors. Un mètode per fer-ho, la consola a fons (log, table, group, count, time, assert, trace), les eines per a desenvolupadors del navegador, els punts d&#x27;interrupció, l&#x27;execució pas a pas i la instrucció debugger.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-08-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Depuració</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="55"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Seguir un mètode per trobar errors en lloc de provar coses a l'atzar.</li>
+          <li>Fer servir els mètodes de la consola més enllà de <code>console.log</code>.</li>
+          <li>Obrir les eines per a desenvolupadors i posar punts d'interrupció.</li>
+          <li>Executar el codi pas a pas i inspeccionar el valor de les variables.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">Què és depurar</h2>
+      <p><strong>Depurar</strong> (<em>debugging</em>) és trobar per què un programa no fa el que esperes i corregir-ho. La paraula anglesa ve de <em>bug</em> ('insecte'): als anys 40 es va trobar una arna dins d'un ordinador de Harvard que en provocava un error, i se'n va enganxar la foto al quadern de registre. La paraula <em>bug</em> ja es feia servir abans per parlar d'errors, però la història s'ha fet famosa.</p>
+      <h2 id="metode">Un mètode</h2>
+      <ol>
+        <li><strong>Reprodueix l'error:</strong> troba exactament quins passos o quines dades el provoquen.</li>
+        <li><strong>Llegeix el missatge d'error</strong>, si n'hi ha: tipus, missatge i línia.</li>
+        <li><strong>Fes una hipòtesi:</strong> "crec que <code>total</code> ja val malament abans de sumar l'enviament".</li>
+        <li><strong>Comprova-la</strong> mirant el valor real de les variables (amb la consola o amb el depurador).</li>
+        <li><strong>Redueix el problema:</strong> si no saps on és, comprova la meitat del camí; després la meitat de la meitat... (com buscar una paraula al diccionari).</li>
+        <li><strong>Corregeix</strong> i <strong>torna a provar</strong>, també els casos que abans funcionaven.</li>
+      </ol>
+      <p>Un truc sorprenentment útil és el de l'<strong>ànec de goma</strong>: explicar el codi línia per línia, en veu alta, a algú (o a un ànec de goma). En explicar què <em>hauria</em> de fer cada línia, sovint veus què fa de veritat.</p>
+      <h2 id="consola">La consola a fons</h2>
+      <p><code>console.log</code> és l'eina més senzilla: mostra un valor en un punt del programa. Algunes idees perquè sigui més útil:</p>
+      <pre><code>const nota = 7;
+console.log("nota:", nota);    // amb una etiqueta, saps què és cada valor
+console.log({ nota, total });  // truc: un objecte mostra el nom i el valor</code></pre>
+      <p>L'objecte <code>console</code> té molts altres mètodes, i tots funcionen a la consola de CodiClar:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Mètode</th><th>Per a què</th></tr></thead>
+  <tbody>
+    <tr><td><code>console.info</code>, <code>console.warn</code>, <code>console.error</code></td><td>Missatges de diferents nivells (els avisos i errors surten destacats)</td></tr>
+    <tr><td><code>console.table(llista)</code></td><td>Mostra un array o un objecte com una taula</td></tr>
+    <tr><td><code>console.group("títol")</code> ... <code>console.groupEnd()</code></td><td>Agrupa (i sagna) els missatges</td></tr>
+    <tr><td><code>console.count("etiqueta")</code></td><td>Compta quantes vegades passa per aquí</td></tr>
+    <tr><td><code>console.time("etiqueta")</code> ... <code>console.timeEnd("etiqueta")</code></td><td>Mesura quant de temps triga un tros de codi</td></tr>
+    <tr><td><code>console.assert(condició, missatge)</code></td><td>Només mostra un error si la condició és falsa</td></tr>
+    <tr><td><code>console.trace()</code></td><td>Mostra la pila de crides: com s'ha arribat fins aquí</td></tr>
+    <tr><td><code>console.dir(objecte)</code></td><td>Mostra totes les propietats d'un objecte</td></tr>
+    <tr><td><code>console.clear()</code></td><td>Neteja la consola</td></tr>
+  </tbody>
+</table>
+</div>
+      <pre><code>console.assert(total &gt;= 0, "El total no pot ser negatiu:", total);
+
+for (const alumne of alumnes) {
+  console.count("voltes");   // voltes: 1, voltes: 2...
+}</code></pre>
+      <p>Quan l'error estigui resolt, <strong>treu els <code>console.log</code> de depuració</strong>: deixar-ne molts fa la consola il·legible.</p>
+      <h2 id="devtools">Les eines per a desenvolupadors</h2>
+      <p>Tots els navegadors porten unes eines per a desenvolupadors (<em>DevTools</em>). S'obren amb <strong>F12</strong>, amb <strong>Ctrl + Maj + I</strong> (a macOS, <strong>Cmd + Opt + I</strong>) o amb el botó dret, <strong>Inspecciona</strong>. Els panells més útils per a JavaScript:</p>
+      <ul>
+        <li><strong>Console:</strong> els missatges i errors de la pàgina. També hi pots escriure i executar JavaScript.</li>
+        <li><strong>Sources</strong> (Fonts): el codi de la pàgina i el <strong>depurador</strong>.</li>
+        <li><strong>Elements:</strong> l'HTML i el CSS en directe (per veure si el teu codi ha canviat el DOM com esperaves).</li>
+        <li><strong>Network</strong> (Xarxa): les peticions de <code>fetch</code> i què ha respost el servidor.</li>
+      </ul>
+      <h2 id="breakpoints">Punts d'interrupció</h2>
+      <p>Un <strong>punt d'interrupció</strong> (<em>breakpoint</em>) atura el programa en una línia concreta, <strong>abans</strong> d'executar-la. Mentre està aturat, pots veure el valor de totes les variables. A Chrome i Edge:</p>
+      <ol>
+        <li>Obre <strong>Sources</strong> i busca el fitxer.</li>
+        <li>Fes clic al <strong>número de la línia</strong>: hi apareix una marca blava.</li>
+        <li>Fes allò que executa aquell codi (recarregar, clicar un botó...). El programa s'atura a la línia.</li>
+      </ol>
+      <p>Amb el botó dret sobre el número de línia en pots posar de més útils:</p>
+      <ul>
+        <li><strong>Condicional:</strong> només s'atura si es compleix una condició, com <code>i === 50</code>. Ideal dins de bucles.</li>
+        <li><strong>Logpoint:</strong> no s'atura, sinó que escriu un missatge a la consola. És com un <code>console.log</code> sense tocar el codi.</li>
+      </ul>
+      <p>També hi ha punts d'interrupció d'<strong>esdeveniments</strong> (aturar-se en qualsevol clic, per exemple) i de <strong>DOM</strong> (aturar-se quan un element canvia).</p>
+      <h2 id="pas">Pas a pas</h2>
+      <p>Quan el programa està aturat, uns botons (i les seves tecles) permeten continuar a poc a poc:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Botó</th><th>Tecla</th><th>Què fa</th></tr></thead>
+  <tbody>
+    <tr><td>Continua (<em>Resume</em>)</td><td>F8</td><td>Segueix fins al següent punt d'interrupció</td></tr>
+    <tr><td>Passa per sobre (<em>Step over</em>)</td><td>F10</td><td>Executa la línia i s'atura a la següent; si crida una funció, no hi entra</td></tr>
+    <tr><td>Entra (<em>Step into</em>)</td><td>F11</td><td>Si la línia crida una funció, hi entra</td></tr>
+    <tr><td>Surt (<em>Step out</em>)</td><td>Maj + F11</td><td>Acaba la funció actual i torna a qui l'ha cridada</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Mentre avances, al costat tens:</p>
+      <ul>
+        <li><strong>Scope</strong> (Àmbit): les variables locals, de les clausures i globals, amb el seu valor actual.</li>
+        <li><strong>Watch</strong> (Inspecció): expressions que vols vigilar, com <code>total * 2</code> o <code>llista.length</code>.</li>
+        <li><strong>Call Stack</strong> (Pila de crides): quines funcions s'han cridat per arribar fins aquí.</li>
+      </ul>
+      <p>Si passes el ratolí per sobre d'una variable al codi, també en veus el valor.</p>
+      <h2 id="debugger">La instrucció debugger</h2>
+      <p>Escriure <strong><code>debugger;</code></strong> al codi fa el mateix que un punt d'interrupció, però des del codi. Si les eines per a desenvolupadors <strong>estan obertes</strong>, el programa s'hi atura; si no, no fa res.</p>
+      <pre><code>function calculaTotal(preu, quantitat) {
+  const subtotal = preu * quantitat;
+  debugger;   // s'atura aquí si les DevTools són obertes
+  return subtotal;
+}</code></pre>
+      <p>És la manera més fàcil de depurar el codi dels editors de CodiClar: obre les DevTools (F12), afegeix <code>debugger;</code> on vulguis aturar-te i executa. Com en el cas dels <code>console.log</code>, no t'oblidis de treure'l després.</p>
+      <h2 id="linter">Prevenir: linters i proves</h2>
+      <p>Molts errors es poden detectar abans d'executar el codi. Un <strong>linter</strong> com <strong>ESLint</strong> analitza el codi mentre escrius i avisa de variables no declarades, codi que no s'executa mai, <code>=</code> dins de condicions... Els editors com Visual Studio Code l'integren. Més endavant, les <strong>proves automàtiques</strong> (tests) comproven que el codi segueix funcionant després de cada canvi.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia les dades i observa cada tipus de missatge.</p>
+      <div class="editor" data-titol="Prova-ho: la consola a fons" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const alumnes = [
+    { nom: "Marta", nota: 7 },
+    { nom: "Pau", nota: 4.5 },
+    { nom: "Laia", nota: 9 }
+  ];
+
+  console.table(alumnes);
+
+  console.group("Revisió de notes");
+  for (const a of alumnes) {
+    console.count("alumnes revisats");
+    if (a.nota &lt; 5) {
+      console.warn(a.nom + " ha suspès");
+    }
+  }
+  console.groupEnd();
+
+  console.time("suma");
+  let suma = 0;
+  for (let i = 0; i &lt; 100000; i++) {
+    suma += i;
+  }
+  console.timeEnd("suma");
+
+  console.assert(suma &lt; 0, "La suma no és negativa:", suma);
+  const nota = 7;
+  console.log({ nota, suma });
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Obre les eines per a desenvolupadors (F12) i torna a executar. Fes servir F10 per avançar i mira els valors a Scope.</p>
+      <div class="editor" data-titol="Prova-ho: debugger" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  function calculaTotal(preu, quantitat) {
+    const subtotal = preu * quantitat;
+    debugger;
+    const total = subtotal * 1.21;
+    return total;
+  }
+
+  console.log(calculaTotal(10, 3));
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Canviar coses a l'atzar</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>// "Provo a canviar &lt; per &lt;=... no. I si poso + 1?..."</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>// 1. Què hauria de valer?  2. Què val de veritat? (console.log o breakpoint)
+// 3. On deixa de coincidir?</code></pre>
+          <p>Sense saber què passa, cada canvi pot afegir un error nou.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>console.log sense etiqueta</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>console.log(a);
+console.log(b);
+// 7
+// 7.5   (quin és quin?)</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>console.log("a:", a, "b:", b);
+console.log({ a, b });</code></pre>
+          <p>Amb una etiqueta, saps què mires.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Deixar codi de depuració</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>function calcula() {
+  debugger;
+  console.log("aquí!!!", x);
+  ...
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>function calcula() {
+  ...
+}</code></pre>
+          <p>Treu <code>debugger</code> i els <code>console.log</code> temporals quan acabis.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Depurar: reprodueix, llegeix el missatge, fes una hipòtesi, comprova-la, redueix el problema, corregeix i torna a provar.</li>
+          <li>La consola té <code>table</code>, <code>group</code>, <code>count</code>, <code>time</code>, <code>assert</code>, <code>trace</code>... i <code>console.log({ a, b })</code> mostra noms i valors.</li>
+          <li>Les DevTools s'obren amb F12. Console, Sources, Elements i Network són els panells clau.</li>
+          <li>Un punt d'interrupció atura el programa en una línia; n'hi ha de condicionals i logpoints.</li>
+          <li>F8 continua, F10 passa per sobre, F11 entra i Maj + F11 surt. Scope, Watch i Call Stack mostren l'estat.</li>
+          <li><code>debugger;</code> atura el codi si les DevTools són obertes.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "(function(){ const v = { preu: &#39;12.5&#39;, quantitat: &#39;4&#39;, descompte: &#39;10&#39;, regal: &#39;2&#39; }; for (const k in v) document.getElementById(k).value = v[k]; document.getElementById(&#39;boto&#39;).click(); return document.getElementById(&#39;total&#39;).textContent.trim(); })() === &#39;47.00 €&#39;", "missatge": "Preu 12.5, quantitat 4, descompte 10 % i regal 2: «47.00 €»"},
+          {"js": "(function(){ const v = { preu: &#39;8&#39;, quantitat: &#39;3&#39;, descompte: &#39;0&#39;, regal: &#39;0&#39; }; for (const k in v) document.getElementById(k).value = v[k]; document.getElementById(&#39;boto&#39;).click(); return document.getElementById(&#39;total&#39;).textContent.trim(); })() === &#39;24.00 €&#39;", "missatge": "Preu 8, quantitat 3, descompte 0 % i regal 0: «24.00 €»"},
+          {"js": "(function(){ const v = { preu: &#39;20&#39;, quantitat: &#39;1&#39;, descompte: &#39;25&#39;, regal: &#39;1.5&#39; }; for (const k in v) document.getElementById(k).value = v[k]; document.getElementById(&#39;boto&#39;).click(); return document.getElementById(&#39;total&#39;).textContent.trim(); })() === &#39;16.50 €&#39;", "missatge": "Preu 20, quantitat 1, descompte 25 % i regal 1.5: «16.50 €»"},
+          {"js": "(function(){ const v = { preu: &#39;10&#39;, quantitat: &#39;10&#39;, descompte: &#39;50&#39;, regal: &#39;0&#39; }; for (const k in v) document.getElementById(k).value = v[k]; document.getElementById(&#39;boto&#39;).click(); return document.getElementById(&#39;total&#39;).textContent.trim(); })() === &#39;50.00 €&#39;", "missatge": "Preu 10, quantitat 10, descompte 50 % i regal 0: «50.00 €»"},
+          {"noConte": "debugger", "missatge": "No has deixat cap «debugger» al codi"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La calculadora de comandes</h3>
+        <p>Aquest formulari calcula el preu d'una comanda: preu unitari × quantitat, amb el <strong>descompte</strong> (en %) aplicat, més el cost de l'<strong>embolcall de regal</strong>. El resultat es mostra amb dos decimals i el símbol de l'euro.</p>
+      <p>Per exemple, 12.5 € × 4 amb un 10 % de descompte són 45 €, i amb 2 € de regal, <strong>47.00 €</strong>.</p>
+      <p>El programa té <strong>dos errors</strong>. Fes servir la consola i <code>console.log</code> (o <code>debugger</code> i les DevTools) per veure què val cada variable, troba'ls i corregeix-los. Els noms dels elements no els canviïs.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;label&gt;Preu: &lt;input id="preu" value="12.5"&gt;&lt;/label&gt;
+&lt;label&gt;Quantitat: &lt;input id="quantitat" value="4"&gt;&lt;/label&gt;
+&lt;label&gt;Descompte (%): &lt;input id="descompte" value="10"&gt;&lt;/label&gt;
+&lt;label&gt;Regal (€): &lt;input id="regal" value="2"&gt;&lt;/label&gt;
+&lt;button id="boto"&gt;Calcula&lt;/button&gt;
+&lt;p&gt;Total: &lt;strong id="total"&gt;&lt;/strong&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById("boto").addEventListener("click", () =&gt; {
+    const preu = document.getElementById("preu").value;
+    const quantitat = document.getElementById("quantitat").value;
+    const descompte = document.getElementById("descompte").value;
+    const regal = document.getElementById("regal").value;
+
+    const subtotal = preu * quantitat;
+    const ambDescompte = subtotal - descompte / 100;
+    const total = ambDescompte + regal;
+
+    document.getElementById("total").textContent = total.toFixed(2) + " €";
+  });
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Fes clic a Calcula: surt un <code>TypeError: total.toFixed is not a function</code>. Posa <code>console.log({ ambDescompte, regal, total });</code> abans de l'última línia. De quin tipus és <code>total</code>?</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Els valors dels <code>input</code> són textos. <code>preu * quantitat</code> els converteix en números, però <code>+</code> amb un text concatena. Converteix-los amb <code>Number(...)</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Quan ja surti un número, comprova el descompte: amb 50 € i un 10 %, <code>ambDescompte</code> hauria de ser 45. Què fa <code>subtotal - descompte / 100</code>?</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 4</summary>
+          <div><p>Un descompte del 10 % és restar el 10 % del subtotal: <code>subtotal - subtotal * descompte / 100</code> o <code>subtotal * (1 - descompte / 100)</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;label&gt;Preu: &lt;input id="preu" value="12.5"&gt;&lt;/label&gt;
+&lt;label&gt;Quantitat: &lt;input id="quantitat" value="4"&gt;&lt;/label&gt;
+&lt;label&gt;Descompte (%): &lt;input id="descompte" value="10"&gt;&lt;/label&gt;
+&lt;label&gt;Regal (€): &lt;input id="regal" value="2"&gt;&lt;/label&gt;
+&lt;button id="boto"&gt;Calcula&lt;/button&gt;
+&lt;p&gt;Total: &lt;strong id="total"&gt;&lt;/strong&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById("boto").addEventListener("click", () =&gt; {
+    const preu = Number(document.getElementById("preu").value);
+    const quantitat = Number(document.getElementById("quantitat").value);
+    const descompte = Number(document.getElementById("descompte").value);
+    const regal = Number(document.getElementById("regal").value);
+
+    const subtotal = preu * quantitat;
+    const ambDescompte = subtotal * (1 - descompte / 100);
+    const total = ambDescompte + regal;
+
+    document.getElementById("total").textContent = total.toFixed(2) + " €";
+  });
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> El primer error és de tipus: els valors dels camps són textos, i <code>ambDescompte + regal</code> els concatena ("49.9" + "2" = "49.92"); un text no té <code>toFixed</code>, d'aquí el <code>TypeError</code>. Convertint els valors amb <code>Number</code>, <code>+</code> suma. El segon és de lògica: <code>subtotal - descompte / 100</code> resta 0.1 €, no el 10 %. Mirant <code>ambDescompte</code> a la consola (49.9 en lloc de 45) es veu de seguida.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quina tecla obre les eines per a desenvolupadors a Chrome i Edge (Windows i Linux)?</legend>
+          <label><input type="radio" name="q1" value="a"> F5</label>
+          <label><input type="radio" name="q1" value="b"> F12</label>
+          <label><input type="radio" name="q1" value="c"> F1</label>
+          <label><input type="radio" name="q1" value="d"> Esc</label>
+          <p class="explicacio">També Ctrl + Maj + I.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què fa un punt d'interrupció?</legend>
+          <label><input type="radio" name="q2" value="a"> Esborra la línia</label>
+          <label><input type="radio" name="q2" value="b"> Atura el programa abans d'executar aquella línia</label>
+          <label><input type="radio" name="q2" value="c"> Mostra un alert</label>
+          <label><input type="radio" name="q2" value="d"> Accelera el codi</label>
+          <p class="explicacio">Mentre està aturat pots veure les variables.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quin mètode mostra un array d'objectes com una taula?</legend>
+          <label><input type="radio" name="q3" value="a"> console.list</label>
+          <label><input type="radio" name="q3" value="b"> console.table</label>
+          <label><input type="radio" name="q3" value="c"> console.grid</label>
+          <label><input type="radio" name="q3" value="d"> console.dir</label>
+          <p class="explicacio">console.table.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què fa "Step over" (F10) en una línia que crida una funció?</legend>
+          <label><input type="radio" name="q4" value="a"> Entra dins de la funció</label>
+          <label><input type="radio" name="q4" value="b"> Executa la línia sencera i s'atura a la següent</label>
+          <label><input type="radio" name="q4" value="c"> Atura el programa del tot</label>
+          <label><input type="radio" name="q4" value="d"> Salta la línia sense executar-la</label>
+          <p class="explicacio">Step into (F11) hi entraria.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>5. Què fa <code>debugger;</code> si les DevTools estan tancades?</legend>
+          <label><input type="radio" name="q5" value="a"> Dona un error</label>
+          <label><input type="radio" name="q5" value="b"> Atura la pàgina</label>
+          <label><input type="radio" name="q5" value="c"> Res</label>
+          <label><input type="radio" name="q5" value="d"> Obre les DevTools</label>
+          <p class="explicacio">Només s'atura si estan obertes.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.chrome.com/docs/devtools/javascript">Chrome DevTools: Depurar JavaScript</a></li>
+        <li><a href="https://developer.chrome.com/docs/devtools/javascript/breakpoints">Chrome DevTools: Tipus de punts d'interrupció</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/console">MDN: console</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/debugger">MDN: debugger</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

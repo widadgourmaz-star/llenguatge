@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L'atribut id · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="L'atribut id: identificadors únics, el selector #id de CSS, enllaços a una part de la pàgina i la diferència amb class.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-03-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>L'atribut id</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="20"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què és un identificador i per què ha de ser únic.</li>
+          <li>Com seleccionar-lo des de CSS amb <code>#</code>.</li>
+          <li>Com fer enllaços que porten a una part concreta d'una pàgina.</li>
+          <li>Quan fer servir <code>id</code> i quan <code>class</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">Un identificador únic</h2>
+      <p><code>id</code> és un atribut global que dona a un element un nom <strong>únic</strong> dins de tot el document. Dos elements de la mateixa pàgina no poden tenir el mateix <code>id</code>. És com el DNI de l'element: la classe diu a quin grup pertany; l'<code>id</code> diu quin és exactament.</p>
+<pre><code>&lt;section id="horaris"&gt;
+  &lt;h2&gt;Horaris&lt;/h2&gt;
+  ...
+&lt;/section&gt;</code></pre>
+      <p>Normes del valor:</p>
+      <ul>
+        <li>Ha de ser <strong>únic</strong> a la pàgina.</li>
+        <li><strong>No pot tenir espais</strong>. Fes servir guions: <code>id="preguntes-frequents"</code>.</li>
+        <li>Distingeix majúscules i minúscules: <code>Horaris</code> i <code>horaris</code> són diferents.</li>
+        <li>Com amb les classes, millor que no comenci amb un número, perquè després és incòmode seleccionar-lo amb CSS.</li>
+      </ul>
+
+      <h2 id="css">El selector #id</h2>
+      <p>Des de CSS, un <code>id</code> se selecciona amb <code>#</code> davant del nom:</p>
+<pre><code>&lt;style&gt;
+  #portada {
+    background-color: midnightblue;
+    color: white;
+    text-align: center;
+  }
+&lt;/style&gt;
+
+&lt;header id="portada"&gt;
+  &lt;h1&gt;Institut Exemple&lt;/h1&gt;
+&lt;/header&gt;</code></pre>
+      <p>Una regla amb <code>#id</code> té <strong>més prioritat</strong> que una amb una classe o un nom d'element, encara que estigui escrita abans (al curs de CSS veuràs per què: es diu especificitat). Això fa que sigui difícil de sobreescriure, i per això en CSS normalment es prefereixen les classes per donar estil, i es reserva l'<code>id</code> per a les altres funcions.</p>
+
+      <h2 id="enllacos">Enllaços a una part de la pàgina</h2>
+      <p>Aquest és un dels usos més útils de l'<code>id</code>. Un enllaç amb <code>href="#nom"</code> porta directament a l'element amb aquell <code>id</code> (també s'anomenen «marcadors» o enllaços a fragments):</p>
+<pre><code>&lt;nav&gt;
+  &lt;a href="#horaris"&gt;Horaris&lt;/a&gt;
+  &lt;a href="#contacte"&gt;Contacte&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;h2 id="horaris"&gt;Horaris&lt;/h2&gt;
+&lt;p&gt;...&lt;/p&gt;
+
+&lt;h2 id="contacte"&gt;Contacte&lt;/h2&gt;
+&lt;p&gt;...&lt;/p&gt;</code></pre>
+      <p>També pots enllaçar a una part d'<strong>una altra pàgina</strong> posant el fragment al final de l'adreça: <code>href="cicles.html#daw"</code>. A CodiClar, cada títol <code>&lt;h2&gt;</code> de les lliçons té un <code>id</code>: si afegeixes <code>#errors</code> al final de l'adreça d'aquesta pàgina, el navegador salta directament a la secció «Errors típics».</p>
+
+      <h2 id="js">id i JavaScript</h2>
+      <p>JavaScript pot trobar un element pel seu <code>id</code> de manera directa, per exemple amb <code>document.getElementById("portada")</code>. Com que és únic, sempre retorna un sol element. Més endavant també veuràs que alguns atributs HTML fan referència a un <code>id</code>, com el <code>for</code> de les etiquetes dels formularis.</p>
+
+      <h2 id="id-o-class">id o class?</h2>
+      <div class="taula-contenidor">
+        <table class="taula">
+          <thead>
+            <tr><th scope="col"></th><th scope="col"><code>class</code></th><th scope="col"><code>id</code></th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Quants elements</th><td>Tants com vulguis</td><td>Un de sol per pàgina</td></tr>
+            <tr><th scope="row">Quants valors per element</th><td>Diversos, separats per espais</td><td>Un de sol</td></tr>
+            <tr><th scope="row">Selector CSS</th><td><code>.nom</code></td><td><code>#nom</code></td></tr>
+            <tr><th scope="row">Ús principal</th><td>Donar estil a grups d'elements</td><td>Enllaços a fragments, JavaScript, formularis</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Fes clic als enllaços del menú del resultat. Després canvia l'<code>id</code> d'un títol sense canviar l'enllaç, i mira què passa.</p>
+      <div class="editor" data-titol="Prova-ho: id">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false"><style>
+  #menu { background-color: #e8eefc; padding: 8px; }
+  section { min-height: 300px; border-top: 2px solid #ccc; }
+</style>
+
+<nav id="menu">
+  <a href="#smx">SMX</a> ·
+  <a href="#daw">DAW</a> ·
+  <a href="#asix">ASIX</a>
+</nav>
+
+<section id="smx"><h2>SMX</h2><p>Sistemes microinformàtics i xarxes.</p></section>
+<section id="daw"><h2>DAW</h2><p>Desenvolupament d'aplicacions web.</p></section>
+<section id="asix"><h2>ASIX</h2><p>Administració de sistemes informàtics en xarxa.</p></section></textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Repetir un id</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p id="nota"&gt;...&lt;/p&gt;
+&lt;p id="nota"&gt;...&lt;/p&gt;</code></pre>
+          <p>El navegador no mostra cap error, però el document no és vàlid: un enllaç <code>#nota</code> o <code>getElementById</code> només trobaran el primer. Si vols agrupar elements, fes servir una classe.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Posar el # a l'atribut</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;h2 id="#contacte"&gt;Contacte&lt;/h2&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;h2 id="contacte"&gt;Contacte&lt;/h2&gt;   &lt;!-- i l'enllaç: href="#contacte" --&gt;</code></pre>
+          <p>El <code>#</code> va al selector CSS i a l'enllaç, no a l'<code>id</code>.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Un id amb espais</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;section id="preguntes frequents"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;section id="preguntes-frequents"&gt;</code></pre>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>id</code> identifica un element <strong>únic</strong>: no es pot repetir a la pàgina i no té espais.</li>
+          <li>CSS: <code>#nom { }</code>. Té més prioritat que les classes; per a l'estil, millor classes.</li>
+          <li><code>&lt;a href="#nom"&gt;</code> porta a l'element amb aquell <code>id</code>; <code>pagina.html#nom</code>, al d'una altra pàgina.</li>
+          <li>JavaScript el troba amb <code>getElementById</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "h1", "noBuit": true, "missatge": "Un títol h1"},
+          {"selector": "nav a[href^=\"#\"]", "minim": 3, "noBuit": true, "missatge": "Un nav amb almenys tres enllaços a fragments (href=\"#...\")"},
+          {"selector": "h2[id]", "minim": 3, "noBuit": true, "missatge": "Almenys tres h2 amb id"},
+          {"selector": "[id*=\" \"]", "minim": 0, "maxim": 0, "missatge": "Cap id amb espais"},
+          {"selector": "[id^=\"#\"]", "minim": 0, "maxim": 0, "missatge": "Cap id que comenci amb #"},
+          {"selector": "a[href=\"#\"]", "minim": 0, "maxim": 0, "missatge": "Cap enllaç buit (href=\"#\" sense nom)"},
+          {"patro": "#index", "missatge": "Una regla CSS #index per al menú"},
+          {"selector": "nav#index", "missatge": "El nav amb id=\"index\""}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Les preguntes freqüents</h3>
+        <p><strong>Enunciat:</strong> fes una pàgina de preguntes freqüents sobre la matrícula:</p>
+        <ol>
+          <li>Un títol <code>&lt;h1&gt;</code>.</li>
+          <li>Un índex: un <code>&lt;nav&gt;</code> amb <code>id="index"</code> i almenys tres enllaços, un per pregunta.</li>
+          <li>Almenys tres preguntes, cadascuna en un <code>&lt;h2&gt;</code> amb un <code>id</code> propi (sense espais), seguida d'un paràgraf amb la resposta.</li>
+          <li>Cada enllaç de l'índex ha de portar a la seva pregunta.</li>
+          <li>Una regla CSS <code>#index</code> que doni un color de fons a l'índex.</li>
+        </ol>
+        <p>Quan acabis, fes clic als enllaços del resultat per comprovar que funcionen.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>L'enllaç i l'<code>id</code> han de coincidir exactament: <code>&lt;a href="#termini"&gt;</code> porta a <code>&lt;h2 id="termini"&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>La regla CSS: <code>#index { background-color: #e8eefc; }</code>, dins d'un <code>&lt;style&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  #index { background-color: #e8eefc; padding: 8px; }
+&lt;/style&gt;
+
+&lt;h1&gt;Preguntes freqüents sobre la matrícula&lt;/h1&gt;
+
+&lt;nav id="index"&gt;
+  &lt;a href="#termini"&gt;Termini&lt;/a&gt; ·
+  &lt;a href="#documents"&gt;Documents&lt;/a&gt; ·
+  &lt;a href="#preu"&gt;Preu&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;h2 id="termini"&gt;Fins quan em puc matricular?&lt;/h2&gt;
+&lt;p&gt;El termini acaba el 15 de juliol.&lt;/p&gt;
+
+&lt;h2 id="documents"&gt;Quins documents necessito?&lt;/h2&gt;
+&lt;p&gt;El DNI i el títol que et dona accés al cicle.&lt;/p&gt;
+
+&lt;h2 id="preu"&gt;Quant costa?&lt;/h2&gt;
+&lt;p&gt;Consulta la taula de preus a la secretaria del centre.&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> cada <code>href</code> coincideix amb l'<code>id</code> d'un títol, així que l'enllaç hi porta directament. Els <code>id</code> són únics, curts i sense espais. L'índex té un <code>id</code> perquè és un element únic a la pàgina, i la regla <code>#index</code> li dona estil.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quants elements d'una pàgina poden tenir <code>id="menu"</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Tants com vulguis</label>
+          <label><input type="radio" name="q1" value="b"> Només un</label>
+          <label><input type="radio" name="q1" value="c"> Un per cada tipus d'element</label>
+          <p class="explicacio">L'<code>id</code> ha de ser únic a tot el document.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Com selecciones des de CSS l'element amb <code>id="peu"</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>.peu { }</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>id.peu { }</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>#peu { }</code></label>
+          <p class="explicacio">El <code>#</code> selecciona per <code>id</code>; el punt, per classe.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Quin enllaç porta a <code>&lt;h2 id="contacte"&gt;</code> d'una pàgina anomenada <code>info.html</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>&lt;a href="info.html#contacte"&gt;</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>&lt;a href="info.html.contacte"&gt;</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>&lt;a href="#info.html/contacte"&gt;</code></label>
+          <p class="explicacio">El fragment <code>#contacte</code> va al final de l'adreça de la pàgina.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Vols posar el mateix estil a tots els avisos d'una pàgina. Què fas servir?</legend>
+          <label><input type="radio" name="q4" value="a"> Un <code>id</code> repetit a cada avís</label>
+          <label><input type="radio" name="q4" value="b"> Una classe</label>
+          <label><input type="radio" name="q4" value="c"> Un <code>id</code> diferent per a cada avís i una regla per a cadascun</label>
+          <p class="explicacio">Per agrupar elements es fan servir classes; un <code>id</code> no es pot repetir.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/id">L'atribut global id</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/ID_selectors">Selectors d'id</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementById">document.getElementById()</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

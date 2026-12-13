@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tipus de dades · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Els vuit tipus de dades de JavaScript: string, number, bigint, boolean, undefined, null, symbol i object. L&#x27;operador typeof, el tipatge dinàmic, i la diferència entre undefined i null.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-02-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Tipus de dades</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="45"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Reconèixer els vuit tipus de dades de JavaScript.</li>
+          <li>Fer servir <code>typeof</code> per saber de quin tipus és un valor.</li>
+          <li>Entendre que les variables de JavaScript no tenen un tipus fix.</li>
+          <li>Distingir <code>undefined</code> de <code>null</code>, i els valors primitius dels objectes.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="vuit">Els vuit tipus</h2>
+      <p>Cada valor de JavaScript és d'un <strong>tipus</strong>, i el tipus decideix què hi pots fer: amb números pots calcular, amb textos pots buscar paraules... JavaScript té vuit tipus:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Tipus</th><th>Exemples</th><th>Per a què</th></tr></thead>
+  <tbody>
+    <tr><td>String (text)</td><td><code>"Marta"</code>, <code>'1r DAW'</code>, <code>&#96;Hola&#96;</code></td><td>Textos de qualsevol llargada</td></tr>
+    <tr><td>Number (número)</td><td><code>17</code>, <code>3.5</code>, <code>-2</code>, <code>NaN</code>, <code>Infinity</code></td><td>Enters i decimals, tots del mateix tipus</td></tr>
+    <tr><td>BigInt</td><td><code>9007199254740993n</code></td><td>Enters molt grans, amb una <code>n</code> al final</td></tr>
+    <tr><td>Boolean (booleà)</td><td><code>true</code>, <code>false</code></td><td>Sí o no: condicions</td></tr>
+    <tr><td>Undefined</td><td><code>undefined</code></td><td>Encara no té valor</td></tr>
+    <tr><td>Null</td><td><code>null</code></td><td>«Buit» a propòsit</td></tr>
+    <tr><td>Symbol</td><td><code>Symbol("id")</code></td><td>Identificadors únics (ús avançat)</td></tr>
+    <tr><td>Object (objecte)</td><td><code>{ nom: "Pau" }</code>, <code>[1, 2]</code>, funcions, dates...</td><td>Dades compostes</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Els set primers s'anomenen <strong>primitius</strong>: són valors simples. Tota la resta, incloses les llistes (arrays), les funcions i les dates, són <strong>objectes</strong>.</p>
+      <h2 id="typeof">typeof</h2>
+      <p>L'operador <code>typeof</code> et diu el tipus d'un valor, com a text:</p>
+      <pre><code>typeof "Marta"        // "string"
+typeof 17             // "number"
+typeof 3.5            // "number"
+typeof 10n            // "bigint"
+typeof true           // "boolean"
+typeof undefined      // "undefined"
+typeof Symbol("id")   // "symbol"
+typeof { nom: "Pau" } // "object"
+typeof [1, 2, 3]      // "object"   (un array és un objecte)
+typeof function () {} // "function" (una funció és un objecte, però typeof la distingeix)
+typeof null           // "object"   (!)</code></pre>
+      <p>Dues sorpreses: un array dona <code>"object"</code> (per saber si és una llista, fes servir <code>Array.isArray(valor)</code>), i <code>null</code> també dona <code>"object"</code>. Això últim és un error de la primera versió de JavaScript que no es va poder corregir sense trencar webs existents. Per saber si una cosa és <code>null</code>, compara-la: <code>valor === null</code>.</p>
+      <h2 id="dinamic">Tipatge dinàmic</h2>
+      <p>En llenguatges com Java, una variable es declara amb un tipus i sempre el manté. A JavaScript, <strong>la variable no té tipus: el tipus el té el valor</strong>. Una mateixa variable pot guardar un número i després un text:</p>
+      <pre><code>let dada = 42;          // number
+dada = "quaranta-dos";  // ara és un string</code></pre>
+      <p>És còmode, però també provoca errors: si una variable que hauria de ser un número rep un text, els càlculs donen resultats estranys. Per això cal saber sempre quin tipus esperes. (TypeScript, una variant de JavaScript, afegeix tipus fixos per evitar aquests errors.)</p>
+      <h2 id="numeros">Números</h2>
+      <p>JavaScript no distingeix enters i decimals: tots són <code>number</code>. Alguns detalls:</p>
+      <ul>
+        <li>Els decimals van amb punt: <code>3.5</code>.</li>
+        <li><code>0.1 + 0.2</code> dona <code>0.30000000000000004</code>, perquè l'ordinador guarda els decimals en binari. Ho veuràs a la lliçó de números.</li>
+        <li>Hi ha dos valors especials: <code>Infinity</code> (per exemple, <code>1 / 0</code>) i <code>NaN</code>, <em>Not a Number</em>, el resultat d'un càlcul impossible com <code>"hola" * 2</code>. Curiosament, <code>typeof NaN</code> és <code>"number"</code>.</li>
+        <li>Els enters són exactes fins a 9.007.199.254.740.991 (<code>Number.MAX_SAFE_INTEGER</code>). Per a enters més grans hi ha el tipus <code>bigint</code>.</li>
+      </ul>
+      <h2 id="strings">Strings</h2>
+      <p>Un text va entre cometes dobles, simples o accents greus. Pots posar un tipus de cometes dins de l'altre:</p>
+      <pre><code>let frase1 = "L'alumna es diu Marta";
+let frase2 = 'Va dir "hola"';
+let buit = "";              // un string buit també és un string
+let numero = "17";          // això és un text, no un número!</code></pre>
+      <p><code>"17"</code> i <code>17</code> no són el mateix: <code>typeof "17"</code> és <code>"string"</code>. Quan llegeixes un camp de formulari, el valor sempre és un string, encara que l'usuari hi escrigui un número.</p>
+      <h2 id="buits">undefined i null</h2>
+      <p>Tots dos volen dir «no hi ha valor», però en situacions diferents:</p>
+      <ul>
+        <li><strong><code>undefined</code></strong>: el valor que posa JavaScript quan una cosa no té valor: una variable declarada sense valor, una propietat que no existeix, una funció que no retorna res.</li>
+        <li><strong><code>null</code></strong>: el valor que <strong>tu</strong> poses quan vols dir «buit» o «cap» a propòsit. Per exemple, <code>getElementById</code> torna <code>null</code> si no troba l'element.</li>
+      </ul>
+      <pre><code>let seleccionat = null;   // encara no s'ha seleccionat cap alumne, a propòsit
+let grup;                 // undefined: no s'hi ha posat res</code></pre>
+      <h2 id="objectes">Primitius i objectes</h2>
+      <p>Els <strong>primitius</strong> guarden un sol valor i no es poden modificar: si «canvies» un text, en realitat en crees un de nou. Els <strong>objectes</strong> agrupen diversos valors i es poden modificar per dins (com has vist amb <code>const alumnes</code> i <code>push</code>).</p>
+      <p>Una altra diferència important, que veuràs als mòduls d'arrays i objectes: quan copies una variable que conté un objecte, no copies l'objecte, sinó una referència al mateix objecte.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Afegeix-hi més valors i mira quin tipus diu <code>typeof</code>.</p>
+      <div class="editor" data-titol="Prova-ho: typeof de cada tipus" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  console.log(typeof "Marta");
+  console.log(typeof 17, typeof 3.5, typeof NaN);
+  console.log(typeof 10n);
+  console.log(typeof true);
+  console.log(typeof undefined);
+  console.log(typeof null);
+  console.log(typeof { nom: "Pau" });
+  console.log(typeof [1, 2, 3], Array.isArray([1, 2, 3]));
+  console.log(typeof function () {});
+&lt;/script&gt;</textarea>
+      </div>
+      <p>El mateix número com a text i com a número es comporta diferent amb <code>+</code>.</p>
+      <div class="editor" data-titol="Prova-ho: &quot;17&quot; no és 17" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  let comNumero = 17;
+  let comText = "17";
+
+  console.log(comNumero + 1);   // 18
+  console.log(comText + 1);     // "171": enganxa textos
+  console.log(typeof comNumero, typeof comText);
+
+  let dada = 42;
+  console.log(typeof dada);
+  dada = "quaranta-dos";
+  console.log(typeof dada);
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fer servir typeof per detectar null</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>if (typeof valor === "null") { ... }   // mai és cert</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>if (valor === null) { ... }</code></pre>
+          <p><code>typeof null</code> és <code>"object"</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir typeof per detectar arrays</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>typeof notes === "array"   // mai és cert</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>Array.isArray(notes)</code></pre>
+          <p>Els arrays són objectes: <code>typeof</code> dona <code>"object"</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Números guardats com a text</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>let edat = "17";
+console.log(edat + 1);   // "171"</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>let edat = 17;
+console.log(edat + 1);   // 18</code></pre>
+          <p>Entre cometes, és un string.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Escriure el tipus en majúscules amb typeof</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>typeof nom === "String"</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>typeof nom === "string"</code></pre>
+          <p><code>typeof</code> sempre torna el nom en minúscules.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Vuit tipus: string, number, bigint, boolean, undefined, null, symbol i object.</li>
+          <li>Els set primers són primitius; arrays, funcions i dates són objectes.</li>
+          <li><code>typeof</code> torna el tipus en minúscules; <code>typeof null</code> és <code>"object"</code> i <code>typeof []</code> també.</li>
+          <li>La variable no té tipus: el té el valor, i pot canviar (tipatge dinàmic).</li>
+          <li><code>undefined</code>: sense valor; <code>null</code>: buit a propòsit.</li>
+          <li><code>"17"</code> és un string i <code>17</code> és un number.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "typeof nom === &#39;string&#39; &amp;&amp; nom.trim().length > 0", "missatge": "nom és un string que no és buit"},
+          {"js": "typeof edat === &#39;number&#39; &amp;&amp; !Number.isNaN(edat)", "missatge": "edat és un number"},
+          {"js": "typeof esMajorEdat === &#39;boolean&#39;", "missatge": "esMajorEdat és un boolean"},
+          {"js": "grup === undefined", "missatge": "grup és undefined"},
+          {"js": "tutor === null", "missatge": "tutor és null"},
+          {"js": "Array.isArray(notes) &amp;&amp; notes.length === 3 &amp;&amp; notes.every(n => typeof n === &#39;number&#39;)", "missatge": "notes és un array amb tres números"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">Un valor de cada tipus</h3>
+        <p>Dona un valor a cada variable perquè sigui del tipus que indica el comentari. El codi ja mostra el resultat de <code>typeof</code> a la consola: comprova-ho abans de prémer Comprova.</p>
+      <ul>
+        <li><code>nom</code>: un string amb el teu nom (o un de fictici).</li>
+        <li><code>edat</code>: un number.</li>
+        <li><code>esMajorEdat</code>: un boolean.</li>
+        <li><code>grup</code>: undefined (declarada sense valor).</li>
+        <li><code>tutor</code>: null.</li>
+        <li><code>notes</code>: un array amb tres notes (<code>typeof</code> dirà <code>"object"</code>).</li>
+      </ul>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  let nom = ;
+  let edat = ;
+  let esMajorEdat = ;
+  let grup = ;
+  let tutor = ;
+  let notes = ;
+
+  console.log(typeof nom, typeof edat, typeof esMajorEdat);
+  console.log(typeof grup, typeof tutor, Array.isArray(notes));
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Els textos van entre cometes; els números i els booleans (<code>true</code>, <code>false</code>), no.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Per a <code>grup</code>, pots escriure <code>let grup;</code> (sense <code>=</code>). Si deixes <code>let grup = ;</code>, és un error de sintaxi.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Un array s'escriu entre claudàtors: <code>[7, 8.5, 6]</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  let nom = "Marta";
+  let edat = 17;
+  let esMajorEdat = false;
+  let grup;
+  let tutor = null;
+  let notes = [7, 8.5, 6];
+
+  console.log(typeof nom, typeof edat, typeof esMajorEdat);
+  console.log(typeof grup, typeof tutor, Array.isArray(notes));
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Cada valor té el tipus que demanava l'enunciat. Fixa't en la consola: <code>typeof tutor</code> diu <code>"object"</code> encara que sigui <code>null</code> (l'error històric), i per saber si <code>notes</code> és una llista es fa servir <code>Array.isArray</code>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>1. Què dona <code>typeof 3.5</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> "decimal"</label>
+          <label><input type="radio" name="q1" value="b"> "float"</label>
+          <label><input type="radio" name="q1" value="c"> "number"</label>
+          <label><input type="radio" name="q1" value="d"> "string"</label>
+          <p class="explicacio">Enters i decimals són del tipus number.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Què dona <code>typeof null</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> "null"</label>
+          <label><input type="radio" name="q2" value="b"> "undefined"</label>
+          <label><input type="radio" name="q2" value="c"> "object"</label>
+          <label><input type="radio" name="q2" value="d"> "empty"</label>
+          <p class="explicacio">És un error històric del llenguatge.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Com saps si <code>x</code> és un array?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>typeof x === "array"</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>Array.isArray(x)</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>x === []</code></label>
+          <label><input type="radio" name="q3" value="d"> <code>typeof x === "list"</code></label>
+          <p class="explicacio"><code>typeof</code> d'un array dona "object".</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>4. Quin d'aquests valors és un string?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>17</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>true</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>"17"</code></label>
+          <label><input type="radio" name="q4" value="d"> <code>null</code></label>
+          <p class="explicacio">Entre cometes, és un text.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Quina diferència hi ha entre undefined i null?</legend>
+          <label><input type="radio" name="q5" value="a"> Cap</label>
+          <label><input type="radio" name="q5" value="b"> undefined: no s'ha posat cap valor; null: buit a propòsit</label>
+          <label><input type="radio" name="q5" value="c"> null és un número</label>
+          <label><input type="radio" name="q5" value="d"> undefined és un error</label>
+          <p class="explicacio">null el poses tu per indicar «cap».</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures">MDN: Tipus de dades i estructures</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof">MDN: typeof</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

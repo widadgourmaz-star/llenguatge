@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pseudoclasses · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Les pseudoclasses seleccionen elements segons el seu estat (a sobre, amb focus, marcat) o la seva posició (primer, últim, parell...). També les lògiques :is(), :where(), :not() i :has(), el selector «pare» que CSS no havia tingut mai.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-08-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Pseudoclasses</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="50"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què és una pseudoclasse i com s'escriu.</li>
+          <li>Les pseudoclasses d'interacció, d'estructura i de formulari.</li>
+          <li>Com funciona la fórmula de <code>:nth-child()</code>.</li>
+          <li>Com fer servir <code>:not()</code>, <code>:is()</code>, <code>:where()</code> i <code>:has()</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">Què és una pseudoclasse</h2>
+      <p>Una <strong>pseudoclasse</strong> és una paraula precedida de <strong>dos punts</strong> (<code>:</code>) que s'afegeix a un selector per triar elements en un <strong>estat</strong> o en una <strong>posició</strong> concrets. És com una classe que el navegador posa i treu sol.</p>
+      <pre><code>a:hover { }               /* l'enllaç quan el ratolí és a sobre */
+li:first-child { }        /* el primer element de la llista */
+input:checked { }         /* la casella marcada */</code></pre>
+      <p>Compten com una classe a l'especificitat.</p>
+      <h2 id="interaccio">D'interacció</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Pseudoclasse</th><th>Quan s'aplica</th></tr></thead>
+  <tbody>
+    <tr><td><code>:hover</code></td><td>El punter és a sobre de l'element.</td></tr>
+    <tr><td><code>:active</code></td><td>S'està prement (clic o tecla).</td></tr>
+    <tr><td><code>:focus</code></td><td>L'element té el focus (rebrà el que s'escrigui o les tecles).</td></tr>
+    <tr><td><code>:focus-visible</code></td><td>Té el focus i el navegador creu que s'ha de veure (navegació amb teclat, camps de text).</td></tr>
+    <tr><td><code>:focus-within</code></td><td>L'element <strong>o algun dels seus fills</strong> té el focus. Útil per destacar un formulari sencer.</td></tr>
+    <tr><td><code>:link</code>, <code>:visited</code></td><td>Enllaç no visitat / visitat (lliçó d'enllaços).</td></tr>
+    <tr><td><code>:target</code></td><td>L'element amb l'<code>id</code> que hi ha a l'adreça després de <code>#</code> (<code>pagina.html#contacte</code>).</td></tr>
+  </tbody>
+</table>
+</div>
+      <h2 id="estructura">D'estructura</h2>
+      <p>Trien elements segons la seva posició entre els germans:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Pseudoclasse</th><th>Selecciona</th></tr></thead>
+  <tbody>
+    <tr><td><code>:first-child</code> / <code>:last-child</code></td><td>El primer / l'últim fill del seu pare.</td></tr>
+    <tr><td><code>:only-child</code></td><td>L'únic fill.</td></tr>
+    <tr><td><code>:nth-child(n)</code></td><td>El fill que ocupa la posició indicada (vegeu la fórmula).</td></tr>
+    <tr><td><code>:nth-last-child(n)</code></td><td>Igual, però comptant des del final.</td></tr>
+    <tr><td><code>:first-of-type</code>, <code>:last-of-type</code>, <code>:nth-of-type(n)</code></td><td>Igual, però comptant només els germans <strong>del mateix tipus d'element</strong>.</td></tr>
+    <tr><td><code>:empty</code></td><td>Un element sense cap fill ni text, com <code>&lt;p&gt;&lt;/p&gt;</code>. Els comentaris no compten. Amb només espais en blanc a dins, no tots els navegadors es comporten igual: per assegurar-te'n, no en deixis.</td></tr>
+    <tr><td><code>:root</code></td><td>L'arrel del document (<code>&lt;html&gt;</code>).</td></tr>
+  </tbody>
+</table>
+</div>
+      <div class="caixa caixa-nota"><p class="caixa-titol">p:first-child no és «el primer p»</p><p><code>p:first-child</code> vol dir «un <code>p</code> que és el primer fill del seu pare». Si el primer fill és un <code>&lt;h2&gt;</code>, cap <code>p</code> compleix el selector. Per al primer <code>p</code>, fes servir <code>p:first-of-type</code>.</p></div>
+      <h3>La fórmula de :nth-child()</h3>
+      <p>Dins dels parèntesis hi pot anar:</p>
+      <ul>
+  <li>Un número: <code>:nth-child(3)</code>, el tercer.</li>
+  <li><code>odd</code> (senars: 1r, 3r, 5è...) o <code>even</code> (parells: 2n, 4t, 6è...).</li>
+  <li>Una fórmula <code>An+B</code>, on <code>n</code> va de 0 en endavant: <code>3n</code> (3, 6, 9...), <code>3n+1</code> (1, 4, 7...), <code>n+4</code> (del 4t en endavant), <code>-n+3</code> (els tres primers).</li>
+</ul>
+      <h2 id="formularis">De formulari</h2>
+      <p><code>:checked</code> (caselles i opcions marcades), <code>:disabled</code> i <code>:enabled</code>, <code>:required</code> i <code>:optional</code>, <code>:valid</code>, <code>:invalid</code>, <code>:user-invalid</code>, <code>:placeholder-shown</code> (el camp mostra el text d'ajuda), <code>:read-only</code>... Les has vist a les lliçons de formularis i botons.</p>
+      <h2 id="logiques">Lògiques: :not(), :is(), :where() i :has()</h2>
+      <ul>
+  <li><code>:not(selector)</code>: els elements que <strong>no</strong> compleixen el selector. <code>li:not(:last-child)</code> = tots menys l'últim.</li>
+  <li><code>:is(llista)</code>: qualsevol dels selectors de la llista. <code>:is(h1, h2, h3) a</code> en lloc de <code>h1 a, h2 a, h3 a</code>. Pesa com el més específic de la llista.</li>
+  <li><code>:where(llista)</code>: com <code>:is()</code>, però amb especificitat <strong>zero</strong> (lliçó d'especificitat).</li>
+  <li><code>:has(selector)</code>: l'element que <strong>conté</strong> (o té al costat) alguna cosa que compleix el selector. És el «selector pare»:</li>
+</ul>
+      <pre><code>.targeta:has(img) {            /* les targetes que tenen una imatge */
+  padding-top: 0;
+}
+form:has(:user-invalid) {      /* el formulari, si algun camp és incorrecte */
+  border-color: crimson;
+}
+h2:has(+ p) {                  /* un h2 seguit immediatament d'un p */
+  margin-bottom: 0.25rem;
+}</code></pre>
+      <p><code>:has()</code> funciona a tots els navegadors actuals des del desembre del 2023.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia la fórmula de <code>:nth-child()</code>. Marca la casella: el <code>:has()</code> canvia la targeta sencera. Fes clic dins del camp per veure <code>:focus-within</code>.</p>
+      <div class="editor" data-titol="Prova-ho: estructura i :has()">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  li:nth-child(3n+1) {
+    color: crimson;
+    font-weight: bold;
+  }
+  li:not(:last-child) {
+    border-bottom: 1px dashed #94a3b8;
+  }
+  .tasca {
+    margin-top: 12px;
+    padding: 10px;
+    border: 2px solid #94a3b8;
+    border-radius: 8px;
+  }
+  .tasca:has(input:checked) {
+    border-color: #16a34a;
+    background: #f0fdf4;
+    text-decoration: line-through;
+  }
+  .cerca:focus-within {
+    outline: 3px solid #93c5fd;
+  }
+&lt;/style&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;Element 1&lt;/li&gt;&lt;li&gt;Element 2&lt;/li&gt;&lt;li&gt;Element 3&lt;/li&gt;&lt;li&gt;Element 4&lt;/li&gt;
+  &lt;li&gt;Element 5&lt;/li&gt;&lt;li&gt;Element 6&lt;/li&gt;&lt;li&gt;Element 7&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;label class="tasca"&gt;&lt;input type="checkbox"&gt; Entregar la pràctica de CSS&lt;/label&gt;
+
+&lt;p class="cerca"&gt;Cerca: &lt;input type="search"&gt;&lt;/p&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Espai abans dels dos punts</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>a :hover { color: red; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>a:hover { color: red; }</code></pre>
+          <p>Amb espai, vol dir «qualsevol element amb el ratolí a sobre que sigui dins d'un enllaç».</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Confondre :first-child amb el primer d'un tipus</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>article p:first-child { font-weight: bold; }  /* l'article comença amb un h2 */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>article p:first-of-type { font-weight: bold; }</code></pre>
+          <p><code>:first-child</code> demana que sigui el primer fill de tots.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Repetir selectors</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>h1 a, h2 a, h3 a, h4 a { color: inherit; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>:is(h1, h2, h3, h4) a { color: inherit; }</code></pre>
+          <p><code>:is()</code> agrupa la part que canvia.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Posar a :hover el que és imprescindible</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.menu-ocult:hover .submenu { display: block; }  /* l'únic accés */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/* Que també funcioni amb el teclat (:focus-within) i amb el dit */</code></pre>
+          <p>Als mòbils no hi ha <code>:hover</code>.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Una pseudoclasse (<code>:nom</code>) tria elements per estat o posició. Pesa com una classe.</li>
+          <li>Interacció: <code>:hover</code>, <code>:active</code>, <code>:focus</code>, <code>:focus-visible</code>, <code>:focus-within</code>, <code>:target</code>.</li>
+          <li>Estructura: <code>:first-child</code>, <code>:last-child</code>, <code>:nth-child(An+B)</code>, <code>:nth-of-type()</code>, <code>:only-child</code>, <code>:empty</code>.</li>
+          <li>Formulari: <code>:checked</code>, <code>:disabled</code>, <code>:required</code>, <code>:user-invalid</code>, <code>:placeholder-shown</code>...</li>
+          <li>Lògiques: <code>:not()</code>, <code>:is()</code>, <code>:where()</code> i <code>:has()</code> (el selector pare).</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ["li:nth-child(odd)", "li:nth-child(2n+1)"], "propietat": "background-color", "valor": "#f1f5f9", "missatge": "li:nth-child(odd) amb background-color: #f1f5f9"},
+          {"css": "li:first-child", "propietat": "font-weight", "valors": ["bold", "700"], "missatge": "li:first-child amb font-weight: bold"},
+          {"css": "li:not(:last-child)", "propietat": "border-bottom-style", "valor": "solid", "missatge": "li:not(:last-child) amb border-bottom: 1px solid #cbd5e1"},
+          {"css": "li:not(:last-child)", "propietat": "border-bottom-color", "valor": "#cbd5e1", "missatge": "la vora de baix de color #cbd5e1"},
+          {"css": "li:has(input:checked)", "propietat": "color", "valor": "#64748b", "missatge": "li:has(input:checked) amb color: #64748b"},
+          {"css": "li:has(input:checked)", "propietat": ["text-decoration-line", "text-decoration"], "conte": "line-through", "missatge": "li:has(input:checked) amb text-decoration: line-through"},
+          {"css": ".nova:focus-within", "propietat": "outline-style", "valor": "solid", "missatge": ".nova:focus-within amb outline: 3px solid #93c5fd"},
+          {"css": ".nova:focus-within", "propietat": "outline-color", "valor": "#93c5fd", "missatge": "el contorn de .nova de color #93c5fd"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">La llista de tasques del projecte</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>li:nth-child(odd)</code>: <code>background-color: #f1f5f9</code> (files alternes).</li>
+  <li><code>li:first-child</code>: <code>font-weight: bold</code> (la primera tasca és la més important).</li>
+  <li><code>li:not(:last-child)</code>: <code>border-bottom: 1px solid #cbd5e1</code>.</li>
+  <li><code>li:has(input:checked)</code>: <code>color: #64748b</code> i <code>text-decoration: line-through</code> (les tasques fetes).</li>
+  <li><code>.nova:focus-within</code>: <code>outline: 3px solid #93c5fd</code> (el bloc per afegir tasques, quan s'escriu al camp).</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    padding: 8px;
+  }
+  .nova {
+    padding: 8px;
+  }
+&lt;/style&gt;
+
+&lt;h2&gt;Projecte de final de curs&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;label&gt;&lt;input type="checkbox"&gt; Triar el tema amb la tutora&lt;/label&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;label&gt;&lt;input type="checkbox" checked&gt; Fer l'esbós de les pantalles&lt;/label&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;label&gt;&lt;input type="checkbox"&gt; Programar la base de dades&lt;/label&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;label&gt;&lt;input type="checkbox"&gt; Preparar la presentació&lt;/label&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p class="nova"&gt;&lt;label&gt;Nova tasca: &lt;input type="text"&gt;&lt;/label&gt;&lt;/p&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>odd</code> són els senars: 1r, 3r, 5è...</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>:has()</code> va a l'element que vols pintar (el <code>li</code>), i a dins hi va el que ha de contenir.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>:focus-within</code> s'activa quan qualsevol element de dins té el focus.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    padding: 8px;
+  }
+  li:nth-child(odd) {
+    background-color: #f1f5f9;
+  }
+  li:first-child {
+    font-weight: bold;
+  }
+  li:not(:last-child) {
+    border-bottom: 1px solid #cbd5e1;
+  }
+  li:has(input:checked) {
+    color: #64748b;
+    text-decoration: line-through;
+  }
+  .nova {
+    padding: 8px;
+  }
+  .nova:focus-within {
+    outline: 3px solid #93c5fd;
+  }
+&lt;/style&gt;
+
+&lt;h2&gt;Projecte de final de curs&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;label&gt;&lt;input type="checkbox"&gt; Triar el tema amb la tutora&lt;/label&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;label&gt;&lt;input type="checkbox" checked&gt; Fer l'esbós de les pantalles&lt;/label&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;label&gt;&lt;input type="checkbox"&gt; Programar la base de dades&lt;/label&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;label&gt;&lt;input type="checkbox"&gt; Preparar la presentació&lt;/label&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p class="nova"&gt;&lt;label&gt;Nova tasca: &lt;input type="text"&gt;&lt;/label&gt;&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Sense afegir cap classe a l'HTML, el CSS sap quina és la primera tasca, quines són senars i quina és l'última. <code>:has()</code> mira dins de cada <code>li</code>: quan marques una casella, la tasca sencera es ratlla. I <code>:focus-within</code> destaca el bloc quan escrius al seu camp.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quins elements selecciona <code>li:nth-child(3n)</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> El 3r</label>
+          <label><input type="radio" name="q1" value="b"> El 3r, el 6è, el 9è...</label>
+          <label><input type="radio" name="q1" value="c"> Els tres primers</label>
+          <p class="explicacio"><code>n</code> va de 0 en endavant: 0, 3, 6, 9... (el 0 no existeix).</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Un <code>&lt;article&gt;</code> comença amb un <code>&lt;h2&gt;</code> i després té tres <code>&lt;p&gt;</code>. Què selecciona <code>article p:first-child</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> El primer <code>p</code></label>
+          <label><input type="radio" name="q2" value="b"> Cap element</label>
+          <label><input type="radio" name="q2" value="c"> Tots els <code>p</code></label>
+          <p class="explicacio">Cap <code>p</code> és el primer fill. Per al primer <code>p</code>: <code>p:first-of-type</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què selecciona <code>.targeta:has(img)</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Les imatges de dins de les targetes</label>
+          <label><input type="radio" name="q3" value="b"> Les targetes que contenen una imatge</label>
+          <label><input type="radio" name="q3" value="c"> Les targetes sense imatge</label>
+          <p class="explicacio"><code>:has()</code> selecciona l'element de l'esquerra segons el que conté.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Quan s'aplica <code>:focus-within</code> a un formulari?</legend>
+          <label><input type="radio" name="q4" value="a"> Quan el formulari té el focus o algun element de dins el té</label>
+          <label><input type="radio" name="q4" value="b"> Quan s'envia</label>
+          <label><input type="radio" name="q4" value="c"> Quan el ratolí és a sobre</label>
+          <p class="explicacio">Per exemple, quan l'usuari escriu en un dels seus camps.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes">Pseudoclasses (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:nth-child">:nth-child()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:has">:has()</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

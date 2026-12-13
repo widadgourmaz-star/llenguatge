@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funcions · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Una funció és un bloc de codi amb nom que es pot reutilitzar. Declarar i cridar funcions, paràmetres i arguments, return, valors per defecte, paràmetres rest, expressions de funció i hoisting.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-05-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Funcions</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="60"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Declarar una funció i cridar-la tantes vegades com calgui.</li>
+          <li>Passar dades amb paràmetres i tornar un resultat amb <code>return</code>.</li>
+          <li>Donar valors per defecte als paràmetres i rebre'n un nombre variable amb <code>...</code>.</li>
+          <li>Distingir una declaració de funció d'una expressió de funció.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="perque">Per què funcions</h2>
+      <p>Quan un mateix càlcul apareix en diversos llocs, copiar-lo és mala idea: si hi ha un error, l'has de corregir a tot arreu. Una <strong>funció</strong> guarda un bloc de codi amb un nom perquè el puguis fer servir sempre que vulguis:</p>
+      <pre><code>function saluda() {
+  console.log("Hola!");
+}
+
+saluda();   // Hola!
+saluda();   // Hola!</code></pre>
+      <ul>
+        <li><code>function saluda() { ... }</code> <strong>declara</strong> (defineix) la funció. Declarar-la no l'executa.</li>
+        <li><code>saluda()</code> la <strong>crida</strong> (l'executa). Els parèntesis són imprescindibles: <code>saluda</code> sense parèntesis és la funció mateixa, no una crida.</li>
+      </ul>
+      <p>Els noms de funció segueixen les mateixes regles que les variables i, per costum, comencen amb un verb en lowerCamelCase: <code>calculaTotal</code>, <code>mostraMissatge</code>, <code>esValid</code>.</p>
+      <h2 id="parametres">Paràmetres i arguments</h2>
+      <p>Una funció pot rebre dades. Els noms entre parèntesis de la declaració són els <strong>paràmetres</strong>; els valors que passes en cridar-la són els <strong>arguments</strong>:</p>
+      <pre><code>function saluda(nom) {          // nom és un paràmetre
+  console.log("Hola, " + nom + "!");
+}
+
+saluda("Marta");                // "Marta" és un argument → Hola, Marta!
+saluda("Pau");                  // Hola, Pau!</code></pre>
+      <p>Amb diversos paràmetres, se separen amb comes i els arguments s'assignen <strong>per ordre</strong>:</p>
+      <pre><code>function presenta(nom, curs) {
+  console.log(nom + " fa " + curs);
+}
+
+presenta("Laia", "DAW");   // Laia fa DAW</code></pre>
+      <p>JavaScript no comprova quants arguments passes:</p>
+      <ul>
+        <li>Si en passes <strong>menys</strong>, els paràmetres que falten valen <code>undefined</code>.</li>
+        <li>Si en passes <strong>més</strong>, els que sobren s'ignoren (però es poden llegir, com veuràs més avall).</li>
+      </ul>
+      <h2 id="return">Tornar un resultat: return</h2>
+      <p><code>return</code> fa dues coses: <strong>acaba la funció</strong> i <strong>torna un valor</strong> a qui l'ha cridada. El valor es pot guardar en una variable o fer servir directament:</p>
+      <pre><code>function quadrat(n) {
+  return n * n;
+}
+
+const a = quadrat(4);          // 16
+console.log(quadrat(3) + a);   // 9 + 16 = 25</code></pre>
+      <p>Una funció sense <code>return</code> (o amb un <code>return;</code> sol) torna <code>undefined</code>.</p>
+      <p>Hi ha una diferència important entre <strong>mostrar</strong> i <strong>tornar</strong>: <code>console.log</code> només escriu a la consola; <code>return</code> dona el valor al codi perquè el pugui continuar fent servir. Una funció de càlcul normalment ha de fer <code>return</code>, i qui la crida decideix què en fa (mostrar-lo, desar-lo, sumar-lo...).</p>
+      <p>Com que <code>return</code> acaba la funció, el codi que hi ha després no s'executa. Això permet sortir aviat quan una dada no és vàlida:</p>
+      <pre><code>function divideix(a, b) {
+  if (b === 0) {
+    return "No es pot dividir per 0";
+  }
+  return a / b;
+}</code></pre>
+      <h2 id="defecte">Valors per defecte</h2>
+      <p>Pots donar un valor a un paràmetre per si no arriba cap argument (o arriba <code>undefined</code>):</p>
+      <pre><code>function preuAmbIva(preu, iva = 0.21) {
+  return preu * (1 + iva);
+}
+
+preuAmbIva(100);         // 121 (fa servir 0.21)
+preuAmbIva(100, 0.10);   // 110</code></pre>
+      <p>Els paràmetres amb valor per defecte acostumen a anar al final.</p>
+      <h2 id="rest">Un nombre variable d'arguments: ...</h2>
+      <p>Si poses <code>...</code> davant de l'últim paràmetre (un <strong>paràmetre rest</strong>), rep <strong>tots els arguments que sobren dins d'un array</strong>:</p>
+      <pre><code>function suma(...nombres) {
+  let total = 0;
+  for (const n of nombres) {
+    total += n;
+  }
+  return total;
+}
+
+suma(1, 2);          // 3
+suma(5, 10, 15, 20); // 50
+suma();              // 0</code></pre>
+      <p>En codi antic veuràs l'objecte <code>arguments</code>, que existeix dins de les funcions declarades amb <code>function</code> i conté tots els arguments. Avui es prefereix <code>...</code>, perquè dona un array de veritat i el nom deixa clar què s'espera.</p>
+      <h2 id="expressions">Expressions de funció</h2>
+      <p>Una funció també es pot crear dins d'una expressió i guardar en una variable. Es diu <strong>expressió de funció</strong> i normalment no porta nom (funció <strong>anònima</strong>):</p>
+      <pre><code>const doble = function (n) {
+  return n * 2;
+};
+
+doble(5);   // 10</code></pre>
+      <p>Es crida igual. Les funcions són <strong>valors</strong> com els números o els textos: es poden guardar en variables, passar com a argument a una altra funció o tornar-se amb <code>return</code>. Ho faràs servir constantment (per exemple amb <code>addEventListener</code>, que rep la funció que s'ha d'executar en fer clic).</p>
+      <h2 id="hoisting">Declaració o expressió: el hoisting</h2>
+      <p>Les <strong>declaracions</strong> de funció es poden cridar <strong>abans</strong> de la línia on són escrites, perquè JavaScript les prepara abans d'executar el codi (<em>hoisting</em>, 'elevació'):</p>
+      <pre><code>console.log(triple(3));   // 9: funciona
+
+function triple(n) {
+  return n * 3;
+}</code></pre>
+      <p>Les <strong>expressions</strong> guardades amb <code>const</code> o <code>let</code> no: fins a la línia on es creen, la variable no es pot fer servir.</p>
+      <pre><code>console.log(meitat(8));   // ReferenceError
+
+const meitat = function (n) {
+  return n / 2;
+};</code></pre>
+      <p>Totes dues formes són correctes. Moltes guies recomanen declarar les funcions abans de fer-les servir, sigui quina sigui la forma, perquè el codi es llegeix de dalt a baix.</p>
+      <h2 id="bones">Bones pràctiques</h2>
+      <ul>
+        <li>Una funció ha de fer <strong>una sola cosa</strong> i el nom ho ha de dir.</li>
+        <li>Millor rebre les dades per paràmetre que llegir variables de fora: la funció és més fàcil de provar i de reutilitzar.</li>
+        <li>Si calcula alguna cosa, que la <strong>torni</strong> amb <code>return</code>; que mostrar-la ho faci qui la crida.</li>
+      </ul>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Crida les funcions amb altres valors. Què passa si a <code>presenta</code> no li passes el segon argument?</p>
+      <div class="editor" data-titol="Prova-ho: paràmetres i return" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  function presenta(nom, curs) {
+    console.log(nom + " fa " + curs);
+  }
+
+  function quadrat(n) {
+    return n * n;
+  }
+
+  presenta("Marta", "DAW");
+  presenta("Pau");
+
+  const a = quadrat(4);
+  console.log("Quadrat de 4:", a);
+  console.log("Quadrat de 3 + a:", quadrat(3) + a);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Afegeix més números a les crides de <code>suma</code>.</p>
+      <div class="editor" data-titol="Prova-ho: valors per defecte i ..." data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  function preuAmbIva(preu, iva = 0.21) {
+    return preu * (1 + iva);
+  }
+
+  function suma(...nombres) {
+    let total = 0;
+    for (const n of nombres) {
+      total += n;
+    }
+    return total;
+  }
+
+  console.log(preuAmbIva(100));
+  console.log(preuAmbIva(100, 0.10));
+  console.log(suma(1, 2));
+  console.log(suma(5, 10, 15, 20));
+  console.log(suma());
+&lt;/script&gt;</textarea>
+      </div>
+      <p>La mateixa funció es fa servir per a dos botons. La funció rep el text i el mostra.</p>
+      <div class="editor" data-titol="Prova-ho: una funció en un botó" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;button id="hola"&gt;Hola&lt;/button&gt;
+&lt;button id="adeu"&gt;Adéu&lt;/button&gt;
+&lt;p id="missatge"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  function mostra(text) {
+    document.getElementById("missatge").textContent = text;
+  }
+
+  document.getElementById("hola").addEventListener("click", function () {
+    mostra("Hola, Laia!");
+  });
+
+  document.getElementById("adeu").addEventListener("click", function () {
+    mostra("Fins demà!");
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar els parèntesis en cridar</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>function saluda() {
+  return "Hola";
+}
+console.log(saluda);   // mostra la funció, no "Hola"</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>console.log(saluda());   // Hola</code></pre>
+          <p>Sense <code>()</code> no s'executa: només fas referència a la funció.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Mostrar en lloc de tornar</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>function quadrat(n) {
+  console.log(n * n);
+}
+const x = quadrat(3) + 1;   // NaN: quadrat torna undefined</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>function quadrat(n) {
+  return n * n;
+}
+const x = quadrat(3) + 1;   // 10</code></pre>
+          <p>Si vols fer servir el resultat, la funció l'ha de tornar amb <code>return</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Codi després de return</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>function doble(n) {
+  return n * 2;
+  console.log("Fet");   // no s'executa mai
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>function doble(n) {
+  console.log("Fet");
+  return n * 2;
+}</code></pre>
+          <p><code>return</code> acaba la funció immediatament.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>return en una línia i el valor a la següent</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>function nom() {
+  return
+    "Marta";
+}
+nom();   // undefined</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>function nom() {
+  return "Marta";
+}</code></pre>
+          <p>Després de <code>return</code> JavaScript posa un punt i coma automàtic al final de la línia. El valor ha de començar a la mateixa línia.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>function nom(paràmetres) { ... }</code> declara una funció; <code>nom(arguments)</code> la crida.</li>
+          <li>Els arguments s'assignen als paràmetres per ordre; els que falten valen <code>undefined</code>.</li>
+          <li><code>return valor</code> acaba la funció i torna el valor. Sense <code>return</code>, torna <code>undefined</code>.</li>
+          <li><code>function f(a, b = 10)</code> dona un valor per defecte; <code>function f(...llista)</code> recull la resta d'arguments en un array.</li>
+          <li>Les funcions són valors: es poden guardar en variables (<code>const f = function () { ... }</code>) i passar com a argument.</li>
+          <li>Les declaracions es poden cridar abans de la seva línia (hoisting); les expressions guardades amb <code>const</code> no.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "typeof notaFinal === &#39;function&#39;", "missatge": "Existeix una funció anomenada notaFinal"},
+          {"js": "typeof notaFinal === &#39;function&#39; &amp;&amp; notaFinal(8, 6) === 7.2", "missatge": "notaFinal(8, 6) torna 7.2"},
+          {"js": "typeof notaFinal === &#39;function&#39; &amp;&amp; notaFinal(5, 10, 0.5) === 7.5", "missatge": "notaFinal(5, 10, 0.5) torna 7.5"},
+          {"js": "typeof notaFinal === &#39;function&#39; &amp;&amp; notaFinal(10, 0) === 6", "missatge": "notaFinal(10, 0) torna 6"},
+          {"js": "typeof notaFinal === &#39;function&#39; &amp;&amp; notaFinal(6.5, 8.25) === 7.2", "missatge": "notaFinal(6.5, 8.25) torna 7.2"},
+          {"js": "typeof notaFinal === &#39;function&#39; &amp;&amp; notaFinal(7, 4) === 5.8", "missatge": "notaFinal(7, 4) torna 5.8"},
+          {"patro": "pesTeoria = 0.6", "missatge": "pesTeoria té 0.6 com a valor per defecte"},
+          {"consola": "7.2", "exacte": true, "missatge": "La consola mostra 7.2"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La nota final del mòdul</h3>
+        <p>La nota d'un mòdul surt de la teoria i la pràctica. Per defecte la teoria compta un 60 % i la pràctica la resta.</p>
+      <p>Declara una funció <code>notaFinal(teoria, practica, pesTeoria)</code> que:</p>
+      <ol>
+        <li>Tingui <code>0.6</code> com a <strong>valor per defecte</strong> de <code>pesTeoria</code>.</li>
+        <li><strong>Torni</strong> (amb <code>return</code>, no amb <code>console.log</code>) la nota <code>teoria × pesTeoria + practica × (1 − pesTeoria)</code> arrodonida a <strong>un decimal</strong> com a número: fes servir <code>Math.round(nota * 10) / 10</code>.</li>
+      </ol>
+      <p>Per exemple, <code>notaFinal(8, 6)</code> torna <code>7.2</code> i <code>notaFinal(5, 10, 0.5)</code> torna <code>7.5</code>.</p>
+      <p>Després, mostra a la consola el resultat de <code>notaFinal(8, 6)</code>.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  // Declara aquí la funció notaFinal
+
+
+  // Mostra a la consola el resultat de notaFinal(8, 6)
+
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Capçalera: <code>function notaFinal(teoria, practica, pesTeoria = 0.6) { ... }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Dins: <code>const nota = teoria * pesTeoria + practica * (1 - pesTeoria);</code> i després <code>return Math.round(nota * 10) / 10;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Per mostrar-ho: <code>console.log(notaFinal(8, 6));</code>, fora de la funció.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 4</summary>
+          <div><p>Si <code>notaFinal(7, 4)</code> no et dona <code>5.8</code>, revisa que multipliquis la pràctica per <code>(1 - pesTeoria)</code> amb els parèntesis.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  function notaFinal(teoria, practica, pesTeoria = 0.6) {
+    const nota = teoria * pesTeoria + practica * (1 - pesTeoria);
+    return Math.round(nota * 10) / 10;
+  }
+
+  console.log(notaFinal(8, 6));
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Quan es crida <code>notaFinal(8, 6)</code>, <code>pesTeoria</code> no rep cap argument i val <code>0.6</code>. La nota és 8 × 0.6 + 6 × 0.4 = 7.2; com que els decimals del 0.6 i el 0.4 no són exactes en binari, <code>Math.round(nota * 10) / 10</code> garanteix un número net d'un decimal. La funció només calcula i torna el valor; mostrar-lo ho fa el <code>console.log</code> de fora, i així la mateixa funció serveix per a qualsevol altre ús.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què fa <code>function hola() { ... }</code> sola, sense cap altra línia?</legend>
+          <label><input type="radio" name="q1" value="a"> Executa el codi una vegada</label>
+          <label><input type="radio" name="q1" value="b"> Defineix la funció, però no l'executa</label>
+          <label><input type="radio" name="q1" value="c"> Dona un error</label>
+          <label><input type="radio" name="q1" value="d"> L'executa cada segon</label>
+          <p class="explicacio">Declarar no és executar: cal cridar-la amb <code>hola()</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Què torna una funció que no té <code>return</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> 0</label>
+          <label><input type="radio" name="q2" value="b"> null</label>
+          <label><input type="radio" name="q2" value="c"> undefined</label>
+          <label><input type="radio" name="q2" value="d"> Un text buit</label>
+          <p class="explicacio">Sense <code>return</code>, el resultat de la crida és <code>undefined</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Amb <code>function f(a, b = 5) { return a + b; }</code>, quant val <code>f(2)</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> 2</label>
+          <label><input type="radio" name="q3" value="b"> 7</label>
+          <label><input type="radio" name="q3" value="c"> NaN</label>
+          <label><input type="radio" name="q3" value="d"> undefined</label>
+          <p class="explicacio">b no rep argument i agafa el valor per defecte, 5.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què rep <code>nombres</code> a <code>function f(...nombres)</code> si crides <code>f(1, 2, 3)</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> El número 1</label>
+          <label><input type="radio" name="q4" value="b"> L'array [1, 2, 3]</label>
+          <label><input type="radio" name="q4" value="c"> El número 6</label>
+          <label><input type="radio" name="q4" value="d"> Tres variables separades</label>
+          <p class="explicacio">El paràmetre rest recull els arguments en un array.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. Quina d'aquestes crides funciona abans de la línia on es defineix la funció?</legend>
+          <label><input type="radio" name="q5" value="a"> Una declaració <code>function f() {}</code></label>
+          <label><input type="radio" name="q5" value="b"> Una expressió <code>const f = function () {}</code></label>
+          <label><input type="radio" name="q5" value="c"> Totes dues</label>
+          <label><input type="radio" name="q5" value="d"> Cap</label>
+          <p class="explicacio">Les declaracions s'eleven (hoisting); amb <code>const</code>, la variable no es pot fer servir abans de la seva línia.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions">MDN: Funcions (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters">MDN: Paràmetres per defecte</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters">MDN: Paràmetres rest</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/return">MDN: return</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

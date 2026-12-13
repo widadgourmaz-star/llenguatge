@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="L&#x27;objecte Math: arrodonir amb round, floor, ceil i trunc, potències i arrels, valor absolut, mínims i màxims, números a l&#x27;atzar amb random i la fórmula per obtenir enters entre dos valors.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-04-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Math</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="45"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Arrodonir números amb <code>Math.round</code>, <code>Math.floor</code>, <code>Math.ceil</code> i <code>Math.trunc</code>.</li>
+          <li>Fer servir <code>Math.max</code>, <code>Math.min</code>, <code>Math.abs</code>, <code>Math.sqrt</code> i <code>Math.pow</code>.</li>
+          <li>Generar enters a l'atzar entre dos valors amb <code>Math.random</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">L'objecte Math</h2>
+      <p><code>Math</code> és un objecte que ja existeix a JavaScript amb constants i funcions matemàtiques. No es crea amb <code>new</code>: es fa servir directament, <code>Math.nomDelMetode(...)</code>.</p>
+      <pre><code>Math.PI       // 3.141592653589793
+Math.E        // 2.718281828459045
+Math.SQRT2    // 1.4142135623730951</code></pre>
+      <h2 id="arrodonir">Arrodonir</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Mètode</th><th>Què fa</th><th><code>4.7</code></th><th><code>4.2</code></th><th><code>-4.7</code></th></tr></thead>
+  <tbody>
+    <tr><td><code>Math.round(x)</code></td><td>A l'enter més proper</td><td><code>5</code></td><td><code>4</code></td><td><code>-5</code></td></tr>
+    <tr><td><code>Math.floor(x)</code></td><td>Cap avall</td><td><code>4</code></td><td><code>4</code></td><td><code>-5</code></td></tr>
+    <tr><td><code>Math.ceil(x)</code></td><td>Cap amunt</td><td><code>5</code></td><td><code>5</code></td><td><code>-4</code></td></tr>
+    <tr><td><code>Math.trunc(x)</code></td><td>Treu els decimals</td><td><code>4</code></td><td><code>4</code></td><td><code>-4</code></td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Amb els negatius, <code>floor</code> i <code>trunc</code> són diferents: <code>floor</code> va cap avall (cap a -∞) i <code>trunc</code> només talla. Un detall de <code>round</code>: amb ,5 exacte arrodoneix cap amunt, també amb negatius (<code>Math.round(2.5)</code> és <code>3</code>, però <code>Math.round(-2.5)</code> és <code>-2</code>).</p>
+      <p>Per arrodonir a <strong>decimals</strong>, multiplica, arrodoneix i divideix: <code>Math.round(nota * 10) / 10</code> arrodoneix a una xifra decimal. Si només és per mostrar, <code>toFixed()</code> és més senzill.</p>
+      <h2 id="altres">Potències, arrels i altres</h2>
+      <pre><code>Math.pow(2, 10)     // 1024 (igual que 2 ** 10)
+Math.sqrt(81)       // 9: arrel quadrada
+Math.cbrt(27)       // 3: arrel cúbica
+Math.abs(-7)        // 7: valor absolut
+Math.sign(-7)       // -1 (1 si és positiu, 0 si és zero)
+Math.max(4, 9, 2)   // 9
+Math.min(4, 9, 2)   // 2
+Math.hypot(3, 4)    // 5: la hipotenusa</code></pre>
+      <p>Per trobar el màxim d'un array, expandeix-lo amb <code>...</code> (l'operador d'expansió, que veuràs amb els arrays):</p>
+      <pre><code>const notes = [7, 4.5, 9, 6];
+Math.max(...notes)   // 9</code></pre>
+      <p>També hi ha logaritmes (<code>Math.log</code>, <code>Math.log10</code>, <code>Math.log2</code>), trigonometria (<code>Math.sin</code>, <code>Math.cos</code>, <code>Math.tan</code>, amb angles en radians) i, des d'ES2026, <code>Math.sumPrecise(array)</code>, que suma una llista de números amb menys errors d'arrodoniment que sumar-los un a un.</p>
+      <h2 id="random">Números a l'atzar</h2>
+      <p><code>Math.random()</code> dona un número decimal a l'atzar <strong>entre 0 (inclòs) i 1 (no inclòs)</strong>: per exemple, <code>0.6830...</code>. Per obtenir un <strong>enter entre dos valors</strong>, inclosos tots dos, la fórmula és:</p>
+      <pre><code>Math.floor(Math.random() * (max - min + 1)) + min</code></pre>
+      <p>Pas a pas, per a un dau (de l'1 al 6):</p>
+      <ol>
+        <li><code>Math.random()</code> → un número de 0 a 0,999...</li>
+        <li><code>* 6</code> → de 0 a 5,999...</li>
+        <li><code>Math.floor(...)</code> → un enter de 0 a 5.</li>
+        <li><code>+ 1</code> → un enter de l'1 al 6.</li>
+      </ol>
+      <pre><code>const dau = Math.floor(Math.random() * 6) + 1;</code></pre>
+      <p>Per triar un element a l'atzar d'un array, l'índex va de 0 a <code>length - 1</code>:</p>
+      <pre><code>const alumnes = ["Marta", "Pau", "Laia"];
+const triat = alumnes[Math.floor(Math.random() * alumnes.length)];</code></pre>
+      <div class="caixa caixa-avis">
+<code>Math.random()</code> serveix per a jocs, sortejos i proves, però <strong>no és segur per a contrasenyes ni codis secrets</strong>: es pot predir. Per a això hi ha <code>crypto.getRandomValues()</code> i <code>crypto.randomUUID()</code>.
+</div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia el número i compara els quatre mètodes.</p>
+      <div class="editor" data-titol="Prova-ho: arrodonir" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const x = 4.7;
+  console.log("round:", Math.round(x));
+  console.log("floor:", Math.floor(x));
+  console.log("ceil:", Math.ceil(x));
+  console.log("trunc:", Math.trunc(x));
+
+  const nota = 7.46;
+  console.log("A una xifra decimal:", Math.round(nota * 10) / 10);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Prova amb altres valors.</p>
+      <div class="editor" data-titol="Prova-ho: altres funcions" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  console.log(Math.pow(2, 10), 2 ** 10);
+  console.log(Math.sqrt(81), Math.abs(-7));
+  console.log(Math.max(4, 9, 2), Math.min(4, 9, 2));
+
+  const notes = [7, 4.5, 9, 6];
+  console.log("Màxima:", Math.max(...notes));
+  console.log("Àrea d'un cercle de radi 3:", (Math.PI * 3 ** 2).toFixed(2));
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Prem el botó diverses vegades.</p>
+      <div class="editor" data-titol="Prova-ho: sorteig" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;button id="sorteig"&gt;Tria un alumne&lt;/button&gt;
+&lt;p id="resultat"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const alumnes = ["Marta", "Pau", "Laia", "Joan", "Aina"];
+
+  document.getElementById("sorteig").addEventListener("click", function () {
+    const index = Math.floor(Math.random() * alumnes.length);
+    document.getElementById("resultat").textContent = "Li toca a: " + alumnes[index];
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fer servir round per a un dau</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>Math.round(Math.random() * 6)   // de 0 a 6, i el 0 i el 6 surten la meitat de vegades</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>Math.floor(Math.random() * 6) + 1</code></pre>
+          <p>Amb <code>round</code> la distribució no és uniforme.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Oblidar el +1</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>Math.floor(Math.random() * 6)   // de 0 a 5</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>Math.floor(Math.random() * 6) + 1   // de 1 a 6</code></pre>
+          <p><code>Math.random()</code> comença a 0.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Passar un array a Math.max</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>Math.max([7, 9, 2])   // NaN</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>Math.max(...[7, 9, 2])   // 9</code></pre>
+          <p><code>Math.max</code> vol els números separats: expandeix l'array.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir Math.random per a contrasenyes</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const codi = Math.random().toString(36).slice(2);</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const codi = crypto.randomUUID();</code></pre>
+          <p><code>Math.random</code> no és criptogràficament segur.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>Math</code> té constants (<code>Math.PI</code>) i funcions; no es crea amb <code>new</code>.</li>
+          <li><code>round</code> (al més proper), <code>floor</code> (avall), <code>ceil</code> (amunt), <code>trunc</code> (treu decimals).</li>
+          <li><code>max</code>, <code>min</code>, <code>abs</code>, <code>sqrt</code>, <code>pow</code>; amb arrays, <code>Math.max(...array)</code>.</li>
+          <li><code>Math.random()</code> dona un decimal de 0 a 1 (sense l'1).</li>
+          <li>Enter entre <code>min</code> i <code>max</code>: <code>Math.floor(Math.random() * (max - min + 1)) + min</code>.</li>
+          <li>Per a valors secrets, <code>crypto</code>, no <code>Math.random</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "(function(){document.querySelector(&#39;#cares&#39;).value=&#39;6&#39;;const vistos=new Set();let ok=true;for(let i=0;i<300;i++){document.querySelector(&#39;#boto&#39;).click();const n=Number(document.querySelector(&#39;#resultat&#39;).textContent.trim());if(!Number.isInteger(n)||n<1||n>6){ok=false;break;}vistos.add(n);}return ok&amp;&amp;vistos.size===6;})()", "missatge": "Amb 6 cares, en 300 tirades surten tots els números de l&#39;1 al 6 i cap altre"},
+          {"js": "(function(){document.querySelector(&#39;#cares&#39;).value=&#39;20&#39;;const vistos=new Set();let ok=true;for(let i=0;i<800;i++){document.querySelector(&#39;#boto&#39;).click();const n=Number(document.querySelector(&#39;#resultat&#39;).textContent.trim());if(!Number.isInteger(n)||n<1||n>20){ok=false;break;}vistos.add(n);}return ok&amp;&amp;vistos.size===20;})()", "missatge": "Amb 20 cares, en 800 tirades surten tots els números de l&#39;1 al 20 i cap altre"},
+          {"patro": "Math.random()", "missatge": "Fas servir Math.random()"},
+          {"patro": "Math.floor(", "missatge": "Arrodoneixes cap avall amb Math.floor"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">El dau de N cares</h3>
+        <p>Completa el codi perquè cada clic al botó mostri a <code>#resultat</code> una tirada d'un dau amb el nombre de cares que indica el camp <code>#cares</code>: un <strong>enter a l'atzar entre 1 i el nombre de cares</strong>, tots dos inclosos.</p>
+      <p>El comprovador tirarà el dau centenars de vegades amb 6 i amb 20 cares: han de sortir tots els valors possibles i cap altre. Fes servir <code>Math.random()</code> i <code>Math.floor</code>, com a la fórmula de la lliçó.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;label for="cares"&gt;Cares del dau:&lt;/label&gt;
+&lt;input type="number" id="cares" value="6" min="2"&gt;
+&lt;button id="boto"&gt;Tira el dau&lt;/button&gt;
+&lt;p&gt;Resultat: &lt;strong id="resultat"&gt;&lt;/strong&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById("boto").addEventListener("click", function () {
+    const cares = Number(document.getElementById("cares").value);
+
+    // Calcula la tirada i mostra-la a #resultat
+
+  });
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Fórmula: <code>Math.floor(Math.random() * cares) + 1</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Guarda el resultat en una constant (<code>const tirada = ...;</code>) i posa-la a <code>#resultat</code> amb <code>textContent</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Si et surt el 0 o mai et surt el valor màxim, revisa el <code>+ 1</code> i que facis servir <code>floor</code> i no <code>round</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;label for="cares"&gt;Cares del dau:&lt;/label&gt;
+&lt;input type="number" id="cares" value="6" min="2"&gt;
+&lt;button id="boto"&gt;Tira el dau&lt;/button&gt;
+&lt;p&gt;Resultat: &lt;strong id="resultat"&gt;&lt;/strong&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById("boto").addEventListener("click", function () {
+    const cares = Number(document.getElementById("cares").value);
+
+    const tirada = Math.floor(Math.random() * cares) + 1;
+    document.getElementById("resultat").textContent = tirada;
+  });
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>Math.random() * cares</code> dona un decimal de 0 a gairebé <code>cares</code>; <code>Math.floor</code> el converteix en un enter de 0 a <code>cares - 1</code>, i el <code>+ 1</code> el desplaça de l'1 a <code>cares</code>. Cada valor té la mateixa probabilitat.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quant val <code>Math.floor(-3.2)</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> -3</label>
+          <label><input type="radio" name="q1" value="b"> -4</label>
+          <label><input type="radio" name="q1" value="c"> 3</label>
+          <label><input type="radio" name="q1" value="d"> -3.2</label>
+          <p class="explicacio"><code>floor</code> arrodoneix cap avall, i cap avall de -3,2 és -4.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quin rang de valors dona <code>Math.random()</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> De 0 a 1, tots dos inclosos</label>
+          <label><input type="radio" name="q2" value="b"> De 0 (inclòs) a 1 (no inclòs)</label>
+          <label><input type="radio" name="q2" value="c"> D'1 a 100</label>
+          <label><input type="radio" name="q2" value="d"> Qualsevol número</label>
+          <p class="explicacio">Mai arriba a 1.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quina expressió dona un enter de 0 a 9?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>Math.round(Math.random() * 9)</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>Math.floor(Math.random() * 10)</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>Math.random() * 10</code></label>
+          <label><input type="radio" name="q3" value="d"> <code>Math.ceil(Math.random() * 9)</code></label>
+          <p class="explicacio">Les altres no són uniformes, no són enters o no inclouen el 0.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Què dona <code>Math.max(...[3, 8, 5])</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> 8</label>
+          <label><input type="radio" name="q4" value="b"> [3, 8, 5]</label>
+          <label><input type="radio" name="q4" value="c"> NaN</label>
+          <label><input type="radio" name="q4" value="d"> 3</label>
+          <p class="explicacio">Els <code>...</code> passen els elements com a arguments.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math">MDN: Math</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/random">MDN: Math.random()</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

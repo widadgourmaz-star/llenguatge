@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marges · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Els marges: com separar elements, els valors d&#x27;un a quatre costats, centrar un bloc amb margin: auto, els marges negatius, el col·lapse de marges verticals i les propietats lògiques margin-inline i margin-block.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-03-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Marges</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com posar marges a cada costat o a tots alhora.</li>
+          <li>Com centrar horitzontalment un bloc amb <code>margin: auto</code>.</li>
+          <li>Què fan els marges negatius.</li>
+          <li>Què és el col·lapse de marges i quan passa.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">Què és el marge</h2>
+      <p>El <strong>marge</strong> és l'espai transparent de fora de la vora. Serveix per <strong>separar</strong> un element dels que té al voltant. No té color: sempre es veu el fons del pare.</p>
+      <pre><code>.targeta {
+  margin-top: 20px;
+  margin-right: 10px;
+  margin-bottom: 20px;
+  margin-left: 10px;
+}</code></pre>
+      <p>Accepta mides (<code>px</code>, <code>rem</code>, <code>em</code>...), percentatges (calculats sobre l'<strong>amplada</strong> del contenidor, també els de dalt i baix) i la paraula <code>auto</code>.</p>
+      <h2 id="abreujada">La propietat abreujada margin</h2>
+      <p>Com a les vores, d'un a quatre valors, en l'ordre dalt, dreta, baix, esquerra:</p>
+      <pre><code>margin: 20px;                 /* tots quatre */
+margin: 20px 10px;            /* dalt i baix 20px; dreta i esquerra 10px */
+margin: 20px 10px 0;          /* dalt 20px; costats 10px; baix 0 */
+margin: 20px 10px 0 5px;      /* dalt, dreta, baix, esquerra */</code></pre>
+      <p>El valor <code>0</code> no necessita unitat.</p>
+      <h2 id="navegador">Els marges que posa el navegador</h2>
+      <p>Molts elements ja tenen marges per defecte: el <code>&lt;body&gt;</code> (8px a Chrome), els paràgrafs, els títols i les llistes. Per això, encara que no escriguis cap CSS, el text no toca la vora de la finestra. Si vols treure el del <code>body</code>:</p>
+      <pre><code>body {
+  margin: 0;
+}</code></pre>
+      <h2 id="auto">Centrar amb margin: auto</h2>
+      <p>Si un element de bloc té una <strong>amplada</strong> i poses els marges esquerre i dret a <code>auto</code>, el navegador reparteix l'espai que sobra a parts iguals: l'element queda <strong>centrat horitzontalment</strong>.</p>
+      <pre><code>.contingut {
+  width: 600px;
+  margin: 0 auto;   /* dalt i baix 0; esquerra i dreta auto */
+}</code></pre>
+      <div class="caixa caixa-avis"><p class="caixa-titol">Només en horitzontal, i amb amplada</p><p>Sense <code>width</code> (o <code>max-width</code>), un bloc ja ocupa tota l'amplada i no sobra espai per repartir. I en el flux normal, <code>margin-top: auto</code> i <code>margin-bottom: auto</code> valen 0: no centren en vertical. Per centrar en vertical faràs servir Flexbox o Grid, a la lliçó «Alineació i centrat».</p></div>
+      <h2 id="negatius">Marges negatius</h2>
+      <p>Un marge pot ser <strong>negatiu</strong>. Llavors l'element s'apropa als altres, o fins i tot s'hi posa a sobre:</p>
+      <pre><code>.foto-destacada {
+  margin-top: -40px;   /* puja 40px i tapa una part de l'element de dalt */
+}</code></pre>
+      <p>Es fan servir poc, i amb compte, perquè és fàcil que el contingut quedi tapat. El <strong>padding</strong>, en canvi, no pot ser negatiu.</p>
+      <h2 id="collapse">El col·lapse de marges</h2>
+      <p>Aquest és el comportament dels marges que més sorprèn. Quan els marges <strong>verticals</strong> de dos blocs es toquen, <strong>no se sumen</strong>: es fusionen en un de sol, de la mida del <strong>més gran</strong>.</p>
+      <pre><code>h2 { margin-bottom: 30px; }
+p  { margin-top: 20px; }
+/* entre el h2 i el p hi ha 30px, no 50px */</code></pre>
+      <p>Passa en tres casos:</p>
+      <ul>
+  <li><strong>Germans seguits</strong>: el marge inferior d'un i el superior del següent.</li>
+  <li><strong>Pare i primer (o últim) fill</strong>: si el pare no té vora, padding ni contingut de línia que els separi, el <code>margin-top</code> del primer fill «surt» per sobre del pare. Per això, a vegades, posar un marge al títol de dins d'una caixa mou la caixa sencera.</li>
+  <li><strong>Blocs buits</strong>: el marge de dalt i el de baix d'un bloc sense contingut, vora, padding ni alçada es fusionen.</li>
+</ul>
+      <p>I <strong>no</strong> passa:</p>
+      <ul>
+  <li>Amb els marges horitzontals.</li>
+  <li>Dins d'un contenidor <code>display: flex</code> o <code>display: grid</code>.</li>
+  <li>Amb elements flotants (<code>float</code>) o amb posició absoluta.</li>
+</ul>
+      <p>Amb marges negatius, el resultat és la suma del positiu més gran i del negatiu més petit: <code>30px</code> i <code>-10px</code> donen <code>20px</code>.</p>
+      <div class="caixa caixa-nota"><p class="caixa-titol">Com evitar el problema del pare</p><p>Si el marge del primer fill surt fora del pare, pots donar al pare un <code>padding-top</code> (encara que sigui petit) o una vora, o fer que el pare sigui <code>display: flow-root</code>, que crea un context de format de bloc nou i impedeix el col·lapse.</p></div>
+      <h2 id="logiques">margin-inline i margin-block</h2>
+      <p>Com a les vores, hi ha propietats <strong>lògiques</strong> que segueixen la direcció del text: <code>margin-inline-start</code>, <code>margin-inline-end</code>, <code>margin-block-start</code> i <code>margin-block-end</code>. I les abreujades:</p>
+      <pre><code>.contingut {
+  margin-inline: auto;     /* esquerra i dreta: centra */
+  margin-block: 2rem;      /* dalt i baix */
+}</code></pre>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia els marges del <code>h2</code> i del <code>p</code>: l'espai entre ells és el més gran dels dos, no la suma. Després treu el <code>width</code> de <code>.centrat</code> i mira com deixa d'estar centrat.</p>
+      <div class="editor" data-titol="Prova-ho: marges, auto i col·lapse">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    background-color: #fef3c7;
+  }
+  .centrat {
+    width: 280px;
+    margin: 0 auto;
+    background-color: white;
+    border: 2px solid #1d4ed8;
+    padding: 4px 12px;
+  }
+  h2 {
+    margin-bottom: 30px;
+    background-color: #bfdbfe;
+  }
+  p {
+    margin-top: 20px;
+    background-color: #bbf7d0;
+  }
+  .negatiu {
+    margin-top: -16px;
+    background-color: #fecaca;
+  }
+&lt;/style&gt;
+
+&lt;div class="centrat"&gt;
+  &lt;h2&gt;Títol (margin-bottom: 30px)&lt;/h2&gt;
+  &lt;p&gt;Paràgraf (margin-top: 20px). Entre els dos hi ha 30px.&lt;/p&gt;
+  &lt;p class="negatiu"&gt;Aquest té margin-top: -16px i puja cap al paràgraf de dalt.&lt;/p&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Intentar centrar sense amplada</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.contingut { margin: 0 auto; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.contingut { max-width: 600px; margin: 0 auto; }</code></pre>
+          <p>Sense amplada, el bloc ja ocupa tota la línia i no hi ha espai per repartir.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar que els marges verticals se sumin</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>h2 { margin-bottom: 30px; }
+p { margin-top: 20px; }
+/* espero 50px */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/* l'espai és 30px: el més gran dels dos */</code></pre>
+          <p>Els marges verticals de blocs seguits col·lapsen.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir margin-top: auto per centrar en vertical</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.caixa { margin: auto; height: 100px; }  /* no queda al mig de la pàgina */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/* centrat vertical: Flexbox o Grid (mòdul 6) */</code></pre>
+          <p>En el flux normal, els marges <code>auto</code> verticals valen 0.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Marge per tenir més zona de clic</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>a.boto { margin: 12px; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>a.boto { padding: 12px; }</code></pre>
+          <p>El marge és fora de la vora i no forma part de l'element. Per a una zona de clic més gran, padding.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>El marge és l'espai transparent de fora de la vora; separa l'element dels altres.</li>
+          <li><code>margin</code> accepta d'un a quatre valors (dalt, dreta, baix, esquerra).</li>
+          <li>Un bloc amb amplada i <code>margin: 0 auto</code> queda centrat horitzontalment.</li>
+          <li>Els marges poden ser negatius; el padding no.</li>
+          <li>Els marges verticals es fusionen (col·lapse) i en queda el més gran; no passa en horitzontal ni dins de flex o grid.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": "body", "propietat": "margin-top", "valor": "0", "missatge": "body amb margin: 0"},
+          {"css": "body", "propietat": "margin-left", "valor": "0", "missatge": "body amb margin: 0 també als costats"},
+          {"css": ".pagina", "propietat": ["margin-left", "margin-inline-start"], "valor": "auto", "missatge": ".pagina amb margin-left: auto"},
+          {"css": ".pagina", "propietat": ["margin-right", "margin-inline-end"], "valor": "auto", "missatge": ".pagina amb margin-right: auto"},
+          {"css": ".pagina", "propietat": ["margin-top", "margin-block-start"], "valor": "0", "missatge": ".pagina amb 0 de marge a dalt"},
+          {"css": "h2", "propietat": "margin-top", "valor": "32px", "missatge": "h2 amb margin-top: 32px"},
+          {"css": "h2", "propietat": "margin-bottom", "valor": "8px", "missatge": "h2 amb margin-bottom: 8px"},
+          {"css": ".norma", "propietat": "margin-top", "valor": "0", "missatge": ".norma amb margin-top: 0"},
+          {"css": ".norma", "propietat": "margin-right", "valor": "0", "missatge": ".norma amb margin-right: 0"},
+          {"css": ".norma", "propietat": "margin-bottom", "valor": "12px", "missatge": ".norma amb margin-bottom: 12px"},
+          {"css": ".norma", "propietat": "margin-left", "valor": "24px", "missatge": ".norma amb margin-left: 24px"},
+          {"patro": "Espai: 20px", "missatge": "la resposta correcta al paràgraf #resposta (els marges verticals col·lapsen)"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La pàgina de normes de l'aula</h3>
+        <p><strong>Enunciat:</strong> organitza la pàgina amb marges:
+<ol>
+  <li>Treu el marge del <code>body</code> (<code>margin: 0</code>).</li>
+  <li>Centra <code>.pagina</code> horitzontalment: té <code>width: 600px</code> i ha de tenir els marges esquerre i dret <code>auto</code> (i 0 a dalt i a baix).</li>
+  <li>Els <code>h2</code>: <code>margin-top: 32px</code> i <code>margin-bottom: 8px</code>.</li>
+  <li>Les <code>.norma</code>: <code>margin: 0 0 12px 24px</code> (dalt 0, dreta 0, baix 12px, esquerra 24px).</li>
+</ol>
+Finalment, respon al paràgraf <code>#resposta</code>: si un <code>h2</code> té <code>margin-bottom: 8px</code> i la norma que el segueix tingués <code>margin-top: 20px</code>, quin espai hi hauria entre els dos? Escriu-ho així: <code>Espai: 20px</code>, amb el número correcte.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  .pagina {
+    width: 600px;
+  }
+&lt;/style&gt;
+
+&lt;div class="pagina"&gt;
+  &lt;h1&gt;Normes de l'aula&lt;/h1&gt;
+  &lt;h2&gt;Ordinadors&lt;/h2&gt;
+  &lt;p class="norma"&gt;Apaga l'ordinador en acabar.&lt;/p&gt;
+  &lt;p class="norma"&gt;No instal·lis programes sense permís.&lt;/p&gt;
+  &lt;h2&gt;Convivència&lt;/h2&gt;
+  &lt;p class="norma"&gt;Deixa la taula neta.&lt;/p&gt;
+  &lt;p id="resposta"&gt;Espai: ???&lt;/p&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Centrar: <code>margin: 0 auto;</code> dins de <code>.pagina</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Quatre valors en l'ordre dalt, dreta, baix, esquerra: <code>margin: 0 0 12px 24px;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Els marges verticals no se sumen: es queda el més gran.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    margin: 0;
+  }
+  .pagina {
+    width: 600px;
+    margin: 0 auto;
+  }
+  h2 {
+    margin-top: 32px;
+    margin-bottom: 8px;
+  }
+  .norma {
+    margin: 0 0 12px 24px;
+  }
+&lt;/style&gt;
+
+&lt;div class="pagina"&gt;
+  &lt;h1&gt;Normes de l'aula&lt;/h1&gt;
+  &lt;h2&gt;Ordinadors&lt;/h2&gt;
+  &lt;p class="norma"&gt;Apaga l'ordinador en acabar.&lt;/p&gt;
+  &lt;p class="norma"&gt;No instal·lis programes sense permís.&lt;/p&gt;
+  &lt;h2&gt;Convivència&lt;/h2&gt;
+  &lt;p class="norma"&gt;Deixa la taula neta.&lt;/p&gt;
+  &lt;p id="resposta"&gt;Espai: 20px&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>margin: 0 auto</code> reparteix l'espai sobrant entre l'esquerra i la dreta i centra la pàgina. Entre el <code>h2</code> (8px a baix) i un paràgraf amb 20px a dalt, els marges col·lapsen i queda el més gran: 20px, no 28px.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què vol dir <code>margin: 10px 20px;</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Dalt 10px, la resta 20px</label>
+          <label><input type="radio" name="q1" value="b"> Dalt i baix 10px; esquerra i dreta 20px</label>
+          <label><input type="radio" name="q1" value="c"> Esquerra 10px, dreta 20px</label>
+          <p class="explicacio">Amb dos valors: vertical i horitzontal.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què cal perquè <code>margin: 0 auto</code> centri un bloc?</legend>
+          <label><input type="radio" name="q2" value="a"> Res més</label>
+          <label><input type="radio" name="q2" value="b"> Que el bloc tingui una amplada (<code>width</code> o <code>max-width</code>)</label>
+          <label><input type="radio" name="q2" value="c"> Que el pare tingui <code>text-align: center</code></label>
+          <p class="explicacio">Sense amplada no sobra espai per repartir.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Un <code>h2</code> té <code>margin-bottom: 40px</code> i el <code>p</code> següent <code>margin-top: 25px</code>. Quin espai hi ha entre ells?</legend>
+          <label><input type="radio" name="q3" value="a"> 65px</label>
+          <label><input type="radio" name="q3" value="b"> 40px</label>
+          <label><input type="radio" name="q3" value="c"> 25px</label>
+          <p class="explicacio">Els marges verticals col·lapsen: es queda el més gran.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. En quin cas <strong>no</strong> hi ha col·lapse de marges?</legend>
+          <label><input type="radio" name="q4" value="a"> Entre dos paràgrafs seguits</label>
+          <label><input type="radio" name="q4" value="b"> Entre dos elements dins d'un contenidor <code>display: flex</code></label>
+          <label><input type="radio" name="q4" value="c"> Entre un pare sense padding i el seu primer fill</label>
+          <p class="explicacio">Dins de flex i grid els marges no col·lapsen.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Quina d'aquestes declaracions és <strong>invàlida</strong>?</legend>
+          <label><input type="radio" name="q5" value="a"> <code>margin: -10px;</code></label>
+          <label><input type="radio" name="q5" value="b"> <code>padding: -10px;</code></label>
+          <label><input type="radio" name="q5" value="c"> <code>margin: 0 auto;</code></label>
+          <p class="explicacio">El padding no pot ser negatiu; el marge sí.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/margin">margin</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Margin_collapsing">El col·lapse de marges</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Introduction">Introducció al model de caixa</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

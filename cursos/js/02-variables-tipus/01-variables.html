@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Variables · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Les variables guarden dades amb un nom. Com es declaren amb let, const i var, què val una variable sense valor, com es canvia el valor i quina de les tres paraules triar.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-02-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Variables</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Declarar variables i donar-los valor.</li>
+          <li>Saber què és <code>undefined</code> i per què una variable pot no tenir valor.</li>
+          <li>Canviar el valor d'una variable i fer servir el seu valor anterior.</li>
+          <li>Triar entre <code>const</code>, <code>let</code> i <code>var</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">Què és una variable</h2>
+      <p>Una <strong>variable</strong> és un nom que guarda un valor, com una capsa amb una etiqueta. Després pots fer servir el nom en lloc del valor:</p>
+      <pre><code>let nom = "Marta";
+let edat = 17;
+
+console.log(nom);        // Marta
+console.log(edat + 1);   // 18</code></pre>
+      <p>Crear una variable s'anomena <strong>declarar-la</strong>. JavaScript té tres paraules per fer-ho: <code>let</code>, <code>const</code> i <code>var</code>.</p>
+      <h2 id="declarar">Declarar i assignar</h2>
+      <p>Pots declarar una variable i donar-li valor (<strong>assignar</strong>) en un sol pas, o en dos:</p>
+      <pre><code>let curs = "1r DAW";   // declarar i assignar alhora
+
+let grup;              // declarar sense valor
+grup = "A";            // assignar més tard</code></pre>
+      <p>Una variable declarada sense valor val <strong><code>undefined</code></strong>, un valor especial que vol dir «encara no té valor»:</p>
+      <pre><code>let grup;
+console.log(grup);     // undefined</code></pre>
+      <p>També pots declarar-ne diverses en una sentència, separades per comes, però és més clar fer-ho una per línia:</p>
+      <pre><code>let x = 1, y = 2, z = 3;   // vàlid</code></pre>
+      <h2 id="canviar">Canviar el valor</h2>
+      <p>Amb <code>let</code>, pots donar un valor nou a la variable quan vulguis. El valor anterior es perd:</p>
+      <pre><code>let punts = 10;
+punts = 25;
+console.log(punts);    // 25</code></pre>
+      <p>Molt sovint el valor nou es calcula a partir de l'antic. Recorda que <code>=</code> vol dir «guarda a l'esquerra el que dona la dreta»:</p>
+      <pre><code>let punts = 10;
+punts = punts + 5;     // es calcula 10 + 5 i es guarda: punts val 15</code></pre>
+      <h2 id="tres">let, const o var?</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th></th><th><code>const</code></th><th><code>let</code></th><th><code>var</code></th></tr></thead>
+  <tbody>
+    <tr><td>Es pot canviar el valor</td><td>No</td><td>Sí</td><td>Sí</td></tr>
+    <tr><td>Àmbit</td><td>El bloc <code>{ }</code></td><td>El bloc <code>{ }</code></td><td>Tota la funció</td></tr>
+    <tr><td>Des de quan</td><td>ES2015</td><td>ES2015</td><td>Sempre</td></tr>
+    <tr><td>Quan fer-la servir</td><td>Per defecte</td><td>Si el valor ha de canviar</td><td>Només en codi antic</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>La recomanació habitual és:</p>
+      <ol>
+        <li>Fes servir <strong><code>const</code></strong> sempre que el valor no hagi de canviar (la majoria de casos).</li>
+        <li>Fes servir <strong><code>let</code></strong> quan sàpigues que el valor canviarà (un comptador, un total...).</li>
+        <li><strong>No facis servir <code>var</code></strong> en codi nou. El trobaràs en codi antic i en tutorials vells, i per això cal conèixer-lo.</li>
+      </ol>
+      <p>Les dues lliçons següents expliquen <code>let</code> i <code>const</code> a fons.</p>
+      <h2 id="var">var, la manera antiga</h2>
+      <p>Fins al 2015, <code>var</code> era l'única manera de declarar variables. Té comportaments que provoquen errors:</p>
+      <ul>
+        <li>Es pot declarar dues vegades la mateixa variable sense cap avís.</li>
+        <li>No respecta els blocs <code>{ }</code>: una variable creada dins d'un bloc es veu a fora.</li>
+        <li>Es pot fer servir abans de la línia on es declara (val <code>undefined</code>).</li>
+      </ul>
+      <pre><code>console.log(ciutat);   // undefined, sense error
+var ciutat = "Girona";
+var ciutat = "Lleida"; // cap error: s'ha tornat a declarar</code></pre>
+      <p>Amb <code>let</code> i <code>const</code>, aquests casos donen un error que t'avisa del problema.</p>
+      <h2 id="sense">Sense declarar</h2>
+      <p>Si assignes un valor a un nom que no has declarat, en codi antic es crea una variable global sense avisar. És un error difícil de trobar: declara sempre les variables.</p>
+      <pre><code>total = 10;   // no facis això: falta let o const</code></pre>
+      <p>En mode estricte (<code>"use strict";</code>) i dins dels mòduls, que el fan servir sempre, això dona un <code>ReferenceError</code>.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Executa-ho i mira la consola. Després canvia els valors inicials.</p>
+      <div class="editor" data-titol="Prova-ho: declarar, assignar i canviar" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  let nom = "Pau";
+  let punts;
+
+  console.log(nom);
+  console.log(punts);        // encara no té valor
+
+  punts = 10;
+  console.log(punts);
+
+  punts = punts + 5;
+  console.log("Ara té", punts, "punts");
+&lt;/script&gt;</textarea>
+      </div>
+      <p>La variable guarda els clics entre un clic i el següent. Prova de canviar el <code>+ 1</code> per <code>+ 10</code>.</p>
+      <div class="editor" data-titol="Prova-ho: un comptador de clics" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;button id="boto"&gt;Suma un punt&lt;/button&gt;
+&lt;p id="marcador"&gt;Punts: 0&lt;/p&gt;
+
+&lt;script&gt;
+  let punts = 0;
+
+  document.getElementById("boto").addEventListener("click", function () {
+    punts = punts + 1;
+    document.getElementById("marcador").textContent = "Punts: " + punts;
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fer servir una variable abans de declarar-la amb let</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>console.log(nota);
+let nota = 8;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>let nota = 8;
+console.log(nota);</code></pre>
+          <p>Dona un ReferenceError. Declara-la abans de fer-la servir.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Declarar-la dues vegades amb let</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>let nota = 8;
+let nota = 9;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>let nota = 8;
+nota = 9;</code></pre>
+          <p>SyntaxError: per canviar el valor no es torna a escriure <code>let</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Oblidar let o const</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>total = 10;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>let total = 10;</code></pre>
+          <p>Sense declarar, en codi antic crea una variable global; en mode estricte, dona error.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Pensar que = compara</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>let punts = 10;
+punts = punts + 5;   // «10 és igual a 15?»</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>// = assigna: calcula la dreta i la guarda a l'esquerra
+punts = punts + 5;   // ara punts val 15</code></pre>
+          <p>Per comparar hi ha <code>===</code>, que veuràs a la lliçó d'operadors.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Una variable guarda un valor amb un nom.</li>
+          <li>Declarar: <code>let nom = valor;</code>. Sense valor, val <code>undefined</code>.</li>
+          <li>Per canviar-ne el valor: <code>nom = nouValor;</code>, sense tornar a escriure <code>let</code>.</li>
+          <li><code>const</code> per defecte, <code>let</code> si el valor canvia, <code>var</code> mai en codi nou.</li>
+          <li>Declara sempre les variables abans de fer-les servir.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"consola": ["primer: Pau", "segon: Marta"], "exacte": true, "missatge": "La consola mostra primer: Pau i segon: Marta"},
+          {"js": "primer === &#39;Pau&#39; &amp;&amp; segon === &#39;Marta&#39;", "missatge": "Les variables tenen els valors intercanviats"},
+          {"js": "typeof temporal !== &#39;undefined&#39;", "missatge": "Fas servir una variable temporal"},
+          {"noConte": "primer = \"Pau\"", "missatge": "No escrius «Pau» directament a primer"},
+          {"noConte": "segon = \"Marta\"", "missatge": "No escrius «Marta» directament a segon"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">Intercanvia dues variables</h3>
+        <p>La variable <code>primer</code> guarda <strong>Marta</strong> i la variable <code>segon</code> guarda <strong>Pau</strong>. Intercanvia'n els valors perquè <code>primer</code> valgui <strong>Pau</strong> i <code>segon</code> valgui <strong>Marta</strong>.</p>
+      <ul>
+        <li>No pots tornar a escriure els noms entre cometes: els valors han de passar d'una variable a l'altra.</li>
+        <li>Fes servir una tercera variable, <code>temporal</code>, per no perdre cap valor.</li>
+      </ul>
+      <p>La consola ha de mostrar <strong>primer: Pau</strong> i després <strong>segon: Marta</strong>.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  let primer = "Marta";
+  let segon = "Pau";
+
+  // Intercanvia els valors aquí
+
+
+  console.log("primer: " + primer);
+  console.log("segon: " + segon);
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Si fas <code>primer = segon;</code> directament, perds «Marta». Primer guarda-la.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Ordre: <code>temporal</code> agafa el valor de <code>primer</code>; <code>primer</code> agafa el de <code>segon</code>; <code>segon</code> agafa el de <code>temporal</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Declara la temporal amb <code>let temporal = primer;</code></p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  let primer = "Marta";
+  let segon = "Pau";
+
+  let temporal = primer;
+  primer = segon;
+  segon = temporal;
+
+  console.log("primer: " + primer);
+  console.log("segon: " + segon);
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Una variable només guarda un valor: si <code>primer</code> rep el valor de <code>segon</code>, el que tenia es perd. La variable <code>temporal</code> el guarda mentrestant. És el mateix que fas quan intercanvies el contingut de dos gots amb l'ajuda d'un tercer.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>1. Què mostra <code>let x; console.log(x);</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> 0</label>
+          <label><input type="radio" name="q1" value="b"> null</label>
+          <label><input type="radio" name="q1" value="c"> undefined</label>
+          <label><input type="radio" name="q1" value="d"> Un error</label>
+          <p class="explicacio">Una variable declarada sense valor val <code>undefined</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Després de <code>let a = 4; a = a + 6;</code>, quant val <code>a</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> 4</label>
+          <label><input type="radio" name="q2" value="b"> 6</label>
+          <label><input type="radio" name="q2" value="c"> 10</label>
+          <label><input type="radio" name="q2" value="d"> a + 6</label>
+          <p class="explicacio">Es calcula <code>4 + 6</code> i el resultat es guarda a <code>a</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>3. Quina paraula és la recomanada per defecte?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>var</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>let</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>const</code></label>
+          <label><input type="radio" name="q3" value="d"> Cap: no cal declarar</label>
+          <p class="explicacio"><code>const</code> si el valor no canvia; <code>let</code> si canvia.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>4. Què passa amb <code>let nota = 8; let nota = 9;</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> nota val 9</label>
+          <label><input type="radio" name="q4" value="b"> nota val 8</label>
+          <label><input type="radio" name="q4" value="c"> SyntaxError: no es pot tornar a declarar</label>
+          <label><input type="radio" name="q4" value="d"> Es creen dues variables</label>
+          <p class="explicacio">Per canviar el valor, escriu només <code>nota = 9;</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Per què no es recomana <code>var</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> Perquè és més lent</label>
+          <label><input type="radio" name="q5" value="b"> Perquè permet redeclarar, no respecta els blocs i es pot fer servir abans de declarar-la</label>
+          <label><input type="radio" name="q5" value="c"> Perquè ja no funciona</label>
+          <label><input type="radio" name="q5" value="d"> Perquè només accepta números</label>
+          <p class="explicacio"><code>let</code> i <code>const</code> donen errors en aquests casos i et protegeixen.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#declarations">MDN: Declaracions de variables (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/var">MDN: var</a></li>
+        <li><a href="https://javascript.info/variables">javascript.info: Variables</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

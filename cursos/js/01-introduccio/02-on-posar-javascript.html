@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>On posar JavaScript · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="L&#x27;element &lt;script&gt; dins de la pàgina o en un fitxer extern, per què importa on el poses, què fan defer i async, i per què és millor evitar els atributs onclick.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-01-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>On posar JavaScript</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Escriure JavaScript dins d'un element <code>&lt;script&gt;</code> i en un fitxer <code>.js</code> extern.</li>
+          <li>Entendre per què un script no troba un element que encara no existeix.</li>
+          <li>Triar entre posar el script al final del <code>&lt;body&gt;</code> o al <code>&lt;head&gt;</code> amb <code>defer</code>.</li>
+          <li>Saber quan fer servir <code>async</code> i per què és millor <code>addEventListener</code> que <code>onclick</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="script">L'element &lt;script&gt;</h2>
+      <p>El codi JavaScript d'una pàgina va dins d'un element <code>&lt;script&gt;</code>. Pot anar al <code>&lt;head&gt;</code> o al <code>&lt;body&gt;</code>, i en pots posar tants com vulguis: s'executen en l'ordre en què apareixen.</p>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;La meva pàgina&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1 id="titol"&gt;Hola&lt;/h1&gt;
+
+  &lt;script&gt;
+    document.getElementById("titol").textContent = "Hola des de JavaScript";
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <p>No cal escriure <code>type="text/javascript"</code>: JavaScript és el llenguatge per defecte.</p>
+      <h2 id="ordre">L'ordre importa</h2>
+      <p>El navegador llegeix l'HTML de dalt a baix. Quan troba un <code>&lt;script&gt;</code> normal, <strong>s'atura, l'executa i després continua</strong>. Per tant, un script només pot fer servir els elements que hi ha <strong>abans</strong> d'ell.</p>
+      <pre><code>&lt;script&gt;
+  document.getElementById("titol").textContent = "Hola";   // error!
+&lt;/script&gt;
+&lt;h1 id="titol"&gt;Títol&lt;/h1&gt;</code></pre>
+      <p>Quan s'executa el script, el <code>&lt;h1&gt;</code> encara no existeix: <code>getElementById</code> torna <code>null</code>, i la consola de Chrome diu <code>Cannot set properties of null (setting 'textContent')</code> (Firefox ho explica amb altres paraules). És un dels errors més habituals quan es comença.</p>
+      <p>La solució clàssica és posar els scripts <strong>al final del <code>&lt;body&gt;</code></strong>, quan tots els elements ja existeixen.</p>
+      <h2 id="extern">Fitxers externs</h2>
+      <p>En una web real, el codi va en fitxers <code>.js</code> a part, igual que el CSS va en fitxers <code>.css</code>:</p>
+      <pre><code>&lt;script src="js/app.js"&gt;&lt;/script&gt;</code></pre>
+      <p>I el fitxer <code>js/app.js</code> conté només JavaScript, <strong>sense</strong> l'etiqueta <code>&lt;script&gt;</code>:</p>
+      <pre><code>document.getElementById("titol").textContent = "Hola des d'un fitxer extern";</code></pre>
+      <p>Avantatges:</p>
+      <ul>
+        <li>L'HTML i el JavaScript queden separats i són més fàcils de mantenir.</li>
+        <li>Diverses pàgines poden fer servir el mateix fitxer.</li>
+        <li>El navegador desa el fitxer a la memòria cau i no el torna a baixar a cada pàgina.</li>
+      </ul>
+      <p>L'<code>src</code> pot ser una ruta relativa (<code>js/app.js</code>), absoluta des de l'arrel (<code>/js/app.js</code>) o una URL completa d'un altre servidor. Si un <code>&lt;script&gt;</code> té <code>src</code>, el codi que hi escriguis a dins s'ignora.</p>
+      <h2 id="defer">defer i async</h2>
+      <p>Un script extern normal atura la lectura de la pàgina mentre es baixa i s'executa. Els atributs <code>defer</code> i <code>async</code> (només per a scripts externs) ho canvien:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Atribut</th><th>Es baixa</th><th>S'executa</th><th>Ordre</th></tr></thead>
+  <tbody>
+    <tr><td>(cap)</td><td>Aturant la pàgina</td><td>De seguida, abans de continuar</td><td>El del document</td></tr>
+    <tr><td><code>defer</code></td><td>Mentre es llegeix la pàgina</td><td>Quan s'ha llegit tot l'HTML (abans de l'esdeveniment <code>DOMContentLoaded</code>)</td><td>El del document</td></tr>
+    <tr><td><code>async</code></td><td>Mentre es llegeix la pàgina</td><td>Tan aviat com ha arribat</td><td>Cap garantia</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>La manera més habitual avui és posar els scripts al <code>&lt;head&gt;</code> amb <strong><code>defer</code></strong>: es baixen aviat i s'executen quan tots els elements ja existeixen.</p>
+      <pre><code>&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;La meva pàgina&lt;/title&gt;
+  &lt;script src="js/app.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;</code></pre>
+      <p><code>async</code> és per a scripts independents, que no depenen de la pàgina ni d'altres scripts (per exemple, un comptador de visites). <code>defer</code> <strong>no fa res en un script sense <code>src</code></strong>: un script escrit dins de la pàgina s'executa sempre on és.</p>
+      <p>Els scripts amb <code>type="module"</code> (els veurem a la lliçó de mòduls) ja es comporten com si tinguessin <code>defer</code>.</p>
+      <h2 id="esdeveniment">Esperar que la pàgina estigui llesta</h2>
+      <p>Si un script ha d'anar abans dels elements i no pot fer servir <code>defer</code> (perquè és dins de la pàgina), pot esperar l'esdeveniment <code>DOMContentLoaded</code>, que passa quan s'ha llegit tot l'HTML:</p>
+      <pre><code>&lt;script&gt;
+  document.addEventListener("DOMContentLoaded", function () {
+    document.getElementById("titol").textContent = "Ara sí";
+  });
+&lt;/script&gt;
+&lt;h1 id="titol"&gt;Títol&lt;/h1&gt;</code></pre>
+      <h2 id="onclick">Atributs d'esdeveniment: onclick</h2>
+      <p>També trobaràs JavaScript escrit directament en atributs de l'HTML:</p>
+      <pre><code>&lt;button onclick="alert('Hola')"&gt;Saluda&lt;/button&gt;</code></pre>
+      <p>Funciona, i és molt habitual en tutorials antics, però barreja l'HTML amb el codi, és difícil de mantenir i moltes webs el bloquegen per seguretat amb la política CSP. És millor donar un <code>id</code> a l'element i connectar el codi des del script amb <code>addEventListener</code>:</p>
+      <pre><code>&lt;button id="saluda"&gt;Saluda&lt;/button&gt;
+
+&lt;script&gt;
+  document.getElementById("saluda").addEventListener("click", function () {
+    alert("Hola");
+  });
+&lt;/script&gt;</code></pre>
+      <div class="caixa caixa-info">
+Als editors de CodiClar escrius l'HTML i el JavaScript en un sol requadre, i per això el codi va dins de <code>&lt;script&gt;</code>. A la pàgina <a href="../../../prova.html">Prova el codi</a> tens una pestanya de JavaScript a part, que funciona com un fitxer extern.
+</div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>El primer script falla perquè el paràgraf encara no existeix: mira l'error de la consola. El segon funciona. Mou el primer script al final i torna a executar.</p>
+      <div class="editor" data-titol="Prova-ho: un script massa d'hora" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  document.getElementById("primer").textContent = "Canviat pel primer script";
+&lt;/script&gt;
+
+&lt;p id="primer"&gt;Primer paràgraf&lt;/p&gt;
+&lt;p id="segon"&gt;Segon paràgraf&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById("segon").textContent = "Canviat pel segon script";
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Aquest script és abans del paràgraf, però espera que s'hagi llegit tota la pàgina.</p>
+      <div class="editor" data-titol="Prova-ho: DOMContentLoaded" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  document.addEventListener("DOMContentLoaded", function () {
+    document.getElementById("missatge").textContent = "La pàgina ja estava llesta.";
+  });
+&lt;/script&gt;
+
+&lt;p id="missatge"&gt;Esperant...&lt;/p&gt;</textarea>
+      </div>
+      <p>Els dos botons fan el mateix. El segon segueix la manera recomanada.</p>
+      <div class="editor" data-titol="Prova-ho: de onclick a addEventListener" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;button onclick="alert('Hola des de l\'atribut onclick')"&gt;Amb onclick&lt;/button&gt;
+&lt;button id="boto"&gt;Amb addEventListener&lt;/button&gt;
+
+&lt;script&gt;
+  document.getElementById("boto").addEventListener("click", function () {
+    alert("Hola des de addEventListener");
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fer servir un element abans que existeixi</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;script&gt;
+  document.getElementById("menu").hidden = true;
+&lt;/script&gt;
+&lt;nav id="menu"&gt;...&lt;/nav&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;nav id="menu"&gt;...&lt;/nav&gt;
+&lt;script&gt;
+  document.getElementById("menu").hidden = true;
+&lt;/script&gt;</code></pre>
+          <p>Error típic: <code>Cannot set properties of null</code>. Posa el script després o fes servir <code>defer</code> si és extern.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Posar <code>&lt;script&gt;</code> dins del fitxer .js</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>// js/app.js
+&lt;script&gt;
+  console.log("Hola");
+&lt;/script&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>// js/app.js
+console.log("Hola");</code></pre>
+          <p>Un fitxer <code>.js</code> només pot contenir JavaScript. L'etiqueta va a l'HTML.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Tancar el script a la manera XML</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;script src="js/app.js" /&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;script src="js/app.js"&gt;&lt;/script&gt;</code></pre>
+          <p>En HTML, <code>&lt;script&gt;</code> necessita sempre l'etiqueta de tancament.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Escriure codi dins d'un script amb src</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;script src="js/app.js"&gt;
+  console.log("Això no s'executa");
+&lt;/script&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;script src="js/app.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  console.log("Això sí");
+&lt;/script&gt;</code></pre>
+          <p>Si hi ha <code>src</code>, el contingut de dins s'ignora.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar que defer funcioni en un script de dins de la pàgina</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;script defer&gt;
+  document.getElementById("titol").textContent = "Hola";
+&lt;/script&gt;
+&lt;h1 id="titol"&gt;...&lt;/h1&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;h1 id="titol"&gt;...&lt;/h1&gt;
+&lt;script&gt;
+  document.getElementById("titol").textContent = "Hola";
+&lt;/script&gt;</code></pre>
+          <p><code>defer</code> només té efecte en scripts externs (amb <code>src</code>).</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>El JavaScript va dins de <code>&lt;script&gt;</code> o en un fitxer <code>.js</code> enllaçat amb <code>&lt;script src="..."&gt;&lt;/script&gt;</code>.</li>
+          <li>Un script normal s'executa quan el navegador el troba: només veu els elements d'abans.</li>
+          <li>Opcions segures: scripts al final del <code>&lt;body&gt;</code>, o al <code>&lt;head&gt;</code> amb <code>defer</code>.</li>
+          <li><code>defer</code> manté l'ordre i espera tot l'HTML; <code>async</code> executa quan arriba, sense ordre.</li>
+          <li><code>defer</code> i <code>async</code> només funcionen amb <code>src</code>.</li>
+          <li>Millor <code>addEventListener</code> que atributs <code>onclick</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "La consola no mostra cap error"},
+          {"js": "document.querySelector(&#39;#salutacio&#39;).textContent.trim() === &#39;Bon dia, Marta!&#39;", "missatge": "El paràgraf #salutacio diu «Bon dia, Marta!»"},
+          {"selector": "h1", "noBuit": true, "missatge": "La pàgina conserva el títol h1"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">Arregla el script que arriba massa d'hora</h3>
+        <p>Aquesta pàgina hauria de mostrar <strong>Bon dia, Marta!</strong> al paràgraf <code>#salutacio</code>, però el script dona un error a la consola. Executa-la, llegeix l'error i arregla-la <strong>sense canviar el text del script</strong>.</p>
+      <p>Hi ha dues solucions vàlides: moure el script o fer que esperi <code>DOMContentLoaded</code>.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Salutació&lt;/title&gt;
+  &lt;script&gt;
+    document.getElementById("salutacio").textContent = "Bon dia, Marta!";
+  &lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Institut Exemple&lt;/h1&gt;
+  &lt;p id="salutacio"&gt;...&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>L'error és <code>Cannot set properties of null</code>: quan s'executa el script, <code>#salutacio</code> encara no existeix.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Solució 1: retalla tot el <code>&lt;script&gt;...&lt;/script&gt;</code> i enganxa'l just abans de <code>&lt;/body&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Solució 2: deixa'l al <code>&lt;head&gt;</code> però embolcalla l'ordre amb <code>document.addEventListener("DOMContentLoaded", function () { ... });</code></p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Salutació&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Institut Exemple&lt;/h1&gt;
+  &lt;p id="salutacio"&gt;...&lt;/p&gt;
+
+  &lt;script&gt;
+    document.getElementById("salutacio").textContent = "Bon dia, Marta!";
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Al final del <code>&lt;body&gt;</code>, quan s'executa el script el paràgraf ja existeix i <code>getElementById</code> el troba. Amb <code>DOMContentLoaded</code> també funcionaria, perquè el codi s'executa quan s'ha llegit tot l'HTML. Afegir <code>defer</code> no serviria: aquest script no té <code>src</code>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Un script al <code>&lt;head&gt;</code> (sense defer) fa <code>document.getElementById("menu")</code> i el menú és al <code>&lt;body&gt;</code>. Què passa?</legend>
+          <label><input type="radio" name="q1" value="a"> Funciona igual</label>
+          <label><input type="radio" name="q1" value="b"> Torna null perquè el menú encara no existeix</label>
+          <label><input type="radio" name="q1" value="c"> El navegador espera el menú automàticament</label>
+          <label><input type="radio" name="q1" value="d"> La pàgina no es carrega</label>
+          <p class="explicacio">El navegador executa el script quan el troba, abans de llegir el <code>&lt;body&gt;</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Què fa <code>defer</code> en <code>&lt;script src="app.js" defer&gt;&lt;/script&gt;</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Executa el script tan aviat com arriba</label>
+          <label><input type="radio" name="q2" value="b"> No baixa el script fins que es fa clic</label>
+          <label><input type="radio" name="q2" value="c"> Baixa el script mentre llegeix la pàgina i l'executa quan s'ha llegit tot l'HTML, en ordre</label>
+          <label><input type="radio" name="q2" value="d"> Executa el script dos cops</label>
+          <p class="explicacio">Amb <code>defer</code>, el script s'executa en ordre quan l'HTML ja s'ha llegit.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quan és adequat <code>async</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Per a scripts que depenen d'altres scripts</label>
+          <label><input type="radio" name="q3" value="b"> Per a scripts independents, com un comptador de visites</label>
+          <label><input type="radio" name="q3" value="c"> Per a scripts escrits dins de la pàgina</label>
+          <label><input type="radio" name="q3" value="d"> Mai: està obsolet</label>
+          <p class="explicacio">Els scripts <code>async</code> s'executen quan arriben, sense ordre garantit.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què conté un fitxer <code>app.js</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> HTML amb una etiqueta <code>&lt;script&gt;</code></label>
+          <label><input type="radio" name="q4" value="b"> Només codi JavaScript</label>
+          <label><input type="radio" name="q4" value="c"> CSS i JavaScript</label>
+          <label><input type="radio" name="q4" value="d"> Una etiqueta <code>&lt;html&gt;</code></label>
+          <p class="explicacio">L'etiqueta <code>&lt;script src&gt;</code> va a l'HTML; el fitxer només té JavaScript.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Per què es recomana <code>addEventListener</code> en lloc de <code>onclick="..."</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> Perquè <code>onclick</code> no funciona en cap navegador</label>
+          <label><input type="radio" name="q5" value="b"> Perquè separa l'HTML del codi i és més fàcil de mantenir</label>
+          <label><input type="radio" name="q5" value="c"> Perquè és més curt d'escriure</label>
+          <label><input type="radio" name="q5" value="d"> Perquè <code>onclick</code> només funciona amb enllaços</label>
+          <p class="explicacio">Separar l'HTML del JavaScript fa el codi més net, i moltes webs bloquegen el JavaScript en atributs per seguretat.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script">MDN: l'element &lt;script&gt;</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/DOMContentLoaded_event">MDN: DOMContentLoaded</a></li>
+        <li><a href="https://javascript.info/script-async-defer">javascript.info: scripts async i defer</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

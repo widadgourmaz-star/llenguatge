@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Errors · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Tipus d&#x27;errors (de sintaxi, d&#x27;execució i de lògica), com llegir un missatge d&#x27;error, els objectes d&#x27;error de JavaScript (ReferenceError, TypeError, SyntaxError, RangeError...), el mode estricte i les errades més habituals.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-08-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Errors</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="55"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Distingir els errors de sintaxi, d'execució i de lògica.</li>
+          <li>Llegir un missatge d'error: tipus, missatge i línia.</li>
+          <li>Conèixer els tipus d'error de JavaScript i què els provoca.</li>
+          <li>Saber què canvia el mode estricte (<code>"use strict"</code>).</li>
+          <li>Reconèixer les errades més habituals abans que passin.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="tipus">Tres tipus d'errors</h2>
+      <p>Tothom que programa es troba errors cada dia; el que canvia amb l'experiència és la rapidesa per trobar-los. Hi ha tres grans tipus:</p>
+      <ol>
+        <li><strong>Errors de sintaxi:</strong> el codi no està ben escrit (un parèntesi que falta, una coma de més...). El navegador no el pot ni entendre i <strong>no s'executa cap línia</strong> d'aquell script.</li>
+        <li><strong>Errors d'execució</strong> (<em>runtime errors</em>): el codi està ben escrit, però en executar-se passa una cosa impossible, com cridar una cosa que no és una funció. L'script <strong>s'atura en aquella línia</strong>; el que hi havia abans sí que s'ha executat.</li>
+        <li><strong>Errors de lògica:</strong> no hi ha cap missatge d'error, però el resultat no és el que esperaves. Són els més difícils de trobar, perquè el navegador no et diu res.</li>
+      </ol>
+      <h2 id="llegir">Llegir un missatge d'error</h2>
+      <p>Quan hi ha un error, la consola del navegador (i la de CodiClar) el mostra en vermell. Per exemple:</p>
+      <pre><code>Uncaught TypeError: Cannot read properties of undefined (reading 'nom')
+    at mostra (index.html:14:22)</code></pre>
+      <ul>
+        <li><strong><code>Uncaught</code></strong>: ningú l'ha capturat (lliçó següent).</li>
+        <li><strong><code>TypeError</code></strong>: el <strong>tipus</strong> d'error. Ja t'orienta sobre què ha passat.</li>
+        <li><strong>El missatge</strong>: què ha passat. Aquí, s'ha intentat llegir la propietat <code>nom</code> d'una cosa que val <code>undefined</code>.</li>
+        <li><strong>La ubicació</strong>: fitxer, <strong>línia 14</strong>, columna 22, dins de la funció <code>mostra</code>. Sota hi pot haver la llista de funcions que s'han anat cridant fins arribar-hi (la <strong>pila de crides</strong>, <em>stack trace</em>).</li>
+      </ul>
+      <p>Els missatges canvien una mica segons el navegador. Els exemples d'aquest curs són els de Chrome i Edge.</p>
+      <p>No llegeixis només el tipus: el missatge sencer i la línia et diuen gairebé sempre on mirar. I si en surten diversos, comença pel <strong>primer</strong>: sovint els altres en són conseqüència.</p>
+      <h2 id="objectes">Els tipus d'error de JavaScript</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Tipus</th><th>Quan passa</th><th>Exemple (missatge de Chrome)</th></tr></thead>
+  <tbody>
+    <tr><td><code>SyntaxError</code></td><td>El codi no és JavaScript vàlid (o un JSON mal escrit)</td><td><code>Unexpected token ';'</code></td></tr>
+    <tr><td><code>ReferenceError</code></td><td>Fas servir una variable que no existeix (sovint, un nom mal escrit)</td><td><code>consol is not defined</code></td></tr>
+    <tr><td><code>TypeError</code></td><td>Fas una operació amb un valor del tipus equivocat</td><td><code>x is not a function</code>, <code>Cannot read properties of null</code></td></tr>
+    <tr><td><code>RangeError</code></td><td>Un número fora del rang permès</td><td><code>Invalid array length</code>, <code>Maximum call stack size exceeded</code></td></tr>
+    <tr><td><code>URIError</code></td><td>Una URL mal codificada a <code>decodeURIComponent</code></td><td><code>URI malformed</code></td></tr>
+    <tr><td><code>EvalError</code></td><td>Antic: ja no el llança el llenguatge</td><td></td></tr>
+    <tr><td><code>AggregateError</code></td><td>Diversos errors alhora (per exemple, amb <code>Promise.any</code>)</td><td></td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Tots són objectes que hereten d'<strong><code>Error</code></strong> i tenen, com a mínim, dues propietats:</p>
+      <ul>
+        <li><code>name</code>: el tipus (<code>"TypeError"</code>).</li>
+        <li><code>message</code>: el text del missatge.</li>
+      </ul>
+      <p>I, en tots els navegadors actuals, <code>stack</code>, amb la pila de crides (no és estàndard, però tots la tenen).</p>
+      <p>Per saber si un valor és un error es fa servir <code>valor instanceof Error</code>. ES2026 hi afegeix <code>Error.isError(valor)</code>, que funciona fins i tot amb errors que vénen d'altres finestres o iframes, però de moment <strong>Safari no el té</strong>.</p>
+      <h2 id="typeerror">Els dos errors més habituals</h2>
+      <p>Amb diferència, els errors que trobaràs més sovint són aquests dos:</p>
+      <pre><code>consol.log("Hola");
+// ReferenceError: consol is not defined</code></pre>
+      <p>Un <strong><code>ReferenceError</code></strong> gairebé sempre és un nom mal escrit (<code>consol</code>, <code>lenght</code>, majúscules i minúscules: <code>Nom</code> i <code>nom</code> són diferents) o una variable fora del seu àmbit.</p>
+      <pre><code>const alumne = undefined;
+alumne.nom;
+// TypeError: Cannot read properties of undefined (reading 'nom')</code></pre>
+      <p>Aquest <strong><code>TypeError</code></strong> vol dir que el que hi ha abans del punt no és el que esperaves. Pregunta't per què val <code>undefined</code> o <code>null</code>: un element del DOM que no s'ha trobat (<code>getElementById</code> amb un id equivocat), una posició d'array que no existeix, una funció que no fa <code>return</code>...</p>
+      <p>Compte: escriure malament el nom d'una <strong>propietat</strong> no dona error, només <code>undefined</code>. <code>llista.lenght</code> és <code>undefined</code>, i <code>suma / undefined</code> dona <code>NaN</code> sense cap avís: un error de lògica.</p>
+      <h2 id="estricte">El mode estricte</h2>
+      <p>JavaScript va néixer molt permissiu: algunes errades no donaven error i passaven desapercebudes. El <strong>mode estricte</strong> converteix moltes d'aquestes errades silencioses en errors. S'activa escrivint <code>"use strict";</code> a la <strong>primera línia</strong> d'un script o d'una funció:</p>
+      <pre><code>"use strict";
+
+total = 10;   // ReferenceError: total is not defined</code></pre>
+      <p>Sense mode estricte, aquesta línia crearia una variable global sense voler. Altres coses que canvien:</p>
+      <ul>
+        <li>Assignar a una propietat de només lectura o d'un objecte congelat dona un <code>TypeError</code> en lloc de no fer res.</li>
+        <li>Dins d'una funció normal cridada sola, <code>this</code> és <code>undefined</code> (i no l'objecte global <code>window</code>).</li>
+        <li>Algunes sintaxis antigues i perilloses (com <code>with</code>) no es poden fer servir.</li>
+      </ul>
+      <p>El codi dels <strong>mòduls</strong> i de les <strong>classes</strong> sempre és estricte, sense haver-ho d'escriure. Per a scripts normals, és una bona pràctica posar-lo.</p>
+      <h2 id="errades">Errades habituals</h2>
+      <ul>
+        <li><strong><code>=</code> en lloc de <code>===</code></strong> dins d'una condició: <code>if (nota = 10)</code> <strong>assigna</strong> 10 i la condició sempre és certa.</li>
+        <li><strong>Concatenar en lloc de sumar:</strong> <code>"5" + 3</code> dona <code>"53"</code>. Els valors dels <code>input</code> són sempre textos.</li>
+        <li><strong>Decimals:</strong> <code>0.1 + 0.2 === 0.3</code> és <code>false</code> (lliçó de números).</li>
+        <li><strong>Índexs:</strong> començar per 1 o fer servir <code>&lt;=</code> amb <code>length</code>.</li>
+        <li><strong>Punt i coma automàtic</strong> després de <code>return</code> amb el valor a la línia següent.</li>
+        <li><strong>Fer servir un element abans que existeixi:</strong> un <code>&lt;script&gt;</code> al <code>&lt;head&gt;</code> sense <code>defer</code> no troba els elements del <code>&lt;body&gt;</code>.</li>
+        <li><strong>Comparar objectes o arrays amb <code>===</code>:</strong> compara la referència, no el contingut.</li>
+      </ul>
+      <h2 id="prevenir">Com evitar-ne</h2>
+      <ul>
+        <li>Executa el codi <strong>sovint</strong>, després de cada canvi petit. Si escrius 50 línies abans de provar, no sabràs quina falla.</li>
+        <li>Fes servir un editor amb <strong>ressaltat de sintaxi</strong> i, en projectes reals, un <strong>linter</strong> com ESLint, que avisa de moltes d'aquestes errades mentre escrius.</li>
+        <li>Noms clars i funcions petites: és més fàcil veure què falla.</li>
+      </ul>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>La primera línia s'executa; la segona s'atura. Corregeix el nom i torna a executar.</p>
+      <div class="editor" data-titol="Prova-ho: un error d'execució" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  console.log("Això sí que surt");
+  consol.log("Aquesta línia té un error");
+  console.log("Aquesta ja no s'executa");
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Hi falta un parèntesi: no surt ni la primera línia. Arregla-ho.</p>
+      <div class="editor" data-titol="Prova-ho: un error de sintaxi" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  console.log("Primera línia");
+  console.log("Segona línia";
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Cada línia provoca un tipus d'error diferent. Treu les barres d'una en una.</p>
+      <div class="editor" data-titol="Prova-ho: tipus d'error" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const alumne = null;
+  const cinc = 5;
+
+  console.log("Treu les barres d'una línia:");
+  // console.log(noExisteix);
+  // console.log(alumne.nom);
+  // cinc();
+  // new Array(-1);
+  // JSON.parse("{nom: 1}");
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Esborra la línia <code>"use strict";</code> i torna a executar: ja no hi ha error.</p>
+      <div class="editor" data-titol="Prova-ho: el mode estricte" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  "use strict";
+
+  total = 10;
+  console.log(total);
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Ignorar el missatge d'error</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>// "No funciona" i canviar coses a l'atzar</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>// Llegir: tipus, missatge i línia
+// TypeError: Cannot read properties of null (reading 'value')
+//   → l'element és null: l'id està mal escrit?</code></pre>
+          <p>El missatge et diu gairebé sempre on mirar.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Nom de propietat mal escrit</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const mitjana = suma / notes.lenght;   // NaN, sense error</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const mitjana = suma / notes.length;</code></pre>
+          <p>Una propietat inexistent dona <code>undefined</code>, no un error.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Assignar dins d'una condició</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>if (nota = 10) {
+  console.log("Excel·lent");   // sempre
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>if (nota === 10) {
+  console.log("Excel·lent");
+}</code></pre>
+          <p><code>=</code> assigna; <code>===</code> compara.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>"use strict" que no és a dalt</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const x = 1;
+"use strict";   // no té cap efecte</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>"use strict";
+const x = 1;</code></pre>
+          <p>Ha de ser la primera instrucció de l'script o de la funció.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Errors de sintaxi (no s'executa res), d'execució (s'atura en aquella línia) i de lògica (cap missatge, resultat incorrecte).</li>
+          <li>Un missatge d'error té tipus, missatge i ubicació (línia). Comença pel primer.</li>
+          <li><code>ReferenceError</code>: nom que no existeix. <code>TypeError</code>: operació amb un valor equivocat (sovint <code>null</code> o <code>undefined</code>).</li>
+          <li>També <code>SyntaxError</code>, <code>RangeError</code>, <code>URIError</code> i <code>AggregateError</code>. Tots hereten d'<code>Error</code> i tenen <code>name</code> i <code>message</code>.</li>
+          <li><code>"use strict";</code> a la primera línia converteix errades silencioses en errors. Mòduls i classes ja ho són.</li>
+          <li>Prova el codi sovint, amb canvis petits.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"consola": "Mitjana: 6.83", "exacte": true, "missatge": "La consola mostra «Mitjana: 6.83»"},
+          {"consola": "Millor: Laia", "exacte": true, "missatge": "La consola mostra «Millor: Laia»"},
+          {"js": "alumnes.length === 3 &amp;&amp; alumnes.map((a) => a.nom + &#39;:&#39; + a.nota).join(&#39;,&#39;) === &#39;Marta:7,Pau:4.5,Laia:9&#39;", "missatge": "Les dades dels alumnes no s&#39;han modificat"},
+          {"patro": "alumnes.find(", "missatge": "Continues fent servir find per trobar la millor nota"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Arregla el programa</h3>
+        <p>Aquest programa hauria de mostrar a la consola:</p>
+      <pre><code>Mitjana: 6.83
+Millor: Laia</code></pre>
+      <p>Però té <strong>quatre errors</strong>: dos d'execució (amb missatge a la consola) i dos de lògica (sense missatge). Executa'l, llegeix els missatges i arregla'ls un per un. No canviïs les dades dels alumnes ni la idea del programa: només corregeix el que està malament.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  const alumnes = [
+    { nom: "Marta", nota: 7 },
+    { nom: "Pau", nota: 4.5 },
+    { nom: "Laia", nota: 9 }
+  ];
+
+  let suma = 0;
+  for (let i = 0; i &lt;= alumnes.length; i++) {
+    suma += alumnes[i].nota;
+  }
+
+  const mitjana = suma / alumnes.lenght;
+  consol.log("Mitjana: " + mitjana.toFixed(2));
+
+  const millor = alumnes.find((a) =&gt; a.nota = 9);
+  console.log("Millor: " + millor.nom);
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Primer error: <code>TypeError: Cannot read properties of undefined (reading 'nota')</code>. Quins valors pren <code>i</code>? Quin és l'últim índex de l'array?</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Després de corregir-lo, surt <code>ReferenceError: consol is not defined</code>. I la mitjana surt <code>NaN</code>: hi ha una propietat mal escrita a la mateixa zona.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>L'últim és de lògica: dins del <code>find</code> hi ha un <code>=</code>. Què fa una assignació dins d'una condició? Mira què val <code>alumnes[0].nota</code> després.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  const alumnes = [
+    { nom: "Marta", nota: 7 },
+    { nom: "Pau", nota: 4.5 },
+    { nom: "Laia", nota: 9 }
+  ];
+
+  let suma = 0;
+  for (let i = 0; i &lt; alumnes.length; i++) {
+    suma += alumnes[i].nota;
+  }
+
+  const mitjana = suma / alumnes.length;
+  console.log("Mitjana: " + mitjana.toFixed(2));
+
+  const millor = alumnes.find((a) =&gt; a.nota === 9);
+  console.log("Millor: " + millor.nom);
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Amb <code>&lt;=</code>, l'última volta llegeix <code>alumnes[3]</code>, que és <code>undefined</code>, i llegir-ne <code>.nota</code> és un <code>TypeError</code>. <code>lenght</code> és una propietat que no existeix: dona <code>undefined</code> i la mitjana <code>NaN</code>, sense cap error. <code>consol</code> és un nom que no existeix (<code>ReferenceError</code>). I <code>a.nota = 9</code> assigna 9 a la nota de Marta i, com que 9 és truthy, <code>find</code> torna el primer alumne: per comparar cal <code>===</code>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Si un script té un error de sintaxi a la línia 10, què s'executa?</legend>
+          <label><input type="radio" name="q1" value="a"> Les línies 1 a 9</label>
+          <label><input type="radio" name="q1" value="b"> Res d'aquell script</label>
+          <label><input type="radio" name="q1" value="c"> Tot menys la línia 10</label>
+          <label><input type="radio" name="q1" value="d"> Tot</label>
+          <p class="explicacio">Sense poder entendre el codi, el navegador no n'executa cap línia.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Quin error dona <code>consol.log("Hola")</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> SyntaxError</label>
+          <label><input type="radio" name="q2" value="b"> TypeError</label>
+          <label><input type="radio" name="q2" value="c"> ReferenceError</label>
+          <label><input type="radio" name="q2" value="d"> RangeError</label>
+          <p class="explicacio">consol no existeix.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què indica normalment <code>Cannot read properties of undefined</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Una variable mal escrita</label>
+          <label><input type="radio" name="q3" value="b"> El que hi ha abans del punt val undefined</label>
+          <label><input type="radio" name="q3" value="c"> Un parèntesi que falta</label>
+          <label><input type="radio" name="q3" value="d"> Un número massa gran</label>
+          <p class="explicacio">Pregunta't per què val undefined.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>4. Què dona <code>[1, 2].lenght</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> 2</label>
+          <label><input type="radio" name="q4" value="b"> Un ReferenceError</label>
+          <label><input type="radio" name="q4" value="c"> undefined</label>
+          <label><input type="radio" name="q4" value="d"> Un TypeError</label>
+          <p class="explicacio">Una propietat que no existeix és undefined, sense error.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Què fa <code>"use strict";</code> a la primera línia?</legend>
+          <label><input type="radio" name="q5" value="a"> Accelera el codi</label>
+          <label><input type="radio" name="q5" value="b"> Converteix errades silencioses en errors</label>
+          <label><input type="radio" name="q5" value="c"> Prohibeix les funcions fletxa</label>
+          <label><input type="radio" name="q5" value="d"> Amaga els errors</label>
+          <p class="explicacio">Per exemple, assignar a una variable no declarada.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error">MDN: Error</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors">MDN: Referència d'errors de JavaScript</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode">MDN: Mode estricte</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_went_wrong">MDN: Què ha anat malament? (aprendre)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

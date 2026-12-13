@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>z-index · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Quan dos elements se superposen, z-index decideix quin queda a sobre. També veuràs què és un context d&#x27;apilament i per què a vegades un z-index de 9999 no serveix de res.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-06-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>z-index</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Quin element queda a sobre quan se superposen.</li>
+          <li>A quins elements s'aplica <code>z-index</code>.</li>
+          <li>Què és un context d'apilament i per què limita el <code>z-index</code> dels fills.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="ordre">L'ordre per defecte</h2>
+      <p>Quan dos elements ocupen el mateix lloc, el navegador ha de decidir quin dibuixa a sobre. Sense <code>z-index</code>:</p>
+      <ol>
+  <li>Els elements <strong>posicionats</strong> (<code>relative</code>, <code>absolute</code>, <code>fixed</code>, <code>sticky</code>) es dibuixen a sobre dels que no ho són.</li>
+  <li>Entre elements del mateix tipus, el que va <strong>més tard a l'HTML</strong> queda a sobre.</li>
+</ol>
+      <h2 id="z-index">z-index</h2>
+      <p><code>z-index</code> canvia aquest ordre: un número més alt queda <strong>més a prop</strong> de qui mira la pantalla.</p>
+      <pre><code>.menu {
+  position: sticky;
+  top: 0;
+  z-index: 10;      /* per sobre del contingut que passa per sota */
+}</code></pre>
+      <ul>
+  <li>Només funciona en elements <strong>posicionats</strong> (amb <code>position</code> diferent de <code>static</code>) i en els fills d'un contenidor <code>flex</code> o <code>grid</code>.</li>
+  <li>Accepta números enters, també <strong>negatius</strong>: <code>z-index: -1</code> posa l'element per sota dels seus germans sense <code>z-index</code>.</li>
+  <li>El valor per defecte és <code>auto</code>.</li>
+  <li>Amb el mateix <code>z-index</code>, torna a guanyar el que va més tard a l'HTML.</li>
+</ul>
+      <p>No cal fer servir números enormes. Una escala petita i ordenada (1 per al contingut elevat, 10 per a la capçalera, 100 per a les finestres emergents) és més fàcil de mantenir.</p>
+      <h2 id="context">El context d'apilament</h2>
+      <p>Aquí ve la part que confon. Un element posicionat amb un <code>z-index</code> diferent de <code>auto</code> crea un <strong>context d'apilament</strong>: un grup que es dibuixa sencer, amb tots els seus fills, a la posició del pare.</p>
+      <p>Els <code>z-index</code> dels fills només ordenen els fills <strong>dins del grup</strong>. Si el pare queda per sota d'un altre element, tots els fills hi queden, encara que tinguin <code>z-index: 9999</code>.</p>
+      <pre><code>.capcalera { position: relative; z-index: 1; }
+.menu-desplegable { position: absolute; z-index: 9999; }  /* dins de .capcalera */
+.contingut { position: relative; z-index: 2; }
+/* El menú queda per SOTA de .contingut: el seu grup (.capcalera) té z-index 1 */</code></pre>
+      <p>La solució és pujar el <code>z-index</code> del <strong>pare</strong> (<code>.capcalera</code>), no el del fill.</p>
+      <div class="caixa caixa-nota"><p class="caixa-titol">Altres propietats creen contextos</p><p>No només <code>z-index</code>: també <code>opacity</code> menor que 1, <code>transform</code>, <code>filter</code>, <code>position: fixed</code> i <code>position: sticky</code>, <code>isolation: isolate</code> i d'altres. Si un <code>z-index</code> no fa el que esperes, busca quin avantpassat crea un context.</p></div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia els <code>z-index</code> de les tres caixes. Després posa <code>z-index: 1</code> al <code>.grup</code> i <code>z-index: 999</code> a la caixa B: B no passarà per sobre de C.</p>
+      <div class="editor" data-titol="Prova-ho: qui queda a sobre">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .escena {
+    position: relative;
+    height: 220px;
+  }
+  .caixa {
+    position: absolute;
+    width: 120px;
+    height: 100px;
+    padding: 8px;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    text-align: right;
+  }
+  .a {
+    top: 0;
+    left: 0;
+    background: #0f766e;
+    z-index: 3;
+  }
+  .grup {
+    position: relative;
+  }
+  .b {
+    top: 50px;
+    left: 90px;
+    background: #7c3aed;
+    z-index: 2;
+  }
+  .c {
+    top: 100px;
+    left: 180px;
+    background: #db2777;
+    z-index: 1;
+  }
+&lt;/style&gt;
+
+&lt;div class="escena"&gt;
+  &lt;div class="caixa a"&gt;A&lt;/div&gt;
+  &lt;div class="grup"&gt;
+    &lt;div class="caixa b"&gt;B&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="caixa c"&gt;C&lt;/div&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>z-index sense position</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.avis { z-index: 10; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.avis { position: relative; z-index: 10; }</code></pre>
+          <p>En un element <code>static</code> (que no sigui fill d'un flex o d'un grid), <code>z-index</code> no fa res.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Pujar el fill en lloc del pare</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.capcalera { position: relative; z-index: 1; }
+.submenu { z-index: 9999; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.capcalera { position: relative; z-index: 20; }</code></pre>
+          <p>Un fill no pot sortir del context d'apilament del seu pare.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Guerra de números</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.a { z-index: 99999; }
+.b { z-index: 999999; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.a { z-index: 10; }
+.b { z-index: 100; }</code></pre>
+          <p>Una escala petita i pensada és més fàcil d'entendre.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Sense <code>z-index</code>: els posicionats a sobre dels altres, i el que va més tard a l'HTML a sobre.</li>
+          <li><code>z-index</code> més alt = més a prop. Només en elements posicionats i fills de flex o grid.</li>
+          <li>Accepta valors negatius; el valor per defecte és <code>auto</code>.</li>
+          <li>Un element posicionat amb <code>z-index</code> (o amb <code>opacity</code>, <code>transform</code>...) crea un context d'apilament.</li>
+          <li>Els fills no poden sortir del context del pare: puja el <code>z-index</code> del pare.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".capcalera", "propietat": "z-index", "valor": "10", "missatge": ".capcalera amb z-index: 10"},
+          {"css": ".fons-fosc", "propietat": "z-index", "valor": "100", "missatge": ".fons-fosc amb z-index: 100"},
+          {"css": ".finestra", "propietat": "z-index", "valor": "110", "missatge": ".finestra amb z-index: 110"},
+          {"css": ".decoracio", "propietat": "z-index", "valor": "-1", "missatge": ".decoracio amb z-index: -1"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La finestra d'avís de la intranet</h3>
+        <p><strong>Enunciat:</strong> la finestra d'avís queda per sota de tot. Ordena les capes:
+<ol>
+  <li><code>.capcalera</code>: <code>z-index: 10</code>.</li>
+  <li><code>.fons-fosc</code>: <code>z-index: 100</code>.</li>
+  <li><code>.finestra</code>: <code>z-index: 110</code> (a sobre del fons fosc).</li>
+  <li><code>.decoracio</code>: <code>z-index: -1</code> (ha de quedar per sota del text de la targeta).</li>
+</ol>
+Tots aquests elements ja tenen <code>position</code>.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .capcalera {
+    position: sticky;
+    top: 0;
+    padding: 10px;
+    background: #1e293b;
+    color: white;
+  }
+  .targeta {
+    position: relative;
+    isolation: isolate;
+    margin: 16px;
+    padding: 16px;
+  }
+  .decoracio {
+    position: absolute;
+    inset: 0;
+    background: #ccfbf1;
+    border-radius: 8px;
+  }
+  .fons-fosc {
+    position: fixed;
+    inset: 0;
+    background: rgb(0 0 0 / 50%);
+  }
+  .finestra {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 16px;
+    background: white;
+    border-radius: 8px;
+  }
+&lt;/style&gt;
+
+&lt;header class="capcalera"&gt;Intranet de l'Institut Exemple&lt;/header&gt;
+&lt;div class="targeta"&gt;
+  &lt;div class="decoracio"&gt;&lt;/div&gt;
+  &lt;p&gt;Benvinguda, Marta Vidal. Tens 2 missatges nous.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="finestra"&gt;
+  &lt;p&gt;La intranet s'aturarà dissabte de 8 a 10 per manteniment.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="fons-fosc"&gt;&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Els elements ja tenen <code>position</code>; només cal afegir <code>z-index</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>El <code>.fons-fosc</code> va més tard a l'HTML: sense <code>z-index</code>, tapa la finestra.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>isolation: isolate</code> a la targeta fa que el -1 de la decoració no la faci desaparèixer per sota del fons de la pàgina.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .capcalera {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 10px;
+    background: #1e293b;
+    color: white;
+  }
+  .targeta {
+    position: relative;
+    isolation: isolate;
+    margin: 16px;
+    padding: 16px;
+  }
+  .decoracio {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #ccfbf1;
+    border-radius: 8px;
+  }
+  .fons-fosc {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgb(0 0 0 / 50%);
+  }
+  .finestra {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 110;
+    transform: translate(-50%, -50%);
+    padding: 16px;
+    background: white;
+    border-radius: 8px;
+  }
+&lt;/style&gt;
+
+&lt;header class="capcalera"&gt;Intranet de l'Institut Exemple&lt;/header&gt;
+&lt;div class="targeta"&gt;
+  &lt;div class="decoracio"&gt;&lt;/div&gt;
+  &lt;p&gt;Benvinguda, Marta Vidal. Tens 2 missatges nous.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="finestra"&gt;
+  &lt;p&gt;La intranet s'aturarà dissabte de 8 a 10 per manteniment.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="fons-fosc"&gt;&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Sense <code>z-index</code>, el fons fosc tapava la finestra perquè va més tard a l'HTML. Ara l'ordre és clar: la finestra (110) per sobre del fons fosc (100), i aquest per sobre de la capçalera (10). Dins de la targeta, que té el seu propi context gràcies a <code>isolation: isolate</code>, la decoració amb -1 queda per sota del text però dins de la targeta.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Dos elements posicionats sense <code>z-index</code> se superposen. Quin queda a sobre?</legend>
+          <label><input type="radio" name="q1" value="a"> El primer de l'HTML</label>
+          <label><input type="radio" name="q1" value="b"> El que va més tard a l'HTML</label>
+          <label><input type="radio" name="q1" value="c"> El més gran</label>
+          <p class="explicacio">A igualtat, guanya l'ordre de l'HTML.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Per què <code>z-index: 50</code> no fa res en un <code>&lt;p&gt;</code> normal?</legend>
+          <label><input type="radio" name="q2" value="a"> Perquè cal un número més gran</label>
+          <label><input type="radio" name="q2" value="b"> Perquè l'element no està posicionat</label>
+          <label><input type="radio" name="q2" value="c"> Perquè els paràgrafs no poden tenir z-index</label>
+          <p class="explicacio">Cal <code>position</code> diferent de <code>static</code> (o ser fill d'un flex o grid).</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Un fill té <code>z-index: 9999</code>, però el seu pare (posicionat) té <code>z-index: 1</code> i queda per sota d'un altre element amb <code>z-index: 2</code>. On queda el fill?</legend>
+          <label><input type="radio" name="q3" value="a"> A sobre de tot</label>
+          <label><input type="radio" name="q3" value="b"> Per sota de l'element amb z-index 2</label>
+          <label><input type="radio" name="q3" value="c"> Depèn del navegador</label>
+          <p class="explicacio">El fill no pot sortir del context d'apilament del seu pare.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quina d'aquestes propietats també crea un context d'apilament?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>color</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>opacity: 0.9</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>margin</code></label>
+          <p class="explicacio">També <code>transform</code>, <code>filter</code>, <code>isolation: isolate</code>...</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/z-index">z-index</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Positioned_layout/Stacking_context">El context d'apilament</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

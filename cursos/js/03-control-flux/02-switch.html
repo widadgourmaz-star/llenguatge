@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>switch · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="switch compara un valor amb una llista de casos. La sintaxi amb case, break i default, la comparació estricta, agrupar casos i què passa si oblides el break.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-03-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>switch</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Escriure un <code>switch</code> amb <code>case</code>, <code>break</code> i <code>default</code>.</li>
+          <li>Saber que <code>switch</code> compara amb <code>===</code> (valor i tipus).</li>
+          <li>Agrupar diversos casos que fan el mateix.</li>
+          <li>Triar entre <code>switch</code> i <code>if ... else if</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="sintaxi">La sintaxi</h2>
+      <p>Quan has de comparar <strong>un mateix valor</strong> amb molts valors concrets, <code>switch</code> és més llegible que una cadena d'<code>else if</code>:</p>
+      <pre><code>const dia = 3;
+let nom;
+
+switch (dia) {
+  case 1:
+    nom = "Dilluns";
+    break;
+  case 2:
+    nom = "Dimarts";
+    break;
+  case 3:
+    nom = "Dimecres";
+    break;
+  default:
+    nom = "Un altre dia";
+}
+
+console.log(nom);   // Dimecres</code></pre>
+      <p>Com funciona:</p>
+      <ol>
+        <li>Es calcula el valor de dins dels parèntesis (<code>dia</code>).</li>
+        <li>Es compara amb cada <code>case</code>, en ordre.</li>
+        <li>Quan un coincideix, s'executa el seu codi fins que troba un <code>break</code>.</li>
+        <li>Si no en coincideix cap, s'executa el <code>default</code> (si n'hi ha).</li>
+      </ol>
+      <h2 id="break">break</h2>
+      <p><code>break</code> surt del <code>switch</code>. <strong>Si l'oblides, l'execució continua amb el codi dels casos següents</strong>, encara que no coincideixin (s'anomena <em>fall-through</em>):</p>
+      <pre><code>switch (dia) {
+  case 1:
+    console.log("Dilluns");
+  case 2:
+    console.log("Dimarts");
+    break;
+}
+// amb dia = 1 mostra "Dilluns" i també "Dimarts"</code></pre>
+      <p>Normalment és un error. L'últim cas (sovint el <code>default</code>) no necessita <code>break</code>, però molta gent l'hi posa igualment per coherència.</p>
+      <h2 id="agrupar">Agrupar casos</h2>
+      <p>El <em>fall-through</em> té un ús útil i habitual: diversos <code>case</code> seguits, sense codi entremig, comparteixen el mateix codi:</p>
+      <pre><code>switch (dia) {
+  case 6:
+  case 7:
+    tipus = "Cap de setmana";
+    break;
+  default:
+    tipus = "Dia lectiu";
+}</code></pre>
+      <h2 id="estricte">Comparació estricta</h2>
+      <p><code>switch</code> compara amb <code>===</code>: el valor i el tipus han de coincidir. Això és important amb dades de formularis, que són text:</p>
+      <pre><code>const valor = document.getElementById("dia").value;   // "3", un string
+
+switch (valor) {
+  case 3:                  // mai coincideix: 3 no és "3"
+    ...
+}
+
+switch (Number(valor)) {   // ara sí
+  case 3:
+    ...
+}</code></pre>
+      <p>També pots fer servir textos als <code>case</code>:</p>
+      <pre><code>switch (idioma) {
+  case "ca":
+    salutacio = "Hola";
+    break;
+  case "en":
+    salutacio = "Hello";
+    break;
+  default:
+    salutacio = "Hola";
+}</code></pre>
+      <h2 id="quan">switch o if?</h2>
+      <ul>
+        <li><strong><code>switch</code></strong>: un sol valor comparat amb una llista de valors exactes (dies, opcions d'un menú, codis).</li>
+        <li><strong><code>if ... else if</code></strong>: condicions amb intervals (<code>nota &lt; 5</code>), amb diferents variables o amb <code>&amp;&amp;</code> i <code>||</code>.</li>
+      </ul>
+      <p>Per a correspondències simples de valor a valor, sovint encara és més clar un objecte o un <code>Map</code>, que veuràs més endavant.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia el número del dia. Després esborra el primer <code>break</code> i prova amb <code>dia = 1</code>.</p>
+      <div class="editor" data-titol="Prova-ho: el nom del dia" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const dia = 1;
+
+  switch (dia) {
+    case 1:
+      console.log("Dilluns");
+      break;
+    case 2:
+      console.log("Dimarts");
+      break;
+    case 6:
+    case 7:
+      console.log("Cap de setmana");
+      break;
+    default:
+      console.log("Un altre dia");
+  }
+&lt;/script&gt;</textarea>
+      </div>
+      <p>El valor d'un <code>&lt;select&gt;</code> és text. Treu el <code>Number()</code> i mira què passa.</p>
+      <div class="editor" data-titol="Prova-ho: amb un desplegable" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;label for="opcio"&gt;Menú del dia:&lt;/label&gt;
+&lt;select id="opcio"&gt;
+  &lt;option value="1"&gt;Primer plat&lt;/option&gt;
+  &lt;option value="2"&gt;Segon plat&lt;/option&gt;
+  &lt;option value="3"&gt;Postres&lt;/option&gt;
+&lt;/select&gt;
+&lt;p id="resultat"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const select = document.getElementById("opcio");
+
+  select.addEventListener("change", function () {
+    let text;
+    switch (Number(select.value)) {
+      case 1:
+        text = "Amanida o sopa";
+        break;
+      case 2:
+        text = "Pasta o peix";
+        break;
+      case 3:
+        text = "Fruita o iogurt";
+        break;
+      default:
+        text = "Opció desconeguda";
+    }
+    document.getElementById("resultat").textContent = text;
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar el break</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>case 1:
+  nom = "Dilluns";
+case 2:
+  nom = "Dimarts";
+  break;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>case 1:
+  nom = "Dilluns";
+  break;
+case 2:
+  nom = "Dimarts";
+  break;</code></pre>
+          <p>Sense <code>break</code>, continua amb el cas següent i <code>nom</code> acaba valent «Dimarts».</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Comparar un text amb números</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>switch (input.value) {
+  case 1: ...
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>switch (Number(input.value)) {
+  case 1: ...
+}</code></pre>
+          <p><code>switch</code> fa servir <code>===</code>: <code>"1"</code> no és <code>1</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Posar condicions als case</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>switch (nota) {
+  case nota &lt; 5:
+    ...
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>if (nota &lt; 5) {
+  ...
+} else if (nota &lt; 7) {
+  ...
+}</code></pre>
+          <p>Cada <code>case</code> és un valor que es compara; per a intervals, fes servir <code>if</code>.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>switch (valor) { case x: ...; break; default: ... }</code> compara un valor amb diversos casos.</li>
+          <li>Sense <code>break</code>, l'execució continua al cas següent.</li>
+          <li>Diversos <code>case</code> seguits comparteixen codi.</li>
+          <li>La comparació és estricta (<code>===</code>): converteix els textos amb <code>Number()</code> si cal.</li>
+          <li><code>switch</code> per a valors exactes; <code>if</code> per a intervals i condicions compostes.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "(function(v){document.querySelector(&#39;#dia&#39;).value=v;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#resultat&#39;).textContent.trim();})(&#39;1&#39;) === &#39;Classe de 8 a 14:30&#39;", "missatge": "Amb el dia 1, el resultat és «Classe de 8 a 14:30»"},
+          {"js": "(function(v){document.querySelector(&#39;#dia&#39;).value=v;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#resultat&#39;).textContent.trim();})(&#39;4&#39;) === &#39;Classe de 8 a 14:30&#39;", "missatge": "Amb el dia 4, el resultat és «Classe de 8 a 14:30»"},
+          {"js": "(function(v){document.querySelector(&#39;#dia&#39;).value=v;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#resultat&#39;).textContent.trim();})(&#39;5&#39;) === &#39;Classe de 8 a 13&#39;", "missatge": "Amb el dia 5, el resultat és «Classe de 8 a 13»"},
+          {"js": "(function(v){document.querySelector(&#39;#dia&#39;).value=v;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#resultat&#39;).textContent.trim();})(&#39;6&#39;) === &#39;No hi ha classe&#39;", "missatge": "Amb el dia 6, el resultat és «No hi ha classe»"},
+          {"js": "(function(v){document.querySelector(&#39;#dia&#39;).value=v;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#resultat&#39;).textContent.trim();})(&#39;7&#39;) === &#39;No hi ha classe&#39;", "missatge": "Amb el dia 7, el resultat és «No hi ha classe»"},
+          {"js": "(function(v){document.querySelector(&#39;#dia&#39;).value=v;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#resultat&#39;).textContent.trim();})(&#39;8&#39;) === &#39;Dia no vàlid&#39;", "missatge": "Amb el dia 8, el resultat és «Dia no vàlid»"},
+          {"js": "(function(v){document.querySelector(&#39;#dia&#39;).value=v;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#resultat&#39;).textContent.trim();})(&#39;0&#39;) === &#39;Dia no vàlid&#39;", "missatge": "Amb el dia 0, el resultat és «Dia no vàlid»"},
+          {"patro": "switch", "missatge": "Fas servir switch"},
+          {"patro": "default", "missatge": "Hi ha un cas default"},
+          {"patro": "break", "missatge": "Fas servir break"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">L'horari de la setmana</h3>
+        <p>Completa el codi amb un <code>switch</code> perquè, en prémer el botó, <code>#resultat</code> mostri el text del dia triat (1 = dilluns ... 7 = diumenge):</p>
+      <ul>
+        <li>1, 2, 3 i 4: <strong>Classe de 8 a 14:30</strong></li>
+        <li>5: <strong>Classe de 8 a 13</strong></li>
+        <li>6 i 7: <strong>No hi ha classe</strong></li>
+        <li>Qualsevol altre número: <strong>Dia no vàlid</strong></li>
+      </ul>
+      <p>Agrupa els casos que comparteixen text i recorda que el valor del camp és text.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;label for="dia"&gt;Dia (1-7):&lt;/label&gt;
+&lt;input type="number" id="dia" min="1" max="7" value="1"&gt;
+&lt;button id="boto"&gt;Consulta&lt;/button&gt;
+&lt;p id="resultat"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById("boto").addEventListener("click", function () {
+    const dia = document.getElementById("dia").value;
+    let text;
+
+    // Escriu el switch aquí
+
+
+    document.getElementById("resultat").textContent = text;
+  });
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Converteix el valor: <code>switch (Number(dia)) { ... }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Per agrupar: escriu <code>case 1:</code>, <code>case 2:</code>, <code>case 3:</code> i <code>case 4:</code> seguits, i després el codi i el <code>break</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>El <code>default</code> s'encarrega de tots els números que no són de l'1 al 7.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;label for="dia"&gt;Dia (1-7):&lt;/label&gt;
+&lt;input type="number" id="dia" min="1" max="7" value="1"&gt;
+&lt;button id="boto"&gt;Consulta&lt;/button&gt;
+&lt;p id="resultat"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById("boto").addEventListener("click", function () {
+    const dia = document.getElementById("dia").value;
+    let text;
+
+    switch (Number(dia)) {
+      case 1:
+      case 2:
+      case 3:
+      case 4:
+        text = "Classe de 8 a 14:30";
+        break;
+      case 5:
+        text = "Classe de 8 a 13";
+        break;
+      case 6:
+      case 7:
+        text = "No hi ha classe";
+        break;
+      default:
+        text = "Dia no vàlid";
+    }
+
+    document.getElementById("resultat").textContent = text;
+  });
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>Number(dia)</code> converteix el text del camp en número, perquè <code>switch</code> compara amb <code>===</code>. Els <code>case</code> seguits sense codi entremig comparteixen el mateix text, i el <code>default</code> recull tots els valors que no coincideixen amb cap cas.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què passa si un <code>case</code> no té <code>break</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Dona un error</label>
+          <label><input type="radio" name="q1" value="b"> L'execució continua amb el cas següent</label>
+          <label><input type="radio" name="q1" value="c"> Surt del switch</label>
+          <label><input type="radio" name="q1" value="d"> No passa res</label>
+          <p class="explicacio">És el fall-through.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quin tipus de comparació fa <code>switch</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>==</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>===</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>&lt;</code></label>
+          <label><input type="radio" name="q2" value="d"> Depèn del navegador</label>
+          <p class="explicacio">Compara valor i tipus.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quan s'executa el <code>default</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Sempre</label>
+          <label><input type="radio" name="q3" value="b"> Quan cap <code>case</code> coincideix</label>
+          <label><input type="radio" name="q3" value="c"> Al principi</label>
+          <label><input type="radio" name="q3" value="d"> Només si és l'últim</label>
+          <p class="explicacio">És el cas per defecte.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Per classificar una nota en trams (menys de 5, de 5 a 7...), què és millor?</legend>
+          <label><input type="radio" name="q4" value="a"> switch</label>
+          <label><input type="radio" name="q4" value="b"> if ... else if</label>
+          <label><input type="radio" name="q4" value="c"> Tots dos són igual de clars</label>
+          <label><input type="radio" name="q4" value="d"> Cap</label>
+          <p class="explicacio">Els intervals s'expressen millor amb <code>if</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/switch">MDN: switch</a></li>
+        <li><a href="https://javascript.info/switch">javascript.info: La sentència switch</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

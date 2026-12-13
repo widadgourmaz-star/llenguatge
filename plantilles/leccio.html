@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<!--
+  PLANTILLA DE LLIÇÓ DE CODICLAR
+  ==============================
+  1. Copia aquest fitxer a la carpeta del mòdul, per exemple:
+       cursos/html/01-introduccio/02-editors.html
+  2. Canvia tot el que està en MAJÚSCULES entre claudàtors [ ].
+  3. Ajusta les rutes "../../../": és el camí fins a l'arrel de la web.
+     Des de cursos/CURS/MODUL/fitxer.html sempre són tres nivells: ../../../
+  4. Afegeix "url" a la lliçó corresponent dins de assets/js/temari.js.
+  5. Verifica cada afirmació amb MDN abans de publicar.
+  Esborra aquest comentari al fitxer final.
+-->
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[TÍTOL DE LA LLIÇÓ] · Curs de [CURS] · CodiClar</title>
+  <meta name="description" content="[UNA FRASE QUE RESUMEIXI LA LLIÇÓ]">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<!-- data-curs: html, css o js · data-leccio: l'id de la lliçó a temari.js -->
+<body data-arrel="../../../" data-pagina="leccio" data-curs="[html]" data-leccio="[html-01-02]">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <!-- Canvia curs-html per curs-css o curs-js segons el curs -->
+  <div class="disposicio-leccio curs-[html]">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>[TÍTOL DE LA LLIÇÓ]</h1>
+      <!-- data-minuts: temps aproximat per fer la lliçó -->
+      <p class="info-leccio" id="info-leccio" data-minuts="[15]"></p>
+
+      <!-- 1. QUÈ APRENDRÀS: 2-4 objectius concrets -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>[OBJECTIU 1]</li>
+          <li>[OBJECTIU 2]</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ: apartats curts amb h2. Frases curtes i un exemple de codi per idea. -->
+      <h2 id="[apartat-1]">[APARTAT 1]</h2>
+      <p>[EXPLICACIÓ]</p>
+      <!-- Al codi dins de <pre><code>, escriu < com &lt; i > com &gt; -->
+<pre><code>&lt;p&gt;[EXEMPLE]&lt;/p&gt;</code></pre>
+
+      <!-- Caixes opcionals: caixa-nota (informació extra) i caixa-avis (compte amb...) -->
+      <div class="caixa caixa-nota">
+        <p class="caixa-titol">[TÍTOL DE LA NOTA]</p>
+        <p>[TEXT]</p>
+      </div>
+
+      <!-- 3. PROVA-HO: dins del textarea el codi s'escriu tal qual, sense &lt; -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>[QUÈ POT PROVAR A CANVIAR L'ALUMNE]</p>
+      <div class="editor" data-titol="Prova-ho: [TEMA]">
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false"><p>[CODI DE L'EXEMPLE]</p></textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS: 2-4 errors, amb codi incorrecte i correcte -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>[NOM DE L'ERROR]</h3>
+          <p>[PER QUÈ ÉS UN ERROR]</p>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>[CODI INCORRECTE]</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>[CODI CORRECTE]</code></pre>
+        </article>
+      </div>
+
+      <!-- 5. RESUM: 3-5 punts -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>[PUNT 1]</li>
+          <li>[PUNT 2]</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT
+           data-comprova: regles de comprovació automàtica (JSON). Tipus:
+             {"selector": "h1", "noBuit": true, "missatge": "..."}  → ha d'existir un h1 amb text
+             {"selector": "li", "minim": 3, "missatge": "..."}      → almenys 3 elements li
+             {"selector": "p", "maxim": 2, "missatge": "..."}       → com a màxim 2 elements p
+             {"patro": "<!doctype html>", "missatge": "..."}        → el codi ha de contenir aquest text
+             {"noConte": "<P", "missatge": "..."}                   → el codi NO pot contenir aquest text (distingeix majúscules)
+           Dins de data-comprova no facis servir l'apòstrof recte ('): fes servir ’
+           Nivell: nivell-facil, nivell-mitja o nivell-repte -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "[SELECTOR]", "missatge": "[QUÈ HA DE TENIR]"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">[TÍTOL DE L'ACTIVITAT]</h3>
+        <p><strong>Enunciat:</strong> [QUÈ HA DE FER, PAS A PAS]</p>
+        <p><strong>Resultat esperat:</strong> [COM HA DE QUEDAR]</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"><!-- Escriu el teu codi aquí --></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>[PISTA]</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>[SOLUCIÓ]</code></pre>
+            <p><strong>Per què funciona:</strong> [EXPLICACIÓ]</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI: data-correcta indica el value de l'opció correcta.
+           Cada pregunta necessita un name diferent (q1, q2...). -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="[a]">
+          <legend>1. [PREGUNTA]</legend>
+          <label><input type="radio" name="q1" value="a"> [OPCIÓ A]</label>
+          <label><input type="radio" name="q1" value="b"> [OPCIÓ B]</label>
+          <label><input type="radio" name="q1" value="c"> [OPCIÓ C]</label>
+          <p class="explicacio">[PER QUÈ ÉS LA CORRECTA]</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS: enllaços a MDN -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="[URL D'MDN]">[TÍTOL DE LA PÀGINA]</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rutes de fitxers · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Rutes absolutes i relatives: com enllaçar pàgines, imatges i fulls d'estil que són en altres carpetes, amb ../ i subcarpetes.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-04-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Rutes de fitxers</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="20"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>La diferència entre una URL absoluta i una ruta relativa.</li>
+          <li>Com arribar a un fitxer de la mateixa carpeta, d'una subcarpeta o d'una carpeta superior.</li>
+          <li>Què vol dir <code>../</code> i què vol dir començar per <code>/</code>.</li>
+          <li>Com posar noms de fitxer que no donin problemes al servidor.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <p>Cada vegada que escrius un <code>href</code> o un <code>src</code>, li dius al navegador <strong>on és un fitxer</strong>. Aquesta adreça es diu <strong>ruta</strong>. Si està malament, la pàgina no carregarà l'estil, la imatge o l'enllaç. És un dels errors més freqüents quan es comença.</p>
+
+      <h2 id="absoluta">URL absoluta</h2>
+      <p>Té l'adreça <strong>completa</strong>, amb el protocol i el domini. Funciona igual des de qualsevol pàgina. Es fa servir per a fitxers d'<strong>altres</strong> webs:</p>
+<pre><code>&lt;a href="https://developer.mozilla.org/en-US/docs/Web/HTML"&gt;MDN: HTML&lt;/a&gt;</code></pre>
+
+      <h2 id="relativa">Ruta relativa</h2>
+      <p>Diu on és el fitxer <strong>a partir de la carpeta on hi ha la pàgina actual</strong>. És la que es fa servir per als fitxers de la teva pròpia web. Imagina aquesta estructura:</p>
+<pre><code>web/
+├── index.html
+├── contacte.html
+├── css/
+│   └── estil.css
+├── img/
+│   └── logo.png
+└── cicles/
+    ├── daw.html
+    └── img/
+        └── daw.jpg</code></pre>
+      <p>Des de <code>web/index.html</code>:</p>
+      <div class="taula-contenidor">
+        <table class="taula">
+          <thead>
+            <tr><th scope="col">Vols arribar a</th><th scope="col">Ruta</th><th scope="col">Per què</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>contacte.html</code></td><td><code>contacte.html</code></td><td>És a la mateixa carpeta</td></tr>
+            <tr><td><code>estil.css</code></td><td><code>css/estil.css</code></td><td>Entra a la subcarpeta <code>css</code></td></tr>
+            <tr><td><code>daw.jpg</code></td><td><code>cicles/img/daw.jpg</code></td><td>Entra a <code>cicles</code> i després a <code>img</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Des de <code>web/cicles/daw.html</code>, en canvi, has de <strong>sortir</strong> primer de la carpeta <code>cicles</code>. Per pujar un nivell s'escriu <code>../</code>:</p>
+      <div class="taula-contenidor">
+        <table class="taula">
+          <thead>
+            <tr><th scope="col">Vols arribar a</th><th scope="col">Ruta</th><th scope="col">Per què</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>index.html</code></td><td><code>../index.html</code></td><td>Puja a <code>web/</code></td></tr>
+            <tr><td><code>estil.css</code></td><td><code>../css/estil.css</code></td><td>Puja a <code>web/</code> i entra a <code>css</code></td></tr>
+            <tr><td><code>daw.jpg</code></td><td><code>img/daw.jpg</code></td><td>La carpeta <code>img</code> de dins de <code>cicles</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Pots encadenar <code>../</code> per pujar més nivells: <code>../../</code> puja dos. Per exemple, aquesta lliçó és a <code>cursos/html/04-enllacos-imatges/</code> i enllaça el full d'estils de CodiClar amb <code>../../../assets/css/estil.css</code>: puja tres carpetes fins a l'arrel de la web i després entra a <code>assets/css/</code>.</p>
+      <p>També trobaràs <code>./</code>, que vol dir «aquesta mateixa carpeta»: <code>./contacte.html</code> és el mateix que <code>contacte.html</code>.</p>
+
+      <h2 id="arrel">Rutes que comencen per /</h2>
+      <p>Una ruta que comença per <code>/</code>, com <code>/css/estil.css</code>, es compta des de l'<strong>arrel del domini</strong>, no des de la carpeta actual. A <code>https://www.exemple.cat/cicles/daw.html</code>, <code>/css/estil.css</code> vol dir <code>https://www.exemple.cat/css/estil.css</code>.</p>
+      <div class="caixa caixa-avis">
+        <p class="caixa-titol">Compte quan obres els fitxers des de l'ordinador</p>
+        <p>Si obres la pàgina fent doble clic (adreça que comença per <code>file://</code>), l'«arrel» és l'arrel del disc, no la carpeta de la teva web, i les rutes amb <code>/</code> no trobaran els fitxers. També passa si la web es publica dins d'una subcarpeta del domini. Per això, mentre aprens, és més segur fer servir rutes relatives.</p>
+      </div>
+
+      <h2 id="noms">Noms de fitxers i carpetes</h2>
+      <ul>
+        <li><strong>Minúscules.</strong> Molts servidors (sobretot Linux) distingeixen majúscules: <code>Logo.png</code> i <code>logo.png</code> són fitxers diferents. Una ruta que funciona al teu Windows pot fallar quan publiques la web.</li>
+        <li><strong>Sense espais.</strong> Fes servir guions: <code>calendari-curs.pdf</code>. Un espai en una URL s'ha de codificar com a <code>%20</code>.</li>
+        <li><strong>Sense accents ni caràcters especials</strong> (à, ç, ñ, l·l...) als noms de fitxer. Funcionen, però també s'han de codificar a l'URL i donen problemes amb algunes eines.</li>
+        <li><strong>index.html</strong> és el nom especial de la pàgina principal d'una carpeta: la majoria de servidors el mostren quan l'adreça acaba en la carpeta (<code>https://www.exemple.cat/cicles/</code>).</li>
+      </ul>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Aquest editor no té carpetes, així que les rutes no portaran enlloc. Però sí que pots veure com el navegador converteix cada ruta relativa en una URL completa: el petit script de sota mostra l'adreça final de cada enllaç, calculada com si la pàgina fos a <code>https://www.exemple.cat/cicles/daw.html</code>.</p>
+      <div class="editor" data-titol="Prova-ho: rutes">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false"><ul id="llista">
+  <li><a href="img/daw.jpg">img/daw.jpg</a></li>
+  <li><a href="../index.html">../index.html</a></li>
+  <li><a href="../css/estil.css">../css/estil.css</a></li>
+  <li><a href="../../index.html">../../index.html</a></li>
+  <li><a href="/contacte.html">/contacte.html</a></li>
+  <li><a href="./contacte.html">./contacte.html</a></li>
+</ul>
+
+<script>
+  const pagina = "https://www.exemple.cat/cicles/daw.html";
+  document.querySelectorAll("#llista a").forEach((a) => {
+    const final = new URL(a.getAttribute("href"), pagina).href;
+    a.insertAdjacentText("afterend", "  →  " + final);
+  });
+</script></textarea>
+      </div>
+      <p>Fixa't que <code>../../index.html</code> dona el mateix que <code>../index.html</code>: no es pot pujar més amunt de l'arrel del domini.</p>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fer servir la ruta del teu ordinador</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;img src="C:\Users\anna\Escriptori\web\img\logo.png" alt="Logo"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;img src="img/logo.png" alt="Logo"&gt;</code></pre>
+          <p>Aquesta ruta només existeix al teu ordinador. Quan publiquis la web, o l'obri un company, no funcionarà. A més, a les URL les carpetes se separen amb <code>/</code>, no amb <code>\</code>.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Oblidar que la pàgina és dins d'una subcarpeta</h3>
+          <span class="etiqueta-mal">Malament (a cicles/daw.html)</span>
+<pre><code>&lt;link rel="stylesheet" href="css/estil.css"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;link rel="stylesheet" href="../css/estil.css"&gt;</code></pre>
+          <p>El navegador buscaria <code>cicles/css/estil.css</code>, que no existeix.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Majúscules que no coincideixen</h3>
+          <p>El fitxer es diu <code>Foto.JPG</code> i escrius <code>foto.jpg</code>. Al teu ordinador potser funciona, però al servidor no. Si tot és en minúscules, no et passarà.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>URL absoluta (<code>https://...</code>) per a altres webs; ruta relativa per a la teva.</li>
+          <li><code>fitxer.html</code>: mateixa carpeta. <code>carpeta/fitxer.html</code>: subcarpeta. <code>../fitxer.html</code>: carpeta superior.</li>
+          <li><code>/fitxer.html</code> es compta des de l'arrel del domini (compte amb <code>file://</code>).</li>
+          <li>Noms en minúscules, sense espais ni accents; separador <code>/</code>.</li>
+          <li><code>index.html</code> és la pàgina principal de cada carpeta.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "link[rel=\"stylesheet\"][href=\"../css/estil.css\"]", "missatge": "El full d’estils: ../css/estil.css"},
+          {"selector": "a[href=\"../index.html\"]", "noBuit": true, "missatge": "L’enllaç a la portada: ../index.html"},
+          {"selector": "a[href=\"../contacte.html\"]", "noBuit": true, "missatge": "L’enllaç al contacte: ../contacte.html"},
+          {"selector": "a[href=\"asix.html\"]", "noBuit": true, "missatge": "L’enllaç a ASIX: asix.html"},
+          {"selector": "a[href=\"img/daw.jpg\"]", "noBuit": true, "missatge": "L’enllaç a la foto: img/daw.jpg"},
+          {"selector": "a[href=\"../docs/horari-daw.pdf\"]", "noBuit": true, "missatge": "L’enllaç a l’horari: ../docs/horari-daw.pdf"},
+          {"noConte": "\\", "missatge": "Cap barra inversa \\ a les rutes"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">Les rutes de la pàgina de DAW</h3>
+        <p><strong>Enunciat:</strong> la web d'un institut té aquesta estructura. Estàs editant el fitxer <strong><code>cicles/daw.html</code></strong>.</p>
+<pre><code>web/
+├── index.html
+├── contacte.html
+├── css/
+│   └── estil.css
+├── docs/
+│   └── horari-daw.pdf
+└── cicles/
+    ├── daw.html      ← estàs aquí
+    ├── asix.html
+    └── img/
+        └── daw.jpg</code></pre>
+        <p>Escriu el codi de <code>daw.html</code> amb:</p>
+        <ol>
+          <li>Un <code>&lt;link&gt;</code> al full d'estils <code>estil.css</code>.</li>
+          <li>Un enllaç a la portada (<code>index.html</code>) i un a la pàgina de contacte.</li>
+          <li>Un enllaç a la pàgina del cicle d'ASIX.</li>
+          <li>Un enllaç per veure la foto <code>daw.jpg</code>.</li>
+          <li>Un enllaç a l'horari en PDF.</li>
+        </ol>
+        <p>Fes servir només rutes <strong>relatives</strong>, sense <code>./</code> al davant.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Fes-te sempre la mateixa pregunta: «des de la carpeta <code>cicles</code>, he de baixar, quedar-me o pujar?». <code>asix.html</code> és al costat; <code>index.html</code> és un nivell més amunt.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Per a l'horari: puja a <code>web/</code> amb <code>../</code> i després entra a <code>docs/</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;link rel="stylesheet" href="../css/estil.css"&gt;
+
+&lt;nav&gt;
+  &lt;a href="../index.html"&gt;Portada&lt;/a&gt; ·
+  &lt;a href="../contacte.html"&gt;Contacte&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;h1&gt;Desenvolupament d'aplicacions web&lt;/h1&gt;
+&lt;p&gt;També pots consultar &lt;a href="asix.html"&gt;el cicle d'ASIX&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a href="img/daw.jpg"&gt;Mira una foto de l'aula de DAW&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="../docs/horari-daw.pdf"&gt;Horari de DAW (PDF)&lt;/a&gt;&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>asix.html</code> i la carpeta <code>img</code> són dins de <code>cicles</code>, com <code>daw.html</code>, així que no cal pujar. Tota la resta és un nivell més amunt, a <code>web/</code>, i per això comença amb <code>../</code>. En una pàgina completa, el <code>&lt;link&gt;</code> aniria dins del <code>&lt;head&gt;</code>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què vol dir <code>../</code> en una ruta?</legend>
+          <label><input type="radio" name="q1" value="a"> L'arrel del disc</label>
+          <label><input type="radio" name="q1" value="b"> La carpeta superior (un nivell amunt)</label>
+          <label><input type="radio" name="q1" value="c"> La mateixa carpeta</label>
+          <p class="explicacio">La mateixa carpeta és <code>./</code> (o res).</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Ets a <code>blog/2026/entrada.html</code> i vols enllaçar <code>index.html</code>, que és a l'arrel (al costat de la carpeta <code>blog</code>). Quina ruta fas servir?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>index.html</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>../index.html</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>../../index.html</code></label>
+          <p class="explicacio">Has de pujar dos nivells: de <code>2026</code> a <code>blog</code>, i de <code>blog</code> a l'arrel.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Per què és millor anomenar un fitxer <code>foto-grup.jpg</code> que <code>Foto Grup.JPG</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Perquè els espais s'han de codificar i molts servidors distingeixen majúscules</label>
+          <label><input type="radio" name="q3" value="b"> Perquè els navegadors no poden mostrar fitxers .JPG</label>
+          <label><input type="radio" name="q3" value="c"> No hi ha cap diferència</label>
+          <p class="explicacio">Minúscules i guions eviten errors quan publiques la web.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quan has de fer servir una URL absoluta?</legend>
+          <label><input type="radio" name="q4" value="a"> Per a tots els fitxers de la teva web</label>
+          <label><input type="radio" name="q4" value="b"> Per enllaçar fitxers d'una altra web</label>
+          <label><input type="radio" name="q4" value="c"> Mai</label>
+          <p class="explicacio">Per als fitxers propis es fan servir rutes relatives.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL">Què és una URL</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup/Dealing_with_files">Treballar amb fitxers</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

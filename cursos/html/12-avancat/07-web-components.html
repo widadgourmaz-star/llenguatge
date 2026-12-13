@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Components · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Els Web Components: crear etiquetes HTML pròpies i reutilitzables. Custom elements (customElements.define, el cicle de vida i els atributs observats), Shadow DOM per encapsular l&#x27;estructura i l&#x27;estil, i template i slot per a plantilles.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-12-07">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Web Components</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="45"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què són els Web Components i les tres tecnologies que els formen.</li>
+          <li>Com crear un element propi amb <code>customElements.define</code> i una classe que hereta d'<code>HTMLElement</code>.</li>
+          <li>Què fan <code>connectedCallback</code>, <code>disconnectedCallback</code> i <code>attributeChangedCallback</code>.</li>
+          <li>Com el Shadow DOM aïlla l'estil i l'estructura d'un component.</li>
+          <li>Com fer plantilles amb <code>&lt;template&gt;</code> i deixar forats per al contingut amb <code>&lt;slot&gt;</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-son">Què són</h2>
+      <p>Imagina que a la web de l'institut hi ha una targeta de mòdul que es repeteix a vint pàgines. Amb els <strong>Web Components</strong> la pots convertir en una etiqueta pròpia i fer-la servir com qualsevol altra:</p>
+      <pre><code>&lt;targeta-modul codi="M04" hores="99"&gt;Llenguatges de marques&lt;/targeta-modul&gt;</code></pre>
+      <p>Són estàndards del navegador (no cal cap llibreria) i es basen en tres tecnologies:</p>
+      <ul>
+  <li><strong>Custom elements</strong>: definir elements nous amb el seu comportament.</li>
+  <li><strong>Shadow DOM</strong>: un DOM ocult i aïllat dins de l'element, amb els seus propis estils.</li>
+  <li><strong><code>&lt;template&gt;</code> i <code>&lt;slot&gt;</code></strong>: plantilles d'HTML que no es mostren fins que les fas servir, amb forats per al contingut.</li>
+</ul>
+      <h2 id="custom-elements">Custom elements</h2>
+      <p>Un element propi és una <strong>classe</strong> de JavaScript que hereta d'<code>HTMLElement</code>, registrada amb <code>customElements.define()</code>:</p>
+      <pre><code>class SalutacioAlumne extends HTMLElement {
+  connectedCallback() {
+    this.textContent = "Hola, " + (this.getAttribute("nom") || "alumne") + "!";
+  }
+}
+
+customElements.define("salutacio-alumne", SalutacioAlumne);</code></pre>
+      <pre><code>&lt;salutacio-alumne nom="Marta"&gt;&lt;/salutacio-alumne&gt;</code></pre>
+      <p>Normes del nom:</p>
+      <ul>
+  <li>Ha de començar per una lletra minúscula i <strong>contenir un guió</strong>: <code>salutacio-alumne</code>, <code>targeta-modul</code>. Així mai no xocarà amb un element futur de l'HTML, que no en tenen.</li>
+  <li>Sempre amb etiqueta de tancament: <code>&lt;salutacio-alumne&gt;&lt;/salutacio-alumne&gt;</code>, mai <code>&lt;salutacio-alumne /&gt;</code>.</li>
+  <li>Cada nom només es pot registrar una vegada.</li>
+</ul>
+      <p>Si a la classe hi poses un <code>constructor</code>, la primera línia ha de ser <code>super()</code>. Al constructor encara no s'han de llegir els atributs ni afegir fills: la configuració es recomana fer-la a <code>connectedCallback</code>.</p>
+      <h2 id="cicle">El cicle de vida</h2>
+      <p>El navegador crida aquests mètodes en moments concrets:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Mètode</th><th scope="col">Quan es crida</th></tr></thead>
+    <tbody>
+      <tr><td><code>connectedCallback()</code></td><td>Cada vegada que l'element s'afegeix al document.</td></tr>
+      <tr><td><code>disconnectedCallback()</code></td><td>Cada vegada que se'n treu (útil per aturar temporitzadors).</td></tr>
+      <tr><td><code>adoptedCallback()</code></td><td>Quan es mou a un altre document.</td></tr>
+      <tr><td><code>attributeChangedCallback(nom, vell, nou)</code></td><td>Quan canvia un dels atributs observats.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>Per reaccionar als canvis d'un atribut, cal dir quins vols <strong>observar</strong> amb <code>static observedAttributes</code>:</p>
+      <pre><code>class SalutacioAlumne extends HTMLElement {
+  static observedAttributes = ["nom"];
+
+  connectedCallback() { this.pinta(); }
+
+  attributeChangedCallback(nom, valorVell, valorNou) {
+    this.pinta();
+  }
+
+  pinta() {
+    this.textContent = "Hola, " + (this.getAttribute("nom") || "alumne") + "!";
+  }
+}</code></pre>
+      <p>Ara, si un script fa <code>el.setAttribute("nom", "Pau")</code>, la salutació es torna a pintar sola.</p>
+      <h2 id="shadow">Shadow DOM: un component aïllat</h2>
+      <p>Si el component posa el seu HTML directament a dins de l'element, el CSS de la pàgina el pot desquadrar, i el CSS del component pot afectar la pàgina. El <strong>Shadow DOM</strong> és un arbre separat, enganxat a l'element (l'<strong>amfitrió</strong>, <em>host</em>), que resol això:</p>
+      <pre><code>connectedCallback() {
+  const ombra = this.attachShadow({ mode: "open" });
+  ombra.innerHTML = `
+    &lt;style&gt;
+      p { color: white; background: #1d4ed8; padding: .5rem; }
+    &lt;/style&gt;
+    &lt;p&gt;Sóc dins del Shadow DOM&lt;/p&gt;
+  `;
+}</code></pre>
+      <ul>
+  <li>Els estils de la pàgina <strong>no entren</strong> dins del Shadow DOM, i els del component <strong>no surten</strong>. Aquí, el <code>p { ... }</code> només afecta el paràgraf del component.</li>
+  <li>Les propietats CSS que s'hereten (com <code>color</code> o <code>font-family</code>) sí que passen de l'amfitrió cap a dins.</li>
+  <li>Dins del Shadow DOM, el selector <code>:host</code> es refereix a l'element amfitrió.</li>
+  <li><code>mode: "open"</code> permet accedir-hi des de fora amb <code>element.shadowRoot</code>; amb <code>"closed"</code>, <code>shadowRoot</code> torna <code>null</code>. No és una mesura de seguretat.</li>
+</ul>
+      <p>Aquí <code>innerHTML</code> és segur perquè el text el posem nosaltres; mai hi barregis dades que vinguin de l'usuari.</p>
+      <h2 id="template">template i slot</h2>
+      <p>L'element <code>&lt;template&gt;</code> guarda un tros d'HTML que <strong>no es mostra</strong> ni s'executa. Des de JavaScript, en copies el contingut (<code>template.content</code>) tantes vegades com calgui:</p>
+      <pre><code>&lt;template id="plantilla-modul"&gt;
+  &lt;style&gt;
+    .targeta { border: 2px solid #1d4ed8; border-radius: 8px; padding: .5rem 1rem; }
+  &lt;/style&gt;
+  &lt;div class="targeta"&gt;
+    &lt;h3&gt;&lt;slot name="titol"&gt;Mòdul sense títol&lt;/slot&gt;&lt;/h3&gt;
+    &lt;slot&gt;&lt;/slot&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre>
+      <p>Els <code>&lt;slot&gt;</code> són <strong>forats</strong> on va el contingut que l'usuari posa dins de l'element:</p>
+      <ul>
+  <li>Un <code>&lt;slot name="titol"&gt;</code> rep els fills que tenen <code>slot="titol"</code>.</li>
+  <li>Un <code>&lt;slot&gt;</code> sense nom rep la resta.</li>
+  <li>El text de dins del <code>&lt;slot&gt;</code> és el contingut per defecte, si no se n'hi posa cap.</li>
+</ul>
+      <pre><code>&lt;targeta-modul&gt;
+  &lt;span slot="titol"&gt;Llenguatges de marques&lt;/span&gt;
+  &lt;p&gt;99 hores. HTML, CSS, XML i JSON.&lt;/p&gt;
+&lt;/targeta-modul&gt;
+
+&lt;script&gt;
+  class TargetaModul extends HTMLElement {
+    connectedCallback() {
+      const plantilla = document.getElementById("plantilla-modul");
+      this.attachShadow({ mode: "open" }).append(plantilla.content.cloneNode(true));
+    }
+  }
+  customElements.define("targeta-modul", TargetaModul);
+&lt;/script&gt;</code></pre>
+      <p>El contingut que va als slots continua sent a la pàgina (al DOM normal): per això el pot llegir un cercador o un lector de pantalla, i els estils de la pàgina sí que l'afecten.</p>
+      <h2 id="quan">Quan fer-los servir</h2>
+      <p>Són útils per a peces que es repeteixen i que vols aïllar: targetes, pestanyes, botons especials, un sistema de components per a diversos projectes. Recorda que el component és responsable de la seva accessibilitat: si fas un botó propi, ha de funcionar amb el teclat i tenir el rol adequat. Sovint, el més senzill és fer servir l'element HTML que ja existeix.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>La pàgina té un CSS que posa tots els paràgrafs en vermell, però no afecta l'interior de la targeta (Shadow DOM); en canvi, el paràgraf que posem al slot sí que es veu vermell, perquè és del DOM normal. Prem el botó per canviar l'atribut <code>hores</code> i mira com la targeta es torna a pintar.</p>
+      <div class="editor" data-titol="Prova-ho: una targeta de mòdul">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  p { color: crimson; }
+&lt;/style&gt;
+
+&lt;template id="plantilla-modul"&gt;
+  &lt;style&gt;
+    :host { display: block; max-width: 22rem; margin-bottom: 1rem; }
+    .targeta { border: 2px solid #1d4ed8; border-radius: 8px; padding: .5rem 1rem; }
+    h3 { margin: 0 0 .25rem; color: #1d4ed8; }
+    p { margin: 0; color: #374151; }
+  &lt;/style&gt;
+  &lt;div class="targeta"&gt;
+    &lt;h3&gt;&lt;slot name="titol"&gt;Mòdul sense títol&lt;/slot&gt;&lt;/h3&gt;
+    &lt;p class="hores"&gt;&lt;/p&gt;
+    &lt;slot&gt;&lt;/slot&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+
+&lt;targeta-modul hores="99"&gt;
+  &lt;span slot="titol"&gt;Llenguatges de marques&lt;/span&gt;
+  &lt;p&gt;HTML, CSS, XML i JSON.&lt;/p&gt;
+&lt;/targeta-modul&gt;
+
+&lt;targeta-modul hores="165"&gt;&lt;/targeta-modul&gt;
+
+&lt;button type="button" id="canvia"&gt;Canvia les hores de la primera&lt;/button&gt;
+
+&lt;script&gt;
+  class TargetaModul extends HTMLElement {
+    static observedAttributes = ["hores"];
+
+    connectedCallback() {
+      if (!this.shadowRoot) {
+        const plantilla = document.getElementById("plantilla-modul");
+        this.attachShadow({ mode: "open" }).append(plantilla.content.cloneNode(true));
+      }
+      this.pinta();
+    }
+
+    attributeChangedCallback() {
+      this.pinta();
+    }
+
+    pinta() {
+      if (!this.shadowRoot) return;
+      this.shadowRoot.querySelector(".hores").textContent =
+        "Durada: " + (this.getAttribute("hores") || "?") + " hores";
+    }
+  }
+
+  customElements.define("targeta-modul", TargetaModul);
+
+  document.getElementById("canvia").addEventListener("click", () =&gt; {
+    const primera = document.querySelector("targeta-modul");
+    primera.setAttribute("hores", Number(primera.getAttribute("hores")) + 10);
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Nom sense guió</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>customElements.define("targeta", Targeta);</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>customElements.define("targeta-modul", TargetaModul);</code></pre>
+          <p>El nom d'un element propi ha de contenir un guió; si no, dona un error.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Etiqueta autotancada</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;targeta-modul hores="99" /&gt;
+&lt;p&gt;Text&lt;/p&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;targeta-modul hores="99"&gt;&lt;/targeta-modul&gt;
+&lt;p&gt;Text&lt;/p&gt;</code></pre>
+          <p>Els elements propis no són buits: el <code>/&gt;</code> s'ignora i el que ve després queda a dins.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Oblidar super() al constructor</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>constructor() {
+  this.compte = 0;
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>constructor() {
+  super();
+  this.compte = 0;
+}</code></pre>
+          <p>A una classe que hereta, <code>super()</code> ha d'anar primer. Si no, dona un error.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar canvis d'un atribut no observat</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>class Salutacio extends HTMLElement {
+  attributeChangedCallback() { this.pinta(); }
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>class Salutacio extends HTMLElement {
+  static observedAttributes = ["nom"];
+  attributeChangedCallback() { this.pinta(); }
+}</code></pre>
+          <p><code>attributeChangedCallback</code> només es crida per als atributs de <code>observedAttributes</code>.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Web Components = custom elements + Shadow DOM + <code>&lt;template&gt;</code>/<code>&lt;slot&gt;</code>. Són estàndard, sense llibreries.</li>
+          <li>Un element propi és una classe que hereta d'<code>HTMLElement</code>, registrada amb <code>customElements.define("nom-amb-guio", Classe)</code>.</li>
+          <li><code>connectedCallback</code> en afegir-lo, <code>disconnectedCallback</code> en treure'l, <code>attributeChangedCallback</code> per als atributs d'<code>observedAttributes</code>.</li>
+          <li><code>attachShadow({ mode: "open" })</code> crea un DOM aïllat: els estils no entren ni surten. <code>:host</code> és l'amfitrió.</li>
+          <li><code>&lt;template&gt;</code> no es mostra; se'n copia <code>content</code>. <code>&lt;slot&gt;</code> (amb o sense <code>name</code>) rep el contingut de l'element.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "insignia-curs[curs]", "minim": 2, "noBuit": true, "missatge": "Almenys dues insígnies insignia-curs amb l’atribut curs i contingut"},
+          {"patro": "extends HTMLElement", "missatge": "Una classe que hereti d’HTMLElement"},
+          {"patro": "customElements.define(\"insignia-curs\"", "missatge": "Registrar l’element amb customElements.define(\"insignia-curs\", ...)"},
+          {"patro": "connectedCallback()", "missatge": "El mètode connectedCallback()"},
+          {"patro": "attachShadow(", "missatge": "Crear un Shadow DOM amb attachShadow"},
+          {"patro": "<style>", "missatge": "Un style propi dins del Shadow DOM"},
+          {"patro": "<slot", "missatge": "Un slot per al nom del cicle"},
+          {"patro": "observedAttributes", "missatge": "Observar l’atribut curs amb observedAttributes"},
+          {"patro": "attributeChangedCallback(", "missatge": "El mètode attributeChangedCallback"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">La insígnia de curs</h3>
+        <p><strong>Enunciat:</strong> crea l'element <code>&lt;insignia-curs&gt;</code> per mostrar insígnies com «1r curs · DAW».
+<ol>
+  <li>Fes servir l'element almenys dues vegades a la pàgina, amb l'atribut <code>curs</code> (per exemple <code>curs="1"</code>) i el nom del cicle com a contingut: <code>&lt;insignia-curs curs="1"&gt;DAW&lt;/insignia-curs&gt;</code>.</li>
+  <li>Defineix una classe que hereti d'<code>HTMLElement</code> i registra-la amb <code>customElements.define("insignia-curs", ...)</code>.</li>
+  <li>A <code>connectedCallback</code>, crea un Shadow DOM (<code>attachShadow</code>) amb un <code>&lt;style&gt;</code> propi i un <code>&lt;span&gt;</code> que mostri el curs en ordinal («1r curs · », «2n curs · ») seguit d'un <code>&lt;slot&gt;</code> (on anirà el nom del cicle).</li>
+  <li>Observa l'atribut <code>curs</code> (<code>observedAttributes</code>) i, a <code>attributeChangedCallback</code>, actualitza el text.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Alumnes de cicles&lt;/h1&gt;
+
+</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Mira el «Prova-ho»: el teu component és més senzill. Pots posar l'HTML del Shadow DOM amb <code>innerHTML</code> (el text és teu, no de l'usuari).</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Dins del Shadow DOM: <code>&lt;style&gt;span { ... }&lt;/style&gt;&lt;span&gt;&lt;b class="curs"&gt;&lt;/b&gt; curs · &lt;slot&gt;&lt;/slot&gt;&lt;/span&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Crea el Shadow DOM només una vegada: <code>if (!this.shadowRoot) { ... }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Alumnes de cicles&lt;/h1&gt;
+
+&lt;p&gt;Marta Vidal &lt;insignia-curs curs="1"&gt;DAW&lt;/insignia-curs&gt;&lt;/p&gt;
+&lt;p&gt;Pau Soler &lt;insignia-curs curs="2"&gt;ASIX&lt;/insignia-curs&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  class InsigniaCurs extends HTMLElement {
+    static observedAttributes = ["curs"];
+
+    connectedCallback() {
+      if (!this.shadowRoot) {
+        this.attachShadow({ mode: "open" }).innerHTML = `
+          &lt;style&gt;
+            span { background: #1d4ed8; color: white; border-radius: 999px; padding: .1rem .6rem; font-size: .875rem; }
+          &lt;/style&gt;
+          &lt;span&gt;&lt;b class="curs"&gt;&lt;/b&gt; curs · &lt;slot&gt;&lt;/slot&gt;&lt;/span&gt;
+        `;
+      }
+      this.pinta();
+    }
+
+    attributeChangedCallback() {
+      this.pinta();
+    }
+
+    pinta() {
+      if (!this.shadowRoot) return;
+      const ordinals = { "1": "1r", "2": "2n", "3": "3r", "4": "4t" };
+      const curs = this.getAttribute("curs");
+      this.shadowRoot.querySelector(".curs").textContent = ordinals[curs] || curs;
+    }
+  }
+
+  customElements.define("insignia-curs", InsigniaCurs);
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> la classe <code>InsigniaCurs</code> hereta d'<code>HTMLElement</code> i es registra amb un nom amb guió. A <code>connectedCallback</code> crea el Shadow DOM, amb un estil que no afecta la resta de la pàgina, i un <code>&lt;slot&gt;</code> on el navegador col·loca el contingut de l'element (el nom del cicle). Com que <code>curs</code> és a <code>observedAttributes</code>, qualsevol canvi de l'atribut torna a pintar el text.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin d'aquests noms és vàlid per a un element propi?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>targeta</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>targeta-modul</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>TargetaModul</code></label>
+          <p class="explicacio">Ha de començar per una minúscula i contenir un guió.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quan es crida <code>connectedCallback()</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Quan es carrega el fitxer JavaScript</label>
+          <label><input type="radio" name="q2" value="b"> Cada vegada que l'element s'afegeix al document</label>
+          <label><input type="radio" name="q2" value="c"> Quan l'usuari hi fa clic</label>
+          <p class="explicacio">Per això s'hi recomana fer la configuració.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. La pàgina té <code>p { color: red; }</code>. Què passa amb un <code>&lt;p&gt;</code> que és dins del Shadow DOM d'un component?</legend>
+          <label><input type="radio" name="q3" value="a"> Es veu vermell</label>
+          <label><input type="radio" name="q3" value="b"> No l'afecta: els estils de la pàgina no entren al Shadow DOM</label>
+          <label><input type="radio" name="q3" value="c"> Dona un error</label>
+          <p class="explicacio">Només hi passen les propietats heretades des de l'amfitrió.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què fa l'element <code>&lt;template&gt;</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Mostra una plantilla a la pàgina</label>
+          <label><input type="radio" name="q4" value="b"> Guarda HTML que no es mostra fins que se'n copia el contingut</label>
+          <label><input type="radio" name="q4" value="c"> Carrega una pàgina externa</label>
+          <p class="explicacio">Se'n copia <code>template.content</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. Tens <code>&lt;slot name="titol"&gt;</code>. Quin fill de l'element hi anirà?</legend>
+          <label><input type="radio" name="q5" value="a"> El que tingui <code>slot="titol"</code></label>
+          <label><input type="radio" name="q5" value="b"> El primer fill</label>
+          <label><input type="radio" name="q5" value="c"> El que tingui <code>id="titol"</code></label>
+          <p class="explicacio">Els fills sense <code>slot</code> van al <code>&lt;slot&gt;</code> sense nom.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components">Web Components</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements">Fer servir custom elements</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM">Fer servir Shadow DOM</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_templates_and_slots">Fer servir template i slot</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

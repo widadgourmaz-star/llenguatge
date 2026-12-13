@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Títols · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Els sis nivells de títol d'HTML (h1 a h6), com construir una jerarquia correcta i per què és important per a l'accessibilitat.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-02-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Títols</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="15"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Els sis nivells de títol d'HTML, de <code>&lt;h1&gt;</code> a <code>&lt;h6&gt;</code>.</li>
+          <li>Com organitzar-los en una jerarquia correcta, com l'índex d'un llibre.</li>
+          <li>Per què no s'han de fer servir per canviar la mida del text.</li>
+          <li>Com els fan servir les persones que naveguen amb un lector de pantalla.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="nivells">Sis nivells</h2>
+      <p>HTML té sis elements de títol: <code>&lt;h1&gt;</code>, <code>&lt;h2&gt;</code>, <code>&lt;h3&gt;</code>, <code>&lt;h4&gt;</code>, <code>&lt;h5&gt;</code> i <code>&lt;h6&gt;</code>. La <em>h</em> ve de <em>heading</em> (encapçalament). <code>&lt;h1&gt;</code> és el nivell més alt, el títol principal, i <code>&lt;h6&gt;</code>, el més baix.</p>
+<pre><code>&lt;h1&gt;Títol de nivell 1&lt;/h1&gt;
+&lt;h2&gt;Títol de nivell 2&lt;/h2&gt;
+&lt;h3&gt;Títol de nivell 3&lt;/h3&gt;
+&lt;h4&gt;Títol de nivell 4&lt;/h4&gt;
+&lt;h5&gt;Títol de nivell 5&lt;/h5&gt;
+&lt;h6&gt;Títol de nivell 6&lt;/h6&gt;</code></pre>
+      <p>Per defecte, cada títol comença en una línia nova i ocupa tota l'amplada disponible. El navegador els mostra en negreta i més grans com més alt és el nivell.</p>
+
+      <h2 id="jerarquia">Una jerarquia, com un índex</h2>
+      <p>Els títols no serveixen per decorar: descriuen l'<strong>estructura</strong> del contingut. Pensa en l'índex d'un llibre: el títol del llibre, els capítols, els apartats de cada capítol...</p>
+<pre><code>&lt;h1&gt;Guia del cicle de DAW&lt;/h1&gt;
+
+  &lt;h2&gt;Primer curs&lt;/h2&gt;
+    &lt;h3&gt;Programació&lt;/h3&gt;
+    &lt;h3&gt;Bases de dades&lt;/h3&gt;
+
+  &lt;h2&gt;Segon curs&lt;/h2&gt;
+    &lt;h3&gt;Desenvolupament web en entorn client&lt;/h3&gt;
+    &lt;h3&gt;Desenvolupament web en entorn servidor&lt;/h3&gt;</code></pre>
+      <p>(El sagnat d'aquest exemple és només per veure la jerarquia; normalment els títols no se sagnen, perquè són germans dins del mateix pare.)</p>
+      <p>Tres regles bàsiques:</p>
+      <ol>
+        <li><strong>Un sol <code>&lt;h1&gt;</code> per pàgina.</strong> HTML permet posar-ne més d'un, però no es considera una bona pràctica: el <code>&lt;h1&gt;</code> és el títol de tota la pàgina.</li>
+        <li><strong>No et saltis nivells.</strong> Després d'un <code>&lt;h2&gt;</code> pot venir un <code>&lt;h3&gt;</code>, però no un <code>&lt;h4&gt;</code>. Sí que pots tornar enrere: d'un <code>&lt;h3&gt;</code> a un nou <code>&lt;h2&gt;</code>.</li>
+        <li><strong>Tria el nivell pel significat, no per la mida.</strong> Si un títol et sembla massa gran o massa petit, ho canviaràs amb CSS (la propietat <code>font-size</code>), no canviant de nivell.</li>
+      </ol>
+
+      <h2 id="accessibilitat">Per què és tan important</h2>
+      <p>Molts usuaris de lectors de pantalla no llegeixen una pàgina de principi a final: <strong>salten de títol en títol</strong> per fer-se una idea del contingut i anar directament a la part que els interessa, de la mateixa manera que tu repasses una pàgina amb la vista. Si saltes nivells o fas servir títols per fer text gros, aquesta navegació es trenca. A més, alguns programes poden generar automàticament un índex de la pàgina a partir dels títols.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Observa les mides per defecte de cada nivell. Després afegeix un nou apartat <code>&lt;h2&gt;</code> amb dos subapartats.</p>
+      <div class="editor" data-titol="Prova-ho: títols">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false"><h1>Guia del cicle de DAW</h1>
+<p>Tot el que cal saber del cicle.</p>
+
+<h2>Primer curs</h2>
+<h3>Programació</h3>
+<p>Aprendràs a programar en Java.</p>
+<h3>Bases de dades</h3>
+<p>Disseny i consultes SQL.</p>
+
+<h2>Segon curs</h2>
+<h3>Desenvolupament web en entorn client</h3>
+<p>JavaScript i el DOM.</p></textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fer servir un títol per fer el text més gran</h3>
+          <p>Si un text no és el títol d'una secció, no ha de ser un <code>&lt;h1&gt;</code>-<code>&lt;h6&gt;</code>, encara que vulguis que es vegi gran. La mida es canvia amb CSS.</p>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;h2&gt;Places limitades!&lt;/h2&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p&gt;&lt;strong&gt;Places limitades!&lt;/strong&gt;&lt;/p&gt;</code></pre>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Saltar-se nivells</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;h1&gt;Notícies&lt;/h1&gt;
+&lt;h4&gt;Comença el curs&lt;/h4&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;h1&gt;Notícies&lt;/h1&gt;
+&lt;h2&gt;Comença el curs&lt;/h2&gt;</code></pre>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Diversos h1 a la mateixa pàgina</h3>
+          <p>Si cada secció té un <code>&lt;h1&gt;</code>, no queda clar quin és el títol de la pàgina. Fes servir un sol <code>&lt;h1&gt;</code> i <code>&lt;h2&gt;</code> per a les seccions.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Confondre el h1 amb el title</h3>
+          <p><code>&lt;title&gt;</code> va al <code>&lt;head&gt;</code> i surt a la pestanya. <code>&lt;h1&gt;</code> va al <code>&lt;body&gt;</code> i és el títol visible. Normalment diuen coses semblants, però són elements diferents i calen tots dos.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Hi ha sis nivells de títol: <code>&lt;h1&gt;</code> és el més alt i <code>&lt;h6&gt;</code> el més baix.</li>
+          <li>Els títols descriuen l'estructura del contingut, com un índex.</li>
+          <li>Un sol <code>&lt;h1&gt;</code> per pàgina i sense saltar nivells.</li>
+          <li>La mida es canvia amb CSS, no triant un altre nivell.</li>
+          <li>Els lectors de pantalla fan servir els títols per navegar.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "h1", "minim": 1, "maxim": 1, "noBuit": true, "missatge": "Exactament un h1"},
+          {"selector": "h2", "minim": 3, "noBuit": true, "missatge": "Almenys tres h2 (un per trimestre)"},
+          {"selector": "h3", "minim": 2, "noBuit": true, "missatge": "Almenys dos h3"},
+          {"selector": "h4, h5, h6", "minim": 0, "maxim": 0, "missatge": "Cap títol de nivell 4, 5 o 6 (no et cal per a aquesta estructura)"},
+          {"selector": "p", "minim": 3, "noBuit": true, "missatge": "Almenys tres paràgrafs de contingut"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">El calendari del curs</h3>
+        <p><strong>Enunciat:</strong> crea la pàgina del calendari d'aquest curs amb una jerarquia de títols correcta:</p>
+        <ol>
+          <li>Un títol principal per a tota la pàgina.</li>
+          <li>Un apartat per a cada trimestre (n'hi ha tres).</li>
+          <li>Dins d'almenys un trimestre, dos subapartats: per exemple "Exàmens" i "Entregues".</li>
+          <li>Almenys tres paràgrafs de contingut repartits pels apartats.</li>
+        </ol>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Abans d'escriure codi, fes l'índex en paper: títol de la pàgina, tres trimestres i, dins d'un d'ells, dos apartats. Després tradueix cada nivell a un element de títol.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Calendari del curs 2026-2027&lt;/h1&gt;
+
+&lt;h2&gt;Primer trimestre&lt;/h2&gt;
+&lt;h3&gt;Exàmens&lt;/h3&gt;
+&lt;p&gt;Programació: 18 de desembre.&lt;/p&gt;
+&lt;h3&gt;Entregues&lt;/h3&gt;
+&lt;p&gt;Pràctica de bases de dades: 11 de desembre.&lt;/p&gt;
+
+&lt;h2&gt;Segon trimestre&lt;/h2&gt;
+&lt;p&gt;Comença el 7 de gener.&lt;/p&gt;
+
+&lt;h2&gt;Tercer trimestre&lt;/h2&gt;
+&lt;p&gt;Inclou les pràctiques a empresa.&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> hi ha un sol <code>&lt;h1&gt;</code>, els trimestres són germans al mateix nivell (<code>&lt;h2&gt;</code>), i "Exàmens" i "Entregues" són subapartats del primer trimestre (<code>&lt;h3&gt;</code>). No se salta cap nivell. Les dates són d'exemple.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin és el títol de nivell més alt?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>&lt;h6&gt;</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>&lt;h1&gt;</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>&lt;title&gt;</code></label>
+          <p class="explicacio"><code>&lt;h1&gt;</code> és el nivell més alt. <code>&lt;title&gt;</code> no és un títol visible, sinó el títol de la pàgina al <code>&lt;head&gt;</code>.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Després d'un <code>&lt;h2&gt;</code>, quin títol NO hauria de venir a continuació?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>&lt;h3&gt;</code></label>
+          <label><input type="radio" name="q2" value="b"> Un altre <code>&lt;h2&gt;</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>&lt;h4&gt;</code></label>
+          <p class="explicacio">Passar de <code>&lt;h2&gt;</code> a <code>&lt;h4&gt;</code> salta un nivell.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Vols que un títol <code>&lt;h2&gt;</code> es vegi més petit. Què fas?</legend>
+          <label><input type="radio" name="q3" value="a"> Mantens el <code>&lt;h2&gt;</code> i en canvies la mida amb CSS</label>
+          <label><input type="radio" name="q3" value="b"> El canvies per un <code>&lt;h5&gt;</code></label>
+          <label><input type="radio" name="q3" value="c"> El converteixes en un paràgraf</label>
+          <p class="explicacio">El nivell es tria pel significat. La mida és presentació i es controla amb CSS.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Per què és important una bona jerarquia de títols per a l'accessibilitat?</legend>
+          <label><input type="radio" name="q4" value="a"> Perquè fa la pàgina més ràpida</label>
+          <label><input type="radio" name="q4" value="b"> Perquè molts usuaris de lectors de pantalla naveguen saltant de títol en títol</label>
+          <label><input type="radio" name="q4" value="c"> Perquè els títols es llegeixen més a poc a poc</label>
+          <p class="explicacio">Els títols són la manera més habitual de recórrer una pàgina amb un lector de pantalla.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements">Els elements h1–h6</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

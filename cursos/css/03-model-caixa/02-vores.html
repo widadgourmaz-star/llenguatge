@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vores · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Les vores dels elements: estil, gruix i color, les vores de cada costat, la propietat abreujada border, els valors d&#x27;un a quatre costats i les propietats lògiques.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-03-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Vores</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Quins estils de vora hi ha i per què sense estil no es veu cap vora.</li>
+          <li>Com donar gruix i color a les vores.</li>
+          <li>Com posar una vora només a un costat, o diferent a cada costat.</li>
+          <li>Com escriure-ho tot amb la propietat abreujada <code>border</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="tres-parts">Les tres parts d'una vora</h2>
+      <p>Una vora té tres característiques, i cada una té la seva propietat:</p>
+      <ul>
+  <li><code>border-style</code>: l'<strong>estil</strong> de la línia (sòlida, discontínua...).</li>
+  <li><code>border-width</code>: el <strong>gruix</strong>.</li>
+  <li><code>border-color</code>: el <strong>color</strong>.</li>
+</ul>
+      <pre><code>.avis {
+  border-style: solid;
+  border-width: 3px;
+  border-color: #f59e0b;
+}</code></pre>
+      <div class="caixa caixa-avis"><p class="caixa-titol">Sense estil no hi ha vora</p><p>El valor inicial de <code>border-style</code> és <code>none</code>. Pots posar gruix i color, però si no poses estil, <strong>no es veu res</strong>: amb <code>none</code>, el gruix calculat de la vora és 0. És l'error més habitual amb les vores.</p></div>
+      <h2 id="estils">border-style</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Valor</th><th scope="col">Aspecte</th></tr></thead>
+    <tbody>
+      <tr><td><code>solid</code></td><td>Línia contínua. La més habitual.</td></tr>
+      <tr><td><code>dashed</code></td><td>Guions.</td></tr>
+      <tr><td><code>dotted</code></td><td>Punts.</td></tr>
+      <tr><td><code>double</code></td><td>Dues línies (cal un gruix de 3px o més perquè es vegin).</td></tr>
+      <tr><td><code>groove</code> / <code>ridge</code></td><td>Efecte de solc / de relleu, en 3D.</td></tr>
+      <tr><td><code>inset</code> / <code>outset</code></td><td>L'element sembla enfonsat / sortint.</td></tr>
+      <tr><td><code>none</code> / <code>hidden</code></td><td>Sense vora (<code>hidden</code> només es diferencia en les taules).</td></tr>
+    </tbody>
+  </table>
+</div>
+      <h2 id="gruix">border-width</h2>
+      <p>Una mida (<code>2px</code>, <code>0.25rem</code>...) o una paraula clau: <code>thin</code>, <code>medium</code> o <code>thick</code>. El valor inicial és <code>medium</code>, i per això <code>border-style: solid</code> sol ja mostra una vora (d'uns 3px). Els percentatges <strong>no</strong> s'hi poden fer servir.</p>
+      <h2 id="color">border-color</h2>
+      <p>Qualsevol color. Si no en poses cap, la vora fa servir el color del text de l'element (<code>currentcolor</code>), com vas veure a la lliçó «Colors».</p>
+      <h2 id="abreujada">La propietat abreujada border</h2>
+      <p>Normalment s'escriu tot junt, en qualsevol ordre. L'únic valor obligatori és l'estil:</p>
+      <pre><code>.avis {
+  border: 3px solid #f59e0b;
+}</code></pre>
+      <h2 id="costats">Un costat només</h2>
+      <p>Cada costat té les seves propietats: <code>border-top</code>, <code>border-right</code>, <code>border-bottom</code> i <code>border-left</code>, també en versió abreujada. I fins i tot <code>border-left-color</code>, <code>border-top-width</code>... per a una sola característica d'un sol costat.</p>
+      <pre><code>/* una barra de color a l'esquerra, molt típica dels avisos */
+.avis {
+  border-left: 6px solid #f59e0b;
+}
+
+/* una línia sota els títols */
+h2 {
+  border-bottom: 2px dotted #9ca3af;
+}</code></pre>
+      <p>Pots combinar-ho: primer una vora a tot arreu, i després canviar-ne un costat. Com que la segona declaració va després, guanya per a aquell costat:</p>
+      <pre><code>.caixa {
+  border: 1px solid #d1d5db;
+  border-top: 4px solid #1d4ed8;
+}</code></pre>
+      <h2 id="quatre-valors">D'un a quatre valors</h2>
+      <p><code>border-style</code>, <code>border-width</code> i <code>border-color</code> accepten d'un a quatre valors, i segueixen la mateixa regla que <code>margin</code> i <code>padding</code>. Comencen a <strong>dalt</strong> i giren en el sentit de les agulles del rellotge:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Valors</th><th scope="col">Exemple</th><th scope="col">Significat</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><code>border-width: 2px</code></td><td>Els quatre costats.</td></tr>
+      <tr><td>2</td><td><code>border-width: 2px 8px</code></td><td>Dalt i baix 2px; dreta i esquerra 8px.</td></tr>
+      <tr><td>3</td><td><code>border-width: 2px 8px 4px</code></td><td>Dalt 2px; dreta i esquerra 8px; baix 4px.</td></tr>
+      <tr><td>4</td><td><code>border-width: 2px 8px 4px 1px</code></td><td>Dalt, dreta, baix, esquerra.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <div class="caixa caixa-nota"><p class="caixa-titol">Per recordar l'ordre</p><p>Dalt, dreta, baix, esquerra: com les agulles d'un rellotge que comencen a les 12. En anglès hi ha el truc <em>TRouBLe</em> (top, right, bottom, left).</p></div>
+      <h2 id="logiques">Propietats lògiques</h2>
+      <p><code>border-left</code> sempre és l'esquerra. Però en una llengua que s'escriu de dreta a esquerra (àrab, hebreu), la barra dels avisos hauria d'anar a la <strong>dreta</strong>, on comença el text. Les propietats <strong>lògiques</strong> s'adapten soles a la direcció del text:</p>
+      <ul>
+  <li><code>border-inline-start</code> / <code>border-inline-end</code>: on comença / acaba la línia (en català, esquerra / dreta).</li>
+  <li><code>border-block-start</code> / <code>border-block-end</code>: dalt / baix (en el sentit dels blocs).</li>
+</ul>
+      <pre><code>.avis {
+  border-inline-start: 6px solid #f59e0b;  /* a l'esquerra en català, a la dreta en àrab */
+}</code></pre>
+      <p>Els navegadors actuals les admeten totes, i cada vegada se'n fan servir més.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia els estils de la graella, prova de treure el <code>border-style</code> de <code>.sense-estil</code> (no es veurà res) i canvia <code>dir="ltr"</code> per <code>dir="rtl"</code> a l'últim paràgraf.</p>
+      <div class="editor" data-titol="Prova-ho: estils i costats">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .estils span {
+    display: inline-block;
+    padding: 8px;
+    margin: 4px;
+    border-width: 4px;
+    border-color: #1d4ed8;
+  }
+  .avis {
+    border-left: 6px solid #f59e0b;
+    background-color: #fffbeb;
+    padding: 8px;
+  }
+  .caixa {
+    border: 1px solid #d1d5db;
+    border-top: 4px solid #1d4ed8;
+    padding: 8px;
+    margin-top: 10px;
+  }
+  .quatre {
+    border-style: solid;
+    border-width: 2px 8px 4px 1px;
+    border-color: crimson seagreen #1d4ed8 orange;
+    padding: 8px;
+    margin-top: 10px;
+  }
+  .logica {
+    border-inline-start: 6px solid seagreen;
+    padding: 8px;
+    margin-top: 10px;
+  }
+&lt;/style&gt;
+
+&lt;div class="estils"&gt;
+  &lt;span style="border-style: solid"&gt;solid&lt;/span&gt;
+  &lt;span style="border-style: dashed"&gt;dashed&lt;/span&gt;
+  &lt;span style="border-style: dotted"&gt;dotted&lt;/span&gt;
+  &lt;span style="border-style: double"&gt;double&lt;/span&gt;
+  &lt;span style="border-style: groove"&gt;groove&lt;/span&gt;
+  &lt;span style="border-style: ridge"&gt;ridge&lt;/span&gt;
+  &lt;span style="border-style: inset"&gt;inset&lt;/span&gt;
+  &lt;span style="border-style: outset"&gt;outset&lt;/span&gt;
+  &lt;span class="sense-estil"&gt;sense estil&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;p class="avis"&gt;Avís amb una vora només a l'esquerra.&lt;/p&gt;
+&lt;p class="caixa"&gt;Vora a tot arreu i una de més gruixuda a dalt.&lt;/p&gt;
+&lt;p class="quatre"&gt;Quatre costats diferents: dalt, dreta, baix, esquerra.&lt;/p&gt;
+&lt;p class="logica" dir="ltr"&gt;border-inline-start: canvia dir a rtl.&lt;/p&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar l'estil</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.caixa { border-width: 2px; border-color: navy; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.caixa { border: 2px solid navy; }</code></pre>
+          <p>Sense <code>border-style</code>, la vora no es veu: el valor inicial és <code>none</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Ordre dels quatre valors equivocat</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>/* volia: esquerra 8px */
+border-width: 8px 2px 2px 2px;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>border-width: 2px 2px 2px 8px;   /* dalt, dreta, baix, esquerra */</code></pre>
+          <p>L'ordre és dalt, dreta, baix, esquerra.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Abreujada després del costat</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.caixa {
+  border-top: 4px solid navy;
+  border: 1px solid gray;
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.caixa {
+  border: 1px solid gray;
+  border-top: 4px solid navy;
+}</code></pre>
+          <p><code>border</code> torna a definir els quatre costats. El costat especial ha d'anar després.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Vora en percentatge</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>border-width: 5%;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>border-width: 4px;</code></pre>
+          <p><code>border-width</code> no admet percentatges. La declaració s'ignora.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Una vora té estil (<code>border-style</code>), gruix (<code>border-width</code>) i color (<code>border-color</code>).</li>
+          <li>Sense estil no hi ha vora: el valor inicial és <code>none</code>.</li>
+          <li>L'abreujada <code>border: 2px solid navy</code> és la manera habitual d'escriure-la.</li>
+          <li>Cada costat té les seves propietats (<code>border-left</code>...). Els valors múltiples van en l'ordre dalt, dreta, baix, esquerra.</li>
+          <li>Les propietats lògiques (<code>border-inline-start</code>...) s'adapten a la direcció del text.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".avis", "propietat": "border-left-width", "valor": "6px", "missatge": ".avis amb una vora esquerra de 6px"},
+          {"css": ".avis", "propietat": "border-left-style", "valor": "solid", "missatge": ".avis amb una vora esquerra sòlida"},
+          {"css": ".avis", "propietat": "border-left-color", "valor": "#f59e0b", "missatge": ".avis amb una vora esquerra de color #f59e0b"},
+          {"css": ".avis", "propietat": ["border-top-style", "border-right-style", "border-bottom-style"], "valors": ["solid", "dashed", "dotted", "double", "groove", "ridge", "inset", "outset"], "cap": true, "missatge": "que .avis no tingui vora als altres costats"},
+          {"css": ".error", "propietat": "border-top-style", "valor": "dashed", "missatge": ".error amb una vora discontínua (dashed)"},
+          {"css": ".error", "propietat": "border-right-width", "valor": "2px", "missatge": ".error amb una vora de 2px als quatre costats"},
+          {"css": ".error", "propietat": "border-bottom-color", "valor": "crimson", "missatge": ".error amb una vora de color crimson"},
+          {"css": "h2", "propietat": "border-bottom-style", "valor": "double", "missatge": "h2 amb una vora inferior doble (double)"},
+          {"css": "h2", "propietat": "border-bottom-width", "valor": "3px", "missatge": "h2 amb una vora inferior de 3px"},
+          {"css": "h2", "propietat": "border-bottom-color", "valor": "#1d4ed8", "missatge": "h2 amb una vora inferior de color #1d4ed8"},
+          {"css": ".caixa", "propietat": "border-left-color", "valor": "#d1d5db", "missatge": ".caixa amb una vora de 1px solid #d1d5db"},
+          {"css": ".caixa", "propietat": "border-top-width", "valor": "4px", "missatge": ".caixa amb la vora de dalt de 4px (escrita després de border)"},
+          {"css": ".caixa", "propietat": "border-top-color", "valor": "#0f766e", "missatge": ".caixa amb la vora de dalt de color #0f766e"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">Els avisos de la intranet</h3>
+        <p><strong>Enunciat:</strong> dona estil a les vores dels elements:
+<ol>
+  <li><code>.avis</code>: només una vora a l'<strong>esquerra</strong> de <code>6px solid #f59e0b</code>.</li>
+  <li><code>.error</code>: vora de <code>2px dashed crimson</code> als quatre costats.</li>
+  <li><code>h2</code>: només una vora a <strong>baix</strong> de <code>3px double #1d4ed8</code>.</li>
+  <li><code>.caixa</code>: vora de <code>1px solid #d1d5db</code> a tot arreu, i a <strong>dalt</strong> una de <code>4px solid #0f766e</code> (escriu-ho en dues declaracions, en l'ordre correcte).</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h2&gt;Intranet de l'institut&lt;/h2&gt;
+&lt;p class="avis"&gt;Dilluns no hi ha classe: és festiu.&lt;/p&gt;
+&lt;p class="error"&gt;No s'ha pogut desar el formulari.&lt;/p&gt;
+&lt;div class="caixa"&gt;
+  &lt;p&gt;Properes activitats: xerrada sobre ciberseguretat.&lt;/p&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Un sol costat: <code>border-left: 6px solid #f59e0b;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>A baix: <code>border-bottom</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>A <code>.caixa</code>, primer <code>border</code> i després <code>border-top</code>: si ho poses al revés, <code>border</code> torna a posar 1px a dalt.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  .avis {
+    border-left: 6px solid #f59e0b;
+  }
+  .error {
+    border: 2px dashed crimson;
+  }
+  h2 {
+    border-bottom: 3px double #1d4ed8;
+  }
+  .caixa {
+    border: 1px solid #d1d5db;
+    border-top: 4px solid #0f766e;
+  }
+&lt;/style&gt;
+
+&lt;h2&gt;Intranet de l'institut&lt;/h2&gt;
+&lt;p class="avis"&gt;Dilluns no hi ha classe: és festiu.&lt;/p&gt;
+&lt;p class="error"&gt;No s'ha pogut desar el formulari.&lt;/p&gt;
+&lt;div class="caixa"&gt;
+  &lt;p&gt;Properes activitats: xerrada sobre ciberseguretat.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Les propietats d'un sol costat (<code>border-left</code>, <code>border-bottom</code>) no toquen els altres. A <code>.caixa</code>, l'ordre importa: <code>border</code> defineix els quatre costats i després <code>border-top</code> sobreescriu només el de dalt.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quina d'aquestes regles <strong>no</strong> mostra cap vora?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>border: solid;</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>border-width: 3px; border-color: red;</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>border: 1px dotted;</code></label>
+          <p class="explicacio">Falta l'estil, i el valor inicial és <code>none</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Amb <code>border-width: 1px 4px;</code>, quin gruix té la vora de l'esquerra?</legend>
+          <label><input type="radio" name="q2" value="a"> 1px</label>
+          <label><input type="radio" name="q2" value="b"> 4px</label>
+          <label><input type="radio" name="q2" value="c"> 0</label>
+          <p class="explicacio">Amb dos valors: dalt i baix, i després dreta i esquerra.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quin és l'ordre dels quatre valors?</legend>
+          <label><input type="radio" name="q3" value="a"> Esquerra, dalt, dreta, baix</label>
+          <label><input type="radio" name="q3" value="b"> Dalt, dreta, baix, esquerra</label>
+          <label><input type="radio" name="q3" value="c"> Dalt, baix, esquerra, dreta</label>
+          <p class="explicacio">Com les agulles del rellotge, començant per dalt.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Si no poses <code>border-color</code>, de quin color és la vora?</legend>
+          <label><input type="radio" name="q4" value="a"> Negra</label>
+          <label><input type="radio" name="q4" value="b"> Del color del text de l'element</label>
+          <label><input type="radio" name="q4" value="c"> Transparent</label>
+          <p class="explicacio">El valor inicial és <code>currentcolor</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Quina propietat posa la vora on comença el text, sigui quina sigui la direcció de la llengua?</legend>
+          <label><input type="radio" name="q5" value="a"> <code>border-left</code></label>
+          <label><input type="radio" name="q5" value="b"> <code>border-inline-start</code></label>
+          <label><input type="radio" name="q5" value="c"> <code>border-start</code></label>
+          <p class="explicacio">Les propietats lògiques s'adapten a <code>dir</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border">border</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-style">border-style</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-width">border-width</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El primer document HTML · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="L'estructura completa d'un document HTML: DOCTYPE, html, head, meta charset, viewport, title i body.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-01-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>El primer document HTML</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="20"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>L'estructura completa que ha de tenir qualsevol pàgina HTML.</li>
+          <li>Per a què serveixen <code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code> i <code>&lt;body&gt;</code>.</li>
+          <li>Les tres línies del <code>&lt;head&gt;</code> que no poden faltar: la codificació, el viewport i el títol.</li>
+          <li>Per què cal indicar l'idioma de la pàgina amb l'atribut <code>lang</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="estructura">L'estructura bàsica</h2>
+      <p>A la lliçó anterior has escrit elements solts. Una pàgina web real, però, ha de ser un <strong>document HTML complet</strong>. Aquesta és l'estructura mínima recomanada, i la base de totes les pàgines que faràs:</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;La meva primera pàgina&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hola, món!&lt;/h1&gt;
+    &lt;p&gt;Aquesta és la meva primera pàgina web.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <p>Anem línia per línia.</p>
+
+      <h3 id="doctype">1. <code>&lt;!DOCTYPE html&gt;</code></h3>
+      <p>La declaració de tipus de document. Sempre va a la primera línia. És una herència dels inicis de la web: avui dia la seva funció és que el navegador mostri la pàgina en <strong>mode estàndard</strong>. Si la treus, el navegador pot entrar en l'anomenat <em>mode de compatibilitat</em> (<em>quirks mode</em>), on imita errors de navegadors antics i algunes coses es veuen diferent. No és una etiqueta, i no es tanca.</p>
+
+      <h3 id="html">2. <code>&lt;html lang="ca"&gt;</code></h3>
+      <p>L'element <strong>arrel</strong>: embolcalla tot el document, i tots els altres elements hi van a dins. L'atribut <code>lang</code> indica l'idioma del contingut amb un codi d'idioma estàndard: <code>ca</code> per al català, <code>es</code> per al castellà, <code>en</code> per a l'anglès, o <code>en-GB</code> per a l'anglès britànic.</p>
+      <p>Indicar l'idioma és important per a l'<strong>accessibilitat</strong>: els lectors de pantalla, que llegeixen la pàgina en veu alta a persones cegues, el fan servir per triar la pronunciació correcta. Les pautes d'accessibilitat WCAG exigeixen que l'idioma de la pàgina estigui indicat.</p>
+
+      <h3 id="head">3. <code>&lt;head&gt;</code>: la informació sobre la pàgina</h3>
+      <p>El <code>&lt;head&gt;</code> conté informació <strong>sobre</strong> la pàgina que no es mostra com a contingut: la codificació, el títol, els enllaços als fulls d'estil... Les tres línies següents haurien d'aparèixer sempre:</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Línia</th><th scope="col">Què fa</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>&lt;meta charset="utf-8"&gt;</code></td>
+            <td>Indica la codificació de caràcters. UTF-8 inclou els caràcters de la gran majoria d'idiomes, així les lletres com <em>à</em>, <em>ç</em> o <em>l·l</em> es veuen bé. En HTML és l'única codificació vàlida. Ha d'estar dins dels primers 1024 bytes del document; per això s'escriu just al principi del <code>&lt;head&gt;</code>.</td>
+          </tr>
+          <tr>
+            <td><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code></td>
+            <td>Fa que en un mòbil la pàgina tingui l'amplada real de la pantalla (<code>width=device-width</code>) i comenci sense zoom (<code>initial-scale=1</code>). Sense aquesta línia, els mòbils mostren la pàgina com si fos d'ordinador, en petit.</td>
+          </tr>
+          <tr>
+            <td><code>&lt;title&gt;...&lt;/title&gt;</code></td>
+            <td>El títol de la pàgina. Surt a la pestanya del navegador, als preferits i als resultats dels cercadors. No es veu dins la pàgina.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Fixa't que <code>&lt;meta&gt;</code> és un element buit: no té etiqueta de tancament.</p>
+
+      <h3 id="body">4. <code>&lt;body&gt;</code>: el contingut visible</h3>
+      <p>Dins del <code>&lt;body&gt;</code> hi va <strong>tot</strong> el que es veu a la pàgina: textos, imatges, vídeos, formularis... Un document només té un <code>&lt;head&gt;</code> i un <code>&lt;body&gt;</code>.</p>
+
+      <h3 id="sagnat">El sagnat</h3>
+      <p>Els elements fills s'escriuen amb dos espais més que el seu pare. El navegador ignora aquests espais (ja saps que els redueix), però fan que el codi es llegeixi molt millor i que vegis d'un cop d'ull què hi ha dins de què.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Aquí tens un document complet. Canvia el text del <code>&lt;body&gt;</code> i observa que el <code>&lt;title&gt;</code> no apareix al resultat: només es veu a la pestanya del navegador quan obres el fitxer de veritat.</p>
+      <div class="editor" data-titol="Prova-ho: un document complet">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false"><!DOCTYPE html>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>La meva primera pàgina</title>
+  </head>
+  <body>
+    <h1>Hola, món!</h1>
+    <p>Aquesta és la meva primera pàgina web.</p>
+    <p>Els accents i la ela geminada es veuen bé: àèéíòóú, ç, l·l.</p>
+  </body>
+</html></textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Posar contingut visible al head</h3>
+          <p>El <code>&lt;head&gt;</code> és per a informació sobre la pàgina. Els títols, paràgrafs i imatges van al <code>&lt;body&gt;</code>.</p>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;head&gt;
+  &lt;title&gt;Inici&lt;/title&gt;
+  &lt;h1&gt;Benvinguts&lt;/h1&gt;
+&lt;/head&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;head&gt;
+  &lt;title&gt;Inici&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Benvinguts&lt;/h1&gt;
+&lt;/body&gt;</code></pre>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Oblidar <code>&lt;meta charset="utf-8"&gt;</code></h3>
+          <p>Sense indicar la codificació, el navegador l'ha d'endevinar i, si s'equivoca, les lletres amb accent es veuen com a símbols estranys (per exemple <code>Ã </code> en lloc de <code>à</code>).</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Oblidar el DOCTYPE</h3>
+          <p>La pàgina sembla que funciona, però el navegador la pot mostrar en mode de compatibilitat, i quan hi afegeixis CSS algunes mides no faran el que esperes. Posa'l sempre a la primera línia.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Deixar el títol buit o genèric</h3>
+          <p>Si totes les pàgines es diuen "Document" o "Sense títol", ningú les distingeix a les pestanyes ni als cercadors. Cada pàgina ha de tenir un títol que digui de què tracta.</p>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;title&gt;Document&lt;/title&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;title&gt;Horari de classes · DAW 1&lt;/title&gt;</code></pre>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>&lt;!DOCTYPE html&gt;</code> va a la primera línia i fa que el navegador treballi en mode estàndard.</li>
+          <li><code>&lt;html lang="ca"&gt;</code> és l'element arrel i indica l'idioma del document.</li>
+          <li>El <code>&lt;head&gt;</code> conté informació sobre la pàgina: <code>meta charset</code>, <code>meta viewport</code> i <code>title</code>.</li>
+          <li>El <code>&lt;body&gt;</code> conté tot el contingut visible.</li>
+          <li>El sagnat no canvia el resultat, però fa el codi molt més llegible.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"patro": "<!doctype html>", "missatge": "La declaració <!DOCTYPE html> a la primera línia"},
+          {"selector": "html[lang=ca]", "missatge": "L’element html amb l’atribut lang=\"ca\""},
+          {"selector": "head meta[charset]", "missatge": "La codificació amb meta charset dins del head"},
+          {"selector": "head meta[name=viewport]", "missatge": "La línia meta viewport dins del head"},
+          {"selector": "head title", "noBuit": true, "missatge": "Un títol (title) amb text dins del head"},
+          {"selector": "body h1", "noBuit": true, "missatge": "Un h1 amb text dins del body"},
+          {"selector": "body p", "minim": 2, "noBuit": true, "missatge": "Almenys dos paràgrafs dins del body"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">La pàgina del teu mòdul preferit</h3>
+        <p><strong>Enunciat:</strong> escriu <strong>des de zero</strong>, sense copiar, un document HTML complet sobre el mòdul del cicle que més t'agrada:</p>
+        <ol>
+          <li>Comença amb la declaració de tipus de document.</li>
+          <li>Indica que la pàgina està en català.</li>
+          <li>Al <code>&lt;head&gt;</code>, posa-hi la codificació, el viewport i un títol que digui el nom del mòdul.</li>
+          <li>Al <code>&lt;body&gt;</code>, un <code>&lt;h1&gt;</code> amb el nom del mòdul i dos paràgrafs: què s'hi aprèn i per què t'agrada.</li>
+        </ol>
+        <p><strong>Resultat esperat:</strong> al requadre de resultat, un títol i dos paràgrafs. Tota la resta és informació que no es veu, però que el botó Comprova revisarà.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>L'ordre és: DOCTYPE, obrir <code>&lt;html&gt;</code>, el <code>&lt;head&gt;</code> complet, el <code>&lt;body&gt;</code> complet i tancar <code>&lt;/html&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Els dos <code>&lt;meta&gt;</code> són elements buits: no es tanquen. El <code>&lt;title&gt;</code>, en canvi, sí que porta etiqueta de tancament.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Llenguatges de marques&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Llenguatges de marques&lt;/h1&gt;
+    &lt;p&gt;En aquest mòdul aprenem HTML, XML i altres llenguatges de marcatge.&lt;/p&gt;
+    &lt;p&gt;M'agrada perquè veig el resultat de seguida al navegador.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> el DOCTYPE activa el mode estàndard, <code>lang="ca"</code> indica l'idioma, el <code>&lt;head&gt;</code> només conté informació sobre la pàgina i tot el contingut visible és dins del <code>&lt;body&gt;</code>. El sagnat mostra clarament què hi ha dins de què.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. On es veu el text de l'element <code>&lt;title&gt;</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> A la part de dalt de la pàgina, com a títol gran</label>
+          <label><input type="radio" name="q1" value="b"> A la pestanya del navegador i als resultats dels cercadors</label>
+          <label><input type="radio" name="q1" value="c"> Enlloc, només el llegeix el servidor</label>
+          <p class="explicacio">El títol de la pàgina no forma part del contingut visible. El títol gran que veus a dins és un <code>&lt;h1&gt;</code>.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Per a què serveix l'atribut <code>lang</code> de l'element <code>&lt;html&gt;</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Per indicar l'idioma del contingut, per exemple perquè els lectors de pantalla el pronunciïn bé</label>
+          <label><input type="radio" name="q2" value="b"> Per traduir automàticament la pàgina</label>
+          <label><input type="radio" name="q2" value="c"> Per indicar en quin llenguatge de programació està feta</label>
+          <p class="explicacio"><code>lang</code> indica l'idioma humà del contingut. És un requisit d'accessibilitat.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>3. On ha d'anar un paràgraf <code>&lt;p&gt;</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Dins del <code>&lt;head&gt;</code></label>
+          <label><input type="radio" name="q3" value="b"> Fora de l'element <code>&lt;html&gt;</code></label>
+          <label><input type="radio" name="q3" value="c"> Dins del <code>&lt;body&gt;</code></label>
+          <p class="explicacio">Tot el contingut visible va dins del <code>&lt;body&gt;</code>.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Una pàgina es veu molt petita al mòbil, com si fos d'ordinador. Què hi falta probablement?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>&lt;meta charset="utf-8"&gt;</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>&lt;!DOCTYPE html&gt;</code></label>
+          <p class="explicacio">Sense el viewport, els navegadors mòbils fan servir una amplada virtual més gran que la pantalla i redueixen la pàgina.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. A la pàgina, <em>Informàtica</em> es veu com <em>InformÃ tica</em>. Què revisaries primer?</legend>
+          <label><input type="radio" name="q5" value="a"> Que hi hagi <code>&lt;meta charset="utf-8"&gt;</code> al principi del <code>&lt;head&gt;</code></label>
+          <label><input type="radio" name="q5" value="b"> Que el text estigui dins d'un <code>&lt;p&gt;</code></label>
+          <label><input type="radio" name="q5" value="c"> Que l'atribut <code>lang</code> sigui <code>ca</code></label>
+          <p class="explicacio">Els caràcters estranys en lloc de lletres amb accent són un símptoma típic d'una codificació mal indicada.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax">Basic HTML syntax: anatomy of an HTML document</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/lang">L'atribut lang</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport">La meta viewport</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Quirks_mode_and_standards_mode">Quirks mode i standards mode</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

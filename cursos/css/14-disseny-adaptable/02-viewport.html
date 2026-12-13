@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El viewport · Curs de CSS · CodiClar</title>
+  <meta name="description" content="El viewport és la part de la finestra on es veu la pàgina. L&#x27;etiqueta meta viewport i les seves opcions, per què no s&#x27;ha de bloquejar el zoom, píxels CSS i píxels físics, les unitats vw i dvh, i com trobar i arreglar el contingut que sobresurt en horitzontal.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-14-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>El viewport</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Saber què és el viewport i què fa l'etiqueta meta viewport.</li>
+          <li>Saber per què no s'ha de bloquejar el zoom.</li>
+          <li>Distingir píxels CSS i píxels físics.</li>
+          <li>Trobar i arreglar el contingut que provoca desplaçament horitzontal.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">Què és el viewport</h2>
+      <p>El <strong>viewport</strong> és el rectangle on el navegador dibuixa la pàgina: la finestra, sense les barres d'eines. A l'ordinador, el canvies estirant la finestra. Al mòbil, és la pantalla.</p>
+      <h2 id="meta">L'etiqueta meta viewport</h2>
+      <p>Quan es van començar a fer servir els mòbils, gairebé cap web estava preparada per a pantalles estretes. Per això els navegadors mòbils, si la pàgina no diu el contrari, la dibuixen en un viewport <strong>virtual</strong> més ample (per exemple, de 980 píxels) i després la <strong>redueixen</strong> perquè hi càpiga: tot es veu minúscul, i les teves media queries per a mòbil no s'activen mai.</p>
+      <p>L'etiqueta (la vas veure al curs d'HTML) els diu que la pàgina ja està preparada:</p>
+      <pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code></pre>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Opció</th><th>Què fa</th></tr></thead>
+  <tbody>
+    <tr><td><code>width=device-width</code></td><td>L'amplada del viewport és la de la pantalla de l'aparell (en píxels CSS).</td></tr>
+    <tr><td><code>initial-scale=1</code></td><td>En carregar, zoom del 100%.</td></tr>
+    <tr><td><code>maximum-scale</code>, <code>minimum-scale</code>, <code>user-scalable</code></td><td>Limiten el zoom. <strong>No els facis servir</strong> (a sota).</td></tr>
+    <tr><td><code>interactive-widget</code></td><td>Què passa amb el viewport quan apareix el teclat virtual.</td></tr>
+    <tr><td><code>viewport-fit=cover</code></td><td>Ocupa també la zona de les cantonades arrodonides i la «cella» d'alguns mòbils.</td></tr>
+  </tbody>
+</table>
+</div>
+      <div class="caixa caixa-avis">
+<strong>No bloquegis el zoom.</strong> <code>user-scalable=no</code> o <code>maximum-scale=1</code> impedeixen que les persones amb baixa visió ampliïn la pàgina. Les WCAG demanen que el text es pugui ampliar fins al 200% (criteri <strong>1.4.4 Canvi de mida del text</strong>, nivell AA), i MDN recomana permetre fins a 5 vegades. Alguns navegadors, com Safari a l'iPhone, ja ignoren aquestes opcions, però no tots.
+</div>
+      <h2 id="pixels">Píxels CSS i píxels físics</h2>
+      <p>Un mòbil pot tenir una pantalla de 1080 píxels físics d'ample i, en canvi, <code>device-width</code> val uns 360 o 412. És perquè en les pantalles d'alta densitat cada <strong>píxel CSS</strong> ocupa diversos píxels físics (2, 3 o més). Totes les mides de CSS (<code>px</code> inclòs) són en píxels CSS: un text de <code>16px</code> es veu de mida semblant en un mòbil i en un ordinador. La relació entre les dues coses és el <code>devicePixelRatio</code>, que pots veure des de JavaScript.</p>
+      <h2 id="unitats">Unitats del viewport</h2>
+      <p>Recorda de la lliçó d'unitats: <code>1vw</code> és l'1% de l'amplada del viewport i <code>1vh</code>, l'1% de l'alçada. Al mòbil, <code>dvh</code> té en compte que la barra del navegador apareix i desapareix.</p>
+      <div class="caixa caixa-nota">
+<strong>Compte amb <code>width: 100vw</code></strong>. A l'ordinador, quan hi ha barra de desplaçament vertical, <code>100vw</code> inclou l'amplada d'aquesta barra: l'element és uns píxels més ample que l'espai visible i apareix desplaçament horitzontal. Per ocupar tota l'amplada, un bloc ja ho fa sol (o <code>width: 100%</code>).
+</div>
+      <h2 id="sobresurt">Quan alguna cosa sobresurt</h2>
+      <p>Si en una pantalla estreta pots desplaçar la pàgina cap a la dreta, alguna cosa és més ampla que el viewport. Causes habituals i solucions:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Causa</th><th>Solució</th></tr></thead>
+  <tbody>
+    <tr><td>Amplades fixes (<code>width: 600px</code>)</td><td><code>max-width</code></td></tr>
+    <tr><td><code>width: 100vw</code></td><td>Treure-ho o <code>width: 100%</code></td></tr>
+    <tr><td>Imatges i vídeos sense límit</td><td><code>max-width: 100%; height: auto;</code></td></tr>
+    <tr><td>Paraules o URL molt llargues</td><td><code>overflow-wrap: anywhere</code> (o <code>break-word</code>)</td></tr>
+    <tr><td>Codi en un <code>&lt;pre&gt;</code></td><td><code>overflow-x: auto</code>: es desplaça només el bloc de codi</td></tr>
+    <tr><td>Taules amb moltes columnes</td><td>Posar-les dins d'un contenidor amb <code>overflow-x: auto</code></td></tr>
+    <tr><td>Elements flex o grid que no s'encongeixen</td><td><code>min-width: 0</code> o <code>minmax(0, 1fr)</code></td></tr>
+  </tbody>
+</table>
+</div>
+      <p><strong>Com trobar el culpable:</strong> a les eines de desenvolupador, passa el ratolí pels elements i busca el que és més ample que la pantalla. Un truc ràpid és afegir temporalment <code>* { outline: 1px solid red; }</code>: es veuen les vores de tot sense canviar cap mida.</p>
+      <p>No ho «arreglis» amb <code>body { overflow-x: hidden; }</code>: amaga la barra, però el contingut que sobresurt continua tallat i no es pot llegir.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Fes la vista prèvia estreta. Cada bloc té un problema diferent; treu el comentari <code>/* */</code> de les solucions per arreglar-los d'un en un.</p>
+      <div class="editor" data-titol="Prova-ho: el que sobresurt">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .bloc {
+    margin-bottom: 12px;
+    padding: 8px;
+    border: 1px solid #cbd5e1;
+  }
+  pre {
+    background: #1e293b;
+    color: #f8fafc;
+    /* overflow-x: auto; */
+  }
+  .url {
+    /* overflow-wrap: anywhere; */
+  }
+&lt;/style&gt;
+
+&lt;div class="bloc"&gt;
+  &lt;pre&gt;const missatge = "Aquesta línia de codi és molt llarga i no es parteix mai, perquè els pre respecten els espais i els salts";&lt;/pre&gt;
+&lt;/div&gt;
+&lt;div class="bloc"&gt;
+  &lt;p class="url"&gt;Material: https://exemple.cat/jornada/tallers/desenvolupament-web/material-del-taller-complet&lt;/p&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Bloquejar el zoom</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code></pre>
+          <p>Impedeix ampliar la pàgina (WCAG 1.4.4).</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Amplada fixa a la meta viewport</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;meta name="viewport" content="width=1024"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code></pre>
+          <p>La pàgina s'ha d'adaptar a l'aparell, no al revés.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>width: 100vw a un bloc</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.banner { width: 100vw; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.banner { /* un bloc ja ocupa tota l'amplada */ }</code></pre>
+          <p>A l'ordinador, <code>100vw</code> inclou la barra de desplaçament.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Amagar el problema</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>body { overflow-x: hidden; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/* Troba l'element que sobresurt i arregla'l */</code></pre>
+          <p>El contingut tallat continua sense poder-se llegir.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>El viewport és la zona on es dibuixa la pàgina.</li>
+          <li><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code> a totes les pàgines.</li>
+          <li>Mai <code>user-scalable=no</code> ni <code>maximum-scale=1</code> (WCAG 1.4.4).</li>
+          <li>Les mides de CSS són en píxels CSS, no físics.</li>
+          <li><code>100vw</code> pot provocar desplaçament horitzontal a l'ordinador.</li>
+          <li>Per a contingut ample: <code>max-width</code>, <code>overflow-wrap: anywhere</code>, <code>overflow-x: auto</code> al bloc concret.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "meta[name=\"viewport\"][content*=\"width=device-width\"]", "missatge": "La meta viewport amb width=device-width"},
+          {"noConte": "user-scalable=no", "missatge": "La meta viewport sense user-scalable=no"},
+          {"css": ".banner", "propietat": "width", "valor": "100vw", "cap": true, "missatge": ".banner sense width: 100vw"},
+          {"css": "pre", "propietat": ["overflow-x", "overflow"], "valor": "auto", "missatge": "pre amb overflow-x: auto"},
+          {"css": ".recurs", "propietat": "overflow-wrap", "valors": ["anywhere", "break-word"], "missatge": ".recurs amb overflow-wrap: anywhere"},
+          {"css": ".taula-ampla", "propietat": ["overflow-x", "overflow"], "valor": "auto", "missatge": ".taula-ampla amb overflow-x: auto"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La pàgina de recursos que no cap al mòbil</h3>
+        <p>Fes la vista prèvia estreta: la pàgina es desplaça en horitzontal. Arregla-la.</p>
+      <p><strong>Enunciat:</strong>
+<ol>
+  <li>A la meta viewport, treu <code>user-scalable=no</code> (deixa <code>width=device-width, initial-scale=1</code>).</li>
+  <li><code>.banner</code>: treu <code>width: 100vw</code>.</li>
+  <li><code>pre</code>: <code>overflow-x: auto</code>.</li>
+  <li><code>.recurs</code>: <code>overflow-wrap: anywhere</code>.</li>
+  <li><code>.taula-ampla</code>: <code>overflow-x: auto</code> (la taula es desplaça dins del seu contenidor, no tota la pàgina).</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no"&gt;
+&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .banner {
+    width: 100vw;
+    padding: 16px;
+    background: #134e4a;
+    color: white;
+  }
+  main {
+    padding: 0 16px;
+  }
+  pre {
+    padding: 12px;
+    border-radius: 6px;
+    background: #1e293b;
+    color: #f8fafc;
+  }
+  table {
+    border-collapse: collapse;
+  }
+  th, td {
+    padding: 6px 10px;
+    border: 1px solid #cbd5e1;
+    white-space: nowrap;
+  }
+&lt;/style&gt;
+
+&lt;div class="banner"&gt;Recursos del taller de web&lt;/div&gt;
+&lt;main&gt;
+  &lt;h2&gt;Ordre per crear el projecte&lt;/h2&gt;
+  &lt;pre&gt;npm create vite@latest projecte-jornada -- --template vanilla&lt;/pre&gt;
+  &lt;h2&gt;Enllaços&lt;/h2&gt;
+  &lt;p class="recurs"&gt;https://exemple.cat/jornada/tallers/desenvolupament-web/material-del-taller-complet&lt;/p&gt;
+  &lt;h2&gt;Horari&lt;/h2&gt;
+  &lt;div class="taula-ampla"&gt;
+    &lt;table&gt;
+      &lt;tr&gt;&lt;th&gt;Hora&lt;/th&gt;&lt;th&gt;Aula 1&lt;/th&gt;&lt;th&gt;Aula 2&lt;/th&gt;&lt;th&gt;Biblioteca&lt;/th&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;9:00&lt;/td&gt;&lt;td&gt;Introducció a HTML&lt;/td&gt;&lt;td&gt;Xarxes domèstiques&lt;/td&gt;&lt;td&gt;Club de lectura tecnològica&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Un <code>&lt;div&gt;</code> ja ocupa tota l'amplada disponible sense que li diguis res.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>overflow-x: auto</code> només mostra la barra de desplaçament quan cal.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Les cel·les de la taula tenen <code>white-space: nowrap</code>: per això la taula no es pot estrènyer i cal que es desplaci dins del seu contenidor.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .banner {
+    padding: 16px;
+    background: #134e4a;
+    color: white;
+  }
+  main {
+    padding: 0 16px;
+  }
+  pre {
+    overflow-x: auto;
+    padding: 12px;
+    border-radius: 6px;
+    background: #1e293b;
+    color: #f8fafc;
+  }
+  .recurs {
+    overflow-wrap: anywhere;
+  }
+  .taula-ampla {
+    overflow-x: auto;
+  }
+  table {
+    border-collapse: collapse;
+  }
+  th, td {
+    padding: 6px 10px;
+    border: 1px solid #cbd5e1;
+    white-space: nowrap;
+  }
+&lt;/style&gt;
+
+&lt;div class="banner"&gt;Recursos del taller de web&lt;/div&gt;
+&lt;main&gt;
+  &lt;h2&gt;Ordre per crear el projecte&lt;/h2&gt;
+  &lt;pre&gt;npm create vite@latest projecte-jornada -- --template vanilla&lt;/pre&gt;
+  &lt;h2&gt;Enllaços&lt;/h2&gt;
+  &lt;p class="recurs"&gt;https://exemple.cat/jornada/tallers/desenvolupament-web/material-del-taller-complet&lt;/p&gt;
+  &lt;h2&gt;Horari&lt;/h2&gt;
+  &lt;div class="taula-ampla"&gt;
+    &lt;table&gt;
+      &lt;tr&gt;&lt;th&gt;Hora&lt;/th&gt;&lt;th&gt;Aula 1&lt;/th&gt;&lt;th&gt;Aula 2&lt;/th&gt;&lt;th&gt;Biblioteca&lt;/th&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;9:00&lt;/td&gt;&lt;td&gt;Introducció a HTML&lt;/td&gt;&lt;td&gt;Xarxes domèstiques&lt;/td&gt;&lt;td&gt;Club de lectura tecnològica&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Ara la pàgina no es desplaça en horitzontal: la capçalera ocupa l'amplada disponible (sense la barra de desplaçament), l'adreça llarga es parteix, i el codi i la taula, que no es poden partir, es desplacen dins del seu propi bloc. I qui ho necessiti pot fer zoom.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què passa en un mòbil si la pàgina no té la meta viewport?</legend>
+          <label><input type="radio" name="q1" value="a"> Es veu perfecta</label>
+          <label><input type="radio" name="q1" value="b"> El navegador la dibuixa com si la pantalla fos més ampla i la redueix: tot es veu petit</label>
+          <label><input type="radio" name="q1" value="c"> No es carrega</label>
+          <p class="explicacio">I les media queries per a pantalles estretes no s'activen.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Per què no s'ha de posar <code>user-scalable=no</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Perquè fa la pàgina més lenta</label>
+          <label><input type="radio" name="q2" value="b"> Perquè impedeix ampliar la pàgina a qui ho necessita</label>
+          <label><input type="radio" name="q2" value="c"> Perquè no és HTML vàlid</label>
+          <p class="explicacio">Les WCAG demanen poder ampliar el text fins al 200% (1.4.4).</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Un mòbil té 1080 píxels físics d'ample i <code>device-width</code> de 360. Quants píxels físics ocupa un píxel CSS?</legend>
+          <label><input type="radio" name="q3" value="a"> 1</label>
+          <label><input type="radio" name="q3" value="b"> 3</label>
+          <label><input type="radio" name="q3" value="c"> 360</label>
+          <p class="explicacio">1080 / 360 = 3. És el <code>devicePixelRatio</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Un bloc de codi <code>&lt;pre&gt;</code> fa més ample tota la pàgina al mòbil. Què és millor?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>body { overflow-x: hidden; }</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>pre { overflow-x: auto; }</code></label>
+          <label><input type="radio" name="q4" value="c"> Fer la lletra molt petita</label>
+          <p class="explicacio">Només es desplaça el bloc de codi i no s'amaga res.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport"><meta name="viewport"> (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/Viewport">Viewport (glossari MDN)</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html">WCAG 1.4.4 Canvi de mida del text</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

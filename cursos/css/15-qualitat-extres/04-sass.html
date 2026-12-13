@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Introducció a Sass · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Sass és un preprocessador: escrius en un llenguatge amb més eines i el compiles a CSS normal. Instal·lació i compilació, variables de Sass i de CSS, niament (també en CSS natiu), parcials i @use, mixins, @extend, funcions i bucles, i què ja pots fer avui sense Sass.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-15-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Introducció a Sass</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="55"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Explicar què és un preprocessador i per què es compila.</li>
+          <li>Instal·lar Sass i compilar un fitxer <code>.scss</code>.</li>
+          <li>Fer servir variables, niament, parcials amb <code>@use</code> i mixins.</li>
+          <li>Saber què fa ja el CSS actual sense Sass (variables i niament).</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">Què és Sass</h2>
+      <p><strong>Sass</strong> és un <strong>preprocessador</strong> de CSS: escrius en un llenguatge semblant al CSS, però amb més eines (variables, mixins, funcions, bucles), i un programa el <strong>compila</strong> a un fitxer <code>.css</code> normal, que és el que carrega el navegador. El navegador no entén Sass.</p>
+      <p>Té dues sintaxis. La més habitual, i la que veuràs aquí, és <strong>SCSS</strong> (fitxers <code>.scss</code>): és CSS amb extres, i tot CSS vàlid també és SCSS vàlid. L'altra (fitxers <code>.sass</code>) treu les claus i els punts i coma i fa servir el sagnat.</p>
+      <h2 id="instal">Instal·lar i compilar</h2>
+      <p>La implementació actual és <strong>Dart Sass</strong> (les antigues, LibSass i Ruby Sass, ja no es mantenen). Amb Node.js instal·lat:</p>
+      <pre><code>npm install -g sass
+
+sass estils.scss estils.css                          # compila un cop
+sass --watch estils.scss estils.css                  # recompila cada cop que deses
+sass --style=compressed estils.scss estils.min.css   # minificat</code></pre>
+      <p>A l'HTML enllaces el <code>.css</code> resultant, mai el <code>.scss</code>. Molts entorns (Vite, per exemple) compilen Sass sols si l'instal·les al projecte.</p>
+      <h2 id="variables">Variables</h2>
+      <pre><code>$color-principal: #0f766e;
+$radi: 8px;
+
+.boto {
+  background: $color-principal;
+  border-radius: $radi;
+}</code></pre>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Variables de Sass (<code>$nom</code>)</th><th>Variables de CSS (<code>--nom</code>)</th></tr></thead>
+  <tbody>
+    <tr><td>Desapareixen en compilar: al CSS hi ha el valor.</td><td>Existeixen al navegador.</td></tr>
+    <tr><td>No poden canviar amb una media query ni amb JavaScript.</td><td>Poden canviar amb media queries, amb el mode fosc o amb JavaScript, i s'hereten.</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Avui és habitual fer servir les dues: les de Sass per a càlculs en compilar, i les de CSS per als temes.</p>
+      <h2 id="niament">Niament</h2>
+      <pre><code>.targeta {
+  padding: 1rem;
+
+  h3 {              /* .targeta h3 */
+    margin-top: 0;
+  }
+  &amp;:hover {         /* .targeta:hover  (&amp; = el selector pare) */
+    border-color: $color-principal;
+  }
+}</code></pre>
+      <p><strong>El CSS ja ho fa sol.</strong> El niament és CSS estàndard i funciona a tots els navegadors principals des del desembre del 2023, amb la mateixa sintaxi bàsica (<code>&amp;:hover</code>, <code>h3</code> a dins). No niïs gaire: tres nivells ja generen selectors llargs i difícils de sobreescriure.</p>
+      <h2 id="use">Parcials i @use</h2>
+      <p>Pots dividir el codi en fitxers. Els que comencen per guió baix (<code>_colors.scss</code>) són <strong>parcials</strong>: no es compilen sols, sinó que s'inclouen en un altre.</p>
+      <pre><code>// _colors.scss
+$principal: #0f766e;
+
+// estils.scss
+@use "colors";              // sense _ ni .scss
+
+.boto {
+  background: colors.$principal;   // amb el nom del mòdul davant
+}</code></pre>
+      <div class="caixa caixa-avis">
+Trobaràs molts tutorials amb <code>@import</code> dins de Sass. Està <strong>obsolet</strong> des de Dart Sass 1.80 i desapareixerà a la versió 3.0. Fes servir <code>@use</code>.
+</div>
+      <h2 id="mixins">Mixins</h2>
+      <p>Un <strong>mixin</strong> és un bloc de declaracions reutilitzable, que pot rebre paràmetres:</p>
+      <pre><code>@mixin boto($fons) {
+  padding: 10px 18px;
+  border-radius: $radi;
+  background: $fons;
+  color: white;
+}
+
+.boto { @include boto($color-principal); }
+.boto-avis { @include boto(#b45309); }</code></pre>
+      <p>En compilar, les declaracions es copien a cada regla. També hi ha <code>@extend</code> (una regla «hereta» els selectors d'una altra), però sovint genera selectors inesperats i ara es fa servir menys.</p>
+      <h2 id="funcions">Funcions i bucles</h2>
+      <p>Sass té mòduls amb funcions (<code>sass:math</code>, <code>sass:color</code>...) i bucles:</p>
+      <pre><code>@use "sass:color";
+
+.boto:hover {
+  background: color.adjust($color-principal, $lightness: -10%);   // més fosc
+}
+
+@each $nom, $color in (exit: #15803d, error: #b91c1c) {
+  .avis-#{$nom} { border-color: $color; }   // .avis-exit i .avis-error
+}</code></pre>
+      <p>Moltes coses que abans només feia Sass, ara les fa el CSS: <code>calc()</code>, <code>color-mix()</code> o <code>clamp()</code> es calculen al navegador.</p>
+      <h2 id="cal">Cal Sass avui?</h2>
+      <p>Amb les variables CSS, el niament natiu, <code>@layer</code> i les funcions de color, el CSS fa sol molt del que abans era motiu per fer servir Sass. Continua sent útil en projectes grans (mixins, bucles, parcials) i és molt present en el món professional i en frameworks com Bootstrap, que està escrit en Sass. Per això val la pena saber-lo llegir.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Aquest exemple és CSS normal, sense Sass: el navegador entén el niament directament. Afegeix-hi una regla niada nova, per exemple <code>&amp; p { color: #475569; }</code> dins de <code>.targeta</code>.</p>
+      <div class="editor" data-titol="Prova-ho: niament CSS natiu">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .targeta {
+    max-width: 280px;
+    padding: 1rem;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+
+    h3 {
+      margin-top: 0;
+      color: #0f766e;
+    }
+    &amp;:hover {
+      border-color: #0f766e;
+    }
+  }
+&lt;/style&gt;
+
+&lt;article class="targeta"&gt;
+  &lt;h3&gt;Taller de Sass&lt;/h3&gt;
+  &lt;p&gt;Passa el ratolí per sobre: la vora canvia de color.&lt;/p&gt;
+&lt;/article&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Enllaçar el .scss a l'HTML</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;link rel="stylesheet" href="estils.scss"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;link rel="stylesheet" href="estils.css"&gt;</code></pre>
+          <p>El navegador no entén Sass: cal compilar-lo.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir @import a Sass</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>@import "colors";</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>@use "colors";
+.boto { background: colors.$principal; }</code></pre>
+          <p><code>@import</code> de Sass està obsolet des de la versió 1.80.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Niar massa</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.pagina { .contingut { .targeta { .titol { a { ... } } } } }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.targeta-titol a { ... }</code></pre>
+          <p>Genera selectors llargs i amb molta especificitat.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Variable de Sass dins d'una media query, esperant que canviï</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>$fons: white;
+@media (prefers-color-scheme: dark) { $fons: black; }
+body { background: $fons; }   /* sempre white */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>:root { --fons: white; }
+@media (prefers-color-scheme: dark) { :root { --fons: black; } }
+body { background: var(--fons); }</code></pre>
+          <p>Les variables de Sass es resolen en compilar, no al navegador.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Sass és un preprocessador: escrius <code>.scss</code> i el compiles a <code>.css</code> amb <code>sass entrada.scss sortida.css</code>.</li>
+          <li>Variables <code>$nom</code> (en compilar) i variables CSS <code>--nom</code> (al navegador): es complementen.</li>
+          <li>Niament amb <code>&amp;</code>: ara també és CSS estàndard.</li>
+          <li>Parcials <code>_nom.scss</code> amb <code>@use "nom"</code> i <code>nom.$variable</code>; <code>@import</code> està obsolet.</li>
+          <li>Mixins (<code>@mixin</code> / <code>@include</code>), funcions (<code>sass:color</code>, <code>sass:math</code>) i bucles (<code>@each</code>).</li>
+          <li>El CSS actual fa molt del que feia Sass, però Sass encara és molt present.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".targeta", "propietat": "border-radius", "valor": "8px", "missatge": ".targeta amb border-radius: 8px"},
+          {"css": ".targeta", "propietat": "border-top-style", "valor": "solid", "missatge": ".targeta amb border: 1px solid #cbd5e1"},
+          {"css": ".targeta h3", "propietat": "margin-top", "valor": "0", "missatge": ".targeta h3 amb margin-top: 0"},
+          {"css": ".targeta h3", "propietat": "color", "valor": "#0f766e", "missatge": ".targeta h3 amb color: #0f766e"},
+          {"css": ".targeta:hover", "propietat": "border-color", "valor": "#0f766e", "missatge": ".targeta:hover amb border-color: #0f766e"},
+          {"css": ".boto", "propietat": ["background-color", "background"], "valor": "#0f766e", "missatge": ".boto amb background: #0f766e"},
+          {"css": ".boto", "propietat": "border-radius", "valor": "8px", "missatge": ".boto amb border-radius: 8px"},
+          {"css": ".boto", "propietat": "padding", "valor": "10px 18px", "missatge": ".boto amb padding: 10px 18px"},
+          {"css": ".boto", "propietat": "color", "valor": "white", "missatge": ".boto amb color: white"},
+          {"css": ".boto-avis", "propietat": ["background-color", "background"], "valor": "#b45309", "missatge": ".boto-avis amb background: #b45309"},
+          {"css": ".boto-avis", "propietat": "padding", "valor": "10px 18px", "missatge": ".boto-avis amb padding: 10px 18px"},
+          {"noConte": "$", "missatge": "Sense variables de Sass ($): el navegador no les entén"},
+          {"noConte": "@include", "missatge": "Sense @include: el navegador no l’entén"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Fes de compilador de Sass</h3>
+        <p>Tens aquest codi SCSS. Escriu a l'editor el <strong>CSS que en sortiria</strong> en compilar-lo (sense variables de Sass ni mixins: valors reals).</p>
+      <pre><code>$principal: #0f766e;
+$radi: 8px;
+
+@mixin boto($fons) {
+  padding: 10px 18px;
+  border-radius: $radi;
+  background: $fons;
+  color: white;
+}
+
+.targeta {
+  border: 1px solid #cbd5e1;
+  border-radius: $radi;
+
+  h3 {
+    margin-top: 0;
+    color: $principal;
+  }
+  &amp;:hover {
+    border-color: $principal;
+  }
+}
+
+.boto { @include boto($principal); }
+.boto-avis { @include boto(#b45309); }</code></pre>
+      <p><strong>Has d'obtenir</strong> cinc regles: <code>.targeta</code>, <code>.targeta h3</code>, <code>.targeta:hover</code>, <code>.boto</code> i <code>.boto-avis</code>.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    padding: 16px;
+  }
+  /* Estils de base (no formen part del Sass) */
+  article {
+    max-width: 420px;
+    padding: 16px;
+  }
+  article a {
+    display: inline-block;
+    text-decoration: none;
+  }
+  /* Escriu aquí el CSS compilat */
+
+&lt;/style&gt;
+
+&lt;article class="targeta"&gt;
+  &lt;h3&gt;Taller de Sass&lt;/h3&gt;
+  &lt;p&gt;Aprèn a fer servir variables, mixins i niament.&lt;/p&gt;
+  &lt;a class="boto" href="#"&gt;M'apunto&lt;/a&gt;
+  &lt;a class="boto-avis" href="#"&gt;Places limitades&lt;/a&gt;
+&lt;/article&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Substitueix cada <code>$principal</code> per <code>#0f766e</code> i cada <code>$radi</code> per <code>8px</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Cada <code>@include boto(...)</code> es converteix en les quatre declaracions del mixin, amb el color que rep.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>&amp;:hover</code> dins de <code>.targeta</code> és <code>.targeta:hover</code>. (També pots deixar el niament: el CSS actual l'entén.)</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    padding: 16px;
+  }
+  /* Estils de base (no formen part del Sass) */
+  article {
+    max-width: 420px;
+    padding: 16px;
+  }
+  article a {
+    display: inline-block;
+    text-decoration: none;
+  }
+  .targeta {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+  }
+  .targeta h3 {
+    margin-top: 0;
+    color: #0f766e;
+  }
+  .targeta:hover {
+    border-color: #0f766e;
+  }
+  .boto {
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: #0f766e;
+    color: white;
+  }
+  .boto-avis {
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: #b45309;
+    color: white;
+  }
+&lt;/style&gt;
+
+&lt;article class="targeta"&gt;
+  &lt;h3&gt;Taller de Sass&lt;/h3&gt;
+  &lt;p&gt;Aprèn a fer servir variables, mixins i niament.&lt;/p&gt;
+  &lt;a class="boto" href="#"&gt;M'apunto&lt;/a&gt;
+  &lt;a class="boto-avis" href="#"&gt;Places limitades&lt;/a&gt;
+&lt;/article&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Això és exactament el que fa el compilador de Sass: canvia les variables pel seu valor, desplega el niament en selectors complets i copia les declaracions de cada mixin allà on hi ha un <code>@include</code>. Fixa't que el mixin et va estalviar repetir quatre línies: en un projecte amb vint botons, la diferència és gran.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>1. Per què cal compilar Sass?</legend>
+          <label><input type="radio" name="q1" value="a"> Perquè el navegador només entén CSS</label>
+          <label><input type="radio" name="q1" value="b"> Perquè és més ràpid</label>
+          <label><input type="radio" name="q1" value="c"> No cal: el navegador l'entén</label>
+          <p class="explicacio">El <code>.css</code> resultant és el que s'enllaça.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quina diferència hi ha entre <code>$color</code> i <code>--color</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Cap</label>
+          <label><input type="radio" name="q2" value="b"> <code>$color</code> es resol en compilar; <code>--color</code> existeix al navegador i pot canviar</label>
+          <label><input type="radio" name="q2" value="c"> <code>--color</code> només funciona a Sass</label>
+          <p class="explicacio">Per això les variables CSS serveixen per al mode fosc.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Què fa <code>&amp;</code> dins d'una regla niada?</legend>
+          <label><input type="radio" name="q3" value="a"> Representa el selector pare</label>
+          <label><input type="radio" name="q3" value="b"> Concatena textos</label>
+          <label><input type="radio" name="q3" value="c"> Marca un error</label>
+          <p class="explicacio"><code>&amp;:hover</code> dins de <code>.targeta</code> és <code>.targeta:hover</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Com s'inclou un parcial <code>_colors.scss</code> en Sass actual?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>@import "colors";</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>@use "colors";</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>&lt;link href="_colors.scss"&gt;</code></label>
+          <p class="explicacio"><code>@import</code> està obsolet des de Dart Sass 1.80.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Quina d'aquestes coses ja fa el CSS sense Sass?</legend>
+          <label><input type="radio" name="q5" value="a"> Mixins amb paràmetres</label>
+          <label><input type="radio" name="q5" value="b"> Niament de selectors</label>
+          <label><input type="radio" name="q5" value="c"> Bucles <code>@each</code></label>
+          <p class="explicacio">El niament natiu funciona a tots els navegadors principals des del 2023.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://sass-lang.com/guide/">Sass: guia bàsica (anglès)</a></li>
+        <li><a href="https://sass-lang.com/documentation/at-rules/use/">Sass: @use</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Nesting/Using">Niament de CSS (MDN)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

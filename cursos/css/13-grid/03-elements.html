@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Els elements grid · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Col·locar cada element on vulguis dins de la graella: per números de línia amb grid-column i grid-row, ocupar diverses pistes amb span, fins al final amb -1, per noms d&#x27;àrea amb grid-template-areas i grid-area, alinear un sol element amb justify-self i align-self, superposar elements i alinear subgraelles amb subgrid.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-13-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Els elements grid</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="55"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Col·locar elements amb <code>grid-column</code> i <code>grid-row</code> i els números de línia.</li>
+          <li>Fer que un element ocupi diverses pistes amb <code>span</code> i fins al final amb <code>-1</code>.</li>
+          <li>Dibuixar una pàgina amb <code>grid-template-areas</code> i <code>grid-area</code>.</li>
+          <li>Alinear un sol element i saber per a què serveix <code>subgrid</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="linies">Col·locar per línies</h2>
+      <p>Recorda que les línies es numeren des d'1. Una graella de 3 columnes té les línies verticals 1, 2, 3 i 4.</p>
+      <pre><code>.titol {
+  grid-column: 1 / 3;   /* de la línia 1 a la 3: ocupa les columnes 1 i 2 */
+  grid-row: 1;          /* a la primera fila */
+}</code></pre>
+      <p><code>grid-column</code> és la forma curta de <code>grid-column-start</code> i <code>grid-column-end</code> (i <code>grid-row</code>, de <code>grid-row-start</code> i <code>grid-row-end</code>).</p>
+      <h3>span i -1</h3>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Valor</th><th>Què fa</th></tr></thead>
+  <tbody>
+    <tr><td><code>grid-column: span 2</code></td><td>Ocupa <strong>dues</strong> columnes, a partir d'on li toqui.</td></tr>
+    <tr><td><code>grid-column: 2 / span 3</code></td><td>Comença a la línia 2 i n'ocupa tres.</td></tr>
+    <tr><td><code>grid-column: 1 / -1</code></td><td>De la primera línia a l'<strong>última</strong>: tota l'amplada. Els números negatius compten des del final.</td></tr>
+  </tbody>
+</table>
+</div>
+      <p><code>-1</code> només arriba a l'última línia de la graella <strong>explícita</strong> (la de <code>grid-template-columns</code>), no a les columnes que Grid crea sol.</p>
+      <h2 id="arees">Àrees amb nom</h2>
+      <p>La manera més llegible de fer l'estructura d'una pàgina: «dibuixar-la» amb text.</p>
+      <pre><code>.pagina {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  grid-template-areas:
+    "cap   cap"
+    "menu  contingut"
+    "peu   peu";
+}
+header { grid-area: cap; }
+nav    { grid-area: menu; }
+main   { grid-area: contingut; }
+footer { grid-area: peu; }</code></pre>
+      <p>Normes:</p>
+      <ul>
+        <li>Cada cadena entre cometes és una <strong>fila</strong>, i cada paraula, una <strong>columna</strong>. Totes les files han de tenir el mateix nombre de paraules.</li>
+        <li>Repetir un nom fa que l'àrea ocupi diverses cel·les. Cada àrea ha de ser un <strong>rectangle</strong>: no pot tenir forma de L.</li>
+        <li>Un punt (<code>.</code>) és una cel·la buida.</li>
+        <li>Els noms no porten cometes a <code>grid-area</code>.</li>
+      </ul>
+      <p>Per canviar l'estructura en un mòbil, només cal redibuixar les àrees dins d'una media query; l'HTML no es toca.</p>
+      <h2 id="self">justify-self i align-self</h2>
+      <p>Com <code>justify-items</code> i <code>align-items</code>, però per a <strong>un sol element</strong>: <code>justify-self: end</code> l'envia a la dreta de la seva cel·la; <code>align-self: center</code> el centra en vertical.</p>
+      <h2 id="superposar">Superposar elements</h2>
+      <p>Dos elements poden ocupar la mateixa cel·la si els poses a les mateixes línies: el que va després a l'HTML queda a sobre, i ho pots canviar amb <code>z-index</code> (no cal <code>position</code>). Útil per posar un text sobre una imatge:</p>
+      <pre><code>.portada &gt; * {
+  grid-area: 1 / 1;   /* tots a la primera cel·la */
+}</code></pre>
+      <p>(Amb números, <code>grid-area</code> és la forma curta de <code>grid-row-start / grid-column-start / grid-row-end / grid-column-end</code>.)</p>
+      <h2 id="subgrid">subgrid</h2>
+      <p>Un element grid pot ser alhora un contenidor grid. Normalment, la seva graella interna és independent de la del pare. Amb <code>subgrid</code>, <strong>fa servir les pistes del pare</strong>:</p>
+      <pre><code>.targetes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.targeta {
+  display: grid;
+  grid-row: span 3;              /* ocupa tres files del pare */
+  grid-template-rows: subgrid;   /* i les fa servir per al títol, el text i el botó */
+}</code></pre>
+      <p>Així el títol, el text i el botó de <strong>totes</strong> les targetes queden alineats a la mateixa alçada, encara que una tingui més text. <code>subgrid</code> funciona a tots els navegadors principals des del setembre del 2023.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia els valors de <code>grid-column</code> i <code>grid-row</code> de les caixes de colors. Prova <code>span 3</code>, <code>2 / -1</code>, o posa dues caixes a la mateixa cel·la.</p>
+      <div class="editor" data-titol="Prova-ho: línies, span i -1">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .graella {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 60px;
+    gap: 8px;
+    padding: 8px;
+    border: 2px dashed #94a3b8;
+  }
+  .graella div {
+    display: grid;
+    place-items: center;
+    border-radius: 6px;
+    background: #e2e8f0;
+  }
+  .a {
+    grid-column: 1 / -1;
+    background: #99f6e4 !important;
+  }
+  .b {
+    grid-column: span 2;
+    grid-row: span 2;
+    background: #fde68a !important;
+  }
+&lt;/style&gt;
+
+&lt;div class="graella"&gt;
+  &lt;div class="a"&gt;a: 1 / -1&lt;/div&gt;
+  &lt;div class="b"&gt;b: span 2 / span 2&lt;/div&gt;
+  &lt;div&gt;3&lt;/div&gt;&lt;div&gt;4&lt;/div&gt;&lt;div&gt;5&lt;/div&gt;&lt;div&gt;6&lt;/div&gt;&lt;div&gt;7&lt;/div&gt;
+&lt;/div&gt;</textarea>
+      </div>
+      <p>Redibuixa la pàgina canviant només <code>grid-template-areas</code>: posa el menú a la dreta, o fes que el menú ocupi també la fila del peu.</p>
+      <div class="editor" data-titol="Prova-ho: àrees amb nom">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .pagina {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    grid-template-areas:
+      "cap  cap"
+      "menu contingut"
+      "peu  peu";
+    gap: 8px;
+    padding: 8px;
+  }
+  .pagina &gt; * {
+    padding: 16px;
+    border-radius: 6px;
+  }
+  header { grid-area: cap; background: #99f6e4; }
+  nav    { grid-area: menu; background: #fde68a; }
+  main   { grid-area: contingut; background: #e2e8f0; min-height: 120px; }
+  footer { grid-area: peu; background: #c7d2fe; }
+&lt;/style&gt;
+
+&lt;div class="pagina"&gt;
+  &lt;header&gt;cap&lt;/header&gt;
+  &lt;nav&gt;menu&lt;/nav&gt;
+  &lt;main&gt;contingut&lt;/main&gt;
+  &lt;footer&gt;peu&lt;/footer&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Confondre columnes i línies</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.titol { grid-column: 1 / 2; }   /* esperant dues columnes */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.titol { grid-column: 1 / 3; }   /* o: span 2 */</code></pre>
+          <p>Els números són línies: de la 1 a la 3 hi ha dues columnes.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Files d'àrees amb mides diferents</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>grid-template-areas:
+  "cap cap"
+  "menu contingut extra";</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>grid-template-areas:
+  "cap  cap       cap"
+  "menu contingut extra";</code></pre>
+          <p>Totes les files han de tenir el mateix nombre de cel·les. Si no, la declaració no és vàlida i s'ignora.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Àrees que no són rectangles</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>grid-template-areas:
+  "menu cap"
+  "menu menu";   /* forma de L */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>grid-template-areas:
+  "menu cap"
+  "menu contingut";</code></pre>
+          <p>Cada àrea ha de ser rectangular.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Cometes a grid-area</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>header { grid-area: "cap"; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>header { grid-area: cap; }</code></pre>
+          <p>Les cometes només van a <code>grid-template-areas</code>.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>grid-column: 1 / 3</code> i <code>grid-row</code>: de quina línia a quina línia (numerades des d'1).</li>
+          <li><code>span 2</code> ocupa dues pistes; <code>1 / -1</code>, de la primera a l'última línia.</li>
+          <li><code>grid-template-areas</code> dibuixa la graella amb noms; <code>grid-area: nom</code> hi posa cada element.</li>
+          <li>Les àrees han de ser rectangles; <code>.</code> és una cel·la buida.</li>
+          <li><code>justify-self</code> i <code>align-self</code> alineen un sol element.</li>
+          <li>Elements a la mateixa cel·la se superposen; <code>subgrid</code> fa servir les pistes del pare.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".pagina", "propietat": "grid-template-areas", "valor": "\"cap cap\" \"menu contingut\" \"peu peu\"", "missatge": ".pagina amb grid-template-areas: \"cap cap\" \"menu contingut\" \"peu peu\""},
+          {"css": "header", "propietat": ["grid-area", "grid-row-start"], "valor": "cap", "missatge": "header amb grid-area: cap"},
+          {"css": "nav", "propietat": ["grid-area", "grid-row-start"], "valor": "menu", "missatge": "nav amb grid-area: menu"},
+          {"css": "main", "propietat": ["grid-area", "grid-row-start"], "valor": "contingut", "missatge": "main amb grid-area: contingut"},
+          {"css": "footer", "propietat": ["grid-area", "grid-row-start"], "valor": "peu", "missatge": "footer amb grid-area: peu"},
+          {"css": [".anunci", ".tallers .anunci"], "propietat": "grid-column-start", "valor": "1", "missatge": ".anunci amb grid-column: 1 / -1 (comença a la línia 1)"},
+          {"css": [".anunci", ".tallers .anunci"], "propietat": "grid-column-end", "valor": "-1", "missatge": ".anunci amb grid-column: 1 / -1 (acaba a l’última línia)"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">L'estructura de la pàgina de la jornada</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>.pagina</code>: <code>grid-template-areas</code> amb tres files: <code>"cap cap"</code>, <code>"menu contingut"</code> i <code>"peu peu"</code>.</li>
+  <li>Posa cada part a la seva àrea: <code>header</code> a <code>cap</code>, <code>nav</code> a <code>menu</code>, <code>main</code> a <code>contingut</code> i <code>footer</code> a <code>peu</code>.</li>
+  <li><code>.anunci</code>: <code>grid-column: 1 / -1</code> (ocupa tota l'amplada de la graella de tallers).</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .pagina {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 16px;
+    padding: 16px;
+  }
+  header, footer {
+    padding: 12px;
+    border-radius: 6px;
+    background: #134e4a;
+    color: white;
+  }
+  nav ul {
+    margin: 0;
+    padding: 12px;
+    border-radius: 6px;
+    background: #f0fdfa;
+    list-style: none;
+  }
+  main h1 {
+    margin-top: 0;
+  }
+  .tallers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .tallers div {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+  }
+  .tallers .anunci {
+    border-color: #f59e0b;
+    background: #fef3c7;
+  }
+&lt;/style&gt;
+
+&lt;div class="pagina"&gt;
+  &lt;header&gt;Jornada Tech · Institut Exemple&lt;/header&gt;
+  &lt;nav aria-label="Principal"&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Tallers&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Horari&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Tallers&lt;/h1&gt;
+    &lt;div class="tallers"&gt;
+      &lt;div class="anunci"&gt;Inscripcions obertes fins divendres.&lt;/div&gt;
+      &lt;div&gt;Web&lt;/div&gt;
+      &lt;div&gt;Xarxes&lt;/div&gt;
+      &lt;div&gt;Bases de dades&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;Organitza: Departament d'Informàtica&lt;/footer&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>header</code> i <code>footer</code> ja comparteixen una regla per als colors: per a <code>grid-area</code> en necessites una per a cadascun, perquè van a àrees diferents.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Els noms de <code>grid-area</code> van sense cometes.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>span 3</code> també ocuparia tres columnes, però <code>1 / -1</code> continua funcionant encara que canviïs el nombre de columnes.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .pagina {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    grid-template-areas:
+      "cap  cap"
+      "menu contingut"
+      "peu  peu";
+    gap: 16px;
+    padding: 16px;
+  }
+  header { grid-area: cap; }
+  nav    { grid-area: menu; }
+  main   { grid-area: contingut; }
+  footer { grid-area: peu; }
+  header, footer {
+    padding: 12px;
+    border-radius: 6px;
+    background: #134e4a;
+    color: white;
+  }
+  nav ul {
+    margin: 0;
+    padding: 12px;
+    border-radius: 6px;
+    background: #f0fdfa;
+    list-style: none;
+  }
+  main h1 {
+    margin-top: 0;
+  }
+  .tallers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .tallers div {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+  }
+  .tallers .anunci {
+    grid-column: 1 / -1;
+    border-color: #f59e0b;
+    background: #fef3c7;
+  }
+&lt;/style&gt;
+
+&lt;div class="pagina"&gt;
+  &lt;header&gt;Jornada Tech · Institut Exemple&lt;/header&gt;
+  &lt;nav aria-label="Principal"&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Tallers&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Horari&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Tallers&lt;/h1&gt;
+    &lt;div class="tallers"&gt;
+      &lt;div class="anunci"&gt;Inscripcions obertes fins divendres.&lt;/div&gt;
+      &lt;div&gt;Web&lt;/div&gt;
+      &lt;div&gt;Xarxes&lt;/div&gt;
+      &lt;div&gt;Bases de dades&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;Organitza: Departament d'Informàtica&lt;/footer&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Les àrees «dibuixen» la pàgina: la capçalera i el peu ocupen les dues columnes, i el menú i el contingut comparteixen la fila del mig. Sense les àrees, els quatre elements s'haurien col·locat d'un en un, dos per fila. L'anunci va de la primera a l'última línia de la graella de tallers, i els tres tallers queden a la fila de sota.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quantes columnes ocupa <code>grid-column: 2 / 5</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> 5</label>
+          <label><input type="radio" name="q1" value="b"> 3</label>
+          <label><input type="radio" name="q1" value="c"> 2</label>
+          <p class="explicacio">De la línia 2 a la 5: columnes 2, 3 i 4.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Què vol dir <code>grid-column: 1 / -1</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Tota l'amplada de la graella explícita</label>
+          <label><input type="radio" name="q2" value="b"> Només la primera columna</label>
+          <label><input type="radio" name="q2" value="c"> Una columna negativa: no fa res</label>
+          <p class="explicacio"><code>-1</code> és l'última línia.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>3. Quin d'aquests <code>grid-template-areas</code> NO és vàlid?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>"a a" "b c"</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>"a b" "a c"</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>"a b" "b b"</code></label>
+          <p class="explicacio">L'àrea <code>b</code> tindria forma de L.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Com fas que un sol element s'alineï a la dreta de la seva cel·la?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>justify-self: end</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>justify-items: end</code> a l'element</label>
+          <label><input type="radio" name="q4" value="c"> <code>float: right</code></label>
+          <p class="explicacio"><code>justify-items</code> va al contenidor i afecta tots els elements.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. Per a què serveix <code>grid-template-rows: subgrid</code> en una targeta?</legend>
+          <label><input type="radio" name="q5" value="a"> Perquè les parts de les targetes facin servir les files del pare i quedin alineades</label>
+          <label><input type="radio" name="q5" value="b"> Per fer files més petites</label>
+          <label><input type="radio" name="q5" value="c"> Per amagar la targeta</label>
+          <p class="explicacio">Funciona a tots els navegadors principals des del 2023.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Line-based_placement">Col·locació per línies (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Grid_template_areas">Àrees amb nom (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/grid-area">grid-area</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Subgrid">Subgrid (MDN)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funcions fletxa · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Les funcions fletxa (=&gt;) són una manera curta d&#x27;escriure funcions. La sintaxi, el retorn implícit, com tornar un objecte i les diferències amb les funcions normals: this, arguments i new.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-05-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Funcions fletxa</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="45"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Escriure funcions fletxa amb zero, un o diversos paràmetres.</li>
+          <li>Fer servir el retorn implícit i saber quan cal posar claus i <code>return</code>.</li>
+          <li>Tornar un objecte des d'una funció fletxa.</li>
+          <li>Saber en què es diferencien d'una funció normal i quan no fer-les servir.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="sintaxi">La sintaxi</h2>
+      <p>Les <strong>funcions fletxa</strong> (<em>arrow functions</em>) van arribar amb ES6 (2015). Són una forma més curta d'escriure una expressió de funció. Aquestes dues funcions fan el mateix:</p>
+      <pre><code>const doble = function (n) {
+  return n * 2;
+};
+
+const doble2 = (n) =&gt; {
+  return n * 2;
+};</code></pre>
+      <p>Desapareix la paraula <code>function</code> i entre els paràmetres i el cos hi ha una <strong>fletxa</strong> <code>=&gt;</code> (un igual i un més gran, sense espai). Les funcions fletxa són sempre <strong>anònimes</strong>: per poder-les cridar, es guarden en una variable (normalment amb <code>const</code>) o es passen directament com a argument.</p>
+      <h2 id="implicit">Retorn implícit</h2>
+      <p>Si el cos és <strong>una sola expressió</strong>, pots treure les claus i el <code>return</code>: el valor de l'expressió es torna automàticament.</p>
+      <pre><code>const doble = (n) =&gt; n * 2;
+const suma = (a, b) =&gt; a + b;
+
+doble(5);     // 10
+suma(2, 3);   // 5</code></pre>
+      <p>En canvi, si poses claus, has d'escriure <code>return</code>. Sense, la funció torna <code>undefined</code>:</p>
+      <pre><code>const doble = (n) =&gt; { n * 2 };          // torna undefined
+const dobleBe = (n) =&gt; { return n * 2; };  // torna el doble</code></pre>
+      <p>Fes servir la forma curta quan la funció és un càlcul senzill, i les claus quan necessites diverses línies.</p>
+      <h2 id="parametres">Els parèntesis dels paràmetres</h2>
+      <ul>
+        <li><strong>Cap paràmetre:</strong> cal posar parèntesis buits: <code>() =&gt; "Hola"</code>.</li>
+        <li><strong>Un paràmetre:</strong> els parèntesis són opcionals: <code>n =&gt; n * 2</code> i <code>(n) =&gt; n * 2</code> són iguals. Moltes guies (i eines com Prettier) els posen sempre, per coherència.</li>
+        <li><strong>Diversos paràmetres, valors per defecte o rest:</strong> parèntesis obligatoris: <code>(a, b = 1, ...resta) =&gt; ...</code>.</li>
+      </ul>
+      <h2 id="objectes">Tornar un objecte</h2>
+      <p>Les claus d'un objecte es confondrien amb les claus del cos de la funció. Per tornar un objecte amb retorn implícit, <strong>embolcalla'l amb parèntesis</strong>:</p>
+      <pre><code>const crearAlumne = (nom, edat) =&gt; ({ nom: nom, edat: edat });
+
+crearAlumne("Pau", 17);   // { nom: "Pau", edat: 17 }</code></pre>
+      <p>Sense els parèntesis, <code>{ nom: nom, edat: edat }</code> s'interpretaria com un bloc de codi i la funció tornaria <code>undefined</code> o donaria un error de sintaxi.</p>
+      <h2 id="arguments">Com a argument d'una altra funció</h2>
+      <p>On més es fan servir és quan una funció rep una altra funció. Per exemple, un esdeveniment:</p>
+      <pre><code>boto.addEventListener("click", () =&gt; {
+  console.log("Clic!");
+});</code></pre>
+      <p>O els mètodes d'array que veuràs al mòdul de col·leccions:</p>
+      <pre><code>const notes = [4, 7, 9];
+const dobles = notes.map((n) =&gt; n * 2);   // [8, 14, 18]</code></pre>
+      <h2 id="diferencies">Diferències amb les funcions normals</h2>
+      <p>Les funcions fletxa no són només una abreviatura. Segons MDN, tenen aquestes limitacions:</p>
+      <ul>
+        <li><strong>No tenen el seu propi <code>this</code>.</strong> Fan servir el <code>this</code> del lloc on s'han escrit. Per això no són adequades com a <strong>mètodes</strong> d'objecte (ho veuràs al mòdul d'objectes).</li>
+        <li><strong>No tenen <code>arguments</code>.</strong> Si necessites un nombre variable d'arguments, fes servir un paràmetre rest (<code>...valors</code>).</li>
+        <li><strong>No es poden fer servir amb <code>new</code></strong> (no són constructors): <code>new (() =&gt; {})()</code> dona un <code>TypeError</code>.</li>
+        <li><strong>No poden ser generadores</strong> (no poden fer servir <code>yield</code>).</li>
+        <li><strong>No tenen hoisting:</strong> com qualsevol expressió guardada amb <code>const</code>, només es poden fer servir després de la línia on es creen.</li>
+      </ul>
+      <p>Que no tinguin el seu propi <code>this</code> és, sovint, un avantatge: dins d'un mètode, una funció fletxa continua veient el <code>this</code> del mètode.</p>
+      <h2 id="quan">Quan fer-ne servir</h2>
+      <ul>
+        <li><strong>Sí:</strong> funcions curtes, sobretot quan es passen com a argument (esdeveniments, temporitzadors, <code>map</code>, <code>filter</code>...).</li>
+        <li><strong>Millor <code>function</code>:</strong> mètodes d'objecte que facin servir <code>this</code>, constructors, i funcions principals del programa a les quals vols donar un nom visible (que també surt als missatges d'error).</li>
+      </ul>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Les tres funcions fan el mateix. Prova de treure les claus i el <code>return</code> de l'última.</p>
+      <div class="editor" data-titol="Prova-ho: de function a fletxa" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const doble1 = function (n) {
+    return n * 2;
+  };
+
+  const doble2 = (n) =&gt; {
+    return n * 2;
+  };
+
+  const doble3 = (n) =&gt; n * 2;
+
+  console.log(doble1(5), doble2(5), doble3(5));
+
+  const saluda = () =&gt; "Hola!";
+  const suma = (a, b) =&gt; a + b;
+  console.log(saluda(), suma(2, 3));
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Treu els parèntesis de fora de l'objecte de <code>crearAlumne</code> i mira què passa.</p>
+      <div class="editor" data-titol="Prova-ho: tornar un objecte" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const crearAlumne = (nom, edat) =&gt; ({ nom: nom, edat: edat });
+
+  console.log(crearAlumne("Pau Soler", 17));
+  console.log(crearAlumne("Laia Puig", 18));
+&lt;/script&gt;</textarea>
+      </div>
+      <p>La funció que reben <code>addEventListener</code> i <code>setTimeout</code> és una funció fletxa.</p>
+      <div class="editor" data-titol="Prova-ho: fletxes en esdeveniments" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;button id="boto"&gt;Fes clic&lt;/button&gt;
+&lt;p id="sortida"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  let clics = 0;
+
+  document.getElementById("boto").addEventListener("click", () =&gt; {
+    clics++;
+    document.getElementById("sortida").textContent = `Clics: ${clics}`;
+  });
+
+  setTimeout(() =&gt; console.log("Ha passat un segon"), 1000);
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Claus sense return</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const quadrat = (n) =&gt; { n * n };
+quadrat(3);   // undefined</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const quadrat = (n) =&gt; n * n;
+// o bé
+const quadrat2 = (n) =&gt; { return n * n; };</code></pre>
+          <p>Amb claus, el <code>return</code> és obligatori.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Tornar un objecte sense parèntesis</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const crea = (nom) =&gt; { nom: nom };
+crea("Marta");   // undefined</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const crea = (nom) =&gt; ({ nom: nom });</code></pre>
+          <p>Les claus s'interpreten com el cos de la funció.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Espai dins de la fletxa</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const f = (n) = &gt; n * 2;   // SyntaxError</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const f = (n) =&gt; n * 2;</code></pre>
+          <p><code>=&gt;</code> són dos caràcters junts.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Salt de línia abans de la fletxa</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const f = (n)
+  =&gt; n * 2;   // SyntaxError</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const f = (n) =&gt;
+  n * 2;</code></pre>
+          <p>La fletxa ha d'anar a la mateixa línia que els paràmetres.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>(paràmetres) =&gt; { ... }</code> és una funció fletxa; normalment es guarda amb <code>const</code>.</li>
+          <li>Amb una sola expressió i sense claus, el valor es torna automàticament.</li>
+          <li>Amb claus, cal <code>return</code>.</li>
+          <li>Sense paràmetres: <code>()</code>. Amb un: parèntesis opcionals. Amb més: obligatoris.</li>
+          <li>Per tornar un objecte: <code>() =&gt; ({ ... })</code>.</li>
+          <li>No tenen <code>this</code> ni <code>arguments</code> propis, no són constructors ni generadores.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "doble(21) === 42 &amp;&amp; doble(-3) === -6", "missatge": "doble funciona igual"},
+          {"js": "saluda(&#39;Laia&#39;) === &#39;Hola, Laia!&#39;", "missatge": "saluda funciona igual"},
+          {"js": "esMajorDEdat(17) === false &amp;&amp; esMajorDEdat(18) === true", "missatge": "esMajorDEdat funciona igual"},
+          {"js": "(function(){ const a = crearAlumne(&#39;Pau&#39;, &#39;DAW&#39;); return a !== null &amp;&amp; typeof a === &#39;object&#39; &amp;&amp; a.nom === &#39;Pau&#39; &amp;&amp; a.curs === &#39;DAW&#39;; })()", "missatge": "crearAlumne torna l&#39;objecte { nom, curs }"},
+          {"js": "[doble, saluda, esMajorDEdat, crearAlumne].every(function (f) { return typeof f === &#39;function&#39; &amp;&amp; f.prototype === undefined &amp;&amp; !/^\\s*(async\\s+)?function\\b/.test(f.toString()); })", "missatge": "Les quatre són funcions fletxa"},
+          {"js": "[doble, saluda, esMajorDEdat].every(function (f) { return !/=>\\s*\\{/.test(f.toString()); })", "missatge": "Les tres primeres fan servir el retorn implícit (sense claus)"},
+          {"noConte": "function", "missatge": "Ja no queda cap «function»"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">Passa-ho a fletxes</h3>
+        <p>El codi té quatre expressions de funció. Reescriu-les <strong>totes</strong> com a funcions fletxa, amb el mateix nom i el mateix resultat:</p>
+      <ul>
+        <li>Les tres primeres, amb <strong>retorn implícit</strong> (sense claus ni <code>return</code>).</li>
+        <li><code>crearAlumne</code> ha de tornar un objecte: recorda els parèntesis.</li>
+      </ul>
+      <p>Al final no hi ha de quedar cap <code>function</code>. Els <code>console.log</code> del final no els toquis.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  const doble = function (n) {
+    return n * 2;
+  };
+
+  const saluda = function (nom) {
+    return "Hola, " + nom + "!";
+  };
+
+  const esMajorDEdat = function (edat) {
+    return edat &gt;= 18;
+  };
+
+  const crearAlumne = function (nom, curs) {
+    return { nom: nom, curs: curs };
+  };
+
+  console.log(doble(21));
+  console.log(saluda("Laia"));
+  console.log(esMajorDEdat(17));
+  console.log(crearAlumne("Pau", "DAW"));
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>const doble = function (n) { return n * 2; };</code> passa a ser <code>const doble = (n) =&gt; n * 2;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Amb <code>saluda</code> i <code>esMajorDEdat</code> es fa igual: el que hi ha després del <code>return</code> va just després de la fletxa.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Per a l'objecte: <code>const crearAlumne = (nom, curs) =&gt; ({ nom: nom, curs: curs });</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  const doble = (n) =&gt; n * 2;
+
+  const saluda = (nom) =&gt; "Hola, " + nom + "!";
+
+  const esMajorDEdat = (edat) =&gt; edat &gt;= 18;
+
+  const crearAlumne = (nom, curs) =&gt; ({ nom: nom, curs: curs });
+
+  console.log(doble(21));
+  console.log(saluda("Laia"));
+  console.log(esMajorDEdat(17));
+  console.log(crearAlumne("Pau", "DAW"));
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Cada funció només calcula una expressió, així que es pot escriure amb retorn implícit: el valor que hi ha després de <code>=&gt;</code> és el que es torna. A <code>crearAlumne</code>, els parèntesis al voltant de <code>{ ... }</code> indiquen que és un objecte i no el cos de la funció. El comprovador sap que són fletxes perquè, a diferència de les funcions normals, no tenen la propietat <code>prototype</code>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què torna <code>const f = (x) =&gt; { x + 1 };</code> amb <code>f(1)</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> 2</label>
+          <label><input type="radio" name="q1" value="b"> undefined</label>
+          <label><input type="radio" name="q1" value="c"> Un error</label>
+          <label><input type="radio" name="q1" value="d"> 1</label>
+          <p class="explicacio">Amb claus cal <code>return</code>; sense, la funció torna undefined.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Com es torna l'objecte <code>{ ok: true }</code> amb retorn implícit?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>() =&gt; { ok: true }</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>() =&gt; ({ ok: true })</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>() =&gt; [ok: true]</code></label>
+          <label><input type="radio" name="q2" value="d"> <code>() =&gt; return { ok: true }</code></label>
+          <p class="explicacio">Els parèntesis fan que les claus es llegeixin com un objecte.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>3. Quina d'aquestes funcions fletxa NO és correcta?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>() =&gt; 5</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>n =&gt; n * 2</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>a, b =&gt; a + b</code></label>
+          <label><input type="radio" name="q3" value="d"> <code>(a, b) =&gt; a + b</code></label>
+          <p class="explicacio">Amb més d'un paràmetre, els parèntesis són obligatoris.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què passa amb <code>new (() =&gt; {})()</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Crea un objecte buit</label>
+          <label><input type="radio" name="q4" value="b"> Dona un TypeError</label>
+          <label><input type="radio" name="q4" value="c"> Torna undefined</label>
+          <label><input type="radio" name="q4" value="d"> Crea una funció nova</label>
+          <p class="explicacio">Les funcions fletxa no es poden fer servir com a constructors.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>5. En quin cas és millor NO fer servir una funció fletxa?</legend>
+          <label><input type="radio" name="q5" value="a"> Per a un <code>addEventListener</code> curt</label>
+          <label><input type="radio" name="q5" value="b"> Per a un càlcul d'una línia</label>
+          <label><input type="radio" name="q5" value="c"> Per a un mètode d'objecte que fa servir <code>this</code></label>
+          <label><input type="radio" name="q5" value="d"> Dins d'un <code>setTimeout</code></label>
+          <p class="explicacio">Les fletxes no tenen el seu propi this.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions">MDN: Funcions fletxa</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions">MDN: Funcions (guia)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

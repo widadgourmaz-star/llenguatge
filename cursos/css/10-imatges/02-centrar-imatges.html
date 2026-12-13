@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Centrar imatges · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Les maneres de centrar una imatge segons el cas: en horitzontal (com a bloc o com a element en línia), dins d&#x27;una caixa en les dues direccions, i un text centrat a sobre d&#x27;una imatge.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-10-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Centrar imatges</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="25"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com centrar una imatge en horitzontal amb <code>margin: auto</code> o amb <code>text-align</code>.</li>
+          <li>Com centrar una imatge dins d'una caixa en les dues direccions.</li>
+          <li>Com centrar un text a sobre d'una imatge.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="horitzontal">En horitzontal</h2>
+      <p>Una imatge és un element <strong>en línia</strong>. Això dona dues maneres de centrar-la:</p>
+      <pre><code>/* 1. Fer-la de bloc i repartir l'espai amb els marges */
+.logo {
+  display: block;
+  margin: 0 auto;
+}
+
+/* 2. Deixar-la en línia i centrar el contingut del pare */
+.capcalera {
+  text-align: center;
+}</code></pre>
+      <p>La primera centra només la imatge; la segona centra tot el contingut en línia del pare (també el text). Si la imatge és dins d'un <code>&lt;figure&gt;</code> amb el seu peu, sovint és més pràctic la segona, al <code>figure</code>.</p>
+      <p>Recorda: <code>margin: auto</code> no fa res si la imatge és en línia, ni si ocupa tota l'amplada.</p>
+      <h2 id="dues">En les dues direccions</h2>
+      <p>Dins d'una caixa amb alçada (una targeta, una portada), Grid ho fa en dues línies (lliçó d'alineació i centrat):</p>
+      <pre><code>.marc {
+  display: grid;
+  place-items: center;
+  height: 200px;
+}</code></pre>
+      <p>Amb Flexbox: <code>display: flex; justify-content: center; align-items: center;</code>.</p>
+      <h2 id="text">Un text centrat a sobre</h2>
+      <pre><code>.foto {
+  position: relative;
+}
+.foto .etiqueta {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}</code></pre>
+      <p>O, sense <code>transform</code>, posant la imatge i el text a la mateixa cel·la d'una graella:</p>
+      <pre><code>.foto {
+  display: grid;
+  place-items: center;
+}
+.foto &gt; * {
+  grid-area: 1 / 1;     /* tots dos a la fila 1, columna 1: un sobre l'altre */
+}</code></pre>
+      <p>La segona manera la entendràs del tot al mòdul de Grid.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Treu el <code>display: block</code> del logotip: el <code>margin: auto</code> deixa de funcionar. Canvia <code>place-items</code> per <code>start</code> o <code>end</code>.</p>
+      <div class="editor" data-titol="Prova-ho: centrar imatges">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .logo {
+    display: block;
+    margin: 0 auto;
+  }
+  figure {
+    margin: 16px 0;
+    text-align: center;
+  }
+  .marc {
+    display: grid;
+    place-items: center;
+    height: 160px;
+    background: #f1f5f9;
+  }
+  .foto {
+    display: grid;
+    place-items: center;
+    margin-top: 16px;
+  }
+  .foto &gt; * {
+    grid-area: 1 / 1;
+  }
+  .foto img {
+    width: 100%;
+    max-width: 320px;
+  }
+  .etiqueta {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: white;
+    font-weight: bold;
+  }
+&lt;/style&gt;
+
+&lt;img class="logo" src="exemple/logo.svg" alt="Logotip de CodiClar"&gt;
+
+&lt;figure&gt;
+  &lt;img src="exemple/servidor.svg" alt="Servidor" width="80"&gt;
+  &lt;figcaption&gt;Imatge i peu centrats amb text-align&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;div class="marc"&gt;
+  &lt;img src="exemple/logo.svg" alt="Logotip"&gt;
+&lt;/div&gt;
+
+&lt;div class="foto"&gt;
+  &lt;img src="exemple/paisatge.svg" alt="Muntanyes i el sol"&gt;
+  &lt;span class="etiqueta"&gt;Text al centre&lt;/span&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>margin: auto en una imatge en línia</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>img { margin: 0 auto; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>img { display: block; margin: 0 auto; }</code></pre>
+          <p>Els marges automàtics horitzontals no centren elements en línia.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>text-align a la imatge</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>img { text-align: center; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.pare { text-align: center; }</code></pre>
+          <p><code>text-align</code> es posa al contenidor.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Centrar en vertical sense alçada</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.marc { display: grid; place-items: center; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.marc { display: grid; place-items: center; height: 200px; }</code></pre>
+          <p>Si la caixa és tan alta com la imatge, no hi ha res a centrar en vertical.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Imatge de bloc: <code>display: block; margin: 0 auto</code>.</li>
+          <li>Imatge en línia: <code>text-align: center</code> al pare.</li>
+          <li>En les dues direccions: <code>display: grid; place-items: center</code> (amb una alçada).</li>
+          <li>Text sobre la imatge: <code>absolute</code> + <code>top/left: 50%</code> + <code>translate(-50%, -50%)</code>, o tots dos a la mateixa cel·la de Grid.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".logo", "propietat": "display", "valor": "block", "missatge": ".logo amb display: block"},
+          {"css": ".logo", "propietat": ["margin-left", "margin-inline-start"], "valor": "auto", "missatge": ".logo amb margin: 0 auto"},
+          {"css": ".logo", "propietat": ["margin-right", "margin-inline-end"], "valor": "auto", "missatge": ".logo amb marges automàtics a tots dos costats"},
+          {"css": "figure", "propietat": "text-align", "valor": "center", "missatge": "figure amb text-align: center"},
+          {"css": ".marc", "propietat": "display", "valor": "grid", "missatge": ".marc amb display: grid"},
+          {"css": ".marc", "propietat": "align-items", "valor": "center", "missatge": ".marc amb place-items: center"},
+          {"css": ".marc", "propietat": "justify-items", "valor": "center", "missatge": ".marc amb place-items: center (horitzontal)"},
+          {"css": ".marc", "propietat": ["height", "min-height"], "valor": "180px", "missatge": ".marc amb height: 180px"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">La pàgina de benvinguda de l'aula virtual</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>.logo</code>: <code>display: block</code> i <code>margin: 0 auto</code>.</li>
+  <li><code>figure</code>: <code>text-align: center</code> (la imatge i el peu, centrats).</li>
+  <li><code>.marc</code>: <code>display: grid</code>, <code>place-items: center</code> i <code>height: 180px</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .marc {
+    background: #eef2ff;
+  }
+&lt;/style&gt;
+
+&lt;img class="logo" src="exemple/logo.svg" alt="Logotip de l'aula virtual"&gt;
+&lt;h1&gt;Benvinguda a l'aula virtual&lt;/h1&gt;
+&lt;figure&gt;
+  &lt;img src="exemple/portatil.svg" alt="Portàtil" width="160"&gt;
+  &lt;figcaption&gt;Entra amb el teu usuari de l'institut&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;div class="marc"&gt;
+  &lt;img src="exemple/servidor.svg" alt="Servidor de l'aula virtual" width="60"&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>La imatge del logotip és en línia: per centrar-la amb marges, primer ha de ser de bloc.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>text-align</code> va al <code>figure</code>, no a la imatge.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .logo {
+    display: block;
+    margin: 0 auto;
+  }
+  figure {
+    text-align: center;
+  }
+  .marc {
+    display: grid;
+    place-items: center;
+    height: 180px;
+    background: #eef2ff;
+  }
+&lt;/style&gt;
+
+&lt;img class="logo" src="exemple/logo.svg" alt="Logotip de l'aula virtual"&gt;
+&lt;h1&gt;Benvinguda a l'aula virtual&lt;/h1&gt;
+&lt;figure&gt;
+  &lt;img src="exemple/portatil.svg" alt="Portàtil" width="160"&gt;
+  &lt;figcaption&gt;Entra amb el teu usuari de l'institut&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;div class="marc"&gt;
+  &lt;img src="exemple/servidor.svg" alt="Servidor de l'aula virtual" width="60"&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Cada imatge fa servir el mètode que li toca: el logotip, de bloc, es centra amb els marges; la del <code>figure</code>, en línia, es centra amb el seu peu gràcies a <code>text-align</code>; i la del marc queda al mig en les dues direccions amb Grid.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>1. Una <code>&lt;img&gt;</code> amb <code>margin: 0 auto</code> no es centra. Què falta?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>display: block</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>text-align: center</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>position: relative</code></label>
+          <p class="explicacio">Les imatges són en línia per defecte.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. On es posa <code>text-align: center</code> per centrar una imatge en línia?</legend>
+          <label><input type="radio" name="q2" value="a"> A la imatge</label>
+          <label><input type="radio" name="q2" value="b"> Al contenidor</label>
+          <label><input type="radio" name="q2" value="c"> Al <code>body</code> sempre</label>
+          <p class="explicacio">Centra el contingut en línia del contenidor.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Quina regla centra una imatge en les dues direccions dins d'una caixa de 200px?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>display: grid; place-items: center</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>vertical-align: middle</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>margin: auto</code> sense res més</label>
+          <p class="explicacio">O Flexbox amb <code>justify-content</code> i <code>align-items</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/How_to/Layout_cookbook/Center_an_element">Centrar un element (MDN)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

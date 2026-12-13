@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glossari · CodiClar</title>
+  <meta name="description" content="Definicions breus dels termes tècnics de desenvolupament web que apareixen als cursos de CodiClar.">
+  <link rel="stylesheet" href="assets/css/estil.css">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script src="assets/js/temari.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body data-arrel="" data-pagina="glossari">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <main id="contingut" class="contenidor glossari">
+    <h1>Glossari</h1>
+    <p>Els termes tècnics dels cursos, explicats en poques paraules. Aquest glossari creix a mesura que es publiquen lliçons noves.</p>
+
+    <!-- Per afegir un terme: copia un parell <dt>/<dd> i mantén l'ordre alfabètic. -->
+    <dl>
+      <dt id="atribut">Atribut</dt>
+      <dd>Informació extra d'un element que no forma part del seu contingut. S'escriu dins l'etiqueta d'obertura: <code>nom="valor"</code>. Exemple: <code>&lt;a href="https://example.com"&gt;</code>.</dd>
+
+      <dt id="client">Client</dt>
+      <dd>El dispositiu i el programa (normalment un navegador) que demana una pàgina web a un servidor.</dd>
+
+      <dt id="codi-font">Codi font</dt>
+      <dd>El text original d'un programa o d'una pàgina. En la majoria de navegadors d'escriptori pots veure el codi HTML d'una pàgina amb <kbd>Ctrl</kbd> + <kbd>U</kbd>.</dd>
+
+      <dt id="css">CSS</dt>
+      <dd>Cascading Style Sheets. El llenguatge que defineix la presentació d'una pàgina: colors, tipografia, espais i distribució.</dd>
+
+      <dt id="element">Element</dt>
+      <dd>La peça bàsica d'un document HTML. Normalment està format per una etiqueta d'obertura, un contingut i una etiqueta de tancament.</dd>
+
+      <dt id="element-buit">Element buit (void)</dt>
+      <dd>Element que no pot tenir contingut i, per tant, només té etiqueta d'obertura. Exemples: <code>&lt;br&gt;</code> i <code>&lt;img&gt;</code>.</dd>
+
+      <dt id="etiqueta">Etiqueta</dt>
+      <dd>El nom de l'element entre els signes <code>&lt;</code> i <code>&gt;</code>. L'etiqueta de tancament porta una barra: <code>&lt;/p&gt;</code>.</dd>
+
+      <dt id="hipertext">Hipertext</dt>
+      <dd>Text que conté enllaços cap a altres pàgines o cap a altres parts de la mateixa pàgina.</dd>
+
+      <dt id="html">HTML</dt>
+      <dd>HyperText Markup Language. El llenguatge de marcatge que defineix l'estructura i el significat del contingut d'una web.</dd>
+
+      <dt id="http">HTTP</dt>
+      <dd>HyperText Transfer Protocol. El protocol amb què el navegador demana recursos a un servidor i el servidor li respon.</dd>
+
+      <dt id="javascript">JavaScript</dt>
+      <dd>El llenguatge de programació que afegeix comportament a una pàgina web: respondre a accions de l'usuari, modificar el contingut o comunicar-se amb servidors.</dd>
+
+      <dt id="llenguatge-de-marcatge">Llenguatge de marcatge</dt>
+      <dd>Llenguatge que serveix per marcar (anotar) un contingut per indicar-ne l'estructura i el significat. HTML n'és un. No té variables, condicions ni bucles com un llenguatge de programació.</dd>
+
+      <dt id="navegador">Navegador</dt>
+      <dd>Programa que demana pàgines web, interpreta l'HTML, el CSS i el JavaScript, i mostra el resultat. Exemples: Firefox, Chrome, Edge i Safari.</dd>
+
+      <dt id="niuament">Niuament</dt>
+      <dd>Posar un element dins d'un altre. Les etiquetes s'han de tancar en ordre invers a com s'han obert.</dd>
+
+      <dt id="servidor">Servidor</dt>
+      <dd>Ordinador que emmagatzema pàgines, fitxers o aplicacions web i els envia als clients que els demanen.</dd>
+    </dl>
+  </main>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canvas · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="L&#x27;element canvas per dibuixar amb JavaScript: el context 2D, les coordenades, rectangles, línies, cercles, text, degradats i imatges, i com fer-lo accessible.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-09-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Canvas</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què és <code>&lt;canvas&gt;</code> i quan fer-lo servir.</li>
+          <li>Com funcionen el context 2D i el sistema de coordenades.</li>
+          <li>Com dibuixar rectangles, línies, cercles, text, degradats i imatges.</li>
+          <li>Com donar una alternativa accessible al que es dibuixa.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">Què és canvas</h2>
+      <p><code>&lt;canvas&gt;</code> és una <strong>superfície de dibuix</strong>. L'HTML només posa la «tela» a la pàgina; el dibuix es fa amb <strong>JavaScript</strong>, píxel a píxel. Es fa servir per a gràfics de dades, jocs, editors d'imatge i animacions.</p>
+      <pre><code>&lt;canvas id="dibuix" width="300" height="150"&gt;
+  Gràfic de barres amb les notes de la classe.
+&lt;/canvas&gt;</code></pre>
+      <ul>
+  <li><code>width</code> i <code>height</code>: la mida en píxels de la superfície. Si no les poses, fa 300 × 150.</li>
+  <li>El contingut de dins només es mostra si el navegador no pot fer servir el canvas.</li>
+</ul>
+      <div class="caixa caixa-avis">
+  <p class="caixa-titol">La mida, amb els atributs</p>
+  <p>Si canvies la mida del canvas només amb CSS, el dibuix (que té els píxels dels atributs) s'estira i es veu borrós o deformat. Posa la mida amb <code>width</code> i <code>height</code>.</p>
+</div>
+      <h2 id="context">El context i les coordenades</h2>
+      <p>Per dibuixar, primer demanes al canvas un <strong>context</strong>: l'objecte que té totes les eines de dibuix.</p>
+      <pre><code>const canvas = document.getElementById("dibuix");
+const ctx = canvas.getContext("2d");</code></pre>
+      <p>El punt (0, 0) és la cantonada <strong>de dalt a l'esquerra</strong>. La <code>x</code> creix cap a la dreta i la <code>y</code> creix <strong>cap avall</strong> (al revés que a les mates).</p>
+      <h2 id="rectangles">Rectangles</h2>
+      <pre><code>ctx.fillStyle = "#1d4ed8";        // color de l'emplenat
+ctx.fillRect(20, 20, 100, 50);    // x, y, amplada, alçada
+
+ctx.strokeStyle = "#b91c1c";      // color de la vora
+ctx.lineWidth = 4;
+ctx.strokeRect(140, 20, 100, 50); // només la vora
+
+ctx.clearRect(0, 0, canvas.width, canvas.height); // esborra-ho tot</code></pre>
+      <h2 id="camins">Línies i cercles: camins</h2>
+      <p>Les altres formes es fan amb <strong>camins</strong> (<i lang="en">paths</i>): comences un camí, hi afegeixes trossos i al final el pintes.</p>
+      <pre><code>// Una línia
+ctx.beginPath();
+ctx.moveTo(20, 120);      // on comença
+ctx.lineTo(280, 120);     // fins on va
+ctx.stroke();             // pinta la línia
+
+// Un cercle
+ctx.beginPath();
+ctx.arc(150, 75, 30, 0, 2 * Math.PI);  // centre x, centre y, radi, angle inicial, angle final
+ctx.fillStyle = "#f59e0b";
+ctx.fill();               // l'omple</code></pre>
+      <p>Els angles de <code>arc()</code> van en <strong>radians</strong>: una volta sencera és <code>2 * Math.PI</code>.</p>
+      <h2 id="text">Text</h2>
+      <pre><code>ctx.font = "20px sans-serif";
+ctx.fillStyle = "#111";
+ctx.fillText("Hola, canvas!", 20, 40);   // text, x, y (la línia de base)
+ctx.strokeText("Només la vora", 20, 80);</code></pre>
+      <h2 id="degradats">Degradats</h2>
+      <pre><code>const degradat = ctx.createLinearGradient(0, 0, 300, 0); // de (0,0) a (300,0)
+degradat.addColorStop(0, "#1d4ed8");
+degradat.addColorStop(1, "#22c55e");
+ctx.fillStyle = degradat;
+ctx.fillRect(0, 0, 300, 150);</code></pre>
+      <p>També hi ha <code>createRadialGradient()</code> per a degradats circulars.</p>
+      <h2 id="imatges">Imatges</h2>
+      <p><code>drawImage()</code> dibuixa una imatge que ja s'ha carregat:</p>
+      <pre><code>const img = new Image();
+img.src = "logo.png";
+img.addEventListener("load", () =&gt; {
+  ctx.drawImage(img, 10, 10, 64, 64);   // imatge, x, y, amplada, alçada
+});</code></pre>
+      <p>Cal esperar l'esdeveniment <code>load</code>: si dibuixes abans que la imatge hagi arribat, no surt res.</p>
+      <h2 id="accessibilitat">Accessibilitat</h2>
+      <p>Per a un lector de pantalla, un canvas és <strong>una imatge sense text</strong>: no sap què hi ha dibuixat. Sempre:</p>
+      <ul>
+  <li>Posa dins del canvas un text que expliqui el contingut, o un <code>aria-label</code> i <code>role="img"</code> si és un dibuix simple.</li>
+  <li>Si són dades (un gràfic), ofereix-les també en una taula o en text.</li>
+</ul>
+      <h2 id="canvas-svg">Canvas o SVG?</h2>
+      <ul>
+  <li><strong>Canvas:</strong> mapa de bits. Molt ràpid per a milers d'elements i animacions (jocs). En ampliar-lo es pixela, i el que s'hi dibuixa no són elements: no s'hi pot fer clic per separat ni donar-hi estil amb CSS.</li>
+  <li><strong>SVG:</strong> vectorial (lliçó següent). Es veu perfecte a qualsevol mida, i cada forma és un element de l'HTML, amb CSS i esdeveniments.</li>
+</ul>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia colors, posicions i mides. Prova de fer el canvas més gran només amb CSS (<code>width: 600px</code>) i mira com s'estira el dibuix.</p>
+      <div class="editor" data-titol="Prova-ho: dibuixar al canvas">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  canvas { border: 1px solid #ccc; }
+&lt;/style&gt;
+
+&lt;canvas id="dibuix" width="300" height="160"&gt;
+  Un dibuix amb un rectangle blau, una línia, un sol groc i el text «Hola, canvas!».
+&lt;/canvas&gt;
+
+&lt;script&gt;
+  const canvas = document.getElementById("dibuix");
+  const ctx = canvas.getContext("2d");
+
+  // Cel amb degradat
+  const cel = ctx.createLinearGradient(0, 0, 0, 160);
+  cel.addColorStop(0, "#bfdbfe");
+  cel.addColorStop(1, "#ffffff");
+  ctx.fillStyle = cel;
+  ctx.fillRect(0, 0, 300, 160);
+
+  // Sol
+  ctx.beginPath();
+  ctx.arc(250, 40, 22, 0, 2 * Math.PI);
+  ctx.fillStyle = "#f59e0b";
+  ctx.fill();
+
+  // Terra
+  ctx.beginPath();
+  ctx.moveTo(0, 130);
+  ctx.lineTo(300, 130);
+  ctx.strokeStyle = "#15803d";
+  ctx.lineWidth = 4;
+  ctx.stroke();
+
+  // Casa
+  ctx.fillStyle = "#1d4ed8";
+  ctx.fillRect(40, 80, 70, 50);
+
+  // Text
+  ctx.font = "18px sans-serif";
+  ctx.fillStyle = "#111";
+  ctx.fillText("Hola, canvas!", 130, 110);
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Mida només amb CSS</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;canvas id="c" style="width: 600px; height: 300px"&gt;&lt;/canvas&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;canvas id="c" width="600" height="300"&gt;&lt;/canvas&gt;</code></pre>
+          <p>Amb CSS, la superfície continua sent de 300 × 150 i el dibuix s'estira.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Oblidar beginPath</h3>
+          <p>Si no comences un camí nou amb <code>beginPath()</code>, el <code>fill()</code> o el <code>stroke()</code> següent torna a pintar també totes les formes anteriors del mateix camí.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Dibuixar una imatge abans que es carregui</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>img.src = "logo.png";
+ctx.drawImage(img, 0, 0);</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>img.src = "logo.png";
+img.addEventListener("load", () =&gt; ctx.drawImage(img, 0, 0));</code></pre>
+          <p>Cal esperar que la imatge hagi arribat.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Canvas sense alternativa</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;canvas id="grafic" width="400" height="200"&gt;&lt;/canvas&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;canvas id="grafic" width="400" height="200"&gt;
+  Notes: DAW 7,2; DAM 6,8; ASIX 7,5.
+&lt;/canvas&gt;</code></pre>
+          <p>Sense text, el lector de pantalla no sap què hi ha.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>&lt;canvas width height&gt;</code> és una superfície de dibuix; es dibuixa amb JavaScript.</li>
+          <li><code>getContext("2d")</code> dona les eines. (0, 0) és a dalt a l'esquerra i la <code>y</code> creix cap avall.</li>
+          <li><code>fillRect</code>/<code>strokeRect</code>, camins (<code>beginPath</code>, <code>moveTo</code>, <code>lineTo</code>, <code>arc</code>, <code>fill</code>, <code>stroke</code>), <code>fillText</code>, degradats i <code>drawImage</code>.</li>
+          <li>La mida, amb els atributs; amb CSS s'estira.</li>
+          <li>Dona sempre una alternativa en text al contingut del canvas.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "canvas#grafic[width=\"300\"][height=\"200\"]", "noBuit": true, "missatge": "Un canvas id=\"grafic\" de 300 × 200 amb text alternatiu a dins"},
+          {"patro": "getContext(\"2d\")", "missatge": "El context amb getContext(\"2d\")"},
+          {"patro": "fillRect(", "missatge": "Barres dibuixades amb fillRect"},
+          {"patro": "fillText(", "missatge": "Els noms amb fillText"},
+          {"patro": "DAW", "missatge": "El cicle DAW"},
+          {"patro": "DAM", "missatge": "El cicle DAM"},
+          {"patro": "ASIX", "missatge": "El cicle ASIX"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">El gràfic de barres</h3>
+        <p><strong>Enunciat:</strong> dibuixa un gràfic de barres amb les notes mitjanes de tres cicles: DAW 7, DAM 6, ASIX 8.
+<ol>
+  <li>Un <code>&lt;canvas&gt;</code> amb l'<code>id</code> <code>grafic</code>, de 300 × 200 píxels (amb atributs), i un text alternatiu a dins amb les tres notes.</li>
+  <li>Amb JavaScript i el context <code>2d</code>, dibuixa una barra per cicle amb <code>fillRect</code>. L'alçada de cada barra ha de ser la nota × 20.</li>
+  <li>Escriu el nom de cada cicle sota la seva barra amb <code>fillText</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Notes mitjanes&lt;/h1&gt;
+
+</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Com que la <code>y</code> creix cap avall, una barra d'alçada <code>h</code> que toca a terra (y = 180) comença a <code>y = 180 - h</code>: <code>ctx.fillRect(x, 180 - h, 50, h)</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Pots guardar les dades en una llista i recórrer-la: <code>const notes = [["DAW", 7], ["DAM", 6], ["ASIX", 8]];</code> i <code>notes.forEach(([nom, nota], i) =&gt; { ... });</code></p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>El nom, a sota: <code>ctx.fillText(nom, x, 195)</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Notes mitjanes&lt;/h1&gt;
+
+&lt;canvas id="grafic" width="300" height="200"&gt;
+  Notes mitjanes: DAW 7, DAM 6, ASIX 8.
+&lt;/canvas&gt;
+
+&lt;script&gt;
+  const ctx = document.getElementById("grafic").getContext("2d");
+  const notes = [["DAW", 7], ["DAM", 6], ["ASIX", 8]];
+
+  ctx.font = "14px sans-serif";
+  notes.forEach(([nom, nota], i) =&gt; {
+    const x = 30 + i * 90;
+    const h = nota * 20;
+    ctx.fillStyle = "#1d4ed8";
+    ctx.fillRect(x, 180 - h, 50, h);
+    ctx.fillStyle = "#111";
+    ctx.fillText(nom, x, 195);
+  });
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> el context 2D dibuixa cada barra amb <code>fillRect</code>. Com que la <code>y</code> creix cap avall, cada barra comença a <code>180 - h</code> perquè totes toquin la mateixa línia de terra. Els noms van just a sota amb <code>fillText</code>, i el text de dins del canvas dona les mateixes dades a qui no pot veure el dibuix.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Amb què es dibuixa dins d'un <code>&lt;canvas&gt;</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Amb CSS</label>
+          <label><input type="radio" name="q1" value="b"> Amb JavaScript</label>
+          <label><input type="radio" name="q1" value="c"> Amb elements HTML a dins</label>
+          <p class="explicacio">L'HTML només posa la superfície.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. On és el punt (0, 0) d'un canvas?</legend>
+          <label><input type="radio" name="q2" value="a"> Al centre</label>
+          <label><input type="radio" name="q2" value="b"> A baix a l'esquerra</label>
+          <label><input type="radio" name="q2" value="c"> A dalt a l'esquerra</label>
+          <p class="explicacio">I la <code>y</code> creix cap avall.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què passa si fas un canvas més gran només amb CSS?</legend>
+          <label><input type="radio" name="q3" value="a"> Res, es veu igual de bé</label>
+          <label><input type="radio" name="q3" value="b"> El dibuix s'estira i es pot veure borrós</label>
+          <label><input type="radio" name="q3" value="c"> No es dibuixa res</label>
+          <p class="explicacio">La mida de la superfície la diuen <code>width</code> i <code>height</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Per a què serveix el text que posem dins de <code>&lt;canvas&gt;</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Per mostrar-lo a sobre del dibuix</label>
+          <label><input type="radio" name="q4" value="b"> Com a alternativa quan el canvas no es pot fer servir i per a lectors de pantalla</label>
+          <label><input type="radio" name="q4" value="c"> Per donar estil al canvas</label>
+          <p class="explicacio">El dibuix en si no té text accessible.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial">Tutorial de canvas</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/canvas">L'element canvas</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

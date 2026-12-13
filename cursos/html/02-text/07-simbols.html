@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Símbols · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Com escriure símbols matemàtics, lletres gregues, monedes, fletxes i altres símbols a HTML, amb taules de referència.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-02-07">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Símbols</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="15"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com escriure símbols que no tens al teclat: matemàtics, lletres gregues, monedes, fletxes...</li>
+          <li>Quan convé escriure el símbol directament i quan amb una entitat.</li>
+          <li>Com trobar el codi de qualsevol símbol.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="dues-maneres">Dues maneres d'escriure un símbol</h2>
+      <p>A la lliçó anterior has vist que qualsevol caràcter es pot escriure amb una entitat. Els símbols funcionen igual. Per escriure <strong>©</strong> tens tres opcions:</p>
+<pre><code>&lt;p&gt;&amp;copy; 2026 Institut Exemple&lt;/p&gt;   &lt;!-- amb nom --&gt;
+&lt;p&gt;&amp;#169; 2026 Institut Exemple&lt;/p&gt;   &lt;!-- amb número decimal --&gt;
+&lt;p&gt;© 2026 Institut Exemple&lt;/p&gt;        &lt;!-- directament (document UTF-8) --&gt;</code></pre>
+      <p>Les tres es veuen igual. Si el document és UTF-8, escriure el símbol directament és vàlid i sovint el més llegible. Les entitats són útils quan no saps com teclejar el símbol, o quan vols que el codi deixi clar quin caràcter és (per exemple, per distingir <code>&amp;mdash;</code> d'un guió normal).</p>
+
+      <h2 id="nom-o-numero">Amb nom o amb número?</h2>
+      <p>No tots els símbols tenen nom, però <strong>tots</strong> tenen número, perquè el número és el seu punt de codi Unicode. Per exemple, el símbol de l'euro té nom (<code>&amp;euro;</code>), però per a molts altres símbols només pots fer servir el número. Les taules de sota tenen totes tres formes.</p>
+      <p>Si busques un símbol que no és aquí, la referència completa d'entitats amb nom és a l'especificació HTML (enllaç al final de la lliçó). Per als que no tenen nom, cerca'n el punt de codi Unicode (s'escriu amb el format U+2605) i fes-lo servir en hexadecimal: l'estrella ★, U+2605, és <code>&amp;#x2605;</code>.</p>
+
+      <h2 id="mates">Símbols matemàtics</h2>
+      <div class="taula-contenidor">
+        <table class="taula taula-simbols">
+          <thead>
+            <tr><th scope="col">Símbol</th><th scope="col">Nom</th><th scope="col">Decimal</th><th scope="col">Hexadecimal</th><th scope="col">Descripció</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="simbol">&#215;</td><td><code>&amp;times;</code></td><td><code>&amp;#215;</code></td><td><code>&amp;#xD7;</code></td><td>Multiplicació</td></tr>
+            <tr><td class="simbol">&#247;</td><td><code>&amp;divide;</code></td><td><code>&amp;#247;</code></td><td><code>&amp;#xF7;</code></td><td>Divisió</td></tr>
+            <tr><td class="simbol">&#177;</td><td><code>&amp;plusmn;</code></td><td><code>&amp;#177;</code></td><td><code>&amp;#xB1;</code></td><td>Més o menys</td></tr>
+            <tr><td class="simbol">&#8800;</td><td><code>&amp;ne;</code></td><td><code>&amp;#8800;</code></td><td><code>&amp;#x2260;</code></td><td>Diferent de</td></tr>
+            <tr><td class="simbol">&#8804;</td><td><code>&amp;le;</code></td><td><code>&amp;#8804;</code></td><td><code>&amp;#x2264;</code></td><td>Menor o igual</td></tr>
+            <tr><td class="simbol">&#8805;</td><td><code>&amp;ge;</code></td><td><code>&amp;#8805;</code></td><td><code>&amp;#x2265;</code></td><td>Major o igual</td></tr>
+            <tr><td class="simbol">&#8776;</td><td><code>&amp;asymp;</code></td><td><code>&amp;#8776;</code></td><td><code>&amp;#x2248;</code></td><td>Aproximadament igual</td></tr>
+            <tr><td class="simbol">&#8734;</td><td><code>&amp;infin;</code></td><td><code>&amp;#8734;</code></td><td><code>&amp;#x221E;</code></td><td>Infinit</td></tr>
+            <tr><td class="simbol">&#8730;</td><td><code>&amp;radic;</code></td><td><code>&amp;#8730;</code></td><td><code>&amp;#x221A;</code></td><td>Arrel quadrada</td></tr>
+            <tr><td class="simbol">&#8721;</td><td><code>&amp;sum;</code></td><td><code>&amp;#8721;</code></td><td><code>&amp;#x2211;</code></td><td>Sumatori</td></tr>
+            <tr><td class="simbol">&#8719;</td><td><code>&amp;prod;</code></td><td><code>&amp;#8719;</code></td><td><code>&amp;#x220F;</code></td><td>Productori</td></tr>
+            <tr><td class="simbol">&#8706;</td><td><code>&amp;part;</code></td><td><code>&amp;#8706;</code></td><td><code>&amp;#x2202;</code></td><td>Derivada parcial</td></tr>
+            <tr><td class="simbol">&#8704;</td><td><code>&amp;forall;</code></td><td><code>&amp;#8704;</code></td><td><code>&amp;#x2200;</code></td><td>Per a tot</td></tr>
+            <tr><td class="simbol">&#8707;</td><td><code>&amp;exist;</code></td><td><code>&amp;#8707;</code></td><td><code>&amp;#x2203;</code></td><td>Existeix</td></tr>
+            <tr><td class="simbol">&#8709;</td><td><code>&amp;empty;</code></td><td><code>&amp;#8709;</code></td><td><code>&amp;#x2205;</code></td><td>Conjunt buit</td></tr>
+            <tr><td class="simbol">&#8712;</td><td><code>&amp;isin;</code></td><td><code>&amp;#8712;</code></td><td><code>&amp;#x2208;</code></td><td>Pertany a</td></tr>
+            <tr><td class="simbol">&#8713;</td><td><code>&amp;notin;</code></td><td><code>&amp;#8713;</code></td><td><code>&amp;#x2209;</code></td><td>No pertany a</td></tr>
+            <tr><td class="simbol">&#8711;</td><td><code>&amp;nabla;</code></td><td><code>&amp;#8711;</code></td><td><code>&amp;#x2207;</code></td><td>Nabla</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Compte: <code>&amp;times;</code> (×) és el signe de multiplicar, no la lletra «x». Un lector de pantalla els llegeix diferent.</p>
+
+      <h2 id="grec">Lletres gregues</h2>
+      <p>Totes les lletres gregues tenen nom. El nom en minúscula dona la lletra minúscula, i amb la primera lletra en majúscula, la majúscula: <code>&amp;sigma;</code> és σ i <code>&amp;Sigma;</code> és Σ. Algunes de les més usades:</p>
+      <div class="taula-contenidor">
+        <table class="taula taula-simbols">
+          <thead>
+            <tr><th scope="col">Símbol</th><th scope="col">Nom</th><th scope="col">Decimal</th><th scope="col">Hexadecimal</th><th scope="col">Descripció</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="simbol">&#945;</td><td><code>&amp;alpha;</code></td><td><code>&amp;#945;</code></td><td><code>&amp;#x3B1;</code></td><td>Alfa minúscula</td></tr>
+            <tr><td class="simbol">&#946;</td><td><code>&amp;beta;</code></td><td><code>&amp;#946;</code></td><td><code>&amp;#x3B2;</code></td><td>Beta minúscula</td></tr>
+            <tr><td class="simbol">&#947;</td><td><code>&amp;gamma;</code></td><td><code>&amp;#947;</code></td><td><code>&amp;#x3B3;</code></td><td>Gamma minúscula</td></tr>
+            <tr><td class="simbol">&#916;</td><td><code>&amp;Delta;</code></td><td><code>&amp;#916;</code></td><td><code>&amp;#x394;</code></td><td>Delta majúscula</td></tr>
+            <tr><td class="simbol">&#955;</td><td><code>&amp;lambda;</code></td><td><code>&amp;#955;</code></td><td><code>&amp;#x3BB;</code></td><td>Lambda minúscula</td></tr>
+            <tr><td class="simbol">&#956;</td><td><code>&amp;mu;</code></td><td><code>&amp;#956;</code></td><td><code>&amp;#x3BC;</code></td><td>Mu minúscula</td></tr>
+            <tr><td class="simbol">&#960;</td><td><code>&amp;pi;</code></td><td><code>&amp;#960;</code></td><td><code>&amp;#x3C0;</code></td><td>Pi minúscula</td></tr>
+            <tr><td class="simbol">&#931;</td><td><code>&amp;Sigma;</code></td><td><code>&amp;#931;</code></td><td><code>&amp;#x3A3;</code></td><td>Sigma majúscula</td></tr>
+            <tr><td class="simbol">&#937;</td><td><code>&amp;Omega;</code></td><td><code>&amp;#937;</code></td><td><code>&amp;#x3A9;</code></td><td>Omega majúscula</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="altres">Monedes, fletxes, tipografia i altres</h2>
+      <div class="taula-contenidor">
+        <table class="taula taula-simbols">
+          <thead>
+            <tr><th scope="col">Símbol</th><th scope="col">Nom</th><th scope="col">Decimal</th><th scope="col">Hexadecimal</th><th scope="col">Descripció</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="simbol">&#169;</td><td><code>&amp;copy;</code></td><td><code>&amp;#169;</code></td><td><code>&amp;#xA9;</code></td><td>Copyright</td></tr>
+            <tr><td class="simbol">&#174;</td><td><code>&amp;reg;</code></td><td><code>&amp;#174;</code></td><td><code>&amp;#xAE;</code></td><td>Marca registrada</td></tr>
+            <tr><td class="simbol">&#8482;</td><td><code>&amp;trade;</code></td><td><code>&amp;#8482;</code></td><td><code>&amp;#x2122;</code></td><td>Marca comercial</td></tr>
+            <tr><td class="simbol">&#8364;</td><td><code>&amp;euro;</code></td><td><code>&amp;#8364;</code></td><td><code>&amp;#x20AC;</code></td><td>Euro</td></tr>
+            <tr><td class="simbol">&#163;</td><td><code>&amp;pound;</code></td><td><code>&amp;#163;</code></td><td><code>&amp;#xA3;</code></td><td>Lliura</td></tr>
+            <tr><td class="simbol">&#165;</td><td><code>&amp;yen;</code></td><td><code>&amp;#165;</code></td><td><code>&amp;#xA5;</code></td><td>Ien</td></tr>
+            <tr><td class="simbol">&#162;</td><td><code>&amp;cent;</code></td><td><code>&amp;#162;</code></td><td><code>&amp;#xA2;</code></td><td>Cèntim</td></tr>
+            <tr><td class="simbol">&#176;</td><td><code>&amp;deg;</code></td><td><code>&amp;#176;</code></td><td><code>&amp;#xB0;</code></td><td>Grau</td></tr>
+            <tr><td class="simbol">&#8592;</td><td><code>&amp;larr;</code></td><td><code>&amp;#8592;</code></td><td><code>&amp;#x2190;</code></td><td>Fletxa esquerra</td></tr>
+            <tr><td class="simbol">&#8593;</td><td><code>&amp;uarr;</code></td><td><code>&amp;#8593;</code></td><td><code>&amp;#x2191;</code></td><td>Fletxa amunt</td></tr>
+            <tr><td class="simbol">&#8594;</td><td><code>&amp;rarr;</code></td><td><code>&amp;#8594;</code></td><td><code>&amp;#x2192;</code></td><td>Fletxa dreta</td></tr>
+            <tr><td class="simbol">&#8595;</td><td><code>&amp;darr;</code></td><td><code>&amp;#8595;</code></td><td><code>&amp;#x2193;</code></td><td>Fletxa avall</td></tr>
+            <tr><td class="simbol">&#8596;</td><td><code>&amp;harr;</code></td><td><code>&amp;#8596;</code></td><td><code>&amp;#x2194;</code></td><td>Fletxa doble</td></tr>
+            <tr><td class="simbol">&#171;</td><td><code>&amp;laquo;</code></td><td><code>&amp;#171;</code></td><td><code>&amp;#xAB;</code></td><td>Cometa baixa d’obertura</td></tr>
+            <tr><td class="simbol">&#187;</td><td><code>&amp;raquo;</code></td><td><code>&amp;#187;</code></td><td><code>&amp;#xBB;</code></td><td>Cometa baixa de tancament</td></tr>
+            <tr><td class="simbol">&#183;</td><td><code>&amp;middot;</code></td><td><code>&amp;#183;</code></td><td><code>&amp;#xB7;</code></td><td>Punt volat</td></tr>
+            <tr><td class="simbol">&#8212;</td><td><code>&amp;mdash;</code></td><td><code>&amp;#8212;</code></td><td><code>&amp;#x2014;</code></td><td>Guió llarg</td></tr>
+            <tr><td class="simbol">&#8230;</td><td><code>&amp;hellip;</code></td><td><code>&amp;#8230;</code></td><td><code>&amp;#x2026;</code></td><td>Punts suspensius</td></tr>
+            <tr><td class="simbol">&#9824;</td><td><code>&amp;spades;</code></td><td><code>&amp;#9824;</code></td><td><code>&amp;#x2660;</code></td><td>Piques</td></tr>
+            <tr><td class="simbol">&#9827;</td><td><code>&amp;clubs;</code></td><td><code>&amp;#9827;</code></td><td><code>&amp;#x2663;</code></td><td>Trèvols</td></tr>
+            <tr><td class="simbol">&#9829;</td><td><code>&amp;hearts;</code></td><td><code>&amp;#9829;</code></td><td><code>&amp;#x2665;</code></td><td>Cors</td></tr>
+            <tr><td class="simbol">&#9830;</td><td><code>&amp;diams;</code></td><td><code>&amp;#9830;</code></td><td><code>&amp;#x2666;</code></td><td>Diamants</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="caixa caixa-nota">
+        <p class="caixa-titol">Símbols i accessibilitat</p>
+        <p>Un lector de pantalla llegeix el nom del símbol (per exemple, «fletxa dreta»), que no sempre és el que vols dir. Si un símbol té un significat important, com una fletxa que vol dir «següent», acompanya'l de text: <code>Següent &amp;rarr;</code>.</p>
+      </div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia els noms de les entitats per altres de les taules i mira què surt.</p>
+      <div class="editor" data-titol="Prova-ho: símbols">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false"><p>3 &amp;times; 4 = 12 i 12 &amp;divide; 4 = 3</p>
+<p>Si x &amp;ge; 5, aprovat. Si x &amp;lt; 5, suspès.</p>
+<p>L'àrea del cercle és &amp;pi;r²</p>
+<p>Preu: 49,99 &amp;euro;</p>
+<p>Temperatura del CPD: 22 &amp;deg;C</p>
+<p>&amp;laquo;Inici&amp;raquo; &amp;rarr; &amp;laquo;Cursos&amp;raquo; &amp;rarr; &amp;laquo;HTML&amp;raquo;</p>
+<p>&amp;copy; 2026 Institut Exemple &amp;middot; Tots els drets reservats</p></textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Escriure malament el nom</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p&gt;&amp;Euro; &amp;copyright; &amp;arrow;&lt;/p&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p&gt;&amp;euro; &amp;copy; &amp;rarr;&lt;/p&gt;</code></pre>
+          <p>Si el nom no existeix, el navegador mostra el text tal qual. Consulta sempre la llista oficial.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Fer servir una «x» per multiplicar</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p&gt;Resolució: 1920 x 1080&lt;/p&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p&gt;Resolució: 1920 &amp;times; 1080&lt;/p&gt;</code></pre>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Símbols sense text en els controls importants</h3>
+          <p>Un botó que només té «&rarr;» no diu res a un lector de pantalla. Escriu també el text: «Següent &rarr;».</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Un símbol es pot escriure directament (amb UTF-8), amb el seu nom o amb el seu número.</li>
+          <li>Tots els caràcters tenen número (punt de codi Unicode); no tots tenen nom.</li>
+          <li>Els noms distingeixen majúscules: <code>&amp;sigma;</code> (σ) no és <code>&amp;Sigma;</code> (Σ).</li>
+          <li>Si un símbol porta un significat important, acompanya'l de text.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "h1", "noBuit": true, "missatge": "Un títol h1"},
+          {"patro": "&amp;times;", "missatge": "La resolució amb el signe de multiplicar (&amp;times;)"},
+          {"patro": "&amp;euro;", "missatge": "El preu amb el símbol de l’euro (&amp;euro;)"},
+          {"patro": "&amp;le;", "missatge": "La condició amb «menor o igual» (&amp;le;)"},
+          {"patro": "&amp;deg;", "missatge": "La temperatura amb el símbol de grau (&amp;deg;)"},
+          {"patro": "&amp;rarr;", "missatge": "El camí del menú amb fletxes (&amp;rarr;)"},
+          {"patro": "&amp;copy;", "missatge": "El peu amb el símbol de copyright (&amp;copy;)"},
+          {"patro": "&amp;#x", "missatge": "Almenys un símbol escrit en hexadecimal (&amp;#x...;)"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">La fitxa d'un monitor</h3>
+        <p><strong>Enunciat:</strong> fes la fitxa d'un monitor per a una botiga d'informàtica. Fes servir les entitats amb <strong>nom</strong> per als símbols de la llista, i <strong>una</strong> en hexadecimal (la que vulguis, per exemple l'estrella ★, U+2605).</p>
+        <ol>
+          <li>Un títol <code>&lt;h1&gt;</code> amb el model.</li>
+          <li>La resolució: 2560 × 1440.</li>
+          <li>El preu en euros.</li>
+          <li>Una condició de garantia: «temps de resposta ≤ 5 ms».</li>
+          <li>La temperatura màxima de funcionament en graus: 40 °C.</li>
+          <li>On es troba a la botiga: Inici → Monitors → 27 polzades.</li>
+          <li>Un peu amb © i el nom de la botiga.</li>
+        </ol>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Tots els noms que necessites són a les taules d'aquesta lliçó: <code>times</code>, <code>euro</code>, <code>le</code>, <code>deg</code>, <code>rarr</code> i <code>copy</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Per a l'hexadecimal, U+2605 s'escriu <code>&amp;#x2605;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Monitor Exemple 27Q&lt;/h1&gt;
+&lt;p&gt;Resolució: 2560 &amp;times; 1440&lt;/p&gt;
+&lt;p&gt;Preu: 249&amp;nbsp;&amp;euro;&lt;/p&gt;
+&lt;p&gt;Garantia: temps de resposta &amp;le; 5&amp;nbsp;ms&lt;/p&gt;
+&lt;p&gt;Temperatura màxima: 40&amp;nbsp;&amp;deg;C&lt;/p&gt;
+&lt;p&gt;Inici &amp;rarr; Monitors &amp;rarr; 27 polzades&lt;/p&gt;
+&lt;p&gt;Valoració: &amp;#x2605;&amp;#x2605;&amp;#x2605;&amp;#x2605; (4 de 5)&lt;/p&gt;
+&lt;p&gt;&lt;small&gt;&amp;copy; 2026 Botiga Exemple&lt;/small&gt;&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> cada símbol té la seva entitat amb nom; l'estrella, que no és a les taules, s'escriu amb el seu punt de codi en hexadecimal; i a més s'ha aprofitat <code>&amp;nbsp;</code> per no separar els números de les unitats. La valoració inclou «(4 de 5)» perquè no depengui només dels símbols.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>1. Quina afirmació és correcta?</legend>
+          <label><input type="radio" name="q1" value="a"> Tots els símbols tenen una entitat amb nom</label>
+          <label><input type="radio" name="q1" value="b"> Els símbols només es poden escriure amb entitats</label>
+          <label><input type="radio" name="q1" value="c"> Tots els caràcters es poden escriure amb el seu número, però no tots tenen nom</label>
+          <p class="explicacio">El número és el punt de codi Unicode, que tenen tots els caràcters.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Què mostra <code>&amp;Delta;</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Δ (delta majúscula)</label>
+          <label><input type="radio" name="q2" value="b"> δ (delta minúscula)</label>
+          <label><input type="radio" name="q2" value="c"> Un triangle d'avís</label>
+          <p class="explicacio">La majúscula inicial del nom dona la lletra majúscula.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Com escrius en hexadecimal el caràcter U+2192?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>&amp;2192;</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>&amp;#x2192;</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>&amp;#2192;</code></label>
+          <p class="explicacio">L'hexadecimal porta <code>#x</code>. <code>&amp;#2192;</code> seria el número 2192 en decimal, que és un altre caràcter.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>4. Un botó només té el símbol «&rarr;». Què li falta?</legend>
+          <label><input type="radio" name="q4" value="a"> Res: el símbol és prou clar</label>
+          <label><input type="radio" name="q4" value="b"> Escriure'l amb una entitat</label>
+          <label><input type="radio" name="q4" value="c"> Un text que expliqui l'acció, com «Següent»</label>
+          <p class="explicacio">Un lector de pantalla llegiria «fletxa dreta», que no diu què fa el botó.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Referències oficials (en anglès):</p>
+      <ul>
+        <li><a href="https://html.spec.whatwg.org/multipage/named-characters.html">Llista completa d'entitats amb nom (especificació HTML)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/Character_reference">Referència de caràcter (glossari de MDN)</a></li>
+        <li><a href="https://www.unicode.org/charts/">Taules de caràcters Unicode (Unicode Consortium)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

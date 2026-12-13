@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Format del text · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Elements de format del text en HTML: strong, em, b, i, u, mark, small, del, ins, s, sub i sup, i quan fer servir cadascun.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-02-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Format del text</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="20"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>La diferència entre <code>&lt;strong&gt;</code> i <code>&lt;b&gt;</code>, i entre <code>&lt;em&gt;</code> i <code>&lt;i&gt;</code>.</li>
+          <li>Com marcar text destacat, text secundari i canvis en un document.</li>
+          <li>Com escriure subíndexs i superíndexs.</li>
+          <li>Per què a HTML cada element de format té un <strong>significat</strong>, no només un aspecte.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="idea">La idea clau: significat, no aspecte</h2>
+      <p>Tots els elements d'aquesta lliçó canvien com es veu el text (negreta, cursiva, ratllat...), però això és només l'estil per defecte del navegador. El que importa és <strong>què vol dir</strong> cada element. Si només vols canviar l'aspecte d'un text, ho has de fer amb CSS.</p>
+      <p>Tots són elements <strong>en línia</strong>: van dins d'un paràgraf o d'un altre bloc de text, i no comencen una línia nova.</p>
+
+      <h2 id="strong-b">Importància: strong i b</h2>
+      <p><code>&lt;strong&gt;</code> indica que el text té una <strong>importància, gravetat o urgència</strong> especial. Per defecte es mostra en negreta.</p>
+<pre><code>&lt;p&gt;&lt;strong&gt;Atenció:&lt;/strong&gt; el termini d'entrega acaba divendres.&lt;/p&gt;</code></pre>
+      <p><code>&lt;b&gt;</code> serveix per <strong>cridar l'atenció</strong> sobre un text sense donar-li més importància: paraules clau d'un resum, noms de productes en una ressenya, etc. També es mostra en negreta. Fes-lo servir només quan cap altre element tingui un significat més adequat.</p>
+<pre><code>&lt;p&gt;Avui hem instal·lat &lt;b&gt;Apache&lt;/b&gt; i &lt;b&gt;MySQL&lt;/b&gt; al servidor.&lt;/p&gt;</code></pre>
+
+      <h2 id="em-i">Èmfasi: em i i</h2>
+      <p><code>&lt;em&gt;</code> marca l'<strong>èmfasi</strong>: la paraula que diries amb més força en veu alta. Canviar la paraula emfatitzada canvia el sentit de la frase. Per defecte es mostra en cursiva.</p>
+<pre><code>&lt;p&gt;&lt;em&gt;Jo&lt;/em&gt; no he esborrat la base de dades.&lt;/p&gt;   &lt;!-- ha estat una altra persona --&gt;
+&lt;p&gt;Jo no he esborrat &lt;em&gt;la base de dades&lt;/em&gt;.&lt;/p&gt;  &lt;!-- he esborrat una altra cosa --&gt;</code></pre>
+      <p><code>&lt;i&gt;</code> marca text que es diferencia de la resta per algun motiu, sense èmfasi: termes tècnics, paraules en un altre idioma, títols d'obres, pensaments, noms científics. També es mostra en cursiva. Per a paraules en un altre idioma, afegeix-hi l'atribut <code>lang</code>:</p>
+<pre><code>&lt;p&gt;Fem servir el &lt;i lang="en"&gt;framework&lt;/i&gt; de proves del projecte.&lt;/p&gt;</code></pre>
+
+      <h2 id="u">Anotacions: u</h2>
+      <p><code>&lt;u&gt;</code> marca text amb una anotació no textual, com ara una paraula mal escrita en un corrector ortogràfic. Per defecte es mostra subratllat. Fes-lo servir poc: els usuaris confonen fàcilment el text subratllat amb un enllaç. Si només vols subratllar, fes-ho amb CSS.</p>
+<pre><code>&lt;p&gt;Has escrit &lt;u&gt;tecat&lt;/u&gt; en lloc de «teclat».&lt;/p&gt;</code></pre>
+
+      <h2 id="mark-small">Text destacat i text secundari: mark i small</h2>
+      <p><code>&lt;mark&gt;</code> marca text <strong>ressaltat per la seva rellevància</strong> en un context concret. L'exemple típic són les paraules buscades en una pàgina de resultats. Per defecte es mostra amb fons groc. No el facis servir per pintar el codi de colors (<em>syntax highlighting</em>): per a això es fa servir <code>&lt;span&gt;</code> amb CSS.</p>
+<pre><code>&lt;p&gt;Resultats per a «servidor»: configuració del &lt;mark&gt;servidor&lt;/mark&gt; web.&lt;/p&gt;</code></pre>
+      <p><code>&lt;small&gt;</code> representa comentaris secundaris i la <strong>lletra petita</strong>: avisos legals, drets d'autor, condicions. Es mostra una mica més petit, però no l'usis només per reduir la mida del text.</p>
+<pre><code>&lt;p&gt;&lt;small&gt;© 2026 Institut Exemple. Tots els drets reservats.&lt;/small&gt;&lt;/p&gt;</code></pre>
+
+      <h2 id="del-ins-s">Canvis en el text: del, ins i s</h2>
+      <p><code>&lt;del&gt;</code> marca text que s'ha <strong>eliminat</strong> del document, i <code>&lt;ins&gt;</code> text que s'hi ha <strong>afegit</strong>. Per defecte el primer surt ratllat i el segon subratllat. Tots dos admeten dos atributs opcionals: <code>cite</code> (una URL que explica el canvi) i <code>datetime</code> (la data del canvi).</p>
+<pre><code>&lt;p&gt;L'examen serà el
+  &lt;del datetime="2026-11-10"&gt;dimarts&lt;/del&gt;
+  &lt;ins datetime="2026-11-10"&gt;dijous&lt;/ins&gt;.&lt;/p&gt;</code></pre>
+      <p><code>&lt;s&gt;</code> també surt ratllat, però vol dir una altra cosa: el text <strong>ja no és correcte o ja no és rellevant</strong>, com un preu antic. Si el que vols és registrar una edició del document, fes servir <code>&lt;del&gt;</code>.</p>
+<pre><code>&lt;p&gt;Preu: &lt;s&gt;30 €&lt;/s&gt; 20 €&lt;/p&gt;</code></pre>
+      <div class="caixa caixa-nota">
+        <p class="caixa-titol">Accessibilitat</p>
+        <p>La majoria de lectors de pantalla no anuncien per defecte que un text és dins de <code>&lt;mark&gt;</code>, <code>&lt;del&gt;</code>, <code>&lt;ins&gt;</code> o <code>&lt;s&gt;</code>. Si el canvi és important per entendre el contingut, explica'l també amb paraules.</p>
+      </div>
+
+      <h2 id="sub-sup">Subíndexs i superíndexs: sub i sup</h2>
+      <p><code>&lt;sub&gt;</code> escriu un <strong>subíndex</strong> (una mica més avall i més petit) i <code>&lt;sup&gt;</code> un <strong>superíndex</strong> (més amunt). Només s'han de fer servir quan la convenció tipogràfica ho demana, com en fórmules, exponents o crides a notes:</p>
+<pre><code>&lt;p&gt;La fórmula de l'aigua és H&lt;sub&gt;2&lt;/sub&gt;O.&lt;/p&gt;
+&lt;p&gt;Un kibibyte són 2&lt;sup&gt;10&lt;/sup&gt; bytes.&lt;/p&gt;</code></pre>
+
+      <h2 id="taula">Resum dels elements</h2>
+      <div class="taula-contenidor">
+        <table class="taula">
+          <thead>
+            <tr><th scope="col">Element</th><th scope="col">Significat</th><th scope="col">Aspecte per defecte</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>strong</code></td><td>Importància, gravetat o urgència</td><td>Negreta</td></tr>
+            <tr><td><code>b</code></td><td>Cridar l'atenció, sense més importància</td><td>Negreta</td></tr>
+            <tr><td><code>em</code></td><td>Èmfasi que canvia el sentit</td><td>Cursiva</td></tr>
+            <tr><td><code>i</code></td><td>Text diferenciat: termes, idiomes, títols</td><td>Cursiva</td></tr>
+            <tr><td><code>u</code></td><td>Anotació no textual (p. ex. errors d'ortografia)</td><td>Subratllat</td></tr>
+            <tr><td><code>mark</code></td><td>Ressaltat per rellevància</td><td>Fons groc</td></tr>
+            <tr><td><code>small</code></td><td>Lletra petita, comentaris secundaris</td><td>Text més petit</td></tr>
+            <tr><td><code>del</code> / <code>ins</code></td><td>Text eliminat / afegit al document</td><td>Ratllat / subratllat</td></tr>
+            <tr><td><code>s</code></td><td>Ja no és correcte o rellevant</td><td>Ratllat</td></tr>
+            <tr><td><code>sub</code> / <code>sup</code></td><td>Subíndex / superíndex</td><td>Més avall / més amunt</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Mira com es veu cada element i prova de canviar quina paraula va dins de <code>&lt;em&gt;</code>.</p>
+      <div class="editor" data-titol="Prova-ho: format del text">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false"><p><strong>Important:</strong> guarda el projecte abans de sortir.</p>
+<p>Avui hem configurat <b>Nginx</b>.</p>
+<p><em>Jo</em> no he esborrat la base de dades.</p>
+<p>És un <i lang="en">bug</i> conegut.</p>
+<p>Resultats per a «xarxa»: <mark>xarxa</mark> local.</p>
+<p>Preu: <s>30 €</s> 20 €</p>
+<p>Reunió el <del>dilluns</del> <ins>dimarts</ins>.</p>
+<p>H<sub>2</sub>O i 2<sup>8</sup> = 256</p>
+<p><small>© 2026 Institut Exemple</small></p></textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Triar l'element per com es veu</h3>
+          <p>Si una frase és un avís important, ha d'anar en <code>&lt;strong&gt;</code> encara que <code>&lt;b&gt;</code> es vegi igual. El navegador no veu cap diferència, però el significat sí que n'hi ha.</p>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p&gt;&lt;b&gt;No apaguis el servidor durant l'actualització.&lt;/b&gt;&lt;/p&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p&gt;&lt;strong&gt;No apaguis el servidor durant l'actualització.&lt;/strong&gt;&lt;/p&gt;</code></pre>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Fer servir sup o small només per fer el text petit</h3>
+          <p>Si només vols canviar la mida o la posició, fes-ho amb CSS. <code>&lt;sup&gt;</code> i <code>&lt;sub&gt;</code> són per a convencions tipogràfiques com fórmules i exponents.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Confondre del i s</h3>
+          <p><code>&lt;del&gt;</code> registra una edició del document. <code>&lt;s&gt;</code> indica que una informació ja no és vàlida, com un preu rebaixat.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Subratllar per destacar</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p&gt;Lliura-ho &lt;u&gt;abans de divendres&lt;/u&gt;.&lt;/p&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p&gt;Lliura-ho &lt;strong&gt;abans de divendres&lt;/strong&gt;.&lt;/p&gt;</code></pre>
+          <p>El text subratllat sembla un enllaç i confon l'usuari.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Tria cada element pel que <strong>significa</strong>; l'aspecte es canvia amb CSS.</li>
+          <li><code>&lt;strong&gt;</code> = important; <code>&lt;b&gt;</code> = cridar l'atenció sense més importància.</li>
+          <li><code>&lt;em&gt;</code> = èmfasi que canvia el sentit; <code>&lt;i&gt;</code> = text diferenciat (termes, idiomes, títols).</li>
+          <li><code>&lt;mark&gt;</code> ressalta per rellevància; <code>&lt;small&gt;</code> és la lletra petita.</li>
+          <li><code>&lt;del&gt;</code> i <code>&lt;ins&gt;</code> registren canvis; <code>&lt;s&gt;</code> marca informació que ja no és vàlida.</li>
+          <li><code>&lt;sub&gt;</code> i <code>&lt;sup&gt;</code> són per a fórmules, exponents i notes.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "strong", "noBuit": true, "missatge": "Un avís important amb strong"},
+          {"selector": "em", "noBuit": true, "missatge": "Una paraula amb èmfasi amb em"},
+          {"selector": "i[lang]", "noBuit": true, "missatge": "Una paraula en anglès amb i i l’atribut lang"},
+          {"selector": "del", "noBuit": true, "missatge": "La data antiga dins de del"},
+          {"selector": "ins", "noBuit": true, "missatge": "La data nova dins de ins"},
+          {"selector": "s", "noBuit": true, "missatge": "El preu antic dins de s"},
+          {"selector": "sup", "noBuit": true, "missatge": "Un exponent amb sup"},
+          {"selector": "small", "noBuit": true, "missatge": "La lletra petita dins de small"},
+          {"selector": "u", "minim": 0, "maxim": 0, "missatge": "Sense subratllar amb u (no hi ha cap error ortogràfic a marcar)"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">L'avís d'un curs de xarxes</h3>
+        <p><strong>Enunciat:</strong> escriu l'avís d'un curs de xarxes (inventat) fent servir l'element correcte en cada cas:</p>
+        <ol>
+          <li>Un avís important: «Cal portar el portàtil carregat».</li>
+          <li>Una frase on una paraula tingui èmfasi (la que diries més fort).</li>
+          <li>Una paraula en anglès, com <i lang="en">switch</i> o <i lang="en">router</i>, marcada amb <code>&lt;i&gt;</code> i l'atribut <code>lang="en"</code>.</li>
+          <li>La data del curs ha canviat: marca la data antiga com a eliminada i la nova com a afegida.</li>
+          <li>El preu ha baixat: mostra el preu antic com a informació que ja no és vàlida, i després el preu nou.</li>
+          <li>Una frase que digui que una adreça IPv4 té 2<sup>32</sup> combinacions possibles, amb l'exponent ben escrit.</li>
+          <li>Una línia final de lletra petita amb les condicions d'inscripció.</li>
+        </ol>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Per al canvi de data, posa els dos elements seguits: <code>&lt;del&gt;data antiga&lt;/del&gt; &lt;ins&gt;data nova&lt;/ins&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Per al preu, el que ja no és vàlid va en <code>&lt;s&gt;</code>, no en <code>&lt;del&gt;</code>: no estàs editant el document, sinó informant que el preu ha canviat.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Curs de xarxes locals&lt;/h1&gt;
+&lt;p&gt;&lt;strong&gt;Cal portar el portàtil carregat.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Aquest curs és &lt;em&gt;pràctic&lt;/em&gt;: configurarem equips de veritat.&lt;/p&gt;
+&lt;p&gt;Aprendrem a configurar un &lt;i lang="en"&gt;switch&lt;/i&gt; gestionable.&lt;/p&gt;
+&lt;p&gt;Data: &lt;del&gt;12 de gener&lt;/del&gt; &lt;ins&gt;19 de gener&lt;/ins&gt;&lt;/p&gt;
+&lt;p&gt;Preu: &lt;s&gt;40 €&lt;/s&gt; 25 €&lt;/p&gt;
+&lt;p&gt;Una adreça IPv4 té 2&lt;sup&gt;32&lt;/sup&gt; combinacions possibles.&lt;/p&gt;
+&lt;p&gt;&lt;small&gt;Places limitades. La inscripció no es retorna.&lt;/small&gt;&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> cada element s'ha triat pel seu significat. L'avís és important (<code>strong</code>), «pràctic» porta l'èmfasi (<code>em</code>), «switch» és una paraula en anglès (<code>i</code> amb <code>lang</code>), la data és una edició del document (<code>del</code>/<code>ins</code>), el preu antic ja no és vàlid (<code>s</code>), l'exponent és una convenció matemàtica (<code>sup</code>) i les condicions són lletra petita (<code>small</code>).</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quina diferència hi ha entre <code>&lt;strong&gt;</code> i <code>&lt;b&gt;</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Cap: tots dos fan negreta</label>
+          <label><input type="radio" name="q1" value="b"> <code>&lt;strong&gt;</code> indica importància; <code>&lt;b&gt;</code> només crida l'atenció</label>
+          <label><input type="radio" name="q1" value="c"> <code>&lt;b&gt;</code> està prohibit a HTML5</label>
+          <p class="explicacio">Es veuen igual, però tenen significats diferents. <code>&lt;b&gt;</code> és vàlid, però només quan cap altre element encaixa millor.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Quin element fas servir per a una paraula en un altre idioma dins d'un text?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>&lt;em&gt;</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>&lt;mark&gt;</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>&lt;i&gt;</code> amb l'atribut <code>lang</code></label>
+          <p class="explicacio"><code>&lt;i&gt;</code> marca text diferenciat sense èmfasi, i <code>lang</code> indica l'idioma.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Una botiga rebaixa un producte de 30 € a 20 €. Com marques el preu antic?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>&lt;s&gt;30 €&lt;/s&gt;</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>&lt;del&gt;30 €&lt;/del&gt;</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>&lt;u&gt;30 €&lt;/u&gt;</code></label>
+          <p class="explicacio">El preu antic ja no és vàlid: és el cas de <code>&lt;s&gt;</code>. <code>&lt;del&gt;</code> és per registrar edicions del document.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Per a què <strong>no</strong> s'ha de fer servir <code>&lt;mark&gt;</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Per ressaltar les paraules buscades en uns resultats</label>
+          <label><input type="radio" name="q4" value="b"> Per pintar de colors el codi font (<i lang="en">syntax highlighting</i>)</label>
+          <label><input type="radio" name="q4" value="c"> Per destacar la part rellevant d'una cita</label>
+          <p class="explicacio">Per acolorir codi es fa servir <code>&lt;span&gt;</code> amb CSS.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>5. Com escrius correctament «CO<sub>2</sub>»?</legend>
+          <label><input type="radio" name="q5" value="a"> <code>CO&lt;sup&gt;2&lt;/sup&gt;</code></label>
+          <label><input type="radio" name="q5" value="b"> <code>CO&lt;small&gt;2&lt;/small&gt;</code></label>
+          <label><input type="radio" name="q5" value="c"> <code>CO&lt;sub&gt;2&lt;/sub&gt;</code></label>
+          <p class="explicacio">En les fórmules químiques el nombre va com a subíndex.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/strong">L'element strong</a> i <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/b">l'element b</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/em">L'element em</a> i <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/i">l'element i</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/u">L'element u</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/mark">L'element mark</a> i <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/small">l'element small</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/del">L'element del</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ins">l'element ins</a> i <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/s">l'element s</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/sub">L'element sub</a> i <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/sup">l'element sup</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

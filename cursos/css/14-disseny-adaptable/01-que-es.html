@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Què és el disseny adaptable · Curs de CSS · CodiClar</title>
+  <meta name="description" content="El disseny web adaptable (responsive) fa que una mateixa pàgina funcioni en un mòbil, una tauleta i un ordinador: les tres peces (disposició fluida, imatges flexibles i media queries), l&#x27;enfocament mobile first, el criteri WCAG 1.4.10 de redistribució i com provar-ho al navegador.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-14-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Què és el disseny adaptable</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Explicar què és el disseny adaptable i les seves tres peces.</li>
+          <li>Canviar mides fixes per mides fluides.</li>
+          <li>Saber què demana el criteri WCAG 1.4.10 (Redistribució).</li>
+          <li>Provar una pàgina a diferents mides amb les eines del navegador.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">Una pàgina, totes les pantalles</h2>
+      <p>Una mateixa pàgina es pot obrir en un mòbil de 360 píxels d'ample, en una tauleta, en un portàtil o en una pantalla de 2560 píxels. Fer una versió per a cada aparell és impossible. El <strong>disseny adaptable</strong> (<em>responsive web design</em>) fa <strong>una sola pàgina</strong> que es reorganitza segons l'espai que té.</p>
+      <p>El terme el va encunyar Ethan Marcotte el 2010, amb tres peces que continuen sent la base:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Peça</th><th>Què vol dir</th><th>On ho veuràs</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Disposició fluida</strong></td><td>Amplades relatives (<code>%</code>, <code>fr</code>, <code>max-width</code>) en lloc de píxels fixos.</td><td>Aquesta lliçó, Flexbox i Grid</td></tr>
+    <tr><td><strong>Imatges i vídeos flexibles</strong></td><td>Mai més amples que el seu contenidor.</td><td>Lliçons 5 i 6</td></tr>
+    <tr><td><strong>Media queries</strong></td><td>CSS que només s'aplica a partir de certa amplada (o altres condicions).</td><td>Lliçó 4</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>I una condició prèvia: l'etiqueta <code>&lt;meta name="viewport"&gt;</code> a l'HTML (lliçó 2). Sense ella, el mòbil fa veure que és una pantalla d'ordinador i ho redueix tot.</p>
+      <h2 id="fluid">De fix a fluid</h2>
+      <p>El problema típic: un contenidor amb <code>width: 960px</code>. En una pantalla de 375px, sobresurt i apareix la barra de desplaçament horitzontal.</p>
+      <pre><code>/* Fix: sobresurt en pantalles petites */
+.contenidor {
+  width: 960px;
+}
+
+/* Fluid: com a molt 960px, però si no hi cap, s'estreny */
+.contenidor {
+  max-width: 960px;
+  margin: 0 auto;      /* centrat */
+  padding: 0 16px;     /* que el text no toqui la vora al mòbil */
+}</code></pre>
+      <p>Altres hàbits fluids:</p>
+      <ul>
+        <li>Imatges amb <code>max-width: 100%</code> i <code>height: auto</code>.</li>
+        <li>Lletres en <code>rem</code>, perquè respectin la mida que tria cada persona al navegador.</li>
+        <li>Columnes amb Flexbox (<code>flex-wrap</code>) o Grid (<code>auto-fill</code>, <code>fr</code>), que ja s'adapten soles.</li>
+        <li>Evitar alçades fixes en blocs amb text: si la pantalla és estreta, el text ocupa més línies.</li>
+      </ul>
+      <h2 id="mobile-first">Primer el mòbil</h2>
+      <p><em>Mobile first</em> vol dir escriure primer el CSS per a la pantalla <strong>més petita</strong> i afegir canvis per a les més grans amb <code>@media (min-width: ...)</code>. Avantatges: el CSS base és el més senzill (una sola columna), i el mòbil no carrega regles que no necessita. No és obligatori, però és l'enfocament més habitual i el que fan servir frameworks com Bootstrap.</p>
+      <h2 id="wcag">WCAG 1.4.10: Redistribució</h2>
+      <p>El criteri <strong>1.4.10 Redistribució</strong> (<em>Reflow</em>, nivell AA) demana que el contingut es pugui fer servir a una amplada equivalent a <strong>320 píxels CSS</strong> sense haver de desplaçar-se en <strong>dues direccions</strong> (vertical i horitzontal alhora). Hi ha excepcions per al contingut que necessita dues dimensions, com mapes, taules de dades o diagrames.</p>
+      <p>Per què 320? És el que queda d'una pantalla de 1280 píxels quan algú fa <strong>zoom del 400%</strong>. Una pàgina adaptable no només serveix per al mòbil: també per a les persones amb baixa visió que amplien la pàgina a l'ordinador.</p>
+      <h2 id="provar">Com provar-ho</h2>
+      <ul>
+        <li><strong>Fes la finestra estreta</strong>: és la prova més ràpida.</li>
+        <li><strong>Mode de dispositiu</strong> de les eines de desenvolupador (F12, i la icona del mòbil, o Ctrl+Maj+M a Chrome i Firefox): tria mides de mòbils reals o escriu-ne una.</li>
+        <li><strong>Zoom del 400%</strong> amb una finestra de 1280 píxels: comprova que no aparegui desplaçament horitzontal.</li>
+        <li>Si pots, prova-ho també en un <strong>mòbil de veritat</strong>: el tacte i la mida real dels botons no es noten igual a l'ordinador.</li>
+      </ul>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Fes la vista prèvia més estreta (o mira-ho al mòbil). La primera caixa té <code>width: 500px</code> i sobresurt; la segona té <code>max-width: 500px</code> i s'adapta.</p>
+      <div class="editor" data-titol="Prova-ho: fix contra fluid">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .caixa {
+    margin-bottom: 16px;
+    padding: 16px;
+    border-radius: 8px;
+    background: #ccfbf1;
+  }
+  .fixa {
+    width: 500px;
+  }
+  .fluida {
+    max-width: 500px;
+  }
+&lt;/style&gt;
+
+&lt;div class="caixa fixa"&gt;width: 500px. En una pantalla estreta, sobresurt.&lt;/div&gt;
+&lt;div class="caixa fluida"&gt;max-width: 500px. Com a molt 500px, però s'estreny si cal.&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Amplada fixa al contenidor principal</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.contenidor { width: 1200px; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.contenidor { max-width: 1200px; margin: 0 auto; }</code></pre>
+          <p><code>max-width</code> deixa que s'estrenyi.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Alçada fixa en blocs amb text</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.targeta { height: 200px; }   /* al mòbil, el text en surt */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.targeta { min-height: 200px; }</code></pre>
+          <p>Amb <code>min-height</code> pot créixer si el text ocupa més línies.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Provar només a l'ordinador</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>/* Es veu perfecte a la meva pantalla */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/* Prova-ho a 320px, en mode de dispositiu i amb zoom del 400% */</code></pre>
+          <p>Les errades de disseny adaptable només es veuen en altres mides.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Disseny adaptable: una sola pàgina que s'adapta a l'espai disponible.</li>
+          <li>Tres peces: disposició fluida, imatges flexibles i media queries; i la meta viewport.</li>
+          <li><code>max-width</code> en lloc de <code>width</code> fix; alçades mínimes en lloc de fixes.</li>
+          <li><em>Mobile first</em>: primer el CSS del mòbil, després <code>min-width</code> per a pantalles grans.</li>
+          <li>WCAG 1.4.10 (AA): usable a 320 px CSS sense desplaçar-se en dues direccions.</li>
+          <li>Prova-ho estrenyent la finestra, amb el mode de dispositiu i amb zoom del 400%.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".contenidor", "propietat": "max-width", "valor": "900px", "missatge": ".contenidor amb max-width: 900px"},
+          {"css": ".contenidor", "propietat": "width", "valor": "900px", "cap": true, "missatge": ".contenidor sense width: 900px"},
+          {"css": "img", "propietat": "max-width", "valor": "100%", "missatge": "img amb max-width: 100%"},
+          {"css": "img", "propietat": "height", "valor": "auto", "missatge": "img amb height: auto"},
+          {"css": ".columnes", "propietat": "flex-wrap", "valor": "wrap", "missatge": ".columnes amb flex-wrap: wrap"},
+          {"css": ".columna", "propietat": "flex-basis", "valor": "260px", "missatge": ".columna amb flex: 1 1 260px"},
+          {"css": ".columna", "propietat": "width", "valor": "420px", "cap": true, "missatge": ".columna sense width: 420px"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">Fes fluida la pàgina del club de lectura</h3>
+        <p>Aquesta pàgina es va fer pensant només en l'ordinador. Fes la vista prèvia estreta: sobresurt per tot arreu. Arregla-la.</p>
+      <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>.contenidor</code>: canvia <code>width: 900px</code> per <code>max-width: 900px</code> (i deixa el <code>margin: 0 auto</code>).</li>
+  <li><code>img</code>: <code>max-width: 100%</code> i <code>height: auto</code>.</li>
+  <li><code>.columnes</code>: afegeix <code>flex-wrap: wrap</code>.</li>
+  <li><code>.columna</code>: canvia <code>width: 420px</code> per <code>flex: 1 1 260px</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .contenidor {
+    width: 900px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  .columnes {
+    display: flex;
+    gap: 24px;
+  }
+  .columna {
+    width: 420px;
+  }
+&lt;/style&gt;
+
+&lt;div class="contenidor"&gt;
+  &lt;h1&gt;Club de lectura&lt;/h1&gt;
+  &lt;img src="exemple/paisatge.svg" width="800" height="400" alt="Il·lustració de muntanyes amb el sol"&gt;
+  &lt;div class="columnes"&gt;
+    &lt;section class="columna"&gt;
+      &lt;h2&gt;Aquest mes&lt;/h2&gt;
+      &lt;p&gt;Llegim una novel·la curta i en parlem a la biblioteca el darrer dijous del mes.&lt;/p&gt;
+    &lt;/section&gt;
+    &lt;section class="columna"&gt;
+      &lt;h2&gt;Com apuntar-s'hi&lt;/h2&gt;
+      &lt;p&gt;Escriu a biblioteca@exemple.cat amb el teu nom i curs.&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Cal una regla nova per a <code>img</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Sense <code>height: auto</code>, la imatge es deformaria: l'atribut <code>height="400"</code> mantindria l'alçada mentre l'amplada s'estreny.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Fes la vista prèvia ampla i estreta per comprovar que ja no sobresurt res.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .contenidor {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+  .columnes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .columna {
+    flex: 1 1 260px;
+  }
+&lt;/style&gt;
+
+&lt;div class="contenidor"&gt;
+  &lt;h1&gt;Club de lectura&lt;/h1&gt;
+  &lt;img src="exemple/paisatge.svg" width="800" height="400" alt="Il·lustració de muntanyes amb el sol"&gt;
+  &lt;div class="columnes"&gt;
+    &lt;section class="columna"&gt;
+      &lt;h2&gt;Aquest mes&lt;/h2&gt;
+      &lt;p&gt;Llegim una novel·la curta i en parlem a la biblioteca el darrer dijous del mes.&lt;/p&gt;
+    &lt;/section&gt;
+    &lt;section class="columna"&gt;
+      &lt;h2&gt;Com apuntar-s'hi&lt;/h2&gt;
+      &lt;p&gt;Escriu a biblioteca@exemple.cat amb el teu nom i curs.&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> El contenidor fa com a molt 900px i, en una pantalla més estreta, s'adapta. La imatge mai és més ampla que el contenidor i manté la proporció. Les dues columnes fan 260px o més: si n'hi caben dues, van en fila; si no, una sota l'altra. Tot sense cap media query.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>1. Quines són les tres peces del disseny adaptable?</legend>
+          <label><input type="radio" name="q1" value="a"> Disposició fluida, imatges flexibles i media queries</label>
+          <label><input type="radio" name="q1" value="b"> HTML, CSS i JavaScript</label>
+          <label><input type="radio" name="q1" value="c"> Mòbil, tauleta i ordinador</label>
+          <p class="explicacio">I, a l'HTML, l'etiqueta meta viewport.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Per què és millor <code>max-width: 900px</code> que <code>width: 900px</code> en un contenidor?</legend>
+          <label><input type="radio" name="q2" value="a"> Perquè és més curt</label>
+          <label><input type="radio" name="q2" value="b"> Perquè s'estreny si la pantalla és més petita</label>
+          <label><input type="radio" name="q2" value="c"> Perquè centra el contingut</label>
+          <p class="explicacio">Per centrar cal <code>margin: 0 auto</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què demana el criteri WCAG 1.4.10 (Redistribució)?</legend>
+          <label><input type="radio" name="q3" value="a"> Que la pàgina carregui en menys de 3 segons</label>
+          <label><input type="radio" name="q3" value="b"> Que es pugui fer servir a 320 px CSS d'ample sense desplaçar-se en dues direccions</label>
+          <label><input type="radio" name="q3" value="c"> Que hi hagi una versió per a mòbil a part</label>
+          <p class="explicacio">Equival a un zoom del 400% en una pantalla de 1280 píxels.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què vol dir <em>mobile first</em>?</legend>
+          <label><input type="radio" name="q4" value="a"> Que la web només funciona al mòbil</label>
+          <label><input type="radio" name="q4" value="b"> Escriure primer el CSS per al mòbil i afegir canvis per a pantalles grans amb <code>min-width</code></label>
+          <label><input type="radio" name="q4" value="c"> Fer primer l'app i després la web</label>
+          <p class="explicacio">És l'enfocament més habitual.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design">Disseny adaptable (MDN)</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/reflow.html">WCAG 1.4.10 Redistribució</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

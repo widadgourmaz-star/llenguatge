@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bucles for · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="El bucle for repeteix un bloc un nombre de vegades. Les tres parts (inici, condició i actualització), comptar endavant i enrere, recórrer un array per índex, bucles niats, break i continue.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-03-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Bucles for</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="50"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Escriure un bucle <code>for</code> i entendre les seves tres parts.</li>
+          <li>Comptar endavant, enrere i de dos en dos.</li>
+          <li>Recórrer un array amb un índex i <code>length</code>.</li>
+          <li>Fer servir <code>break</code> i <code>continue</code>, i niar bucles.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="perque">Per què bucles</h2>
+      <p>Si vols mostrar els números de l'1 al 5, pots escriure cinc <code>console.log</code>. Però si en són 500? Un <strong>bucle</strong> repeteix un bloc de codi tantes vegades com calgui:</p>
+      <pre><code>for (let i = 1; i &lt;= 5; i++) {
+  console.log(i);
+}
+// 1  2  3  4  5</code></pre>
+      <h2 id="parts">Les tres parts</h2>
+      <p>Dins dels parèntesis hi ha tres parts separades per punt i coma:</p>
+      <pre><code>for (inici; condició; actualització) {
+  // codi que es repeteix
+}</code></pre>
+      <ol>
+        <li><strong>Inici</strong> (<code>let i = 1</code>): s'executa una sola vegada, abans de començar. Normalment crea el comptador.</li>
+        <li><strong>Condició</strong> (<code>i &lt;= 5</code>): es comprova <strong>abans de cada volta</strong>. Si és certa, s'executa el bloc; si és falsa, el bucle s'acaba.</li>
+        <li><strong>Actualització</strong> (<code>i++</code>): s'executa <strong>després de cada volta</strong>.</li>
+      </ol>
+      <p>Cada repetició s'anomena <strong>iteració</strong>. El nom <code>i</code> (d'<em>índex</em>) és un costum; pots fer servir qualsevol nom. Com que es declara amb <code>let</code> dins del <code>for</code>, només existeix dins del bucle.</p>
+      <h2 id="variants">Comptar de maneres diferents</h2>
+      <pre><code>for (let i = 0; i &lt; 5; i++) { }        // 0, 1, 2, 3, 4 (5 voltes)
+for (let i = 10; i &gt;= 1; i--) { }      // 10, 9, ... 1 (compte enrere)
+for (let i = 0; i &lt;= 20; i += 5) { }   // 0, 5, 10, 15, 20</code></pre>
+      <p>Fixa't en la diferència entre <code>&lt;</code> i <code>&lt;=</code>: és la causa més habitual d'una volta de més o de menys.</p>
+      <h2 id="acumular">Acumular resultats</h2>
+      <p>Molts bucles fan servir una variable declarada <strong>abans</strong> del bucle per anar sumant o construint un resultat:</p>
+      <pre><code>let suma = 0;
+for (let i = 1; i &lt;= 100; i++) {
+  suma += i;
+}
+console.log(suma);   // 5050
+
+let text = "";
+for (let i = 1; i &lt;= 3; i++) {
+  text += "★";
+}
+console.log(text);   // ★★★</code></pre>
+      <h2 id="arrays">Recórrer un array</h2>
+      <p>Els elements d'un array estan numerats des de <strong>0</strong>: el primer és <code>alumnes[0]</code>. <code>alumnes.length</code> és el nombre d'elements. Per passar per tots:</p>
+      <pre><code>const alumnes = ["Marta", "Pau", "Laia"];
+
+for (let i = 0; i &lt; alumnes.length; i++) {
+  console.log((i + 1) + ". " + alumnes[i]);
+}
+// 1. Marta   2. Pau   3. Laia</code></pre>
+      <p>La condició és <code>i &lt; alumnes.length</code> (no <code>&lt;=</code>): l'últim índex és <code>length - 1</code>. A la lliçó d'iteracions veuràs <code>for...of</code>, més còmode quan no necessites l'índex.</p>
+      <h2 id="break">break i continue</h2>
+      <ul>
+        <li><strong><code>break</code></strong> surt del bucle immediatament.</li>
+        <li><strong><code>continue</code></strong> salta la resta d'aquesta volta i passa a la següent.</li>
+      </ul>
+      <pre><code>// Busca el primer múltiple de 7 més gran que 50
+for (let i = 51; i &lt; 100; i++) {
+  if (i % 7 === 0) {
+    console.log("Trobat:", i);   // 56
+    break;
+  }
+}
+
+// Mostra només els senars
+for (let i = 1; i &lt;= 10; i++) {
+  if (i % 2 === 0) {
+    continue;
+  }
+  console.log(i);   // 1, 3, 5, 7, 9
+}</code></pre>
+      <h2 id="niats">Bucles niats</h2>
+      <p>Un bucle pot anar dins d'un altre. El de dins fa totes les seves voltes <strong>per cada volta</strong> del de fora:</p>
+      <pre><code>for (let fila = 1; fila &lt;= 3; fila++) {
+  let linia = "";
+  for (let columna = 1; columna &lt;= 3; columna++) {
+    linia += fila * columna + "\t";
+  }
+  console.log(linia);
+}
+// 1  2  3
+// 2  4  6
+// 3  6  9</code></pre>
+      <p><code>break</code> i <code>continue</code> només afecten el bucle on són.</p>
+      <h2 id="infinit">Compte amb els bucles infinits</h2>
+      <p>Si la condició no arriba mai a ser falsa, el bucle no s'acaba i la pàgina es bloqueja:</p>
+      <pre><code>for (let i = 1; i &gt; 0; i++) { }   // i sempre és més gran que 0</code></pre>
+      <p>Si et passa als editors de CodiClar, corregeix el codi i recarrega la pàgina (F5).</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia els límits i el pas dels bucles.</p>
+      <div class="editor" data-titol="Prova-ho: comptar i sumar" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  for (let i = 1; i &lt;= 5; i++) {
+    console.log("Volta", i);
+  }
+
+  for (let i = 10; i &gt;= 0; i -= 2) {
+    console.log("Compte enrere:", i);
+  }
+
+  let suma = 0;
+  for (let i = 1; i &lt;= 100; i++) {
+    suma += i;
+  }
+  console.log("Suma de l'1 al 100:", suma);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>El bucle construeix els elements de la llista. Afegeix un nom a l'array i torna a executar.</p>
+      <div class="editor" data-titol="Prova-ho: una llista a la pàgina" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;ol id="llista"&gt;&lt;/ol&gt;
+
+&lt;script&gt;
+  const alumnes = ["Marta Vidal", "Pau Soler", "Laia Puig"];
+  const llista = document.getElementById("llista");
+
+  for (let i = 0; i &lt; alumnes.length; i++) {
+    const element = document.createElement("li");
+    element.textContent = alumnes[i];
+    llista.append(element);
+  }
+
+  console.log("Total:", alumnes.length, "alumnes");
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Prova de canviar <code>continue</code> per <code>break</code> i mira què canvia.</p>
+      <div class="editor" data-titol="Prova-ho: break, continue i bucles niats" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  for (let i = 1; i &lt;= 10; i++) {
+    if (i % 2 === 0) {
+      continue;
+    }
+    console.log("Senar:", i);
+  }
+
+  for (let fila = 1; fila &lt;= 3; fila++) {
+    let linia = "";
+    for (let columna = 1; columna &lt;= 3; columna++) {
+      linia += fila * columna + " ";
+    }
+    console.log(linia);
+  }
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3><= amb length</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>for (let i = 0; i &lt;= alumnes.length; i++) {
+  console.log(alumnes[i]);   // l'última volta dona undefined
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>for (let i = 0; i &lt; alumnes.length; i++) {
+  console.log(alumnes[i]);
+}</code></pre>
+          <p>L'últim índex és <code>length - 1</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Declarar l'acumulador dins del bucle</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>for (let i = 1; i &lt;= 3; i++) {
+  let suma = 0;
+  suma += i;
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>let suma = 0;
+for (let i = 1; i &lt;= 3; i++) {
+  suma += i;
+}</code></pre>
+          <p>Dins del bucle es torna a posar a 0 a cada volta i no es veu a fora.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Comas en lloc de punts i comes</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>for (let i = 0, i &lt; 5, i++) { }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>for (let i = 0; i &lt; 5; i++) { }</code></pre>
+          <p>Les tres parts se separen amb <code>;</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Actualització en sentit contrari</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>for (let i = 10; i &gt;= 0; i++) { }   // infinit</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>for (let i = 10; i &gt;= 0; i--) { }</code></pre>
+          <p>Si comptes enrere, cal <code>i--</code>.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>for (inici; condició; actualització) { ... }</code> repeteix el bloc mentre la condició és certa.</li>
+          <li>La condició es mira abans de cada volta; l'actualització, després.</li>
+          <li>Per a un array: <code>for (let i = 0; i &lt; llista.length; i++)</code>, amb <code>llista[i]</code>.</li>
+          <li>Els acumuladors es declaren abans del bucle.</li>
+          <li><code>break</code> surt del bucle; <code>continue</code> passa a la volta següent.</li>
+          <li>Una condició que no es fa mai falsa bloqueja la pàgina.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"consola": ["7 x 1 = 7", "7 x 2 = 14", "7 x 3 = 21", "7 x 4 = 28", "7 x 5 = 35", "7 x 6 = 42", "7 x 7 = 49", "7 x 8 = 56", "7 x 9 = 63", "7 x 10 = 70"], "exacte": true, "missatge": "La consola mostra les deu línies de la taula del 7, en ordre"},
+          {"consola": "7 x 0", "cap": true, "missatge": "La taula comença a l&#39;1 (no hi ha cap línia amb 0)"},
+          {"consola": "7 x 11", "cap": true, "missatge": "La taula acaba al 10"},
+          {"consola": "Suma: 385", "exacte": true, "missatge": "La consola mostra «Suma: 385»"},
+          {"patro": "for (", "missatge": "Fas servir un bucle for"},
+          {"patro": "suma +=", "missatge": "Acumules el resultat amb suma +="}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La taula de multiplicar</h3>
+        <p>Fes un bucle <code>for</code> que mostri a la consola la taula de multiplicar de <code>numero</code>, de l'1 al 10, amb aquest format (per al 7):</p>
+      <pre><code>7 x 1 = 7
+7 x 2 = 14
+...
+7 x 10 = 70</code></pre>
+      <p>Després del bucle, mostra la suma de tots els resultats: <strong>Suma: 385</strong>. Fes servir una variable <code>suma</code> que vagi acumulant dins del bucle.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  const numero = 7;
+  let suma = 0;
+
+  // Escriu el bucle aquí
+
+
+  console.log("Suma: " + suma);
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>El bucle va de l'1 al 10: <code>for (let i = 1; i &lt;= 10; i++) { ... }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Dins del bucle, calcula <code>const resultat = numero * i;</code> i mostra <code>numero + " x " + i + " = " + resultat</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Per acumular: <code>suma += resultat;</code> dins del bucle.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  const numero = 7;
+  let suma = 0;
+
+  for (let i = 1; i &lt;= 10; i++) {
+    const resultat = numero * i;
+    console.log(numero + " x " + i + " = " + resultat);
+    suma += resultat;
+  }
+
+  console.log("Suma: " + suma);
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> El comptador <code>i</code> pren els valors de l'1 al 10 (la condició és <code>&lt;=</code>). A cada volta es calcula un resultat, es mostra i se suma a <code>suma</code>, que es va declarar abans del bucle i per això conserva el valor entre voltes i es pot fer servir després.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quantes vegades s'executa <code>for (let i = 0; i &lt; 5; i++)</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> 4</label>
+          <label><input type="radio" name="q1" value="b"> 5</label>
+          <label><input type="radio" name="q1" value="c"> 6</label>
+          <label><input type="radio" name="q1" value="d"> Infinites</label>
+          <p class="explicacio">i val 0, 1, 2, 3 i 4.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quan s'executa l'actualització (<code>i++</code>)?</legend>
+          <label><input type="radio" name="q2" value="a"> Abans de cada volta</label>
+          <label><input type="radio" name="q2" value="b"> Després de cada volta</label>
+          <label><input type="radio" name="q2" value="c"> Només al principi</label>
+          <label><input type="radio" name="q2" value="d"> Només al final</label>
+          <p class="explicacio">Primer el bloc, després l'actualització, després es torna a mirar la condició.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quina condició recorre bé tot l'array <code>notes</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>i &lt;= notes.length</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>i &lt; notes.length</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>i &lt; notes.length - 1</code></label>
+          <label><input type="radio" name="q3" value="d"> <code>i &gt; notes.length</code></label>
+          <p class="explicacio">Els índexs van de 0 a length - 1.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què fa <code>continue</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Surt del bucle</label>
+          <label><input type="radio" name="q4" value="b"> Salta a la volta següent</label>
+          <label><input type="radio" name="q4" value="c"> Torna a començar el bucle des del principi</label>
+          <label><input type="radio" name="q4" value="d"> Atura el programa</label>
+          <p class="explicacio"><code>break</code> surt; <code>continue</code> passa a la volta següent.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>5. Què passa amb <code>for (let i = 1; i &gt; 0; i++)</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> Es fa una volta</label>
+          <label><input type="radio" name="q5" value="b"> Cap volta</label>
+          <label><input type="radio" name="q5" value="c"> Un bucle infinit</label>
+          <label><input type="radio" name="q5" value="d"> Un error de sintaxi</label>
+          <p class="explicacio">i sempre és més gran que 0.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for">MDN: for</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration">MDN: Bucles i iteració (guia)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

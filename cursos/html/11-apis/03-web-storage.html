@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Storage · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="L&#x27;API Web Storage: guardar dades al navegador amb localStorage i sessionStorage, els mètodes setItem, getItem, removeItem i clear, com guardar objectes amb JSON, l&#x27;esdeveniment storage i què no s&#x27;hi ha de guardar mai.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-11-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Web Storage</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què és Web Storage i la diferència entre <code>localStorage</code> i <code>sessionStorage</code>.</li>
+          <li>Com guardar, llegir i esborrar dades amb <code>setItem</code>, <code>getItem</code>, <code>removeItem</code> i <code>clear</code>.</li>
+          <li>Per què tot es guarda com a text i com guardar objectes amb <code>JSON.stringify</code> i <code>JSON.parse</code>.</li>
+          <li>Què és l'esdeveniment <code>storage</code> i quines dades no s'han de guardar mai al navegador.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">Què és Web Storage</h2>
+      <p>Web Storage permet que una pàgina guardi petites dades <strong>al navegador de l'usuari</strong>, en parelles <strong>clau → valor</strong>: el tema que ha triat (clar o fosc), l'idioma, un esborrany d'un formulari, el progrés d'un curs… CodiClar mateix fa servir <code>localStorage</code> per recordar quines lliçons has completat.</p>
+      <p>Hi ha dos magatzems, que funcionen igual però duren diferent:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col"></th><th scope="col"><code>localStorage</code></th><th scope="col"><code>sessionStorage</code></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Quant dura</th><td>Es manté encara que tanquis el navegador i el tornis a obrir.</td><td>S'esborra quan tanques la pestanya.</td></tr>
+      <tr><th scope="row">Qui el comparteix</th><td>Totes les pàgines i pestanyes del mateix <strong>origen</strong>.</td><td>Només la mateixa pestanya, i del mateix origen.</td></tr>
+      <tr><th scope="row">Per a què</th><td>Preferències, dades que vols recordar d'un dia per l'altre.</td><td>Dades d'una sola visita, com els passos d'un formulari llarg.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>L'<strong>origen</strong> és el protocol + el domini + el port: <code>https://www.exemple.cat</code> i <code>https://botiga.exemple.cat</code> són orígens diferents i no veuen les dades l'un de l'altre.</p>
+      <div class="caixa caixa-nota">
+  <p class="caixa-titol">Als editors de CodiClar</p>
+  <p>Per seguretat, els resultats dels editors s'executen aïllats, i en aquest entorn el navegador no deixa fer servir l'emmagatzematge. CodiClar hi posa una versió equivalent: les dades es guarden de debò i es mantenen entre execucions (prova de prémer «Executa» unes quantes vegades), però en un espai separat del de la web.</p>
+</div>
+      <h2 id="metodes">Guardar, llegir i esborrar</h2>
+      <pre><code>// Guardar (crea la clau o en canvia el valor)
+localStorage.setItem("tema", "fosc");
+
+// Llegir: si la clau no existeix, torna null
+const tema = localStorage.getItem("tema");   // "fosc"
+
+// Esborrar una clau
+localStorage.removeItem("tema");
+
+// Esborrar-ho tot (d'aquest origen)
+localStorage.clear();
+
+// Quantes claus hi ha, i el nom de la clau número 0
+console.log(localStorage.length, localStorage.key(0));</code></pre>
+      <p>Amb <code>sessionStorage</code> és exactament igual: <code>sessionStorage.setItem(...)</code>, etc.</p>
+      <p>També veuràs codi com <code>localStorage.tema = "fosc"</code>. Funciona, però MDN recomana fer servir sempre els mètodes: amb l'accés directe pots topar amb noms com <code>clear</code> o <code>getItem</code>, que ja són mètodes del magatzem.</p>
+      <h2 id="text">Tot es guarda com a text</h2>
+      <p>Les claus i els valors <strong>sempre són cadenes de text</strong>. Si guardes un número, en llegir-lo tindràs text; si guardes un objecte directament, es guarda <code>"[object Object]"</code>, que no serveix de res:</p>
+      <pre><code>localStorage.setItem("visites", 5);
+localStorage.getItem("visites");         // "5" (text)
+Number(localStorage.getItem("visites")); // 5 (número)
+
+const alumne = { nom: "Marta", curs: "DAW1" };
+localStorage.setItem("alumne", alumne);  // guarda "[object Object]"</code></pre>
+      <p>Per guardar objectes i arrays, converteix-los a text amb <code>JSON.stringify()</code> i, en llegir-los, torna'ls a objecte amb <code>JSON.parse()</code>:</p>
+      <pre><code>localStorage.setItem("alumne", JSON.stringify(alumne));
+
+const desat = JSON.parse(localStorage.getItem("alumne"));
+console.log(desat.nom); // "Marta"</code></pre>
+      <h2 id="patro">El patró habitual: llegir en carregar, guardar en canviar</h2>
+      <pre><code>const selector = document.getElementById("tema");
+
+// 1. En carregar la pàgina, aplica el que hi hagi guardat
+const guardat = localStorage.getItem("tema");
+if (guardat) {
+  selector.value = guardat;
+  document.body.className = guardat;
+}
+
+// 2. Quan l'usuari canvia l'opció, guarda-la
+selector.addEventListener("change", () =&gt; {
+  document.body.className = selector.value;
+  localStorage.setItem("tema", selector.value);
+});</code></pre>
+      <p>Comprova sempre el cas <code>null</code>: la primera vegada que algú visita la pàgina, encara no hi ha res guardat.</p>
+      <h2 id="storage-event">L'esdeveniment storage</h2>
+      <p>Quan una pàgina canvia el <code>localStorage</code>, el navegador dispara l'esdeveniment <code>storage</code> a les <strong>altres</strong> pestanyes i finestres del mateix origen (no a la que ha fet el canvi). Serveix, per exemple, per canviar el tema a totes les pestanyes obertes alhora:</p>
+      <pre><code>window.addEventListener("storage", (e) =&gt; {
+  // e.key, e.oldValue, e.newValue, e.url, e.storageArea
+  if (e.key === "tema") {
+    document.body.className = e.newValue;
+  }
+});</code></pre>
+      <h2 id="limits">Límits i bones pràctiques</h2>
+      <ul>
+  <li><strong>L'espai és limitat</strong> (cada navegador posa el seu límit) i, si s'omple, <code>setItem</code> llança un error <code>QuotaExceededError</code>. Fes-lo servir per a dades petites.</li>
+  <li><strong>És síncron</strong>: cada lectura o escriptura atura el JavaScript fins que acaba. Per a moltes dades hi ha altres APIs, com IndexedDB.</li>
+  <li><strong>En navegació privada</strong>, el <code>localStorage</code> es comporta com el <code>sessionStorage</code>: s'esborra en tancar.</li>
+  <li><strong>Pot no estar disponible</strong> (per exemple, en un iframe d'un altre lloc quan l'usuari bloqueja les cookies de tercers), i llavors fer-lo servir llança un error. En una aplicació de veritat, posa les operacions dins de <code>try...catch</code>.</li>
+</ul>
+      <div class="caixa caixa-avis">
+  <p class="caixa-titol">Mai hi guardis dades sensibles</p>
+  <p>Qualsevol script que s'executi a la pàgina pot llegir el <code>localStorage</code>, i l'usuari el pot veure i modificar a les eines de desenvolupament (pestanya «Application» o «Emmagatzematge»). No hi guardis contrasenyes, dades bancàries ni dades personals delicades, i no et fiïs del que hi llegeixis: pot haver estat modificat.</p>
+</div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Prem «Executa» diverses vegades: el comptador recorda les visites. Escriu el teu nom i torna a executar: la pàgina el recorda. Després prova «Oblida'm».</p>
+      <div class="editor" data-titol="Prova-ho: un comptador de visites i el teu nom">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;h1 id="salutacio"&gt;Hola!&lt;/h1&gt;
+&lt;p id="visites"&gt;&lt;/p&gt;
+
+&lt;label for="nom"&gt;Com et dius?&lt;/label&gt;
+&lt;input type="text" id="nom"&gt;
+&lt;button type="button" id="desa"&gt;Desa&lt;/button&gt;
+&lt;button type="button" id="oblida"&gt;Oblida'm&lt;/button&gt;
+
+&lt;script&gt;
+  // Comptador: llegeix, suma 1, guarda (recorda que és text)
+  const visites = Number(localStorage.getItem("visites") || 0) + 1;
+  localStorage.setItem("visites", visites);
+  document.getElementById("visites").textContent = "Has obert aquesta pàgina " + visites + (visites === 1 ? " vegada." : " vegades.");
+
+  // Nom guardat
+  const salutacio = document.getElementById("salutacio");
+  const nom = localStorage.getItem("nom");
+  if (nom) {
+    salutacio.textContent = "Hola de nou, " + nom + "!";
+  }
+
+  document.getElementById("desa").addEventListener("click", () =&gt; {
+    const escrit = document.getElementById("nom").value.trim();
+    if (escrit) {
+      localStorage.setItem("nom", escrit);
+      salutacio.textContent = "Hola de nou, " + escrit + "!";
+    }
+  });
+
+  document.getElementById("oblida").addEventListener("click", () =&gt; {
+    localStorage.removeItem("nom");
+    localStorage.removeItem("visites");
+    salutacio.textContent = "Hola!";
+    document.getElementById("visites").textContent = "Ja no recordo res.";
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Guardar un objecte directament</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>localStorage.setItem("alumne", alumne);</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>localStorage.setItem("alumne", JSON.stringify(alumne));</code></pre>
+          <p>Sense <code>JSON.stringify</code>, es guarda el text <code>"[object Object]"</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Sumar sense convertir a número</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const visites = localStorage.getItem("visites") + 1; // "51"</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const visites = Number(localStorage.getItem("visites") || 0) + 1; // 6</code></pre>
+          <p>El valor és text: <code>"5" + 1</code> dona <code>"51"</code>. Converteix-lo amb <code>Number()</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>No preveure que la clau no existeixi</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const alumne = JSON.parse(localStorage.getItem("alumne"));
+console.log(alumne.nom); // error si no hi ha res</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const text = localStorage.getItem("alumne");
+if (text) {
+  const alumne = JSON.parse(text);
+  console.log(alumne.nom);
+}</code></pre>
+          <p><code>getItem</code> torna <code>null</code> si la clau no existeix; la primera visita sempre és així.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Guardar una contrasenya</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>localStorage.setItem("contrasenya", camp.value);</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>// No es guarda al navegador: l'autenticació la gestiona el servidor</code></pre>
+          <p>Qualsevol script de la pàgina, i l'usuari mateix, pot llegir i canviar el <code>localStorage</code>.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>localStorage</code> dura fins que s'esborra; <code>sessionStorage</code>, fins que es tanca la pestanya. Tots dos són per origen.</li>
+          <li><code>setItem(clau, valor)</code>, <code>getItem(clau)</code> (o <code>null</code>), <code>removeItem(clau)</code>, <code>clear()</code>, <code>key(n)</code> i <code>length</code>.</li>
+          <li>Tot es guarda com a text: <code>Number()</code> per als números i <code>JSON.stringify</code> / <code>JSON.parse</code> per als objectes.</li>
+          <li>L'esdeveniment <code>storage</code> avisa les altres pestanyes del mateix origen quan canvien les dades.</li>
+          <li>Espai limitat i síncron. Mai hi guardis dades sensibles.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "select#tema", "missatge": "Un select amb id=\"tema\""},
+          {"selector": "label[for=\"tema\"]", "missatge": "Una etiqueta (label for=\"tema\") per al select"},
+          {"selector": "select#tema option[value=\"clar\"]", "missatge": "Una opció amb value=\"clar\""},
+          {"selector": "select#tema option[value=\"fosc\"]", "missatge": "Una opció amb value=\"fosc\""},
+          {"selector": "button#restableix[type=\"button\"]", "noBuit": true, "missatge": "Un botó de tipus button amb id=\"restableix\""},
+          {"patro": ".fosc", "missatge": "Una regla CSS per a la classe .fosc"},
+          {"patro": "addEventListener(\"change\"", "missatge": "Escoltar l’esdeveniment change del select"},
+          {"patro": "localStorage.setItem(\"tema\"", "missatge": "Guardar el tema amb localStorage.setItem(\"tema\", ...)"},
+          {"patro": "localStorage.getItem(\"tema\")", "missatge": "Llegir el tema en carregar amb localStorage.getItem(\"tema\")"},
+          {"patro": "localStorage.removeItem(\"tema\")", "missatge": "Esborrar el tema amb localStorage.removeItem(\"tema\")"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Recorda el tema de la web</h3>
+        <p><strong>Enunciat:</strong> la web de l'institut vol recordar si l'usuari prefereix el tema clar o el fosc.
+<ol>
+  <li>Hi ha d'haver un <code>&lt;select&gt;</code> amb l'<code>id</code> <code>tema</code>, amb una etiqueta, i dues opcions amb els valors <code>clar</code> i <code>fosc</code>.</li>
+  <li>Amb CSS, la classe <code>fosc</code> al <code>&lt;body&gt;</code> ha de posar un fons fosc i el text clar.</li>
+  <li>Quan l'usuari canviï l'opció (esdeveniment <code>change</code>), posa aquella classe al <code>&lt;body&gt;</code> i guarda-la a <code>localStorage</code> amb la clau <code>tema</code>.</li>
+  <li>En carregar la pàgina, llegeix la clau <code>tema</code> amb <code>getItem</code> i, si n'hi ha, aplica-la al <code>&lt;body&gt;</code> i al <code>&lt;select&gt;</code>.</li>
+  <li>Afegeix un botó de tipus <code>button</code> amb l'<code>id</code> <code>restableix</code> que esborri la clau amb <code>removeItem</code> i torni al tema clar.</li>
+</ol>
+Prova-ho: tria «fosc» i prem «Executa». Si ho has fet bé, la pàgina comença ja en fosc.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Institut Exemple&lt;/h1&gt;
+&lt;p&gt;Benvinguts a la web de l'institut.&lt;/p&gt;
+
+</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Per aplicar el tema: <code>document.body.className = selector.value;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>En carregar: <code>const guardat = localStorage.getItem("tema"); if (guardat) { ... }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Al botó: esborra la clau, posa <code>selector.value = "clar"</code> i <code>document.body.className = "clar"</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  .fosc { background-color: #111827; color: #f9fafb; }
+&lt;/style&gt;
+
+&lt;h1&gt;Institut Exemple&lt;/h1&gt;
+&lt;p&gt;Benvinguts a la web de l'institut.&lt;/p&gt;
+
+&lt;label for="tema"&gt;Tema:&lt;/label&gt;
+&lt;select id="tema"&gt;
+  &lt;option value="clar"&gt;Clar&lt;/option&gt;
+  &lt;option value="fosc"&gt;Fosc&lt;/option&gt;
+&lt;/select&gt;
+&lt;button type="button" id="restableix"&gt;Restableix&lt;/button&gt;
+
+&lt;script&gt;
+  const selector = document.getElementById("tema");
+
+  const guardat = localStorage.getItem("tema");
+  if (guardat) {
+    selector.value = guardat;
+    document.body.className = guardat;
+  }
+
+  selector.addEventListener("change", () =&gt; {
+    document.body.className = selector.value;
+    localStorage.setItem("tema", selector.value);
+  });
+
+  document.getElementById("restableix").addEventListener("click", () =&gt; {
+    localStorage.removeItem("tema");
+    selector.value = "clar";
+    document.body.className = "clar";
+  });
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> en carregar, <code>getItem("tema")</code> llegeix la preferència i, si n'hi ha (no és <code>null</code>), s'aplica al <code>&lt;body&gt;</code> i al <code>&lt;select&gt;</code>. Cada canvi del <code>&lt;select&gt;</code> s'aplica i es guarda amb <code>setItem</code>. El botó esborra la clau amb <code>removeItem</code> i torna al tema clar. Com que és <code>localStorage</code>, la preferència es manté encara que es tanqui el navegador.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Vols recordar una preferència encara que l'usuari tanqui el navegador. Quin magatzem fas servir?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>sessionStorage</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>localStorage</code></label>
+          <label><input type="radio" name="q1" value="c"> Una variable de JavaScript</label>
+          <p class="explicacio"><code>sessionStorage</code> s'esborra en tancar la pestanya, i una variable, en recarregar la pàgina.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Has fet <code>localStorage.setItem("punts", 10)</code>. Què et torna <code>localStorage.getItem("punts")</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> El número <code>10</code></label>
+          <label><input type="radio" name="q2" value="b"> El text <code>"10"</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>null</code></label>
+          <p class="explicacio">Tot es guarda com a text. Converteix-lo amb <code>Number()</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Com guardes un objecte a <code>localStorage</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>setItem("obj", obj)</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>setItem("obj", JSON.stringify(obj))</code></label>
+          <label><input type="radio" name="q3" value="c"> No es pot</label>
+          <p class="explicacio">I el llegeixes amb <code>JSON.parse(getItem("obj"))</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>4. Què torna <code>getItem</code> si la clau no existeix?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>undefined</code></label>
+          <label><input type="radio" name="q4" value="b"> Un text buit</label>
+          <label><input type="radio" name="q4" value="c"> <code>null</code></label>
+          <p class="explicacio">Per això cal comprovar-ho abans de fer-lo servir.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Quina d'aquestes dades NO hauries de guardar a <code>localStorage</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> El tema preferit</label>
+          <label><input type="radio" name="q5" value="b"> La contrasenya de l'usuari</label>
+          <label><input type="radio" name="q5" value="c"> L'idioma triat</label>
+          <p class="explicacio">Qualsevol script de la pàgina la podria llegir.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API">L'API Web Storage</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API">Fer servir Web Storage (guia)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

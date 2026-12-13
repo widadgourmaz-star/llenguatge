@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entitats de caràcter · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Entitats de caràcter en HTML: com escriure &lt;, &gt;, &amp;, cometes i espais no separables, amb nom o amb número.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-02-06">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Entitats de caràcter</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="20"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què és una entitat (referència de caràcter) i per què fa falta.</li>
+          <li>Les tres maneres d'escriure-la: amb nom, amb número decimal i amb número hexadecimal.</li>
+          <li>Quins caràcters s'han d'escapar sempre.</li>
+          <li>Com fer un espai que no es pot partir amb <code>&amp;nbsp;</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="problema">El problema</h2>
+      <p>Alguns caràcters tenen un significat especial a HTML. El més clar és <code>&lt;</code>: el navegador l'interpreta com l'inici d'una etiqueta. Si vols escriure al text «si <var>a</var> &lt; <var>b</var>» o mostrar una etiqueta com <code>&lt;p&gt;</code>, necessites una altra manera d'escriure aquests caràcters. Aquesta manera són les <strong>entitats</strong> (el nom oficial és <em>referències de caràcter</em>).</p>
+
+      <h2 id="sintaxi">Com s'escriuen</h2>
+      <p>Una entitat comença amb <code>&amp;</code> i acaba amb <code>;</code>. Al mig hi pot haver:</p>
+      <ul>
+        <li><strong>Un nom</strong>: <code>&amp;lt;</code> («<i lang="en">less than</i>», menor que).</li>
+        <li><strong>Un número decimal</strong>, després de <code>#</code>: <code>&amp;#60;</code></li>
+        <li><strong>Un número hexadecimal</strong>, després de <code>#x</code>: <code>&amp;#x3C;</code></li>
+      </ul>
+      <p>Les tres formes produeixen el mateix caràcter, <code>&lt;</code>. El número és el <strong>punt de codi Unicode</strong> del caràcter, i per això qualsevol caràcter es pot escriure amb número, encara que no tingui nom. Els noms distingeixen majúscules i minúscules: <code>&amp;Agrave;</code> és «À» i <code>&amp;agrave;</code> és «à». Escriu sempre els noms exactament com apareixen a la llista oficial.</p>
+<pre><code>&lt;p&gt;Si a &amp;lt; b, aleshores b &amp;gt; a.&lt;/p&gt;
+&lt;p&gt;Escriu l'etiqueta &amp;lt;p&amp;gt; per fer un paràgraf.&lt;/p&gt;</code></pre>
+
+      <h2 id="reservats">Els caràcters que cal escapar</h2>
+      <div class="taula-contenidor">
+        <table class="taula">
+          <thead>
+            <tr><th scope="col">Caràcter</th><th scope="col">Nom</th><th scope="col">Decimal</th><th scope="col">Quan cal escapar-lo</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>&lt;</code></td><td><code>&amp;lt;</code></td><td><code>&amp;#60;</code></td><td>Sempre que vulguis que es vegi com a text</td></tr>
+            <tr><td><code>&gt;</code></td><td><code>&amp;gt;</code></td><td><code>&amp;#62;</code></td><td>Per coherència, quan escapes <code>&lt;</code></td></tr>
+            <tr><td><code>&amp;</code></td><td><code>&amp;amp;</code></td><td><code>&amp;#38;</code></td><td>Quan el que ve després es podria confondre amb una entitat</td></tr>
+            <tr><td><code>"</code></td><td><code>&amp;quot;</code></td><td><code>&amp;#34;</code></td><td>Dins d'un atribut escrit entre cometes dobles</td></tr>
+            <tr><td><code>'</code></td><td><code>&amp;apos;</code></td><td><code>&amp;#39;</code></td><td>Dins d'un atribut escrit entre cometes simples</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Una bona pràctica senzilla: escriu sempre <code>&amp;amp;</code> quan vulguis un <code>&amp;</code> al text. Així no t'has de preocupar de si es podria confondre.</p>
+<pre><code>&lt;p&gt;Treballo a Pérez &amp;amp; Fills.&lt;/p&gt;
+&lt;img src="logo.png" alt="Logo de &amp;quot;Codi Lliure&amp;quot;"&gt;</code></pre>
+
+      <h2 id="nbsp">L'espai no separable: &amp;nbsp;</h2>
+      <p><code>&amp;nbsp;</code> (<i lang="en">non-breaking space</i>) és un espai que <strong>no deixa partir la línia</strong> en aquell punt. És útil per mantenir junts un número i la seva unitat, o dues paraules que no s'haurien de separar:</p>
+<pre><code>&lt;p&gt;El fitxer ocupa 25&amp;nbsp;MB i el viatge és de 120&amp;nbsp;km.&lt;/p&gt;</code></pre>
+      <p>A més, els <code>&amp;nbsp;</code> seguits no es redueixen a un de sol com els espais normals. Però <strong>no</strong> els facis servir per moure text o fer sagnats: per a això hi ha CSS.</p>
+      <p>Hi ha una idea semblant per als guions: el <strong>guionet no separable</strong>, <code>&amp;#8209;</code>, es veu com un guió però impedeix que la línia es parteixi en aquell punt.</p>
+
+      <h2 id="accents">I els accents?</h2>
+      <p>Si el document té <code>&lt;meta charset="utf-8"&gt;</code> (com tots els d'aquest curs) i el fitxer està desat en UTF-8, pots escriure <strong>directament</strong> à, é, ç, l·l, ñ i qualsevol altre caràcter. No cal fer servir entitats com <code>&amp;agrave;</code>: només fan el codi més difícil de llegir.</p>
+      <p>Una curiositat: Unicode té <strong>marques diacrítiques combinables</strong>, caràcters que s'afegeixen a la lletra anterior. Per exemple, <code>a&amp;#768;</code> (una «a» seguida de l'accent greu combinable U+0300) es mostra com «a&#768;». Normalment és millor escriure directament «à».</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Fes la finestra del resultat estreta i mira com «25&nbsp;MB» no es parteix mai. Prova també de treure el <code>&amp;lt;</code> i posar-hi un <code>&lt;</code> normal.</p>
+      <div class="editor" data-titol="Prova-ho: entitats">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false"><p>Si a &amp;lt; b, aleshores b &amp;gt; a.</p>
+<p>Etiqueta de paràgraf: &amp;lt;p&amp;gt;</p>
+<p>Amb nom: &amp;lt; · decimal: &amp;#60; · hexadecimal: &amp;#x3C;</p>
+<p>Pérez &amp;amp; Fills</p>
+<p>El fitxer ocupa 25&amp;nbsp;MB.</p>
+<p>Espais normals:    a    b</p>
+<p>Espais no separables:&amp;nbsp;&amp;nbsp;&amp;nbsp;a&amp;nbsp;&amp;nbsp;&amp;nbsp;b</p></textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar el punt i coma</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p&gt;a &amp;lt b&lt;/p&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p&gt;a &amp;lt; b&lt;/p&gt;</code></pre>
+          <p>Algunes entitats antigues funcionen sense <code>;</code> per compatibilitat, però és un error de sintaxi i el validador t'ho marcarà. Posa-lo sempre.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Fer sagnats amb &amp;nbsp;</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Primer paràgraf...&lt;/p&gt;</code></pre>
+          <p>El sagnat és presentació: fes-lo amb la propietat CSS <code>text-indent</code>.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Escapar els accents sense necessitat</h3>
+          <span class="etiqueta-mal">Innecessari</span>
+<pre><code>&lt;p&gt;Informaci&amp;oacute; del m&amp;ograve;dul&lt;/p&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p&gt;Informació del mòdul&lt;/p&gt;</code></pre>
+          <p>Amb UTF-8 no cal, i el codi es llegeix molt millor.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Una entitat comença amb <code>&amp;</code> i acaba amb <code>;</code>: <code>&amp;nom;</code>, <code>&amp;#decimal;</code> o <code>&amp;#xhexadecimal;</code>.</li>
+          <li>Escapa sempre <code>&lt;</code> (<code>&amp;lt;</code>) i <code>&amp;</code> (<code>&amp;amp;</code>) al text, i les cometes dins dels atributs.</li>
+          <li><code>&amp;nbsp;</code> és un espai que no parteix la línia; no és per fer sagnats.</li>
+          <li>Amb UTF-8 pots escriure els accents directament.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "h1", "noBuit": true, "missatge": "Un títol h1"},
+          {"patro": "&amp;lt;", "missatge": "Un &lt; escrit com a entitat (&amp;lt;)"},
+          {"patro": "&amp;gt;", "missatge": "Un &gt; escrit com a entitat (&amp;gt;)"},
+          {"patro": "&amp;amp;", "missatge": "Un &amp; escrit com a entitat (&amp;amp;)"},
+          {"patro": "&amp;nbsp;", "missatge": "Un número i la seva unitat units amb &amp;nbsp;"},
+          {"patro": "&amp;#", "missatge": "Almenys un caràcter escrit amb número (&amp;#...;)"},
+          {"selector": "p", "minim": 4, "noBuit": true, "missatge": "Almenys quatre paràgrafs"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Una fitxa de pràctiques</h3>
+        <p><strong>Enunciat:</strong> fes la fitxa d'una pràctica de l'institut. El resultat s'ha de veure exactament així al navegador:</p>
+        <div class="caixa caixa-nota">
+          <p class="caixa-titol">Resultat esperat (al navegador)</p>
+          <p><strong>Pràctica 3: el primer document</strong> (com a títol <code>h1</code>)</p>
+          <p>Empresa col·laboradora: Rius &amp; Associats</p>
+          <p>Cada paràgraf va dins de l'etiqueta &lt;p&gt;.</p>
+          <p>Mida màxima de l'entrega: 10&nbsp;MB</p>
+          <p>Nota mínima: nota &#8805; 5</p>
+        </div>
+        <p>Condicions: el <code>&lt;</code> i el <code>&gt;</code> de l'etiqueta s'han de veure com a text, el «10 MB» no s'ha de poder partir en dues línies, i el símbol <code>&#8805;</code> (més gran o igual) escriu-lo amb el seu número decimal, <code>&amp;#8805;</code>.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Per mostrar <code>&lt;p&gt;</code> com a text, escriu <code>&amp;lt;p&amp;gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Entre «10» i «MB» no hi posis un espai normal, sinó <code>&amp;nbsp;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Pràctica 3: el primer document&lt;/h1&gt;
+&lt;p&gt;Empresa col·laboradora: Rius &amp;amp; Associats&lt;/p&gt;
+&lt;p&gt;Cada paràgraf va dins de l'etiqueta &amp;lt;p&amp;gt;.&lt;/p&gt;
+&lt;p&gt;Mida màxima de l'entrega: 10&amp;nbsp;MB&lt;/p&gt;
+&lt;p&gt;Nota mínima: nota &amp;#8805; 5&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> el <code>&amp;</code> i els signes de l'etiqueta estan escapats, per això es veuen com a text; <code>&amp;nbsp;</code> manté «10 MB» junt; i el símbol ≥ s'escriu amb el seu punt de codi Unicode en decimal (8805). Els accents i la l·l s'escriuen directament perquè el document és UTF-8.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Com escrius el caràcter <code>&lt;</code> perquè es vegi com a text?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>&lt;&lt;</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>&amp;lt;</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>\&lt;</code></label>
+          <p class="explicacio">A HTML els caràcters especials s'escapen amb entitats, no amb barres.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Quines tres entitats produeixen el mateix caràcter?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>&amp;lt;</code>, <code>&amp;gt;</code> i <code>&amp;amp;</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>&amp;nbsp;</code>, <code>&amp;#32;</code> i <code>&amp;sp;</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>&amp;amp;</code>, <code>&amp;#38;</code> i <code>&amp;#x26;</code></label>
+          <p class="explicacio">Totes tres són el caràcter <code>&amp;</code>: amb nom, en decimal i en hexadecimal (0x26 = 38).</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Per a què serveix <code>&amp;nbsp;</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Per fer un espai que no deixa partir la línia</label>
+          <label><input type="radio" name="q3" value="b"> Per fer sagnats als paràgrafs</label>
+          <label><input type="radio" name="q3" value="c"> Per separar paràgrafs</label>
+          <p class="explicacio">Els sagnats i la separació entre blocs es fan amb CSS.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Amb un document en UTF-8, com escrius «programació»?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>programaci&amp;oacute;</code>: és obligatori</label>
+          <label><input type="radio" name="q4" value="b"> Directament, <code>programació</code></label>
+          <label><input type="radio" name="q4" value="c"> Amb <code>&amp;nbsp;</code></label>
+          <p class="explicacio">Amb UTF-8 qualsevol caràcter es pot escriure directament.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/Character_reference">Referència de caràcter (glossari)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/Entity">Entitat (glossari)</a></li>
+        <li><a href="https://html.spec.whatwg.org/multipage/named-characters.html">Llista completa d'entitats amb nom (especificació HTML)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Efectes de text · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Què fer quan el text no hi cap: punts suspensius amb text-overflow, limitar a unes quantes línies, partir paraules llargues amb overflow-wrap, word-break i hyphens, i també el text vertical amb writing-mode i els títols equilibrats amb text-wrap.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-04-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Efectes de text</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com tallar una línia massa llarga amb punts suspensius.</li>
+          <li>Com limitar un text a un nombre de línies.</li>
+          <li>Com evitar que una paraula o una URL llarga surti de la caixa.</li>
+          <li>Com escriure text en vertical i equilibrar les línies d'un títol.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="text-overflow">Punts suspensius: text-overflow</h2>
+      <p>En una targeta estreta, un títol llarg pot no cabre en una línia. <code>text-overflow: ellipsis</code> el talla i hi posa «…». Necessita <strong>tres</strong> propietats juntes:</p>
+      <pre><code>.titol-curt {
+  white-space: nowrap;       /* tot en una línia */
+  overflow: hidden;          /* amaga el que surt */
+  text-overflow: ellipsis;   /* i posa … on es talla */
+}</code></pre>
+      <p>Sense <code>white-space: nowrap</code>, el text passaria a la línia següent i no hi hauria res a tallar; sense <code>overflow: hidden</code>, el text sortiria de la caixa. El valor inicial de <code>text-overflow</code> és <code>clip</code>, que talla sense punts.</p>
+      <div class="caixa caixa-avis"><p class="caixa-titol">El text amagat continua sent-hi</p><p>Els lectors de pantalla llegeixen el text sencer, però qui mira la pantalla no. Si la part amagada és important, ofereix una manera de veure-la (un enllaç a la pàgina sencera, per exemple).</p></div>
+      <h2 id="line-clamp">Limitar a unes quantes línies</h2>
+      <p>Per tallar després de <strong>diverses</strong> línies (per exemple, el resum d'una notícia a 3 línies), es fa servir <code>-webkit-line-clamp</code>. Malgrat el prefix <code>-webkit-</code>, funciona a tots els navegadors actuals, però només amb aquesta combinació:</p>
+      <pre><code>.resum {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}</code></pre>
+      <h2 id="paraules-llargues">Paraules i URL massa llargues</h2>
+      <p>Per defecte, el navegador només parteix les línies entre paraules. Una URL o una paraula molt llarga (o un nom de fitxer) pot <strong>sortir de la caixa</strong>, sobretot al mòbil:</p>
+      <ul>
+  <li><code>overflow-wrap: anywhere</code> (o <code>break-word</code>): parteix la paraula <strong>només si no hi cap</strong>. És el més recomanable. El nom antic d'aquesta propietat és <code>word-wrap</code>.</li>
+  <li><code>word-break: break-all</code>: permet partir <strong>qualsevol</strong> paraula a qualsevol lloc, encara que hi càpiga a la línia següent. El text queda més dens i costa més de llegir.</li>
+  <li><code>word-break: keep-all</code>: per a japonès, xinès i coreà, impedeix partir paraules.</li>
+</ul>
+      <pre><code>.comentari {
+  overflow-wrap: anywhere;
+}</code></pre>
+      <h2 id="hyphens">Guionet de partició: hyphens</h2>
+      <p><code>hyphens: auto</code> deixa que el navegador parteixi les paraules <strong>amb guionet</strong>, segons les regles de l'idioma. Necessita que l'idioma estigui indicat amb <code>lang</code> a l'HTML, i depèn del navegador i de l'idioma: no tots tenen diccionari de partició per al català. Amb <code>hyphens: manual</code> (el valor inicial), només es parteix on tu hi has posat un guionet discret (<code>&amp;shy;</code>).</p>
+      <h2 id="vertical">Text vertical: writing-mode</h2>
+      <p><code>writing-mode</code> canvia la direcció en què s'escriuen les línies:</p>
+      <ul>
+  <li><code>horizontal-tb</code>: horitzontal, de dalt a baix (inicial).</li>
+  <li><code>vertical-rl</code>: en vertical, i les línies van de dreta a esquerra (com en japonès tradicional).</li>
+  <li><code>vertical-lr</code>: en vertical, i les línies van d'esquerra a dreta.</li>
+</ul>
+      <p>S'utilitza, per exemple, per posar el text d'una pestanya lateral o la capçalera d'una columna estreta. Amb <code>text-orientation: upright</code>, les lletres llatines queden dretes una sota l'altra en lloc de girades.</p>
+      <h2 id="text-wrap">Títols equilibrats: text-wrap</h2>
+      <p>Quan un títol ocupa dues línies, sovint la segona té una sola paraula. <code>text-wrap: balance</code> reparteix les paraules perquè les línies tinguin una llargada semblant. Només s'aplica a textos de <strong>poques línies</strong> (els navegadors posen un límit), així que és per a títols, no per a paràgrafs.</p>
+      <pre><code>h1, h2 {
+  text-wrap: balance;
+}</code></pre>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia l'amplada de <code>.targeta</code> o treu una de les tres propietats del títol per veure per què calen totes. Prova també <code>word-break: break-all</code> a la URL.</p>
+      <div class="editor" data-titol="Prova-ho: quan el text no hi cap">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .targeta {
+    width: 220px;
+    border: 2px solid #1d4ed8;
+    padding: 10px;
+    margin-bottom: 12px;
+  }
+  .titol-curt {
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .resum {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .url {
+    overflow-wrap: anywhere;
+  }
+  .lateral {
+    writing-mode: vertical-rl;
+    background-color: #1d4ed8;
+    color: white;
+    padding: 8px 4px;
+    float: left;
+    margin-right: 10px;
+  }
+  h2 {
+    text-wrap: balance;
+    max-width: 22ch;
+  }
+&lt;/style&gt;
+
+&lt;div class="targeta"&gt;
+  &lt;p class="titol-curt"&gt;Curs intensiu de desenvolupament web amb JavaScript&lt;/p&gt;
+  &lt;p class="resum"&gt;Aprendràs a crear pàgines interactives, a treballar amb el DOM i a fer peticions a servidors amb fetch, pas a pas i amb exercicis.&lt;/p&gt;
+  &lt;p class="url"&gt;https://www.exemple.cat/cursos/desenvolupament-web/javascript-intensiu&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;p class="lateral"&gt;Novetat&lt;/p&gt;
+&lt;h2&gt;Un títol llarg que ocupa dues línies equilibrades&lt;/h2&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>text-overflow sol</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.titol { text-overflow: ellipsis; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.titol { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }</code></pre>
+          <p>Sense <code>nowrap</code> i <code>overflow: hidden</code>, no hi ha res a tallar.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>word-break: break-all per a tot</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>body { word-break: break-all; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>body { overflow-wrap: anywhere; }</code></pre>
+          <p><code>break-all</code> parteix paraules normals que no calia partir. <code>overflow-wrap</code> només ho fa quan no hi caben.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>hyphens sense idioma</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;html&gt;
+p { hyphens: auto; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;html lang="ca"&gt;
+p { hyphens: auto; }</code></pre>
+          <p>Sense <code>lang</code>, el navegador no sap quines regles de partició ha de fer servir.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>text-wrap: balance a tots els paràgrafs</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>p { text-wrap: balance; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>h1, h2, h3 { text-wrap: balance; }</code></pre>
+          <p>Només s'aplica a textos de poques línies; als paràgrafs llargs no té efecte.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Punts suspensius en una línia: <code>white-space: nowrap</code>, <code>overflow: hidden</code> i <code>text-overflow: ellipsis</code>, tots tres.</li>
+          <li>Per tallar després de diverses línies: <code>display: -webkit-box</code>, <code>-webkit-box-orient: vertical</code>, <code>-webkit-line-clamp</code> i <code>overflow: hidden</code>.</li>
+          <li><code>overflow-wrap: anywhere</code> parteix les paraules llargues només quan no hi caben; <code>word-break: break-all</code> les parteix sempre.</li>
+          <li><code>hyphens: auto</code> necessita <code>lang</code> i depèn de l'idioma i del navegador.</li>
+          <li><code>writing-mode: vertical-rl</code> posa el text en vertical; <code>text-wrap: balance</code> equilibra les línies dels títols.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".nom", "propietat": "white-space", "valor": "nowrap", "missatge": ".nom amb white-space: nowrap"},
+          {"css": ".nom", "propietat": ["overflow", "overflow-x"], "valor": "hidden", "missatge": ".nom amb overflow: hidden"},
+          {"css": ".nom", "propietat": "text-overflow", "valor": "ellipsis", "missatge": ".nom amb text-overflow: ellipsis"},
+          {"css": ".descripcio", "propietat": "-webkit-line-clamp", "valor": "2", "missatge": ".descripcio amb -webkit-line-clamp: 2"},
+          {"css": ".descripcio", "propietat": "display", "valor": "-webkit-box", "missatge": ".descripcio amb display: -webkit-box"},
+          {"css": ".descripcio", "propietat": "-webkit-box-orient", "valor": "vertical", "missatge": ".descripcio amb -webkit-box-orient: vertical"},
+          {"css": ".descripcio", "propietat": ["overflow", "overflow-y"], "valor": "hidden", "missatge": ".descripcio amb overflow: hidden"},
+          {"css": ".referencia", "propietat": "overflow-wrap", "valor": "anywhere", "missatge": ".referencia amb overflow-wrap: anywhere"},
+          {"css": ".etiqueta", "propietat": "writing-mode", "valor": "vertical-rl", "missatge": ".etiqueta amb writing-mode: vertical-rl"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La botiga de samarretes</h3>
+        <p><strong>Enunciat:</strong> les targetes de la botiga tenen problemes amb els textos llargs:
+<ol>
+  <li><code>.nom</code>: tot en una línia, amagant el que no hi cap i amb punts suspensius.</li>
+  <li><code>.descripcio</code>: limitada a <strong>2 línies</strong> amb <code>-webkit-line-clamp</code> (recorda les altres tres propietats que calen).</li>
+  <li><code>.referencia</code>: que la referència llarga es parteixi si no hi cap, amb <code>overflow-wrap: anywhere</code>.</li>
+  <li><code>.etiqueta</code>: en vertical, amb <code>writing-mode: vertical-rl</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  .targeta {
+    width: 200px;
+    border: 2px solid #0f766e;
+    padding: 10px;
+    font-family: system-ui, sans-serif;
+  }
+  .etiqueta {
+    float: right;
+    background-color: #0f766e;
+    color: white;
+    padding: 6px 2px;
+  }
+&lt;/style&gt;
+
+&lt;div class="targeta"&gt;
+  &lt;span class="etiqueta"&gt;Oferta&lt;/span&gt;
+  &lt;p class="nom"&gt;Samarreta oficial del club de robòtica de l'institut&lt;/p&gt;
+  &lt;p class="descripcio"&gt;Samarreta de cotó orgànic amb el logo del club estampat al davant i el nom de l'equip a l'esquena. Disponible en quatre talles.&lt;/p&gt;
+  &lt;p class="referencia"&gt;REF-SAMARRETA-ROBOTICA-2026-BLAVA-TALLA-M&lt;/p&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Punts suspensius: <code>white-space: nowrap; overflow: hidden; text-overflow: ellipsis;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Dues línies: <code>display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>A <code>.etiqueta</code> ja hi ha una regla: afegeix-hi <code>writing-mode</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  .targeta {
+    width: 200px;
+    border: 2px solid #0f766e;
+    padding: 10px;
+    font-family: system-ui, sans-serif;
+  }
+  .etiqueta {
+    float: right;
+    background-color: #0f766e;
+    color: white;
+    padding: 6px 2px;
+    writing-mode: vertical-rl;
+  }
+  .nom {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .descripcio {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .referencia {
+    overflow-wrap: anywhere;
+  }
+&lt;/style&gt;
+
+&lt;div class="targeta"&gt;
+  &lt;span class="etiqueta"&gt;Oferta&lt;/span&gt;
+  &lt;p class="nom"&gt;Samarreta oficial del club de robòtica de l'institut&lt;/p&gt;
+  &lt;p class="descripcio"&gt;Samarreta de cotó orgànic amb el logo del club estampat al davant i el nom de l'equip a l'esquena. Disponible en quatre talles.&lt;/p&gt;
+  &lt;p class="referencia"&gt;REF-SAMARRETA-ROBOTICA-2026-BLAVA-TALLA-M&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> El nom queda en una línia amb «…» al final, i la descripció es talla a la segona línia. La referència no té espais, i sense <code>overflow-wrap</code> sortiria de la targeta; ara es parteix només on cal.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quines propietats calen perquè surtin punts suspensius en una línia?</legend>
+          <label><input type="radio" name="q1" value="a"> Només <code>text-overflow: ellipsis</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>white-space: nowrap</code>, <code>overflow: hidden</code> i <code>text-overflow: ellipsis</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>overflow-wrap: anywhere</code> i <code>text-overflow: ellipsis</code></label>
+          <p class="explicacio">Calen totes tres.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quina propietat parteix una paraula llarga <strong>només</strong> si no hi cap?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>word-break: break-all</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>overflow-wrap: anywhere</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>white-space: pre</code></label>
+          <p class="explicacio"><code>break-all</code> parteix sempre, encara que no calgui.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Què necessita <code>hyphens: auto</code> per funcionar?</legend>
+          <label><input type="radio" name="q3" value="a"> L'atribut <code>lang</code> amb l'idioma</label>
+          <label><input type="radio" name="q3" value="b"> Una font WOFF2</label>
+          <label><input type="radio" name="q3" value="c"> <code>text-align: justify</code></label>
+          <p class="explicacio">Les regles de partició depenen de l'idioma.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què fa <code>writing-mode: vertical-rl</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Gira l'element 90 graus amb una transformació</label>
+          <label><input type="radio" name="q4" value="b"> Escriu el text en vertical, i les línies van de dreta a esquerra</label>
+          <label><input type="radio" name="q4" value="c"> Alinea el text a la dreta</label>
+          <p class="explicacio">Canvia la direcció de l'escriptura, no és una rotació.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-overflow">text-overflow</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow-wrap">overflow-wrap</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/writing-mode">writing-mode</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-wrap">text-wrap</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

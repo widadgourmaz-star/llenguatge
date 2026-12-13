@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Favicon · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="El favicon: la icona de la pestanya del navegador. Com s'enllaça amb link rel=icon, quins formats i mides fer servir, i la icona per a iOS.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-04-07">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Favicon</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="10"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què és un favicon i on es veu.</li>
+          <li>Com s'enllaça amb <code>&lt;link rel="icon"&gt;</code>.</li>
+          <li>Quins formats i mides es fan servir.</li>
+          <li>Com oferir diverses versions i una icona per a iPhone i iPad.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">Què és</h2>
+      <p>El <strong>favicon</strong> és la petita icona que identifica una web a la <strong>pestanya</strong> del navegador, als marcadors, a l'historial i, de vegades, als resultats dels cercadors. Mira la pestanya d'aquesta pàgina: CodiClar té un quadrat blau amb <code>&lt;/&gt;</code>.</p>
+      <p>Ha de ser molt simple: es mostra a mides molt petites, com 16 × 16 píxels. Un logotip complet amb text no s'hi llegirà; normalment es fa servir només un símbol o una inicial.</p>
+
+      <h2 id="link">Com s'afegeix</h2>
+      <p>Amb un element <code>&lt;link&gt;</code> dins del <code>&lt;head&gt;</code>, igual que un full d'estils però amb <code>rel="icon"</code>:</p>
+<pre><code>&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Institut Exemple&lt;/title&gt;
+  &lt;link rel="icon" href="img/favicon.png" type="image/png"&gt;
+&lt;/head&gt;</code></pre>
+      <ul>
+        <li><code>href</code>: la ruta de la icona (les mateixes regles de rutes de sempre).</li>
+        <li><code>type</code>: el tipus de fitxer. És opcional, però ajuda el navegador a descartar formats que no entén.</li>
+      </ul>
+      <p>Cal posar-lo a <strong>totes</strong> les pàgines de la web. Si no hi ha cap <code>&lt;link rel="icon"&gt;</code>, molts navegadors proven de carregar <code>/favicon.ico</code> de l'arrel del domini.</p>
+      <p>En codi antic veuràs <code>rel="shortcut icon"</code>. La paraula <code>shortcut</code> no és estàndard i els navegadors la ignoren: escriu només <code>rel="icon"</code>.</p>
+
+      <h2 id="formats">Formats</h2>
+      <div class="taula-contenidor">
+        <table class="taula">
+          <thead><tr><th scope="col">Format</th><th scope="col"><code>type</code></th><th scope="col">Notes</th></tr></thead>
+          <tbody>
+            <tr><td>ICO</td><td><code>image/x-icon</code></td><td>El format clàssic. Un sol fitxer pot contenir diverses mides.</td></tr>
+            <tr><td>PNG</td><td><code>image/png</code></td><td>Fàcil de crear amb qualsevol editor. Fes-lo quadrat (per exemple, 32 × 32 o 48 × 48).</td></tr>
+            <tr><td>SVG</td><td><code>image/svg+xml</code></td><td>Vectorial: nítid a qualsevol mida, en un sol fitxer.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="diversos">Diverses icones</h2>
+      <p>Pots posar diversos <code>&lt;link rel="icon"&gt;</code>. El navegador fa servir els atributs <code>type</code>, <code>sizes</code> i <code>media</code> per triar el més adequat i, si no pot fer servir el que ha triat (per exemple, perquè no entén el format), passa al següent més adequat. Això permet oferir un SVG amb un PNG de reserva:</p>
+<pre><code>&lt;link rel="icon" href="img/favicon.svg" type="image/svg+xml"&gt;
+&lt;link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32"&gt;</code></pre>
+      <p><code>sizes</code> indica la mida de la icona, amb el format <code>ampladaxalçada</code> (amb una <code>x</code> minúscula): <code>sizes="32x32"</code>.</p>
+
+      <h2 id="ios">La icona per a iPhone i iPad</h2>
+      <p>Quan algú afegeix una web a la pantalla d'inici d'un iPhone o iPad, iOS no fa servir <code>rel="icon"</code> sinó un valor propi, no estàndard, <code>apple-touch-icon</code>. Sol ser un PNG de 180 × 180 píxels:</p>
+<pre><code>&lt;link rel="apple-touch-icon" href="img/apple-touch-icon.png"&gt;</code></pre>
+
+      <h2 id="crear">Com crear-lo</h2>
+      <ol>
+        <li>Dissenya un símbol senzill en un quadrat, amb bon contrast.</li>
+        <li>Exporta'l com a SVG o com a PNG quadrat amb qualsevol editor d'imatges.</li>
+        <li>Desa'l a la carpeta d'imatges de la web i enllaça'l des del <code>&lt;head&gt;</code> de totes les pàgines.</li>
+      </ol>
+      <div class="caixa caixa-nota">
+        <p class="caixa-titol">Si no el veus canviar</p>
+        <p>Els navegadors guarden el favicon a la memòria cau durant molt de temps. Si l'has canviat i continues veient l'antic, prova de forçar la recàrrega (<kbd><kbd>Ctrl</kbd>+<kbd>F5</kbd></kbd>) o obre la pàgina en una finestra privada.</p>
+      </div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>El favicon es veu a la pestanya del navegador, i el requadre de resultat d'aquest editor no té pestanya. Aquest exemple mostra el SVG que fa servir CodiClar com a favicon, perquè vegis com és per dins: un quadrat blau arrodonit amb un text. Canvia el color de <code>fill</code> del rectangle.</p>
+      <div class="editor" data-titol="Prova-ho: el favicon de CodiClar">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#1d4ed8"/>
+  <text x="32" y="42" font-family="monospace" font-size="26" font-weight="bold"
+        fill="#ffffff" text-anchor="middle">&amp;lt;/&amp;gt;</text>
+</svg>
+
+<p>A mida real d'una pestanya (16 × 16):</p>
+<svg width="16" height="16" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#1d4ed8"/>
+  <text x="32" y="42" font-family="monospace" font-size="26" font-weight="bold"
+        fill="#ffffff" text-anchor="middle">&amp;lt;/&amp;gt;</text>
+</svg></textarea>
+      </div>
+      <p>Fixa't que a 16 × 16 el text gairebé no es llegeix: per això els favicons han de ser molt simples. Els SVG els veuràs a fons al mòdul 9.</p>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Posar el link al body</h3>
+          <p>El <code>&lt;link rel="icon"&gt;</code> va dins del <code>&lt;head&gt;</code>, com la resta d'elements <code>&lt;link&gt;</code> i <code>&lt;meta&gt;</code>.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Fer servir una imatge gran o rectangular</h3>
+          <p>Una foto de 2000 × 1000 píxels es veurà deformada o il·legible, i es descarregarà sencera. El favicon ha de ser quadrat i petit (o SVG).</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Escriure la mida amb unitats o amb el signe de multiplicar</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;link rel="icon" href="icona.png" sizes="32px × 32px"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;link rel="icon" href="icona.png" sizes="32x32"&gt;</code></pre>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>El favicon és la icona de la pestanya, els marcadors i l'historial.</li>
+          <li><code>&lt;link rel="icon" href="..." type="..."&gt;</code> al <code>&lt;head&gt;</code> de totes les pàgines.</li>
+          <li>Formats: ICO, PNG (quadrat) o SVG. Pots oferir-ne diversos amb <code>type</code> i <code>sizes</code>.</li>
+          <li>Per a iOS: <code>&lt;link rel="apple-touch-icon" href="..."&gt;</code> (180 × 180).</li>
+          <li>Ha de ser simple: es veu a 16 × 16 píxels.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"patro": "<head>", "missatge": "Un document amb la secció head"},
+          {"selector": "head link[rel=\"icon\"][href=\"img/favicon.svg\"][type=\"image/svg+xml\"]", "missatge": "El favicon SVG al head, amb el seu type"},
+          {"selector": "head link[rel=\"icon\"][href=\"img/favicon-32.png\"][type=\"image/png\"][sizes=\"32x32\"]", "missatge": "El PNG de reserva amb type i sizes=\"32x32\""},
+          {"selector": "head link[rel=\"apple-touch-icon\"][href=\"img/apple-touch-icon.png\"]", "missatge": "La icona per a iOS (apple-touch-icon)"},
+          {"noConte": "shortcut", "missatge": "Sense la paraula no estàndard shortcut"},
+          {"selector": "title", "noBuit": true, "missatge": "Un títol de pàgina"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">Les icones de la web del cicle</h3>
+        <p><strong>Enunciat:</strong> escriu un document HTML complet (amb <code>&lt;head&gt;</code> i <code>&lt;body&gt;</code>) per a la portada de la web d'un cicle. La web té aquests fitxers d'icona a la carpeta <code>img/</code>, al costat de la pàgina:</p>
+        <ul>
+          <li><code>favicon.svg</code>: la icona principal.</li>
+          <li><code>favicon-32.png</code>: una còpia en PNG de 32 × 32, de reserva.</li>
+          <li><code>apple-touch-icon.png</code>: la icona per a iOS, de 180 × 180.</li>
+        </ul>
+        <p>Enllaça les tres icones correctament, cadascuna amb els atributs que li corresponen.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Els tres <code>&lt;link&gt;</code> van al <code>&lt;head&gt;</code>. Els dos primers tenen <code>rel="icon"</code>; el tercer, <code>rel="apple-touch-icon"</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>El <code>type</code> d'un SVG és <code>image/svg+xml</code>, i el d'un PNG, <code>image/png</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;CFGS Desenvolupament d'Aplicacions Web&lt;/title&gt;
+  &lt;link rel="icon" href="img/favicon.svg" type="image/svg+xml"&gt;
+  &lt;link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32"&gt;
+  &lt;link rel="apple-touch-icon" href="img/apple-touch-icon.png"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Desenvolupament d'Aplicacions Web&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> el navegador té dues opcions de <code>rel="icon"</code> i tria la que pot fer servir gràcies a <code>type</code> i <code>sizes</code>; iOS fa servir la seva icona específica. Les rutes són relatives perquè la carpeta <code>img</code> és al costat de la pàgina.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. On va el <code>&lt;link rel="icon"&gt;</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Al principi del <code>&lt;body&gt;</code></label>
+          <label><input type="radio" name="q1" value="b"> Al <code>&lt;head&gt;</code></label>
+          <label><input type="radio" name="q1" value="c"> Dins del <code>&lt;title&gt;</code></label>
+          <p class="explicacio">Com els altres <code>&lt;link&gt;</code>, és informació sobre el document i va al <code>&lt;head&gt;</code>.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Quin és el valor correcte de <code>rel</code> per a un favicon?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>rel="favicon"</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>rel="shortcut"</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>rel="icon"</code></label>
+          <p class="explicacio"><code>shortcut</code> no és estàndard i s'ignora; <code>favicon</code> no existeix com a valor de <code>rel</code>.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Per què un favicon ha de ser simple?</legend>
+          <label><input type="radio" name="q3" value="a"> Perquè es mostra a mides molt petites, com 16 × 16 píxels</label>
+          <label><input type="radio" name="q3" value="b"> Perquè els navegadors no admeten colors</label>
+          <label><input type="radio" name="q3" value="c"> Perquè no pot pesar més d'1 kB</label>
+          <p class="explicacio">Els detalls i el text petit no s'hi veuen.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quina icona fa servir un iPhone quan s'afegeix la web a la pantalla d'inici?</legend>
+          <label><input type="radio" name="q4" value="a"> La de <code>rel="icon"</code> més gran</label>
+          <label><input type="radio" name="q4" value="b"> La de <code>rel="apple-touch-icon"</code></label>
+          <label><input type="radio" name="q4" value="c"> Una captura de la pàgina</label>
+          <p class="explicacio">iOS fa servir el seu valor propi, <code>apple-touch-icon</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel">L'atribut rel (inclou icon)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/link">L'element link</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

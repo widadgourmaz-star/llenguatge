@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gràfics · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Dibuixar gràfics amb JavaScript: un gràfic de línies a canvas a partir de dades, animacions amb requestAnimationFrame, crear SVG des de JavaScript i les biblioteques més conegudes (Chart.js, Plotly, D3 i Google Charts).">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-11-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Gràfics</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="75"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Convertir dades en coordenades per dibuixar-les a un canvas.</li>
+          <li>Animar amb <code>requestAnimationFrame</code>.</li>
+          <li>Crear elements SVG des de JavaScript.</li>
+          <li>Fer un gràfic amb una biblioteca com Chart.js.</li>
+          <li>Triar entre canvas, SVG i una biblioteca.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="opcions">Maneres de fer gràfics</h2>
+      <p>Per mostrar dades en forma de gràfic tens tres camins:</p>
+      <ul>
+        <li><strong>Canvas</strong>: dibuixes píxel a píxel amb JavaScript. És ràpid amb molts elements, però el que dibuixes no són elements de la pàgina.</li>
+        <li><strong>SVG</strong>: cada barra o punt és un element (com els de l'HTML), que pots modificar, animar amb CSS i fer accessible.</li>
+        <li><strong>Una biblioteca</strong> (Chart.js, Plotly, D3...): li dones les dades i ella fa el gràfic, amb eixos, llegendes i interactivitat.</li>
+      </ul>
+      <p>Les bases de canvas (el context 2D, rectangles, camins, text) les tens a la lliçó d'HTML <a href="../../html/09-multimedia/01-canvas.html">Canvas</a>. Aquí ens centrem en fer gràfics a partir de dades.</p>
+      <h2 id="escala">De les dades a les coordenades</h2>
+      <p>La part important d'un gràfic és <strong>convertir cada dada en una posició</strong>. Al canvas, l'origen <code>(0, 0)</code> és a la cantonada de <strong>dalt a l'esquerra</strong>, i la <code>y</code> creix <strong>cap avall</strong>.</p>
+      <p>Per a un gràfic de línies amb notes de 0 a 10 en un canvas de <code>amplada</code> × <code>alcada</code>:</p>
+      <ul>
+        <li>La <strong>x</strong> reparteix els punts d'esquerra a dreta: el punt <code>i</code> de <code>n</code> va a <code>i * amplada / (n - 1)</code>.</li>
+        <li>La <strong>y</strong> ha d'anar al revés: un 10 a dalt (<code>y = 0</code>) i un 0 a baix (<code>y = alcada</code>). Per tant, <code>y = alcada - (valor / 10) * alcada</code>.</li>
+      </ul>
+      <pre><code>const notes = [6, 7.5, 5, 8, 9];
+const ctx = canvas.getContext("2d");
+
+ctx.beginPath();
+notes.forEach((nota, i) =&gt; {
+  const x = i * canvas.width / (notes.length - 1);
+  const y = canvas.height - (nota / 10) * canvas.height;
+  if (i === 0) ctx.moveTo(x, y);
+  else ctx.lineTo(x, y);
+});
+ctx.stroke();</code></pre>
+      <p>En un gràfic real hi deixaries <strong>marges</strong> per als eixos i les etiquetes: és la mateixa fórmula, però sumant el marge i restant-lo de l'amplada i l'alçada.</p>
+      <h2 id="animacio">Animacions amb requestAnimationFrame</h2>
+      <p>Per animar un canvas, cal <strong>esborrar i tornar a dibuixar</strong> moltes vegades per segon. La funció adequada és <strong><code>requestAnimationFrame(funcio)</code></strong>: demana al navegador que cridi la funció just abans de pintar el fotograma següent (normalment, 60 vegades per segon).</p>
+      <pre><code>let x = 0;
+
+function fotograma() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillRect(x, 50, 20, 20);
+  x = (x + 2) % canvas.width;
+  requestAnimationFrame(fotograma);   // demana el següent
+}
+
+requestAnimationFrame(fotograma);</code></pre>
+      <ul>
+        <li>És millor que <code>setInterval</code>: va sincronitzat amb la pantalla i <strong>s'atura</strong> quan la pestanya no es veu.</li>
+        <li>La funció rep un <strong>temps</strong> en mil·lisegons. Si calcules el moviment a partir del temps (i no dels fotogrames), l'animació va igual de ràpida en pantalles de 60 i de 120 Hz.</li>
+        <li><code>requestAnimationFrame</code> torna un número que serveix per aturar-la amb <code>cancelAnimationFrame(numero)</code>.</li>
+      </ul>
+      <h2 id="svg">SVG des de JavaScript</h2>
+      <p>També pots crear gràfics SVG amb el DOM. L'única diferència és que els elements SVG es creen amb <strong><code>createElementNS</code></strong> i l'espai de noms de l'SVG (amb <code>createElement</code> no es dibuixen):</p>
+      <pre><code>const NS = "http://www.w3.org/2000/svg";
+const svg = document.querySelector("svg");
+
+const barra = document.createElementNS(NS, "rect");
+barra.setAttribute("x", 10);
+barra.setAttribute("y", 20);
+barra.setAttribute("width", 30);
+barra.setAttribute("height", 80);
+barra.setAttribute("fill", "steelblue");
+svg.append(barra);</code></pre>
+      <p>Com que cada barra és un element, pot tenir esdeveniments (<code>click</code>, <code>mouseenter</code>), estils CSS i un <code>&lt;title&gt;</code> que llegeixen els lectors de pantalla.</p>
+      <h2 id="biblioteques">Biblioteques de gràfics</h2>
+      <p>Per a la majoria de projectes, una biblioteca t'estalvia molta feina. Es carreguen amb un <code>&lt;script&gt;</code> des d'un CDN (o amb npm) i necessiten connexió a internet si les carregues del CDN.</p>
+      <p><strong>Chart.js</strong> és la més senzilla. Necessita un <code>&lt;canvas&gt;</code> i un objecte amb el tipus de gràfic, les dades i les opcions:</p>
+      <pre><code>&lt;canvas id="grafic"&gt;&lt;/canvas&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/chart.js@4"&gt;&lt;/script&gt;
+&lt;script&gt;
+  new Chart(document.getElementById("grafic"), {
+    type: "bar",   // "line", "pie", "doughnut", "radar"...
+    data: {
+      labels: ["Marta", "Pau", "Laia"],
+      datasets: [{ label: "Nota", data: [7, 4.5, 9] }]
+    },
+    options: {
+      scales: { y: { beginAtZero: true, max: 10 } }
+    }
+  });
+&lt;/script&gt;</code></pre>
+      <p><strong>Plotly</strong> fa gràfics científics i interactius (zoom, imatges, 3D). Dibuixa dins d'un element qualsevol:</p>
+      <pre><code>&lt;div id="grafic"&gt;&lt;/div&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@4"&gt;&lt;/script&gt;
+&lt;script&gt;
+  Plotly.newPlot("grafic", [
+    { x: ["Marta", "Pau", "Laia"], y: [7, 4.5, 9], type: "bar" }
+  ], { title: { text: "Notes" } });
+&lt;/script&gt;</code></pre>
+      <p><strong>D3</strong> no fa gràfics fets: és una eina per <strong>lligar dades amb elements</strong> (normalment SVG) i construir qualsevol visualització a mida. És la més potent i la més difícil:</p>
+      <pre><code>&lt;div id="grafic"&gt;&lt;/div&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/d3@7"&gt;&lt;/script&gt;
+&lt;script&gt;
+  d3.select("#grafic")
+    .selectAll("div")
+    .data([7, 4.5, 9])
+    .join("div")
+    .style("width", (d) =&gt; d * 30 + "px")
+    .style("background", "steelblue")
+    .text((d) =&gt; d);
+&lt;/script&gt;</code></pre>
+      <p><strong>Google Charts</strong> és un servei de Google: el codi es carrega des dels seus servidors i les dades es posen en una taula:</p>
+      <pre><code>&lt;div id="grafic"&gt;&lt;/div&gt;
+&lt;script src="https://www.gstatic.com/charts/loader.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  google.charts.load("current", { packages: ["corechart"] });
+  google.charts.setOnLoadCallback(() =&gt; {
+    const dades = google.visualization.arrayToDataTable([
+      ["Alumne", "Nota"],
+      ["Marta", 7],
+      ["Pau", 4.5],
+      ["Laia", 9]
+    ]);
+    const grafic = new google.visualization.ColumnChart(document.getElementById("grafic"));
+    grafic.draw(dades, { title: "Notes" });
+  });
+&lt;/script&gt;</code></pre>
+      <h2 id="triar">Quina triar</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Si vols...</th><th>Fes servir</th></tr></thead>
+  <tbody>
+    <tr><td>un gràfic estàndard (barres, línies, pastís) ràpid</td><td>Chart.js</td></tr>
+    <tr><td>gràfics científics, amb zoom o 3D</td><td>Plotly</td></tr>
+    <tr><td>una visualització original i a mida</td><td>D3 (amb SVG)</td></tr>
+    <tr><td>un joc o milers de punts que es mouen</td><td>canvas</td></tr>
+    <tr><td>pocs elements accessibles i fàcils d'estilitzar</td><td>SVG</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Sigui com sigui, pensa en l'<strong>accessibilitat</strong>: un gràfic no el pot llegir un lector de pantalla si no hi afegeixes un text alternatiu o una taula amb les mateixes dades.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Prem el botó per aturar-la i tornar-la a engegar.</p>
+      <div class="editor" data-titol="Prova-ho: animació amb requestAnimationFrame" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;canvas id="llenc" width="300" height="120" style="border: 1px solid #999"&gt;&lt;/canvas&gt;
+&lt;p&gt;&lt;button id="boto"&gt;Atura&lt;/button&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const canvas = document.getElementById("llenc");
+  const ctx = canvas.getContext("2d");
+  let x = 0;
+  let id = null;
+  let anterior = null;
+
+  function fotograma(temps) {
+    if (anterior !== null) {
+      const segons = (temps - anterior) / 1000;
+      x = (x + 120 * segons) % canvas.width;   // 120 píxels per segon
+    }
+    anterior = temps;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "steelblue";
+    ctx.beginPath();
+    ctx.arc(x, 60, 15, 0, Math.PI * 2);
+    ctx.fill();
+
+    id = requestAnimationFrame(fotograma);
+  }
+
+  id = requestAnimationFrame(fotograma);
+
+  document.getElementById("boto").addEventListener("click", (e) =&gt; {
+    if (id !== null) {
+      cancelAnimationFrame(id);
+      id = null;
+      e.target.textContent = "Engega";
+    } else {
+      anterior = null;
+      id = requestAnimationFrame(fotograma);
+      e.target.textContent = "Atura";
+    }
+  });
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Canvia les dades i mira com canvia el gràfic. Passa el ratolí per sobre d'una barra.</p>
+      <div class="editor" data-titol="Prova-ho: barres SVG des de dades" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;svg id="grafic" width="300" height="160" role="img" aria-label="Notes de Marta, Pau i Laia"&gt;&lt;/svg&gt;
+
+&lt;script&gt;
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("grafic");
+  const alumnes = [
+    { nom: "Marta", nota: 7 },
+    { nom: "Pau", nota: 4.5 },
+    { nom: "Laia", nota: 9 }
+  ];
+  const alcada = 130;
+
+  alumnes.forEach((alumne, i) =&gt; {
+    const h = (alumne.nota / 10) * alcada;
+
+    const barra = document.createElementNS(NS, "rect");
+    barra.setAttribute("x", 20 + i * 90);
+    barra.setAttribute("y", alcada - h);
+    barra.setAttribute("width", 60);
+    barra.setAttribute("height", h);
+    barra.setAttribute("fill", alumne.nota &gt;= 5 ? "seagreen" : "firebrick");
+
+    const titol = document.createElementNS(NS, "title");
+    titol.textContent = alumne.nom + ": " + alumne.nota;
+    barra.append(titol);
+
+    const text = document.createElementNS(NS, "text");
+    text.setAttribute("x", 50 + i * 90);
+    text.setAttribute("y", 150);
+    text.setAttribute("text-anchor", "middle");
+    text.textContent = alumne.nom;
+
+    svg.append(barra, text);
+  });
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Aquest exemple carrega Chart.js des d'internet: si no tens connexió, no es veurà. Prova a canviar <code>"bar"</code> per <code>"line"</code> o <code>"doughnut"</code>.</p>
+      <div class="editor" data-titol="Prova-ho: Chart.js" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;canvas id="grafic"&gt;&lt;/canvas&gt;
+
+&lt;script src="https://cdn.jsdelivr.net/npm/chart.js@4"&gt;&lt;/script&gt;
+&lt;script&gt;
+  new Chart(document.getElementById("grafic"), {
+    type: "bar",
+    data: {
+      labels: ["Marta", "Pau", "Laia", "Jordi"],
+      datasets: [{
+        label: "Nota de JavaScript",
+        data: [7, 4.5, 9, 6]
+      }]
+    },
+    options: {
+      scales: {
+        y: { beginAtZero: true, max: 10 }
+      }
+    }
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar que la y va cap avall</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const y = (nota / 10) * canvas.height;   // el 10 surt a baix</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const y = canvas.height - (nota / 10) * canvas.height;</code></pre>
+          <p>Al canvas, <code>y = 0</code> és a dalt.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Animar sense esborrar</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>function fotograma() {
+  ctx.fillRect(x, 50, 20, 20);   // deixa rastre
+  x++;
+  requestAnimationFrame(fotograma);
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>function fotograma() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillRect(x, 50, 20, 20);
+  x++;
+  requestAnimationFrame(fotograma);
+}</code></pre>
+          <p>Cada fotograma es dibuixa de nou.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Crear SVG amb createElement</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const r = document.createElement("rect");   // no es veu</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");</code></pre>
+          <p>Els elements SVG necessiten el seu espai de noms.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir la biblioteca abans de carregar-la</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;script&gt;new Chart(...);&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/chart.js@4"&gt;&lt;/script&gt;
+// ReferenceError: Chart is not defined</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/chart.js@4"&gt;&lt;/script&gt;
+&lt;script&gt;new Chart(...);&lt;/script&gt;</code></pre>
+          <p>El <code>&lt;script&gt;</code> de la biblioteca ha d'anar abans del teu.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Un gràfic és convertir dades en coordenades: al canvas, la <code>y</code> creix cap avall.</li>
+          <li><code>requestAnimationFrame</code> crida la funció abans de cada fotograma; esborra i redibuixa cada vegada.</li>
+          <li>Els elements SVG es creen amb <code>createElementNS("http://www.w3.org/2000/svg", nom)</code>.</li>
+          <li>Chart.js fa gràfics estàndard amb poques línies; Plotly, científics; D3, visualitzacions a mida; Google Charts és un servei de Google.</li>
+          <li>Afegeix sempre una alternativa en text perquè el gràfic sigui accessible.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "(function(){ const p = punts([0, 5, 10], 200, 100); return Array.isArray(p) &amp;&amp; p.length === 3 &amp;&amp; p[0].x === 0 &amp;&amp; p[0].y === 100 &amp;&amp; p[1].x === 100 &amp;&amp; p[1].y === 50 &amp;&amp; p[2].x === 200 &amp;&amp; p[2].y === 0; })()", "missatge": "punts([0, 5, 10], 200, 100) torna els tres punts correctes"},
+          {"js": "(function(){ const p = punts([10, 2.5, 7.5, 0, 5], 400, 200); const e = [[0, 0], [100, 150], [200, 50], [300, 200], [400, 100]]; return Array.isArray(p) &amp;&amp; p.length === 5 &amp;&amp; e.every(([x, y], i) => Math.abs(p[i].x - x) < 1e-9 &amp;&amp; Math.abs(p[i].y - y) < 1e-9); })()", "missatge": "punts funciona amb altres notes i mides"},
+          {"js": "(function(){ const c = document.createElement(&#39;canvas&#39;); c.width = 200; c.height = 100; const ctx = c.getContext(&#39;2d&#39;); const crides = []; for (const m of [&#39;moveTo&#39;, &#39;lineTo&#39;]) { const o = ctx[m].bind(ctx); ctx[m] = (x, y) => { crides.push(m + &#39; &#39; + Math.round(x) + &#39;,&#39; + Math.round(y)); return o(x, y); }; } let tracat = false; const s = ctx.stroke.bind(ctx); ctx.stroke = (...a) => { tracat = true; return s(...a); }; dibuixa(c, [0, 5, 10]); const t = crides.join(&#39;|&#39;); return tracat &amp;&amp; t.includes(&#39;moveTo 0,100&#39;) &amp;&amp; t.includes(&#39;lineTo 100,50&#39;) &amp;&amp; t.includes(&#39;lineTo 200,0&#39;); })()", "missatge": "dibuixa fa servir moveTo, lineTo i stroke amb els punts del canvas que rep"},
+          {"js": "(function(){ const c = document.createElement(&#39;canvas&#39;); c.width = 50; c.height = 50; const ctx = c.getContext(&#39;2d&#39;); let esborrat = false; const o = ctx.clearRect.bind(ctx); ctx.clearRect = (...a) => { esborrat = a[2] >= 50 &amp;&amp; a[3] >= 50; return o(...a); }; dibuixa(c, [3, 4]); return esborrat; })()", "missatge": "dibuixa esborra tot el canvas abans de dibuixar"},
+          {"js": "(function(){ const c = document.getElementById(&#39;grafic&#39;); return !!c &amp;&amp; c.getContext(&#39;2d&#39;).getImageData(0, 0, c.width, c.height).data.some((v) => v !== 0); })()", "missatge": "El canvas #grafic té el gràfic de NOTES dibuixat"},
+          {"patro": "getContext(", "missatge": "Fas servir getContext"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">Evolució de les notes</h3>
+        <p>Fes un gràfic de línies a canvas amb l'evolució de les notes d'una alumna. Escriu dues funcions:</p>
+      <ol>
+        <li><code>punts(valors, amplada, alcada)</code>: rep un array de notes (de 0 a 10) i la mida del gràfic, i torna un array d'objectes <code>{ x, y }</code>, un per nota. Els punts es reparteixen d'esquerra (<code>x = 0</code>) a dreta (<code>x = amplada</code>), i la nota 10 va a dalt (<code>y = 0</code>) i la 0 a baix (<code>y = alcada</code>). Per exemple, <code>punts([0, 5, 10], 200, 100)</code> torna <code>[{ x: 0, y: 100 }, { x: 100, y: 50 }, { x: 200, y: 0 }]</code>.</li>
+        <li><code>dibuixa(canvas, valors)</code>: esborra el canvas que rep i hi dibuixa la línia que uneix els punts (amb <code>moveTo</code> per al primer, <code>lineTo</code> per als altres i <code>stroke</code>), fent servir <code>punts</code> amb l'amplada i l'alçada del canvas.</li>
+      </ol>
+      <p>Al final, dibuixa les notes de <code>NOTES</code> al canvas <code>#grafic</code>.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;canvas id="grafic" width="400" height="200" style="border: 1px solid #999"&gt;&lt;/canvas&gt;
+
+&lt;script&gt;
+  const NOTES = [6, 7.5, 5, 8, 9];
+
+  function punts(valors, amplada, alcada) {
+
+  }
+
+  function dibuixa(canvas, valors) {
+
+  }
+
+  // Dibuixa NOTES al canvas #grafic
+
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>A <code>punts</code>: <code>return valors.map((valor, i) =&gt; ({ x: i * amplada / (valors.length - 1), y: alcada - (valor / 10) * alcada }));</code>. Fixa't en els parèntesis al voltant de l'objecte.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>A <code>dibuixa</code>: <code>const ctx = canvas.getContext("2d");</code>, després <code>ctx.clearRect(0, 0, canvas.width, canvas.height);</code> i <code>const p = punts(valors, canvas.width, canvas.height);</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Després: <code>ctx.beginPath(); ctx.moveTo(p[0].x, p[0].y);</code>, un bucle des de l'1 amb <code>ctx.lineTo(p[i].x, p[i].y)</code> i, al final, <code>ctx.stroke();</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 4</summary>
+          <div><p>Per dibuixar: <code>dibuixa(document.getElementById("grafic"), NOTES);</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;canvas id="grafic" width="400" height="200" style="border: 1px solid #999"&gt;&lt;/canvas&gt;
+
+&lt;script&gt;
+  const NOTES = [6, 7.5, 5, 8, 9];
+
+  function punts(valors, amplada, alcada) {
+    return valors.map((valor, i) =&gt; ({
+      x: i * amplada / (valors.length - 1),
+      y: alcada - (valor / 10) * alcada
+    }));
+  }
+
+  function dibuixa(canvas, valors) {
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const p = punts(valors, canvas.width, canvas.height);
+    ctx.beginPath();
+    ctx.moveTo(p[0].x, p[0].y);
+    for (let i = 1; i &lt; p.length; i++) {
+      ctx.lineTo(p[i].x, p[i].y);
+    }
+    ctx.strokeStyle = "steelblue";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+  }
+
+  dibuixa(document.getElementById("grafic"), NOTES);
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Separar el càlcul (<code>punts</code>) del dibuix (<code>dibuixa</code>) fa que la part difícil, convertir notes en coordenades, es pugui provar sola. La <code>x</code> reparteix els punts dividint l'amplada en <code>n - 1</code> trams, i la <code>y</code> es calcula des de baix (<code>alcada - ...</code>) perquè al canvas la <code>y</code> creix cap avall. <code>dibuixa</code> fa servir la mida del canvas que rep, de manera que serveix per a qualsevol canvas.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. En un canvas de 200 píxels d'alçada, a quina <code>y</code> va una nota 10 (en una escala de 0 a 10)?</legend>
+          <label><input type="radio" name="q1" value="a"> 200</label>
+          <label><input type="radio" name="q1" value="b"> 0</label>
+          <label><input type="radio" name="q1" value="c"> 100</label>
+          <label><input type="radio" name="q1" value="d"> 10</label>
+          <p class="explicacio">La y = 0 és a dalt de tot.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Per què és millor <code>requestAnimationFrame</code> que <code>setInterval</code> per animar?</legend>
+          <label><input type="radio" name="q2" value="a"> Perquè és més curt d'escriure</label>
+          <label><input type="radio" name="q2" value="b"> Perquè va sincronitzat amb la pantalla i s'atura quan la pestanya no es veu</label>
+          <label><input type="radio" name="q2" value="c"> Perquè dibuixa sol</label>
+          <label><input type="radio" name="q2" value="d"> Perquè funciona sense canvas</label>
+          <p class="explicacio">A més, rep el temps per calcular el moviment.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Com es crea un <code>&lt;circle&gt;</code> SVG des de JavaScript?</legend>
+          <label><input type="radio" name="q3" value="a"> document.createElement("circle")</label>
+          <label><input type="radio" name="q3" value="b"> document.createElementNS("http://www.w3.org/2000/svg", "circle")</label>
+          <label><input type="radio" name="q3" value="c"> new SVGCircle()</label>
+          <label><input type="radio" name="q3" value="d"> svg.circle()</label>
+          <p class="explicacio">Amb l'espai de noms de l'SVG.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quina biblioteca necessita un <code>&lt;canvas&gt;</code> i rep un objecte amb <code>type</code>, <code>data</code> i <code>options</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> D3</label>
+          <label><input type="radio" name="q4" value="b"> Chart.js</label>
+          <label><input type="radio" name="q4" value="c"> Plotly</label>
+          <label><input type="radio" name="q4" value="d"> Google Charts</label>
+          <p class="explicacio">Plotly i Google Charts dibuixen dins d'un div.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Quina eina és més adequada per a una visualització de dades totalment a mida?</legend>
+          <label><input type="radio" name="q5" value="a"> alert</label>
+          <label><input type="radio" name="q5" value="b"> D3</label>
+          <label><input type="radio" name="q5" value="c"> localStorage</label>
+          <label><input type="radio" name="q5" value="d"> Chart.js amb les opcions per defecte</label>
+          <p class="explicacio">D3 lliga dades amb elements i ho pots construir tot.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial">MDN: Tutorial de canvas</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame">MDN: requestAnimationFrame()</a></li>
+        <li><a href="https://www.chartjs.org/docs/latest/getting-started/">Chart.js: primers passos</a></li>
+        <li><a href="https://d3js.org/">D3</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

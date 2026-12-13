@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galeria d'imatges · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Com fer una galeria d&#x27;imatges ordenada: figure i figcaption, totes les miniatures de la mateixa mida amb aspect-ratio i object-fit, una graella que s&#x27;adapta a l&#x27;amplada amb Grid i un efecte en passar el ratolí.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-09-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Galeria d'imatges</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>L'HTML d'una galeria: <code>&lt;figure&gt;</code>, <code>&lt;img&gt;</code> amb <code>alt</code> i <code>&lt;figcaption&gt;</code>.</li>
+          <li>Com fer que imatges de proporcions diferents tinguin la mateixa mida sense deformar-se.</li>
+          <li>Com col·locar les miniatures en una graella adaptable.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="html">L'HTML</h2>
+      <p>Cada imatge amb el seu peu va dins d'un <code>&lt;figure&gt;</code>:</p>
+      <pre><code>&lt;div class="galeria"&gt;
+  &lt;figure&gt;
+    &lt;img src="hort.jpg" alt="Alumnes plantant tomaqueres a l'hort"&gt;
+    &lt;figcaption&gt;L'hort, a l'abril&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  ...
+&lt;/div&gt;</code></pre>
+      <p>L'<code>alt</code> descriu el que es veu (per a qui no veu la imatge); el <code>&lt;figcaption&gt;</code> és el peu visible per a tothom. No han de repetir el mateix text.</p>
+      <h2 id="mida">Totes de la mateixa mida</h2>
+      <p>Les fotos solen tenir proporcions diferents (horitzontals, verticals). Per fer miniatures iguals:</p>
+      <pre><code>.galeria img {
+  display: block;          /* sense l'espai de sota de les imatges en línia */
+  width: 100%;             /* l'amplada de la cel·la */
+  aspect-ratio: 1 / 1;     /* quadrades (o 4 / 3, 16 / 9...) */
+  object-fit: cover;       /* omplen el quadrat retallant el que sobra, sense deformar-se */
+  border-radius: 8px;
+}</code></pre>
+      <ul>
+  <li><code>aspect-ratio</code> fixa la proporció: amb l'amplada, el navegador calcula l'alçada.</li>
+  <li><code>object-fit: cover</code> fa que la imatge ompli la caixa mantenint la seva proporció: retalla el que sobra. Amb <code>contain</code>, es veu sencera i queden franges buides. Ho veuràs a fons al mòdul d'imatges.</li>
+</ul>
+      <h2 id="graella">La graella</h2>
+      <p>Grid (té un mòdul sencer) fa la graella adaptable en dues línies:</p>
+      <pre><code>.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}</code></pre>
+      <p>Es llegeix: «fes tantes columnes com hi càpiguen (<code>auto-fill</code>), cadascuna com a mínim de 150px i repartint l'espai que sobri (<code>1fr</code>)». En un mòbil hi haurà dues columnes; en un ordinador, sis o set. Sense media queries.</p>
+      <h2 id="efectes">Efectes en passar el ratolí</h2>
+      <pre><code>.galeria img {
+  transition: transform 0.2s;
+}
+.galeria figure:hover img {
+  transform: scale(1.05);
+}
+.galeria figure {
+  overflow: hidden;        /* perquè la imatge ampliada no surti */
+}</code></pre>
+      <p>Els efectes han de ser discrets, i qui té activada l'opció «reduir moviment» del sistema els pot desactivar amb <code>@media (prefers-reduced-motion: reduce)</code> (mòdul d'efectes).</p>
+      <div class="caixa caixa-nota"><p class="caixa-titol">Galeries amb moltes fotos</p><p>Afegeix <code>loading="lazy"</code> a les <code>&lt;img&gt;</code> que no es veuen d'entrada: el navegador només les descarrega quan s'hi acosta l'usuari. I indica <code>width</code> i <code>height</code> a l'HTML perquè la pàgina no «salti» mentre es carreguen.</p></div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Fes la finestra més estreta i més ampla. Canvia <code>aspect-ratio</code> a <code>4 / 3</code> i <code>object-fit</code> a <code>contain</code>.</p>
+      <div class="editor" data-titol="Prova-ho: una galeria adaptable">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+  }
+  .galeria figure {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #f1f5f9;
+  }
+  .galeria img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    transition: transform 0.2s;
+  }
+  .galeria figure:hover img {
+    transform: scale(1.05);
+  }
+  .galeria figcaption {
+    padding: 6px;
+    text-align: center;
+    font-size: 0.875rem;
+  }
+&lt;/style&gt;
+
+&lt;div class="galeria"&gt;
+  &lt;figure&gt;
+    &lt;img src="exemple/paisatge.svg" alt="Muntanyes verdes amb el sol"&gt;
+    &lt;figcaption&gt;Sortida a la muntanya&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure&gt;
+    &lt;img src="exemple/portatil.svg" alt="Portàtil amb codi HTML a la pantalla"&gt;
+    &lt;figcaption&gt;Taller d'HTML&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure&gt;
+    &lt;img src="exemple/servidor.svg" alt="Armari de servidor amb llums verds"&gt;
+    &lt;figcaption&gt;La sala de servidors&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure&gt;
+    &lt;img src="exemple/planta.svg" alt="Plànol amb l'aula 1, l'aula 2 i la biblioteca"&gt;
+    &lt;figcaption&gt;Plànol de la planta baixa&lt;/figcaption&gt;
+  &lt;/figure&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Imatges deformades</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.galeria img { width: 150px; height: 150px; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.galeria img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }</code></pre>
+          <p>Sense <code>object-fit</code>, una foto horitzontal s'aixafa per encabir-se en un quadrat.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>alt i figcaption iguals</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;img alt="Sortida a la muntanya"&gt;
+&lt;figcaption&gt;Sortida a la muntanya&lt;/figcaption&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;img alt="Muntanyes verdes amb el sol"&gt;
+&lt;figcaption&gt;Sortida a la muntanya&lt;/figcaption&gt;</code></pre>
+          <p>Un lector de pantalla llegiria el mateix dues vegades.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Columnes fixes</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.galeria { grid-template-columns: 1fr 1fr 1fr 1fr 1fr; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.galeria { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }</code></pre>
+          <p>Amb cinc columnes fixes, al mòbil les miniatures queden minúscules.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Cada imatge en un <code>&lt;figure&gt;</code>, amb <code>alt</code> (què es veu) i <code>&lt;figcaption&gt;</code> (peu visible).</li>
+          <li>Miniatures iguals: <code>width: 100%</code>, <code>aspect-ratio</code> i <code>object-fit: cover</code>.</li>
+          <li>Graella adaptable: <code>display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap</code>.</li>
+          <li>Efectes discrets amb <code>transform</code> i <code>overflow: hidden</code> al <code>figure</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".galeria", "propietat": "display", "valor": "grid", "missatge": ".galeria amb display: grid"},
+          {"css": ".galeria", "propietat": "grid-template-columns", "valor": "repeat(auto-fill, minmax(140px, 1fr))", "missatge": ".galeria amb grid-template-columns: repeat(auto-fill, minmax(140px, 1fr))"},
+          {"css": ".galeria", "propietat": ["column-gap", "gap"], "valor": "12px", "missatge": ".galeria amb gap: 12px"},
+          {"css": ".galeria img", "propietat": "display", "valor": "block", "missatge": ".galeria img amb display: block"},
+          {"css": ".galeria img", "propietat": "width", "valor": "100%", "missatge": ".galeria img amb width: 100%"},
+          {"css": ".galeria img", "propietat": "aspect-ratio", "valors": ["1 / 1", "1"], "missatge": ".galeria img amb aspect-ratio: 1 / 1"},
+          {"css": ".galeria img", "propietat": "object-fit", "valor": "cover", "missatge": ".galeria img amb object-fit: cover"},
+          {"css": ".galeria figcaption", "propietat": "text-align", "valor": "center", "missatge": ".galeria figcaption amb text-align: center"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La galeria de la setmana cultural</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>.galeria</code>: <code>display: grid</code>, <code>grid-template-columns: repeat(auto-fill, minmax(140px, 1fr))</code> i <code>gap: 12px</code>.</li>
+  <li><code>.galeria img</code>: <code>display: block</code>, <code>width: 100%</code>, <code>aspect-ratio: 1 / 1</code> i <code>object-fit: cover</code>.</li>
+  <li><code>.galeria figcaption</code>: <code>text-align: center</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .galeria figure {
+    margin: 0;
+  }
+  .galeria figcaption {
+    font-size: 0.875rem;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Setmana cultural&lt;/h1&gt;
+&lt;div class="galeria"&gt;
+  &lt;figure&gt;
+    &lt;img src="exemple/paisatge.svg" alt="Muntanyes verdes amb el sol"&gt;
+    &lt;figcaption&gt;Excursió&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure&gt;
+    &lt;img src="exemple/portatil.svg" alt="Portàtil amb codi HTML a la pantalla"&gt;
+    &lt;figcaption&gt;Taller de web&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure&gt;
+    &lt;img src="exemple/servidor.svg" alt="Armari de servidor amb llums verds"&gt;
+    &lt;figcaption&gt;Visita al CPD&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure&gt;
+    &lt;img src="exemple/paisatge-quadrat.svg" alt="Muntanya amb el sol al darrere"&gt;
+    &lt;figcaption&gt;Concurs de fotografia&lt;/figcaption&gt;
+  &lt;/figure&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Copia amb cura el valor de <code>grid-template-columns</code>: parèntesis i comes.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>object-fit: cover</code> retalla el que sobra en lloc de deformar la imatge.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+  }
+  .galeria figure {
+    margin: 0;
+  }
+  .galeria img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+  .galeria figcaption {
+    font-size: 0.875rem;
+    text-align: center;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Setmana cultural&lt;/h1&gt;
+&lt;div class="galeria"&gt;
+  &lt;figure&gt;
+    &lt;img src="exemple/paisatge.svg" alt="Muntanyes verdes amb el sol"&gt;
+    &lt;figcaption&gt;Excursió&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure&gt;
+    &lt;img src="exemple/portatil.svg" alt="Portàtil amb codi HTML a la pantalla"&gt;
+    &lt;figcaption&gt;Taller de web&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure&gt;
+    &lt;img src="exemple/servidor.svg" alt="Armari de servidor amb llums verds"&gt;
+    &lt;figcaption&gt;Visita al CPD&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure&gt;
+    &lt;img src="exemple/paisatge-quadrat.svg" alt="Muntanya amb el sol al darrere"&gt;
+    &lt;figcaption&gt;Concurs de fotografia&lt;/figcaption&gt;
+  &lt;/figure&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Les quatre imatges tenen proporcions diferents, però totes es mostren com a quadrats iguals sense deformar-se, perquè <code>object-fit: cover</code> en retalla el que sobra. La graella posa tantes columnes com hi caben de com a mínim 140px, així que s'adapta sola a qualsevol pantalla.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què fa <code>object-fit: cover</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Deforma la imatge per omplir la caixa</label>
+          <label><input type="radio" name="q1" value="b"> Omple la caixa mantenint la proporció i retallant el que sobra</label>
+          <label><input type="radio" name="q1" value="c"> Amaga la imatge</label>
+          <p class="explicacio">Amb <code>contain</code> es veu sencera, amb franges buides.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Quina propietat fixa la proporció d'un element (per exemple, quadrat)?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>aspect-ratio</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>ratio</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>object-position</code></label>
+          <p class="explicacio"><code>aspect-ratio: 1 / 1</code>, <code>4 / 3</code>, <code>16 / 9</code>...</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què fa <code>repeat(auto-fill, minmax(150px, 1fr))</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Sempre 150 columnes</label>
+          <label><input type="radio" name="q3" value="b"> Tantes columnes com hi càpiguen, de com a mínim 150px</label>
+          <label><input type="radio" name="q3" value="c"> Una sola columna de 150px</label>
+          <p class="explicacio">L'espai sobrant es reparteix entre les columnes.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quina diferència hi ha entre <code>alt</code> i <code>&lt;figcaption&gt;</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Cap, s'hi posa el mateix</label>
+          <label><input type="radio" name="q4" value="b"> <code>alt</code> descriu la imatge per a qui no la veu; <code>figcaption</code> és el peu visible per a tothom</label>
+          <label><input type="radio" name="q4" value="c"> <code>figcaption</code> és obligatori</label>
+          <p class="explicacio">No han de repetir el mateix text.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/object-fit">object-fit</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/aspect-ratio">aspect-ratio</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/figure"><figure></a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

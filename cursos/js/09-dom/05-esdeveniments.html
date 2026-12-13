@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Esdeveniments · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Reaccionar al que fa l&#x27;usuari: addEventListener, l&#x27;objecte de l&#x27;esdeveniment, els esdeveniments més habituals (ratolí, teclat, focus, càrrega), treure escoltadors, opcions once i passive, propagació, preventDefault i delegació d&#x27;esdeveniments.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-09-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Esdeveniments</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="70"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Escoltar esdeveniments amb <code>addEventListener</code> i fer servir l'objecte de l'esdeveniment.</li>
+          <li>Conèixer els esdeveniments de ratolí, teclat, focus i càrrega més habituals.</li>
+          <li>Treure escoltadors amb <code>removeEventListener</code> i fer servir l'opció <code>once</code>.</li>
+          <li>Entendre la propagació (bombolla) i fer servir <code>stopPropagation</code> i <code>preventDefault</code>.</li>
+          <li>Aplicar la delegació d'esdeveniments.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">Què és un esdeveniment</h2>
+      <p>Un <strong>esdeveniment</strong> (<em>event</em>) és alguna cosa que passa a la pàgina: un clic, una tecla, un formulari que s'envia, la pàgina que acaba de carregar... La programació web és en gran part <strong>orientada a esdeveniments</strong>: el codi diu "quan passi això, fes allò" i espera.</p>
+      <h2 id="listener">addEventListener</h2>
+      <pre><code>const boto = document.getElementById("boto");
+
+boto.addEventListener("click", () =&gt; {
+  console.log("Has fet clic!");
+});</code></pre>
+      <ul>
+        <li>El primer argument és el <strong>tipus</strong> d'esdeveniment, en text i sense "on" (<code>"click"</code>, no <code>"onclick"</code>).</li>
+        <li>El segon és la funció que s'executarà, l'<strong>escoltador</strong> (<em>listener</em>) o gestor. És un callback: el navegador el crida quan toca.</li>
+        <li>Un mateix element pot tenir diversos escoltadors per al mateix esdeveniment, i s'executen tots, en ordre.</li>
+      </ul>
+      <h2 id="antigues">Les maneres antigues</h2>
+      <p>Trobaràs dues altres maneres, que és millor no fer servir en codi nou:</p>
+      <pre><code>&lt;button onclick="saluda()"&gt;Hola&lt;/button&gt;   &lt;!-- atribut HTML --&gt;
+
+boto.onclick = () =&gt; { ... };              // propietat</code></pre>
+      <p>L'atribut barreja HTML i JavaScript i obliga a fer servir funcions globals. La propietat només admet <strong>un</strong> gestor: assignar-ne un altre substitueix l'anterior.</p>
+      <h2 id="objecte">L'objecte de l'esdeveniment</h2>
+      <p>El navegador passa a l'escoltador un objecte amb informació sobre el que ha passat:</p>
+      <pre><code>boto.addEventListener("click", (event) =&gt; {
+  console.log(event.type);           // "click"
+  console.log(event.target);         // l'element on s'ha fet clic
+  console.log(event.currentTarget);  // l'element que té l'escoltador
+  console.log(event.clientX, event.clientY);   // posició del ratolí
+});</code></pre>
+      <p>Per costum, el paràmetre es diu <code>event</code>, <code>evt</code> o <code>e</code>. La diferència entre <code>target</code> i <code>currentTarget</code> és important amb la propagació (més avall).</p>
+      <p>Dins d'una funció normal (no fletxa), <code>this</code> és el <code>currentTarget</code>. Amb funcions fletxa, fes servir <code>event.currentTarget</code>.</p>
+      <h2 id="tipus">Esdeveniments habituals</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Tipus</th><th>Esdeveniments</th></tr></thead>
+  <tbody>
+    <tr><td>Ratolí i punter</td><td><code>click</code>, <code>dblclick</code>, <code>contextmenu</code> (botó dret), <code>mousedown</code>, <code>mouseup</code>, <code>mousemove</code>, <code>mouseover</code>/<code>mouseout</code>, <code>mouseenter</code>/<code>mouseleave</code>, <code>pointerdown</code>, <code>pointermove</code>, <code>pointerup</code></td></tr>
+    <tr><td>Teclat</td><td><code>keydown</code>, <code>keyup</code></td></tr>
+    <tr><td>Focus</td><td><code>focus</code>, <code>blur</code> (no es propaguen), <code>focusin</code>, <code>focusout</code> (sí que es propaguen)</td></tr>
+    <tr><td>Formularis</td><td><code>input</code>, <code>change</code>, <code>submit</code>, <code>reset</code> (lliçó següent)</td></tr>
+    <tr><td>Document i finestra</td><td><code>DOMContentLoaded</code>, <code>load</code>, <code>resize</code>, <code>scroll</code>, <code>beforeunload</code></td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Els esdeveniments <strong>pointer</strong> funcionen igual amb ratolí, dit (pantalla tàctil) o llapis, i són els recomanats per a interaccions noves.</p>
+      <p><code>mouseenter</code> i <code>mouseleave</code> només es produeixen en entrar i sortir de l'element; <code>mouseover</code> i <code>mouseout</code>, també en passar pels seus fills.</p>
+      <h2 id="teclat">El teclat</h2>
+      <pre><code>document.addEventListener("keydown", (event) =&gt; {
+  console.log(event.key);    // "a", "A", "Enter", "ArrowUp", "Escape"...
+  console.log(event.code);   // "KeyA", "Enter", "ArrowUp"... (la tecla física)
+  if (event.key === "Escape") {
+    tancaFinestra();
+  }
+  if (event.ctrlKey &amp;&amp; event.key === "s") {
+    event.preventDefault();   // evita el "Desa la pàgina" del navegador
+    desa();
+  }
+});</code></pre>
+      <ul>
+        <li><code>key</code> és el caràcter o el nom de la tecla, tenint en compte la distribució del teclat i Maj.</li>
+        <li><code>code</code> és la tecla física, sigui quina sigui la distribució.</li>
+        <li><code>ctrlKey</code>, <code>shiftKey</code>, <code>altKey</code> i <code>metaKey</code> diuen si s'estan prement aquestes tecles.</li>
+      </ul>
+      <p>L'antic <code>keypress</code> i la propietat <code>keyCode</code> estan obsolets: fes servir <code>keydown</code> i <code>key</code>.</p>
+      <h2 id="treure">Treure escoltadors i opcions</h2>
+      <p>Per treure un escoltador, cal passar <strong>la mateixa funció</strong>, així que ha de tenir nom (o estar en una variable):</p>
+      <pre><code>function mostraPosicio(event) {
+  console.log(event.clientX, event.clientY);
+}
+
+document.addEventListener("mousemove", mostraPosicio);
+document.removeEventListener("mousemove", mostraPosicio);</code></pre>
+      <p>El tercer argument d'<code>addEventListener</code> pot ser un objecte d'opcions:</p>
+      <ul>
+        <li><code>{ once: true }</code>: l'escoltador s'executa <strong>una sola vegada</strong> i es treu sol.</li>
+        <li><code>{ passive: true }</code>: promet que no cridaràs <code>preventDefault</code>. El navegador pot fer el desplaçament (<code>scroll</code>, <code>touchmove</code>, <code>wheel</code>) més fluid.</li>
+        <li><code>{ capture: true }</code>: l'escoltador actua a la fase de captura (més avall).</li>
+      </ul>
+      <pre><code>boto.addEventListener("click", () =&gt; console.log("Només una vegada"), { once: true });</code></pre>
+      <h2 id="propagacio">La propagació: bombolla</h2>
+      <p>Quan fas clic en un element, l'esdeveniment no només passa en aquell element: <strong>puja</strong> per tots els seus avantpassats fins a <code>document</code> i <code>window</code>, com una <strong>bombolla</strong> (<em>bubbling</em>). Si fas clic en un botó dins d'un <code>div</code> dins del <code>body</code>, s'executen els escoltadors de <code>click</code> del botó, després els del <code>div</code>, després els del <code>body</code>...</p>
+      <pre><code>&lt;div id="caixa"&gt;
+  &lt;button id="boto"&gt;Clic&lt;/button&gt;
+&lt;/div&gt;
+
+caixa.addEventListener("click", (e) =&gt; {
+  console.log("caixa", e.target.id, e.currentTarget.id);   // caixa boto caixa
+});</code></pre>
+      <ul>
+        <li><code>event.target</code>: on ha començat l'esdeveniment (el botó).</li>
+        <li><code>event.currentTarget</code>: l'element de l'escoltador que s'està executant (la caixa).</li>
+      </ul>
+      <p>Abans de la bombolla hi ha una fase de <strong>captura</strong>, que baixa des de <code>window</code> fins a l'element; poques vegades la necessitaràs.</p>
+      <p><code>event.stopPropagation()</code> atura la pujada: els avantpassats no se n'assabenten. Fes-lo servir amb compte, perquè pot trencar altres parts de la pàgina que escolten més amunt.</p>
+      <h2 id="preventdefault">preventDefault</h2>
+      <p>Molts esdeveniments tenen una <strong>acció per defecte</strong> del navegador: un enllaç navega, un formulari s'envia i recarrega la pàgina, el botó dret obre el menú contextual... <code>event.preventDefault()</code> l'anul·la:</p>
+      <pre><code>enllac.addEventListener("click", (event) =&gt; {
+  event.preventDefault();   // no navega
+  mostraVistaPrevia(enllac.href);
+});</code></pre>
+      <p>No confonguis les dues: <code>preventDefault</code> atura l'acció del <strong>navegador</strong>; <code>stopPropagation</code>, la <strong>pujada</strong> de l'esdeveniment.</p>
+      <h2 id="delegacio">Delegació d'esdeveniments</h2>
+      <p>Gràcies a la bombolla, en lloc de posar un escoltador a <strong>cada</strong> botó d'una llista, en pots posar <strong>un sol</strong> al contenidor i mirar on s'ha fet clic:</p>
+      <pre><code>llista.addEventListener("click", (event) =&gt; {
+  const boto = event.target.closest(".elimina");
+  if (!boto) return;            // el clic no ha estat en un botó .elimina
+  boto.closest("li").remove();
+});</code></pre>
+      <p>Avantatges:</p>
+      <ul>
+        <li>Un sol escoltador en lloc de cent.</li>
+        <li>Funciona també amb els elements que s'afegeixin <strong>després</strong> (que no existien quan vas posar els escoltadors).</li>
+      </ul>
+      <p>Fes servir <code>closest</code> i no només <code>event.target.matches(...)</code>: si el botó conté un <code>&lt;span&gt;</code> o una icona, el <code>target</code> pot ser aquest element de dins.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Fes clic a diferents llocs de la caixa i prem tecles.</p>
+      <div class="editor" data-titol="Prova-ho: l'objecte de l'esdeveniment" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;div id="caixa" style="padding: 1rem; border: 2px dashed gray;"&gt;
+  Caixa &lt;button id="boto"&gt;Botó&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  document.getElementById("caixa").addEventListener("click", (event) =&gt; {
+    console.log("target:", event.target.id || event.target.nodeName, "| currentTarget:", event.currentTarget.id);
+  });
+
+  document.addEventListener("keydown", (event) =&gt; {
+    console.log("key:", event.key, "| code:", event.code);
+  });
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Fes clic diverses vegades a cada element.</p>
+      <div class="editor" data-titol="Prova-ho: once, preventDefault i stopPropagation" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;a id="enllac" href="https://exemple.cat"&gt;Enllaç que no navega&lt;/a&gt;
+&lt;div id="externa" style="padding: 1rem; background: #eef;"&gt;
+  Externa &lt;button id="intern"&gt;Intern&lt;/button&gt;
+&lt;/div&gt;
+&lt;button id="unic"&gt;Només una vegada&lt;/button&gt;
+
+&lt;script&gt;
+  document.getElementById("enllac").addEventListener("click", (event) =&gt; {
+    event.preventDefault();
+    console.log("Enllaç clicat, però no navega");
+  });
+
+  document.getElementById("externa").addEventListener("click", () =&gt; console.log("Clic a l'externa"));
+  document.getElementById("intern").addEventListener("click", (event) =&gt; {
+    console.log("Clic a l'intern");
+    event.stopPropagation();
+  });
+
+  document.getElementById("unic").addEventListener("click", () =&gt; console.log("Primer clic!"), { once: true });
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Afegeix elements nous i elimina'ls: tots funcionen amb un sol escoltador.</p>
+      <div class="editor" data-titol="Prova-ho: delegació" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;ul id="llista"&gt;
+  &lt;li&gt;Marta &lt;button class="elimina"&gt;✕&lt;/button&gt;&lt;/li&gt;
+  &lt;li&gt;Pau &lt;button class="elimina"&gt;✕&lt;/button&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;button id="afegeix"&gt;Afegeix&lt;/button&gt;
+
+&lt;script&gt;
+  const llista = document.getElementById("llista");
+  let n = 1;
+
+  llista.addEventListener("click", (event) =&gt; {
+    const boto = event.target.closest(".elimina");
+    if (!boto) return;
+    boto.closest("li").remove();
+  });
+
+  document.getElementById("afegeix").addEventListener("click", () =&gt; {
+    const li = document.createElement("li");
+    li.textContent = "Nou " + n++ + " ";
+    const boto = document.createElement("button");
+    boto.className = "elimina";
+    boto.textContent = "✕";
+    li.append(boto);
+    llista.append(li);
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Cridar la funció en lloc de passar-la</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>boto.addEventListener("click", saluda());   // s'executa ara</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>boto.addEventListener("click", saluda);</code></pre>
+          <p>Com amb <code>setTimeout</code>: passa la funció, sense parèntesis.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Posar on al tipus</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>boto.addEventListener("onclick", saluda);   // no passa mai</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>boto.addEventListener("click", saluda);</code></pre>
+          <p>El tipus no porta <code>on</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>removeEventListener amb una funció nova</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>el.addEventListener("click", () =&gt; fes());
+el.removeEventListener("click", () =&gt; fes());   // no la treu</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const gestor = () =&gt; fes();
+el.addEventListener("click", gestor);
+el.removeEventListener("click", gestor);</code></pre>
+          <p>Dues funcions fletxa iguals són dues funcions diferents.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Escoltadors als elements que encara no existeixen</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>document.querySelectorAll(".elimina").forEach(...);
+// els botons afegits després no responen</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>llista.addEventListener("click", (e) =&gt; {
+  const boto = e.target.closest(".elimina");
+  if (boto) { ... }
+});</code></pre>
+          <p>Amb delegació, també funcionen els nous.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>element.addEventListener("tipus", funcio)</code> executa la funció quan passa l'esdeveniment.</li>
+          <li>L'objecte de l'esdeveniment té <code>type</code>, <code>target</code>, <code>currentTarget</code>, <code>key</code>, <code>clientX</code>...</li>
+          <li>Ratolí i punter (<code>click</code>, <code>pointerdown</code>...), teclat (<code>keydown</code>, amb <code>event.key</code>), focus i càrrega (<code>DOMContentLoaded</code>, <code>load</code>).</li>
+          <li><code>removeEventListener</code> necessita la mateixa funció; <code>{ once: true }</code> l'executa una vegada.</li>
+          <li>Els esdeveniments pugen pels avantpassats (bombolla). <code>stopPropagation</code> ho atura; <code>preventDefault</code> anul·la l'acció del navegador.</li>
+          <li>Delegació: un escoltador al contenidor i <code>event.target.closest(selector)</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "document.querySelectorAll(&#39;#opcions .vota&#39;)[0].click(); [...document.querySelectorAll(&#39;#opcions .vots&#39;)].map((s) => s.textContent.trim()).join(&#39;,&#39;) === &#39;1,0,0&#39; &amp;&amp; document.getElementById(&#39;total&#39;).textContent.trim() === &#39;Vots: 1&#39;", "missatge": "Votar la primera opció hi suma un vot i el total és 1"},
+          {"js": "document.querySelectorAll(&#39;#opcions .vota&#39;)[2].click(); document.querySelectorAll(&#39;#opcions .vota&#39;)[2].click(); [...document.querySelectorAll(&#39;#opcions .vots&#39;)].map((s) => s.textContent.trim()).join(&#39;,&#39;) === &#39;1,0,2&#39; &amp;&amp; document.getElementById(&#39;total&#39;).textContent.trim() === &#39;Vots: 3&#39;", "missatge": "Cada opció compta els seus vots i el total és 3"},
+          {"js": "document.querySelector(&#39;#opcions .nom&#39;).click(); document.querySelectorAll(&#39;#opcions .vots&#39;)[1].click(); document.getElementById(&#39;opcions&#39;).click(); [...document.querySelectorAll(&#39;#opcions .vots&#39;)].map((s) => s.textContent.trim()).join(&#39;,&#39;) === &#39;1,0,2&#39; &amp;&amp; document.getElementById(&#39;total&#39;).textContent.trim() === &#39;Vots: 3&#39;", "missatge": "Fer clic fora dels botons no canvia res"},
+          {"js": "(function(){ const li = document.createElement(&#39;li&#39;); li.innerHTML = &#39;<span class=\"nom\">Teatre</span> <button class=\"vota\">Vota</button> <span class=\"vots\">0</span>&#39;; document.getElementById(&#39;opcions&#39;).append(li); li.querySelector(&#39;.vota&#39;).click(); return li.querySelector(&#39;.vots&#39;).textContent.trim() === &#39;1&#39; &amp;&amp; document.getElementById(&#39;total&#39;).textContent.trim() === &#39;Vots: 4&#39;; })()", "missatge": "Funciona també amb una opció afegida després (delegació)"},
+          {"patro": "closest(", "missatge": "Fas servir closest per trobar el botó i l&#39;opció"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">Votació de la sortida</h3>
+        <p>La classe vota on fer la sortida de final de curs. Amb <strong>un sol escoltador</strong> al <code>ul#opcions</code> (delegació):</p>
+      <ol>
+        <li>Quan es fa clic en un botó <strong>Vota</strong>, el <code>span.vots</code> de la <strong>mateixa opció</strong> augmenta en 1.</li>
+        <li>Fer clic en altres llocs de la llista (el nom, el número) no fa res.</li>
+        <li><code>#total</code> mostra el total de vots: <strong>Vots: 3</strong>.</li>
+      </ol>
+      <p>Ha de funcionar també amb les opcions que s'afegeixin a la llista més endavant. No posis escoltadors a cada botó.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;ul id="opcions"&gt;
+  &lt;li&gt;&lt;span class="nom"&gt;Excursió a la muntanya&lt;/span&gt; &lt;button class="vota"&gt;Vota&lt;/button&gt; &lt;span class="vots"&gt;0&lt;/span&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;span class="nom"&gt;Visita a un museu&lt;/span&gt; &lt;button class="vota"&gt;Vota&lt;/button&gt; &lt;span class="vots"&gt;0&lt;/span&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;span class="nom"&gt;Jornada esportiva&lt;/span&gt; &lt;button class="vota"&gt;Vota&lt;/button&gt; &lt;span class="vots"&gt;0&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p id="total"&gt;Vots: 0&lt;/p&gt;
+
+&lt;script&gt;
+  const opcions = document.getElementById("opcions");
+
+  // Un sol escoltador a opcions
+
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>opcions.addEventListener("click", (event) =&gt; { ... });</code></p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Dins: <code>const boto = event.target.closest(".vota"); if (!boto) return;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>L'opció és <code>boto.closest("li")</code> i el comptador, <code>opcio.querySelector(".vots")</code>. Converteix el text amb <code>Number</code>, suma 1 i torna'l a posar.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 4</summary>
+          <div><p>Per al total, suma tots els <code>.vots</code> (amb <code>querySelectorAll</code> i un bucle o <code>reduce</code>), o porta una variable <code>total</code> que augmenti a cada vot.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;ul id="opcions"&gt;
+  &lt;li&gt;&lt;span class="nom"&gt;Excursió a la muntanya&lt;/span&gt; &lt;button class="vota"&gt;Vota&lt;/button&gt; &lt;span class="vots"&gt;0&lt;/span&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;span class="nom"&gt;Visita a un museu&lt;/span&gt; &lt;button class="vota"&gt;Vota&lt;/button&gt; &lt;span class="vots"&gt;0&lt;/span&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;span class="nom"&gt;Jornada esportiva&lt;/span&gt; &lt;button class="vota"&gt;Vota&lt;/button&gt; &lt;span class="vots"&gt;0&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p id="total"&gt;Vots: 0&lt;/p&gt;
+
+&lt;script&gt;
+  const opcions = document.getElementById("opcions");
+  let total = 0;
+
+  opcions.addEventListener("click", (event) =&gt; {
+    const boto = event.target.closest(".vota");
+    if (!boto) {
+      return;
+    }
+
+    const vots = boto.closest("li").querySelector(".vots");
+    vots.textContent = Number(vots.textContent) + 1;
+
+    total++;
+    document.getElementById("total").textContent = "Vots: " + total;
+  });
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Tots els clics de dins de la llista pugen fins a <code>#opcions</code>, on hi ha l'únic escoltador. <code>event.target.closest(".vota")</code> diu si el clic ha estat en un botó de votar (o dins d'un); si no, no es fa res. A partir del botó, <code>closest("li")</code> troba la seva opció i, dins, el comptador. Com que l'escoltador és al contenidor, les opcions que s'afegeixen després també funcionen.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin és el primer argument correcte d'addEventListener per a un clic?</legend>
+          <label><input type="radio" name="q1" value="a"> "onclick"</label>
+          <label><input type="radio" name="q1" value="b"> "click"</label>
+          <label><input type="radio" name="q1" value="c"> "Click"</label>
+          <label><input type="radio" name="q1" value="d"> click</label>
+          <p class="explicacio">Sense on i en minúscules.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quina diferència hi ha entre <code>event.target</code> i <code>event.currentTarget</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Cap</label>
+          <label><input type="radio" name="q2" value="b"> target és on ha començat; currentTarget és l'element de l'escoltador</label>
+          <label><input type="radio" name="q2" value="c"> target és el pare</label>
+          <label><input type="radio" name="q2" value="d"> currentTarget és sempre document</label>
+          <p class="explicacio">Amb la bombolla poden ser diferents.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què fa <code>event.preventDefault()</code> en un enllaç?</legend>
+          <label><input type="radio" name="q3" value="a"> Atura la bombolla</label>
+          <label><input type="radio" name="q3" value="b"> Evita que navegui</label>
+          <label><input type="radio" name="q3" value="c"> Esborra l'enllaç</label>
+          <label><input type="radio" name="q3" value="d"> Obre una pestanya</label>
+          <p class="explicacio">Anul·la l'acció per defecte del navegador.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quin és l'avantatge principal de la delegació?</legend>
+          <label><input type="radio" name="q4" value="a"> És més bonic</label>
+          <label><input type="radio" name="q4" value="b"> Un sol escoltador serveix per a molts elements, també els que s'afegeixin després</label>
+          <label><input type="radio" name="q4" value="c"> Evita la bombolla</label>
+          <label><input type="radio" name="q4" value="d"> Fa els clics més ràpids</label>
+          <p class="explicacio">Gràcies a la bombolla.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Quina propietat diu quina tecla s'ha premut, tenint en compte la distribució del teclat?</legend>
+          <label><input type="radio" name="q5" value="a"> event.keyCode</label>
+          <label><input type="radio" name="q5" value="b"> event.key</label>
+          <label><input type="radio" name="q5" value="c"> event.which</label>
+          <label><input type="radio" name="q5" value="d"> event.tecla</label>
+          <p class="explicacio">keyCode i which estan obsolets; code és la tecla física.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>6. Què fa l'opció <code>{ once: true }</code>?</legend>
+          <label><input type="radio" name="q6" value="a"> Executa l'escoltador una sola vegada</label>
+          <label><input type="radio" name="q6" value="b"> Atura la bombolla</label>
+          <label><input type="radio" name="q6" value="c"> Fa l'escoltador passiu</label>
+          <label><input type="radio" name="q6" value="d"> L'executa a la fase de captura</label>
+          <p class="explicacio">Després es treu sol.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events">MDN: Introducció als esdeveniments</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener">MDN: addEventListener()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling">MDN: Event bubbling</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/key">MDN: KeyboardEvent.key</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

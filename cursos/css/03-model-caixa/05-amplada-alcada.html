@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amplada i alçada · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Les propietats width i height: el valor auto, les mides fixes i en percentatge, per què una alçada en % sovint no funciona, min-width i min-height, què passa quan el contingut no hi cap, i les paraules clau min-content, max-content i fit-content.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-03-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Amplada i alçada</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com funcionen <code>width</code> i <code>height</code> amb <code>auto</code>, mides i percentatges.</li>
+          <li>Per què <code>height</code> en percentatge sovint no fa res.</li>
+          <li>Com fer servir <code>min-width</code> i <code>min-height</code> per no tallar el contingut.</li>
+          <li>Què fan <code>min-content</code>, <code>max-content</code> i <code>fit-content</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="auto">El valor inicial: auto</h2>
+      <p>El valor inicial de <code>width</code> i <code>height</code> és <code>auto</code>, i normalment és el millor:</p>
+      <ul>
+  <li>Amb <code>width: auto</code>, un element de bloc ocupa <strong>tota l'amplada</strong> disponible (menys els seus marges).</li>
+  <li>Amb <code>height: auto</code>, l'alçada és la que necessita el <strong>contingut</strong>: si hi afegeixes text, creix.</li>
+</ul>
+      <p>Per això, en la majoria d'elements <strong>no cal</strong> posar ni <code>width</code> ni <code>height</code>.</p>
+      <h2 id="mides">Mides fixes i percentatges</h2>
+      <pre><code>.targeta {
+  width: 300px;    /* sempre 300px */
+}
+.columna {
+  width: 50%;      /* la meitat de l'amplada del contenidor */
+}</code></pre>
+      <p>Un <code>width</code> en percentatge es calcula sobre l'amplada del <strong>bloc contenidor</strong> (normalment, el pare). És molt útil per a dissenys que s'adapten a la pantalla. També pots fer servir unitats de la finestra, com <code>vw</code> i <code>vh</code> (ho veuràs a «Unitats»).</p>
+      <p>Recorda que, per defecte, <code>width</code> és només el <strong>contingut</strong>: el padding i la vora s'hi sumen.</p>
+      <h2 id="height-percent">Per què height: 50% no fa res?</h2>
+      <p>Un <code>height</code> en percentatge es calcula sobre l'alçada del contenidor... però només si el contenidor té una alçada <strong>definida</strong>. Si el pare té <code>height: auto</code> (depèn dels fills), el navegador no pot calcular el percentatge, i el tracta com <code>auto</code>.</p>
+      <pre><code>.pare {
+  /* sense height */
+}
+.fill {
+  height: 50%;   /* no fa res: el pare no té una alçada definida */
+}</code></pre>
+      <h2 id="desbordament">Quan el contingut no hi cap</h2>
+      <p>Una alçada fixa és perillosa: si el text és més llarg del que esperaves (una traducció, una mida de lletra més gran que ha triat l'usuari), el contingut <strong>surt fora</strong> de la caixa i es pot encavalcar amb el que hi ha a sota.</p>
+      <pre><code>.avis {
+  height: 60px;        /* si el text ocupa més, es desborda */
+}</code></pre>
+      <p>Aquest desbordament es controla amb <code>overflow</code>, que veuràs a la seva lliçó. Però la millor solució sol ser no fixar l'alçada.</p>
+      <h2 id="min">min-width i min-height</h2>
+      <p><code>min-height</code> diu «com a <strong>mínim</strong> aquesta alçada, però si el contingut en necessita més, creix». És el que gairebé sempre vols en lloc de <code>height</code>:</p>
+      <pre><code>.avis {
+  min-height: 60px;    /* mai més baix de 60px, però creix si cal */
+}</code></pre>
+      <p><code>min-width</code> fa el mateix amb l'amplada. I <code>max-width</code> i <code>max-height</code> posen un <strong>màxim</strong>; <code>max-width</code> és tan important que té la seva pròpia lliçó, la següent.</p>
+      <h2 id="linia">Elements de línia</h2>
+      <p>Als elements de línia no reemplaçats (<code>&lt;span&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;strong&gt;</code>...), <code>width</code> i <code>height</code> <strong>no s'apliquen</strong>. Les imatges (<code>&lt;img&gt;</code>) també són de línia, però són elements <strong>reemplaçats</strong> (el seu contingut ve de fora), i en canvi sí que en fan cas.</p>
+      <p>Si una imatge té <code>width</code> i no <code>height</code>, l'alçada es calcula automàticament per mantenir la proporció. Si poses les dues sense respectar la proporció, la imatge queda <strong>deformada</strong>:</p>
+      <pre><code>img {
+  width: 200px;
+  height: auto;   /* manté la proporció */
+}</code></pre>
+      <h2 id="intrinseques">min-content, max-content i fit-content</h2>
+      <p>Aquestes paraules clau fan que la mida depengui del contingut:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Valor</th><th scope="col">Amplada resultant</th></tr></thead>
+    <tbody>
+      <tr><td><code>min-content</code></td><td>La més estreta possible: tan ampla com la paraula (o la imatge) més llarga.</td></tr>
+      <tr><td><code>max-content</code></td><td>Tot el contingut en una sola línia, encara que no hi càpiga.</td></tr>
+      <tr><td><code>fit-content</code></td><td>Com <code>max-content</code>, però sense passar de l'espai disponible.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p><code>width: fit-content</code> va molt bé per a un bloc que vols que s'ajusti al text (una etiqueta, un botó) però que continuï començant en una línia nova.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Afegeix text als dos avisos: el de <code>height</code> es desborda i el de <code>min-height</code> creix. Canvia el <code>width</code> de <code>.etiqueta</code> per <code>min-content</code> o <code>max-content</code>.</p>
+      <div class="editor" data-titol="Prova-ho: height, min-height i fit-content">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .avis {
+    width: 60%;
+    background-color: #fef3c7;
+    border: 2px solid #f59e0b;
+    margin-bottom: 40px;
+  }
+  .fix {
+    height: 50px;
+  }
+  .minim {
+    min-height: 50px;
+  }
+  .etiqueta {
+    width: fit-content;
+    background-color: #1d4ed8;
+    color: white;
+    padding: 4px 10px;
+  }
+  img {
+    width: 200px;
+    height: auto;
+  }
+&lt;/style&gt;
+
+&lt;div class="avis fix"&gt;height: 50px. Si el text és llarg, surt fora de la caixa i es fica a sobre del que ve després.&lt;/div&gt;
+&lt;div class="avis minim"&gt;min-height: 50px. Si el text és llarg, la caixa creix i tot queda dins.&lt;/div&gt;
+&lt;div class="etiqueta"&gt;width: fit-content&lt;/div&gt;
+&lt;p&gt;&lt;img src="exemple/paisatge.svg" alt="Paisatge de muntanya amb un llac"&gt;&lt;/p&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Alçada fixa amb text variable</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.targeta { height: 120px; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.targeta { min-height: 120px; }</code></pre>
+          <p>Si el text creix, una alçada fixa el fa desbordar. <code>min-height</code> deixa créixer la caixa.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>height en % sense alçada al pare</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.fill { height: 100%; }  /* el pare no té height */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.pare { height: 300px; }
+.fill { height: 100%; }</code></pre>
+          <p>Un percentatge d'alçada necessita un contenidor amb alçada definida.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Imatge deformada</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>img { width: 300px; height: 300px; }  /* la foto és apaïsada */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>img { width: 300px; height: auto; }</code></pre>
+          <p>Amb <code>height: auto</code>, la imatge manté la proporció.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>width: 100% amb padding</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.camp { width: 100%; padding: 10px; }  /* surt del contenidor */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.camp { width: 100%; padding: 10px; box-sizing: border-box; }</code></pre>
+          <p>Amb <code>content-box</code>, el padding s'afegeix al 100 %.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>width: auto</code> ocupa tota l'amplada disponible i <code>height: auto</code> s'adapta al contingut: sovint és el millor.</li>
+          <li>Els percentatges d'amplada es calculen sobre el contenidor; els d'alçada només funcionen si el contenidor té alçada definida.</li>
+          <li>Una alçada fixa pot fer desbordar el contingut: fes servir <code>min-height</code>.</li>
+          <li>Els elements de línia ignoren <code>width</code> i <code>height</code>, però les imatges no. Amb <code>height: auto</code> mantenen la proporció.</li>
+          <li><code>min-content</code>, <code>max-content</code> i <code>fit-content</code> fan que la mida depengui del contingut.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".fitxa", "propietat": "width", "valor": "45%", "missatge": ".fitxa amb width: 45%"},
+          {"css": ".fitxa", "propietat": "min-height", "valor": "120px", "missatge": ".fitxa amb min-height: 120px"},
+          {"css": ".fitxa", "propietat": "height", "cap": true, "missatge": "que .fitxa ja no tingui height (fa desbordar el text)"},
+          {"css": ".fitxa img", "propietat": "width", "valor": "100px", "missatge": ".fitxa img amb width: 100px"},
+          {"css": ".fitxa img", "propietat": "height", "valor": "auto", "missatge": ".fitxa img amb height: auto"},
+          {"css": ".estat", "propietat": "width", "valor": "fit-content", "missatge": ".estat amb width: fit-content"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Les fitxes dels mòduls</h3>
+        <p><strong>Enunciat:</strong> les fitxes dels mòduls tenen problemes de mida. Arregla-les:
+<ol>
+  <li><code>.fitxa</code>: <code>width: 45%</code> i, en lloc de l'alçada fixa que té ara, <code>min-height: 120px</code> (treu el <code>height</code>).</li>
+  <li><code>.fitxa img</code>: <code>width: 100px</code> i <code>height: auto</code>, perquè no es deformi.</li>
+  <li><code>.estat</code>: <code>width: fit-content</code>, perquè el fons s'ajusti al text.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  .fitxa {
+    height: 120px;
+    border: 2px solid #0f766e;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .fitxa img {
+    width: 100px;
+    height: 100px;
+  }
+  .estat {
+    background-color: #0f766e;
+    color: white;
+    padding: 2px 8px;
+  }
+&lt;/style&gt;
+
+&lt;div class="fitxa"&gt;
+  &lt;img src="exemple/portatil.svg" alt="Il·lustració d'un portàtil"&gt;
+  &lt;h2&gt;Programació&lt;/h2&gt;
+  &lt;p class="estat"&gt;En curs&lt;/p&gt;
+  &lt;p&gt;Fonaments de programació amb Java: variables, estructures de control, funcions, objectes i proves.&lt;/p&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Canvia <code>height: 120px;</code> per <code>min-height: 120px;</code> a <code>.fitxa</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>A la imatge, canvia <code>height: 100px</code> per <code>height: auto</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>width: fit-content;</code> a <code>.estat</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  .fitxa {
+    width: 45%;
+    min-height: 120px;
+    border: 2px solid #0f766e;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .fitxa img {
+    width: 100px;
+    height: auto;
+  }
+  .estat {
+    width: fit-content;
+    background-color: #0f766e;
+    color: white;
+    padding: 2px 8px;
+  }
+&lt;/style&gt;
+
+&lt;div class="fitxa"&gt;
+  &lt;img src="exemple/portatil.svg" alt="Il·lustració d'un portàtil"&gt;
+  &lt;h2&gt;Programació&lt;/h2&gt;
+  &lt;p class="estat"&gt;En curs&lt;/p&gt;
+  &lt;p&gt;Fonaments de programació amb Java: variables, estructures de control, funcions, objectes i proves.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Amb <code>min-height</code>, la fitxa fa com a mínim 120px, però creix quan el text no hi cap (al 45 % d'amplada, el text ocupa més línies). La imatge manté la proporció amb <code>height: auto</code>, i el fons de <code>.estat</code> ja no ocupa tota la línia.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin és el valor inicial de <code>width</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>100%</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>auto</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>0</code></label>
+          <p class="explicacio">Amb <code>auto</code>, un bloc ocupa tota l'amplada disponible.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Per què <code>height: 50%</code> no fa res en un fill?</legend>
+          <label><input type="radio" name="q2" value="a"> Perquè l'alçada no admet %</label>
+          <label><input type="radio" name="q2" value="b"> Perquè el pare no té una alçada definida</label>
+          <label><input type="radio" name="q2" value="c"> Perquè cal <code>!important</code></label>
+          <p class="explicacio">El percentatge es calcula sobre l'alçada del contenidor.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quina propietat deixa créixer la caixa si el contingut no hi cap?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>height</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>min-height</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>max-height</code></label>
+          <p class="explicacio"><code>min-height</code> és un mínim, no una alçada fixa.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>4. A quin d'aquests elements <strong>no</strong> li fa res <code>width: 100px</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>&lt;div&gt;</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>&lt;img&gt;</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>&lt;span&gt;</code></label>
+          <p class="explicacio">És un element de línia no reemplaçat.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Què fa <code>width: fit-content</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> Ocupa tota l'amplada</label>
+          <label><input type="radio" name="q5" value="b"> S'ajusta al contingut sense passar de l'espai disponible</label>
+          <label><input type="radio" name="q5" value="c"> Fa la caixa tan estreta com la paraula més llarga</label>
+          <p class="explicacio">La tercera opció és <code>min-content</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/width">width</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/height">height</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/min-height">min-height</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Llistes de descripció · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Llistes de descripció amb dl, dt i dd: glossaris, fitxes de dades i parells nom-valor.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-05-07">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Llistes de descripció</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="15"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Per a què serveix una llista de descripció.</li>
+          <li>Com es fa amb <code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code> i <code>&lt;dd&gt;</code>.</li>
+          <li>Com posar diversos termes o diverses descripcions en un mateix grup.</li>
+          <li>Com agrupar cada parell amb <code>&lt;div&gt;</code> per donar-hi estil.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="dl">Parells de termes i descripcions</h2>
+      <p>La tercera mena de llista no és de punts ni de números, sinó de <strong>parells</strong>: un terme i la seva descripció. És perfecta per a un glossari, una fitxa tècnica o qualsevol conjunt de dades del tipus «nom: valor».</p>
+      <pre><code>&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;Llenguatge de marcatge que defineix l'estructura de les pàgines web.&lt;/dd&gt;
+
+  &lt;dt&gt;CSS&lt;/dt&gt;
+  &lt;dd&gt;Llenguatge que defineix l'aspecte de les pàgines web.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+      <ul>
+  <li><code>&lt;dl&gt;</code> (<i lang="en">description list</i>) conté tota la llista.</li>
+  <li><code>&lt;dt&gt;</code> (<i lang="en">description term</i>) és el terme o el nom.</li>
+  <li><code>&lt;dd&gt;</code> (<i lang="en">description details</i>) és la descripció o el valor.</li>
+</ul>
+      <p>Per defecte, el navegador mostra cada <code>&lt;dd&gt;</code> en una línia nova i amb un marge a l'esquerra. El <a href="../../../glossari.html">glossari de CodiClar</a> està fet exactament així.</p>
+      <h2 id="diversos">Diversos termes o diverses descripcions</h2>
+      <p>Un grup pot tenir més d'un <code>&lt;dt&gt;</code> (sinònims que comparteixen descripció) o més d'un <code>&lt;dd&gt;</code> (un terme amb diversos significats o valors):</p>
+      <pre><code>&lt;dl&gt;
+  &lt;dt&gt;Navegador&lt;/dt&gt;
+  &lt;dt&gt;Browser&lt;/dt&gt;
+  &lt;dd&gt;Programa que mostra les pàgines web.&lt;/dd&gt;
+
+  &lt;dt&gt;Ports oberts&lt;/dt&gt;
+  &lt;dd&gt;80 (HTTP)&lt;/dd&gt;
+  &lt;dd&gt;443 (HTTPS)&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+      <h2 id="fitxa">Fitxes de dades</h2>
+      <p>Les llistes de descripció no són només per a definicions: també són molt útils per a parells nom-valor, com la fitxa d'un producte o les dades d'un perfil.</p>
+      <pre><code>&lt;dl&gt;
+  &lt;dt&gt;Processador&lt;/dt&gt;
+  &lt;dd&gt;8 nuclis&lt;/dd&gt;
+  &lt;dt&gt;Memòria RAM&lt;/dt&gt;
+  &lt;dd&gt;16 GB&lt;/dd&gt;
+  &lt;dt&gt;Emmagatzematge&lt;/dt&gt;
+  &lt;dd&gt;SSD de 512 GB&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+      <h2 id="div">Agrupar amb div</h2>
+      <p>Pots envoltar cada grup de <code>&lt;dt&gt;</code> i <code>&lt;dd&gt;</code> amb un <code>&lt;div&gt;</code>. No canvia el significat, però facilita molt donar-hi estil (per exemple, posar cada parell en una targeta o en una fila):</p>
+      <pre><code>&lt;dl class="fitxa"&gt;
+  &lt;div&gt;
+    &lt;dt&gt;Processador&lt;/dt&gt;
+    &lt;dd&gt;8 nuclis&lt;/dd&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;dt&gt;Memòria RAM&lt;/dt&gt;
+    &lt;dd&gt;16 GB&lt;/dd&gt;
+  &lt;/div&gt;
+&lt;/dl&gt;</code></pre>
+      <p>Si ho fas, ho has de fer amb tots els grups: dins de <code>&lt;dl&gt;</code> hi ha d'haver o bé només <code>&lt;dt&gt;</code> i <code>&lt;dd&gt;</code>, o bé només <code>&lt;div&gt;</code> amb <code>&lt;dt&gt;</code> i <code>&lt;dd&gt;</code> a dins.</p>
+      <div class="caixa caixa-nota">
+  <p class="caixa-titol">Quan no fer-la servir</p>
+  <p>No facis servir <code>&lt;dl&gt;</code> per a diàlegs (qui parla i què diu), ni només per aconseguir el sagnat dels <code>&lt;dd&gt;</code>. Si el que tens és una llista normal d'elements, és un <code>&lt;ul&gt;</code> o un <code>&lt;ol&gt;</code>.</p>
+</div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>La segona llista agrupa cada parell en un <code>div</code> i, amb CSS, els mostra en files. Afegeix-hi una característica nova.</p>
+      <div class="editor" data-titol="Prova-ho: llista de descripció">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  .fitxa div { display: flex; gap: 8px; border-bottom: 1px solid #ddd; padding: 4px 0; }
+  .fitxa dt { font-weight: bold; width: 140px; }
+  .fitxa dd { margin: 0; }
+&lt;/style&gt;
+
+&lt;h3&gt;Glossari&lt;/h3&gt;
+&lt;dl&gt;
+  &lt;dt&gt;Servidor&lt;/dt&gt;
+  &lt;dd&gt;Ordinador o programa que ofereix serveis a altres equips.&lt;/dd&gt;
+  &lt;dt&gt;Client&lt;/dt&gt;
+  &lt;dd&gt;Programa que demana serveis a un servidor, com un navegador.&lt;/dd&gt;
+&lt;/dl&gt;
+
+&lt;h3&gt;Fitxa del portàtil&lt;/h3&gt;
+&lt;dl class="fitxa"&gt;
+  &lt;div&gt;&lt;dt&gt;Processador&lt;/dt&gt;&lt;dd&gt;8 nuclis&lt;/dd&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;dt&gt;Memòria RAM&lt;/dt&gt;&lt;dd&gt;16 GB&lt;/dd&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;dt&gt;Emmagatzematge&lt;/dt&gt;&lt;dd&gt;SSD de 512 GB&lt;/dd&gt;&lt;/div&gt;
+&lt;/dl&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Posar el dd dins del dt</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;dl&gt;
+  &lt;dt&gt;HTML &lt;dd&gt;Llenguatge de marcatge&lt;/dd&gt;&lt;/dt&gt;
+&lt;/dl&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;Llenguatge de marcatge&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+          <p>Són germans: primer el terme, després la descripció.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir dl per a una llista normal</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;dl&gt;
+  &lt;dd&gt;Portàtil&lt;/dd&gt;
+  &lt;dd&gt;Editor&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+          <p>Si no hi ha termes, no és una llista de descripció: és un <code>&lt;ul&gt;</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Barrejar grups amb div i sense</h3>
+          <p>Si envoltes un grup amb <code>&lt;div&gt;</code>, envolta'ls tots. Barrejar-los no és vàlid.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>&lt;dl&gt;</code> per a parells terme-descripció o nom-valor: glossaris, fitxes, metadades.</li>
+          <li><code>&lt;dt&gt;</code> és el terme; <code>&lt;dd&gt;</code>, la descripció. Són germans dins de <code>&lt;dl&gt;</code>.</li>
+          <li>Un grup pot tenir diversos <code>&lt;dt&gt;</code> o diversos <code>&lt;dd&gt;</code>.</li>
+          <li>Pots envoltar cada grup amb un <code>&lt;div&gt;</code> per donar-hi estil (tots o cap).</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "dl", "missatge": "Una llista de descripció dl"},
+          {"selector": "dl dt", "minim": 4, "noBuit": true, "missatge": "Almenys quatre termes dt"},
+          {"selector": "dl dd", "minim": 5, "noBuit": true, "missatge": "Almenys cinc descripcions dd (una de les característiques en té diverses)"},
+          {"selector": "dt dd, dd dt", "minim": 0, "maxim": 0, "missatge": "Cap dd dins d’un dt (ni al revés)"},
+          {"selector": "h1, h2, h3", "noBuit": true, "missatge": "Un títol amb el nom del servidor"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">La fitxa d'un servidor</h3>
+        <p><strong>Enunciat:</strong> fes la fitxa d'un servidor de l'institut amb una llista de descripció:</p>
+      <ol>
+  <li>Un títol amb el nom del servidor.</li>
+  <li>Almenys quatre característiques (per exemple: sistema operatiu, memòria, adreça IP i serveis).</li>
+  <li>La característica «Serveis» ha de tenir <strong>diverses</strong> descripcions, una per servei (almenys dos).</li>
+</ol>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Cada característica és un <code>&lt;dt&gt;</code> seguit d'un <code>&lt;dd&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Per als serveis: un <code>&lt;dt&gt;Serveis&lt;/dt&gt;</code> i després diversos <code>&lt;dd&gt;</code> seguits.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h2&gt;Servidor «Aula2-SRV»&lt;/h2&gt;
+&lt;dl&gt;
+  &lt;dt&gt;Sistema operatiu&lt;/dt&gt;
+  &lt;dd&gt;Ubuntu Server 24.04 LTS&lt;/dd&gt;
+
+  &lt;dt&gt;Memòria&lt;/dt&gt;
+  &lt;dd&gt;32 GB&lt;/dd&gt;
+
+  &lt;dt&gt;Adreça IP&lt;/dt&gt;
+  &lt;dd&gt;192.168.10.5&lt;/dd&gt;
+
+  &lt;dt&gt;Serveis&lt;/dt&gt;
+  &lt;dd&gt;Servidor web&lt;/dd&gt;
+  &lt;dd&gt;Base de dades&lt;/dd&gt;
+  &lt;dd&gt;Còpies de seguretat&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> cada característica és un parell nom-valor, que és exactament el que representa una llista de descripció. «Serveis» té tres valors, i per això té tres <code>&lt;dd&gt;</code> seguits del mateix <code>&lt;dt&gt;</code>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin element conté el terme en una llista de descripció?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>&lt;dd&gt;</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>&lt;dt&gt;</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>&lt;li&gt;</code></label>
+          <p class="explicacio"><code>&lt;dt&gt;</code> és el terme i <code>&lt;dd&gt;</code>, la descripció.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quin d'aquests continguts encaixa millor en una <code>&lt;dl&gt;</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Els passos per instal·lar un programa</label>
+          <label><input type="radio" name="q2" value="b"> La fitxa tècnica d'un mòbil (pantalla, bateria, memòria...)</label>
+          <label><input type="radio" name="q2" value="c"> Una llista de la compra</label>
+          <p class="explicacio">Els passos són un <code>&lt;ol&gt;</code> i la llista de la compra, un <code>&lt;ul&gt;</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Un terme té dues definicions. Com ho fas?</legend>
+          <label><input type="radio" name="q3" value="a"> Un <code>&lt;dt&gt;</code> seguit de dos <code>&lt;dd&gt;</code></label>
+          <label><input type="radio" name="q3" value="b"> Dos <code>&lt;dl&gt;</code> separats</label>
+          <label><input type="radio" name="q3" value="c"> Un <code>&lt;dd&gt;</code> dins d'un altre <code>&lt;dd&gt;</code></label>
+          <p class="explicacio">Un grup pot tenir diversos <code>&lt;dd&gt;</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dl">L'element dl</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dt">L'element dt</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dd">L'element dd</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

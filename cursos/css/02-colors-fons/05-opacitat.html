@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opacitat · Curs de CSS · CodiClar</title>
+  <meta name="description" content="La propietat opacity, per què afecta també els fills, com fer transparent només el fons amb un color amb alfa, i la diferència entre amagar un element amb opacity: 0, visibility: hidden i display: none.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-02-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Opacitat</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="30"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com fer servir <code>opacity</code> amb números i percentatges.</li>
+          <li>Per què <code>opacity</code> afecta l'element sencer, fills inclosos.</li>
+          <li>Com fer transparent només el fons, amb un color amb alfa.</li>
+          <li>Quina diferència hi ha entre <code>opacity: 0</code>, <code>visibility: hidden</code> i <code>display: none</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="opacity">La propietat opacity</h2>
+      <p><code>opacity</code> fa que un element sigui més o menys transparent. Accepta un número de <code>0</code> (invisible) a <code>1</code> (opac del tot, el valor inicial), o un percentatge de <code>0%</code> a <code>100%</code>:</p>
+      <pre><code>.foto-apagada {
+  opacity: 0.5;    /* el mateix que opacity: 50% */
+}</code></pre>
+      <p>Si poses un valor fora del rang, el navegador el limita: <code>opacity: 2</code> es tracta com <code>1</code>.</p>
+      <h2 id="fills">Afecta l'element sencer</h2>
+      <p><code>opacity</code> s'aplica a <strong>tot</strong> l'element: el fons, la vora, el text i tots els fills. No s'hereta, però el navegador dibuixa l'element amb tot el que té a dins i després el fa transparent com si fos una sola imatge. Per això un fill <strong>no pot tornar a ser opac</strong>:</p>
+      <pre><code>.targeta {
+  opacity: 0.5;
+}
+.targeta h2 {
+  opacity: 1;    /* no serveix: el títol continua semitransparent */
+}</code></pre>
+      <h2 id="alfa">Només el fons transparent: colors amb alfa</h2>
+      <p>Molt sovint no vols que el text sigui transparent, només el <strong>fons</strong>. Llavors no facis servir <code>opacity</code>: posa un color amb <strong>alfa</strong> a <code>background-color</code>. El text queda opac:</p>
+      <pre><code>/* el fons i el text, semitransparents */
+.rotul {
+  background-color: black;
+  opacity: 0.6;
+}
+
+/* només el fons, semitransparent; el text, opac */
+.rotul {
+  background-color: rgb(0 0 0 / 60%);
+  color: white;
+}</code></pre>
+      <p>El mateix funciona amb qualsevol propietat de color: <code>color</code>, <code>border-color</code>... i amb <code>#00000099</code> o <code>hsl(0 0% 0% / 60%)</code>.</p>
+      <h2 id="amagar">Tres maneres d'amagar, tres resultats</h2>
+      <p>Un element amb <code>opacity: 0</code> és invisible, però <strong>continua allà</strong>. Compara-ho amb les altres dues maneres d'amagar:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col"></th><th scope="col">Ocupa espai</th><th scope="col">Es pot clicar i rep el focus</th><th scope="col">El lector de pantalla el llegeix</th></tr></thead>
+    <tbody>
+      <tr><td><code>opacity: 0</code></td><td>Sí</td><td><strong>Sí</strong></td><td><strong>Sí</strong></td></tr>
+      <tr><td><code>visibility: hidden</code></td><td>Sí</td><td>No</td><td>No</td></tr>
+      <tr><td><code>display: none</code></td><td>No</td><td>No</td><td>No</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>Això vol dir que un botó amb <code>opacity: 0</code> es pot clicar sense veure'l, i que un usuari de teclat hi pot arribar amb el tabulador i no veure on és. Si vols amagar alguna cosa de debò, fes servir <code>display: none</code>, <code>visibility: hidden</code> o l'atribut <code>hidden</code> de l'HTML. <code>opacity</code> és per a efectes visuals, com les transicions d'aparèixer i desaparèixer (les veuràs al mòdul «Efectes i moviment»).</p>
+      <h2 id="hover">Un ús típic: destacar en passar el ratolí</h2>
+      <p>Amb la pseudoclasse <code>:hover</code> (que veuràs a fons al mòdul 8) pots canviar l'opacitat quan el ratolí passa per sobre:</p>
+      <pre><code>.galeria img {
+  opacity: 0.7;
+}
+.galeria img:hover {
+  opacity: 1;
+}</code></pre>
+      <div class="caixa caixa-avis"><p class="caixa-titol">Compte amb el contrast</p><p>Un text semitransparent té <strong>menys contrast</strong> amb el fons. Si fas servir <code>opacity</code> o colors amb alfa en text, comprova que continua complint el 4,5:1. I alguns sistemes operatius tenen una opció per reduir les transparències; amb la media query <code>prefers-reduced-transparency</code> pots respectar-la.</p></div>
+      <div class="caixa caixa-nota"><p class="caixa-titol">Un detall per més endavant</p><p>Un element amb <code>opacity</code> menor que 1 crea un nou <strong>context d'apilament</strong>. Això pot canviar com funciona <code>z-index</code> amb els seus fills. Ho entendràs a la lliçó «z-index».</p></div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Mou el control: canvia l'<code>opacity</code> de la primera targeta i l'alfa del fons de la segona. Fixa't que a la primera el text també s'esvaeix, i a la segona no.</p>
+      <div class="editor" data-titol="Prova-ho: opacity o color amb alfa">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .foto {
+    height: 140px;
+    background: #1e3a8a url("exemple/paisatge.svg") center / cover;
+    display: flex;
+    align-items: flex-end;
+    margin-bottom: 10px;
+  }
+  .rotul {
+    padding: 8px 12px;
+    width: 100%;
+  }
+  #amb-opacity {
+    background-color: black;
+    color: white;
+  }
+  #amb-alfa {
+    color: white;
+  }
+&lt;/style&gt;
+
+&lt;label&gt;Opacitat: &lt;input type="range" id="control" min="0" max="100" value="60"&gt; &lt;span id="valor"&gt;&lt;/span&gt;&lt;/label&gt;
+
+&lt;div class="foto"&gt;&lt;div class="rotul" id="amb-opacity"&gt;Amb opacity: el text també s'esvaeix&lt;/div&gt;&lt;/div&gt;
+&lt;div class="foto"&gt;&lt;div class="rotul" id="amb-alfa"&gt;Amb color amb alfa: el text queda opac&lt;/div&gt;&lt;/div&gt;
+
+&lt;script&gt;
+  const control = document.getElementById("control");
+  function aplica() {
+    const v = control.value;
+    document.getElementById("amb-opacity").style.opacity = v + "%";
+    document.getElementById("amb-alfa").style.backgroundColor = `rgb(0 0 0 / ${v}%)`;
+    document.getElementById("valor").textContent = v + " %";
+  }
+  control.addEventListener("input", aplica);
+  aplica();
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Els tres botons estan «amagats» de maneres diferents. Clica on hauria de ser cada un, o fes servir el tabulador: només el d'<code>opacity: 0</code> respon.</p>
+      <div class="editor" data-titol="Prova-ho: amagat però clicable">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .zona {
+    border: 2px dashed #9ca3af;
+    padding: 8px;
+    margin-bottom: 8px;
+  }
+  .opacitat {
+    opacity: 0;
+  }
+  .visibilitat {
+    visibility: hidden;
+  }
+  .cap {
+    display: none;
+  }
+&lt;/style&gt;
+
+&lt;div class="zona"&gt;opacity: 0 → &lt;button class="opacitat" onclick="avisa('opacity: 0')"&gt;Botó&lt;/button&gt;&lt;/div&gt;
+&lt;div class="zona"&gt;visibility: hidden → &lt;button class="visibilitat" onclick="avisa('visibility')"&gt;Botó&lt;/button&gt;&lt;/div&gt;
+&lt;div class="zona"&gt;display: none → &lt;button class="cap" onclick="avisa('display')"&gt;Botó&lt;/button&gt;&lt;/div&gt;
+&lt;p id="sortida"&gt;Encara no has clicat cap botó.&lt;/p&gt;
+
+&lt;script&gt;
+  function avisa(quin) {
+    document.getElementById("sortida").textContent = "Has clicat el botó amb " + quin + ", tot i que no es veia!";
+  }
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fer servir opacity per a un fons transparent</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.rotul { background-color: black; color: white; opacity: 0.6; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.rotul { background-color: rgb(0 0 0 / 60%); color: white; }</code></pre>
+          <p><code>opacity</code> també esvaeix el text. Per al fons sol, un color amb alfa.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Intentar que un fill torni a ser opac</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.targeta { opacity: 0.5; }
+.targeta p { opacity: 1; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.targeta { background-color: rgb(255 255 255 / 50%); }</code></pre>
+          <p>Els fills es dibuixen amb l'opacitat del pare i no la poden recuperar.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Amagar amb opacity: 0</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.menu-tancat { opacity: 0; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.menu-tancat { display: none; }</code></pre>
+          <p>Amb <code>opacity: 0</code> els enllaços es poden clicar i reben el focus, encara que no es vegin.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Valors en una escala inventada</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>opacity: 60;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>opacity: 0.6;   /* o opacity: 60%; */</code></pre>
+          <p>Sense <code>%</code>, el número va de 0 a 1. <code>60</code> es limita a 1, i l'element queda opac del tot.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>opacity</code> va de <code>0</code> a <code>1</code> (o de <code>0%</code> a <code>100%</code>); el valor inicial és <code>1</code>.</li>
+          <li>S'aplica a l'element sencer, fills inclosos, i un fill no pot tornar a ser opac.</li>
+          <li>Per fer transparent només el fons, fes servir un color amb alfa: <code>rgb(0 0 0 / 60%)</code>.</li>
+          <li><code>opacity: 0</code> amaga a la vista, però l'element ocupa espai, es pot clicar i es llegeix. Per amagar de debò, <code>display: none</code> o <code>visibility: hidden</code>.</li>
+          <li>Vigila el contrast quan facis text semitransparent.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".galeria img", "propietat": "opacity", "valor": "0.7", "missatge": ".galeria img amb opacity: 0.7"},
+          {"css": ".galeria img:hover", "propietat": "opacity", "valor": "1", "missatge": ".galeria img:hover amb opacity: 1"},
+          {"css": ".rotul", "propietat": "background-color", "valor": "rgb(0 0 0 / 60%)", "missatge": ".rotul amb background-color negre al 60 % (rgb(0 0 0 / 60%))"},
+          {"css": ".rotul", "propietat": "color", "valor": "white", "missatge": ".rotul amb color: white"},
+          {"css": ".rotul", "propietat": "opacity", "cap": true, "missatge": "que .rotul no faci servir opacity (esvairia també el text)"},
+          {"css": ".esborrany", "propietat": "display", "valor": "none", "missatge": ".esborrany amb display: none"},
+          {"css": ".esborrany", "propietat": "opacity", "cap": true, "missatge": "que .esborrany no s’amagui amb opacity"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">La galeria de l'exposició</h3>
+        <p><strong>Enunciat:</strong> la galeria de fotos de l'exposició de final de curs necessita aquests estils:
+<ol>
+  <li>Les imatges de la galeria (<code>.galeria img</code>): <code>opacity: 0.7</code>.</li>
+  <li>En passar el ratolí per sobre (<code>.galeria img:hover</code>): <code>opacity: 1</code>.</li>
+  <li>El rètol <code>.rotul</code>: fons negre <strong>al 60 %</strong>, fet amb un color amb alfa (no amb <code>opacity</code>), i text <code>white</code>.</li>
+  <li>El paràgraf <code>.esborrany</code> s'ha d'amagar del tot, perquè encara no està acabat: fes servir <code>display: none</code>, no <code>opacity</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;div class="galeria"&gt;
+  &lt;img src="exemple/paisatge.svg" alt="Paisatge de muntanya pintat per l'alumnat de 1r" width="200" height="100"&gt;
+  &lt;img src="exemple/paisatge-quadrat.svg" alt="Il·lustració d'una muntanya amb el sol" width="100" height="100"&gt;
+&lt;/div&gt;
+&lt;p class="rotul"&gt;Exposició de final de curs&lt;/p&gt;
+&lt;p class="esborrany"&gt;Text pendent de revisar.&lt;/p&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Selector amb espai per a les imatges de dins: <code>.galeria img</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>El hover: <code>.galeria img:hover { opacity: 1; }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Fons negre al 60 %: <code>background-color: rgb(0 0 0 / 60%);</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  .galeria img {
+    opacity: 0.7;
+  }
+  .galeria img:hover {
+    opacity: 1;
+  }
+  .rotul {
+    background-color: rgb(0 0 0 / 60%);
+    color: white;
+  }
+  .esborrany {
+    display: none;
+  }
+&lt;/style&gt;
+
+&lt;div class="galeria"&gt;
+  &lt;img src="exemple/paisatge.svg" alt="Paisatge de muntanya pintat per l'alumnat de 1r" width="200" height="100"&gt;
+  &lt;img src="exemple/paisatge-quadrat.svg" alt="Il·lustració d'una muntanya amb el sol" width="100" height="100"&gt;
+&lt;/div&gt;
+&lt;p class="rotul"&gt;Exposició de final de curs&lt;/p&gt;
+&lt;p class="esborrany"&gt;Text pendent de revisar.&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Al rètol, l'alfa només afecta el fons, i el text blanc queda opac i llegible. L'esborrany s'amaga amb <code>display: none</code>, de manera que no ocupa espai i cap lector de pantalla no el llegeix.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin valor fa un element totalment opac?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>opacity: 0</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>opacity: 1</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>opacity: 100</code></label>
+          <p class="explicacio">1 (o 100%) és opac; 0 és invisible.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Una targeta té <code>opacity: 0.5</code>. El títol de dins té <code>opacity: 1</code>. Com es veu el títol?</legend>
+          <label><input type="radio" name="q2" value="a"> Opac</label>
+          <label><input type="radio" name="q2" value="b"> Semitransparent</label>
+          <label><input type="radio" name="q2" value="c"> Invisible</label>
+          <p class="explicacio">Els fills es dibuixen amb l'opacitat del pare.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Vols un fons negre semitransparent amb el text blanc ben opac. Què fas servir?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>opacity: 0.6</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>background-color: rgb(0 0 0 / 60%)</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>color: rgb(0 0 0 / 60%)</code></label>
+          <p class="explicacio">L'alfa del color només afecta el fons.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Un botó té <code>opacity: 0</code>. Què passa si cliques on és?</legend>
+          <label><input type="radio" name="q4" value="a"> Res, no existeix</label>
+          <label><input type="radio" name="q4" value="b"> El botó respon al clic</label>
+          <label><input type="radio" name="q4" value="c"> El clic passa a l'element de sota</label>
+          <p class="explicacio">Continua allà: només és invisible.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>5. Quina manera d'amagar fa que l'element no ocupi espai?</legend>
+          <label><input type="radio" name="q5" value="a"> <code>opacity: 0</code></label>
+          <label><input type="radio" name="q5" value="b"> <code>visibility: hidden</code></label>
+          <label><input type="radio" name="q5" value="c"> <code>display: none</code></label>
+          <p class="explicacio">Les altres dues mantenen l'espai de l'element.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/opacity">opacity</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-color">background-color</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Colors/Using_color_wisely">Fer servir el color amb seny</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

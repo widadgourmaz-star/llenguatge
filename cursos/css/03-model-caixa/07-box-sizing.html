@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>box-sizing · Curs de CSS · CodiClar</title>
+  <meta name="description" content="La propietat box-sizing: la diferència entre content-box i border-box, per què border-box fa més fàcils els càlculs, i el reinici universal que fan servir gairebé totes les webs.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-03-07">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>box-sizing</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="25"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què canvia entre <code>box-sizing: content-box</code> i <code>border-box</code>.</li>
+          <li>Per què <code>border-box</code> evita problemes amb els percentatges i el padding.</li>
+          <li>Com aplicar <code>border-box</code> a tota la pàgina.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="problema">El problema</h2>
+      <p>Ja ho has vist a les lliçons anteriors: per defecte, <code>width</code> és només el contingut, i el padding i la vora <strong>s'hi sumen</strong>. Això fa que els càlculs siguin pesats i que sovint les coses no hi càpiguen:</p>
+      <pre><code>.columna {
+  width: 50%;
+  padding: 20px;
+  border: 1px solid #d1d5db;
+}
+/* cada columna fa el 50 % + 42px: dues columnes ja no caben en una fila */</code></pre>
+      <h2 id="valors">Els dos valors de box-sizing</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Valor</th><th scope="col"><code>width</code> i <code>height</code> són...</th><th scope="col">Amb <code>width: 300px; padding: 20px; border: 5px</code></th></tr></thead>
+    <tbody>
+      <tr><td><code>content-box</code> (valor inicial)</td><td>Només el contingut.</td><td>Amplada visible: <strong>350px</strong>. El contingut fa 300px.</td></tr>
+      <tr><td><code>border-box</code></td><td>Contingut + padding + vora.</td><td>Amplada visible: <strong>300px</strong>. El contingut s'encongeix fins a 250px.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>Amb <code>border-box</code>, el número que escrius és el que veus. El marge continua quedant fora en tots dos casos.</p>
+      <pre><code>.columna {
+  box-sizing: border-box;
+  width: 50%;
+  padding: 20px;
+  border: 1px solid #d1d5db;
+}
+/* ara cada columna fa exactament el 50 % */</code></pre>
+      <h2 id="reinici">border-box a tota la pàgina</h2>
+      <p>Com que <code>border-box</code> és tan pràctic, gairebé totes les webs i els frameworks l'apliquen a <strong>tots</strong> els elements, al principi del CSS:</p>
+      <pre><code>*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}</code></pre>
+      <p>El selector <code>*</code> agafa tots els elements. <code>::before</code> i <code>::after</code> són pseudoelements (el contingut que es pot afegir amb CSS abans i després d'un element; els veuràs al mòdul 8), i el <code>*</code> sol no els inclou.</p>
+      <p>Hi ha una variant que també trobaràs, que fa que cada element <strong>hereti</strong> el valor del pare. Així, si un component necessita <code>content-box</code>, n'hi ha prou de posar-l'hi al contenidor:</p>
+      <pre><code>html {
+  box-sizing: border-box;
+}
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}</code></pre>
+      <div class="caixa caixa-nota"><p class="caixa-titol">Alguns elements ja són border-box</p><p>Els navegadors ja fan servir <code>border-box</code> en alguns controls de formulari, com els botons (<code>&lt;button&gt;</code>) o els <code>&lt;select&gt;</code>, però no en els camps de text (<code>&lt;input type="text"&gt;</code>). Per això, sense el reinici, un botó i un camp amb el mateix <code>width</code> i padding poden fer amplades diferents.</p></div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Les dues caixes tenen el mateix <code>width</code>, padding i vora. Canvia el <code>box-sizing</code> de la primera a <code>border-box</code> i mira com les dues columnes passen a cabre a la mateixa fila.</p>
+      <div class="editor" data-titol="Prova-ho: content-box contra border-box">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .caixa {
+    width: 300px;
+    padding: 20px;
+    border: 5px solid #1d4ed8;
+    background-color: #dbeafe;
+    margin-bottom: 10px;
+  }
+  .content {
+    box-sizing: content-box;
+  }
+  .border {
+    box-sizing: border-box;
+  }
+  .fila {
+    background-color: #fef3c7;
+  }
+  .col {
+    float: left;
+    width: 50%;
+    padding: 12px;
+    border: 2px solid #f59e0b;
+    box-sizing: content-box;
+  }
+  .fi {
+    clear: both;
+  }
+&lt;/style&gt;
+
+&lt;div class="caixa content"&gt;content-box: &lt;span class="mida"&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;div class="caixa border"&gt;border-box: &lt;span class="mida"&gt;&lt;/span&gt;&lt;/div&gt;
+
+&lt;div class="fila"&gt;
+  &lt;div class="col"&gt;Columna 1 (50 %)&lt;/div&gt;
+  &lt;div class="col"&gt;Columna 2 (50 %)&lt;/div&gt;
+  &lt;div class="fi"&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  document.querySelectorAll(".caixa").forEach((c) =&gt; {
+    c.querySelector(".mida").textContent = "fa " + c.offsetWidth + "px d'amplada visible";
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Columnes al 50 % amb padding</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.col { width: 50%; padding: 12px; float: left; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.col { box-sizing: border-box; width: 50%; padding: 12px; float: left; }</code></pre>
+          <p>Amb <code>content-box</code>, el padding s'hi suma i la segona columna baixa a la línia següent.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Reinici sense els pseudoelements</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>* { box-sizing: border-box; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>*, *::before, *::after { box-sizing: border-box; }</code></pre>
+          <p>El selector <code>*</code> no inclou <code>::before</code> ni <code>::after</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Pensar que border-box inclou el marge</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>/* width: 300px + margin: 20px → espero 300px en total */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/* el marge sempre queda fora: ocupa 340px d'espai horitzontal */</code></pre>
+          <p><code>border-box</code> inclou el padding i la vora, però mai el marge.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>content-box</code> (inicial): <code>width</code> és només el contingut; el padding i la vora s'hi sumen.</li>
+          <li><code>border-box</code>: <code>width</code> inclou el contingut, el padding i la vora. El marge sempre queda fora.</li>
+          <li><code>border-box</code> fa fàcils els percentatges amb padding (columnes al 50 %, camps al 100 %).</li>
+          <li>El reinici habitual: <code>*, *::before, *::after { box-sizing: border-box; }</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ["*", "*::before", "*::after"], "tots": true, "propietat": "box-sizing", "valor": "border-box", "missatge": "una regla amb *, *::before i *::after i box-sizing: border-box"},
+          {"css": ".col", "propietat": "width", "valor": "50%", "missatge": ".col amb width: 50%"},
+          {"css": "input", "propietat": "width", "valor": "100%", "missatge": "input amb width: 100%"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">Les dues columnes del formulari</h3>
+        <p><strong>Enunciat:</strong> les dues columnes del formulari no caben a la mateixa fila, i el camp de text surt del contenidor. Arregla-ho:
+<ol>
+  <li>Afegeix al principi del <code>&lt;style&gt;</code> el reinici universal: <code>*</code>, <code>*::before</code> i <code>*::after</code> amb <code>box-sizing: border-box</code>, <strong>en una sola regla</strong>.</li>
+  <li>No toquis les amplades: <code>.col</code> ha de continuar tenint <code>width: 50%</code> i <code>input</code> <code>width: 100%</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  .col {
+    float: left;
+    width: 50%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+  }
+  input {
+    width: 100%;
+    padding: 8px;
+  }
+  .fi {
+    clear: both;
+  }
+&lt;/style&gt;
+
+&lt;form&gt;
+  &lt;div class="col"&gt;
+    &lt;label for="nom"&gt;Nom&lt;/label&gt;
+    &lt;input id="nom" name="nom"&gt;
+  &lt;/div&gt;
+  &lt;div class="col"&gt;
+    &lt;label for="cognoms"&gt;Cognoms&lt;/label&gt;
+    &lt;input id="cognoms" name="cognoms"&gt;
+  &lt;/div&gt;
+  &lt;div class="fi"&gt;&lt;/div&gt;
+&lt;/form&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Els tres selectors separats amb comes: <code>*, *::before, *::after { ... }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Dins: <code>box-sizing: border-box;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  .col {
+    float: left;
+    width: 50%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+  }
+  input {
+    width: 100%;
+    padding: 8px;
+  }
+  .fi {
+    clear: both;
+  }
+&lt;/style&gt;
+
+&lt;form&gt;
+  &lt;div class="col"&gt;
+    &lt;label for="nom"&gt;Nom&lt;/label&gt;
+    &lt;input id="nom" name="nom"&gt;
+  &lt;/div&gt;
+  &lt;div class="col"&gt;
+    &lt;label for="cognoms"&gt;Cognoms&lt;/label&gt;
+    &lt;input id="cognoms" name="cognoms"&gt;
+  &lt;/div&gt;
+  &lt;div class="fi"&gt;&lt;/div&gt;
+&lt;/form&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Amb <code>border-box</code>, el 50 % de cada columna ja inclou el padding i la vora, i les dues caben exactament en una fila. El camp fa el 100 % del contingut de la columna amb el padding inclòs, i ja no en surt.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>1. Amb <code>box-sizing: border-box</code>, <code>width: 200px; padding: 10px; border: 2px solid</code>, quina amplada visible té?</legend>
+          <label><input type="radio" name="q1" value="a"> 200px</label>
+          <label><input type="radio" name="q1" value="b"> 224px</label>
+          <label><input type="radio" name="q1" value="c"> 176px</label>
+          <p class="explicacio">El <code>width</code> ja inclou el padding i la vora.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. I amb <code>content-box</code> (el valor inicial)?</legend>
+          <label><input type="radio" name="q2" value="a"> 200px</label>
+          <label><input type="radio" name="q2" value="b"> 224px</label>
+          <label><input type="radio" name="q2" value="c"> 220px</label>
+          <p class="explicacio">2 + 10 + 200 + 10 + 2 = 224px.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. <code>border-box</code> inclou el marge dins del <code>width</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Sí</label>
+          <label><input type="radio" name="q3" value="b"> No</label>
+          <p class="explicacio">El marge sempre és fora.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Per què el reinici inclou <code>*::before</code> i <code>*::after</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Perquè el selector <code>*</code> no inclou els pseudoelements</label>
+          <label><input type="radio" name="q4" value="b"> Perquè és obligatori</label>
+          <label><input type="radio" name="q4" value="c"> No cal, és només un costum</label>
+          <p class="explicacio">Els pseudoelements no són elements de l'HTML i <code>*</code> no els agafa.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-sizing">box-sizing</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Introduction">Introducció al model de caixa</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

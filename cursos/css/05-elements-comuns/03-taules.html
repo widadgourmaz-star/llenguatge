@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taules · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Com donar estil a les taules: vores i border-collapse, padding i alineació de les cel·les, files de colors alterns, la fila destacada en passar el ratolí, la posició del títol, table-layout, capçaleres fixes i taules que no trenquen la pàgina al mòbil.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-05-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Taules</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com posar vores a una taula i unir-les amb <code>border-collapse</code>.</li>
+          <li>Com alinear i espaiar el contingut de les cel·les.</li>
+          <li>Com fer files de colors alterns i destacar la fila on és el ratolí.</li>
+          <li>Com fer que una taula ampla no trenqui la pàgina al mòbil.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="vores">Vores: border-collapse</h2>
+      <p>Si poses vora a les cel·les, cada cel·la té la seva, i entre dues cel·les veus <strong>dues línies</strong>. <code>border-collapse: collapse</code> les <strong>fusiona</strong> en una:</p>
+      <pre><code>table {
+  border-collapse: collapse;
+}
+th, td {
+  border: 1px solid #d1d5db;
+}</code></pre>
+      <p>Amb el valor inicial, <code>separate</code>, pots controlar l'espai entre cel·les amb <code>border-spacing</code> (per exemple, <code>border-spacing: 4px</code>).</p>
+      <h2 id="celes">Padding i alineació</h2>
+      <pre><code>th, td {
+  padding: 8px 12px;
+  text-align: left;       /* els th estan centrats per defecte */
+  vertical-align: top;    /* les cel·les tenen middle per defecte */
+}
+td.numero {
+  text-align: right;      /* les xifres s'alineen a la dreta per comparar-les */
+  font-variant-numeric: tabular-nums;
+}</code></pre>
+      <p><code>vertical-align</code> sí que funciona a les cel·les: <code>top</code>, <code>middle</code> o <code>bottom</code>.</p>
+      <h2 id="amplada">Amplada i table-layout</h2>
+      <p>Per defecte, el navegador calcula l'amplada de cada columna segons el <strong>contingut</strong> de totes les cel·les (<code>table-layout: auto</code>). Amb <code>table-layout: fixed</code>, les amplades surten de la <strong>primera fila</strong> (o de <code>width</code> a les columnes), i la taula es dibuixa més ràpid i no canvia d'amplades quan canvia el contingut:</p>
+      <pre><code>table {
+  width: 100%;
+  table-layout: fixed;
+}</code></pre>
+      <h2 id="zebra">Files de colors alterns</h2>
+      <p>La pseudoclasse <code>:nth-child(even)</code> selecciona els elements <strong>parells</strong> (2n, 4t, 6è...). Amb les files, fa l'efecte «zebra», que ajuda a seguir una fila amb la vista:</p>
+      <pre><code>tbody tr:nth-child(even) {
+  background-color: #f1f5f9;
+}
+tbody tr:hover {
+  background-color: #dbeafe;
+}</code></pre>
+      <h2 id="caption">El títol: caption-side</h2>
+      <p>El <code>&lt;caption&gt;</code> (el títol de la taula, que ajuda a entendre-la) surt a dalt per defecte. Amb <code>caption-side: bottom</code> va a sota.</p>
+      <h2 id="mobil">Taules al mòbil</h2>
+      <p>Una taula amb moltes columnes no hi cap en una pantalla estreta i fa que <strong>tota la pàgina</strong> tingui barra horitzontal. La solució més senzilla: posar la taula dins d'un contenidor amb barra de desplaçament <strong>pròpia</strong>:</p>
+      <pre><code>&lt;div class="taula-mobil"&gt;
+  &lt;table&gt;...&lt;/table&gt;
+&lt;/div&gt;</code></pre>
+      <pre><code>.taula-mobil {
+  overflow-x: auto;
+}</code></pre>
+      <p>Així, només la taula es desplaça, i la resta de la pàgina queda bé.</p>
+      <h2 id="sticky">Capçalera fixa</h2>
+      <p>En una taula llarga, la capçalera pot quedar <strong>fixa</strong> a dalt mentre fas desplaçament, amb <code>position: sticky</code> (ho veuràs a la lliçó «position»):</p>
+      <pre><code>thead th {
+  position: sticky;
+  top: 0;
+  background-color: white;   /* si no, es veuen les files per sota */
+}</code></pre>
+      <div class="caixa caixa-nota"><p class="caixa-titol">Les taules, per a dades</p><p>Recorda el que vas veure al curs d'HTML: les taules són per a <strong>dades tabulars</strong> (horaris, notes, preus), no per maquetar la pàgina. Per col·locar elements faràs servir Flexbox i Grid.</p></div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Treu <code>border-collapse: collapse</code> per veure les vores dobles. Fes la finestra estreta: la taula té la seva pròpia barra de desplaçament.</p>
+      <div class="editor" data-titol="Prova-ho: una taula ben formatada">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .taula-mobil {
+    overflow-x: auto;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 420px;
+  }
+  caption {
+    caption-side: bottom;
+    padding-top: 6px;
+    color: #4b5563;
+    font-size: 0.875rem;
+  }
+  th, td {
+    border: 1px solid #d1d5db;
+    padding: 8px 12px;
+    text-align: left;
+  }
+  thead th {
+    background-color: #1d4ed8;
+    color: white;
+  }
+  td.numero {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  tbody tr:nth-child(even) {
+    background-color: #f1f5f9;
+  }
+  tbody tr:hover {
+    background-color: #dbeafe;
+  }
+&lt;/style&gt;
+
+&lt;div class="taula-mobil"&gt;
+  &lt;table&gt;
+    &lt;caption&gt;Notes de la primera avaluació&lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;&lt;th scope="col"&gt;Mòdul&lt;/th&gt;&lt;th scope="col"&gt;Hores&lt;/th&gt;&lt;th scope="col"&gt;Nota&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;Programació&lt;/td&gt;&lt;td class="numero"&gt;256&lt;/td&gt;&lt;td class="numero"&gt;8,5&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Bases de dades&lt;/td&gt;&lt;td class="numero"&gt;198&lt;/td&gt;&lt;td class="numero"&gt;7,25&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Llenguatges de marques&lt;/td&gt;&lt;td class="numero"&gt;99&lt;/td&gt;&lt;td class="numero"&gt;9&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Sistemes informàtics&lt;/td&gt;&lt;td class="numero"&gt;165&lt;/td&gt;&lt;td class="numero"&gt;6,75&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Vores dobles</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>th, td { border: 1px solid #ccc; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; }</code></pre>
+          <p>Sense <code>border-collapse</code>, cada cel·la dibuixa la seva vora.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Posar la vora només a table</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>table { border: 1px solid #ccc; }  /* només el contorn */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>th, td { border: 1px solid #ccc; }</code></pre>
+          <p>La vora de <code>table</code> només envolta la taula; les cel·les en necessiten una de pròpia.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Taula ampla que trenca la pàgina</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;table&gt;... 8 columnes ...&lt;/table&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;div class="taula-mobil"&gt;&lt;table&gt;...&lt;/table&gt;&lt;/div&gt;
+.taula-mobil { overflow-x: auto; }</code></pre>
+          <p>La barra de desplaçament ha de ser de la taula, no de tota la pàgina.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Capçalera sticky transparent</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>thead th { position: sticky; top: 0; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>thead th { position: sticky; top: 0; background-color: white; }</code></pre>
+          <p>Sense fons, les files es veuen a través de la capçalera en fer desplaçament.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>border-collapse: collapse</code> uneix les vores de les cel·les; la vora es posa a <code>th</code> i <code>td</code>.</li>
+          <li><code>padding</code>, <code>text-align</code> (xifres a la dreta) i <code>vertical-align</code> a les cel·les.</li>
+          <li><code>tbody tr:nth-child(even)</code> per a les files alternes i <code>tr:hover</code> per destacar la fila.</li>
+          <li><code>table-layout: fixed</code> fa les amplades estables; <code>caption-side</code> mou el títol.</li>
+          <li>Per al mòbil, la taula dins d'un contenidor amb <code>overflow-x: auto</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": "table", "propietat": "border-collapse", "valor": "collapse", "missatge": "table amb border-collapse: collapse"},
+          {"css": "table", "propietat": "width", "valor": "100%", "missatge": "table amb width: 100%"},
+          {"css": ["th", "td"], "tots": true, "propietat": "border-top-width", "valor": "1px", "missatge": "una regla amb th i td i border: 1px solid #cbd5e1"},
+          {"css": ["th", "td"], "tots": true, "propietat": "border-left-color", "valor": "#cbd5e1", "missatge": "les vores de th i td de color #cbd5e1"},
+          {"css": ["th", "td"], "tots": true, "propietat": "padding-top", "valor": "8px", "missatge": "th i td amb padding: 8px"},
+          {"css": "thead th", "propietat": "background-color", "valor": "#0f766e", "missatge": "thead th amb fons #0f766e"},
+          {"css": "thead th", "propietat": "color", "valor": "white", "missatge": "thead th amb color: white"},
+          {"css": "tbody tr:nth-child(even)", "propietat": "background-color", "valor": "#f0fdfa", "missatge": "tbody tr:nth-child(even) amb fons #f0fdfa"},
+          {"css": ".taula-mobil", "propietat": "overflow-x", "valor": "auto", "missatge": ".taula-mobil amb overflow-x: auto"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">L'horari de 1r de DAW</h3>
+        <p><strong>Enunciat:</strong> dona format a l'horari:
+<ol>
+  <li><code>table</code>: <code>border-collapse: collapse</code> i <code>width: 100%</code>.</li>
+  <li><code>th</code> i <code>td</code> (<strong>en una sola regla</strong>): <code>border: 1px solid #cbd5e1</code> i <code>padding: 8px</code>.</li>
+  <li><code>thead th</code>: fons <code>#0f766e</code> i text <code>white</code>.</li>
+  <li>Files parelles del cos (<code>tbody tr:nth-child(even)</code>): fons <code>#f0fdfa</code>.</li>
+  <li><code>.taula-mobil</code>: <code>overflow-x: auto</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;div class="taula-mobil"&gt;
+  &lt;table&gt;
+    &lt;caption&gt;Horari del matí&lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;&lt;th scope="col"&gt;Hora&lt;/th&gt;&lt;th scope="col"&gt;Dilluns&lt;/th&gt;&lt;th scope="col"&gt;Dimarts&lt;/th&gt;&lt;th scope="col"&gt;Dimecres&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;th scope="row"&gt;8.00&lt;/th&gt;&lt;td&gt;Programació&lt;/td&gt;&lt;td&gt;Bases de dades&lt;/td&gt;&lt;td&gt;Sistemes&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th scope="row"&gt;9.00&lt;/th&gt;&lt;td&gt;Programació&lt;/td&gt;&lt;td&gt;Llenguatges de marques&lt;/td&gt;&lt;td&gt;Sistemes&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th scope="row"&gt;10.00&lt;/th&gt;&lt;td&gt;Anglès&lt;/td&gt;&lt;td&gt;Llenguatges de marques&lt;/td&gt;&lt;td&gt;Bases de dades&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Una regla per a dos selectors: <code>th, td { ... }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Les files parelles: <code>tbody tr:nth-child(even)</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>overflow-x: auto;</code> al contenidor, no a la taula.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  th,
+  td {
+    border: 1px solid #cbd5e1;
+    padding: 8px;
+  }
+  thead th {
+    background-color: #0f766e;
+    color: white;
+  }
+  tbody tr:nth-child(even) {
+    background-color: #f0fdfa;
+  }
+  .taula-mobil {
+    overflow-x: auto;
+  }
+&lt;/style&gt;
+
+&lt;div class="taula-mobil"&gt;
+  &lt;table&gt;
+    &lt;caption&gt;Horari del matí&lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;&lt;th scope="col"&gt;Hora&lt;/th&gt;&lt;th scope="col"&gt;Dilluns&lt;/th&gt;&lt;th scope="col"&gt;Dimarts&lt;/th&gt;&lt;th scope="col"&gt;Dimecres&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;th scope="row"&gt;8.00&lt;/th&gt;&lt;td&gt;Programació&lt;/td&gt;&lt;td&gt;Bases de dades&lt;/td&gt;&lt;td&gt;Sistemes&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th scope="row"&gt;9.00&lt;/th&gt;&lt;td&gt;Programació&lt;/td&gt;&lt;td&gt;Llenguatges de marques&lt;/td&gt;&lt;td&gt;Sistemes&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th scope="row"&gt;10.00&lt;/th&gt;&lt;td&gt;Anglès&lt;/td&gt;&lt;td&gt;Llenguatges de marques&lt;/td&gt;&lt;td&gt;Bases de dades&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Amb les vores fusionades, cada línia de la graella és simple. El color de la capçalera només s'aplica als <code>th</code> del <code>thead</code>, no als de cada fila (les hores), que continuen amb el fons de la fila.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què fa <code>border-collapse: collapse</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Amaga les vores</label>
+          <label><input type="radio" name="q1" value="b"> Fusiona les vores de les cel·les veïnes en una de sola</label>
+          <label><input type="radio" name="q1" value="c"> Fa la taula més estreta</label>
+          <p class="explicacio">Sense, entre dues cel·les hi ha dues vores.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quin selector agafa les files 2, 4, 6... del cos de la taula?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>tbody tr:nth-child(odd)</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>tbody tr:nth-child(even)</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>tbody tr:even</code></label>
+          <p class="explicacio"><code>even</code> = parells; <code>odd</code> = senars.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Com evites que una taula ampla faci aparèixer una barra horitzontal a tota la pàgina?</legend>
+          <label><input type="radio" name="q3" value="a"> Posant-la dins d'un contenidor amb <code>overflow-x: auto</code></label>
+          <label><input type="radio" name="q3" value="b"> Amb <code>table-layout: fixed</code></label>
+          <label><input type="radio" name="q3" value="c"> Amb <code>border-collapse</code></label>
+          <p class="explicacio">La barra queda només al contenidor de la taula.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>4. Com s'alineen normalment les columnes de xifres?</legend>
+          <label><input type="radio" name="q4" value="a"> A l'esquerra</label>
+          <label><input type="radio" name="q4" value="b"> Al centre</label>
+          <label><input type="radio" name="q4" value="c"> A la dreta</label>
+          <p class="explicacio">Així les unitats, desenes i centenes queden alineades.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Tables">Donar estil a les taules</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-collapse">border-collapse</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skip links · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Els enllaços de salt (skip links): què són, per què els necessiten els usuaris de teclat, com fer-los amb un enllaç a un fragment i com amagar-los fins que reben el focus.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-10-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Skip links</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="25"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què és un enllaç de salt i a qui ajuda.</li>
+          <li>Com fer-lo amb un enllaç a l'<code>id</code> del contingut principal.</li>
+          <li>Com amagar-lo visualment fins que rep el focus, sense amagar-lo als lectors de pantalla.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">El problema</h2>
+      <p>Imagina una web amb un menú de 30 enllaços a dalt. Qui fa servir el ratolí clica directament el contingut. Qui navega <strong>només amb el teclat</strong> ha de prémer <kbd>Tab</kbd> 30 vegades a <strong>cada pàgina</strong> abans d'arribar al que vol llegir.</p>
+      <p>Un <strong>enllaç de salt</strong> (<i lang="en">skip link</i>) és un enllaç que és el <strong>primer element</strong> de la pàgina i porta directament al contingut principal. Les WCAG ho demanen (criteri 2.4.1, «Evitar blocs», nivell A): hi ha d'haver una manera de saltar els blocs que es repeteixen a totes les pàgines. Els punts de referència també hi ajuden, però només als usuaris de lector de pantalla; l'enllaç de salt serveix també a qui fa servir el teclat sense lector.</p>
+      <h2 id="com">Com es fa</h2>
+      <p>És un enllaç normal a un fragment, el primer de tot del <code>&lt;body&gt;</code>:</p>
+      <pre><code>&lt;body&gt;
+  &lt;a class="salt" href="#contingut"&gt;Salta al contingut principal&lt;/a&gt;
+
+  &lt;header&gt;
+    &lt;nav&gt;... 30 enllaços ...&lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main id="contingut"&gt;
+    &lt;h1&gt;Horaris&lt;/h1&gt;
+    ...
+  &lt;/main&gt;
+&lt;/body&gt;</code></pre>
+      <p>En prémer-lo, el navegador baixa al <code>&lt;main&gt;</code> i <strong>el focus hi passa</strong>: el següent <kbd>Tab</kbd> va al primer enllaç o camp del contingut, no al menú.</p>
+      <h2 id="amagar">Amagat fins que rep el focus</h2>
+      <p>El millor és que l'enllaç es vegi sempre, però molts dissenys no el volen visible. Les WCAG accepten que només aparegui quan rep el focus. La tècnica habitual: col·locar-lo fora de la pantalla i fer-lo aparèixer quan rep el focus.</p>
+      <pre><code>.salt {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(-120%);   /* fora de la pantalla, per dalt */
+  background: #1d4ed8;
+  color: white;
+  padding: 0.75rem 1rem;
+  z-index: 100;
+}
+.salt:focus {
+  transform: translateY(0);       /* torna a dins quan rep el focus */
+}</code></pre>
+      <div class="caixa caixa-avis">
+  <p class="caixa-titol">No l'amaguis amb display: none</p>
+  <p>Amb <code>display: none</code> o <code>visibility: hidden</code>, l'enllaç no pot rebre el focus i deixa d'existir per al teclat i per als lectors de pantalla. Ha de continuar sent a la pàgina; només el portes fora de la vista.</p>
+</div>
+      <h2 id="consells">Consells</h2>
+      <ul>
+  <li>Que sigui <strong>el primer element que rep el focus</strong> de la pàgina.</li>
+  <li>Text clar: «Salta al contingut principal» o «Vés al contingut».</li>
+  <li>L'<code>id</code> de destinació ha d'existir i ser exactament igual (sense el <code>#</code>).</li>
+  <li>Quan aparegui, que es vegi bé: bon contrast i a sobre de tot (<code>z-index</code>).</li>
+  <li>En pàgines amb molts blocs (un cercador amb filtres, per exemple), pots afegir-ne més d'un: «Salta als resultats», «Salta als filtres».</li>
+</ul>
+      <p>CodiClar en té un: torna a dalt d'aquesta pàgina, clica la barra d'adreces i prem <kbd>Tab</kbd>.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Clica a la part de dalt del resultat (sobre el fons blanc) i prem <kbd>Tab</kbd>: apareix l'enllaç. Prem <kbd>Retorn</kbd> i després <kbd>Tab</kbd> un altre cop: el focus continua dins del contingut, no al menú.</p>
+      <div class="editor" data-titol="Prova-ho: un enllaç de salt">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body { font-family: sans-serif; margin: 0; }
+  .salt {
+    position: absolute; top: 0; left: 0;
+    transform: translateY(-120%);
+    background: #1d4ed8; color: white; padding: 0.75rem 1rem; z-index: 100;
+  }
+  .salt:focus { transform: translateY(0); }
+  header { background: #e8eefc; padding: 0.5rem 1rem; }
+  nav a { margin-right: 0.5rem; }
+  main { padding: 1rem; }
+  :focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+&lt;/style&gt;
+
+&lt;a class="salt" href="#contingut"&gt;Salta al contingut principal&lt;/a&gt;
+
+&lt;header&gt;
+  &lt;nav aria-label="Principal"&gt;
+    &lt;a href="#"&gt;Inici&lt;/a&gt; &lt;a href="#"&gt;Cicles&lt;/a&gt; &lt;a href="#"&gt;Horaris&lt;/a&gt; &lt;a href="#"&gt;Beques&lt;/a&gt;
+    &lt;a href="#"&gt;Calendari&lt;/a&gt; &lt;a href="#"&gt;Secretaria&lt;/a&gt; &lt;a href="#"&gt;Biblioteca&lt;/a&gt; &lt;a href="#"&gt;Contacte&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main id="contingut"&gt;
+  &lt;h1&gt;Horaris&lt;/h1&gt;
+  &lt;p&gt;Consulta l'&lt;a href="#"&gt;horari de primer&lt;/a&gt; o el &lt;a href="#"&gt;de segon&lt;/a&gt;.&lt;/p&gt;
+&lt;/main&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Amagar-lo amb display: none</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.salt { display: none; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.salt { position: absolute; transform: translateY(-120%); }
+.salt:focus { transform: translateY(0); }</code></pre>
+          <p>Amb <code>display: none</code> no rep mai el focus.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Un id que no coincideix</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;a href="#contingut"&gt;Salta al contingut&lt;/a&gt;
+&lt;main id="principal"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;a href="#contingut"&gt;Salta al contingut&lt;/a&gt;
+&lt;main id="contingut"&gt;</code></pre>
+          <p>L'enllaç no aniria enlloc.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>No posar-lo el primer</h3>
+          <p>Si abans de l'enllaç de salt hi ha el logotip, el cercador i tres enllaços, ja no estalvia gaire. Ha de ser el primer element que rep el focus.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Un enllaç de salt porta directament al contingut principal i és el primer element de la pàgina.</li>
+          <li>Es fa amb <code>&lt;a href="#contingut"&gt;</code> i <code>&lt;main id="contingut"&gt;</code>.</li>
+          <li>Es pot amagar fora de la pantalla i mostrar amb <code>:focus</code>, però mai amb <code>display: none</code>.</li>
+          <li>Respon al criteri 2.4.1 de les WCAG (nivell A).</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "body > a.salt:first-child[href=\"#contingut\"]", "noBuit": true, "missatge": "Un enllaç amb la classe salt i href=\"#contingut\" com a primer element del body"},
+          {"selector": "main#contingut", "missatge": "El main amb id=\"contingut\""},
+          {"patro": ".salt:focus", "missatge": "Un estil per a .salt:focus"},
+          {"patro": "position: absolute", "missatge": "L’enllaç col·locat amb position: absolute"},
+          {"noConte": "display: none", "missatge": "Sense display: none"},
+          {"noConte": "display:none", "missatge": "Sense display:none"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">Afegeix l'enllaç de salt</h3>
+        <p><strong>Enunciat:</strong> afegeix un enllaç de salt a aquesta pàgina:
+<ol>
+  <li>Un enllaç amb la classe <code>salt</code> com a <strong>primer element</strong> del <code>&lt;body&gt;</code>, amb el text «Salta al contingut principal».</li>
+  <li>Que porti al <code>&lt;main&gt;</code>, que ha de tenir l'<code>id</code> <code>contingut</code>.</li>
+  <li>CSS que l'amagui fora de la pantalla (sense <code>display: none</code>) i el mostri amb <code>:focus</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Beques · Institut Exemple&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;nav aria-label="Principal"&gt;
+      &lt;a href="index.html"&gt;Inici&lt;/a&gt; &lt;a href="cicles.html"&gt;Cicles&lt;/a&gt; &lt;a href="beques.html"&gt;Beques&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Beques&lt;/h1&gt;
+    &lt;p&gt;Consulta les &lt;a href="convocatoria.html"&gt;convocatòries obertes&lt;/a&gt;.&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>El primer de tot dins del <code>&lt;body&gt;</code>: <code>&lt;a class="salt" href="#contingut"&gt;Salta al contingut principal&lt;/a&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Al <code>&lt;head&gt;</code>, un <code>&lt;style&gt;</code> amb <code>.salt { position: absolute; top: 0; left: 0; transform: translateY(-120%); }</code> i <code>.salt:focus { transform: translateY(0); }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Beques · Institut Exemple&lt;/title&gt;
+  &lt;style&gt;
+    .salt {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: translateY(-120%);
+      background: #1d4ed8;
+      color: white;
+      padding: 0.75rem 1rem;
+      z-index: 100;
+    }
+    .salt:focus { transform: translateY(0); }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;a class="salt" href="#contingut"&gt;Salta al contingut principal&lt;/a&gt;
+  &lt;header&gt;
+    &lt;nav aria-label="Principal"&gt;
+      &lt;a href="index.html"&gt;Inici&lt;/a&gt; &lt;a href="cicles.html"&gt;Cicles&lt;/a&gt; &lt;a href="beques.html"&gt;Beques&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+  &lt;main id="contingut"&gt;
+    &lt;h1&gt;Beques&lt;/h1&gt;
+    &lt;p&gt;Consulta les &lt;a href="convocatoria.html"&gt;convocatòries obertes&lt;/a&gt;.&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> l'enllaç és el primer element que rep el focus. Està fora de la pantalla (amb <code>transform</code>), però continua a la pàgina, i per això rep el focus amb <kbd>Tab</kbd>; llavors <code>:focus</code> el torna a la vista. En prémer-lo, el navegador porta el focus al <code>&lt;main id="contingut"&gt;</code>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. A qui ajuda sobretot un enllaç de salt?</legend>
+          <label><input type="radio" name="q1" value="a"> A qui fa servir el ratolí</label>
+          <label><input type="radio" name="q1" value="b"> A qui navega amb el teclat</label>
+          <label><input type="radio" name="q1" value="c"> Als cercadors</label>
+          <p class="explicacio">Evita haver de recórrer el menú a cada pàgina.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. On ha d'anar l'enllaç de salt?</legend>
+          <label><input type="radio" name="q2" value="a"> Al peu</label>
+          <label><input type="radio" name="q2" value="b"> Com a primer element que rep el focus</label>
+          <label><input type="radio" name="q2" value="c"> Dins del <code>&lt;main&gt;</code></label>
+          <p class="explicacio">Si no és el primer, no estalvia res.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Per què no es pot amagar amb <code>display: none</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Perquè no rebria mai el focus</label>
+          <label><input type="radio" name="q3" value="b"> Perquè es veuria sempre</label>
+          <label><input type="radio" name="q3" value="c"> Perquè el CSS no ho permet</label>
+          <p class="explicacio">S'ha de treure de la vista, però no de la pàgina.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial (en anglès):</p>
+      <ul>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/general/G1">Tècnica G1: enllaç al contingut principal (W3C)</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html">Criteri 2.4.1: Evitar blocs (W3C)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

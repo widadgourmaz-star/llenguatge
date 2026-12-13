@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selectors CSS · Referència · CodiClar</title>
+  <meta name="description" content="Llista de tots els selectors CSS: bàsics, combinadors, pseudoclasses i pseudoelements, amb què fa cadascun.">
+  <link rel="stylesheet" href="../assets/css/estil.css">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/temari.js" defer></script>
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/referencia.js" defer></script>
+</head>
+<body data-arrel="../" data-pagina="referencia">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <main id="contingut" class="contenidor referencia">
+    <nav class="engrunes" aria-label="Ruta"><a href="index.html">Referència</a> › <span aria-current="page">Selectors CSS</span></nav>
+    <h1>Selectors CSS</h1>
+    <p class="entradeta">Un selector diu <strong>a quins elements</strong> s'aplica una regla CSS. Aquí tens els selectors bàsics, els combinadors (que relacionen elements), les <strong>pseudoclasses</strong> (<code>:</code>, segons l'estat o la posició de l'element) i els <strong>pseudoelements</strong> (<code>::</code>, una part de l'element).</p>
+
+    <div class="ref-cerca">
+      <label for="cerca">Cerca</label>
+      <input type="search" id="cerca" placeholder="Escriu un selector o una paraula (p. ex. hover, ::before, formulari)" autocomplete="off">
+      <p class="ref-resultat" id="resultat-cerca" role="status">108 selectors</p>
+    </div>
+
+    <details class="ref-llegenda">
+      <summary>Com es llegeix aquesta taula</summary>
+      <ul>
+        <li>El nom enllaça a la pàgina de <strong>MDN</strong> (en anglès), amb tots els detalls.</li>
+        <li><strong>Disponibilitat</strong> segueix l'indicador <strong>Baseline</strong>: <span class="estat ampli">Tots els navegadors</span> vol dir que fa més de 30 mesos que funciona a Chrome, Edge, Firefox i Safari; <span class="estat recent">Recent</span>, que ja funciona a l'última versió de tots quatre; <span class="estat limitat">Limitat</span>, que encara no funciona a tots; <span class="estat obsolet">Obsolet</span>, que no l'has de fer servir.</li>
+        <li><strong>Lliçó</strong> és la lliçó de CodiClar on s'explica.</li>
+      </ul>
+      <p>Les dades de disponibilitat són de <a href="https://github.com/web-platform-dx/web-features">web-features</a> i <a href="https://github.com/mdn/browser-compat-data">MDN browser-compat-data</a> (desembre del 2026).</p>
+    </details>
+
+    <nav class="ref-index" aria-label="Seccions">
+      <ul>
+        <li><a href="#basics">Selectors bàsics</a> (8)</li>
+        <li><a href="#combinadors">Combinadors</a> (4)</li>
+        <li><a href="#accio">Pseudoclasses d&#x27;acció de l&#x27;usuari</a> (5)</li>
+        <li><a href="#enllacos">Pseudoclasses d&#x27;enllaços i ubicació</a> (5)</li>
+        <li><a href="#formularis">Pseudoclasses de formularis</a> (18)</li>
+        <li><a href="#estructurals">Pseudoclasses estructurals</a> (13)</li>
+        <li><a href="#logiques">Pseudoclasses lògiques</a> (4)</li>
+        <li><a href="#idioma">Pseudoclasses d&#x27;idioma i direcció</a> (2)</li>
+        <li><a href="#estats">Pseudoclasses d&#x27;elements i estats de la pàgina</a> (8)</li>
+        <li><a href="#multimedia">Pseudoclasses de multimèdia</a> (7)</li>
+        <li><a href="#components">Pseudoclasses de components web</a> (4)</li>
+        <li><a href="#pagina">Pseudoclasses de pàgina i temps</a> (5)</li>
+        <li><a href="#pseudoelements">Pseudoelements</a> (25)</li>
+      </ul>
+    </nav>
+
+    <section class="ref-seccio" aria-labelledby="basics">
+      <h2 id="basics">Selectors bàsics</h2>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Selector</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Universal_selectors" lang="en"><code>*</code></a></th>
+          <td>El selector universal: tots els elements.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/01-introduccio/06-selectors.html">Selectors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Type_selectors" lang="en"><code>element</code></a></th>
+          <td>Tots els elements d'aquest tipus, com <code>p</code> o <code>h1</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/01-introduccio/06-selectors.html">Selectors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Class_selectors" lang="en"><code>.classe</code></a></th>
+          <td>Els elements que tenen aquesta classe (<code>class="classe"</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/01-introduccio/06-selectors.html">Selectors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/ID_selectors" lang="en"><code>#id</code></a></th>
+          <td>L'element que té aquest <code>id</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/01-introduccio/06-selectors.html">Selectors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Attribute_selectors" lang="en"><code>[atribut]</code></a></th>
+          <td>Els elements que tenen un atribut. També <code>[a="v"]</code> (igual), <code>[a^="v"]</code> (comença), <code>[a$="v"]</code> (acaba), <code>[a*="v"]</code> (conté), <code>[a~="v"]</code> (paraula) i <code>[a|="v"]</code> (prefix amb guionet).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/01-introduccio/08-selectors-atribut.html">Selectors d&#x27;atribut</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Selector_list" lang="en"><code>A, B</code></a></th>
+          <td>Llista de selectors: la regla s'aplica als elements que compleixen qualsevol dels dos.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/01-introduccio/06-selectors.html">Selectors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Nesting_selector" lang="en"><code>&amp;</code></a></th>
+          <td>El selector d'imbricació (*nesting*): dins d'una regla, representa el selector de la regla pare.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Namespace_separator" lang="en"><code>ns|element</code></a></th>
+          <td>Selector amb espai de noms (*namespace*), declarat amb <code>@namespace</code>. Útil per a SVG i XML.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="combinadors">
+      <h2 id="combinadors">Combinadors</h2>
+      <p>Relacionen dos selectors segons on és un element respecte de l'altre.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Selector</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Descendant_combinator" lang="en"><code>A B</code></a></th>
+          <td>Descendent: els B que són a dins d'A, a qualsevol nivell.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/01-introduccio/07-combinadors.html">Combinadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Child_combinator" lang="en"><code>A &gt; B</code></a></th>
+          <td>Fill directe: els B que són fills immediats d'A.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/01-introduccio/07-combinadors.html">Combinadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Next-sibling_combinator" lang="en"><code>A + B</code></a></th>
+          <td>Germà següent: el B que va just després d'A, amb el mateix pare.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/01-introduccio/07-combinadors.html">Combinadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Subsequent-sibling_combinator" lang="en"><code>A ~ B</code></a></th>
+          <td>Germans posteriors: tots els B que van després d'A, amb el mateix pare.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/01-introduccio/07-combinadors.html">Combinadors</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="accio">
+      <h2 id="accio">Pseudoclasses d&#x27;acció de l&#x27;usuari</h2>
+      <p>Depenen del que fa l'usuari amb el ratolí, el teclat o el dit.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Selector</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:hover" lang="en"><code>:hover</code></a></th>
+          <td>Quan el punter és a sobre de l'element.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/05-elements-comuns/01-enllacos.html">Enllaços</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:active" lang="en"><code>:active</code></a></th>
+          <td>Mentre l'element s'està prement (per exemple, un botó mentre hi fas clic).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/05-elements-comuns/01-enllacos.html">Enllaços</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus" lang="en"><code>:focus</code></a></th>
+          <td>Quan l'element té el focus (està seleccionat per escriure-hi o activar-lo).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/03-model-caixa/08-outline.html">Outline</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible" lang="en"><code>:focus-visible</code></a></th>
+          <td>Quan l'element té el focus i el navegador creu que s'ha de veure (sobretot amb el teclat). Millor que <code>:focus</code> per marcar el focus.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/03-model-caixa/08-outline.html">Outline</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-within" lang="en"><code>:focus-within</code></a></th>
+          <td>Quan l'element o algun dels seus fills té el focus.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/09-components/02-menus-desplegables.html">Menús desplegables</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="enllacos">
+      <h2 id="enllacos">Pseudoclasses d&#x27;enllaços i ubicació</h2>
+      <p>Per a enllaços i per a la part de la pàgina on apunta l'adreça.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Selector</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:link" lang="en"><code>:link</code></a></th>
+          <td>Els enllaços que encara no s'han visitat.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/05-elements-comuns/01-enllacos.html">Enllaços</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:visited" lang="en"><code>:visited</code></a></th>
+          <td>Els enllaços ja visitats. Per privadesa, només s'hi poden canviar alguns colors.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/05-elements-comuns/01-enllacos.html">Enllaços</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:any-link" lang="en"><code>:any-link</code></a></th>
+          <td>Qualsevol enllaç amb <code>href</code>, visitat o no.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:target" lang="en"><code>:target</code></a></th>
+          <td>L'element amb l'<code>id</code> que coincideix amb el <code>#</code> de l'adreça.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/08-pseudoclasses-pseudoelements/01-pseudoclasses.html">Pseudoclasses</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:scope" lang="en"><code>:scope</code></a></th>
+          <td>L'element de referència: dins de <code>@scope</code>, l'arrel de l'àmbit; a <code>querySelector()</code>, l'element des d'on es busca.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="formularis">
+      <h2 id="formularis">Pseudoclasses de formularis</h2>
+      <p>Segons l'estat dels camps i botons d'un formulari.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Selector</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:checked" lang="en"><code>:checked</code></a></th>
+          <td>Les caselles, botons d'opció i <code>&lt;option&gt;</code> seleccionats.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/08-pseudoclasses-pseudoelements/01-pseudoclasses.html">Pseudoclasses</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:indeterminate" lang="en"><code>:indeterminate</code></a></th>
+          <td>Les caselles en estat indeterminat i els grups d'opció sense res marcat.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:default" lang="en"><code>:default</code></a></th>
+          <td>L'opció o el botó que és el valor per defecte del formulari.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:disabled" lang="en"><code>:disabled</code></a></th>
+          <td>Els controls desactivats.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/05-elements-comuns/05-botons.html">Botons</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:enabled" lang="en"><code>:enabled</code></a></th>
+          <td>Els controls activats.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:required" lang="en"><code>:required</code></a></th>
+          <td>Els camps amb <code>required</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/08-pseudoclasses-pseudoelements/01-pseudoclasses.html">Pseudoclasses</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:optional" lang="en"><code>:optional</code></a></th>
+          <td>Els camps sense <code>required</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:valid" lang="en"><code>:valid</code></a></th>
+          <td>Els camps amb un valor vàlid.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:invalid" lang="en"><code>:invalid</code></a></th>
+          <td>Els camps amb un valor no vàlid (ja abans que l'usuari hi escrigui).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/05-elements-comuns/04-formularis.html">Formularis</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:user-valid" lang="en"><code>:user-valid</code></a></th>
+          <td>Els camps vàlids, però només després que l'usuari hi hagi interactuat.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:user-invalid" lang="en"><code>:user-invalid</code></a></th>
+          <td>Els camps no vàlids, però només després que l'usuari hi hagi interactuat. Millor que <code>:invalid</code> per mostrar errors.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/05-elements-comuns/04-formularis.html">Formularis</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:in-range" lang="en"><code>:in-range</code></a></th>
+          <td>Els camps amb <code>min</code> i <code>max</code> que tenen un valor dins del rang.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:out-of-range" lang="en"><code>:out-of-range</code></a></th>
+          <td>Els camps amb <code>min</code> i <code>max</code> que tenen un valor fora del rang.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:placeholder-shown" lang="en"><code>:placeholder-shown</code></a></th>
+          <td>Els camps que estan mostrant el text de <code>placeholder</code> (perquè són buits).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/08-pseudoclasses-pseudoelements/01-pseudoclasses.html">Pseudoclasses</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:read-only" lang="en"><code>:read-only</code></a></th>
+          <td>Els elements que l'usuari no pot editar.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:read-write" lang="en"><code>:read-write</code></a></th>
+          <td>Els elements que l'usuari pot editar (camps i <code>contenteditable</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:autofill" lang="en"><code>:autofill</code></a></th>
+          <td>Els camps que el navegador ha omplert automàticament.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:open" lang="en"><code>:open</code></a></th>
+          <td>Els elements oberts: <code>&lt;details&gt;</code>, <code>&lt;dialog&gt;</code>, <code>&lt;select&gt;</code> i els <code>&lt;input&gt;</code> amb selector (data, color...).</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="estructurals">
+      <h2 id="estructurals">Pseudoclasses estructurals</h2>
+      <p>Segons la posició de l'element dins del seu pare.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Selector</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:root" lang="en"><code>:root</code></a></th>
+          <td>L'element arrel del document (<code>&lt;html&gt;</code>). Es fa servir per definir variables globals.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/06-variables.html">Variables (custom properties)</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:empty" lang="en"><code>:empty</code></a></th>
+          <td>Els elements que no tenen cap fill ni text (ni tan sols espais).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/08-pseudoclasses-pseudoelements/01-pseudoclasses.html">Pseudoclasses</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:first-child" lang="en"><code>:first-child</code></a></th>
+          <td>L'element que és el primer fill del seu pare.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/08-pseudoclasses-pseudoelements/01-pseudoclasses.html">Pseudoclasses</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:last-child" lang="en"><code>:last-child</code></a></th>
+          <td>L'element que és l'últim fill del seu pare.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/08-pseudoclasses-pseudoelements/01-pseudoclasses.html">Pseudoclasses</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:only-child" lang="en"><code>:only-child</code></a></th>
+          <td>L'element que és l'únic fill del seu pare.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/08-pseudoclasses-pseudoelements/01-pseudoclasses.html">Pseudoclasses</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:nth-child" lang="en"><code>:nth-child()</code></a></th>
+          <td>Els fills que ocupen certes posicions: <code>:nth-child(2)</code>, <code>:nth-child(odd)</code>, <code>:nth-child(3n+1)</code>...</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/08-pseudoclasses-pseudoelements/01-pseudoclasses.html">Pseudoclasses</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:nth-last-child" lang="en"><code>:nth-last-child()</code></a></th>
+          <td>Com <code>:nth-child()</code>, però comptant des del final.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:first-of-type" lang="en"><code>:first-of-type</code></a></th>
+          <td>El primer germà d'aquest tipus d'element.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/08-pseudoclasses-pseudoelements/01-pseudoclasses.html">Pseudoclasses</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:last-of-type" lang="en"><code>:last-of-type</code></a></th>
+          <td>L'últim germà d'aquest tipus d'element.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:only-of-type" lang="en"><code>:only-of-type</code></a></th>
+          <td>L'únic germà d'aquest tipus d'element.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:nth-of-type" lang="en"><code>:nth-of-type()</code></a></th>
+          <td>Els germans d'aquest tipus que ocupen certes posicions.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/08-pseudoclasses-pseudoelements/01-pseudoclasses.html">Pseudoclasses</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:nth-last-of-type" lang="en"><code>:nth-last-of-type()</code></a></th>
+          <td>Com <code>:nth-of-type()</code>, però comptant des del final.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:heading" lang="en"><code>:heading</code></a></th>
+          <td>Tots els encapçalaments (<code>&lt;h1&gt;</code> a <code>&lt;h6&gt;</code>). Amb parèntesis, només els d'uns nivells concrets.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="logiques">
+      <h2 id="logiques">Pseudoclasses lògiques</h2>
+      <p>Combinen o neguen altres selectors.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Selector</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:is" lang="en"><code>:is()</code></a></th>
+          <td>Els elements que compleixen algun dels selectors de la llista: <code>:is(h1, h2) a</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/08-pseudoclasses-pseudoelements/01-pseudoclasses.html">Pseudoclasses</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:where" lang="en"><code>:where()</code></a></th>
+          <td>Com <code>:is()</code>, però amb especificitat zero (fàcil de sobreescriure).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/02-especificitat.html">Especificitat</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:not" lang="en"><code>:not()</code></a></th>
+          <td>Els elements que <strong>no</strong> compleixen els selectors.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/02-especificitat.html">Especificitat</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:has" lang="en"><code>:has()</code></a></th>
+          <td>Els elements que contenen alguna cosa que compleix el selector: <code>article:has(img)</code>. És un selector "pare".</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/08-pseudoclasses-pseudoelements/01-pseudoclasses.html">Pseudoclasses</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="idioma">
+      <h2 id="idioma">Pseudoclasses d&#x27;idioma i direcció</h2>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Selector</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:lang" lang="en"><code>:lang()</code></a></th>
+          <td>Els elements en un idioma concret, segons l'atribut <code>lang</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:dir" lang="en"><code>:dir()</code></a></th>
+          <td>Els elements amb una direcció de text concreta (<code>ltr</code> o <code>rtl</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="estats">
+      <h2 id="estats">Pseudoclasses d&#x27;elements i estats de la pàgina</h2>
+      <p>Per a diàlegs, finestres emergents, pantalla completa i elements personalitzats.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Selector</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:modal" lang="en"><code>:modal</code></a></th>
+          <td>L'element que està en mode modal (un <code>&lt;dialog&gt;</code> obert amb <code>showModal()</code>) i bloqueja la resta.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:popover-open" lang="en"><code>:popover-open</code></a></th>
+          <td>Els elements amb <code>popover</code> que estan oberts.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/09-components/07-modal-imatge.html">Modal d&#x27;imatge</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:fullscreen" lang="en"><code>:fullscreen</code></a></th>
+          <td>L'element que està en pantalla completa.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:picture-in-picture" lang="en"><code>:picture-in-picture</code></a></th>
+          <td>El vídeo que s'està reproduint en una finestra flotant (*picture-in-picture*).</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:defined" lang="en"><code>:defined</code></a></th>
+          <td>Els elements definits: tots els estàndard i els personalitzats ja registrats.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:state" lang="en"><code>:state()</code></a></th>
+          <td>Els elements personalitzats que tenen un estat propi concret (<code>CustomStateSet</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:active-view-transition" lang="en"><code>:active-view-transition</code></a></th>
+          <td>L'arrel del document mentre es fa una transició de vista.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:active-view-transition-type" lang="en"><code>:active-view-transition-type()</code></a></th>
+          <td>L'arrel del document mentre es fa una transició de vista d'un tipus concret.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="multimedia">
+      <h2 id="multimedia">Pseudoclasses de multimèdia</h2>
+      <p>Segons l'estat d'un <code>&lt;audio&gt;</code> o un <code>&lt;video&gt;</code>.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Selector</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:playing" lang="en"><code>:playing</code></a></th>
+          <td>L'àudio o vídeo que s'està reproduint.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:paused" lang="en"><code>:paused</code></a></th>
+          <td>L'àudio o vídeo aturat.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:seeking" lang="en"><code>:seeking</code></a></th>
+          <td>L'àudio o vídeo que està saltant a un altre moment.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:buffering" lang="en"><code>:buffering</code></a></th>
+          <td>L'àudio o vídeo que s'ha aturat per carregar dades.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:stalled" lang="en"><code>:stalled</code></a></th>
+          <td>L'àudio o vídeo que no rep dades i s'ha encallat.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:muted" lang="en"><code>:muted</code></a></th>
+          <td>L'àudio o vídeo silenciat.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:volume-locked" lang="en"><code>:volume-locked</code></a></th>
+          <td>L'àudio o vídeo amb el volum bloquejat pel sistema.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="components">
+      <h2 id="components">Pseudoclasses de components web</h2>
+      <p>Per estilitzar l'Shadow DOM dels components web.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Selector</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:host" lang="en"><code>:host</code></a></th>
+          <td>Des de dins d'un component, l'element que el conté (l'amfitrió).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:host_function" lang="en"><code>:host()</code></a></th>
+          <td>L'amfitrió, només si compleix el selector.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:host-context" lang="en"><code>:host-context()</code></a></th>
+          <td>L'amfitrió, si ell o algun avantpassat compleix el selector. No el facis servir: no funcionarà a tots els navegadors.</td>
+          <td><span class="estat obsolet" title="Obsolet: no l’has de fer servir">Obsolet</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:has-slotted" lang="en"><code>:has-slotted</code></a></th>
+          <td>Un <code>&lt;slot&gt;</code> que té contingut col·locat a dins.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="pagina">
+      <h2 id="pagina">Pseudoclasses de pàgina i temps</h2>
+      <p>Les de <code>@page</code> només serveixen per a la impressió; les de temps, per als subtítols de vídeo.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Selector</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:first" lang="en"><code>:first</code></a></th>
+          <td>Dins de <code>@page</code>, la primera pàgina impresa.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:left" lang="en"><code>:left</code></a></th>
+          <td>Dins de <code>@page</code>, les pàgines de l'esquerra en impressió a doble cara.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:right" lang="en"><code>:right</code></a></th>
+          <td>Dins de <code>@page</code>, les pàgines de la dreta en impressió a doble cara.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:past" lang="en"><code>:past</code></a></th>
+          <td>En subtítols (WebVTT), el text que ja s'ha dit.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:future" lang="en"><code>:future</code></a></th>
+          <td>En subtítols (WebVTT), el text que encara no s'ha dit.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="pseudoelements">
+      <h2 id="pseudoelements">Pseudoelements</h2>
+      <p>Seleccionen una part d'un element, o creen contingut nou. S'escriuen amb <code>::</code>.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Selector</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::before" lang="en"><code>::before</code></a></th>
+          <td>Crea un element just al principi del contingut. Necessita <code>content</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/08-pseudoclasses-pseudoelements/02-pseudoelements.html">Pseudoelements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::after" lang="en"><code>::after</code></a></th>
+          <td>Crea un element just al final del contingut. Necessita <code>content</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/08-pseudoclasses-pseudoelements/02-pseudoelements.html">Pseudoelements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::first-letter" lang="en"><code>::first-letter</code></a></th>
+          <td>La primera lletra d'un bloc de text.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/08-pseudoclasses-pseudoelements/02-pseudoelements.html">Pseudoelements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::first-line" lang="en"><code>::first-line</code></a></th>
+          <td>La primera línia d'un bloc de text.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/08-pseudoclasses-pseudoelements/02-pseudoelements.html">Pseudoelements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::marker" lang="en"><code>::marker</code></a></th>
+          <td>La vinyeta o el número d'un element de llista.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td><a href="../cursos/css/05-elements-comuns/02-llistes.html">Llistes</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::placeholder" lang="en"><code>::placeholder</code></a></th>
+          <td>El text de <code>placeholder</code> d'un camp.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/08-pseudoclasses-pseudoelements/02-pseudoelements.html">Pseudoelements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::selection" lang="en"><code>::selection</code></a></th>
+          <td>El tros de text que l'usuari ha seleccionat.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td><a href="../cursos/css/08-pseudoclasses-pseudoelements/02-pseudoelements.html">Pseudoelements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::backdrop" lang="en"><code>::backdrop</code></a></th>
+          <td>El fons que hi ha darrere d'un diàleg modal, un *popover* o un element en pantalla completa.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/09-components/07-modal-imatge.html">Modal d&#x27;imatge</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::file-selector-button" lang="en"><code>::file-selector-button</code></a></th>
+          <td>El botó d'un <code>&lt;input type="file"&gt;</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/08-pseudoclasses-pseudoelements/02-pseudoelements.html">Pseudoelements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::details-content" lang="en"><code>::details-content</code></a></th>
+          <td>La part que s'obre i es tanca d'un <code>&lt;details&gt;</code>.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::target-text" lang="en"><code>::target-text</code></a></th>
+          <td>El text ressaltat quan s'arriba a la pàgina amb un enllaç de fragment de text (<code>#:~:text=</code>).</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::highlight" lang="en"><code>::highlight()</code></a></th>
+          <td>Els trossos de text marcats amb l'API Custom Highlight des de JavaScript.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::spelling-error" lang="en"><code>::spelling-error</code></a></th>
+          <td>El text que el navegador marca com a falta d'ortografia.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::grammar-error" lang="en"><code>::grammar-error</code></a></th>
+          <td>El text que el navegador marca com a error gramatical.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::cue" lang="en"><code>::cue</code></a></th>
+          <td>Els subtítols (WebVTT) d'un vídeo.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::picker" lang="en"><code>::picker()</code></a></th>
+          <td>El desplegable d'un <code>&lt;select&gt;</code> personalitzable (amb <code>appearance: base-select</code>).</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::picker-icon" lang="en"><code>::picker-icon</code></a></th>
+          <td>La fletxa d'un <code>&lt;select&gt;</code> personalitzable.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::checkmark" lang="en"><code>::checkmark</code></a></th>
+          <td>La marca de l'opció triada en un <code>&lt;select&gt;</code> personalitzable.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::part" lang="en"><code>::part()</code></a></th>
+          <td>Una part d'un component web exposada amb l'atribut <code>part</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::slotted" lang="en"><code>::slotted()</code></a></th>
+          <td>Des de dins d'un component, el contingut col·locat en un <code>&lt;slot&gt;</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::view-transition" lang="en"><code>::view-transition</code></a></th>
+          <td>L'arrel de la capa on es dibuixen les transicions de vista.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::view-transition-group" lang="en"><code>::view-transition-group()</code></a></th>
+          <td>El grup d'una transició de vista amb nom.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::view-transition-image-pair" lang="en"><code>::view-transition-image-pair()</code></a></th>
+          <td>El contenidor de la imatge vella i la nova d'una transició de vista.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::view-transition-old" lang="en"><code>::view-transition-old()</code></a></th>
+          <td>La imatge de l'estat antic en una transició de vista.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::view-transition-new" lang="en"><code>::view-transition-new()</code></a></th>
+          <td>La imatge de l'estat nou en una transició de vista.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <p class="ref-cap" id="cap-resultat" hidden>No hi ha cap resultat per a aquesta cerca.</p>
+
+    <h2 id="altres">Altres referències</h2>
+    <ul>
+      <li><a href="css-propietats.html">Propietats CSS</a></li>
+      <li><a href="css-funcions.html">Funcions i regles @ de CSS</a></li>
+      <li><a href="html-etiquetes.html">Etiquetes HTML</a></li>
+      <li><a href="index.html">Totes les referències</a></li>
+    </ul>
+  </main>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

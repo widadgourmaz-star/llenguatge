@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Què és HTML · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Què és HTML, quin paper té al costat de CSS i JavaScript, què passa quan obres una web i com és un element HTML.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-01-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Què és HTML</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="15"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què és HTML i quin paper té al costat de CSS i JavaScript.</li>
+          <li>Què passa des que escrius una adreça fins que veus la pàgina.</li>
+          <li>Les parts d'un element HTML: etiqueta d'obertura, contingut i etiqueta de tancament.</li>
+          <li>Com s'han de niuar els elements i com tracta el navegador els espais en blanc.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="definicio">HTML en una frase</h2>
+      <p><strong>HTML</strong> (<em>HyperText Markup Language</em>, llenguatge de marcatge d'hipertext) és el llenguatge que defineix <strong>l'estructura i el significat</strong> del contingut d'una pàgina web. És la peça més bàsica de la web: tota pàgina que visites té un document HTML al darrere.</p>
+      <p>HTML és un <strong>llenguatge de marcatge</strong>, no un llenguatge de programació. No té variables, condicions ni bucles. El que fa és <em>marcar</em> el contingut per dir al navegador què és cada cosa: això és un títol, això és un paràgraf, això és un enllaç, això és una imatge.</p>
+      <p>La paraula <strong>hipertext</strong> fa referència als enllaços: text que connecta una pàgina amb una altra, dins del mateix lloc web o cap a un altre. Els enllaços són el que converteix milions de documents separats en una xarxa: la World Wide Web.</p>
+
+      <h2 id="tres-capes">Les tres capes d'una pàgina web</h2>
+      <p>Una pàgina web moderna es construeix amb tres tecnologies, i cadascuna té una feina diferent:</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Tecnologia</th><th scope="col">Què defineix</th><th scope="col">Exemple</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>HTML</strong></td><td>L'estructura i el significat del contingut</td><td>"Això és el títol principal i això és una llista"</td></tr>
+          <tr><td><strong>CSS</strong></td><td>La presentació: com es veu</td><td>"El títol és blau i la llista té dues columnes"</td></tr>
+          <tr><td><strong>JavaScript</strong></td><td>El comportament: què fa</td><td>"Quan l'usuari fa clic, s'afegeix un element a la llista"</td></tr>
+        </tbody>
+      </table>
+      <p>Separar-les és una bona pràctica: pots canviar tot el disseny d'una web amb CSS sense tocar l'HTML, i l'HTML continua tenint sentit encara que el CSS o el JavaScript no es carreguin.</p>
+
+      <h2 id="com-funciona">Què passa quan obres una web</h2>
+      <p>Quan escrius una adreça al navegador, passa això:</p>
+      <ol>
+        <li>El navegador (el <strong>client</strong>) envia una <strong>petició HTTP</strong> al <strong>servidor</strong> on es troba la web.</li>
+        <li>Si tot va bé, el servidor respon amb el codi d'estat <code>200 OK</code> i envia el document HTML.</li>
+        <li>El navegador llegeix l'HTML i demana la resta de fitxers que s'hi indiquen: fulls d'estil CSS, scripts de JavaScript, imatges...</li>
+        <li>Amb tot això, el navegador construeix la pàgina i te la mostra.</li>
+      </ol>
+      <div class="caixa caixa-nota">
+        <p class="caixa-titol">Prova-ho al teu navegador</p>
+        <p>A Firefox, Chrome i Edge d'escriptori pots veure l'HTML de qualsevol pàgina amb <kbd>Ctrl</kbd> + <kbd>U</kbd> (codi font). Amb <kbd>F12</kbd> s'obren les eines per a desenvolupadors, que faràs servir molt durant el curs.</p>
+      </div>
+
+      <h2 id="element">L'anatomia d'un element</h2>
+      <p>Un document HTML està format per <strong>elements</strong>. La majoria d'elements tenen tres parts:</p>
+<pre><code>&lt;p&gt;Benvinguts a CodiClar&lt;/p&gt;</code></pre>
+      <ul>
+        <li><strong>Etiqueta d'obertura</strong> <code>&lt;p&gt;</code>: el nom de l'element (<code>p</code>, de <em>paragraph</em>) entre els signes <code>&lt;</code> i <code>&gt;</code>. Indica on comença l'element.</li>
+        <li><strong>Contingut</strong>: el text <code>Benvinguts a CodiClar</code>.</li>
+        <li><strong>Etiqueta de tancament</strong> <code>&lt;/p&gt;</code>: igual que la d'obertura, però amb una barra <code>/</code> abans del nom. Indica on acaba l'element.</li>
+      </ul>
+      <p>L'element és el conjunt de les tres parts. A la pàgina només es veu el contingut: les etiquetes són instruccions per al navegador.</p>
+
+      <h3 id="buits">Elements buits</h3>
+      <p>Alguns elements no poden tenir contingut, i per això només tenen etiqueta d'obertura. S'anomenen <strong>elements buits</strong> (<em>void elements</em>). Per exemple, <code>&lt;br&gt;</code> fa un salt de línia i <code>&lt;img&gt;</code> insereix una imatge. No cal escriure cap barra de tancament.</p>
+<pre><code>&lt;p&gt;Primera línia&lt;br&gt;Segona línia&lt;/p&gt;</code></pre>
+
+      <h3 id="majuscules">Majúscules o minúscules</h3>
+      <p>Les etiquetes HTML no distingeixen entre majúscules i minúscules: <code>&lt;P&gt;</code> i <code>&lt;p&gt;</code> funcionen igual. Tot i així, la bona pràctica és escriure-les sempre <strong>en minúscules</strong>, per coherència i llegibilitat. És el que farem en tot el curs.</p>
+
+      <h2 id="niuament">Elements dins d'elements</h2>
+      <p>Els elements es poden posar uns dins dels altres. Això s'anomena <strong>niuament</strong>. Per exemple, per destacar una paraula dins d'un paràgraf, s'hi posa un element <code>&lt;strong&gt;</code>:</p>
+<pre><code>&lt;p&gt;Les etiquetes s'escriuen &lt;strong&gt;en minúscules&lt;/strong&gt;.&lt;/p&gt;</code></pre>
+      <p>La regla és que les etiquetes s'han de tancar en <strong>ordre invers</strong> a com s'han obert: si obres <code>&lt;p&gt;</code> i després <code>&lt;strong&gt;</code>, primer tanques <code>&lt;/strong&gt;</code> i després <code>&lt;/p&gt;</code>. Un element ha de quedar completament dins o completament fora d'un altre, mai a mitges.</p>
+
+      <h2 id="espais">Els espais en blanc</h2>
+      <p>Quan el navegador mostra el contingut d'un element, redueix cada grup d'espais, tabulacions i salts de línia a <strong>un sol espai</strong>. Per tant, els espais i els salts de línia que fas al codi per ordenar-lo no es veuen a la pàgina. (Hi ha excepcions, com l'element <code>&lt;pre&gt;</code>, que veuràs més endavant.)</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia el text, afegeix paràgrafs o esborra una etiqueta de tancament per veure què passa. El resultat s'actualitza sol.</p>
+      <div class="editor" data-titol="Prova-ho: els primers elements">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false"><h1>Benvinguts a CodiClar</h1>
+
+<p>HTML defineix l'<strong>estructura</strong> del contingut.</p>
+
+<p>Aquest paràgraf     té    molts espais
+i un salt de línia, però el navegador
+només en mostra un.</p>
+
+<p>Primera línia<br>Segona línia (amb l'element buit br)</p></textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar l'etiqueta de tancament</h3>
+          <p>El navegador intenta arreglar l'error pel seu compte, però el resultat pot no ser el que esperaves, sobretot quan afegeixis CSS o JavaScript.</p>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p&gt;Primer paràgraf
+&lt;p&gt;Segon paràgraf</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p&gt;Primer paràgraf&lt;/p&gt;
+&lt;p&gt;Segon paràgraf&lt;/p&gt;</code></pre>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Encavalcar etiquetes</h3>
+          <p>Tancar un element abans que el que hi ha a dins trenca el niuament.</p>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p&gt;Text &lt;strong&gt;important&lt;/p&gt;&lt;/strong&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p&gt;Text &lt;strong&gt;important&lt;/strong&gt;&lt;/p&gt;</code></pre>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Posar la barra al lloc equivocat</h3>
+          <p>La barra de l'etiqueta de tancament va just després de <code>&lt;</code>, abans del nom de l'element.</p>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p&gt;Text&lt;p/&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p&gt;Text&lt;/p&gt;</code></pre>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Esperar que els espais del codi es vegin a la pàgina</h3>
+          <p>Si fas diversos espais o salts de línia dins d'un paràgraf, a la pàgina en veuràs només un espai. Per separar blocs de text, fes servir elements diferents, per exemple un <code>&lt;p&gt;</code> per a cada paràgraf.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>HTML és un llenguatge de marcatge que defineix l'estructura i el significat del contingut. CSS en defineix la presentació i JavaScript, el comportament.</li>
+          <li>El navegador demana l'HTML al servidor amb una petició HTTP, el llegeix i construeix la pàgina.</li>
+          <li>Un element té etiqueta d'obertura, contingut i etiqueta de tancament. Els elements buits, com <code>&lt;br&gt;</code>, només tenen la d'obertura.</li>
+          <li>Les etiquetes es tanquen en ordre invers a com s'han obert, i s'escriuen en minúscules.</li>
+          <li>El navegador redueix els grups d'espais i salts de línia a un sol espai.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "h1", "noBuit": true, "missatge": "Un títol principal h1 amb text"},
+          {"selector": "p", "minim": 2, "noBuit": true, "missatge": "Almenys dos paràgrafs p amb text"},
+          {"selector": "p strong", "noBuit": true, "missatge": "Un element strong amb text dins d’un paràgraf"},
+          {"selector": "br", "missatge": "Un salt de línia amb l’element buit br"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">La teva fitxa de presentació</h3>
+        <p><strong>Enunciat:</strong> escriu a l'editor el codi HTML d'una petita fitxa de presentació amb:</p>
+        <ol>
+          <li>Un títol principal (<code>&lt;h1&gt;</code>) amb el teu nom.</li>
+          <li>Un paràgraf que digui quin cicle estudies, on el nom del cicle estigui destacat amb <code>&lt;strong&gt;</code>.</li>
+          <li>Un segon paràgraf amb dues línies (per exemple, la teva ciutat i el teu institut) separades amb <code>&lt;br&gt;</code>.</li>
+        </ol>
+        <p><strong>Resultat esperat:</strong> un títol gran amb el teu nom, un paràgraf amb el cicle en negreta i un altre paràgraf de dues línies.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"><!-- Escriu el teu codi aquí --></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Cada paràgraf és un element <code>&lt;p&gt;</code> separat, amb la seva etiqueta d'obertura i de tancament.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>L'element <code>&lt;strong&gt;</code> va <em>dins</em> del paràgraf: obre'l just abans del nom del cicle i tanca'l just després, abans del <code>&lt;/p&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>&lt;br&gt;</code> és un element buit: s'escriu una sola vegada, al punt on vols el salt de línia, i no es tanca.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Marta Vidal&lt;/h1&gt;
+
+&lt;p&gt;Estudio el cicle de &lt;strong&gt;Desenvolupament d'Aplicacions Web&lt;/strong&gt;.&lt;/p&gt;
+
+&lt;p&gt;Visc a Lleida&lt;br&gt;Estudio a l'Institut Exemple&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>&lt;h1&gt;</code> marca el títol principal. El nom del cicle està niuat dins del primer <code>&lt;p&gt;</code>, i <code>&lt;/strong&gt;</code> es tanca abans que <code>&lt;/p&gt;</code>. Al segon paràgraf, <code>&lt;br&gt;</code> fa el salt de línia sense tancar-se, perquè és un element buit. Els noms i llocs són d'exemple: posa-hi les teves dades.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin tipus de llenguatge és HTML?</legend>
+          <label><input type="radio" name="q1" value="a"> Un llenguatge de programació</label>
+          <label><input type="radio" name="q1" value="b"> Un llenguatge de marcatge</label>
+          <label><input type="radio" name="q1" value="c"> Un llenguatge d'estils</label>
+          <p class="explicacio">HTML marca el contingut per indicar-ne l'estructura i el significat. No té variables, condicions ni bucles.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Vols que tots els títols de la web siguin de color verd. Quina tecnologia fas servir?</legend>
+          <label><input type="radio" name="q2" value="a"> HTML</label>
+          <label><input type="radio" name="q2" value="b"> JavaScript</label>
+          <label><input type="radio" name="q2" value="c"> CSS</label>
+          <p class="explicacio">El color és presentació, i la presentació és feina de CSS.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Quin d'aquests fragments està ben niuat?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>&lt;p&gt;&lt;strong&gt;Hola&lt;/strong&gt;&lt;/p&gt;</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>&lt;p&gt;&lt;strong&gt;Hola&lt;/p&gt;&lt;/strong&gt;</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>&lt;strong&gt;&lt;p&gt;Hola&lt;/strong&gt;&lt;/p&gt;</code></label>
+          <p class="explicacio">L'últim element que s'obre és el primer que es tanca: primer <code>&lt;/strong&gt;</code> i després <code>&lt;/p&gt;</code>.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què té de diferent un element buit com <code>&lt;br&gt;</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Que no es veu a la pàgina</label>
+          <label><input type="radio" name="q4" value="b"> Que no pot tenir contingut i no té etiqueta de tancament</label>
+          <label><input type="radio" name="q4" value="c"> Que només funciona dins de <code>&lt;p&gt;</code></label>
+          <p class="explicacio">Els elements buits no poden contenir res, per això només tenen l'etiqueta d'obertura.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>5. Escrius un paràgraf amb cinc espais seguits entre dues paraules. Què es veu a la pàgina?</legend>
+          <label><input type="radio" name="q5" value="a"> Els cinc espais</label>
+          <label><input type="radio" name="q5" value="b"> Cap espai: les paraules queden juntes</label>
+          <label><input type="radio" name="q5" value="c"> Un sol espai</label>
+          <p class="explicacio">El navegador redueix cada grup d'espais en blanc a un sol espai.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML">HTML: HyperText Markup Language</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax">Basic HTML syntax</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works">How the web works</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

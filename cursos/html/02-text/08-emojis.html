@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emojis · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Emojis a HTML: què són a Unicode, com escriure'ls directament o amb el seu codi i com fer-los accessibles.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-02-08">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Emojis</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="15"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què és tècnicament un emoji: un caràcter Unicode, no una imatge.</li>
+          <li>Com escriure'l directament o amb el seu codi.</li>
+          <li>Per què es veu diferent a cada sistema.</li>
+          <li>Com fer que un emoji sigui accessible, o que el lector de pantalla l'ignori.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-son">Un emoji és un caràcter</h2>
+      <p>Encara que sembli un dibuix, un emoji és un <strong>caràcter</strong> d'Unicode, igual que una lletra o el símbol €. Té el seu punt de codi: per exemple, 😀 és U+1F600 i 💻 és U+1F4BB. Per tant, tot el que has après sobre entitats també s'hi aplica.</p>
+      <p>Perquè es mostrin bé, el document ha de declarar la codificació UTF-8, com fan tots els exemples del curs:</p>
+<pre><code>&lt;meta charset="utf-8"&gt;</code></pre>
+
+      <h2 id="escriure">Com escriure'ls</h2>
+      <p>Com qualsevol caràcter, de dues maneres:</p>
+<pre><code>&lt;p&gt;Projecte acabat 🎉&lt;/p&gt;              &lt;!-- directament --&gt;
+&lt;p&gt;Projecte acabat &amp;#x1F389;&lt;/p&gt;       &lt;!-- hexadecimal (U+1F389) --&gt;
+&lt;p&gt;Projecte acabat &amp;#127881;&lt;/p&gt;       &lt;!-- decimal --&gt;</code></pre>
+      <p>Els emojis no tenen entitats amb nom: s'escriuen directament o amb el número. Per teclejar-los, la majoria de sistemes tenen un selector d'emojis (per exemple, a Windows es pot obrir amb <kbd><kbd>Win</kbd>+<kbd>.</kbd></kbd>).</p>
+
+      <h2 id="aspecte">Per què es veuen diferents?</h2>
+      <p>Unicode defineix <strong>quin</strong> caràcter és cada emoji i què representa, però no el dibuix exacte. El dibuix el posa la <strong>font</strong> del sistema: per això el mateix 😀 es veu diferent a Windows, Android, iOS o Linux. Si un sistema no té cap font amb aquell emoji, sovint es veu un quadre buit.</p>
+      <p>Com que són text, els emojis segueixen les propietats del text: canvien de mida amb <code>font-size</code> de CSS, es poden copiar i enganxar, i els cercadors els poden llegir.</p>
+
+      <h2 id="sequencies">Emojis fets de diversos caràcters</h2>
+      <p>Alguns emojis són en realitat <strong>diversos punts de codi</strong> que el sistema dibuixa junts. Per exemple, el to de pell s'afegeix amb un caràcter modificador just després de l'emoji:</p>
+<pre><code>&amp;#x1F44D;             → 👍  (polze amunt, U+1F44D)
+&amp;#x1F44D;&amp;#x1F3FD;    → 👍🏽 (el mateix + modificador de to de pell U+1F3FD)</code></pre>
+      <p>Altres emojis, com algunes famílies o professions, s'uneixen amb un caràcter invisible anomenat <i lang="en">zero width joiner</i> (U+200D). Ara només cal que sàpigues que existeixen; al curs de JavaScript veuràs per què això importa quan es compta la llargada d'un text.</p>
+
+      <h2 id="accessibilitat">Emojis i accessibilitat</h2>
+      <p>Un lector de pantalla llegeix el <strong>nom</strong> de cada emoji («cara somrient», «coet»...). Això és útil si l'emoji aporta informació, però molest si només decora o si n'hi ha molts seguits. Hi ha dues situacions:</p>
+      <p><strong>1. L'emoji només decora:</strong> amaga'l als lectors de pantalla amb <code>aria-hidden="true"</code>.</p>
+<pre><code>&lt;h2&gt;&lt;span aria-hidden="true"&gt;🚀&lt;/span&gt; Novetats de la versió 2.0&lt;/h2&gt;</code></pre>
+      <p><strong>2. L'emoji vol dir alguna cosa i no hi ha text que ho expliqui:</strong> dona-li un nom clar amb <code>role="img"</code> i <code>aria-label</code>.</p>
+<pre><code>&lt;p&gt;Estat de les proves: &lt;span role="img" aria-label="totes superades"&gt;✅&lt;/span&gt;&lt;/p&gt;</code></pre>
+      <div class="caixa caixa-nota">
+        <p class="caixa-titol">Què és aria?</p>
+        <p>Els atributs <code>aria-*</code> i <code>role</code> donen informació extra a les tecnologies d'assistència. Els veuràs amb detall al mòdul d'accessibilitat. De moment, recorda aquests dos patrons.</p>
+      </div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia els números per altres emojis: <code>1F4BB</code> (💻), <code>1F41B</code> (🐛), <code>1F512</code> (🔒), <code>1F4C1</code> (📁).</p>
+      <div class="editor" data-titol="Prova-ho: emojis">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false"><p>Directament: 😀 💻 🚀</p>
+<p>En hexadecimal: &amp;#x1F600; &amp;#x1F4BB; &amp;#x1F680;</p>
+<p>En decimal: &amp;#128512; &amp;#128187; &amp;#128640;</p>
+<p>Amb to de pell: &amp;#x1F44D; &amp;#x1F44D;&amp;#x1F3FD;</p>
+<p style="font-size: 3rem">🐛</p>
+<h2><span aria-hidden="true">🎉</span> Versió publicada</h2>
+<p>Proves: <span role="img" aria-label="totes superades">✅</span></p></textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar el charset</h3>
+          <p>Sense <code>&lt;meta charset="utf-8"&gt;</code> (o si el fitxer no està desat en UTF-8), els emojis escrits directament poden sortir com a caràcters estranys.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Fer servir un emoji com a única explicació</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p&gt;Lliurament: 🔒&lt;/p&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p&gt;Lliurament: &lt;span aria-hidden="true"&gt;🔒&lt;/span&gt; tancat&lt;/p&gt;</code></pre>
+          <p>Cada persona pot interpretar un emoji d'una manera diferent, i a cada sistema es veu diferent. Si és informació important, escriu-la.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Omplir els títols d'emojis</h3>
+          <p>Un lector de pantalla llegirà el nom de cada emoji abans del títol. Si n'hi ha, que siguin pocs i, si són decoratius, amb <code>aria-hidden="true"</code>.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Un emoji és un caràcter Unicode: s'escriu directament o amb <code>&amp;#x...;</code> / <code>&amp;#...;</code>. No té entitat amb nom.</li>
+          <li>Cal <code>&lt;meta charset="utf-8"&gt;</code>.</li>
+          <li>El dibuix depèn de la font del sistema; el significat és el mateix.</li>
+          <li>Alguns emojis són diversos caràcters combinats (to de pell, unions amb U+200D).</li>
+          <li>Decoratiu → <code>aria-hidden="true"</code>. Amb significat i sense text → <code>role="img"</code> + <code>aria-label</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "h1", "noBuit": true, "missatge": "Un títol h1"},
+          {"selector": "span[aria-hidden=\"true\"]", "noBuit": true, "missatge": "Un emoji decoratiu dins d’un span amb aria-hidden=\"true\""},
+          {"selector": "span[role=\"img\"][aria-label]", "noBuit": true, "missatge": "Un emoji amb significat dins d’un span amb role=\"img\" i aria-label"},
+          {"patro": "&amp;#x1F", "missatge": "Almenys un emoji escrit en hexadecimal (&amp;#x1F...;)"},
+          {"selector": "li", "minim": 3, "noBuit": true, "missatge": "Una llista amb almenys tres novetats"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Les notes d'una versió</h3>
+        <p><strong>Enunciat:</strong> escriu les notes de la versió 1.1 d'una aplicació (inventada), com les que es publiquen en un repositori:</p>
+        <ol>
+          <li>Un títol <code>&lt;h1&gt;</code> amb un emoji <strong>decoratiu</strong> que el lector de pantalla ha d'ignorar.</li>
+          <li>Una llista (<code>&lt;ul&gt;</code> amb <code>&lt;li&gt;</code>) amb almenys tres novetats. Almenys una ha de començar amb un emoji escrit en <strong>hexadecimal</strong> (per exemple 🐛, <code>&amp;#x1F41B;</code>, per a errors corregits).</li>
+          <li>Una línia final «Estat de les proves:» seguida d'un emoji que tingui significat i un nom accessible (per exemple ✅ amb «totes superades»).</li>
+        </ol>
+        <p>Les llistes les veuràs a fons al mòdul 4; de moment n'hi ha prou amb aquesta estructura: <code>&lt;ul&gt;&lt;li&gt;...&lt;/li&gt;&lt;/ul&gt;</code>.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>L'emoji decoratiu del títol va dins d'un <code>&lt;span aria-hidden="true"&gt;</code>, i la resta del text del títol, a fora.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>L'emoji amb significat: <code>&lt;span role="img" aria-label="totes superades"&gt;✅&lt;/span&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;&lt;span aria-hidden="true"&gt;🚀&lt;/span&gt; Versió 1.1&lt;/h1&gt;
+&lt;ul&gt;
+  &lt;li&gt;&amp;#x1F41B; Corregit l'error en desar fitxers amb accents.&lt;/li&gt;
+  &lt;li&gt;&amp;#x1F512; Les contrasenyes ara es guarden xifrades.&lt;/li&gt;
+  &lt;li&gt;Nou mode fosc.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Estat de les proves:
+  &lt;span role="img" aria-label="totes superades"&gt;✅&lt;/span&gt;&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> el coet del títol és decoració, així que el lector de pantalla el salta i llegeix directament «Versió 1.1». Els emojis de la llista acompanyen un text que ja s'explica sol. En canvi, el ✅ final és l'única informació de la línia, així que porta un nom accessible.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què és un emoji en una pàgina web?</legend>
+          <label><input type="radio" name="q1" value="a"> Una imatge petita que el navegador descarrega</label>
+          <label><input type="radio" name="q1" value="b"> Un caràcter Unicode, com una lletra</label>
+          <label><input type="radio" name="q1" value="c"> Un element HTML especial</label>
+          <p class="explicacio">Per això es pot escriure amb el seu punt de codi i canvia de mida amb <code>font-size</code>.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Per què el mateix emoji es veu diferent en un mòbil i en un portàtil?</legend>
+          <label><input type="radio" name="q2" value="a"> Perquè el dibuix el posa la font de cada sistema</label>
+          <label><input type="radio" name="q2" value="b"> Perquè el codi HTML està mal escrit</label>
+          <label><input type="radio" name="q2" value="c"> Perquè cada navegador fa servir un punt de codi diferent</label>
+          <p class="explicacio">El caràcter (i el punt de codi) és el mateix; el dibuix depèn de la font.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>3. Un emoji del títol és només decoració. Què hi fas?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>&lt;span role="img"&gt;</code></label>
+          <label><input type="radio" name="q3" value="b"> Res: els lectors de pantalla ja els ignoren</label>
+          <label><input type="radio" name="q3" value="c"> <code>&lt;span aria-hidden="true"&gt;</code></label>
+          <p class="explicacio">Els lectors de pantalla llegeixen el nom dels emojis si no els amagues.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Com escrius 🎉 (U+1F389) amb una entitat?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>&amp;party;</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>&amp;#x1F389;</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>&amp;#1F389;</code></label>
+          <p class="explicacio">Els emojis no tenen nom; en hexadecimal cal el prefix <code>#x</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Referències oficials (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/img_role">El rol img (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-hidden">L'atribut aria-hidden (MDN)</a></li>
+        <li><a href="https://unicode.org/emoji/charts/full-emoji-list.html">Llista completa d'emojis (Unicode Consortium)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

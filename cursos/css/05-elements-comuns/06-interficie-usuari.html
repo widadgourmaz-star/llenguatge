@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interfície d'usuari · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Les propietats que controlen com l&#x27;usuari interactua amb la pàgina: el cursor, redimensionar caixes amb resize, seleccionar text amb user-select, el color del cursor d&#x27;escriptura, pointer-events i color-scheme.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-05-06">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Interfície d'usuari</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com triar el cursor adequat per a cada element.</li>
+          <li>Com deixar que l'usuari redimensioni una caixa.</li>
+          <li>Com controlar si el text es pot seleccionar.</li>
+          <li>Com fer que els controls del navegador s'adaptin al mode fosc.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="cursor">cursor: la forma del punter</h2>
+      <p><code>cursor</code> canvia el punter del ratolí quan és a sobre d'un element. Els valors més útils:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Valor</th><th>Quan fer-lo servir</th></tr></thead>
+  <tbody>
+    <tr><td><code>auto</code></td><td>El navegador decideix (valor per defecte).</td></tr>
+    <tr><td><code>default</code></td><td>La fletxa normal.</td></tr>
+    <tr><td><code>pointer</code></td><td>La mà: alguna cosa que es pot clicar.</td></tr>
+    <tr><td><code>text</code></td><td>Text que es pot seleccionar.</td></tr>
+    <tr><td><code>not-allowed</code></td><td>Una acció que no es pot fer ara.</td></tr>
+    <tr><td><code>help</code></td><td>Hi ha ajuda disponible.</td></tr>
+    <tr><td><code>wait</code> / <code>progress</code></td><td>Està carregant (<code>progress</code>: però encara pots fer coses).</td></tr>
+    <tr><td><code>grab</code> / <code>grabbing</code></td><td>Es pot arrossegar / s'està arrossegant.</td></tr>
+    <tr><td><code>move</code></td><td>Es pot moure.</td></tr>
+    <tr><td><code>crosshair</code></td><td>Seleccionar un punt precís.</td></tr>
+    <tr><td><code>zoom-in</code> / <code>zoom-out</code></td><td>Ampliar o reduir.</td></tr>
+  </tbody>
+</table></div>
+      <p>També pots fer servir una imatge: <code>cursor: url(punter.svg), auto;</code>. El valor de reserva final (<code>auto</code>, <code>pointer</code>...) és <strong>obligatori</strong>, per si la imatge no es pot carregar.</p>
+      <p>No canviïs el cursor per decorar: l'usuari espera que la mà signifiqui «es pot clicar».</p>
+      <h2 id="resize">resize: redimensionar una caixa</h2>
+      <p><code>resize</code> afegeix una nansa a la cantonada perquè l'usuari canviï la mida d'un element:</p>
+      <pre><code>.nota {
+  overflow: auto;     /* imprescindible */
+  resize: both;       /* none | both | horizontal | vertical */
+}</code></pre>
+      <div class="caixa caixa-nota"><p class="caixa-titol">Cal overflow</p><p><code>resize</code> no funciona en un element amb <code>overflow: visible</code> (el valor per defecte de la majoria d'elements) ni amb <code>overflow: clip</code>, ni en els elements en línia. Posa-hi <code>overflow: auto</code>, <code>hidden</code> o <code>scroll</code>. Els <code>&lt;textarea&gt;</code> ja tenen <code>overflow: auto</code> i són redimensionables per defecte.</p></div>
+      <h2 id="user-select">user-select: seleccionar text</h2>
+      <p><code>user-select</code> controla si l'usuari pot seleccionar el text d'un element:</p>
+      <ul>
+  <li><code>user-select: none</code>: no es pot seleccionar (útil en botons o controls que es cliquen molt i on la selecció molesta).</li>
+  <li><code>user-select: all</code>: el contingut se selecciona sencer, d'un sol cop. Si en selecciones un tros o hi fas doble clic, queda seleccionat tot (útil per a un codi o una ordre que l'usuari ha de copiar).</li>
+  <li><code>user-select: text</code> o <code>auto</code>: el comportament normal.</li>
+</ul>
+      <p>No bloquegis la selecció del text normal: l'usuari el pot voler copiar, traduir o fer llegir en veu alta. Safari encara necessita la versió amb prefix: escriu també <code>-webkit-user-select</code>.</p>
+      <h2 id="caret">caret-color i accent-color</h2>
+      <ul>
+  <li><code>caret-color</code> canvia el color del cursor d'escriptura (la barra que parpelleja dins d'un camp de text).</li>
+  <li><code>accent-color</code> canvia el color de caselles, botons d'opció i controls lliscants (ho has vist a la lliçó de formularis).</li>
+</ul>
+      <h2 id="pointer-events">pointer-events: none</h2>
+      <p>Amb <code>pointer-events: none</code>, l'element no rep els clics ni el hover del ratolí: els clics <strong>el travessen</strong> i arriben a l'element de sota. És útil per a una capa decorativa que tapa una part de la pàgina (una marca d'aigua, un degradat a sobre d'una llista).</p>
+      <p>Compte: no desactiva el teclat. Un botó amb <code>pointer-events: none</code> encara es pot fer servir amb Tab i Intro. Per desactivar de debò un botó, fes servir l'atribut <code>disabled</code>.</p>
+      <h2 id="color-scheme">color-scheme: controls clars o foscos</h2>
+      <p><code>color-scheme</code> diu al navegador quins esquemes de colors suporta la pàgina. Amb <code>light dark</code>, si l'usuari té el sistema en mode fosc, el navegador dibuixa en fosc el fons per defecte, el text, les barres de desplaçament i els controls de formulari:</p>
+      <pre><code>:root {
+  color-scheme: light dark;
+}</code></pre>
+      <p>Si poses colors propis, has d'adaptar-los tu (amb <code>@media (prefers-color-scheme: dark)</code>, que veuràs al mòdul de disseny adaptable).</p>
+      <h2 id="appearance">appearance</h2>
+      <p><code>appearance: none</code> treu l'aspecte del sistema d'un control de formulari (com la fletxa d'un <code>&lt;select&gt;</code>) perquè el dibuixis tu. Ho has vist a la lliçó de formularis: fes-ho només si el resultat continua sent clar i usable.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Passa el ratolí per les caixes, redimensiona la nota per la cantonada, fes doble clic al codi i escriu al camp.</p>
+      <div class="editor" data-titol="Prova-ho: interfície">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .cursors span {
+    display: inline-block;
+    margin: 4px;
+    padding: 10px 14px;
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+  }
+  .nota {
+    width: 220px;
+    height: 70px;
+    margin: 12px 0;
+    padding: 8px;
+    border: 2px dashed #0f766e;
+    overflow: auto;
+    resize: both;
+  }
+  .codi {
+    padding: 4px 8px;
+    background: #f1f5f9;
+    font-family: monospace;
+    -webkit-user-select: all;
+    user-select: all;
+  }
+  input {
+    font: inherit;
+    caret-color: #db2777;
+  }
+&lt;/style&gt;
+
+&lt;div class="cursors"&gt;
+  &lt;span style="cursor: pointer"&gt;pointer&lt;/span&gt;
+  &lt;span style="cursor: help"&gt;help&lt;/span&gt;
+  &lt;span style="cursor: not-allowed"&gt;not-allowed&lt;/span&gt;
+  &lt;span style="cursor: grab"&gt;grab&lt;/span&gt;
+  &lt;span style="cursor: wait"&gt;wait&lt;/span&gt;
+  &lt;span style="cursor: crosshair"&gt;crosshair&lt;/span&gt;
+  &lt;span style="cursor: zoom-in"&gt;zoom-in&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class="nota"&gt;Estira'm per la cantonada inferior dreta.&lt;/div&gt;
+
+&lt;p&gt;Fes doble clic per seleccionar-ho tot: &lt;span class="codi"&gt;git clone https://exemple.cat/projecte.git&lt;/span&gt;&lt;/p&gt;
+
+&lt;p&gt;&lt;label&gt;Escriu aquí: &lt;input type="text"&gt;&lt;/label&gt;&lt;/p&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>resize sense overflow</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.nota { resize: both; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.nota { overflow: auto; resize: both; }</code></pre>
+          <p>Amb <code>overflow: visible</code> no apareix la nansa.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Bloquejar la selecció de tot</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>body { user-select: none; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.boto { user-select: none; }</code></pre>
+          <p>L'usuari ha de poder copiar el text. Bloqueja-ho només en controls concrets.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Desactivar amb pointer-events</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.boto { pointer-events: none; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;button class="boto" disabled&gt;Envia&lt;/button&gt;</code></pre>
+          <p>El teclat encara activa el botó. <code>disabled</code> el desactiva de debò.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Cursor d'imatge sense reserva</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.zona { cursor: url(punter.svg); }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.zona { cursor: url(punter.svg), crosshair; }</code></pre>
+          <p>Sense un valor de reserva final, la declaració no és vàlida i el navegador la ignora.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>cursor</code> comunica què pots fer: <code>pointer</code>, <code>text</code>, <code>help</code>, <code>not-allowed</code>, <code>grab</code>...</li>
+          <li><code>resize</code> necessita <code>overflow: auto</code>, <code>hidden</code> o <code>scroll</code>.</li>
+          <li><code>user-select: none</code> o <code>all</code>; no bloquegis el text normal. Safari: <code>-webkit-user-select</code>.</li>
+          <li><code>caret-color</code> pinta el cursor d'escriptura; <code>accent-color</code>, les caselles.</li>
+          <li><code>pointer-events: none</code> deixa passar els clics, però no desactiva el teclat.</li>
+          <li><code>color-scheme: light dark</code> adapta els controls del navegador al mode fosc.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": [":root", "html"], "propietat": "color-scheme", "valor": "light dark", "missatge": ":root amb color-scheme: light dark"},
+          {"css": ".nota", "propietat": ["overflow", "overflow-y"], "valors": ["auto", "hidden", "scroll"], "missatge": ".nota amb overflow: auto"},
+          {"css": ".nota", "propietat": "resize", "valor": "vertical", "missatge": ".nota amb resize: vertical"},
+          {"css": ".codi", "propietat": "user-select", "valor": "all", "missatge": ".codi amb user-select: all"},
+          {"css": ".ajuda", "propietat": "cursor", "valor": "help", "missatge": ".ajuda amb cursor: help"},
+          {"css": ".marca", "propietat": "pointer-events", "valor": "none", "missatge": ".marca amb pointer-events: none"},
+          {"css": "input", "propietat": "caret-color", "valor": "#db2777", "missatge": "input amb caret-color: #db2777"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">El tauler de la sala d'ordinadors</h3>
+        <p><strong>Enunciat:</strong> el tauler d'avisos de la sala d'ordinadors necessita aquests detalls:
+<ol>
+  <li><code>:root</code>: <code>color-scheme: light dark</code>.</li>
+  <li><code>.nota</code>: <code>overflow: auto</code> i <code>resize: vertical</code> (l'usuari la podrà fer més alta).</li>
+  <li><code>.codi</code>: <code>user-select: all</code> (es copia la contrasenya de la wifi sencera, sense deixar-se'n cap tros). Si vols, afegeix-hi també <code>-webkit-user-select: all</code>.</li>
+  <li><code>.ajuda</code>: <code>cursor: help</code>.</li>
+  <li><code>.marca</code>: <code>pointer-events: none</code> (la marca d'aigua no ha de molestar).</li>
+  <li><code>input</code>: <code>caret-color: #db2777</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  .tauler {
+    position: relative;
+  }
+  .marca {
+    position: absolute;
+    top: 0;
+    right: 0;
+    opacity: 0.3;
+    font-size: 2rem;
+  }
+&lt;/style&gt;
+
+&lt;div class="tauler"&gt;
+  &lt;span class="marca"&gt;AULA 3&lt;/span&gt;
+  &lt;h2&gt;Sala d'ordinadors&lt;/h2&gt;
+  &lt;div class="nota"&gt;Recordeu apagar els equips en acabar la classe. Les impressores es reinicien cada divendres.&lt;/div&gt;
+  &lt;p&gt;Wifi de convidats: &lt;span class="codi"&gt;Exemple-2026-convidats&lt;/span&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;abbr class="ajuda" title="Sistema de gestió de l'aprenentatge"&gt;SGA&lt;/abbr&gt;: entra-hi amb el teu usuari.&lt;/p&gt;
+  &lt;p&gt;&lt;label&gt;Incidència: &lt;input type="text"&gt;&lt;/label&gt;&lt;/p&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Afegeix les regles noves dins del mateix <code>&lt;style&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>resize</code> no funciona si l'element té <code>overflow: visible</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>La pseudoclasse <code>:root</code> selecciona l'element <code>&lt;html&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  :root {
+    color-scheme: light dark;
+  }
+  .tauler {
+    position: relative;
+  }
+  .marca {
+    position: absolute;
+    top: 0;
+    right: 0;
+    opacity: 0.3;
+    font-size: 2rem;
+    pointer-events: none;
+  }
+  .nota {
+    overflow: auto;
+    resize: vertical;
+  }
+  .codi {
+    -webkit-user-select: all;
+    user-select: all;
+  }
+  .ajuda {
+    cursor: help;
+  }
+  input {
+    caret-color: #db2777;
+  }
+&lt;/style&gt;
+
+&lt;div class="tauler"&gt;
+  &lt;span class="marca"&gt;AULA 3&lt;/span&gt;
+  &lt;h2&gt;Sala d'ordinadors&lt;/h2&gt;
+  &lt;div class="nota"&gt;Recordeu apagar els equips en acabar la classe. Les impressores es reinicien cada divendres.&lt;/div&gt;
+  &lt;p&gt;Wifi de convidats: &lt;span class="codi"&gt;Exemple-2026-convidats&lt;/span&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;abbr class="ajuda" title="Sistema de gestió de l'aprenentatge"&gt;SGA&lt;/abbr&gt;: entra-hi amb el teu usuari.&lt;/p&gt;
+  &lt;p&gt;&lt;label&gt;Incidència: &lt;input type="text"&gt;&lt;/label&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Cada propietat comunica o facilita una acció: el cursor d'ajuda indica que hi ha una explicació, la contrasenya de la wifi se selecciona sencera, la nota es pot allargar, els clics travessen la marca d'aigua i el camp mostra el cursor d'escriptura en rosa. Amb <code>color-scheme</code>, els controls segueixen el mode fosc del sistema.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>1. Per què una caixa amb <code>resize: both</code> no mostra la nansa?</legend>
+          <label><input type="radio" name="q1" value="a"> Perquè té <code>overflow: visible</code></label>
+          <label><input type="radio" name="q1" value="b"> Perquè no té vora</label>
+          <label><input type="radio" name="q1" value="c"> Perquè no és un textarea</label>
+          <p class="explicacio"><code>resize</code> no s'aplica si <code>overflow</code> és <code>visible</code> (ni <code>clip</code>).</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què fa <code>user-select: all</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Impedeix seleccionar el text</label>
+          <label><input type="radio" name="q2" value="b"> El contingut se selecciona sencer, d'un sol cop</label>
+          <label><input type="radio" name="q2" value="c"> Selecciona tota la pàgina</label>
+          <p class="explicacio">És útil per a codis i ordres que s'han de copiar.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Un botó amb <code>pointer-events: none</code>...</legend>
+          <label><input type="radio" name="q3" value="a"> ...no es pot fer servir de cap manera</label>
+          <label><input type="radio" name="q3" value="b"> ...no respon al ratolí, però sí al teclat</label>
+          <label><input type="radio" name="q3" value="c"> ...queda invisible</label>
+          <p class="explicacio">Per desactivar-lo del tot, fes servir <code>disabled</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què és obligatori en <code>cursor: url(punter.svg), ...</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Una mida</label>
+          <label><input type="radio" name="q4" value="b"> Un valor de reserva final, com <code>auto</code></label>
+          <label><input type="radio" name="q4" value="c"> Res més</label>
+          <p class="explicacio">Sense la reserva, la declaració no és vàlida.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/cursor">cursor</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/resize">resize</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/user-select">user-select</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color-scheme">color-scheme</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>jQuery · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="jQuery va ser la biblioteca de JavaScript més fet servir durant anys, i encara és en molts llocs web. Com funciona la funció $, com es seleccionen i es modifiquen elements, els esdeveniments i l&#x27;AJAX amb jQuery, i com es tradueix tot plegat a JavaScript actual.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-13-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>jQuery</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="60"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Saber què és jQuery i per què es va fer tan popular.</li>
+          <li>Llegir codi jQuery: <code>$</code>, selectors, mètodes encadenats i esdeveniments.</li>
+          <li>Traduir codi jQuery a JavaScript actual.</li>
+          <li>Decidir quan té sentit fer servir jQuery avui.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">Què és jQuery</h2>
+      <p><strong>jQuery</strong> és una biblioteca de JavaScript que va presentar <strong>John Resig</strong> el <strong>gener de 2006</strong>. El seu lema era <em>write less, do more</em> (escriu menys, fes més).</p>
+      <p>En aquella època, treballar amb el DOM era pesat i, sobretot, <strong>cada navegador funcionava diferent</strong>: Internet Explorer tenia els seus propis noms de funcions i errors. jQuery amagava aquestes diferències: escrivies el codi una vegada, amb una sintaxi curta, i funcionava a tots els navegadors. Es va convertir en la biblioteca més fet servir de la web.</p>
+      <p>Molt del que va popularitzar jQuery va acabar entrant al JavaScript estàndard: <code>querySelector</code> i <code>querySelectorAll</code> (selectors CSS), <code>classList</code>, <code>fetch</code>... Per això avui <strong>no cal per a projectes nous</strong>. Però encara la trobaràs en molts llocs web antics, en plantilles i en gestors de continguts, i l'has de saber llegir.</p>
+      <p>jQuery continua activa: la versió <strong>4.0</strong> va sortir el gener de 2026 i va deixar de donar suport a Internet Explorer 10 i anteriors.</p>
+      <h2 id="incloure">Com s'inclou</h2>
+      <p>Es carrega amb un <code>&lt;script&gt;</code> des del seu CDN (o s'instal·la amb npm), <strong>abans</strong> del codi que la fa servir:</p>
+      <pre><code>&lt;script src="https://code.jquery.com/jquery-4.1.0.min.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  // aquí ja es pot fer servir $
+&lt;/script&gt;</code></pre>
+      <h2 id="dolar">La funció $</h2>
+      <p>Tota jQuery gira al voltant d'una funció que es diu <strong><code>$</code></strong> (també <code>jQuery</code>). Si li passes un <strong>selector CSS</strong>, torna un <strong>objecte jQuery</strong> amb tots els elements que hi coincideixen:</p>
+      <pre><code>$("#titol")          // l'element amb id titol
+$(".nota")           // tots els elements amb la classe nota
+$("ul &gt; li")         // qualsevol selector CSS</code></pre>
+      <p>Tres idees que fan el codi jQuery tan curt:</p>
+      <ul>
+        <li><strong>Iteració implícita</strong>: els mètodes s'apliquen a <strong>tots</strong> els elements seleccionats, sense bucle. <code>$(".nota").addClass("gran")</code> afegeix la classe a totes les notes.</li>
+        <li><strong>Encadenament</strong>: els mètodes tornen el mateix objecte, de manera que se'n poden posar uns darrere els altres: <code>$("#avis").text("Desat").addClass("ok").show()</code>.</li>
+        <li><strong>Mateix mètode per llegir i escriure</strong>: <code>$("#nom").val()</code> llegeix el valor i <code>$("#nom").val("Ona")</code> el canvia.</li>
+      </ul>
+      <p>Si li passes una <strong>funció</strong>, <code>$</code> l'executa quan el DOM està carregat (com l'esdeveniment <code>DOMContentLoaded</code>). Per això molt de codi jQuery comença així:</p>
+      <pre><code>$(function () {
+  // el codi de la pàgina
+});
+// forma antiga equivalent: $(document).ready(function () { ... });</code></pre>
+      <h2 id="taula">jQuery i JavaScript actual</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>jQuery</th><th>JavaScript actual</th></tr></thead>
+  <tbody>
+    <tr><td><code>$("#id")</code></td><td><code>document.querySelector("#id")</code></td></tr>
+    <tr><td><code>$(".classe")</code></td><td><code>document.querySelectorAll(".classe")</code></td></tr>
+    <tr><td><code>$(el).text("Hola")</code></td><td><code>el.textContent = "Hola"</code></td></tr>
+    <tr><td><code>$(el).html("&lt;b&gt;Hola&lt;/b&gt;")</code></td><td><code>el.innerHTML = "&lt;b&gt;Hola&lt;/b&gt;"</code></td></tr>
+    <tr><td><code>$(input).val()</code></td><td><code>input.value</code></td></tr>
+    <tr><td><code>$(el).attr("href")</code></td><td><code>el.getAttribute("href")</code></td></tr>
+    <tr><td><code>$(el).css("color", "red")</code></td><td><code>el.style.color = "red"</code></td></tr>
+    <tr><td><code>$(el).addClass("a")</code>, <code>removeClass</code>, <code>toggleClass</code></td><td><code>el.classList.add("a")</code>, <code>remove</code>, <code>toggle</code></td></tr>
+    <tr><td><code>$(el).hasClass("a")</code></td><td><code>el.classList.contains("a")</code></td></tr>
+    <tr><td><code>$(el).hide()</code>, <code>show()</code></td><td><code>el.hidden = true</code>, <code>el.hidden = false</code></td></tr>
+    <tr><td><code>$(el).on("click", fn)</code></td><td><code>el.addEventListener("click", fn)</code></td></tr>
+    <tr><td><code>$(el).append(...)</code>, <code>prepend</code>, <code>remove()</code></td><td><code>el.append(...)</code>, <code>prepend</code>, <code>remove()</code></td></tr>
+    <tr><td><code>$(el).parent()</code>, <code>children()</code>, <code>find(".x")</code></td><td><code>el.parentElement</code>, <code>el.children</code>, <code>el.querySelectorAll(".x")</code></td></tr>
+    <tr><td><code>$(el).closest("li")</code></td><td><code>el.closest("li")</code></td></tr>
+    <tr><td><code>$(".x").each(function () { ... })</code></td><td><code>document.querySelectorAll(".x").forEach((el) =&gt; { ... })</code></td></tr>
+    <tr><td><code>$(el).fadeIn()</code>, <code>slideUp()</code>, <code>animate(...)</code></td><td>transicions CSS o <code>el.animate(...)</code></td></tr>
+    <tr><td><code>$.getJSON(url, fn)</code></td><td><code>fetch(url).then((r) =&gt; r.json()).then(fn)</code></td></tr>
+    <tr><td><code>$.ajax({ url, method: "POST", data })</code></td><td><code>fetch(url, { method: "POST", body })</code></td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Dins d'un gestor d'esdeveniments o d'un <code>each</code>, jQuery posa l'element a <strong><code>this</code></strong>; per fer-hi servir mètodes de jQuery s'escriu <strong><code>$(this)</code></strong>.</p>
+      <h2 id="ajax">AJAX amb jQuery</h2>
+      <p>jQuery també simplificava l'AJAX, quan només hi havia <code>XMLHttpRequest</code>:</p>
+      <pre><code>$.getJSON("https://exemple.cat/api/alumnes", function (alumnes) {
+  alumnes.forEach(function (a) {
+    $("#llista").append("&lt;li&gt;" + a.nom + "&lt;/li&gt;");
+  });
+});
+
+$.ajax({
+  url: "https://exemple.cat/api/notes",
+  method: "POST",
+  contentType: "application/json",
+  data: JSON.stringify({ alumne: "Pau Soler", nota: 6 })
+}).done(function (resposta) {
+  console.log("Desat");
+}).fail(function () {
+  console.log("Error");
+});</code></pre>
+      <p>La versió <strong>slim</strong> de jQuery (<code>jquery-4.1.0.slim.min.js</code>) és més petita perquè no inclou ni l'AJAX ni els efectes.</p>
+      <h2 id="avui">L'he de fer servir?</h2>
+      <ul>
+        <li><strong>Projectes nous</strong>: normalment no. Tot el que fa jQuery ja ho fa el JavaScript estàndard, i t'estalvies carregar una biblioteca.</li>
+        <li><strong>Projectes que ja la fan servir</strong>: sí, l'has de saber llegir i mantenir. Si hi treballes molt, pots anar substituint-la per JavaScript estàndard a poc a poc.</li>
+        <li>Molts plugins antics (galeries, calendaris...) depenen de jQuery.</li>
+      </ul>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Aquest exemple carrega jQuery des d'internet: si no tens connexió, no funcionarà. Prem els botons i escriu al camp.</p>
+      <div class="editor" data-titol="Prova-ho: jQuery" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;p id="salutacio"&gt;Hola!&lt;/p&gt;
+&lt;input id="nom" value="Ona"&gt;
+&lt;button id="canvia"&gt;Saluda&lt;/button&gt;
+&lt;button id="destaca"&gt;Destaca&lt;/button&gt;
+&lt;ul id="llista"&gt;&lt;/ul&gt;
+
+&lt;script src="https://code.jquery.com/jquery-4.1.0.min.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  $(function () {
+    $("#canvia").on("click", function () {
+      $("#salutacio").text("Hola, " + $("#nom").val() + "!");
+    });
+
+    $("#destaca").on("click", function () {
+      $("#salutacio").toggleClass("destacat").css("color", "steelblue");
+    });
+
+    ["Marta", "Pau", "Laia"].forEach(function (nom) {
+      $("#llista").append("&lt;li&gt;" + nom + "&lt;/li&gt;");
+    });
+
+    $("#llista li").on("click", function () {
+      $(this).fadeOut();
+    });
+
+    console.log("Elements li:", $("#llista li").length);
+    console.log("Versió de jQuery:", $.fn.jquery);
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fer servir $ abans de carregar jQuery</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;script&gt;$("#titol").text("Hola");&lt;/script&gt;
+&lt;script src="https://code.jquery.com/jquery-4.1.0.min.js"&gt;&lt;/script&gt;
+// ReferenceError: $ is not defined</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;script src="https://code.jquery.com/jquery-4.1.0.min.js"&gt;&lt;/script&gt;
+&lt;script&gt;$("#titol").text("Hola");&lt;/script&gt;</code></pre>
+          <p>El <code>&lt;script&gt;</code> de jQuery ha d'anar primer.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Barrejar objectes jQuery i elements del DOM</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>$("#titol").textContent = "Hola";   // no fa res</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>$("#titol").text("Hola");
+// o bé
+document.querySelector("#titol").textContent = "Hola";</code></pre>
+          <p>Un objecte jQuery no és un element: té els seus propis mètodes.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Traduir $(".x") per querySelector</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>document.querySelector(".nota").classList.add("gran");   // només la primera</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>document.querySelectorAll(".nota").forEach((el) =&gt; el.classList.add("gran"));</code></pre>
+          <p>jQuery s'aplica a tots els elements; amb JavaScript estàndard has de fer el bucle.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>jQuery (2006) simplificava el DOM i amagava les diferències entre navegadors.</li>
+          <li><code>$(selector)</code> torna un objecte amb tots els elements; els mètodes s'apliquen a tots i es poden encadenar.</li>
+          <li><code>$(function () { ... })</code> executa el codi quan el DOM està llest.</li>
+          <li><code>text</code>, <code>html</code>, <code>val</code>, <code>attr</code>, <code>css</code>, <code>addClass</code>, <code>on</code>, <code>append</code>... tenen un equivalent directe en JavaScript actual.</li>
+          <li><code>$.getJSON</code> i <code>$.ajax</code> fan AJAX; avui ho fa <code>fetch</code>.</li>
+          <li>Per a projectes nous no cal, però l'has de saber llegir.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors (sense fer servir $)"},
+          {"js": "document.getElementById(&#39;titol&#39;).textContent === &#39;Notes de 2n DAW&#39;", "missatge": "El títol és «Notes de 2n DAW»"},
+          {"js": "[...document.querySelectorAll(&#39;.nota&#39;)].map((n) => n.classList.contains(&#39;suspes&#39;)).join() === &#39;false,true,false,true&#39;", "missatge": "Només les notes de menys de 5 tenen la classe suspes"},
+          {"js": "(function(){ const boto = document.getElementById(&#39;amaga&#39;); const estat = () => [...document.querySelectorAll(&#39;#llista > li&#39;)].map((li) => li.classList.contains(&#39;amagat&#39;)).join(); const abans = estat(); boto.click(); const despres = estat(); boto.click(); const final = estat(); return abans === &#39;false,false,false,false&#39; &amp;&amp; despres === &#39;false,true,false,true&#39; &amp;&amp; final === abans; })()", "missatge": "El botó amaga i torna a mostrar els alumnes suspesos"},
+          {"patro": "querySelectorAll(", "missatge": "Fas servir querySelectorAll"},
+          {"patro": "classList.", "missatge": "Fas servir classList"},
+          {"patro": "addEventListener(", "missatge": "Fas servir addEventListener"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Tradueix de jQuery a JavaScript</h3>
+        <p>Aquesta pàgina tenia un codi fet amb jQuery (el tens en comentaris), però s'ha decidit treure la biblioteca. Escriu el <strong>mateix comportament amb JavaScript estàndard</strong>, sense jQuery:</p>
+      <ol>
+        <li>Canvia el text del títol <code>#titol</code> per <strong>Notes de 2n DAW</strong>.</li>
+        <li>Afegeix la classe <code>suspes</code> a cada <code>.nota</code> que sigui més petita que 5.</li>
+        <li>Quan es prem el botó <code>#amaga</code>, posa o treu la classe <code>amagat</code> als elements <code>&lt;li&gt;</code> que contenen una nota suspesa.</li>
+      </ol>
+      <p>Fes servir <code>querySelector</code>, <code>querySelectorAll</code>, <code>classList</code> i <code>addEventListener</code>.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  .suspes { color: firebrick; font-weight: bold; }
+  .amagat { display: none; }
+&lt;/style&gt;
+
+&lt;h2 id="titol"&gt;Notes&lt;/h2&gt;
+&lt;ul id="llista"&gt;
+  &lt;li&gt;Marta Vidal: &lt;span class="nota"&gt;7&lt;/span&gt;&lt;/li&gt;
+  &lt;li&gt;Pau Soler: &lt;span class="nota"&gt;4.5&lt;/span&gt;&lt;/li&gt;
+  &lt;li&gt;Laia Puig: &lt;span class="nota"&gt;9&lt;/span&gt;&lt;/li&gt;
+  &lt;li&gt;Nil Roca: &lt;span class="nota"&gt;3&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;button id="amaga"&gt;Amaga o mostra els suspesos&lt;/button&gt;
+
+&lt;script&gt;
+  // Codi original amb jQuery (no el treguis: és la referència)
+  // $(function () {
+  //   $("#titol").text("Notes de 2n DAW");
+  //
+  //   $(".nota").each(function () {
+  //     if (Number($(this).text()) &lt; 5) {
+  //       $(this).addClass("suspes");
+  //     }
+  //   });
+  //
+  //   $("#amaga").on("click", function () {
+  //     $(".suspes").parent().toggleClass("amagat");
+  //   });
+  // });
+
+  // Escriu aquí la versió sense jQuery
+
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>1: <code>document.querySelector("#titol").textContent = "Notes de 2n DAW";</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>2: <code>document.querySelectorAll(".nota").forEach((nota) =&gt; { if (Number(nota.textContent) &lt; 5) nota.classList.add("suspes"); });</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>3: dins del gestor del clic, <code>document.querySelectorAll(".suspes").forEach((nota) =&gt; nota.parentElement.classList.toggle("amagat"));</code>. <code>.parent()</code> de jQuery és <code>parentElement</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  .suspes { color: firebrick; font-weight: bold; }
+  .amagat { display: none; }
+&lt;/style&gt;
+
+&lt;h2 id="titol"&gt;Notes&lt;/h2&gt;
+&lt;ul id="llista"&gt;
+  &lt;li&gt;Marta Vidal: &lt;span class="nota"&gt;7&lt;/span&gt;&lt;/li&gt;
+  &lt;li&gt;Pau Soler: &lt;span class="nota"&gt;4.5&lt;/span&gt;&lt;/li&gt;
+  &lt;li&gt;Laia Puig: &lt;span class="nota"&gt;9&lt;/span&gt;&lt;/li&gt;
+  &lt;li&gt;Nil Roca: &lt;span class="nota"&gt;3&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;button id="amaga"&gt;Amaga o mostra els suspesos&lt;/button&gt;
+
+&lt;script&gt;
+  document.querySelector("#titol").textContent = "Notes de 2n DAW";
+
+  document.querySelectorAll(".nota").forEach((nota) =&gt; {
+    if (Number(nota.textContent) &lt; 5) {
+      nota.classList.add("suspes");
+    }
+  });
+
+  document.querySelector("#amaga").addEventListener("click", () =&gt; {
+    document.querySelectorAll(".suspes").forEach((nota) =&gt; {
+      nota.parentElement.classList.toggle("amagat");
+    });
+  });
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Cada línia de jQuery té el seu equivalent: <code>$("#titol").text(...)</code> és <code>textContent</code>, <code>.each</code> amb <code>$(this)</code> és un <code>forEach</code> amb l'element, <code>addClass</code> i <code>toggleClass</code> són <code>classList.add</code> i <code>classList.toggle</code>, <code>.on("click")</code> és <code>addEventListener</code> i <code>.parent()</code> és <code>parentElement</code>. La diferència principal és que jQuery fa el bucle sol, i amb JavaScript estàndard l'has d'escriure tu. El <code>$(function () { ... })</code> no cal, perquè l'script ja és al final de la pàgina.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Per què es va fer tan popular jQuery?</legend>
+          <label><input type="radio" name="q1" value="a"> Perquè era l'únic llenguatge de la web</label>
+          <label><input type="radio" name="q1" value="b"> Perquè simplificava el DOM i funcionava igual a tots els navegadors</label>
+          <label><input type="radio" name="q1" value="c"> Perquè feia les pàgines més ràpides</label>
+          <label><input type="radio" name="q1" value="d"> Perquè era obligatori</label>
+          <p class="explicacio">Cada navegador funcionava diferent, i jQuery ho amagava.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què torna <code>$(".nota")</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> El primer element amb la classe nota</label>
+          <label><input type="radio" name="q2" value="b"> Un objecte jQuery amb tots els elements amb la classe nota</label>
+          <label><input type="radio" name="q2" value="c"> Un text</label>
+          <label><input type="radio" name="q2" value="d"> Un array de textos</label>
+          <p class="explicacio">I els mètodes s'apliquen a tots.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quin és l'equivalent de <code>$(el).on("click", fn)</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> el.onclick()</label>
+          <label><input type="radio" name="q3" value="b"> el.addEventListener("click", fn)</label>
+          <label><input type="radio" name="q3" value="c"> el.click(fn)</label>
+          <label><input type="radio" name="q3" value="d"> el.on("click", fn)</label>
+          <p class="explicacio">on és el mètode de jQuery per als esdeveniments.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què fa <code>$(function () { ... })</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Crea una funció global</label>
+          <label><input type="radio" name="q4" value="b"> Executa la funció quan el DOM està carregat</label>
+          <label><input type="radio" name="q4" value="c"> Carrega jQuery</label>
+          <label><input type="radio" name="q4" value="d"> Defineix un plugin</label>
+          <p class="explicacio">Equival a $(document).ready(...).</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Quan té sentit fer servir jQuery avui?</legend>
+          <label><input type="radio" name="q5" value="a"> Sempre</label>
+          <label><input type="radio" name="q5" value="b"> En projectes que ja la fan servir o que depenen de plugins de jQuery</label>
+          <label><input type="radio" name="q5" value="c"> Mai: ha deixat de funcionar</label>
+          <label><input type="radio" name="q5" value="d"> Només per fer fetch</label>
+          <p class="explicacio">Per a projectes nous, el JavaScript estàndard ja ho fa tot.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://api.jquery.com/">jQuery: documentació de l'API</a></li>
+        <li><a href="https://jquery.com/download/">jQuery: descàrrega i CDN</a></li>
+        <li><a href="https://youmightnotneedjquery.com/">You Might Not Need jQuery</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

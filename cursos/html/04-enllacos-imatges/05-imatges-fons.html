@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Imatges de fons · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Imatges de fons amb CSS: background-image, repetició, mida (cover i contain), posició, i quan una imatge ha de ser de fons o img.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-04-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Imatges de fons</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="20"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com posar una imatge de fons a qualsevol element amb CSS.</li>
+          <li>Com controlar si es repeteix, quina mida té i on es col·loca.</li>
+          <li>Com fer que una imatge cobreixi tot un element sense deformar-se.</li>
+          <li>Quan una imatge ha de ser de fons i quan ha de ser un <code>&lt;img&gt;</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="fons-o-img">Fons o img?</h2>
+      <p>Abans de res, la decisió important:</p>
+      <ul>
+        <li>Si la imatge és <strong>contingut</strong> (una foto d'una notícia, un gràfic, un logotip), fes servir <code>&lt;img&gt;</code> amb el seu <code>alt</code>.</li>
+        <li>Si és <strong>decoració</strong> (una textura, un degradat, una foto ambiental darrere d'un títol), pot ser un fons amb CSS.</li>
+      </ul>
+      <p>Les imatges de fons no tenen <code>alt</code>: els lectors de pantalla no les anuncien. Per això mai hi has de posar informació que l'usuari necessiti.</p>
+
+      <h2 id="background-image">background-image</h2>
+      <p>La propietat CSS <code>background-image</code> posa una imatge de fons a qualsevol element. La ruta va dins de <code>url()</code>:</p>
+<pre><code>&lt;style&gt;
+  .capcalera {
+    background-image: url("img/paisatge.jpg");
+  }
+&lt;/style&gt;</code></pre>
+      <p>Compte amb les rutes: dins d'un fitxer <code>.css</code> extern, la ruta es compta des de la carpeta on hi ha el <strong>fitxer CSS</strong>, no des de la pàgina HTML. Si tens <code>css/estil.css</code> i <code>img/paisatge.jpg</code>, dins del CSS escriuràs <code>url("../img/paisatge.jpg")</code>.</p>
+      <p>Posa també un <code>background-color</code> semblant als colors de la imatge. Es veurà mentre la imatge carrega, o si no carrega, i el text continuarà sent llegible.</p>
+
+      <h2 id="repeat">Repetició: background-repeat</h2>
+      <p>Per defecte, si la imatge és més petita que l'element, es <strong>repeteix</strong> en mosaic en totes dues direccions. Ho pots canviar:</p>
+      <div class="taula-contenidor">
+        <table class="taula">
+          <thead><tr><th scope="col">Valor</th><th scope="col">Efecte</th></tr></thead>
+          <tbody>
+            <tr><td><code>repeat</code></td><td>Es repeteix en horitzontal i vertical (per defecte)</td></tr>
+            <tr><td><code>repeat-x</code></td><td>Només en horitzontal</td></tr>
+            <tr><td><code>repeat-y</code></td><td>Només en vertical</td></tr>
+            <tr><td><code>no-repeat</code></td><td>Una sola vegada</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="size">Mida: background-size</h2>
+      <div class="taula-contenidor">
+        <table class="taula">
+          <thead><tr><th scope="col">Valor</th><th scope="col">Efecte</th></tr></thead>
+          <tbody>
+            <tr><td><code>auto</code></td><td>La mida original de la imatge (per defecte)</td></tr>
+            <tr><td><code>cover</code></td><td>La imatge <strong>cobreix</strong> tot l'element mantenint la proporció; el que sobra es retalla</td></tr>
+            <tr><td><code>contain</code></td><td>La imatge es veu <strong>sencera</strong> mantenint la proporció; pot quedar espai buit</td></tr>
+            <tr><td><code>100% 100%</code></td><td>S'estira fins a omplir l'element exactament, encara que es deformi</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>La combinació més habitual per a una foto de capçalera és:</p>
+<pre><code>.capcalera {
+  background-color: #2b4a8a;
+  background-image: url("img/paisatge.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}</code></pre>
+      <p><code>background-position</code> indica quina part de la imatge queda visible quan es retalla: <code>center</code>, <code>top</code>, <code>bottom left</code>...</p>
+      <p>També existeix <code>background-attachment: fixed</code>, que deixa la imatge quieta mentre el contingut es desplaça. Fes-lo servir amb moderació: alguns navegadors mòbils no l'apliquen.</p>
+
+      <h2 id="degradats">Degradats</h2>
+      <p><code>background-image</code> també accepta degradats generats per CSS, que no necessiten cap fitxer:</p>
+<pre><code>.banner {
+  background-image: linear-gradient(to right, #1d4ed8, #7aa2ff);
+}</code></pre>
+      <p>Els degradats i les propietats de fons es veuen a fons al curs de CSS.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia <code>cover</code> per <code>contain</code> i per <code>100% 100%</code> a la capçalera, i <code>repeat</code> per <code>repeat-x</code> a la caixa de sota.</p>
+      <div class="editor" data-titol="Prova-ho: imatges de fons">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false"><style>
+  .capcalera {
+    height: 180px;
+    background-color: #7aa2ff;
+    background-image: url("exemple/paisatge.svg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+    padding: 16px;
+  }
+  .capcalera h1 { background-color: rgb(0 0 0 / 0.5); display: inline-block; padding: 4px 8px; }
+  .mosaic {
+    height: 100px;
+    background-image: url("exemple/patro.svg");
+    background-repeat: repeat;
+  }
+  .banner { padding: 16px; color: white; background-image: linear-gradient(to right, #1d4ed8, #7aa2ff); }
+</style>
+
+<div class="capcalera"><h1>Excursió de final de curs</h1></div>
+<div class="mosaic"></div>
+<p class="banner">Un degradat fet només amb CSS</p></textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Informació important en una imatge de fons</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;div class="cartell"&gt;&lt;/div&gt;   &lt;!-- el fons és una imatge amb la data i l'hora de l'acte --&gt;</code></pre>
+          <p>Ningú que faci servir un lector de pantalla sabrà la data. Si és informació, ha de ser text o un <code>&lt;img&gt;</code> amb <code>alt</code>.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>La ruta relativa des del lloc equivocat</h3>
+          <p>A <code>css/estil.css</code>, <code>url("img/fons.jpg")</code> buscaria <code>css/img/fons.jpg</code>. La ruta es compta des del fitxer CSS: <code>url("../img/fons.jpg")</code>.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Text sobre una foto sense contrast</h3>
+          <p>Un text blanc sobre una foto amb zones clares es fa il·legible. Posa un color de fons semitransparent darrere del text, com a l'exemple, o enfosqueix la imatge.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Contingut → <code>&lt;img&gt;</code> amb <code>alt</code>. Decoració → pot ser un fons amb CSS.</li>
+          <li><code>background-image: url("...")</code>; en un CSS extern, la ruta es compta des del fitxer CSS.</li>
+          <li><code>background-repeat</code>: <code>repeat</code>, <code>repeat-x</code>, <code>repeat-y</code>, <code>no-repeat</code>.</li>
+          <li><code>background-size: cover</code> cobreix sense deformar; <code>contain</code> mostra la imatge sencera.</li>
+          <li>Posa sempre un <code>background-color</code> de reserva i vigila el contrast del text.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "style", "noBuit": true, "missatge": "Un element style"},
+          {"patro": "exemple/paisatge.svg", "missatge": "La capçalera amb el fons exemple/paisatge.svg"},
+          {"patro": "exemple/patro.svg", "missatge": "El peu amb el fons exemple/patro.svg"},
+          {"patro": "cover", "missatge": "background-size: cover a la capçalera"},
+          {"patro": "no-repeat", "missatge": "background-repeat: no-repeat a la capçalera"},
+          {"patro": "repeat-x", "missatge": "El patró del peu repetit només en horitzontal (repeat-x)"},
+          {"patro": "background-color", "missatge": "Un background-color de reserva"},
+          {"selector": "h1", "noBuit": true, "missatge": "El títol h1 dins de la capçalera"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La capçalera d'una sortida</h3>
+        <p><strong>Enunciat:</strong> fes la pàgina d'una sortida a la muntanya:</p>
+        <ol>
+          <li>Una capçalera (per exemple un <code>&lt;header&gt;</code> o un <code>&lt;div&gt;</code> amb classe) amb el fons <code>exemple/paisatge.svg</code>, que cobreixi tota la capçalera, centrat i sense repetir, i amb un color de fons de reserva.</li>
+          <li>Dins de la capçalera, el títol <code>&lt;h1&gt;</code> de la sortida, ben llegible.</li>
+          <li>Un paràgraf amb la data i el lloc (com a text, no dins de cap imatge).</li>
+          <li>Un peu amb el fons <code>exemple/patro.svg</code> repetit només en horitzontal.</li>
+        </ol>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Dona una alçada a la capçalera (per exemple <code>height: 200px;</code>): un element buit o amb poc contingut és baixet, i el fons només es veu a l'espai que ocupa.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Per llegir bé el títol sobre la foto, dona-li un fons semitransparent: <code>background-color: rgb(0 0 0 / 0.5); color: white;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  .capcalera {
+    height: 200px;
+    padding: 16px;
+    background-color: #7aa2ff;
+    background-image: url("exemple/paisatge.svg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .capcalera h1 {
+    display: inline-block;
+    padding: 4px 8px;
+    color: white;
+    background-color: rgb(0 0 0 / 0.5);
+  }
+  .peu {
+    height: 40px;
+    background-image: url("exemple/patro.svg");
+    background-repeat: repeat-x;
+  }
+&lt;/style&gt;
+
+&lt;header class="capcalera"&gt;
+  &lt;h1&gt;Sortida al Montseny&lt;/h1&gt;
+&lt;/header&gt;
+&lt;p&gt;Dissabte 9 de maig. Sortida a les 8:00 des de la porta de l'institut.&lt;/p&gt;
+&lt;footer class="peu"&gt;&lt;/footer&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> la foto és decorativa, així que va de fons; la informació (títol, data i lloc) és text. <code>cover</code> i <code>center</code> fan que el paisatge ompli la capçalera sense deformar-se, el color de reserva s'assembla al cel de la imatge, i el fons fosc semitransparent del títol garanteix el contrast.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què passa per defecte si una imatge de fons és més petita que l'element?</legend>
+          <label><input type="radio" name="q1" value="a"> S'estira fins a omplir l'element</label>
+          <label><input type="radio" name="q1" value="b"> Es repeteix en mosaic</label>
+          <label><input type="radio" name="q1" value="c"> Es mostra una sola vegada, centrada</label>
+          <p class="explicacio">El valor per defecte de <code>background-repeat</code> és <code>repeat</code>.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Quin valor fa que una foto ompli tot l'element sense deformar-se?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>background-size: cover</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>background-size: 100% 100%</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>background-repeat: repeat</code></label>
+          <p class="explicacio"><code>100% 100%</code> l'omple però la pot deformar; <code>cover</code> manté la proporció i retalla.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>3. El logotip de l'empresa ha de ser...</legend>
+          <label><input type="radio" name="q3" value="a"> Una imatge de fons, perquè és més fàcil de posar</label>
+          <label><input type="radio" name="q3" value="b"> Indiferent</label>
+          <label><input type="radio" name="q3" value="c"> Un <code>&lt;img&gt;</code> amb <code>alt</code>, perquè és contingut</label>
+          <p class="explicacio">Les imatges de fons no tenen text alternatiu i no s'anuncien.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Al fitxer <code>css/estil.css</code> vols fer servir <code>img/fons.jpg</code> (la carpeta <code>img</code> és al costat de <code>css</code>). Quina ruta escrius?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>url("img/fons.jpg")</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>url("../img/fons.jpg")</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>url("css/img/fons.jpg")</code></label>
+          <p class="explicacio">La ruta es compta des de la carpeta del fitxer CSS: cal pujar a la carpeta superior.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/background-image">background-image</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/background-size">background-size</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/background-repeat">background-repeat</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

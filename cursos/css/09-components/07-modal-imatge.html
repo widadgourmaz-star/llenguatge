@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modal d'imatge · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Com fer que una miniatura s&#x27;obri en gran a sobre de la pàgina, amb el fons enfosquit: amb l&#x27;atribut popover (sense JavaScript), donant estil a la finestra i al seu fons amb ::backdrop. També les altres opcions: dialog i :target.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-09-07">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Modal d'imatge</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com obrir una imatge en gran amb <code>popover</code> i <code>popovertarget</code>.</li>
+          <li>Com donar estil a la finestra emergent i al fons amb <code>::backdrop</code>.</li>
+          <li>Quines alternatives hi ha i quan fer-les servir.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="idea">La idea</h2>
+      <p>Un <strong>modal d'imatge</strong> (o <em>lightbox</em>) mostra una imatge en gran per sobre de la pàgina, amb el fons enfosquit, quan cliques una miniatura. Abans calia JavaScript; avui l'HTML té l'atribut <strong><code>popover</code></strong>, que ho fa sol.</p>
+      <h2 id="html">L'HTML amb popover</h2>
+      <pre><code>&lt;button class="miniatura" popovertarget="foto-1"&gt;
+  &lt;img src="hort.jpg" alt="Amplia la foto de l'hort"&gt;
+&lt;/button&gt;
+
+&lt;div id="foto-1" class="ampliada" popover&gt;
+  &lt;img src="hort.jpg" alt="Alumnes plantant tomaqueres a l'hort"&gt;
+  &lt;button popovertarget="foto-1" popovertargetaction="hide"&gt;Tanca&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+      <ul>
+  <li>L'element amb <code>popover</code> està amagat. El botó amb <code>popovertarget="foto-1"</code> l'obre i el tanca.</li>
+  <li>El navegador el mostra a la <strong>capa superior</strong> (<em>top layer</em>), per sobre de tot, sense necessitat de <code>z-index</code>.</li>
+  <li>Es tanca amb la tecla <strong>Esc</strong> o clicant fora. El botó «Tanca» amb <code>popovertargetaction="hide"</code> dona una manera visible de tancar-lo.</li>
+  <li>La miniatura és un <code>&lt;button&gt;</code>: rep el focus i s'activa amb Intro o Espai. El seu <code>alt</code> descriu l'acció.</li>
+</ul>
+      <h2 id="css">El CSS</h2>
+      <p>Per defecte, el navegador centra el popover a la pantalla (<code>position: fixed; inset: 0; margin: auto</code>) i li posa una vora i un fons. Tu en canvies l'aspecte:</p>
+      <pre><code>.ampliada {
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: #0f172a;
+}
+.ampliada img {
+  display: block;
+  max-width: 90vw;
+  max-height: 80vh;       /* que no surti mai de la pantalla */
+}
+.ampliada::backdrop {
+  background-color: rgb(0 0 0 / 70%);   /* el fons enfosquit */
+}
+.miniatura {
+  cursor: zoom-in;
+}</code></pre>
+      <ul>
+  <li><code>::backdrop</code> és la capa que hi ha <strong>darrere</strong> d'un element de la capa superior, d'extrem a extrem de la pantalla.</li>
+  <li><code>:popover-open</code> selecciona el popover quan està obert (per exemple, per animar-ne l'entrada).</li>
+  <li><code>max-width: 90vw</code> i <code>max-height: 80vh</code> fan que qualsevol imatge, horitzontal o vertical, càpiga a la pantalla.</li>
+</ul>
+      <p>L'atribut <code>popover</code> funciona a tots els navegadors actuals des del gener del 2025.</p>
+      <h2 id="alternatives">Alternatives</h2>
+      <ul>
+  <li><strong><code>&lt;dialog&gt;</code> amb <code>showModal()</code></strong>: un modal de debò, que bloqueja la resta de la pàgina fins que es tanca. És el més adequat quan l'usuari ha de respondre alguna cosa (un formulari, una confirmació). Necessita una línia de JavaScript per obrir-lo; el veuràs al curs de JS. També té <code>::backdrop</code>.</li>
+  <li><strong><code>:target</code></strong>: el truc antic sense JavaScript. Cada miniatura és un enllaç a <code>#foto-1</code>, i <code>.ampliada:target { display: flex; }</code> mostra la imatge. Té inconvenients: cada imatge oberta s'afegeix a l'historial del navegador, la pàgina salta, i el focus no va a la imatge.</li>
+</ul>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Clica una miniatura (o arriba-hi amb Tab i prem Intro). Tanca amb Esc, clicant fora o amb el botó. Canvia el color del <code>::backdrop</code>.</p>
+      <div class="editor" data-titol="Prova-ho: un lightbox sense JavaScript">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .galeria {
+    display: flex;
+    gap: 8px;
+  }
+  .miniatura {
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    background: none;
+    cursor: zoom-in;
+  }
+  .miniatura:focus-visible {
+    border-color: #0f766e;
+    outline: none;
+  }
+  .miniatura img {
+    display: block;
+    width: 100px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+  .ampliada {
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: #0f172a;
+    color: white;
+  }
+  .ampliada img {
+    display: block;
+    max-width: 90vw;
+    max-height: 70vh;
+  }
+  .ampliada::backdrop {
+    background-color: rgb(0 0 0 / 70%);
+  }
+  .tanca {
+    display: block;
+    width: 100%;
+    padding: 8px;
+    border: none;
+    background: #1e293b;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+  }
+&lt;/style&gt;
+
+&lt;div class="galeria"&gt;
+  &lt;button class="miniatura" popovertarget="foto-1"&gt;
+    &lt;img src="exemple/paisatge.svg" alt="Amplia la foto de la muntanya"&gt;
+  &lt;/button&gt;
+  &lt;button class="miniatura" popovertarget="foto-2"&gt;
+    &lt;img src="exemple/portatil.svg" alt="Amplia la foto del taller"&gt;
+  &lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div id="foto-1" class="ampliada" popover&gt;
+  &lt;img src="exemple/paisatge.svg" alt="Muntanyes verdes amb el sol"&gt;
+  &lt;button class="tanca" popovertarget="foto-1" popovertargetaction="hide"&gt;Tanca&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id="foto-2" class="ampliada" popover&gt;
+  &lt;img src="exemple/portatil.svg" alt="Portàtil amb codi HTML a la pantalla"&gt;
+  &lt;button class="tanca" popovertarget="foto-2" popovertargetaction="hide"&gt;Tanca&lt;/button&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Miniatura amb un div clicable</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;div class="miniatura" onclick="obre()"&gt;&lt;img ...&gt;&lt;/div&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;button class="miniatura" popovertarget="foto-1"&gt;&lt;img ...&gt;&lt;/button&gt;</code></pre>
+          <p>Un <code>div</code> no rep el focus ni s'activa amb el teclat.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Imatge més gran que la pantalla</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.ampliada img { width: 1200px; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.ampliada img { max-width: 90vw; max-height: 80vh; }</code></pre>
+          <p>En un mòbil o en una foto vertical, la imatge sortiria de la pantalla.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fons fosc amb un div extra</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;div class="fons-fosc"&gt;&lt;/div&gt;  /* i z-index per tot arreu */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.ampliada::backdrop { background-color: rgb(0 0 0 / 70%); }</code></pre>
+          <p><code>::backdrop</code> ja és la capa de darrere, i la capa superior no necessita <code>z-index</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Sense manera visible de tancar</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;div id="foto-1" popover&gt;&lt;img ...&gt;&lt;/div&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;div id="foto-1" popover&gt;&lt;img ...&gt;
+  &lt;button popovertarget="foto-1" popovertargetaction="hide"&gt;Tanca&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          <p>No tothom sap que Esc o un clic fora el tanquen.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>popover</code> + <code>popovertarget</code>: una finestra emergent sense JavaScript, a la capa superior.</li>
+          <li>Es tanca amb Esc, clicant fora o amb un botó amb <code>popovertargetaction="hide"</code>.</li>
+          <li>Estil de la finestra: treu <code>padding</code> i <code>border</code>; la imatge amb <code>max-width: 90vw</code> i <code>max-height: 80vh</code>.</li>
+          <li><code>::backdrop</code> és el fons enfosquit; <code>:popover-open</code>, el popover obert.</li>
+          <li>Per a modals que esperen una resposta, <code>&lt;dialog&gt;</code> amb <code>showModal()</code> (JavaScript).</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".miniatura", "propietat": "cursor", "valor": "zoom-in", "missatge": ".miniatura amb cursor: zoom-in"},
+          {"css": ".ampliada", "propietat": "padding-top", "valor": "0", "missatge": ".ampliada amb padding: 0"},
+          {"css": ".ampliada", "propietat": "border-top-style", "valor": "none", "missatge": ".ampliada amb border: none"},
+          {"css": ".ampliada img", "propietat": "display", "valor": "block", "missatge": ".ampliada img amb display: block"},
+          {"css": ".ampliada img", "propietat": "max-width", "valor": "90vw", "missatge": ".ampliada img amb max-width: 90vw"},
+          {"css": ".ampliada img", "propietat": "max-height", "valor": "80vh", "missatge": ".ampliada img amb max-height: 80vh"},
+          {"css": ".ampliada::backdrop", "propietat": "background-color", "valor": "rgb(0 0 0 / 70%)", "missatge": ".ampliada::backdrop amb background-color: rgb(0 0 0 / 70%)"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Les fotos del viatge de final de curs</h3>
+        <p><strong>Enunciat:</strong> l'HTML ja fa servir <code>popover</code>. Afegeix el CSS:
+<ol>
+  <li><code>.miniatura</code>: <code>cursor: zoom-in</code>.</li>
+  <li><code>.ampliada</code>: <code>padding: 0</code> i <code>border: none</code>.</li>
+  <li><code>.ampliada img</code>: <code>display: block</code>, <code>max-width: 90vw</code> i <code>max-height: 80vh</code>.</li>
+  <li><code>.ampliada::backdrop</code>: <code>background-color: rgb(0 0 0 / 70%)</code>.</li>
+</ol>
+Clica la miniatura per comprovar-ho.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  .miniatura {
+    padding: 0;
+    border: none;
+    background: none;
+  }
+  .miniatura img {
+    display: block;
+    width: 120px;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Viatge a Menorca&lt;/h1&gt;
+&lt;button class="miniatura" popovertarget="foto-platja"&gt;
+  &lt;img src="exemple/paisatge.svg" alt="Amplia la foto del camí de ronda"&gt;
+&lt;/button&gt;
+
+&lt;div id="foto-platja" class="ampliada" popover&gt;
+  &lt;img src="exemple/paisatge.svg" alt="Muntanyes verdes vistes des del camí de ronda"&gt;
+  &lt;button popovertarget="foto-platja" popovertargetaction="hide"&gt;Tanca&lt;/button&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>::backdrop</code> s'escriu enganxat al selector del popover: <code>.ampliada::backdrop</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>vw</code> i <code>vh</code> són percentatges de la finestra.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  .miniatura {
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: zoom-in;
+  }
+  .miniatura img {
+    display: block;
+    width: 120px;
+  }
+  .ampliada {
+    padding: 0;
+    border: none;
+  }
+  .ampliada img {
+    display: block;
+    max-width: 90vw;
+    max-height: 80vh;
+  }
+  .ampliada::backdrop {
+    background-color: rgb(0 0 0 / 70%);
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Viatge a Menorca&lt;/h1&gt;
+&lt;button class="miniatura" popovertarget="foto-platja"&gt;
+  &lt;img src="exemple/paisatge.svg" alt="Amplia la foto del camí de ronda"&gt;
+&lt;/button&gt;
+
+&lt;div id="foto-platja" class="ampliada" popover&gt;
+  &lt;img src="exemple/paisatge.svg" alt="Muntanyes verdes vistes des del camí de ronda"&gt;
+  &lt;button popovertarget="foto-platja" popovertargetaction="hide"&gt;Tanca&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> L'HTML s'encarrega d'obrir i tancar la imatge (amb el botó, amb Esc o clicant fora) i de posar-la per sobre de tot. El CSS en fa l'aspecte: sense la vora ni el marge interior del navegador, la imatge sempre cap a la pantalla, i el fons de la pàgina queda enfosquit gràcies a <code>::backdrop</code>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin atribut fa que un botó obri un popover?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>href</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>popovertarget</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>onclick</code></label>
+          <p class="explicacio">Amb l'<code>id</code> del popover com a valor.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què és <code>::backdrop</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> La vora del popover</label>
+          <label><input type="radio" name="q2" value="b"> La capa que hi ha darrere d'un element de la capa superior</label>
+          <label><input type="radio" name="q2" value="c"> La miniatura</label>
+          <p class="explicacio">També la tenen <code>&lt;dialog&gt;</code> i els elements a pantalla completa.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Per què un popover no necessita <code>z-index</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Perquè es mostra a la capa superior, per sobre de tot</label>
+          <label><input type="radio" name="q3" value="b"> Perquè sempre va primer a l'HTML</label>
+          <label><input type="radio" name="q3" value="c"> Sí que el necessita</label>
+          <p class="explicacio">La capa superior (top layer) queda per sobre de qualsevol <code>z-index</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Quan és millor <code>&lt;dialog&gt;</code> amb <code>showModal()</code> que un popover?</legend>
+          <label><input type="radio" name="q4" value="a"> Quan l'usuari ha de respondre alguna cosa abans de continuar</label>
+          <label><input type="radio" name="q4" value="b"> Mai</label>
+          <label><input type="radio" name="q4" value="c"> Per a les imatges petites</label>
+          <p class="explicacio"><code>showModal()</code> bloqueja la resta de la pàgina.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Popover_API">API Popover (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::backdrop">::backdrop</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog"><dialog></a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

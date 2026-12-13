@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>try i catch · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Gestionar errors perquè el programa no s&#x27;aturi: try, catch i finally, llançar errors propis amb throw, classes d&#x27;error personalitzades, la causa d&#x27;un error (cause), tornar a llançar errors i quan val la pena capturar-los.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-08-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>try i catch</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="60"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Capturar errors amb <code>try...catch</code> perquè el programa continuï.</li>
+          <li>Fer servir <code>finally</code> per al codi que s'ha d'executar sempre.</li>
+          <li>Llançar errors propis amb <code>throw</code> i objectes <code>Error</code>.</li>
+          <li>Crear classes d'error amb <code>extends Error</code> i distingir-les amb <code>instanceof</code>.</li>
+          <li>Saber quan capturar un error i quan deixar-lo passar.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="trycatch">try i catch</h2>
+      <p>Quan es produeix un error d'execució, l'script s'atura. Però hi ha errors que <strong>pots preveure</strong> i als quals vols reaccionar: un JSON mal escrit, una dada de l'usuari incorrecta, una connexió que falla... Per a això hi ha <code>try...catch</code>:</p>
+      <pre><code>try {
+  // codi que pot fallar
+  const dades = JSON.parse(text);
+  console.log("Llegit:", dades);
+} catch (error) {
+  // només s'executa si hi ha hagut un error dins del try
+  console.log("No s'ha pogut llegir:", error.message);
+}
+
+console.log("El programa continua");</code></pre>
+      <ul>
+        <li>Si dins del <strong><code>try</code></strong> no hi ha cap error, el <code>catch</code> se salta.</li>
+        <li>Si hi ha un error, el <code>try</code> s'atura <strong>en aquella línia</strong> i s'executa el <strong><code>catch</code></strong>, que rep l'objecte de l'error (amb <code>name</code>, <code>message</code>...).</li>
+        <li>En qualsevol cas, el programa <strong>continua</strong> després del bloc.</li>
+      </ul>
+      <p>Si no necessites l'objecte de l'error, pots ometre'l: <code>catch { ... }</code>.</p>
+      <p><code>try...catch</code> només captura errors <strong>d'execució</strong>: un error de sintaxi impedeix que l'script s'executi i no es pot capturar dins seu. Tampoc captura els errors que passen més tard, en un temporitzador o en un esdeveniment programat des del <code>try</code> (el <code>try</code> ja ha acabat quan passen).</p>
+      <h2 id="finally">finally</h2>
+      <p>El bloc <strong><code>finally</code></strong> s'executa <strong>sempre</strong>: hi hagi error o no, i fins i tot si el <code>try</code> o el <code>catch</code> fan <code>return</code>. Serveix per "netejar": tornar a activar un botó, amagar un missatge de "Carregant...", tancar un recurs...</p>
+      <pre><code>boto.disabled = true;
+try {
+  processa();
+} catch (error) {
+  mostraError(error.message);
+} finally {
+  boto.disabled = false;   // passi el que passi
+}</code></pre>
+      <h2 id="throw">Llançar errors: throw</h2>
+      <p>Amb <strong><code>throw</code></strong> llances un error tu mateix. Es fa quan una funció rep dades amb què no pot treballar: és millor avisar clarament que tornar un resultat absurd.</p>
+      <pre><code>function divideix(a, b) {
+  if (b === 0) {
+    throw new Error("No es pot dividir per zero");
+  }
+  return a / b;
+}
+
+try {
+  divideix(10, 0);
+} catch (error) {
+  console.log(error.message);   // "No es pot dividir per zero"
+}</code></pre>
+      <p><code>throw</code> atura la funció (com <code>return</code>) i l'error puja per la cadena de crides fins que algú el captura amb un <code>catch</code>. Si ningú ho fa, surt a la consola com a <code>Uncaught Error</code>.</p>
+      <p>Es pot llançar qualsevol valor (<code>throw "error"</code>), però llança sempre un <strong>objecte <code>Error</code></strong> (o d'un tipus derivat): té <code>name</code>, <code>message</code> i la pila de crides, que diu d'on ve. Pots fer servir els tipus predefinits quan encaixin: <code>throw new TypeError("Cal un número")</code>, <code>throw new RangeError("La nota ha de ser entre 0 i 10")</code>.</p>
+      <h2 id="propis">Errors propis</h2>
+      <p>Per distingir els teus errors dels altres, crea una classe que hereti d'<code>Error</code>:</p>
+      <pre><code>class ErrorValidacio extends Error {
+  constructor(missatge) {
+    super(missatge);
+    this.name = "ErrorValidacio";
+  }
+}
+
+function validaEdat(edat) {
+  if (edat &lt; 0) {
+    throw new ErrorValidacio("L'edat no pot ser negativa");
+  }
+  return edat;
+}</code></pre>
+      <p>Posar <code>this.name</code> fa que a la consola surti <code>ErrorValidacio: ...</code> en lloc de <code>Error: ...</code>.</p>
+      <p>Al <code>catch</code>, <code>instanceof</code> permet tractar cada tipus d'error de manera diferent:</p>
+      <pre><code>try {
+  validaEdat(-3);
+} catch (error) {
+  if (error instanceof ErrorValidacio) {
+    console.log("Dada incorrecta:", error.message);
+  } else {
+    throw error;   // no és nostre: el tornem a llançar
+  }
+}</code></pre>
+      <h2 id="rellancar">Tornar a llançar</h2>
+      <p>Un <code>catch</code> que ho captura <strong>tot</strong> i no fa res amaga errors de programació (un nom mal escrit, un <code>undefined</code> inesperat) i els fa molt difícils de trobar:</p>
+      <pre><code>try {
+  calculaTotal();
+} catch {
+  // res: si hi ha un error de programació, mai no ho sabràs
+}</code></pre>
+      <p>La norma: <strong>captura només els errors que saps tractar</strong>, i torna a llançar (<code>throw error</code>) la resta.</p>
+      <h2 id="cause">La causa: cause</h2>
+      <p>Quan captures un error i en llances un de nou, més clar per a qui el rebrà, pots guardar l'original com a <strong>causa</strong>, per no perdre informació:</p>
+      <pre><code>function carregaConfiguracio(text) {
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    throw new Error("La configuració no és vàlida", { cause: error });
+  }
+}</code></pre>
+      <p>Després, <code>error.cause</code> conté l'error original (el <code>SyntaxError</code> del JSON).</p>
+      <h2 id="quan">Quan fer-ho servir</h2>
+      <ul>
+        <li><strong>Sí:</strong> operacions que poden fallar per motius externs (llegir JSON, accedir a la xarxa amb <code>fetch</code>, <code>localStorage</code> ple...) i per validar dades a l'entrada d'una funció.</li>
+        <li><strong>No</strong> com a substitut d'un <code>if</code>: si pots comprovar una cosa abans (un camp buit, un element que no existeix), comprova-la. Fer servir errors per al flux normal del programa el fa més difícil de seguir.</li>
+        <li><strong>No</strong> per amagar errors de programació: aquests s'han de corregir.</li>
+      </ul>
+      <p>Per als errors que ningú no captura, el navegador té l'esdeveniment <code>error</code> de <code>window</code> (i <code>unhandledrejection</code> per a les promeses), útils per registrar-los en una aplicació real.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia el text per un JSON vàlid, com <code>'{"nom": "Pau"}'</code>.</p>
+      <div class="editor" data-titol="Prova-ho: capturar un error" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const text = "{nom: Pau}";
+
+  try {
+    const dades = JSON.parse(text);
+    console.log("Llegit:", dades);
+  } catch (error) {
+    console.log("No s'ha pogut llegir.");
+    console.log("Tipus:", error.name);
+    console.log("Missatge:", error.message);
+  } finally {
+    console.log("Això surt sempre");
+  }
+
+  console.log("El programa continua");
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Prova amb altres valors de b.</p>
+      <div class="editor" data-titol="Prova-ho: throw" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  function divideix(a, b) {
+    if (b === 0) {
+      throw new Error("No es pot dividir per zero");
+    }
+    return a / b;
+  }
+
+  for (const b of [2, 0, 5]) {
+    try {
+      console.log("10 / " + b + " =", divideix(10, b));
+    } catch (error) {
+      console.log("Error:", error.message);
+    }
+  }
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Prova <code>validaEdat("vint")</code>: és un error que no és nostre.</p>
+      <div class="editor" data-titol="Prova-ho: errors propis" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  class ErrorValidacio extends Error {
+    constructor(missatge) {
+      super(missatge);
+      this.name = "ErrorValidacio";
+    }
+  }
+
+  function validaEdat(edat) {
+    if (typeof edat !== "number") {
+      throw new TypeError("Cal un número");
+    }
+    if (edat &lt; 0) {
+      throw new ErrorValidacio("L'edat no pot ser negativa");
+    }
+    return edat;
+  }
+
+  try {
+    validaEdat(-3);
+  } catch (error) {
+    if (error instanceof ErrorValidacio) {
+      console.log("Dada incorrecta:", error.message);
+    } else {
+      throw error;
+    }
+  }
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Llançar un text</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>throw "La nota no és vàlida";</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>throw new Error("La nota no és vàlida");</code></pre>
+          <p>Un text no té <code>name</code>, <code>message</code> ni pila de crides.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Un catch buit</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>try {
+  processa();
+} catch (e) { }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>try {
+  processa();
+} catch (e) {
+  if (e instanceof ErrorValidacio) {
+    mostraAvis(e.message);
+  } else {
+    throw e;
+  }
+}</code></pre>
+          <p>Amagar tots els errors fa impossible trobar els de programació.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar que capturi errors posteriors</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>try {
+  setTimeout(() =&gt; { noExisteix(); }, 1000);
+} catch (e) {
+  // no s'executa mai: el try ja ha acabat
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>setTimeout(() =&gt; {
+  try {
+    noExisteix();
+  } catch (e) {
+    console.log(e.message);
+  }
+}, 1000);</code></pre>
+          <p>El <code>try</code> ha d'envoltar el codi en el moment que s'executa.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Oblidar el nom a la classe d'error</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>class ErrorNota extends Error { }
+String(new ErrorNota("x"));   // "Error: x"</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>class ErrorNota extends Error {
+  constructor(m) {
+    super(m);
+    this.name = "ErrorNota";
+  }
+}</code></pre>
+          <p>Sense <code>name</code>, a la consola sembla un <code>Error</code> qualsevol.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>try { ... } catch (error) { ... }</code> captura els errors d'execució del bloc i el programa continua.</li>
+          <li><code>finally</code> s'executa sempre, hi hagi error o no.</li>
+          <li><code>throw new Error("missatge")</code> llança un error; puja fins que algú el captura.</li>
+          <li>Classes d'error pròpies: <code>class ErrorX extends Error</code> amb <code>this.name</code>; es distingeixen amb <code>instanceof</code>.</li>
+          <li>Captura només el que saps tractar i torna a llançar la resta. <code>{ cause: error }</code> guarda l'error original.</li>
+          <li>No el facis servir en lloc d'un <code>if</code> ni per amagar errors.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors no capturats"},
+          {"js": "llegeixNota(&#39;7,5&#39;) === 7.5 &amp;&amp; llegeixNota(&#39; 10 &#39;) === 10 &amp;&amp; llegeixNota(&#39;0&#39;) === 0", "missatge": "llegeixNota torna 7.5, 10 i 0"},
+          {"js": "(function(){ try { llegeixNota(&#39;&#39;); return false; } catch (e) { return e instanceof ErrorNota &amp;&amp; e.message === &#39;La nota és buida&#39;; } })()", "missatge": "llegeixNota(\"\") llança un ErrorNota amb el missatge «La nota és buida»"},
+          {"js": "(function(){ try { llegeixNota(&#39;   &#39;); return false; } catch (e) { return e instanceof ErrorNota &amp;&amp; e.message === &#39;La nota és buida&#39;; } })()", "missatge": "llegeixNota(\"   \") llança un ErrorNota amb el missatge «La nota és buida»"},
+          {"js": "(function(){ try { llegeixNota(&#39;deu&#39;); return false; } catch (e) { return e instanceof ErrorNota &amp;&amp; e.message === &#39;No és un número&#39;; } })()", "missatge": "llegeixNota(\"deu\") llança un ErrorNota amb el missatge «No és un número»"},
+          {"js": "(function(){ try { llegeixNota(&#39;11&#39;); return false; } catch (e) { return e instanceof ErrorNota &amp;&amp; e.message === &#39;Ha de ser entre 0 i 10&#39;; } })()", "missatge": "llegeixNota(\"11\") llança un ErrorNota amb el missatge «Ha de ser entre 0 i 10»"},
+          {"js": "(function(){ try { llegeixNota(&#39;-1&#39;); return false; } catch (e) { return e instanceof ErrorNota &amp;&amp; e.message === &#39;Ha de ser entre 0 i 10&#39;; } })()", "missatge": "llegeixNota(\"-1\") llança un ErrorNota amb el missatge «Ha de ser entre 0 i 10»"},
+          {"js": "mostraNota(&#39;7,5&#39;) === &#39;Nota: 7.5&#39; &amp;&amp; mostraNota(&#39;deu&#39;) === &#39;Error: No és un número&#39; &amp;&amp; mostraNota(&#39;&#39;) === &#39;Error: La nota és buida&#39;", "missatge": "mostraNota torna «Nota: 7.5», «Error: No és un número» i «Error: La nota és buida»"},
+          {"js": "(function(){ try { mostraNota(null); return false; } catch (e) { return e instanceof TypeError; } })()", "missatge": "Els errors que no són ErrorNota es tornen a llançar (mostraNota(null) llança un TypeError)"},
+          {"patro": "throw new ErrorNota(", "missatge": "Llances els errors amb throw new ErrorNota"},
+          {"consola": ["Nota: 7.5", "Error: No és un número"], "exacte": true, "missatge": "La consola mostra «Nota: 7.5» i «Error: No és un número»"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Validar una nota</h3>
+        <p>Ja tens la classe <code>ErrorNota</code>. Completa dues funcions.</p>
+      <p><strong><code>llegeixNota(text)</code></strong> converteix el text en número (acceptant la coma decimal) i el torna. Si no pot, ha de <strong>llançar un <code>ErrorNota</code></strong> amb aquests missatges exactes:</p>
+      <ul>
+        <li>Text buit (o només espais): <strong>La nota és buida</strong></li>
+        <li>No és un número: <strong>No és un número</strong></li>
+        <li>Fora del rang 0-10: <strong>Ha de ser entre 0 i 10</strong></li>
+      </ul>
+      <p><strong><code>mostraNota(text)</code></strong> crida <code>llegeixNota</code> dins d'un <code>try</code>. Si va bé, torna <code>"Nota: "</code> i el número (<code>"Nota: 7.5"</code>). Si hi ha un <code>ErrorNota</code>, torna <code>"Error: "</code> i el missatge. Qualsevol <strong>altre error</strong> l'ha de tornar a llançar.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  class ErrorNota extends Error {
+    constructor(missatge) {
+      super(missatge);
+      this.name = "ErrorNota";
+    }
+  }
+
+  function llegeixNota(text) {
+    const net = text.trim();
+
+  }
+
+  function mostraNota(text) {
+
+  }
+
+  console.log(mostraNota("7,5"));
+  console.log(mostraNota("deu"));
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>A <code>llegeixNota</code>, fes les comprovacions en ordre: <code>if (net === "") throw new ErrorNota("La nota és buida");</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>const nota = Number(net.replace(",", "."));</code> i després <code>if (Number.isNaN(nota)) throw ...</code>, i el rang amb <code>nota &lt; 0 || nota &gt; 10</code>. Al final, <code>return nota;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>A <code>mostraNota</code>: <code>try { return "Nota: " + llegeixNota(text); } catch (error) { ... }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 4</summary>
+          <div><p>Dins del catch: <code>if (error instanceof ErrorNota) return "Error: " + error.message;</code> i, si no, <code>throw error;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  class ErrorNota extends Error {
+    constructor(missatge) {
+      super(missatge);
+      this.name = "ErrorNota";
+    }
+  }
+
+  function llegeixNota(text) {
+    const net = text.trim();
+    if (net === "") {
+      throw new ErrorNota("La nota és buida");
+    }
+    const nota = Number(net.replace(",", "."));
+    if (Number.isNaN(nota)) {
+      throw new ErrorNota("No és un número");
+    }
+    if (nota &lt; 0 || nota &gt; 10) {
+      throw new ErrorNota("Ha de ser entre 0 i 10");
+    }
+    return nota;
+  }
+
+  function mostraNota(text) {
+    try {
+      return "Nota: " + llegeixNota(text);
+    } catch (error) {
+      if (error instanceof ErrorNota) {
+        return "Error: " + error.message;
+      }
+      throw error;
+    }
+  }
+
+  console.log(mostraNota("7,5"));
+  console.log(mostraNota("deu"));
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>llegeixNota</code> només s'ocupa de validar: quan una dada no és correcta, llança un <code>ErrorNota</code> i s'atura. <code>mostraNota</code> decideix què fer-ne: converteix els <code>ErrorNota</code> en un missatge per a l'usuari, però no amaga els altres errors. Amb <code>null</code>, <code>text.trim()</code> és un <code>TypeError</code> de programació, i per això es torna a llançar en lloc de mostrar-lo com si fos una nota incorrecta.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quan s'executa el bloc <code>catch</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Sempre</label>
+          <label><input type="radio" name="q1" value="b"> Només si hi ha un error dins del try</label>
+          <label><input type="radio" name="q1" value="c"> Només si no hi ha error</label>
+          <label><input type="radio" name="q1" value="d"> Abans del try</label>
+          <p class="explicacio">Si el try acaba bé, el catch se salta.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Quan s'executa el bloc <code>finally</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Només si hi ha error</label>
+          <label><input type="radio" name="q2" value="b"> Només si no n'hi ha</label>
+          <label><input type="radio" name="q2" value="c"> Sempre</label>
+          <label><input type="radio" name="q2" value="d"> Mai si hi ha un return</label>
+          <p class="explicacio">Fins i tot si hi ha un return al try o al catch.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quina és la millor manera de llançar un error?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>throw "error"</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>throw new Error("missatge")</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>return Error</code></label>
+          <label><input type="radio" name="q3" value="d"> <code>console.error("missatge")</code></label>
+          <p class="explicacio">Un objecte Error té name, message i pila de crides.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Pot <code>try...catch</code> capturar un error de sintaxi del mateix script?</legend>
+          <label><input type="radio" name="q4" value="a"> Sí</label>
+          <label><input type="radio" name="q4" value="b"> No</label>
+          <label><input type="radio" name="q4" value="c"> Només amb finally</label>
+          <label><input type="radio" name="q4" value="d"> Només en mode estricte</label>
+          <p class="explicacio">L'script ni tan sols s'executa.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Què has de fer amb un error que no saps tractar dins d'un catch?</legend>
+          <label><input type="radio" name="q5" value="a"> Ignorar-lo</label>
+          <label><input type="radio" name="q5" value="b"> Tornar-lo a llançar amb throw</label>
+          <label><input type="radio" name="q5" value="c"> Mostrar-lo amb alert</label>
+          <label><input type="radio" name="q5" value="d"> Convertir-lo en text</label>
+          <p class="explicacio">Així no amagues errors de programació.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch">MDN: try...catch</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/throw">MDN: throw</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/cause">MDN: Error: cause</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling">MDN: Control de flux i gestió d'errors (guia)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

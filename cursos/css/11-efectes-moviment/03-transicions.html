@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transicions · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Una transició fa que un canvi de valor (en passar el ratolí, en rebre el focus, en canviar una classe) es faci de mica en mica: transition-property, transition-duration, transition-timing-function, transition-delay, la forma curta, quines propietats es poden animar i com respectar prefers-reduced-motion.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-11-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Transicions</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="45"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Escriure una transició amb la forma curta <code>transition</code>.</li>
+          <li>Triar la corba de velocitat i el retard.</li>
+          <li>Saber quines propietats es poden animar i quines no.</li>
+          <li>Reduir el moviment per a qui ho demana amb <code>prefers-reduced-motion</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">Què és una transició</h2>
+      <p>Sense transició, quan un valor canvia (per exemple amb <code>:hover</code>), el canvi és <strong>instantani</strong>. Amb una transició, el navegador calcula els valors del mig i el canvi dura el temps que diguis.</p>
+      <pre><code>.boto {
+  background-color: #0f766e;
+  transition: background-color 0.3s;
+}
+.boto:hover {
+  background-color: #115e59;   /* canvia en 0,3 segons */
+}</code></pre>
+      <p>La transició s'escriu a l'<strong>estat normal</strong> (<code>.boto</code>), no al <code>:hover</code>. Així funciona en les dues direccions: quan el ratolí entra i quan surt. Si la poses només al <code>:hover</code>, el canvi de tornada és instantani.</p>
+      <h2 id="propietats">Les quatre propietats</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Propietat</th><th>Per defecte</th><th>Què diu</th></tr></thead>
+  <tbody>
+    <tr><td><code>transition-property</code></td><td><code>all</code></td><td>Quines propietats s'animen. <code>all</code> vol dir totes les que es puguin animar.</td></tr>
+    <tr><td><code>transition-duration</code></td><td><code>0s</code></td><td>Quant dura: <code>0.3s</code> o <code>300ms</code>. Amb <code>0s</code> no hi ha transició.</td></tr>
+    <tr><td><code>transition-timing-function</code></td><td><code>ease</code></td><td>La corba de velocitat (taula de sota).</td></tr>
+    <tr><td><code>transition-delay</code></td><td><code>0s</code></td><td>Quant s'espera abans de començar.</td></tr>
+  </tbody>
+</table>
+</div>
+      <h3>La forma curta</h3>
+      <pre><code>/* propietat  durada  corba  retard */
+transition: transform 0.3s ease-out 0.1s;
+
+/* diverses transicions, separades per comes */
+transition: background-color 0.2s, transform 0.3s ease-out;</code></pre>
+      <p>L'ordre dels temps importa: el <strong>primer</strong> és la durada i el <strong>segon</strong>, el retard.</p>
+      <h3>Les corbes de velocitat</h3>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Valor</th><th>Com es mou</th></tr></thead>
+  <tbody>
+    <tr><td><code>ease</code></td><td>Comença ràpid i acaba a poc a poc. És el valor per defecte.</td></tr>
+    <tr><td><code>linear</code></td><td>Sempre a la mateixa velocitat.</td></tr>
+    <tr><td><code>ease-in</code></td><td>Comença lent i accelera.</td></tr>
+    <tr><td><code>ease-out</code></td><td>Comença ràpid i frena. Va bé per a coses que apareixen.</td></tr>
+    <tr><td><code>ease-in-out</code></td><td>Lent al principi i al final.</td></tr>
+    <tr><td><code>cubic-bezier(x1, y1, x2, y2)</code></td><td>Una corba feta a mida. Les eines de desenvolupador del navegador tenen un editor visual.</td></tr>
+    <tr><td><code>steps(n)</code></td><td>A salts, en n passos, sense valors del mig.</td></tr>
+  </tbody>
+</table>
+</div>
+      <h2 id="animables">Què es pot animar</h2>
+      <p>Es poden animar les propietats que tenen <strong>valors del mig</strong>: colors, mides, posicions, <code>opacity</code>, <code>transform</code>, <code>box-shadow</code>... No tenen valors del mig les que són de <strong>tot o res</strong>, com <code>display</code> o <code>font-family</code>: aquestes canvien de cop. <code>visibility</code> és un cas especial: no té valors del mig, però en una transició es manté visible fins al final (o des del principi), i per això es combina amb <code>opacity</code>.</p>
+      <div class="caixa caixa-avis">
+<strong><code>height: auto</code> no es pot animar</strong> directament: el navegador no sap calcular els valors del mig entre 0 i «el que faci falta». Hi ha una propietat nova, <code>interpolate-size</code>, que ho permet, però encara no funciona a tots els navegadors.
+</div>
+      <p><strong>Rendiment.</strong> Les transicions més suaus són les de <code>transform</code> i <code>opacity</code>: el navegador les pot fer sense tornar a calcular la disposició de la pàgina. Animar <code>width</code>, <code>height</code>, <code>top</code> o <code>margin</code> obliga a recalcular-la a cada fotograma. Per moure una cosa, millor <code>transform: translate()</code> que <code>left</code>.</p>
+      <h3>Transicions amb display: none</h3>
+      <p>Per fer aparèixer un element que tenia <code>display: none</code> amb una transició calen dues eines més: <code>transition-behavior: allow-discrete</code> (que també deixa animar <code>display</code>) i la regla <code>@starting-style</code>, que diu des d'on comença l'animació d'entrada. <code>@starting-style</code> funciona als navegadors actuals des de l'agost del 2024, però <code>transition-behavior</code> encara no a tots: si no funciona, l'element simplement apareix sense animació.</p>
+      <h2 id="moviment-reduit">Moviment reduït</h2>
+      <p>Algunes persones tenen problemes vestibulars (marejos, nàusees) amb el moviment a la pantalla, i activen al sistema operatiu l'opció de <strong>reduir el moviment</strong>. CSS ho pot detectar:</p>
+      <pre><code>@media (prefers-reduced-motion: reduce) {
+  .boto {
+    transition: none;
+  }
+}</code></pre>
+      <p>Les transicions de color o d'opacitat no solen molestar. Les que <strong>mouen</strong>, giren o fan zoom, sí. Les WCAG ho recullen al criteri <strong>2.3.3 Animació per interaccions</strong> (nivell AAA): el moviment que provoca una interacció s'ha de poder desactivar, si no és essencial. Respectar <code>prefers-reduced-motion</code> és una de les tècniques que proposen.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Passa el ratolí per sobre de la pista: les cinc barres fan el mateix recorregut en 2 segons, cadascuna amb una corba. Canvia la durada o afegeix-hi un retard.</p>
+      <div class="editor" data-titol="Prova-ho: corbes de velocitat">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .pista {
+    padding: 16px;
+    border: 1px dashed #94a3b8;
+  }
+  .barra {
+    width: 110px;
+    margin: 6px 0;
+    padding: 6px;
+    border-radius: 4px;
+    background: #0f766e;
+    color: white;
+    font-size: 0.85rem;
+    transition: transform 2s;
+  }
+  .pista:hover .barra {
+    transform: translateX(200px);
+  }
+  .b1 { transition-timing-function: ease; }
+  .b2 { transition-timing-function: linear; }
+  .b3 { transition-timing-function: ease-in; }
+  .b4 { transition-timing-function: ease-out; }
+  .b5 { transition-timing-function: steps(4); }
+&lt;/style&gt;
+
+&lt;div class="pista"&gt;
+  &lt;div class="barra b1"&gt;ease&lt;/div&gt;
+  &lt;div class="barra b2"&gt;linear&lt;/div&gt;
+  &lt;div class="barra b3"&gt;ease-in&lt;/div&gt;
+  &lt;div class="barra b4"&gt;ease-out&lt;/div&gt;
+  &lt;div class="barra b5"&gt;steps(4)&lt;/div&gt;
+&lt;/div&gt;</textarea>
+      </div>
+      <p>Els dos botons canvien de color. El primer té la transició a l'estat normal; el segon, només al <code>:hover</code>. Fixa't què passa quan el ratolí surt.</p>
+      <div class="editor" data-titol="Prova-ho: on va la transició">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  button {
+    margin: 8px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 6px;
+    background: #0f766e;
+    color: white;
+    font: inherit;
+  }
+  button:hover {
+    background: #9a3412;
+  }
+  .be {
+    transition: background-color 0.6s;
+  }
+  .malament:hover {
+    transition: background-color 0.6s;
+  }
+&lt;/style&gt;
+
+&lt;button class="be"&gt;Transició a l'estat normal&lt;/button&gt;
+&lt;button class="malament"&gt;Transició només al :hover&lt;/button&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Transició només al :hover</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.boto:hover {
+  background: #115e59;
+  transition: background 0.3s;
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.boto {
+  transition: background 0.3s;
+}
+.boto:hover {
+  background: #115e59;
+}</code></pre>
+          <p>A l'estat normal funciona en les dues direccions.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Durada sense unitat</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>transition: opacity 300;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>transition: opacity 300ms;   /* o 0.3s */</code></pre>
+          <p>Els temps porten <code>s</code> o <code>ms</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Animar display</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.menu { display: none; transition: display 0.3s; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.menu { opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; }
+.menu.obert { opacity: 1; visibility: visible; }</code></pre>
+          <p><code>display</code> canvia de cop. Amb <code>opacity</code> i <code>visibility</code>, l'element es fon i, un cop amagat, no es pot clicar ni hi arriba el tabulador.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>transition: all per costum</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.targeta { transition: all 0.3s; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.targeta { transition: transform 0.3s, box-shadow 0.3s; }</code></pre>
+          <p><code>all</code> anima també canvis que no volies (mides, colors que canvia el mode fosc...). Millor dir quines.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Animar left en lloc de transform</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.panell { left: -300px; transition: left 0.3s; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.panell { transform: translateX(-100%); transition: transform 0.3s; }</code></pre>
+          <p><code>transform</code> no obliga a recalcular la pàgina a cada fotograma.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>transition</code> fa que un canvi de valor duri un temps: propietat, durada, corba i retard.</li>
+          <li>S'escriu a l'estat normal perquè funcioni en les dues direccions.</li>
+          <li>Primer temps, durada; segon temps, retard. Diverses transicions, separades per comes.</li>
+          <li>Es poden animar les propietats amb valors del mig; <code>display</code> i <code>height: auto</code>, no directament.</li>
+          <li><code>transform</code> i <code>opacity</code> són les més suaus.</li>
+          <li><code>@media (prefers-reduced-motion: reduce)</code> per treure el moviment a qui l'ha desactivat.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".boto", "propietat": "transition-property", "conte": "background-color", "missatge": ".boto amb transició de background-color"},
+          {"css": ".boto", "propietat": "transition-property", "conte": "transform", "missatge": ".boto amb transició de transform"},
+          {"css": ".boto", "propietat": "transition-duration", "valors": ["0.2s, 0.2s"], "missatge": ".boto amb una durada de 0.2s per a les dues transicions"},
+          {"css": ".boto:hover", "propietat": "background-color", "valor": "#115e59", "missatge": ".boto:hover amb background-color: #115e59"},
+          {"css": ".boto:active", "propietat": ["transform", "scale"], "valors": ["scale(0.96)", "0.96"], "missatge": ".boto:active amb transform: scale(0.96)"},
+          {"css": ".panell", "propietat": "transition-property", "valor": "opacity", "missatge": ".panell amb transició d’opacity"},
+          {"css": ".panell", "propietat": "transition-duration", "valor": "0.4s", "missatge": ".panell amb una durada de 0.4s"},
+          {"css": ".panell", "propietat": "transition-timing-function", "valor": "ease-out", "missatge": ".panell amb la corba ease-out"},
+          {"css": ".boto", "media": "prefers-reduced-motion", "propietat": "transition-property", "valor": "none", "missatge": "@media (prefers-reduced-motion: reduce) amb .boto { transition: none }"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Els botons del formulari d'inscripció</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>.boto</code>: <code>transition: background-color 0.2s, transform 0.2s</code>.</li>
+  <li><code>.boto:hover</code>: <code>background-color: #115e59</code>.</li>
+  <li><code>.boto:active</code>: <code>transform: scale(0.96)</code> (sembla que s'enfonsa).</li>
+  <li><code>.panell</code>: <code>transition: opacity 0.4s ease-out</code>.</li>
+  <li>Dins de <code>@media (prefers-reduced-motion: reduce)</code>: <code>.boto</code> amb <code>transition: none</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    padding: 24px;
+  }
+  .boto {
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 6px;
+    background-color: #0f766e;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+  }
+  .panell {
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: 6px;
+    background: #f0fdfa;
+    opacity: 0.4;
+  }
+  form:focus-within .panell,
+  form:hover .panell {
+    opacity: 1;
+  }
+&lt;/style&gt;
+
+&lt;form&gt;
+  &lt;label for="nom"&gt;Nom&lt;/label&gt;
+  &lt;input id="nom" name="nom" autocomplete="given-name"&gt;
+  &lt;button class="boto" type="button"&gt;M'apunto&lt;/button&gt;
+  &lt;p class="panell"&gt;Les places són limitades: 25 per taller.&lt;/p&gt;
+&lt;/form&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Dues transicions a la mateixa declaració van separades per una coma.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>La regla de la <code>@media</code> va al final, perquè guanyi a la regla <code>.boto</code> de dalt.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Per provar el <code>:active</code>, mantén el botó premut.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    padding: 24px;
+  }
+  .boto {
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 6px;
+    background-color: #0f766e;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+  }
+  .boto:hover {
+    background-color: #115e59;
+  }
+  .boto:active {
+    transform: scale(0.96);
+  }
+  .panell {
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: 6px;
+    background: #f0fdfa;
+    opacity: 0.4;
+    transition: opacity 0.4s ease-out;
+  }
+  form:focus-within .panell,
+  form:hover .panell {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .boto {
+      transition: none;
+    }
+  }
+&lt;/style&gt;
+
+&lt;form&gt;
+  &lt;label for="nom"&gt;Nom&lt;/label&gt;
+  &lt;input id="nom" name="nom" autocomplete="given-name"&gt;
+  &lt;button class="boto" type="button"&gt;M'apunto&lt;/button&gt;
+  &lt;p class="panell"&gt;Les places són limitades: 25 per taller.&lt;/p&gt;
+&lt;/form&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> El botó canvia de color i s'encongeix una mica quan el prems, tot de mica en mica. El panell es fa visible en suau quan passes el ratolí pel formulari o quan escrius al camp. Si la persona ha demanat reduir el moviment, el botó canvia sense transició.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. On s'escriu <code>transition</code> perquè funcioni quan el ratolí entra i quan surt?</legend>
+          <label><input type="radio" name="q1" value="a"> Al <code>:hover</code></label>
+          <label><input type="radio" name="q1" value="b"> A l'estat normal de l'element</label>
+          <label><input type="radio" name="q1" value="c"> A <code>body</code></label>
+          <p class="explicacio">Al <code>:hover</code> només, el canvi de tornada és instantani.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. En <code>transition: opacity 0.5s 1s</code>, què és <code>1s</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> La durada</label>
+          <label><input type="radio" name="q2" value="b"> El retard</label>
+          <label><input type="radio" name="q2" value="c"> Error: només hi pot haver un temps</label>
+          <p class="explicacio">El primer temps és la durada, el segon el retard.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quina d'aquestes propietats NO té valors del mig?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>opacity</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>display</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>background-color</code></label>
+          <p class="explicacio"><code>display</code> canvia de cop.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>4. Quina és la manera més suau de moure un element en una transició?</legend>
+          <label><input type="radio" name="q4" value="a"> Animar <code>left</code></label>
+          <label><input type="radio" name="q4" value="b"> Animar <code>margin-left</code></label>
+          <label><input type="radio" name="q4" value="c"> Animar <code>transform: translateX()</code></label>
+          <p class="explicacio"><code>transform</code> i <code>opacity</code> no obliguen a recalcular la disposició de la pàgina.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Per a què serveix <code>@media (prefers-reduced-motion: reduce)</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> Per a pantalles petites</label>
+          <label><input type="radio" name="q5" value="b"> Per treure moviment a qui ha demanat reduir-lo al sistema</label>
+          <label><input type="radio" name="q5" value="c"> Per estalviar bateria</label>
+          <p class="explicacio">Ajuda a complir el criteri 2.3.3 de les WCAG.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transition">transition</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transitions/Using">Fer servir transicions (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion">prefers-reduced-motion</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html">WCAG 2.3.3 Animació per interaccions</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

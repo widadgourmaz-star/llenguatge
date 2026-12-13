@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enllaços · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="L'element a: href, enllaços externs i interns, target, correu i telèfon, descàrregues, colors dels enllaços i com escriure un bon text d'enllaç.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-04-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Enllaços</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="25"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com fer un enllaç amb <code>&lt;a&gt;</code> i <code>href</code>.</li>
+          <li>Enllaços a altres webs, a altres pàgines teves, a una secció, a un correu i a un telèfon.</li>
+          <li>Què fan <code>target</code> i <code>download</code>.</li>
+          <li>Com canviar els colors dels enllaços amb CSS.</li>
+          <li>Com escriure un text d'enllaç accessible.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="a">L'element a</h2>
+      <p>Els enllaços són el que converteix un conjunt de pàgines en una <strong>web</strong>. Es fan amb l'element <code>&lt;a&gt;</code> (de <i lang="en">anchor</i>, «àncora»), i l'atribut <code>href</code> indica on porten:</p>
+<pre><code>&lt;a href="https://developer.mozilla.org"&gt;Documentació de MDN&lt;/a&gt;</code></pre>
+      <p>El text de dins és el que veu i clica l'usuari. Un <code>&lt;a&gt;</code> sense <code>href</code> no és un enllaç: no es pot clicar ni s'hi arriba amb el tabulador.</p>
+      <p>Dins d'un enllaç hi pot anar text, una imatge o fins i tot un bloc sencer (per exemple, una targeta), però <strong>no</strong> un altre enllaç ni un botó.</p>
+
+      <h2 id="tipus">Cap a on pot portar un enllaç</h2>
+      <div class="taula-contenidor">
+        <table class="taula">
+          <thead>
+            <tr><th scope="col">Destinació</th><th scope="col">Exemple de <code>href</code></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Una altra web (URL absoluta)</td><td><code>https://www.exemple.cat/cursos</code></td></tr>
+            <tr><td>Una altra pàgina de la teva web (URL relativa)</td><td><code>contacte.html</code></td></tr>
+            <tr><td>Una secció de la mateixa pàgina</td><td><code>#horaris</code></td></tr>
+            <tr><td>Una secció d'una altra pàgina</td><td><code>cicles.html#daw</code></td></tr>
+            <tr><td>L'inici de la pàgina</td><td><code>#top</code></td></tr>
+            <tr><td>Un correu electrònic</td><td><code>mailto:secretaria@exemple.cat</code></td></tr>
+            <tr><td>Un telèfon</td><td><code>tel:+34930000000</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Les rutes relatives (com <code>contacte.html</code> o <code>../index.html</code>) les veuràs a fons a la lliçó següent. Els enllaços a seccions amb <code>#</code> ja els coneixes de la lliçó <a href="../03-estils/05-id.html">L'atribut id</a>.</p>
+      <p>Els enllaços <code>mailto:</code> obren el programa de correu de l'usuari, i els <code>tel:</code> permeten trucar directament des del mòbil:</p>
+<pre><code>&lt;a href="mailto:secretaria@exemple.cat"&gt;secretaria@exemple.cat&lt;/a&gt;
+&lt;a href="tel:+34930000000"&gt;930 00 00 00&lt;/a&gt;</code></pre>
+
+      <h2 id="target">On s'obre: target</h2>
+      <p>L'atribut <code>target</code> indica on s'obre l'enllaç:</p>
+      <ul>
+        <li><code>_self</code>: a la mateixa pestanya. És el valor per defecte, així que no cal escriure'l.</li>
+        <li><code>_blank</code>: normalment, en una pestanya nova.</li>
+        <li><code>_parent</code> i <code>_top</code>: tenen sentit quan la pàgina és dins d'un iframe (ho veuràs al mòdul 7).</li>
+      </ul>
+<pre><code>&lt;a href="https://www.exemple.cat" target="_blank"&gt;Web de l'empresa (s'obre en una pestanya nova)&lt;/a&gt;</code></pre>
+      <p>Obre pestanyes noves només quan hi hagi un bon motiu, per exemple perquè l'usuari no perdi un formulari a mig omplir. Obrir-les sense avisar desorienta molta gent, sobretot qui fa servir un lector de pantalla. Si ho fas, <strong>avisa-ho al text</strong>, com a l'exemple.</p>
+      <div class="caixa caixa-nota">
+        <p class="caixa-titol">I rel="noopener"?</p>
+        <p>En codi antic veuràs <code>target="_blank" rel="noopener"</code>. Servia per evitar que la pàgina nova pogués controlar la teva a través de <code>window.opener</code>. Els navegadors actuals ja apliquen aquesta protecció automàticament amb <code>target="_blank"</code>, però posar <code>rel="noopener"</code> no fa cap mal.</p>
+      </div>
+
+      <h2 id="download">Descàrregues: download</h2>
+      <p>L'atribut <code>download</code> demana al navegador que <strong>descarregui</strong> el fitxer en lloc d'obrir-lo. Si li dones un valor, aquest serà el nom suggerit del fitxer:</p>
+<pre><code>&lt;a href="docs/horari.pdf" download="horari-DAW.pdf"&gt;Descarrega l'horari (PDF, 120 kB)&lt;/a&gt;</code></pre>
+      <p>Només funciona amb fitxers del <strong>mateix origen</strong> (la mateixa web). Amb fitxers d'altres webs, s'ignora i l'enllaç funciona com un enllaç normal. És bona pràctica indicar el format i la mida del fitxer al text.</p>
+
+      <h2 id="text">Un bon text d'enllaç</h2>
+      <p>El text d'un enllaç ha de dir <strong>on porta</strong>, fins i tot llegit sol. Els lectors de pantalla poden mostrar una llista amb tots els enllaços de la pàgina: si deu enllaços diuen «aquí», no serveixen de res.</p>
+      <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p&gt;Per veure els horaris, clica &lt;a href="horaris.html"&gt;aquí&lt;/a&gt;.&lt;/p&gt;</code></pre>
+      <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p&gt;Consulta &lt;a href="horaris.html"&gt;els horaris del curs&lt;/a&gt;.&lt;/p&gt;</code></pre>
+      <p>L'atribut <code>title</code> (el text que surt en passar-hi el ratolí) no substitueix un bon text: molts usuaris no el veuen mai.</p>
+
+      <h2 id="colors">Els colors dels enllaços</h2>
+      <p>Per defecte, la majoria de navegadors mostren els enllaços subratllats, en blau si no els has visitat i en lila si ja els has visitat. Amb CSS els pots canviar fent servir <strong>pseudoclasses</strong>, que seleccionen un element segons el seu estat:</p>
+<pre><code>a:link    { color: #1d4ed8; }   /* enllaç no visitat */
+a:visited { color: #6d28d9; }   /* enllaç ja visitat */
+a:hover   { color: #b91c1c; }   /* amb el ratolí a sobre */
+a:focus   { outline: 2px solid orange; }   /* seleccionat amb el teclat */
+a:active  { color: black; }     /* en el moment de clicar */</code></pre>
+      <p>Si en fas servir diverses, respecta aquest ordre (<code>:link</code>, <code>:visited</code>, <code>:hover</code>, <code>:active</code>): com que tenen la mateixa prioritat, guanya l'última, i si les desordenes alguna pot quedar anul·lada.</p>
+      <p>Dues coses importants: per privacitat, <code>:visited</code> només permet canviar propietats de color; i no treguis el subratllat ni el contorn de focus sense posar-hi una alternativa clara, perquè és el que fa que un enllaç es reconegui com a enllaç.</p>
+      <p>Amb CSS també pots fer que un enllaç sembli un botó (amb fons, <code>padding</code> i vores arrodonides). Però recorda la regla: si porta a un altre lloc, és un enllaç <code>&lt;a&gt;</code>; si fa una acció a la mateixa pàgina, és un <code>&lt;button&gt;</code>.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Passa el ratolí per sobre dels enllaços i prova l'enllaç «Torna a dalt» després de baixar. L'editor funciona dins d'un requadre protegit, així que els enllaços externs i els de correu potser no s'obren aquí; en una pàgina normal, sí.</p>
+      <div class="editor" data-titol="Prova-ho: enllaços">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false"><style>
+  a:link { color: #1d4ed8; }
+  a:visited { color: #6d28d9; }
+  a:hover { color: #b91c1c; text-decoration-thickness: 3px; }
+  .espai { height: 400px; }
+</style>
+
+<h1 id="top">Institut Exemple</h1>
+<p>Consulta <a href="https://developer.mozilla.org" target="_blank">la documentació de MDN (s'obre en una pestanya nova)</a>.</p>
+<p>Escriu a <a href="mailto:secretaria@exemple.cat">secretaria@exemple.cat</a> o truca al <a href="tel:+34930000000">930 00 00 00</a>.</p>
+
+<div class="espai"></div>
+<p><a href="#top">Torna a dalt</a></p></textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar https:// en un enllaç extern</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;a href="www.exemple.cat"&gt;Exemple&lt;/a&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;a href="https://www.exemple.cat"&gt;Exemple&lt;/a&gt;</code></pre>
+          <p>Sense el protocol, el navegador ho entén com una ruta relativa i busca una carpeta anomenada «www.exemple.cat» dins de la teva web.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Fer servir un enllaç com a botó</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;a href="#" onclick="envia()"&gt;Envia&lt;/a&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;button type="button" onclick="envia()"&gt;Envia&lt;/button&gt;</code></pre>
+          <p>Un enllaç és per anar a un altre lloc. Per fer una acció, fes servir un botó.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Enllaços dins d'enllaços</h3>
+          <p>Un <code>&lt;a&gt;</code> no pot contenir un altre <code>&lt;a&gt;</code> ni un <code>&lt;button&gt;</code>. El navegador tancarà el primer enllaç i el resultat no serà el que esperes.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>&lt;a href="..."&gt;text&lt;/a&gt;</code>. Sense <code>href</code>, no és un enllaç.</li>
+          <li><code>href</code>: URL absoluta, ruta relativa, <code>#id</code>, <code>mailto:</code> o <code>tel:</code>.</li>
+          <li><code>target="_blank"</code> obre una pestanya nova: fes-ho poc i avisa-ho al text.</li>
+          <li><code>download</code> descarrega el fitxer (només del mateix origen).</li>
+          <li>El text ha de dir on porta l'enllaç; mai només «aquí».</li>
+          <li>Colors: <code>:link</code>, <code>:visited</code>, <code>:hover</code>, <code>:active</code>, en aquest ordre; i <code>:focus</code> per al teclat.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "[id=\"top\"]", "missatge": "Un element a dalt de tot amb id=\"top\""},
+          {"selector": "a[href^=\"https://\"]", "noBuit": true, "missatge": "Un enllaç a una web externa amb https://"},
+          {"selector": "a[target=\"_blank\"]", "noBuit": true, "missatge": "Un enllaç que s’obri en una pestanya nova"},
+          {"selector": "a[href^=\"mailto:\"]", "noBuit": true, "missatge": "Un enllaç de correu (mailto:)"},
+          {"selector": "a[href^=\"tel:\"]", "noBuit": true, "missatge": "Un enllaç de telèfon (tel:)"},
+          {"selector": "a[download]", "noBuit": true, "missatge": "Un enllaç de descàrrega amb download"},
+          {"selector": "a[href=\"#top\"]", "noBuit": true, "missatge": "Un enllaç per tornar a dalt (#top)"},
+          {"patro": "a:hover", "missatge": "Una regla CSS per a a:hover"},
+          {"noConte": ">aquí</a>", "missatge": "Cap enllaç amb el text «aquí»"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La pàgina de contacte del departament</h3>
+        <p><strong>Enunciat:</strong> fes la pàgina de contacte del departament d'informàtica d'un institut (inventat):</p>
+        <ol>
+          <li>Un <code>&lt;h1&gt;</code> amb <code>id="top"</code>.</li>
+          <li>Un enllaç a la web de l'institut (inventa-te-la, amb <code>https://</code>) que s'obri en una pestanya nova, i que ho digui al text.</li>
+          <li>Un enllaç de correu i un de telèfon.</li>
+          <li>Un enllaç per descarregar el calendari del curs, <code>calendari.pdf</code>, amb el format al text.</li>
+          <li>Al final, un enllaç per tornar a dalt.</li>
+          <li>Un <code>&lt;style&gt;</code> amb, com a mínim, una regla <code>a:hover</code>.</li>
+        </ol>
+        <p>Cap enllaç pot dir només «aquí».</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Un correu: <code>&lt;a href="mailto:info@exemple.cat"&gt;info@exemple.cat&lt;/a&gt;</code>. Un telèfon: <code>&lt;a href="tel:+34930000000"&gt;930 00 00 00&lt;/a&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>La descàrrega: <code>&lt;a href="calendari.pdf" download&gt;Calendari del curs (PDF)&lt;/a&gt;</code>. L'atribut <code>download</code> pot anar sense valor.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  a:link { color: #1d4ed8; }
+  a:visited { color: #6d28d9; }
+  a:hover { color: #b91c1c; }
+&lt;/style&gt;
+
+&lt;h1 id="top"&gt;Departament d'Informàtica&lt;/h1&gt;
+&lt;p&gt;Visita &lt;a href="https://www.institut-exemple.cat" target="_blank"&gt;la web de l'institut (pestanya nova)&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Correu: &lt;a href="mailto:informatica@institut-exemple.cat"&gt;informatica@institut-exemple.cat&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Telèfon: &lt;a href="tel:+34930000000"&gt;930 00 00 00&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="calendari.pdf" download&gt;Descarrega el calendari del curs (PDF)&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="#top"&gt;Torna a dalt&lt;/a&gt;&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> cada enllaç fa servir el tipus de <code>href</code> adequat, el text de cadascun diu on porta (fins i tot llegit sol), l'enllaç extern avisa que obre una pestanya nova, i la descàrrega indica el format. Les pseudoclasses van en l'ordre correcte.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>1. Quin enllaç porta correctament a una web externa?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>&lt;a href="www.exemple.cat"&gt;</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>&lt;a link="https://www.exemple.cat"&gt;</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>&lt;a href="https://www.exemple.cat"&gt;</code></label>
+          <p class="explicacio">L'atribut és <code>href</code> i una adreça externa necessita el protocol.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Quin és el millor text per a un enllaç a la pàgina de beques?</legend>
+          <label><input type="radio" name="q2" value="a"> «Informació sobre les beques»</label>
+          <label><input type="radio" name="q2" value="b"> «Clica aquí»</label>
+          <label><input type="radio" name="q2" value="c"> «Més»</label>
+          <p class="explicacio">El text ha de dir on porta, fins i tot llegit fora de context.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què passa amb <code>download</code> en un enllaç a un fitxer d'una altra web?</legend>
+          <label><input type="radio" name="q3" value="a"> El fitxer es descarrega igualment</label>
+          <label><input type="radio" name="q3" value="b"> S'ignora i l'enllaç funciona com un enllaç normal</label>
+          <label><input type="radio" name="q3" value="c"> El navegador mostra un error</label>
+          <p class="explicacio"><code>download</code> només funciona amb fitxers del mateix origen.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>4. Quina pseudoclasse s'aplica quan l'usuari passa el ratolí per sobre d'un enllaç?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>:active</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>:visited</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>:hover</code></label>
+          <p class="explicacio"><code>:active</code> és en el moment de clicar, i <code>:visited</code>, si ja l'has visitat.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. Quan és adequat fer servir <code>target="_blank"</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> Quan hi ha un bon motiu, avisant-ho al text de l'enllaç</label>
+          <label><input type="radio" name="q5" value="b"> Sempre, en tots els enllaços</label>
+          <label><input type="radio" name="q5" value="c"> Mai: està prohibit a HTML5</label>
+          <p class="explicacio">És vàlid, però obrir pestanyes sense avisar desorienta els usuaris.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a">L'element a</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links">Crear enllaços (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/:visited">La pseudoclasse :visited i la privacitat</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Introducció a Flexbox · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Flexbox és el model de CSS per posar elements en una fila o en una columna i repartir-ne l&#x27;espai: el contenidor i els elements flex, l&#x27;eix principal i l&#x27;eix creuat, display: flex i inline-flex, i gap.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-12-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Introducció a Flexbox</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Saber què és un contenidor flex i què són els elements flex.</li>
+          <li>Distingir l'eix principal i l'eix creuat.</li>
+          <li>Saber què canvia quan escrius <code>display: flex</code>.</li>
+          <li>Separar els elements amb <code>gap</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">Què és Flexbox</h2>
+      <p>Abans de Flexbox, posar tres caixes en fila, centrar una cosa en vertical o fer que dues columnes tinguessin la mateixa alçada demanava trucs amb <code>float</code>, <code>inline-block</code> o taules. <strong>Flexbox</strong> (<em>Flexible Box Layout</em>) és el model de CSS pensat per a això: col·locar elements en <strong>una dimensió</strong>, una fila o una columna, i repartir l'espai entre ells.</p>
+      <p>Per a dues dimensions alhora (files i columnes), hi ha <strong>Grid</strong>, que veuràs al mòdul següent. Sovint es fan servir junts: Grid per a l'estructura de la pàgina i Flexbox per als components de dins (menús, barres d'eines, targetes).</p>
+      <h2 id="contenidor">Contenidor i elements</h2>
+      <pre><code>.menu {
+  display: flex;
+}</code></pre>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Nom</th><th>Què és</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Contenidor flex</strong></td><td>L'element que té <code>display: flex</code>.</td></tr>
+    <tr><td><strong>Elements flex</strong></td><td>Els seus <strong>fills directes</strong>. Els néts no: segueixen el flux normal dins del seu pare.</td></tr>
+  </tbody>
+</table>
+</div>
+      <h2 id="eixos">Els dos eixos</h2>
+      <p>Tot Flexbox es basa en dos eixos:</p>
+      <ul>
+        <li>L'<strong>eix principal</strong> és la direcció en què es col·loquen els elements. Per defecte és una <strong>fila</strong>: d'esquerra a dreta en català (i de dreta a esquerra en àrab o hebreu).</li>
+        <li>L'<strong>eix creuat</strong> és el perpendicular: per defecte, de dalt a baix.</li>
+      </ul>
+      <p>Si canvies la direcció a columna (<code>flex-direction: column</code>, a la lliçó següent), els eixos es giren: el principal passa a ser vertical i el creuat, horitzontal. Per això les propietats de Flexbox parlen d'«inici» i «final» (<code>flex-start</code>, <code>flex-end</code>) i no d'esquerra i dreta.</p>
+      <h2 id="canvis">Què canvia amb display: flex</h2>
+      <p>Només escrivint <code>display: flex</code>, els fills:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Comportament</th><th>Per què</th></tr></thead>
+  <tbody>
+    <tr><td>Es posen <strong>en fila</strong>, encara que siguin blocs com <code>&lt;div&gt;</code> o <code>&lt;li&gt;</code>.</td><td><code>flex-direction</code> val <code>row</code>.</td></tr>
+    <tr><td><strong>No salten</strong> de línia: si no hi caben, s'encongeixen.</td><td><code>flex-wrap</code> val <code>nowrap</code> i <code>flex-shrink</code>, <code>1</code>.</td></tr>
+    <tr><td><strong>No creixen</strong> per omplir l'espai que sobra.</td><td><code>flex-grow</code> val <code>0</code>.</td></tr>
+    <tr><td>S'<strong>estiren</strong> fins a l'alçada de l'element més alt de la fila.</td><td><code>align-items</code> es comporta com <code>stretch</code>.</td></tr>
+    <tr><td>Els <code>margin</code> verticals ja <strong>no es fusionen</strong>.</td><td>El col·lapse de marges no passa dins d'un contenidor flex.</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Totes aquestes coses es poden canviar, i és el que veuràs a les lliçons següents.</p>
+      <h3>inline-flex</h3>
+      <p><code>display: inline-flex</code> fa el mateix amb els fills, però el contenidor es comporta com un element <strong>en línia</strong>: només ocupa l'amplada del contingut i pot anar dins d'una línia de text. És útil per a botons amb icona i text.</p>
+      <h2 id="gap">gap</h2>
+      <p><code>gap</code> posa espai <strong>entre</strong> els elements, mai a les vores de fora. És més net que posar <code>margin</code> a cada element i després treure'l de l'últim:</p>
+      <pre><code>.menu {
+  display: flex;
+  gap: 16px;
+}</code></pre>
+      <p>Amb dos valors (<code>gap: 12px 24px</code>), el primer és l'espai entre files i el segon, entre columnes. També existeixen <code>row-gap</code> i <code>column-gap</code>.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Les dues llistes tenen el mateix HTML. Canvia <code>row</code> per <code>column</code> a la segona, o canvia el <code>gap</code>. Fixa't que totes les caixes de la fila tenen la mateixa alçada.</p>
+      <div class="editor" data-titol="Prova-ho: abans i després de display: flex">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .caixes {
+    margin: 0 0 24px;
+    padding: 8px;
+    border: 2px dashed #94a3b8;
+    list-style: none;
+  }
+  .caixes li {
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: #ccfbf1;
+  }
+  .flex {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+  }
+&lt;/style&gt;
+
+&lt;p&gt;Sense flex:&lt;/p&gt;
+&lt;ul class="caixes"&gt;
+  &lt;li&gt;Inici&lt;/li&gt;
+  &lt;li&gt;Tallers&lt;br&gt;(nou)&lt;/li&gt;
+  &lt;li&gt;Inscripcions&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;Amb display: flex:&lt;/p&gt;
+&lt;ul class="caixes flex"&gt;
+  &lt;li&gt;Inici&lt;/li&gt;
+  &lt;li&gt;Tallers&lt;br&gt;(nou)&lt;/li&gt;
+  &lt;li&gt;Inscripcions&lt;/li&gt;
+&lt;/ul&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>display: flex als fills</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.menu li { display: flex; }   /* i esperar que els li es posin en fila */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.menu { display: flex; }</code></pre>
+          <p><code>display: flex</code> va al <strong>pare</strong>; els que es col·loquen són els fills.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar que afecti els néts</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;nav class="barra"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;...&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+.barra { display: flex; }   /* els li continuen un sota l'altre */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.barra ul { display: flex; }</code></pre>
+          <p>Només els fills directes són elements flex: aquí, només l'<code>&lt;ul&gt;</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Margin a cada element en lloc de gap</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.menu li { margin-right: 16px; }
+.menu li:last-child { margin-right: 0; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.menu { display: flex; gap: 16px; }</code></pre>
+          <p><code>gap</code> només posa espai entre els elements.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Flexbox col·loca elements en una dimensió: una fila o una columna.</li>
+          <li>El pare amb <code>display: flex</code> és el contenidor; els fills directes són els elements flex.</li>
+          <li>Eix principal: la direcció dels elements (per defecte, fila). Eix creuat: el perpendicular.</li>
+          <li>Per defecte: en fila, sense saltar de línia, sense créixer, i estirats a la mateixa alçada.</li>
+          <li><code>inline-flex</code>: el contenidor es comporta com un element en línia.</li>
+          <li><code>gap</code> posa espai només entre els elements.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".capcalera", "propietat": "display", "valor": "flex", "missatge": ".capcalera amb display: flex"},
+          {"css": ".capcalera", "propietat": ["column-gap", "gap"], "valor": "32px", "missatge": ".capcalera amb gap: 32px"},
+          {"css": ".menu", "propietat": "display", "valor": "flex", "missatge": ".menu amb display: flex"},
+          {"css": ".menu", "propietat": ["column-gap", "gap"], "valor": "16px", "missatge": ".menu amb gap: 16px"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">La capçalera de la web de la jornada</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>.capcalera</code>: <code>display: flex</code> i <code>gap: 32px</code> (el logotip i el menú, l'un al costat de l'altre).</li>
+  <li><code>.menu</code>: <code>display: flex</code> i <code>gap: 16px</code> (els enllaços, en fila).</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .capcalera {
+    padding: 12px 24px;
+    background: #134e4a;
+    color: white;
+  }
+  .logo {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+  .menu {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .menu a {
+    color: white;
+  }
+&lt;/style&gt;
+
+&lt;header class="capcalera"&gt;
+  &lt;p class="logo"&gt;Jornada Tech&lt;/p&gt;
+  &lt;nav aria-label="Principal"&gt;
+    &lt;ul class="menu"&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Tallers&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Horari&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Inscripcions&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>El <code>&lt;nav&gt;</code> és fill de <code>.capcalera</code>, però els <code>&lt;li&gt;</code> no: per posar-los en fila cal un altre <code>display: flex</code> a la llista.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>No cal tocar els <code>&lt;li&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .capcalera {
+    display: flex;
+    gap: 32px;
+    padding: 12px 24px;
+    background: #134e4a;
+    color: white;
+  }
+  .logo {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+  .menu {
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .menu a {
+    color: white;
+  }
+&lt;/style&gt;
+
+&lt;header class="capcalera"&gt;
+  &lt;p class="logo"&gt;Jornada Tech&lt;/p&gt;
+  &lt;nav aria-label="Principal"&gt;
+    &lt;ul class="menu"&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Tallers&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Horari&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Inscripcions&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Hi ha dos contenidors flex, l'un dins de l'altre. La capçalera posa en fila els seus dos fills (el logotip i el <code>&lt;nav&gt;</code>). El <code>&lt;nav&gt;</code> és un element normal per dins, així que la llista necessita el seu propi <code>display: flex</code> perquè els <code>&lt;li&gt;</code> es posin en fila. A la lliçó següent alinearàs el text i separaràs el menú a la dreta.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quins elements es col·loquen amb Flexbox quan escrius <code>.menu { display: flex; }</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Tots els descendents de <code>.menu</code></label>
+          <label><input type="radio" name="q1" value="b"> Només els fills directes de <code>.menu</code></label>
+          <label><input type="radio" name="q1" value="c"> El mateix <code>.menu</code></label>
+          <p class="explicacio">Els néts segueixen el flux normal dins del seu pare.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Per defecte, quin és l'eix principal?</legend>
+          <label><input type="radio" name="q2" value="a"> Una fila, en la direcció del text</label>
+          <label><input type="radio" name="q2" value="b"> Una columna, de dalt a baix</label>
+          <label><input type="radio" name="q2" value="c"> Depèn de la mida de la pantalla</label>
+          <p class="explicacio"><code>flex-direction</code> val <code>row</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Tres <code>&lt;div&gt;</code> dins d'un contenidor flex, sense res més. Com es col·loquen?</legend>
+          <label><input type="radio" name="q3" value="a"> Un sota l'altre, com sempre</label>
+          <label><input type="radio" name="q3" value="b"> En fila, sense saltar de línia</label>
+          <label><input type="radio" name="q3" value="c"> En fila, i salten de línia quan no hi caben</label>
+          <p class="explicacio"><code>flex-wrap</code> val <code>nowrap</code>: si no hi caben, s'encongeixen.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què fa <code>gap: 16px</code> en un contenidor flex?</legend>
+          <label><input type="radio" name="q4" value="a"> Posa 16px de padding al contenidor</label>
+          <label><input type="radio" name="q4" value="b"> Posa 16px entre els elements, no a les vores</label>
+          <label><input type="radio" name="q4" value="c"> Posa 16px de marge a cada element</label>
+          <p class="explicacio">Per això és millor que un <code>margin</code> a cada element.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts">Conceptes bàsics de Flexbox (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/display">display</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/gap">gap</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

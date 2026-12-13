@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Colors · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Com s'escriuen els colors a la web: noms, hexadecimal, rgb(), hsl(), transparència i contrast accessible.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-03-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Colors</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="20"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Les maneres d'escriure un color: amb nom, en hexadecimal, amb <code>rgb()</code> i amb <code>hsl()</code>.</li>
+          <li>Com fer un color semitransparent.</li>
+          <li>On es fan servir els colors: text, fons i vores.</li>
+          <li>Per què el contrast és important i com comprovar-lo.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="on">On es posen els colors</h2>
+      <p>Els colors s'apliquen amb propietats CSS. Les tres que faràs servir més són:</p>
+<pre><code>&lt;p style="color: white; background-color: teal; border: 3px solid orange;"&gt;
+  Text blanc, fons verd blavós i vora taronja
+&lt;/p&gt;</code></pre>
+      <p><code>border</code> combina tres valors en un: el gruix (<code>3px</code>), l'estil de línia (<code>solid</code>) i el color.</p>
+
+      <h2 id="noms">1. Colors amb nom</h2>
+      <p>CSS té noms en anglès per a molts colors: 16 colors bàsics (<code>black</code>, <code>white</code>, <code>red</code>, <code>blue</code>...) i prop de 150 més (<code>tomato</code>, <code>teal</code>, <code>slategray</code>...). Són pràctics per provar, però amb tan pocs colors predefinits difícilment encaixaran amb un disseny concret.</p>
+<pre><code>&lt;p style="color: tomato;"&gt;Tomàquet&lt;/p&gt;</code></pre>
+      <p>Hi ha dos noms especials: <code>transparent</code> (totalment transparent) i <code>currentcolor</code> (el mateix valor que la propietat <code>color</code> de l'element).</p>
+
+      <h2 id="rgb">2. rgb(): vermell, verd i blau</h2>
+      <p>Les pantalles formen cada color barrejant llum <strong>vermella</strong>, <strong>verda</strong> i <strong>blava</strong>. Amb <code>rgb()</code> indiques la quantitat de cadascuna, de <code>0</code> a <code>255</code>:</p>
+<pre><code>rgb(255 0 0)       /* vermell pur */
+rgb(0 0 0)         /* negre: cap llum */
+rgb(255 255 255)   /* blanc: tota la llum */
+rgb(255 165 0)     /* taronja */</code></pre>
+      <p>Aquesta és la sintaxi moderna, amb els valors separats per espais. També trobaràs la sintaxi antiga amb comes, <code>rgb(255, 165, 0)</code>, que continua funcionant.</p>
+
+      <h2 id="hex">3. Hexadecimal</h2>
+      <p>És la mateixa idea que <code>rgb()</code>, però cada valor de 0 a 255 s'escriu amb dues xifres hexadecimals (de <code>00</code> a <code>ff</code>), precedides de <code>#</code>: <code>#RRGGBB</code>.</p>
+<pre><code>#ff0000   /* vermell:  ff = 255, 00 = 0, 00 = 0 */
+#ffa500   /* taronja:  ff = 255, a5 = 165, 00 = 0 */
+#1d4ed8   /* el blau de CodiClar */</code></pre>
+      <p>Quan cada parell té les dues xifres iguals, es pot escurçar a tres xifres: <code>#ff0000</code> és <code>#f00</code>, i <code>#336699</code> és <code>#369</code>. Les majúscules i minúscules no importen: <code>#FFA500</code> i <code>#ffa500</code> són el mateix color. És el format més habitual en eines de disseny.</p>
+
+      <h2 id="hsl">4. hsl(): to, saturació i lluminositat</h2>
+      <p><code>hsl()</code> descriu el color d'una manera més intuïtiva per a les persones:</p>
+      <ul>
+        <li><strong>To</strong> (<i lang="en">hue</i>): la posició a la roda de colors, en graus de 0 a 360. 0 és vermell, 120 verd i 240 blau.</li>
+        <li><strong>Saturació</strong>: de 0% (gris) a 100% (color intens).</li>
+        <li><strong>Lluminositat</strong>: de 0% (negre) a 100% (blanc); 50% és el color «normal».</li>
+      </ul>
+<pre><code>hsl(120 100% 25%)   /* verd fosc */
+hsl(120 100% 75%)   /* el mateix verd, clar */
+hsl(120 0% 50%)     /* gris: sense saturació */</code></pre>
+      <p>És molt útil per fer variants d'un color: només cal canviar la lluminositat.</p>
+
+      <h2 id="alfa">Transparència</h2>
+      <p>Pots afegir un quart valor, l'<strong>alfa</strong> (opacitat), de 0 (transparent) a 1, o de 0% a 100%. A <code>rgb()</code> i <code>hsl()</code> va després d'una barra <code>/</code>; en hexadecimal, s'hi afegeixen dues xifres més (<code>#RRGGBBAA</code>):</p>
+<pre><code>rgb(29 78 216 / 0.5)    /* blau al 50 % */
+hsl(0 100% 50% / 25%)   /* vermell al 25 % */
+#1d4ed880               /* blau, alfa 80 en hexadecimal (128 de 255, uns 50 %) */</code></pre>
+      <p>En codi antic també trobaràs <code>rgba()</code> i <code>hsla()</code>: avui fan exactament el mateix que <code>rgb()</code> i <code>hsl()</code>.</p>
+
+      <h2 id="contrast">Contrast i accessibilitat</h2>
+      <p>Si el text i el fons tenen colors massa semblants, moltes persones no el podran llegir: amb baixa visió, amb una pantalla al sol, amb la brillantor baixa... Les pautes d'accessibilitat (WCAG) demanen, al nivell AA, una <strong>relació de contrast</strong> mínima de <strong>4,5:1</strong> per al text normal i de <strong>3:1</strong> per al text gran.</p>
+      <p>No cal calcular-ho a mà: les eines per a desenvolupadors del navegador mostren el contrast quan inspecciones un text.</p>
+      <div class="caixa caixa-avis">
+        <p class="caixa-titol">El color no pot ser l'única pista</p>
+        <p>Hi ha persones que no distingeixen alguns colors (per exemple, el vermell i el verd). Si un camp amb error només es marca en vermell, no ho sabran. Afegeix-hi sempre text o una icona: «Error: falta el correu».</p>
+      </div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Les quatre primeres caixes són el mateix taronja escrit de quatre maneres. Canvia la lluminositat de l'últim <code>hsl()</code> per veure com canvia.</p>
+      <div class="editor" data-titol="Prova-ho: colors">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false"><p style="background-color: orange;">Amb nom: orange</p>
+<p style="background-color: #ffa500;">Hexadecimal: #ffa500</p>
+<p style="background-color: rgb(255 165 0);">rgb(255 165 0)</p>
+<p style="background-color: hsl(39 100% 50%);">hsl(39 100% 50%)</p>
+
+<p style="background-color: rgb(29 78 216 / 0.3);">Blau al 30 %</p>
+<p style="color: white; background-color: hsl(210 80% 30%); border: 4px solid gold;">
+  Text blanc sobre blau fosc, amb vora daurada
+</p></textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar el #</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p style="color: ff0000;"&gt;Text&lt;/p&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p style="color: #ff0000;"&gt;Text&lt;/p&gt;</code></pre>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Valors fora de rang</h3>
+          <p>A <code>rgb()</code> cada valor va de 0 a 255 (o de 0% a 100%). En hexadecimal només hi ha les xifres 0–9 i les lletres a–f: <code>#gg0000</code> no és vàlid i el navegador l'ignora.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Poc contrast</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p style="color: #bbbbbb; background-color: white;"&gt;Gris clar sobre blanc&lt;/p&gt;</code></pre>
+          <p>Aquest gris sobre blanc no arriba a 2:1: molt per sota del 4,5:1 que es demana per al text normal.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Propietats: <code>color</code> (text), <code>background-color</code> (fons), <code>border</code> (vora).</li>
+          <li>Formats: nom (<code>tomato</code>), hexadecimal (<code>#ff6347</code>), <code>rgb(255 99 71)</code>, <code>hsl(9 100% 64%)</code>.</li>
+          <li>Transparència: <code>/ 0.5</code> a <code>rgb()</code> i <code>hsl()</code>, o <code>#RRGGBBAA</code>.</li>
+          <li>Contrast mínim recomanat (WCAG AA): 4,5:1 per al text normal, 3:1 per al gran.</li>
+          <li>No facis servir el color com a única manera de transmetre informació.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "[style*=\"#\"]", "missatge": "Un color en hexadecimal (#...)"},
+          {"selector": "[style*=\"rgb(\"]", "missatge": "Un color amb rgb()"},
+          {"selector": "[style*=\"hsl(\"]", "missatge": "Un color amb hsl()"},
+          {"selector": "[style*=\"/\"]", "missatge": "Un color semitransparent (amb / i l’alfa)"},
+          {"selector": "[style*=\"border\"]", "missatge": "Un element amb una vora de color"},
+          {"selector": "p", "minim": 4, "noBuit": true, "missatge": "Almenys quatre paràgrafs (un per estat)"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">El panell d'estat dels servidors</h3>
+        <p><strong>Enunciat:</strong> fes un panell amb l'estat de quatre servidors. Cada estat és un paràgraf amb text i color, i has de fer servir <strong>formats diferents</strong>:</p>
+        <ol>
+          <li>«Web: en funcionament»: fons verd escrit en <strong>hexadecimal</strong>.</li>
+          <li>«Correu: lent»: fons groc o taronja amb <strong>rgb()</strong>.</li>
+          <li>«Base de dades: caigut»: fons vermell amb <strong>hsl()</strong> i text blanc.</li>
+          <li>«Còpies: en manteniment»: fons blau <strong>semitransparent</strong> i una <strong>vora</strong>.</li>
+        </ol>
+        <p>Fixa't que l'estat ha d'estar escrit amb paraules, no només indicat pel color.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Un vermell amb <code>hsl()</code>: el to és 0. Per exemple <code>hsl(0 70% 40%)</code>, prou fosc perquè el text blanc es llegeixi bé.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Semitransparent: <code>rgb(0 100 255 / 0.3)</code>. Vora: <code>border: 2px solid blue;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Estat dels servidors&lt;/h1&gt;
+&lt;p style="background-color: #b7f0c4;"&gt;Web: en funcionament&lt;/p&gt;
+&lt;p style="background-color: rgb(255 210 80);"&gt;Correu: lent&lt;/p&gt;
+&lt;p style="background-color: hsl(0 70% 40%); color: white;"&gt;Base de dades: caigut&lt;/p&gt;
+&lt;p style="background-color: rgb(0 100 255 / 0.2); border: 2px solid rgb(0 100 255);"&gt;
+  Còpies: en manteniment
+&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> s'han fet servir els quatre formats, i el vermell és prou fosc perquè el text blanc tingui un bon contrast. A més, cada estat està escrit amb paraules, així que es pot entendre encara que no es distingeixin els colors.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>1. Quin color és <code>rgb(0 0 0)</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Blanc</label>
+          <label><input type="radio" name="q1" value="b"> Transparent</label>
+          <label><input type="radio" name="q1" value="c"> Negre</label>
+          <p class="explicacio">Zero llum de cada color dona negre.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Quina forma curta correspon a <code>#336699</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>#369</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>#36</code></label>
+          <label><input type="radio" name="q2" value="c"> No es pot escurçar</label>
+          <p class="explicacio">Cada parell té les dues xifres iguals (33, 66, 99), així que es pot escurçar.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. A <code>hsl(120 100% 50%)</code>, què indica el 120?</legend>
+          <label><input type="radio" name="q3" value="a"> La quantitat de vermell</label>
+          <label><input type="radio" name="q3" value="b"> El to, en graus de la roda de colors (120 és verd)</label>
+          <label><input type="radio" name="q3" value="c"> La lluminositat</label>
+          <p class="explicacio">El primer valor de <code>hsl()</code> és el to.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>4. Quina relació de contrast mínima demana WCAG (nivell AA) per al text normal?</legend>
+          <label><input type="radio" name="q4" value="a"> 1:1</label>
+          <label><input type="radio" name="q4" value="b"> 2:1</label>
+          <label><input type="radio" name="q4" value="c"> 4,5:1</label>
+          <p class="explicacio">Per al text gran el mínim és 3:1.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. Com escrius un blau al 50 % d'opacitat amb <code>rgb()</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> <code>rgb(0 0 255 / 0.5)</code></label>
+          <label><input type="radio" name="q5" value="b"> <code>rgb(0 0 255 50)</code></label>
+          <label><input type="radio" name="q5" value="c"> <code>rgb(0 0 127)</code></label>
+          <p class="explicacio">L'alfa va després d'una barra. <code>rgb(0 0 127)</code> és un blau més fosc, no transparent.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value">El tipus de dada color (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/named-color">Colors amb nom (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable/Color_contrast">Contrast de color (MDN)</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">Criteri 1.4.3, contrast mínim (W3C)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

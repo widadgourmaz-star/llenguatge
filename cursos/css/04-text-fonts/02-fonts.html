@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fonts · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Les propietats de la font: la llista de famílies amb famílies genèriques de reserva, la mida de la lletra amb px, em i rem, el gruix, la cursiva, les versaletes i la propietat abreujada font.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-04-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Fonts</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com escriure una llista de fonts amb una família genèrica al final.</li>
+          <li>Quina diferència hi ha entre <code>px</code>, <code>em</code> i <code>rem</code> per a la mida de la lletra.</li>
+          <li>Com fer servir <code>font-weight</code>, <code>font-style</code> i <code>font-variant</code>.</li>
+          <li>Com escriure-ho tot amb la propietat abreujada <code>font</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="family">font-family: una llista, no una font</h2>
+      <p><code>font-family</code> rep una <strong>llista</strong> de fonts separades per comes. El navegador fa servir la primera que tingui instal·lada l'usuari; si no en té cap, la següent, i així fins al final:</p>
+      <pre><code>body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}</code></pre>
+      <ul>
+  <li>Els noms amb espais van entre <strong>cometes</strong>: <code>"Segoe UI"</code>, <code>"Times New Roman"</code>.</li>
+  <li>L'<strong>últim</strong> element ha de ser sempre una <strong>família genèrica</strong>, sense cometes, per si no hi ha cap de les anteriors.</li>
+</ul>
+      <h2 id="generiques">Les famílies genèriques</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Família</th><th scope="col">Com és</th></tr></thead>
+    <tbody>
+      <tr><td><code>serif</code></td><td>Amb serifs: els petits remats als extrems de les lletres (com Times o Georgia).</td></tr>
+      <tr><td><code>sans-serif</code></td><td>Sense serifs (com Arial o Helvetica). La més habitual a les pantalles.</td></tr>
+      <tr><td><code>monospace</code></td><td>Totes les lletres fan la mateixa amplada. Per al codi.</td></tr>
+      <tr><td><code>cursive</code></td><td>Imita l'escriptura a mà.</td></tr>
+      <tr><td><code>fantasy</code></td><td>Decorativa. Cada sistema en posa una de diferent i és poc previsible.</td></tr>
+      <tr><td><code>system-ui</code></td><td>La font de la interfície del sistema operatiu (Segoe UI a Windows, San Francisco a macOS i iOS, Roboto a Android...).</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p><code>system-ui</code> és una opció molt pràctica: és ràpida (no cal descarregar res) i fa que la web s'assembli a les aplicacions del dispositiu.</p>
+      <h2 id="size">font-size</h2>
+      <p>El navegador fa servir per defecte una mida de <strong>16px</strong>, però l'usuari la pot canviar a la configuració (per exemple, una persona amb baixa visió la pot posar a 20px). Per això importa molt quina unitat fas servir:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Unitat</th><th scope="col">Relativa a</th><th scope="col">Comentari</th></tr></thead>
+    <tbody>
+      <tr><td><code>px</code></td><td>Res: és fixa.</td><td>Ignora la mida que ha triat l'usuari a la configuració del navegador.</td></tr>
+      <tr><td><code>em</code></td><td>La mida de lletra del <strong>pare</strong>.</td><td>Es multiplica en elements niats: <code>1.2em</code> dins de <code>1.2em</code> dona 1,44.</td></tr>
+      <tr><td><code>rem</code></td><td>La mida de lletra de l'element <strong>arrel</strong> (<code>&lt;html&gt;</code>).</td><td>Respecta la mida de l'usuari i no es multiplica. La recomanada.</td></tr>
+      <tr><td><code>%</code></td><td>La mida del pare, com <code>em</code>.</td><td><code>120%</code> = <code>1.2em</code>.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <pre><code>h1 { font-size: 2rem; }      /* 32px amb la mida per defecte */
+small { font-size: 0.875rem; }  /* 14px */</code></pre>
+      <p>També hi ha paraules clau (<code>small</code>, <code>medium</code>, <code>large</code>, <code>x-large</code>...) i relatives (<code>smaller</code>, <code>larger</code>), però s'utilitzen menys.</p>
+      <h2 id="weight">font-weight</h2>
+      <p>El gruix de la lletra: <code>normal</code> (equival a <code>400</code>), <code>bold</code> (<code>700</code>), o un número de l'<strong>1 al 1000</strong> (els habituals són els centenars, de <code>100</code> a <code>900</code>). També hi ha <code>bolder</code> i <code>lighter</code>, relatius al pare.</p>
+      <p>Si la font no té el gruix que demanes, el navegador agafa el més proper, i si no té negreta, la <strong>simula</strong> engruixint les lletres (normalment es veu pitjor que una negreta de debò).</p>
+      <h2 id="style">font-style</h2>
+      <p><code>italic</code> (cursiva), <code>oblique</code> (inclinada) o <code>normal</code>. Fes-lo servir per a l'estil; per marcar èmfasi amb significat, a l'HTML hi ha <code>&lt;em&gt;</code>.</p>
+      <h2 id="variant">font-variant</h2>
+      <p><code>font-variant: small-caps</code> mostra les minúscules com a <strong>versaletes</strong> (majúscules petites). Altres valors de la família <code>font-variant-*</code> controlen, per exemple, les xifres (<code>font-variant-numeric: tabular-nums</code> fa que tots els números facin la mateixa amplada, útil a les taules).</p>
+      <h2 id="font">La propietat abreujada font</h2>
+      <p><code>font</code> ho escriu tot junt. La mida i la família són <strong>obligatòries</strong>, i l'ordre és aquest:</p>
+      <pre><code>/* [estil] [variant] [gruix] mida[/interlineat] família */
+.cita {
+  font: italic bold 1.125rem/1.5 Georgia, serif;
+}</code></pre>
+      <ul>
+  <li>L'estil, la variant i el gruix són opcionals i van abans de la mida.</li>
+  <li>L'interlineat va just després de la mida, amb una barra.</li>
+  <li>La família va <strong>sempre al final</strong>.</li>
+  <li>Com totes les abreujades, reinicia el que no escrius (per exemple, posa <code>line-height</code> a <code>normal</code> si no l'hi poses).</li>
+</ul>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia les famílies genèriques i les mides. Fixa't en els dos últims paràgrafs: amb <code>em</code> les mides es multipliquen; amb <code>rem</code>, no.</p>
+      <div class="editor" data-titol="Prova-ho: famílies i mides">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .serif { font-family: Georgia, "Times New Roman", serif; }
+  .sans { font-family: Arial, Helvetica, sans-serif; }
+  .mono { font-family: "Courier New", monospace; }
+  .cursiva { font-family: cursive; }
+  .pesos span {
+    font-size: 1.25rem;
+    margin-right: 10px;
+  }
+  .versaletes {
+    font-variant: small-caps;
+  }
+  .cita {
+    font: italic bold 1.125rem/1.5 Georgia, serif;
+  }
+  .em, .em span {
+    font-size: 1.2em;
+  }
+  .rem, .rem span {
+    font-size: 1.2rem;
+  }
+&lt;/style&gt;
+
+&lt;p class="serif"&gt;Serif: Georgia, Times...&lt;/p&gt;
+&lt;p class="sans"&gt;Sans-serif: Arial, Helvetica...&lt;/p&gt;
+&lt;p class="mono"&gt;Monospace: per al codi&lt;/p&gt;
+&lt;p class="cursiva"&gt;Cursive: imita l'escriptura a mà&lt;/p&gt;
+&lt;p class="pesos"&gt;
+  &lt;span style="font-weight: 300"&gt;300&lt;/span&gt;
+  &lt;span style="font-weight: 400"&gt;400&lt;/span&gt;
+  &lt;span style="font-weight: 700"&gt;700&lt;/span&gt;
+  &lt;span style="font-weight: 900"&gt;900&lt;/span&gt;
+  &lt;span style="font-style: italic"&gt;italic&lt;/span&gt;
+&lt;/p&gt;
+&lt;p class="versaletes"&gt;Text amb versaletes&lt;/p&gt;
+&lt;p class="cita"&gt;Una cita amb la propietat abreujada font.&lt;/p&gt;
+&lt;p class="em"&gt;em &lt;span&gt;dins d'em &lt;span&gt;i dins d'em&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;p class="rem"&gt;rem &lt;span&gt;dins de rem &lt;span&gt;i dins de rem&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Sense família genèrica</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>body { font-family: "Segoe UI"; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>body { font-family: "Segoe UI", system-ui, sans-serif; }</code></pre>
+          <p>Si l'usuari no té aquesta font, el navegador farà servir la seva per defecte, normalment amb serifs.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Família genèrica entre cometes</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>font-family: Arial, "sans-serif";</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>font-family: Arial, sans-serif;</code></pre>
+          <p>Amb cometes, el navegador busca una font que es digui literalment «sans-serif».</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Tot en px</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>html { font-size: 14px; }
+p { font-size: 14px; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>p { font-size: 1rem; }</code></pre>
+          <p>Amb <code>px</code> a l'arrel, la mida que l'usuari ha triat al navegador deixa de tenir efecte.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Abreujada sense mida o sense família</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>p { font: bold Georgia, serif; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>p { font: bold 1rem Georgia, serif; }</code></pre>
+          <p>La mida i la família són obligatòries; sense una de les dues, la declaració és invàlida.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>font-family</code> és una llista; els noms amb espais van entre cometes i l'última ha de ser una família genèrica.</li>
+          <li>Famílies genèriques: <code>serif</code>, <code>sans-serif</code>, <code>monospace</code>, <code>cursive</code>, <code>fantasy</code> i <code>system-ui</code>.</li>
+          <li><code>rem</code> per a les mides: respecta la mida que l'usuari ha triat i no es multiplica com <code>em</code>.</li>
+          <li><code>font-weight</code> (400 normal, 700 bold), <code>font-style</code> (italic) i <code>font-variant</code> (small-caps).</li>
+          <li><code>font: [estil] [variant] [gruix] mida[/interlineat] família</code>: la mida i la família són obligatòries.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": "body", "propietat": "font-family", "valor": "system-ui, sans-serif", "missatge": "body amb font-family: system-ui, sans-serif"},
+          {"css": "h1", "propietat": "font-size", "valor": "2rem", "missatge": "h1 amb font-size: 2rem"},
+          {"css": "h1", "propietat": "font-family", "valor": "Georgia, serif", "missatge": "h1 amb font-family: Georgia, serif"},
+          {"css": ".destacat", "propietat": "font-weight", "valors": ["700", "bold"], "missatge": ".destacat amb font-weight: 700"},
+          {"css": ".signatura", "propietat": "font-style", "valor": "italic", "missatge": ".signatura amb font-style: italic"},
+          {"css": ".signatura", "propietat": ["font-variant", "font-variant-caps"], "valor": "small-caps", "missatge": ".signatura amb font-variant: small-caps"},
+          {"css": "code", "propietat": "font-family", "valors": ["\"Courier New\", monospace", "’Courier New’, monospace"], "missatge": "code amb font-family: \"Courier New\", monospace"},
+          {"css": ".peu", "propietat": "font-size", "valor": "0.875rem", "missatge": ".peu amb font-size de 0.875rem (dins de font)"},
+          {"css": ".peu", "propietat": "line-height", "valor": "1.4", "missatge": ".peu amb interlineat 1.4 (dins de font, després de la barra)"},
+          {"css": ".peu", "propietat": "font-family", "valor": "Arial, sans-serif", "missatge": ".peu amb la família Arial, sans-serif"},
+          {"css": ".peu", "propietat": "font", "conte": "0.875rem", "missatge": "la propietat abreujada font a .peu"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">La carta de presentació</h3>
+        <p><strong>Enunciat:</strong> dona estil a les fonts de la carta de presentació:
+<ol>
+  <li><code>body</code>: <code>font-family: system-ui, sans-serif</code>.</li>
+  <li><code>h1</code>: <code>font-size: 2rem</code> i una família amb serifs: <code>Georgia, serif</code>.</li>
+  <li><code>.destacat</code>: <code>font-weight: 700</code>.</li>
+  <li><code>.signatura</code>: <code>font-style: italic</code> i <code>font-variant: small-caps</code>.</li>
+  <li><code>code</code>: una família de lletra d'amplada fixa: <code>"Courier New", monospace</code>.</li>
+  <li><code>.peu</code>: amb la propietat abreujada <code>font</code>: <code>0.875rem/1.4 Arial, sans-serif</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Carta de presentació&lt;/h1&gt;
+&lt;p&gt;Em dic Marta Vidal i estudio el &lt;span class="destacat"&gt;CFGS de Desenvolupament d'aplicacions web&lt;/span&gt;.&lt;/p&gt;
+&lt;p&gt;M'agrada programar en JavaScript, per exemple amb &lt;code&gt;document.querySelector()&lt;/code&gt;.&lt;/p&gt;
+&lt;p class="signatura"&gt;Marta Vidal&lt;/p&gt;
+&lt;p class="peu"&gt;Institut Exemple · curs 2026-2027&lt;/p&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>Courier New</code> té un espai: va entre cometes.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Per a les versaletes: <code>font-variant: small-caps;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Abreujada: <code>font: 0.875rem/1.4 Arial, sans-serif;</code> (mida/interlineat i, al final, la família).</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  h1 {
+    font-size: 2rem;
+    font-family: Georgia, serif;
+  }
+  .destacat {
+    font-weight: 700;
+  }
+  .signatura {
+    font-style: italic;
+    font-variant: small-caps;
+  }
+  code {
+    font-family: "Courier New", monospace;
+  }
+  .peu {
+    font: 0.875rem/1.4 Arial, sans-serif;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Carta de presentació&lt;/h1&gt;
+&lt;p&gt;Em dic Marta Vidal i estudio el &lt;span class="destacat"&gt;CFGS de Desenvolupament d'aplicacions web&lt;/span&gt;.&lt;/p&gt;
+&lt;p&gt;M'agrada programar en JavaScript, per exemple amb &lt;code&gt;document.querySelector()&lt;/code&gt;.&lt;/p&gt;
+&lt;p class="signatura"&gt;Marta Vidal&lt;/p&gt;
+&lt;p class="peu"&gt;Institut Exemple · curs 2026-2027&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Cada llista de fonts acaba amb una família genèrica, per si l'ordinador no té la font concreta. A l'abreujada <code>font</code> del peu, la mida i l'interlineat van junts amb la barra, i la família, al final.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què ha d'anar sempre al final d'una llista de <code>font-family</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> La font preferida</label>
+          <label><input type="radio" name="q1" value="b"> Una família genèrica, com <code>sans-serif</code></label>
+          <label><input type="radio" name="q1" value="c"> Una font amb cometes</label>
+          <p class="explicacio">És la reserva per si no hi ha cap de les anteriors.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Quina unitat de <code>font-size</code> respecta la mida de lletra que l'usuari ha triat al navegador i no es multiplica en elements niats?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>px</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>em</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>rem</code></label>
+          <p class="explicacio"><code>rem</code> es basa en l'element arrel.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. A quin número equival <code>font-weight: bold</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> 400</label>
+          <label><input type="radio" name="q3" value="b"> 700</label>
+          <label><input type="radio" name="q3" value="c"> 900</label>
+          <p class="explicacio"><code>normal</code> és 400.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quina d'aquestes declaracions <code>font</code> és <strong>vàlida</strong>?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>font: bold Georgia, serif;</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>font: italic 1rem/1.5 Georgia, serif;</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>font: Georgia, serif 1rem;</code></label>
+          <p class="explicacio">La mida i la família són obligatòries, i la família va al final.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. Quina família genèrica fa servir la font de la interfície del sistema operatiu?</legend>
+          <label><input type="radio" name="q5" value="a"> <code>system-ui</code></label>
+          <label><input type="radio" name="q5" value="b"> <code>sans-serif</code></label>
+          <label><input type="radio" name="q5" value="c"> <code>fantasy</code></label>
+          <p class="explicacio">Segoe UI a Windows, San Francisco a Apple...</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling/Fundamentals">Fonaments de l'estil de text</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-family">font-family</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font">font</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

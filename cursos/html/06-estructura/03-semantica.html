@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elements semàntics · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Els elements semàntics d&#x27;estructura: header, nav, main, section, article, aside i footer, i l&#x27;element time. Quan fer servir cadascun i per què són importants.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-06-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Elements semàntics</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="30"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què vol dir que un element és «semàntic» i per què importa.</li>
+          <li>Per a què serveixen <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code> i <code>&lt;footer&gt;</code>.</li>
+          <li>Com triar entre <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code> i <code>&lt;div&gt;</code>.</li>
+          <li>Com marcar dates i hores amb <code>&lt;time&gt;</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">Què és un element semàntic</h2>
+      <p>Un element <strong>semàntic</strong> és un element que diu <strong>què és</strong> el seu contingut. <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code> o <code>&lt;table&gt;</code> ja ho són. En aquesta lliçó veuràs els elements semàntics d'<strong>estructura</strong>, que diuen quin paper té cada gran part de la pàgina: capçalera, navegació, contingut principal, peu...</p>
+      <p>Visualment no fan res especial: per defecte es veuen com un <code>&lt;div&gt;</code>. La diferència és per a qui llegeix el codi sense veure'l:</p>
+      <ul>
+  <li><strong>Lectors de pantalla:</strong> molts d'aquests elements són <em>punts de referència</em> (<i lang="en">landmarks</i>). L'usuari pot saltar directament al menú, al contingut principal o al peu, en lloc de recórrer tota la pàgina.</li>
+  <li><strong>Cercadors:</strong> entenen millor quin és el contingut important.</li>
+  <li><strong>Programadors:</strong> el codi es llegeix molt millor: <code>&lt;nav&gt;</code> s'entén d'un cop d'ull; <code>&lt;div class="x12"&gt;</code>, no.</li>
+</ul>
+      <h2 id="elements">Els elements</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Element</th><th scope="col">Què representa</th></tr></thead>
+    <tbody>
+      <tr><td><code>&lt;header&gt;</code></td><td>Contingut introductori: el logotip i el nom de la web, o el títol i les dades d'un article.</td></tr>
+      <tr><td><code>&lt;nav&gt;</code></td><td>Un bloc d'enllaços de navegació <strong>principal</strong>: el menú, un índex, la paginació.</td></tr>
+      <tr><td><code>&lt;main&gt;</code></td><td>El contingut <strong>principal</strong> de la pàgina, el que és únic d'aquella pàgina.</td></tr>
+      <tr><td><code>&lt;section&gt;</code></td><td>Una secció temàtica del document, normalment amb el seu títol.</td></tr>
+      <tr><td><code>&lt;article&gt;</code></td><td>Un contingut <strong>independent</strong>, que tindria sentit sol: una notícia, una entrada de blog, un comentari, la fitxa d'un producte.</td></tr>
+      <tr><td><code>&lt;aside&gt;</code></td><td>Contingut relacionat de manera <strong>indirecta</strong> amb el principal: una barra lateral, una nota, enllaços relacionats.</td></tr>
+      <tr><td><code>&lt;footer&gt;</code></td><td>El peu: autoria, drets, contacte, enllaços legals.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <h2 id="estructura">Una pàgina típica</h2>
+      <pre><code>&lt;body&gt;
+  &lt;header&gt;
+    &lt;a href="index.html"&gt;&lt;img src="logo.svg" alt="Institut Exemple: inici" width="120" height="40"&gt;&lt;/a&gt;
+    &lt;nav&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href="index.html"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="cicles.html"&gt;Cicles&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="contacte.html"&gt;Contacte&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;h1&gt;Notícies&lt;/h1&gt;
+    &lt;article&gt;
+      &lt;h2&gt;Hackató 2026&lt;/h2&gt;
+      &lt;p&gt;...&lt;/p&gt;
+    &lt;/article&gt;
+    &lt;article&gt;
+      &lt;h2&gt;Nou laboratori de xarxes&lt;/h2&gt;
+      &lt;p&gt;...&lt;/p&gt;
+    &lt;/article&gt;
+  &lt;/main&gt;
+
+  &lt;aside&gt;
+    &lt;h2&gt;Properes dates&lt;/h2&gt;
+    &lt;p&gt;...&lt;/p&gt;
+  &lt;/aside&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;&lt;small&gt;© 2026 Institut Exemple&lt;/small&gt;&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+      <h2 id="normes">Normes i consells</h2>
+      <ul>
+  <li><strong>Un sol <code>&lt;main&gt;</code> visible per pàgina</strong>, i no pot anar dins de <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code> ni <code>&lt;footer&gt;</code>.</li>
+  <li><strong><code>&lt;header&gt;</code> i <code>&lt;footer&gt;</code> no són només de la pàgina:</strong> un <code>&lt;article&gt;</code> o una <code>&lt;section&gt;</code> poden tenir els seus propis (per exemple, la data i l'autor d'una notícia).</li>
+  <li><strong>No tots els grups d'enllaços són <code>&lt;nav&gt;</code>:</strong> només els blocs de navegació principals. Els enllaços legals del peu, per exemple, poden anar simplement al <code>&lt;footer&gt;</code>.</li>
+  <li><strong>Cada <code>&lt;section&gt;</code> hauria de tenir un títol.</strong> Si no saps quin títol posar-li, potser no és una secció sinó un <code>&lt;div&gt;</code>.</li>
+</ul>
+      <h2 id="triar">section, article o div?</h2>
+      <p>Fes-te aquestes preguntes, en ordre:</p>
+      <ol>
+  <li>El contingut té sentit <strong>sol</strong>, fora de la pàgina (el podries publicar en un altre lloc o compartir-lo)? → <code>&lt;article&gt;</code>.</li>
+  <li>És una <strong>part temàtica</strong> del document, amb el seu propi títol? → <code>&lt;section&gt;</code>.</li>
+  <li>Només l'agrupes per <strong>donar-li estil</strong> o col·locar-lo? → <code>&lt;div&gt;</code>.</li>
+</ol>
+      <p>Un <code>&lt;article&gt;</code> pot contenir <code>&lt;section&gt;</code> (els apartats d'una notícia llarga), i una <code>&lt;section&gt;</code> pot contenir diversos <code>&lt;article&gt;</code> (la secció «Últimes notícies»).</p>
+      <h2 id="time">L'element time</h2>
+      <p><code>&lt;time&gt;</code> marca una data o una hora. Amb l'atribut <code>datetime</code> hi pots posar la mateixa data en un format que els programes entenen (any-mes-dia, hora:minuts), mentre el text es mostra com vulguis:</p>
+      <pre><code>&lt;p&gt;La hackató serà el &lt;time datetime="2026-03-14"&gt;14 de març&lt;/time&gt;.&lt;/p&gt;
+&lt;p&gt;Obrim a les &lt;time datetime="08:00"&gt;8 del matí&lt;/time&gt;.&lt;/p&gt;</code></pre>
+      <p>Així, un cercador o un calendari pot saber la data exacta encara que el text digui «dissabte que ve».</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Les vores de colors mostren on comença i acaba cada element. Afegeix un tercer <code>&lt;article&gt;</code> al <code>&lt;main&gt;</code>.</p>
+      <div class="editor" data-titol="Prova-ho: estructura semàntica">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  header, nav, main, article, aside, footer { border: 2px solid; padding: 6px; margin: 6px 0; }
+  header { border-color: #1d4ed8; }
+  nav { border-color: #7aa2ff; }
+  main { border-color: #15803d; }
+  article { border-color: #4ade80; }
+  aside { border-color: #a16207; }
+  footer { border-color: #4f5869; }
+  nav ul { list-style: none; padding: 0; display: flex; gap: 12px; margin: 0; }
+&lt;/style&gt;
+
+&lt;header&gt;
+  &lt;strong&gt;Institut Exemple&lt;/strong&gt;
+  &lt;nav&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Cicles&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Contacte&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;h1&gt;Notícies&lt;/h1&gt;
+  &lt;article&gt;
+    &lt;h2&gt;Hackató 2026&lt;/h2&gt;
+    &lt;p&gt;Serà el &lt;time datetime="2026-03-14"&gt;14 de març&lt;/time&gt;.&lt;/p&gt;
+  &lt;/article&gt;
+  &lt;article&gt;
+    &lt;h2&gt;Nou laboratori de xarxes&lt;/h2&gt;
+    &lt;p&gt;Ja està en funcionament.&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/main&gt;
+
+&lt;aside&gt;
+  &lt;h2&gt;Enllaços relacionats&lt;/h2&gt;
+  &lt;p&gt;&lt;a href="#"&gt;Calendari escolar&lt;/a&gt;&lt;/p&gt;
+&lt;/aside&gt;
+
+&lt;footer&gt;
+  &lt;small&gt;© 2026 Institut Exemple&lt;/small&gt;
+&lt;/footer&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Dos main a la mateixa pàgina</h3>
+          <p>Només hi pot haver un <code>&lt;main&gt;</code> visible. Si tens diverses parts importants, són <code>&lt;section&gt;</code> o <code>&lt;article&gt;</code> dins del <code>&lt;main&gt;</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir section com un div</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;section class="fons-blau"&gt;
+  &lt;p&gt;Text&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+          <p>Si només l'agrupes per pintar-lo i no té títol, és un <code>&lt;div&gt;</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Posar cada grup d'enllaços dins de nav</h3>
+          <p>Si totes les llistes d'enllaços són <code>&lt;nav&gt;</code>, el lector de pantalla anunciarà moltes «navegacions» i l'usuari no trobarà la principal. Reserva <code>&lt;nav&gt;</code> per als blocs importants.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Pensar que header vol dir «la part de dalt»</h3>
+          <p><code>&lt;header&gt;</code> és contingut introductori, no una posició. Un article pot tenir el seu <code>&lt;header&gt;</code> amb el títol i la data, enmig de la pàgina.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Els elements semàntics diuen quin paper té cada part; ajuden lectors de pantalla, cercadors i programadors.</li>
+          <li><code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code>.</li>
+          <li>Un sol <code>&lt;main&gt;</code> visible; <code>&lt;header&gt;</code> i <code>&lt;footer&gt;</code> poden ser d'un article o d'una secció.</li>
+          <li>Independent → <code>&lt;article&gt;</code>; part temàtica amb títol → <code>&lt;section&gt;</code>; només estil → <code>&lt;div&gt;</code>.</li>
+          <li><code>&lt;time datetime="2026-03-14"&gt;</code> marca dates i hores llegibles per màquines.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "div", "minim": 0, "maxim": 0, "missatge": "Cap div"},
+          {"selector": "header nav", "missatge": "Un header amb el nav a dins"},
+          {"selector": "nav ul > li > a", "minim": 3, "missatge": "El menú com a llista d’enllaços (ul > li > a)"},
+          {"selector": "main", "minim": 1, "maxim": 1, "missatge": "Un sol main"},
+          {"selector": "main > article", "minim": 2, "missatge": "Les dues notícies com a article dins del main"},
+          {"selector": "article time[datetime]", "minim": 2, "missatge": "Cada notícia amb un time amb datetime"},
+          {"selector": "aside", "noBuit": true, "missatge": "La columna lateral en un aside"},
+          {"selector": "footer", "noBuit": true, "missatge": "El peu en un footer"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">Converteix una pàgina feta amb div</h3>
+        <p><strong>Enunciat:</strong> aquesta pàgina està feta només amb <code>&lt;div&gt;</code>. Reescriu-la amb els elements semàntics adequats, sense canviar el contingut:</p>
+      <ol>
+  <li>La capçalera, el menú, el contingut principal, la columna lateral i el peu, cadascun amb el seu element.</li>
+  <li>Les dues notícies, com a contingut independent.</li>
+  <li>La data de cada notícia, amb <code>&lt;time&gt;</code> i l'atribut <code>datetime</code>.</li>
+  <li>El menú, com a llista d'enllaços.</li>
+</ol>
+      <p>Al final no hi ha de quedar cap <code>&lt;div&gt;</code>.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;div class="capcalera"&gt;
+  &lt;div class="logo"&gt;Institut Exemple&lt;/div&gt;
+  &lt;div class="menu"&gt;
+    &lt;a href="index.html"&gt;Inici&lt;/a&gt;
+    &lt;a href="cicles.html"&gt;Cicles&lt;/a&gt;
+    &lt;a href="contacte.html"&gt;Contacte&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="contingut"&gt;
+  &lt;h1&gt;Notícies&lt;/h1&gt;
+  &lt;div class="noticia"&gt;
+    &lt;h2&gt;Hackató 2026&lt;/h2&gt;
+    &lt;p&gt;Publicat el 10 de febrer de 2026&lt;/p&gt;
+    &lt;p&gt;Equips de tres persones, dotze hores per crear una aplicació.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="noticia"&gt;
+    &lt;h2&gt;Nou laboratori de xarxes&lt;/h2&gt;
+    &lt;p&gt;Publicat el 2 de febrer de 2026&lt;/p&gt;
+    &lt;p&gt;Amb vint llocs de treball i equips de comunicacions nous.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="lateral"&gt;
+  &lt;h2&gt;Properes dates&lt;/h2&gt;
+  &lt;p&gt;Portes obertes: 7 de març&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="peu"&gt;
+  &lt;p&gt;© 2026 Institut Exemple&lt;/p&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Les dates en format <code>datetime</code>: <code>2026-02-10</code> i <code>2026-02-02</code> (any-mes-dia).</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>El <code>&lt;main&gt;</code> substitueix el <code>div.contingut</code>, i cada <code>div.noticia</code> passa a ser un <code>&lt;article&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;header&gt;
+  &lt;p&gt;&lt;strong&gt;Institut Exemple&lt;/strong&gt;&lt;/p&gt;
+  &lt;nav&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="index.html"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="cicles.html"&gt;Cicles&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="contacte.html"&gt;Contacte&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;h1&gt;Notícies&lt;/h1&gt;
+  &lt;article&gt;
+    &lt;h2&gt;Hackató 2026&lt;/h2&gt;
+    &lt;p&gt;Publicat el &lt;time datetime="2026-02-10"&gt;10 de febrer de 2026&lt;/time&gt;&lt;/p&gt;
+    &lt;p&gt;Equips de tres persones, dotze hores per crear una aplicació.&lt;/p&gt;
+  &lt;/article&gt;
+  &lt;article&gt;
+    &lt;h2&gt;Nou laboratori de xarxes&lt;/h2&gt;
+    &lt;p&gt;Publicat el &lt;time datetime="2026-02-02"&gt;2 de febrer de 2026&lt;/time&gt;&lt;/p&gt;
+    &lt;p&gt;Amb vint llocs de treball i equips de comunicacions nous.&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/main&gt;
+
+&lt;aside&gt;
+  &lt;h2&gt;Properes dates&lt;/h2&gt;
+  &lt;p&gt;Portes obertes: &lt;time datetime="2026-03-07"&gt;7 de març&lt;/time&gt;&lt;/p&gt;
+&lt;/aside&gt;
+
+&lt;footer&gt;
+  &lt;p&gt;&lt;small&gt;© 2026 Institut Exemple&lt;/small&gt;&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> cada part té ara l'element que descriu el seu paper. Un lector de pantalla pot saltar directament a la navegació o al contingut principal, cada notícia és un <code>&lt;article&gt;</code> independent amb la data marcada amb <code>&lt;time&gt;</code>, i el menú és una llista. Visualment, sense CSS, la pàgina es veu igual que abans.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin element fas servir per a una entrada de blog que es podria compartir sola?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>&lt;section&gt;</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>&lt;article&gt;</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>&lt;aside&gt;</code></label>
+          <p class="explicacio"><code>&lt;article&gt;</code> és per a continguts independents.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Quants <code>&lt;main&gt;</code> visibles pot tenir una pàgina?</legend>
+          <label><input type="radio" name="q2" value="a"> Un</label>
+          <label><input type="radio" name="q2" value="b"> Un per secció</label>
+          <label><input type="radio" name="q2" value="c"> Tants com vulguis</label>
+          <p class="explicacio"><code>&lt;main&gt;</code> és el contingut principal: només n'hi ha un.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. On és vàlid posar un <code>&lt;header&gt;</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Només a dalt de tot del <code>&lt;body&gt;</code></label>
+          <label><input type="radio" name="q3" value="b"> Al començament de la pàgina i també dins d'un <code>&lt;article&gt;</code> o d'una <code>&lt;section&gt;</code></label>
+          <label><input type="radio" name="q3" value="c"> Només dins del <code>&lt;head&gt;</code></label>
+          <p class="explicacio"><code>&lt;header&gt;</code> és contingut introductori del seu context.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Per a què serveix l'atribut <code>datetime</code> de <code>&lt;time&gt;</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Per mostrar la data amb un format bonic</label>
+          <label><input type="radio" name="q4" value="b"> Per donar la data en un format que els programes entenen</label>
+          <label><input type="radio" name="q4" value="c"> Per posar un rellotge a la pàgina</label>
+          <p class="explicacio">El text visible pot ser «dissabte que ve»; <code>datetime</code> dona la data exacta.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>5. Tens un bloc sense títol que només agrupes per posar-li un fons. Quin element és?</legend>
+          <label><input type="radio" name="q5" value="a"> <code>&lt;section&gt;</code></label>
+          <label><input type="radio" name="q5" value="b"> <code>&lt;article&gt;</code></label>
+          <label><input type="radio" name="q5" value="c"> <code>&lt;div&gt;</code></label>
+          <p class="explicacio">Si només és per estil, és un <code>&lt;div&gt;</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents">Estructurar documents (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/section">L'element section</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/article">L'element article</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/main">L'element main</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/time">L'element time</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>object-fit · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Com s&#x27;adapta el contingut d&#x27;una imatge o d&#x27;un vídeo a una caixa amb una mida fixa: object-fit amb els valors fill, contain, cover, none i scale-down.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-10-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>object-fit</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="30"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Quin problema resol <code>object-fit</code>.</li>
+          <li>Què fa cadascun dels cinc valors.</li>
+          <li>Quan fer servir <code>cover</code> i quan <code>contain</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="problema">El problema</h2>
+      <p>Quan dones a una imatge una amplada <strong>i</strong> una alçada que no tenen la seva proporció, el navegador l'estira o l'aixafa per omplir la caixa. Per exemple, una foto horitzontal de 800 × 400 posada en un quadrat de 200 × 200 queda deformada.</p>
+      <p><code>object-fit</code> diu com s'ha d'encabir el <strong>contingut</strong> (la imatge, el fotograma del vídeo) dins de la <strong>caixa</strong> de l'element. Funciona amb <code>&lt;img&gt;</code>, <code>&lt;video&gt;</code> i altres elements substituïts.</p>
+      <h2 id="valors">Els valors</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Valor</th><th>Què fa</th><th>Es deforma?</th><th>Es retalla?</th></tr></thead>
+  <tbody>
+    <tr><td><code>fill</code></td><td>Omple la caixa estirant la imatge (valor per defecte).</td><td>Sí</td><td>No</td></tr>
+    <tr><td><code>contain</code></td><td>La imatge sencera hi cap; poden quedar franges buides.</td><td>No</td><td>No</td></tr>
+    <tr><td><code>cover</code></td><td>Omple tota la caixa; el que sobra es retalla.</td><td>No</td><td>Sí</td></tr>
+    <tr><td><code>none</code></td><td>Mida original, sense escalar; es retalla si és més gran.</td><td>No</td><td>Pot ser</td></tr>
+    <tr><td><code>scale-down</code></td><td>El més petit entre <code>none</code> i <code>contain</code>: mai s'amplia.</td><td>No</td><td>No</td></tr>
+  </tbody>
+</table>
+</div>
+      <pre><code>.miniatura {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+}</code></pre>
+      <h2 id="quin">Quin faig servir?</h2>
+      <ul>
+  <li><strong><code>cover</code></strong> per a fotos decoratives o miniatures on importa que la caixa quedi plena: galeries, avatars, capçaleres. Es pot perdre una part de la vora de la foto.</li>
+  <li><strong><code>contain</code></strong> quan s'ha de veure <strong>tot</strong>: un logotip, un producte, un diagrama, una captura de pantalla. Les franges buides tindran el color de fons de l'element.</li>
+</ul>
+      <p>Amb <code>cover</code>, pots triar quina part de la imatge es manté visible amb <code>object-position</code> (lliçó següent).</p>
+      <div class="caixa caixa-nota"><p class="caixa-titol">Cal una mida a la caixa</p><p><code>object-fit</code> només es nota si la caixa té una proporció diferent de la imatge: fixa <code>width</code> i <code>height</code>, o <code>width</code> i <code>aspect-ratio</code>. Si l'alçada és <code>auto</code>, la caixa ja té la proporció de la imatge i no hi ha res a ajustar.</p></div>
+      <p>Amb un <code>&lt;video&gt;</code>, <code>object-fit: cover</code> és la manera habitual de fer un vídeo de fons que ompli tota una secció.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>La mateixa imatge horitzontal en cinc quadrats. Canvia l'<code>aspect-ratio</code> de les caixes a <code>3 / 4</code> (verticals).</p>
+      <div class="editor" data-titol="Prova-ho: els cinc valors">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .fila {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  figure {
+    margin: 0;
+    text-align: center;
+    font-size: 0.85rem;
+  }
+  .fila img {
+    display: block;
+    width: 120px;
+    aspect-ratio: 1 / 1;
+    background: #e2e8f0;
+    border: 1px solid #94a3b8;
+  }
+&lt;/style&gt;
+
+&lt;div class="fila"&gt;
+  &lt;figure&gt;&lt;img src="exemple/paisatge.svg" alt="" style="object-fit: fill"&gt;&lt;figcaption&gt;fill&lt;/figcaption&gt;&lt;/figure&gt;
+  &lt;figure&gt;&lt;img src="exemple/paisatge.svg" alt="" style="object-fit: contain"&gt;&lt;figcaption&gt;contain&lt;/figcaption&gt;&lt;/figure&gt;
+  &lt;figure&gt;&lt;img src="exemple/paisatge.svg" alt="" style="object-fit: cover"&gt;&lt;figcaption&gt;cover&lt;/figcaption&gt;&lt;/figure&gt;
+  &lt;figure&gt;&lt;img src="exemple/paisatge.svg" alt="" style="object-fit: none"&gt;&lt;figcaption&gt;none&lt;/figcaption&gt;&lt;/figure&gt;
+  &lt;figure&gt;&lt;img src="exemple/paisatge.svg" alt="" style="object-fit: scale-down"&gt;&lt;figcaption&gt;scale-down&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Mida fixa sense object-fit</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.avatar { width: 100px; height: 100px; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.avatar { width: 100px; height: 100px; object-fit: cover; }</code></pre>
+          <p>Amb el valor per defecte (<code>fill</code>), la imatge es deforma.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>cover en un logotip</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.logo-empresa { width: 200px; height: 100px; object-fit: cover; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.logo-empresa { width: 200px; height: 100px; object-fit: contain; }</code></pre>
+          <p><code>cover</code> pot retallar lletres del logotip.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>object-fit amb alçada automàtica</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>img { width: 200px; height: auto; object-fit: cover; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>img { width: 200px; aspect-ratio: 1 / 1; object-fit: cover; }</code></pre>
+          <p>Sense una caixa amb una altra proporció, <code>object-fit</code> no canvia res.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>object-fit</code> encaixa el contingut d'una <code>&lt;img&gt;</code> o un <code>&lt;video&gt;</code> dins de la seva caixa.</li>
+          <li><code>fill</code> (per defecte) deforma; <code>contain</code> ho mostra tot; <code>cover</code> omple i retalla; <code>none</code> no escala; <code>scale-down</code> mai amplia.</li>
+          <li><code>cover</code> per a fotos i miniatures; <code>contain</code> per a logotips, productes i diagrames.</li>
+          <li>Cal que la caixa tingui una proporció diferent de la imatge (<code>width</code> + <code>height</code> o <code>aspect-ratio</code>).</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".producte img", "propietat": "width", "valor": "100%", "missatge": ".producte img amb width: 100%"},
+          {"css": ".producte img", "propietat": "aspect-ratio", "valor": "4 / 3", "missatge": ".producte img amb aspect-ratio: 4 / 3"},
+          {"css": ".producte img", "propietat": "object-fit", "valor": "contain", "missatge": ".producte img amb object-fit: contain"},
+          {"css": ".producte img", "propietat": "background-color", "valor": "#f1f5f9", "missatge": ".producte img amb background-color: #f1f5f9"},
+          {"css": ".capcalera", "propietat": "width", "valor": "100%", "missatge": ".capcalera amb width: 100%"},
+          {"css": ".capcalera", "propietat": "height", "valor": "160px", "missatge": ".capcalera amb height: 160px"},
+          {"css": ".capcalera", "propietat": "object-fit", "valor": "cover", "missatge": ".capcalera amb object-fit: cover"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">La botiga del club de robòtica</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>.producte img</code>: <code>width: 100%</code>, <code>aspect-ratio: 4 / 3</code>, <code>object-fit: contain</code> i <code>background-color: #f1f5f9</code> (es veu tot el producte).</li>
+  <li><code>.capcalera</code>: <code>width: 100%</code>, <code>height: 160px</code> i <code>object-fit: cover</code> (la foto omple la franja).</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .capcalera {
+    display: block;
+  }
+  .productes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+    padding: 12px;
+  }
+  .producte {
+    margin: 0;
+  }
+  .producte img {
+    display: block;
+  }
+&lt;/style&gt;
+
+&lt;img class="capcalera" src="exemple/paisatge.svg" alt=""&gt;
+&lt;div class="productes"&gt;
+  &lt;figure class="producte"&gt;
+    &lt;img src="exemple/servidor.svg" alt="Placa controladora"&gt;
+    &lt;figcaption&gt;Placa controladora · 25 €&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure class="producte"&gt;
+    &lt;img src="exemple/portatil.svg" alt="Portàtil del club"&gt;
+    &lt;figcaption&gt;Lloguer de portàtil · 5 €&lt;/figcaption&gt;
+  &lt;/figure&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Els productes s'han de veure sencers: <code>contain</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>La capçalera és decorativa i ha d'omplir la franja: <code>cover</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .capcalera {
+    display: block;
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+  }
+  .productes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+    padding: 12px;
+  }
+  .producte {
+    margin: 0;
+  }
+  .producte img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    background-color: #f1f5f9;
+  }
+&lt;/style&gt;
+
+&lt;img class="capcalera" src="exemple/paisatge.svg" alt=""&gt;
+&lt;div class="productes"&gt;
+  &lt;figure class="producte"&gt;
+    &lt;img src="exemple/servidor.svg" alt="Placa controladora"&gt;
+    &lt;figcaption&gt;Placa controladora · 25 €&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure class="producte"&gt;
+    &lt;img src="exemple/portatil.svg" alt="Portàtil del club"&gt;
+    &lt;figcaption&gt;Lloguer de portàtil · 5 €&lt;/figcaption&gt;
+  &lt;/figure&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Totes les fitxes de producte tenen la mateixa mida (4:3), i cada producte es veu sencer encara que la seva imatge sigui vertical o horitzontal: el fons gris omple les franges. La capçalera, en canvi, omple tota la franja de 160px retallant la part de la foto que no hi cap, sense deformar-la.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>1. Quin valor d'<code>object-fit</code> deforma la imatge?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>fill</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>cover</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>contain</code></label>
+          <p class="explicacio">És el valor per defecte.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Vols que es vegi sencer un logotip dins d'una caixa de mida fixa. Quin valor?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>cover</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>contain</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>fill</code></label>
+          <p class="explicacio"><code>cover</code> podria retallar-lo.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Què fa <code>object-fit: cover</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Omple la caixa i retalla el que sobra</label>
+          <label><input type="radio" name="q3" value="b"> Deixa franges buides</label>
+          <label><input type="radio" name="q3" value="c"> Amaga la imatge</label>
+          <p class="explicacio">Manté la proporció.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Per què <code>object-fit</code> no fa res en una imatge amb <code>height: auto</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Perquè la caixa ja té la proporció de la imatge</label>
+          <label><input type="radio" name="q4" value="b"> Perquè cal <code>!important</code></label>
+          <label><input type="radio" name="q4" value="c"> Perquè només funciona amb vídeos</label>
+          <p class="explicacio">Fixa també l'alçada o un <code>aspect-ratio</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/object-fit">object-fit</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

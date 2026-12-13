@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Degradats · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Els degradats de CSS: lineals, radials i cònics, amb direccions, angles i parades de color; les versions que es repeteixen, les ratlles amb parades dures, i com posar un degradat damunt d&#x27;una imatge perquè el text es llegeixi.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-02-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Degradats</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Per què un degradat és una imatge i no un color.</li>
+          <li>Com fer degradats lineals amb direccions, angles i parades de color.</li>
+          <li>Com fer degradats radials i cònics, i les seves versions que es repeteixen.</li>
+          <li>Com combinar un degradat i una imatge de fons per millorar la llegibilitat.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="imatge">Un degradat és una imatge</h2>
+      <p>Un degradat és una transició suau entre dos o més colors. En CSS, el navegador el <strong>dibuixa com una imatge</strong>, i per això va a <code>background-image</code> (o a l'abreujada <code>background</code>), <strong>no</strong> a <code>background-color</code>:</p>
+      <pre><code>.banner {
+  background-image: linear-gradient(#1d4ed8, #9333ea);
+}</code></pre>
+      <p>Com que és una imatge, el pots combinar amb altres fons, li pots canviar la mida amb <code>background-size</code> i es repeteix si no omple l'element.</p>
+      <p>Hi ha tres tipus: <strong>lineal</strong>, <strong>radial</strong> i <strong>cònic</strong>.</p>
+      <h2 id="lineal">linear-gradient()</h2>
+      <p>Els colors canvien seguint una línia recta. Per defecte, de <strong>dalt a baix</strong>.</p>
+      <pre><code>linear-gradient(#1d4ed8, #9333ea)               /* de dalt a baix */
+linear-gradient(to right, #1d4ed8, #9333ea)     /* d'esquerra a dreta */
+linear-gradient(to bottom right, #1d4ed8, #9333ea)  /* cap a la cantonada */
+linear-gradient(45deg, #1d4ed8, #9333ea)        /* amb un angle */</code></pre>
+      <p>Amb angles, <code>0deg</code> va cap <strong>amunt</strong>, <code>90deg</code> cap a la <strong>dreta</strong>, <code>180deg</code> cap <strong>avall</strong> (el valor per defecte) i <code>270deg</code> cap a l'esquerra. És a dir, l'angle gira en el sentit de les agulles del rellotge, començant per dalt.</p>
+      <h2 id="parades">Parades de color</h2>
+      <p>Pots posar tants colors com vulguis. Cada color és una <strong>parada</strong>, i pots dir on comença amb un percentatge o una mida:</p>
+      <pre><code>linear-gradient(to right, crimson, gold, seagreen)            /* repartits per igual */
+linear-gradient(to right, crimson 0%, gold 20%, seagreen 100%)  /* el groc arriba aviat */</code></pre>
+      <p>Si dues parades estan a la <strong>mateixa posició</strong>, no hi ha transició: el canvi és sobtat. Així es fan ratlles i franges:</p>
+      <pre><code>/* meitat blava, meitat blanca, sense transició */
+linear-gradient(to right, #1d4ed8 50%, white 50%)
+
+/* una bandera de tres franges */
+linear-gradient(to right, seagreen 33.3%, white 33.3% 66.6%, crimson 66.6%)</code></pre>
+      <p>L'última línia fa servir una parada amb <strong>dues posicions</strong> (<code>white 33.3% 66.6%</code>): el blanc ocupa tota aquesta franja.</p>
+      <h2 id="radial">radial-gradient()</h2>
+      <p>Els colors surten d'un punt cap enfora. Per defecte, la forma és una <strong>el·lipse</strong> que s'adapta a l'element i el centre és al <strong>centre</strong> de l'element:</p>
+      <pre><code>radial-gradient(white, #1d4ed8)                  /* el·lipse, des del centre */
+radial-gradient(circle, white, #1d4ed8)          /* cercle */
+radial-gradient(circle at top left, white, #1d4ed8)  /* el centre a dalt a l'esquerra */
+radial-gradient(circle 40px, gold, transparent)  /* cercle de 40px de radi */</code></pre>
+      <h2 id="conic">conic-gradient()</h2>
+      <p>Els colors giren al voltant d'un punt, com les agulles d'un rellotge, començant per <strong>dalt</strong>. Va molt bé per a gràfics de pastís i rodes de color:</p>
+      <pre><code>/* gràfic de pastís: 60 % blau, 25 % taronja, 15 % gris */
+conic-gradient(#1d4ed8 0% 60%, #ea580c 60% 85%, #9ca3af 85% 100%)
+
+/* començant a 90 graus i amb el centre desplaçat */
+conic-gradient(from 90deg at 30% 50%, crimson, gold, crimson)</code></pre>
+      <p>Per fer un cercle, afegeix <code>border-radius: 50%</code> a l'element (ho veuràs a «Cantonades arrodonides»).</p>
+      <h2 id="repetits">Degradats que es repeteixen</h2>
+      <p><code>repeating-linear-gradient()</code>, <code>repeating-radial-gradient()</code> i <code>repeating-conic-gradient()</code> repeteixen el patró de parades fins a omplir l'element. Són ideals per a ratlles:</p>
+      <pre><code>/* ratlles diagonals de 10px */
+repeating-linear-gradient(45deg, #fde68a 0 10px, #f59e0b 10px 20px)</code></pre>
+      <h2 id="sobre-imatge">Un degradat damunt d'una imatge</h2>
+      <p>Un truc molt habitual: posar un degradat <strong>semitransparent</strong> sobre una foto perquè el text blanc es llegeixi. Com que són fons múltiples, el degradat va <strong>primer</strong> (a sobre):</p>
+      <pre><code>.portada {
+  color: white;
+  background-color: #1e3a8a;
+  background-image:
+    linear-gradient(rgb(0 0 0 / 0%), rgb(0 0 0 / 70%)),
+    url("img/foto.jpg");
+  background-size: cover;
+}</code></pre>
+      <div class="caixa caixa-nota"><p class="caixa-titol">I la paraula transparent?</p><p><code>transparent</code> en un degradat funciona bé als navegadors actuals: interpolen els colors tenint en compte l'alfa, i per això un degradat de <code>crimson</code> a <code>transparent</code> no passa per un gris brut. Tot i així, quan vols que un color s'esvaeixi, és molt clar escriure el mateix color amb alfa 0: <code>rgb(220 20 60 / 0%)</code>.</p></div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia la direcció del primer (<code>to right</code>, <code>45deg</code>...), afegeix colors al segon i canvia els percentatges del pastís.</p>
+      <div class="editor" data-titol="Prova-ho: els tres tipus de degradat">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .mostra {
+    height: 90px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    color: white;
+    padding: 8px;
+  }
+  .lineal {
+    background-image: linear-gradient(to right, #1d4ed8, #9333ea);
+  }
+  .radial {
+    background-image: radial-gradient(circle at top left, gold, crimson);
+  }
+  .franges {
+    background-image: linear-gradient(to right, seagreen 33.3%, white 33.3% 66.6%, crimson 66.6%);
+  }
+  .ratlles {
+    background-image: repeating-linear-gradient(45deg, #fde68a 0 10px, #f59e0b 10px 20px);
+  }
+  .pastis {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background-image: conic-gradient(#1d4ed8 0% 60%, #ea580c 60% 85%, #9ca3af 85% 100%);
+  }
+&lt;/style&gt;
+
+&lt;div class="mostra lineal"&gt;linear-gradient&lt;/div&gt;
+&lt;div class="mostra radial"&gt;radial-gradient&lt;/div&gt;
+&lt;div class="mostra franges"&gt;&lt;/div&gt;
+&lt;div class="mostra ratlles"&gt;&lt;/div&gt;
+&lt;div class="mostra pastis"&gt;&lt;/div&gt;</textarea>
+      </div>
+      <p>Treu la línia del <code>linear-gradient</code> (deixant només la imatge) i compara com es llegeix el text.</p>
+      <div class="editor" data-titol="Prova-ho: degradat damunt d'una imatge">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .portada {
+    height: 220px;
+    display: flex;
+    align-items: flex-end;
+    padding: 16px;
+    color: white;
+    background-color: #1e3a8a;
+    background-image:
+      linear-gradient(rgb(0 0 0 / 0%), rgb(0 0 0 / 75%)),
+      url("exemple/paisatge.svg");
+    background-size: cover;
+    background-position: center;
+  }
+&lt;/style&gt;
+
+&lt;div class="portada"&gt;
+  &lt;h1&gt;Sortida a la muntanya&lt;/h1&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Posar el degradat a background-color</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.banner { background-color: linear-gradient(red, blue); }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.banner { background-image: linear-gradient(red, blue); }</code></pre>
+          <p>Un degradat és una imatge. A <code>background-color</code>, la declaració és invàlida.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Escriure «right» sense «to»</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>linear-gradient(right, red, blue)</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>linear-gradient(to right, red, blue)</code></pre>
+          <p>Les direccions amb paraules clau porten <code>to</code> davant.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Confondre l'angle 0deg</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>linear-gradient(0deg, red, blue)   /* esperava d'esquerra a dreta */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>linear-gradient(90deg, red, blue)  /* d'esquerra a dreta */</code></pre>
+          <p><code>0deg</code> va de baix a dalt. Cap a la dreta és <code>90deg</code>, o <code>to right</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Degradat damunt de la imatge en l'ordre equivocat</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>background-image: url("foto.jpg"), linear-gradient(...);</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>background-image: linear-gradient(...), url("foto.jpg");</code></pre>
+          <p>La primera capa queda a sobre. Si la foto va primer, tapa el degradat.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Un degradat és una imatge: va a <code>background-image</code> o a <code>background</code>.</li>
+          <li><code>linear-gradient(direcció o angle, colors)</code>: per defecte cap avall; <code>0deg</code> amunt, <code>90deg</code> a la dreta.</li>
+          <li>Dues parades a la mateixa posició fan un canvi sobtat: ratlles i franges.</li>
+          <li><code>radial-gradient</code> surt d'un punt (el·lipse o <code>circle</code>, amb <code>at</code>); <code>conic-gradient</code> gira des de dalt (<code>from</code>, <code>at</code>).</li>
+          <li>Les versions <code>repeating-</code> repeteixen el patró. Un degradat semitransparent sobre una foto ajuda a llegir el text.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".banner", "propietat": "background-image", "valors": ["linear-gradient(to right, #1d4ed8, #9333ea)", "linear-gradient(90deg, #1d4ed8, #9333ea)"], "missatge": ".banner amb linear-gradient d’esquerra a dreta de #1d4ed8 a #9333ea"},
+          {"css": ".medalla", "propietat": "background-image", "conte": "radial-gradient(circle", "missatge": ".medalla amb un radial-gradient en forma de cercle (circle)"},
+          {"css": ".medalla", "propietat": "background-image", "valors": ["radial-gradient(circle, gold, darkgoldenrod)", "radial-gradient(circle at center, gold, darkgoldenrod)"], "missatge": ".medalla de gold a darkgoldenrod"},
+          {"css": ".resultats", "propietat": "background-image", "valors": ["conic-gradient(seagreen 0% 70%, crimson 70% 100%)", "conic-gradient(seagreen 0 70%, crimson 70% 100%)", "conic-gradient(seagreen 70%, crimson 70%)", "conic-gradient(seagreen 0% 70%, crimson 70%)"], "missatge": ".resultats amb conic-gradient: seagreen fins al 70 % i crimson a partir del 70 %"},
+          {"css": ".pista", "propietat": "background-image", "conte": "repeating-linear-gradient(", "missatge": ".pista amb repeating-linear-gradient"},
+          {"css": [".banner", ".medalla", ".resultats", ".pista"], "propietat": "background-color", "conte": "gradient", "cap": true, "missatge": "que cap degradat estigui a background-color"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">Les targetes de la jornada esportiva</h3>
+        <p><strong>Enunciat:</strong> dona estil a les quatre targetes amb degradats (fes servir <code>background-image</code> o <code>background</code>):
+<ol>
+  <li><code>.banner</code>: degradat lineal <strong>d'esquerra a dreta</strong> de <code>#1d4ed8</code> a <code>#9333ea</code>.</li>
+  <li><code>.medalla</code>: degradat <strong>radial en forma de cercle</strong>, de <code>gold</code> a <code>darkgoldenrod</code>.</li>
+  <li><code>.resultats</code>: gràfic de pastís amb <code>conic-gradient</code>: <code>seagreen</code> del 0 % al 70 % i <code>crimson</code> del 70 % al 100 %.</li>
+  <li><code>.pista</code>: ratlles fetes amb <code>repeating-linear-gradient</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .banner,
+  .pista {
+    height: 70px;
+    color: white;
+    padding: 8px;
+    margin-bottom: 10px;
+  }
+  .medalla,
+  .resultats {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+  }
+&lt;/style&gt;
+
+&lt;div class="banner"&gt;Jornada esportiva&lt;/div&gt;
+&lt;div class="medalla"&gt;&lt;/div&gt;
+&lt;div class="resultats"&gt;&lt;/div&gt;
+&lt;div class="pista"&gt;&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>D'esquerra a dreta: <code>linear-gradient(to right, #1d4ed8, #9333ea)</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Cercle: <code>radial-gradient(circle, gold, darkgoldenrod)</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Pastís amb parades dobles: <code>conic-gradient(seagreen 0% 70%, crimson 70% 100%)</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 4</summary>
+          <div><p>Ratlles: <code>repeating-linear-gradient(45deg, white 0 10px, crimson 10px 20px)</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .banner,
+  .pista {
+    height: 70px;
+    color: white;
+    padding: 8px;
+    margin-bottom: 10px;
+  }
+  .medalla,
+  .resultats {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+  }
+  .banner {
+    background-image: linear-gradient(to right, #1d4ed8, #9333ea);
+  }
+  .medalla {
+    background-image: radial-gradient(circle, gold, darkgoldenrod);
+  }
+  .resultats {
+    background-image: conic-gradient(seagreen 0% 70%, crimson 70% 100%);
+  }
+  .pista {
+    background-image: repeating-linear-gradient(45deg, #fca5a5 0 10px, crimson 10px 20px);
+  }
+&lt;/style&gt;
+
+&lt;div class="banner"&gt;Jornada esportiva&lt;/div&gt;
+&lt;div class="medalla"&gt;&lt;/div&gt;
+&lt;div class="resultats"&gt;&lt;/div&gt;
+&lt;div class="pista"&gt;&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Cada targeta fa servir un tipus de degradat diferent. Al pastís, el 70 % apareix dues vegades seguides (<code>seagreen ... 70%, crimson 70% ...</code>), i per això el canvi de color és sobtat, sense transició. A les ratlles passa el mateix cada 10px, i <code>repeating-</code> repeteix el patró fins al final.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quina propietat accepta un <code>linear-gradient()</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>background-color</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>background-image</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>color</code></label>
+          <p class="explicacio">Un degradat és una imatge.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Cap a on va <code>linear-gradient(red, blue)</code> si no hi poses direcció?</legend>
+          <label><input type="radio" name="q2" value="a"> D'esquerra a dreta</label>
+          <label><input type="radio" name="q2" value="b"> De dalt a baix</label>
+          <label><input type="radio" name="q2" value="c"> Del centre cap enfora</label>
+          <p class="explicacio">La direcció per defecte és <code>to bottom</code> (180deg).</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què fa <code>linear-gradient(to right, black 50%, white 50%)</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Un gris uniforme</label>
+          <label><input type="radio" name="q3" value="b"> Meitat negra i meitat blanca, amb un canvi sobtat</label>
+          <label><input type="radio" name="q3" value="c"> Un degradat suau de negre a blanc</label>
+          <p class="explicacio">Dues parades a la mateixa posició no tenen transició.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quin tipus de degradat va millor per a un gràfic de pastís?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>radial-gradient</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>conic-gradient</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>linear-gradient</code></label>
+          <p class="explicacio">El cònic gira al voltant del centre, com els sectors d'un pastís.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Vols un degradat fosc a sobre d'una foto. Quin ordre és correcte?</legend>
+          <label><input type="radio" name="q5" value="a"> <code>url("foto.jpg"), linear-gradient(...)</code></label>
+          <label><input type="radio" name="q5" value="b"> <code>linear-gradient(...), url("foto.jpg")</code></label>
+          <label><input type="radio" name="q5" value="c"> L'ordre no importa</label>
+          <p class="explicacio">La primera capa es dibuixa a sobre.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Images/Using_gradients">Fer servir degradats</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/linear-gradient">linear-gradient()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/conic-gradient">conic-gradient()</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Els elements flex · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Les propietats dels elements flex: flex-grow, flex-shrink i flex-basis per decidir quant creix o s&#x27;encongeix cadascun, la forma curta flex, align-self, order, el truc de margin: auto i per què de vegades cal min-width: 0.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-12-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Els elements flex</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="50"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Fer créixer i encongir elements amb <code>flex-grow</code>, <code>flex-shrink</code> i <code>flex-basis</code>.</li>
+          <li>Entendre els valors habituals de la forma curta <code>flex</code>.</li>
+          <li>Alinear un sol element amb <code>align-self</code> i separar-lo amb <code>margin: auto</code>.</li>
+          <li>Saber per què un element flex no s'encongeix i com arreglar-ho.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="basis">flex-basis: la mida de partida</h2>
+      <p><code>flex-basis</code> és la mida <strong>inicial</strong> de l'element a l'eix principal (l'amplada, en una fila), <strong>abans</strong> de repartir l'espai que sobra o que falta. Per defecte val <code>auto</code>: fa servir el <code>width</code> si n'hi ha, i si no, la mida del contingut.</p>
+      <h2 id="grow">flex-grow: créixer</h2>
+      <p>Si sobra espai a la línia, <code>flex-grow</code> diu <strong>quina part</strong> se n'emporta cada element. Per defecte val <code>0</code>: no creix.</p>
+      <pre><code>.lateral   { flex-grow: 0; }   /* no creix */
+.contingut { flex-grow: 1; }   /* s'emporta tot l'espai que sobra */</code></pre>
+      <p>Si dos elements tenen <code>flex-grow: 1</code> i un tercer <code>flex-grow: 2</code>, l'espai que <strong>sobra</strong> es reparteix en quatre parts: una, una i dues. No vol dir que el tercer sigui el doble d'ample, sinó que <strong>creix</strong> el doble.</p>
+      <h2 id="shrink">flex-shrink: encongir-se</h2>
+      <p>Si <strong>falta</strong> espai, <code>flex-shrink</code> diu quant s'encongeix cada element. Per defecte val <code>1</code>: tots s'encongeixen. Amb <code>0</code>, l'element <strong>no s'encongeix</strong> mai per sota del seu <code>flex-basis</code>: útil per a una barra lateral o una icona que ha de mantenir la mida.</p>
+      <h2 id="flex">La forma curta flex</h2>
+      <p><code>flex</code> agrupa les tres: <code>flex: grow shrink basis</code>. Els valors més habituals:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Valor</th><th>Equival a</th><th>Per a què</th></tr></thead>
+  <tbody>
+    <tr><td><code>flex: initial</code></td><td><code>0 1 auto</code></td><td>El comportament per defecte: no creix, s'encongeix.</td></tr>
+    <tr><td><code>flex: 1</code></td><td><code>1 1 0%</code></td><td>Ocupar l'espai a parts iguals, sense tenir en compte el contingut.</td></tr>
+    <tr><td><code>flex: auto</code></td><td><code>1 1 auto</code></td><td>Créixer i encongir-se a partir de la mida del contingut.</td></tr>
+    <tr><td><code>flex: none</code></td><td><code>0 0 auto</code></td><td>Mida fixa: ni creix ni s'encongeix.</td></tr>
+    <tr><td><code>flex: 0 0 200px</code></td><td></td><td>Exactament 200px, sempre.</td></tr>
+  </tbody>
+</table>
+</div>
+      <div class="caixa caixa-nota">
+Diferència entre <code>flex: 1</code> i <code>flex: auto</code>: amb <code>flex: 1</code>, la mida de partida és 0 i tots acaben igual d'amples (si el contingut ho permet). Amb <code>flex: auto</code>, parteixen de la mida del contingut, i els que tenen més text acaben més amples.
+</div>
+      <h2 id="align-self">align-self</h2>
+      <p>Fa el mateix que <code>align-items</code>, però per a <strong>un sol element</strong>: <code>align-self: flex-start</code> el posa a dalt encara que els altres s'estirin.</p>
+      <h2 id="margin-auto">margin: auto</h2>
+      <p>En un contenidor flex, un marge <code>auto</code> <strong>s'emporta tot l'espai que sobra</strong> en aquella direcció. És la manera més senzilla d'enviar un element a l'altra punta:</p>
+      <pre><code>.sortir {
+  margin-left: auto;   /* aquest i els que vénen després, a la dreta */
+}</code></pre>
+      <h2 id="order">order</h2>
+      <p><code>order</code> canvia la posició <strong>visual</strong> d'un element (per defecte, <code>0</code>; els números més petits van primer). Igual que <code>row-reverse</code>, no canvia l'ordre de l'HTML: el lector de pantalla i el tabulador segueixen l'ordre original. Fes-lo servir només per a coses decoratives o que no importa l'ordre en què es llegeixin.</p>
+      <h2 id="min-width">Quan un element no s'encongeix: min-width: 0</h2>
+      <p>Un element flex, per defecte, <strong>no s'encongeix per sota de la mida del seu contingut</strong> més llarg: el seu <code>min-width</code> val <code>auto</code>, que en un element flex vol dir «el mínim que necessita el contingut». Una URL llarga, una taula o un <code>&lt;pre&gt;</code> poden fer sobresortir la fila sencera.</p>
+      <pre><code>.contingut {
+  flex: 1;
+  min-width: 0;   /* ara sí que es pot encongir; el contingut que no hi cap es parteix o es desplaça */
+}</code></pre>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia els valors de <code>flex</code> de cada caixa i fes la finestra més estreta. Prova <code>flex: 1</code> a totes, o <code>flex: auto</code> a totes, i compara.</p>
+      <div class="editor" data-titol="Prova-ho: flex-grow, flex-basis i flex-shrink">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .fila {
+    display: flex;
+    gap: 8px;
+    padding: 8px;
+    border: 2px dashed #94a3b8;
+  }
+  .fila div {
+    padding: 12px;
+    border-radius: 6px;
+    background: #ccfbf1;
+  }
+  .a { flex: 0 0 120px; }
+  .b { flex: 1; }
+  .c { flex: 2; }
+&lt;/style&gt;
+
+&lt;div class="fila"&gt;
+  &lt;div class="a"&gt;0 0 120px&lt;/div&gt;
+  &lt;div class="b"&gt;flex: 1&lt;/div&gt;
+  &lt;div class="c"&gt;flex: 2, amb una mica més de text&lt;/div&gt;
+&lt;/div&gt;</textarea>
+      </div>
+      <p>El botó «Sortir» se'n va a la dreta per <code>margin-left: auto</code>. Canvia-ho per <code>margin-right: auto</code> al logotip. Canvia l'<code>align-self</code> de l'avís.</p>
+      <div class="editor" data-titol="Prova-ho: margin auto i align-self">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .barra {
+    display: flex;
+    gap: 12px;
+    height: 80px;
+    padding: 8px;
+    border: 2px dashed #94a3b8;
+  }
+  .barra &gt; * {
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: #ccfbf1;
+  }
+  .sortir {
+    margin-left: auto;
+  }
+  .avis {
+    align-self: flex-start;
+    background: #fef3c7;
+  }
+&lt;/style&gt;
+
+&lt;div class="barra"&gt;
+  &lt;span class="logo"&gt;Logo&lt;/span&gt;
+  &lt;span&gt;Tallers&lt;/span&gt;
+  &lt;span class="avis"&gt;Nou!&lt;/span&gt;
+  &lt;span class="sortir"&gt;Sortir&lt;/span&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>width en lloc de flex-basis, i sorpresa</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.lateral { width: 200px; }   /* i s'encongeix quan falta espai */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.lateral { flex: 0 0 200px; }</code></pre>
+          <p>Amb <code>flex-shrink: 1</code> (el valor per defecte), també s'encongeix per sota del <code>width</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar que flex-grow: 2 faci el doble d'ample</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.a { flex-grow: 1; }
+.b { flex-grow: 2; }   /* i esperar que b sigui el doble que a */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.a { flex: 1; }
+.b { flex: 2; }   /* basis 0: ara sí, b és el doble (si el contingut hi cap) */</code></pre>
+          <p><code>flex-grow</code> reparteix l'espai que sobra, no la mida total.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>La fila sobresurt per una URL llarga</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.contingut { flex: 1; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.contingut { flex: 1; min-width: 0; overflow-wrap: anywhere; }</code></pre>
+          <p>El <code>min-width: auto</code> dels elements flex no deixa encongir per sota del contingut.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>order per canviar l'ordre de lectura</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.important { order: -1; }   /* el lector de pantalla no ho sap */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;!-- Posa l'element important primer a l'HTML --&gt;</code></pre>
+          <p><code>order</code> només canvia la posició visual.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>flex-basis</code>: la mida de partida. <code>flex-grow</code>: quanta part de l'espai que sobra. <code>flex-shrink</code>: quant s'encongeix quan en falta.</li>
+          <li>Forma curta <code>flex: grow shrink basis</code>. <code>flex: 1</code> = <code>1 1 0%</code>; <code>flex: auto</code> = <code>1 1 auto</code>; <code>flex: none</code> = <code>0 0 auto</code>.</li>
+          <li><code>flex: 0 0 200px</code> per a una mida fixa.</li>
+          <li><code>align-self</code> alinea un sol element; <code>margin-left: auto</code> l'envia a la dreta.</li>
+          <li><code>order</code> només canvia la posició visual, no l'ordre de lectura.</li>
+          <li>Si un element no s'encongeix pel contingut, <code>min-width: 0</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".sortir", "propietat": ["margin-left", "margin-inline-start"], "valor": "auto", "missatge": ".sortir amb margin-left: auto"},
+          {"css": ".lateral", "propietat": "flex-grow", "valor": "0", "missatge": ".lateral amb flex-grow 0 (flex: 0 0 160px)"},
+          {"css": ".lateral", "propietat": "flex-shrink", "valor": "0", "missatge": ".lateral amb flex-shrink 0 (flex: 0 0 160px)"},
+          {"css": ".lateral", "propietat": "flex-basis", "valor": "160px", "missatge": ".lateral amb flex-basis 160px (flex: 0 0 160px)"},
+          {"css": ".contingut", "propietat": "flex-grow", "valor": "1", "missatge": ".contingut amb flex: 1"},
+          {"css": ".contingut", "propietat": "flex-basis", "valors": ["0%", "0px"], "missatge": ".contingut amb flex: 1 (mida de partida 0)"},
+          {"css": ".contingut", "propietat": "min-width", "valor": "0", "missatge": ".contingut amb min-width: 0"},
+          {"css": ".etiqueta", "propietat": "align-self", "valor": "flex-start", "missatge": ".etiqueta amb align-self: flex-start"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">L'àrea privada de la inscripció</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>.sortir</code>: <code>margin-left: auto</code> (el botó, a la dreta de la barra).</li>
+  <li><code>.lateral</code>: <code>flex: 0 0 160px</code> (sempre 160px: ni creix ni s'encongeix).</li>
+  <li><code>.contingut</code>: <code>flex: 1</code> i <code>min-width: 0</code> (ocupa la resta, i es pot encongir).</li>
+  <li><code>.etiqueta</code>: <code>align-self: flex-start</code> (no s'estira a tota l'amplada de la columna).</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .barra {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    background: #134e4a;
+    color: white;
+  }
+  .barra p {
+    margin: 0;
+  }
+  .sortir {
+    padding: 6px 12px;
+    border: 1px solid white;
+    border-radius: 6px;
+    background: none;
+    color: white;
+    font: inherit;
+  }
+  .cos {
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+  }
+  .lateral {
+    padding: 12px;
+    border-radius: 6px;
+    background: #f0fdfa;
+  }
+  .contingut {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .etiqueta {
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: #fef3c7;
+  }
+&lt;/style&gt;
+
+&lt;div class="barra"&gt;
+  &lt;p&gt;Hola, Marta Vidal&lt;/p&gt;
+  &lt;button class="sortir" type="button"&gt;Sortir&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class="cos"&gt;
+  &lt;nav class="lateral" aria-label="Àrea privada"&gt;Les meves inscripcions&lt;br&gt;Les meves dades&lt;/nav&gt;
+  &lt;main class="contingut"&gt;
+    &lt;span class="etiqueta"&gt;Confirmada&lt;/span&gt;
+    &lt;p&gt;Taller de desenvolupament web, a l'aula 2. Material: https://exemple.cat/jornada/tallers/desenvolupament-web/material-del-taller&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>.sortir</code> és l'últim fill de la barra: amb el marge automàtic a l'esquerra, s'emporta tot l'espai que sobra.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Sense <code>min-width: 0</code>, l'adreça llarga no deixa encongir el contingut: fes la finestra estreta i ho veuràs.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>La <code>.etiqueta</code> és un element flex de <code>.contingut</code>, que és alhora element flex de <code>.cos</code> i contenidor flex.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .barra {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    background: #134e4a;
+    color: white;
+  }
+  .barra p {
+    margin: 0;
+  }
+  .sortir {
+    margin-left: auto;
+    padding: 6px 12px;
+    border: 1px solid white;
+    border-radius: 6px;
+    background: none;
+    color: white;
+    font: inherit;
+  }
+  .cos {
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+  }
+  .lateral {
+    flex: 0 0 160px;
+    padding: 12px;
+    border-radius: 6px;
+    background: #f0fdfa;
+  }
+  .contingut {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 8px;
+  }
+  .contingut p {
+    overflow-wrap: anywhere;
+  }
+  .etiqueta {
+    align-self: flex-start;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: #fef3c7;
+  }
+&lt;/style&gt;
+
+&lt;div class="barra"&gt;
+  &lt;p&gt;Hola, Marta Vidal&lt;/p&gt;
+  &lt;button class="sortir" type="button"&gt;Sortir&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class="cos"&gt;
+  &lt;nav class="lateral" aria-label="Àrea privada"&gt;Les meves inscripcions&lt;br&gt;Les meves dades&lt;/nav&gt;
+  &lt;main class="contingut"&gt;
+    &lt;span class="etiqueta"&gt;Confirmada&lt;/span&gt;
+    &lt;p&gt;Taller de desenvolupament web, a l'aula 2. Material: https://exemple.cat/jornada/tallers/desenvolupament-web/material-del-taller&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> El marge automàtic empeny «Sortir» fins a la dreta. La barra lateral fa sempre 160px i el contingut ocupa la resta. Amb <code>min-width: 0</code> el contingut es pot fer més estret que l'adreça llarga, i <code>overflow-wrap: anywhere</code> (opcional) la parteix perquè no sobresurti. El contingut és una columna: sense <code>align-self</code>, l'etiqueta s'estiraria a tota l'amplada; amb <code>flex-start</code>, fa només la mida del text.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. A què equival <code>flex: 1</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>1 1 auto</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>1 1 0%</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>1 0 0</code></label>
+          <p class="explicacio">Amb un sol número sense unitat, la mida de partida és 0%.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Una barra lateral amb <code>width: 200px</code> es fa més estreta quan la finestra és petita. Per què?</legend>
+          <label><input type="radio" name="q2" value="a"> Perquè <code>flex-shrink</code> val 1 per defecte</label>
+          <label><input type="radio" name="q2" value="b"> Perquè falta <code>display: block</code></label>
+          <label><input type="radio" name="q2" value="c"> Perquè <code>width</code> no funciona en flex</label>
+          <p class="explicacio"><code>flex: 0 0 200px</code> (o <code>flex-shrink: 0</code>) ho evita.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Com envies l'últim element d'una barra flex a la dreta, deixant els altres a l'esquerra?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>float: right</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>margin-left: auto</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>justify-content: flex-end</code> al contenidor</label>
+          <p class="explicacio"><code>justify-content: flex-end</code> hi enviaria tots els elements.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Què canvia <code>order: -1</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> L'ordre visual, però no el de lectura ni el del tabulador</label>
+          <label><input type="radio" name="q4" value="b"> L'ordre a l'HTML</label>
+          <label><input type="radio" name="q4" value="c"> Tots dos</label>
+          <p class="explicacio">Per a l'ordre de lectura, canvia l'HTML.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. Un <code>&lt;pre&gt;</code> amb una línia llarga fa sobresortir un element amb <code>flex: 1</code>. Què hi falta?</legend>
+          <label><input type="radio" name="q5" value="a"> <code>min-width: 0</code></label>
+          <label><input type="radio" name="q5" value="b"> <code>flex-grow: 0</code></label>
+          <label><input type="radio" name="q5" value="c"> <code>align-self: stretch</code></label>
+          <p class="explicacio">El <code>min-width: auto</code> dels elements flex no els deixa encongir per sota del contingut.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex">flex</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Controlling_flex_item_ratios">Controlar les proporcions dels elements flex (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/order">order</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/align-self">align-self</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

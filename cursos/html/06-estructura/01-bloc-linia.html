@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elements de bloc i en línia · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="La diferència entre elements de bloc i elements en línia, l&#x27;element span, i com ho canvia la propietat CSS display.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-06-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Elements de bloc i en línia</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="20"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què diferencia un element de bloc d'un element en línia.</li>
+          <li>Quins elements són de cada tipus.</li>
+          <li>Per a què serveix l'element <code>&lt;span&gt;</code>.</li>
+          <li>Com canviar el comportament d'un element amb la propietat CSS <code>display</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <p>Si has anat fent els exemples, ja t'hauràs adonat que alguns elements sempre comencen en una línia nova (<code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code>, <code>&lt;ul&gt;</code>) i d'altres queden enmig del text (<code>&lt;strong&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;code&gt;</code>). Són els dos comportaments bàsics de la majoria d'elements.</p>
+      <h2 id="bloc">Elements de bloc</h2>
+      <p>Un element de <strong>bloc</strong>:</p>
+      <ul>
+  <li>comença en una línia nova,</li>
+  <li>ocupa tota l'amplada disponible (encara que el seu contingut sigui curt),</li>
+  <li>i el que ve després també comença en una línia nova.</li>
+</ul>
+      <p>Exemples: <code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, <code>&lt;li&gt;</code>, <code>&lt;table&gt;</code>, <code>&lt;blockquote&gt;</code>, <code>&lt;pre&gt;</code>, <code>&lt;hr&gt;</code>, <code>&lt;form&gt;</code>, <code>&lt;div&gt;</code> i els elements semàntics com <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code> o <code>&lt;footer&gt;</code>.</p>
+      <h2 id="linia">Elements en línia</h2>
+      <p>Un element <strong>en línia</strong>:</p>
+      <ul>
+  <li>no comença una línia nova: es col·loca dins del text, on toca,</li>
+  <li>només ocupa l'amplada del seu contingut.</li>
+</ul>
+      <p>Exemples: <code>&lt;a&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;span&gt;</code>, <code>&lt;code&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;abbr&gt;</code>, <code>&lt;q&gt;</code>, <code>&lt;sub&gt;</code>, <code>&lt;sup&gt;</code>, <code>&lt;button&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;label&gt;</code>.</p>
+      <h2 id="niament">Què pot anar dins de què</h2>
+      <p>La regla general és que els elements en línia contenen text i altres elements en línia, però no blocs. Un <code>&lt;p&gt;</code>, per exemple, no pot contenir un <code>&lt;div&gt;</code> ni una llista: si ho intentes, el navegador tanca el paràgraf abans del bloc (ho vas veure a la lliçó de paràgrafs).</p>
+      <p>Hi ha una excepció important que ja coneixes: un enllaç <code>&lt;a&gt;</code> pot envoltar un bloc sencer, com una targeta amb títol i imatge, sempre que dins no hi hagi altres enllaços ni botons.</p>
+      <div class="caixa caixa-nota">
+  <p class="caixa-titol">Una mica més precís</p>
+  <p>L'especificació actual d'HTML ja no parla de «bloc» i «en línia», sinó de <em>categories de contingut</em>: per exemple, el «contingut de flux» (gairebé tot el que pot anar al <code>&lt;body&gt;</code>) i el «contingut de frase» (el text i els elements que el marquen, com <code>&lt;strong&gt;</code> o <code>&lt;a&gt;</code>). Les pàgines de referència de MDN indiquen, per a cada element, de quines categories és i què pot contenir. «Bloc» i «en línia» són, en realitat, maneres de mostrar-se, que es controlen amb CSS.</p>
+</div>
+      <h2 id="span">L'element span</h2>
+      <p><code>&lt;span&gt;</code> és un element en línia <strong>sense cap significat</strong>. Serveix per envoltar un tros de text per donar-hi estil o per trobar-lo amb JavaScript, quan cap altre element no encaixa:</p>
+      <pre><code>&lt;p&gt;El servidor està &lt;span class="estat-ok"&gt;en funcionament&lt;/span&gt;.&lt;/p&gt;</code></pre>
+      <p>Abans de fer servir <code>&lt;span&gt;</code>, pregunta't si hi ha un element amb significat: si el text és important, és <code>&lt;strong&gt;</code>; si és un terme en anglès, <code>&lt;i lang="en"&gt;</code>; si és codi, <code>&lt;code&gt;</code>. <code>&lt;span&gt;</code> és l'últim recurs, quan només vols aplicar un estil.</p>
+      <h2 id="display">La propietat display</h2>
+      <p>Com que bloc i en línia són maneres de mostrar-se, es poden canviar amb la propietat CSS <code>display</code>:</p>
+      <pre><code>li { display: inline; }     /* els elements de la llista, un darrere l'altre */
+a.boto { display: block; }  /* un enllaç que ocupa tota l'amplada */
+span.etiqueta { display: inline-block; }  /* en línia, però accepta amplada, alçada i marges com un bloc */</code></pre>
+      <p>Canviar <code>display</code> <strong>no canvia el significat</strong> de l'element: un <code>&lt;li&gt;</code> amb <code>display: inline</code> continua sent un element de llista. Altres valors de <code>display</code>, com <code>flex</code> i <code>grid</code>, els veuràs a la lliçó de maquetació i al curs de CSS.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Les vores mostren quant espai ocupa cada element. Fixa't que els <code>&lt;p&gt;</code> ocupen tota l'amplada i els <code>&lt;span&gt;</code>, només el que necessiten. Canvia <code>inline</code> per <code>block</code> a la regla dels <code>span</code>.</p>
+      <div class="editor" data-titol="Prova-ho: bloc i en línia">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  p, span, a { border: 2px dashed #1d4ed8; }
+  span { display: inline; background-color: #fff4cc; }
+&lt;/style&gt;
+
+&lt;p&gt;Un paràgraf curt.&lt;/p&gt;
+&lt;p&gt;Un altre paràgraf, amb &lt;span&gt;un span&lt;/span&gt; i &lt;a href="#"&gt;un enllaç&lt;/a&gt; a dins.&lt;/p&gt;
+&lt;span&gt;Primer span&lt;/span&gt;
+&lt;span&gt;Segon span&lt;/span&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Posar un bloc dins d'un paràgraf</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p&gt;Requisits:
+  &lt;ul&gt;
+    &lt;li&gt;Portàtil&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/p&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p&gt;Requisits:&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;Portàtil&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+          <p>El navegador tanca el <code>&lt;p&gt;</code> abans de la llista, i el <code>&lt;/p&gt;</code> final crea un paràgraf buit.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir span per a tot</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;span class="titol"&gt;Contacte&lt;/span&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;h2&gt;Contacte&lt;/h2&gt;</code></pre>
+          <p>Si l'element té un significat (un títol, un èmfasi, un enllaç), fes servir l'element que el té.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Canviar l'element per com es veu</h3>
+          <p>Si vols que un enllaç ocupi tota l'amplada, no el canviïs per un <code>&lt;div&gt;</code>: posa-li <code>display: block</code> amb CSS.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Bloc: línia nova i tota l'amplada (<code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;div&gt;</code>...).</li>
+          <li>En línia: dins del text i només l'amplada del contingut (<code>&lt;a&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;span&gt;</code>, <code>&lt;img&gt;</code>...).</li>
+          <li>Els elements en línia no contenen blocs (excepte <code>&lt;a&gt;</code>, amb condicions).</li>
+          <li><code>&lt;span&gt;</code> és un element en línia sense significat, per a estils.</li>
+          <li><code>display</code> canvia com es mostra un element, però no el seu significat.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "li span.ok", "noBuit": true, "missatge": "Un span amb la classe ok dins d’un element de la llista"},
+          {"selector": "li span.avis", "noBuit": true, "missatge": "Un span amb la classe avis"},
+          {"selector": "li span.error", "noBuit": true, "missatge": "Un span amb la classe error"},
+          {"patro": "inline-block", "missatge": "Els span amb display: inline-block"},
+          {"patro": "padding", "missatge": "Un padding a les etiquetes"},
+          {"selector": "ul > li, ol > li", "minim": 3, "missatge": "Una llista amb tres serveis"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">Etiquetes d'estat</h3>
+        <p><strong>Enunciat:</strong> fes una llista de tres serveis amb el seu estat. L'estat de cada servei ha de ser un <code>&lt;span&gt;</code> amb una classe segons l'estat (<code>ok</code>, <code>avis</code> o <code>error</code>), dins del text de l'element de la llista:</p>
+      <ol>
+  <li>Cada classe ha de tenir un color de fons diferent.</li>
+  <li>Els <code>span</code> han de tenir <code>display: inline-block</code> i un <code>padding</code>, perquè semblin etiquetes.</li>
+  <li>L'estat ha d'estar escrit amb paraules («Funciona», «Lent», «Caigut»...).</li>
+</ol>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Pots fer una regla comuna per a tots els <code>span</code> (display i padding) i una per a cada classe (el color).</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Exemple d'element: <code>&lt;li&gt;Servidor web: &lt;span class="ok"&gt;Funciona&lt;/span&gt;&lt;/li&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  li span { display: inline-block; padding: 2px 8px; border-radius: 4px; }
+  .ok { background-color: #dcf5e3; }
+  .avis { background-color: #fff4cc; }
+  .error { background-color: #fde2e2; }
+&lt;/style&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;Servidor web: &lt;span class="ok"&gt;Funciona&lt;/span&gt;&lt;/li&gt;
+  &lt;li&gt;Correu: &lt;span class="avis"&gt;Lent&lt;/span&gt;&lt;/li&gt;
+  &lt;li&gt;Base de dades: &lt;span class="error"&gt;Caigut&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> l'estat és un tros de text dins de la línia, així que va en un element en línia; com que no té un significat especial, és un <code>&lt;span&gt;</code>. <code>inline-block</code> el deixa dins del text però li permet tenir <code>padding</code> com un bloc, i les classes donen a cada estat el seu color. El text de cada estat fa que no depengui només del color.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>1. Quin d'aquests elements és de bloc per defecte?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>&lt;span&gt;</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>&lt;a&gt;</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>&lt;p&gt;</code></label>
+          <p class="explicacio"><code>&lt;span&gt;</code> i <code>&lt;a&gt;</code> són en línia.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què fa un element en línia?</legend>
+          <label><input type="radio" name="q2" value="a"> Comença sempre en una línia nova</label>
+          <label><input type="radio" name="q2" value="b"> Es col·loca dins del text i només ocupa l'amplada del contingut</label>
+          <label><input type="radio" name="q2" value="c"> Ocupa tota l'amplada de la pàgina</label>
+          <p class="explicacio">Les altres dues opcions descriuen els elements de bloc.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quan és adequat fer servir <code>&lt;span&gt;</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Per marcar un text important</label>
+          <label><input type="radio" name="q3" value="b"> Per donar estil a un tros de text que no té cap significat especial</label>
+          <label><input type="radio" name="q3" value="c"> Per fer un títol petit</label>
+          <p class="explicacio">Si el text és important, és <code>&lt;strong&gt;</code>; si és un títol, <code>&lt;h2&gt;</code>...<code>&lt;h6&gt;</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Un <code>&lt;li&gt;</code> amb <code>display: inline</code> continua sent un element de llista?</legend>
+          <label><input type="radio" name="q4" value="a"> Sí: <code>display</code> canvia com es mostra, no el significat</label>
+          <label><input type="radio" name="q4" value="b"> No: passa a ser un <code>&lt;span&gt;</code></label>
+          <label><input type="radio" name="q4" value="c"> Només si la llista és <code>&lt;ol&gt;</code></label>
+          <p class="explicacio">El significat el dona l'element HTML.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/Block-level_content">Elements de bloc</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/Inline-level_content">Elements en línia</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Content_categories">Categories de contingut</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span">L'element span</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

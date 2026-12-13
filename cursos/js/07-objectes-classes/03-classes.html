@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classes · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Les classes són la manera moderna de crear objectes del mateix tipus. constructor, mètodes, getters i setters, camps públics i privats (#), membres estàtics, herència amb extends i super, i instanceof.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-07-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Classes</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="70"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Declarar una classe amb <code>constructor</code> i mètodes, i crear-ne instàncies amb <code>new</code>.</li>
+          <li>Fer servir camps públics i privats (<code>#</code>) i getters i setters.</li>
+          <li>Distingir els membres d'instància dels estàtics (<code>static</code>).</li>
+          <li>Crear una classe filla amb <code>extends</code> i cridar la mare amb <code>super</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">Què és una classe</h2>
+      <p>Una <strong>classe</strong> és un motlle per crear objectes del mateix tipus. Cada objecte creat a partir d'una classe és una <strong>instància</strong>. Les classes van arribar amb ES6 (2015) i fan el mateix que les funcions constructores i els prototips de la lliçó anterior, però amb una sintaxi més clara:</p>
+      <pre><code>class Alumne {
+  constructor(nom, curs) {
+    this.nom = nom;
+    this.curs = curs;
+  }
+
+  saluda() {
+    return "Hola, soc " + this.nom;
+  }
+}
+
+const marta = new Alumne("Marta", "DAW");
+marta.saluda();   // "Hola, soc Marta"</code></pre>
+      <ul>
+        <li>El nom de la classe comença amb <strong>majúscula</strong> (UpperCamelCase).</li>
+        <li>El <strong><code>constructor</code></strong> s'executa automàticament amb <code>new</code> i prepara l'objecte. Si no el necessites, el pots ometre.</li>
+        <li>Els <strong>mètodes</strong> s'escriuen sense <code>function</code> i <strong>sense comes</strong> entre ells. Van al prototip, així que les instàncies els comparteixen.</li>
+        <li>Una classe s'ha de cridar amb <code>new</code>: <code>Alumne("Marta")</code> dona <code>TypeError: Class constructor Alumne cannot be invoked without 'new'</code>.</li>
+        <li>Les classes <strong>no tenen hoisting</strong> útil: s'han de declarar abans de fer-les servir.</li>
+        <li>El codi de dins d'una classe sempre s'executa en <strong>mode estricte</strong>.</li>
+      </ul>
+      <p>Per dins, una classe continua sent una funció (<code>typeof Alumne</code> és <code>"function"</code>) que fa servir prototips.</p>
+      <h2 id="camps">Camps</h2>
+      <p>Les propietats es poden declarar directament al cos de la classe, amb un valor inicial. Es diuen <strong>camps</strong> (<em>fields</em>):</p>
+      <pre><code>class Comptador {
+  valor = 0;          // camp públic
+  pas = 1;
+
+  incrementa() {
+    this.valor += this.pas;
+  }
+}</code></pre>
+      <p>Cada instància té la seva pròpia còpia dels camps.</p>
+      <h2 id="privats">Camps i mètodes privats</h2>
+      <p>Un nom que comença amb <strong><code>#</code></strong> és <strong>privat</strong>: només es pot fer servir des de dins de la classe. És una protecció real del llenguatge, no només un costum com el guió baix:</p>
+      <pre><code>class Compte {
+  #saldo = 0;
+
+  constructor(titular) {
+    this.titular = titular;
+  }
+
+  ingressa(quantitat) {
+    if (quantitat &gt; 0) {
+      this.#saldo += quantitat;
+    }
+  }
+
+  get saldo() {
+    return this.#saldo;
+  }
+
+  #registra(text) {          // mètode privat
+    console.log(text);
+  }
+}
+
+const c = new Compte("Marta");
+c.ingressa(50);
+c.saldo;          // 50 (a través del getter)
+c.saldo = 1000;   // no hi ha setter: no canvia
+c.#saldo;         // SyntaxError: no es pot accedir des de fora</code></pre>
+      <p>Els camps privats s'han de declarar al cos de la classe abans de fer-los servir, i no surten a <code>Object.keys</code> ni a <code>JSON.stringify</code>.</p>
+      <p>La combinació habitual és un <strong>camp privat</strong> per a la dada i <strong>getters, setters i mètodes públics</strong> per decidir què es pot fer amb ella. Això s'anomena <strong>encapsulació</strong>.</p>
+      <h2 id="getset">Getters i setters</h2>
+      <p>Funcionen com als objectes literals:</p>
+      <pre><code>class Rectangle {
+  constructor(amplada, alcada) {
+    this.amplada = amplada;
+    this.alcada = alcada;
+  }
+
+  get area() {
+    return this.amplada * this.alcada;
+  }
+}
+
+new Rectangle(3, 4).area;   // 12</code></pre>
+      <h2 id="static">Membres estàtics</h2>
+      <p>Un mètode o camp <strong><code>static</code></strong> pertany a la <strong>classe</strong>, no a les instàncies. Es crida amb el nom de la classe. Serveix per a funcions auxiliars o dades comunes a tots:</p>
+      <pre><code>class Alumne {
+  static total = 0;
+
+  constructor(nom) {
+    this.nom = nom;
+    Alumne.total++;
+  }
+
+  static desDeText(text) {          // "Marta,DAW" → Alumne
+    const [nom] = text.split(",");
+    return new Alumne(nom);
+  }
+}
+
+Alumne.desDeText("Marta,DAW");
+Alumne.total;   // 1</code></pre>
+      <p>Ja n'has fet servir molts: <code>Math.round</code>, <code>Array.from</code>, <code>Object.keys</code>, <code>Number.isNaN</code>... són mètodes estàtics.</p>
+      <h2 id="herencia">Herència: extends i super</h2>
+      <p>Una classe pot <strong>heretar</strong> d'una altra amb <code>extends</code>: la classe filla té tot el que té la mare, i hi pot afegir coses o <strong>sobreescriure</strong> (substituir) mètodes. Amb <strong><code>super</code></strong> es crida el constructor o els mètodes de la mare:</p>
+      <pre><code>class Persona {
+  constructor(nom) {
+    this.nom = nom;
+  }
+
+  presenta() {
+    return "Soc " + this.nom;
+  }
+}
+
+class Professor extends Persona {
+  constructor(nom, materia) {
+    super(nom);              // crida el constructor de Persona
+    this.materia = materia;
+  }
+
+  presenta() {
+    return super.presenta() + " i faig " + this.materia;
+  }
+}
+
+const p = new Professor("Jordi", "Programació");
+p.presenta();          // "Soc Jordi i faig Programació"
+p instanceof Professor; // true
+p instanceof Persona;   // true</code></pre>
+      <ul>
+        <li>Al constructor de la filla, cal cridar <strong><code>super(...)</code> abans de fer servir <code>this</code></strong>. Si no, dona un <code>ReferenceError</code>.</li>
+        <li>Si la filla no té constructor, se'n crea un automàticament que passa tots els arguments a la mare.</li>
+        <li>Els camps privats de la mare <strong>no</strong> són accessibles des de la filla: ha de fer servir els mètodes públics.</li>
+        <li>També es pot heretar de classes predefinides: <code>class ErrorValidacio extends Error { ... }</code> (ho veuràs al mòdul d'errors).</li>
+      </ul>
+      <p>Fes servir l'herència quan es pugui dir "una filla <strong>és un</strong> tipus de mare" (un professor és una persona). Si no, sovint és millor que un objecte en contingui un altre.</p>
+      <h2 id="tostring">toString i instanceof</h2>
+      <p>Si una classe defineix <code>toString()</code>, es fa servir quan l'objecte es converteix en text (per exemple, amb <code>String(obj)</code> o dins d'una plantilla de text):</p>
+      <pre><code>class Alumne {
+  constructor(nom) { this.nom = nom; }
+  toString() { return "Alumne: " + this.nom; }
+}
+
+`${new Alumne("Pau")}`;   // "Alumne: Pau"</code></pre>
+      <p><code>obj instanceof Classe</code> diu si l'objecte és una instància de la classe o d'una de les seves filles.</p>
+      <h2 id="static-bloc">Blocs estàtics</h2>
+      <p>Per a una preparació més complexa de la classe hi ha els blocs <code>static { ... }</code>, que s'executen una sola vegada quan es crea la classe. Són poc habituals; és bo saber que existeixen.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Afegeix un mètode <code>presenta</code> que torni el nom i el curs.</p>
+      <div class="editor" data-titol="Prova-ho: una classe" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  class Alumne {
+    constructor(nom, curs) {
+      this.nom = nom;
+      this.curs = curs;
+    }
+
+    saluda() {
+      return "Hola, soc " + this.nom;
+    }
+  }
+
+  const marta = new Alumne("Marta", "DAW");
+  const pau = new Alumne("Pau", "ASIX");
+
+  console.log(marta.saluda(), "|", pau.saluda());
+  console.log(marta);
+  console.log(typeof Alumne, marta instanceof Alumne);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Treu les barres de l'última línia per veure l'error.</p>
+      <div class="editor" data-titol="Prova-ho: camps privats" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  class Compte {
+    #saldo = 0;
+
+    constructor(titular) {
+      this.titular = titular;
+    }
+
+    ingressa(quantitat) {
+      if (quantitat &gt; 0) {
+        this.#saldo += quantitat;
+      }
+    }
+
+    get saldo() {
+      return this.#saldo;
+    }
+  }
+
+  const c = new Compte("Marta");
+  c.ingressa(50);
+  c.ingressa(-20);
+  c.saldo = 1000;
+  console.log(c.titular, c.saldo);
+  console.log(Object.keys(c));
+  // console.log(c.#saldo);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Crea una classe <code>Alumne</code> que també hereti de <code>Persona</code>.</p>
+      <div class="editor" data-titol="Prova-ho: herència" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  class Persona {
+    constructor(nom) {
+      this.nom = nom;
+    }
+
+    presenta() {
+      return "Soc " + this.nom;
+    }
+  }
+
+  class Professor extends Persona {
+    constructor(nom, materia) {
+      super(nom);
+      this.materia = materia;
+    }
+
+    presenta() {
+      return super.presenta() + " i faig " + this.materia;
+    }
+  }
+
+  const p = new Professor("Jordi", "Programació");
+  console.log(p.presenta());
+  console.log(p instanceof Professor, p instanceof Persona);
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Comes entre mètodes</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>class A {
+  primer() { },
+  segon() { }
+}   // SyntaxError</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>class A {
+  primer() { }
+  segon() { }
+}</code></pre>
+          <p>Dins d'una classe, els mètodes no se separen amb comes (als objectes literals, sí).</p>
+        </article>
+        <article class="error-tipic">
+          <h3>this abans de super</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>class B extends A {
+  constructor(x) {
+    this.x = x;   // ReferenceError
+    super();
+  }
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>class B extends A {
+  constructor(x) {
+    super();
+    this.x = x;
+  }
+}</code></pre>
+          <p>A la classe filla, primer <code>super()</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Cridar un estàtic des d'una instància</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const a = new Alumne("Pau");
+a.desDeText("Marta");   // TypeError</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>Alumne.desDeText("Marta");</code></pre>
+          <p>Els membres estàtics són de la classe.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir un camp privat no declarat</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>class A {
+  constructor() {
+    this.#x = 1;   // SyntaxError
+  }
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>class A {
+  #x;
+  constructor() {
+    this.#x = 1;
+  }
+}</code></pre>
+          <p>Els camps privats s'han de declarar al cos de la classe.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>class Nom { constructor(...) { ... } metode() { ... } }</code> i <code>new Nom(...)</code> crea una instància.</li>
+          <li>Els camps es declaren al cos; els que comencen amb <code>#</code> són privats de veritat.</li>
+          <li><code>get</code> i <code>set</code> controlen l'accés a les dades (encapsulació).</li>
+          <li><code>static</code> pertany a la classe, no a les instàncies.</li>
+          <li><code>class Filla extends Mare</code> hereta; <code>super(...)</code> crida el constructor de la mare (abans de <code>this</code>) i <code>super.metode()</code> els seus mètodes.</li>
+          <li><code>instanceof</code> comprova si un objecte és d'una classe o d'una filla.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "(function(){ const c = new Compte(&#39;Marta&#39;); return c.titular === &#39;Marta&#39; &amp;&amp; c.saldo === 0; })()", "missatge": "Un compte nou té el titular i saldo 0"},
+          {"js": "(function(){ const c = new Compte(&#39;Marta&#39;); return c.ingressa(100) === true &amp;&amp; c.saldo === 100 &amp;&amp; c.ingressa(-5) === false &amp;&amp; c.ingressa(0) === false &amp;&amp; c.saldo === 100; })()", "missatge": "ingressa suma les quantitats positives i rebutja les altres"},
+          {"js": "(function(){ const c = new Compte(&#39;Marta&#39;); c.ingressa(100); return c.retira(30) === true &amp;&amp; c.saldo === 70 &amp;&amp; c.retira(80) === false &amp;&amp; c.retira(-1) === false &amp;&amp; c.saldo === 70 &amp;&amp; c.retira(70) === true &amp;&amp; c.saldo === 0; })()", "missatge": "retira resta si hi ha prou saldo, i si no, torna false"},
+          {"js": "(function(){ const c = new Compte(&#39;Marta&#39;); c.ingressa(10); c.saldo = 999; return c.saldo === 10 &amp;&amp; !Object.keys(c).some((k) => /saldo/i.test(k)) &amp;&amp; JSON.stringify(c).indexOf(&#39;10&#39;) === -1; })()", "missatge": "El saldo és privat: no es pot canviar des de fora ni surt a Object.keys"},
+          {"js": "/#saldo/.test(Compte.toString())", "missatge": "Fas servir un camp privat #saldo"},
+          {"js": "(function(){ const j = new CompteJove(&#39;Pau&#39;); return j instanceof CompteJove &amp;&amp; j instanceof Compte &amp;&amp; j.titular === &#39;Pau&#39;; })()", "missatge": "CompteJove hereta de Compte"},
+          {"js": "(function(){ const j = new CompteJove(&#39;Pau&#39;); j.ingressa(200); return j.retira(60) === false &amp;&amp; j.saldo === 200 &amp;&amp; j.retira(50) === true &amp;&amp; j.saldo === 150; })()", "missatge": "CompteJove no deixa retirar més de 50 € de cop"},
+          {"js": "(function(){ const j = new CompteJove(&#39;Pau&#39;); j.ingressa(20); return j.retira(30) === false &amp;&amp; j.saldo === 20; })()", "missatge": "CompteJove tampoc deixa retirar més del saldo"},
+          {"js": "/super\\.retira\\s*\\(/.test(CompteJove.toString())", "missatge": "CompteJove fa servir super.retira"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">Comptes bancaris</h3>
+        <p>Crea una classe <code>Compte</code>:</p>
+      <ul>
+        <li>El constructor rep el <code>titular</code> i el guarda en una propietat pública.</li>
+        <li>El saldo es guarda en un camp <strong>privat</strong> <code>#saldo</code>, que comença a 0, i es pot llegir amb un getter <code>saldo</code> (sense setter).</li>
+        <li><code>ingressa(quantitat)</code>: si la quantitat és més gran que 0, la suma i torna <code>true</code>; si no, torna <code>false</code>.</li>
+        <li><code>retira(quantitat)</code>: si és més gran que 0 i no supera el saldo, la resta i torna <code>true</code>; si no, torna <code>false</code>.</li>
+      </ul>
+      <p>Crea també una classe <code>CompteJove</code> que <strong>hereti</strong> de <code>Compte</code> i només permeti retirar <strong>50 € com a màxim</strong> cada vegada: sobreescriu <code>retira</code> perquè torni <code>false</code> si la quantitat passa de 50 i, si no, faci el mateix que la mare (amb <code>super</code>).</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  class Compte {
+
+  }
+
+  class CompteJove {
+
+  }
+
+  // const c = new Compte("Marta Vidal");
+  // c.ingressa(100);
+  // console.log(c.saldo);
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Dins de <code>Compte</code>: <code>#saldo = 0;</code>, un <code>constructor(titular) { this.titular = titular; }</code> i <code>get saldo() { return this.#saldo; }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>retira(quantitat) { if (quantitat &gt; 0 &amp;&amp; quantitat &lt;= this.#saldo) { this.#saldo -= quantitat; return true; } return false; }</code></p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>class CompteJove extends Compte { ... }</code>. No cal constructor: s'hereta el de la mare.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 4</summary>
+          <div><p>Dins de CompteJove: <code>retira(quantitat) { if (quantitat &gt; 50) return false; return super.retira(quantitat); }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  class Compte {
+    #saldo = 0;
+
+    constructor(titular) {
+      this.titular = titular;
+    }
+
+    get saldo() {
+      return this.#saldo;
+    }
+
+    ingressa(quantitat) {
+      if (quantitat &gt; 0) {
+        this.#saldo += quantitat;
+        return true;
+      }
+      return false;
+    }
+
+    retira(quantitat) {
+      if (quantitat &gt; 0 &amp;&amp; quantitat &lt;= this.#saldo) {
+        this.#saldo -= quantitat;
+        return true;
+      }
+      return false;
+    }
+  }
+
+  class CompteJove extends Compte {
+    retira(quantitat) {
+      if (quantitat &gt; 50) {
+        return false;
+      }
+      return super.retira(quantitat);
+    }
+  }
+
+  const c = new Compte("Marta Vidal");
+  c.ingressa(100);
+  console.log(c.saldo);
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> El camp <code>#saldo</code> només es pot modificar des dels mètodes de <code>Compte</code>, que validen cada operació; des de fora només es pot llegir amb el getter. <code>CompteJove</code> no pot tocar <code>#saldo</code> (és privat de la mare), però no li cal: afegeix la seva comprovació i delega la resta a <code>super.retira</code>, que ja sap validar el saldo. Com que no té constructor propi, fa servir el de <code>Compte</code>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què passa si crides una classe sense <code>new</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Funciona com una funció</label>
+          <label><input type="radio" name="q1" value="b"> TypeError</label>
+          <label><input type="radio" name="q1" value="c"> Torna undefined</label>
+          <label><input type="radio" name="q1" value="d"> Crea una instància igualment</label>
+          <p class="explicacio">Les classes s'han de cridar amb new.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Com es declara un camp privat?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>private saldo</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>_saldo</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>#saldo</code></label>
+          <label><input type="radio" name="q2" value="d"> <code>static saldo</code></label>
+          <p class="explicacio">El guió baix és només un costum.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Com es crida un mètode <code>static crea()</code> de la classe <code>Alumne</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>new Alumne().crea()</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>Alumne.crea()</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>Alumne.prototype.crea()</code></label>
+          <label><input type="radio" name="q3" value="d"> <code>this.crea()</code></label>
+          <p class="explicacio">Els estàtics són de la classe.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Dins del constructor d'una classe filla, què cal fer abans de fer servir <code>this</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Res</label>
+          <label><input type="radio" name="q4" value="b"> Cridar <code>super(...)</code></label>
+          <label><input type="radio" name="q4" value="c"> Cridar <code>new</code></label>
+          <label><input type="radio" name="q4" value="d"> Declarar els camps privats</label>
+          <p class="explicacio">Si no, ReferenceError.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. Si <code>class B extends A</code>, què val <code>new B() instanceof A</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> true</label>
+          <label><input type="radio" name="q5" value="b"> false</label>
+          <label><input type="radio" name="q5" value="c"> Error</label>
+          <label><input type="radio" name="q5" value="d"> undefined</label>
+          <p class="explicacio">Una instància de B també ho és d'A.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>6. Amb què se separen els mètodes d'una classe?</legend>
+          <label><input type="radio" name="q6" value="a"> Comes</label>
+          <label><input type="radio" name="q6" value="b"> Punts i comes obligatoris</label>
+          <label><input type="radio" name="q6" value="c"> Res (només salts de línia o espais)</label>
+          <label><input type="radio" name="q6" value="d"> Dos punts</label>
+          <p class="explicacio">A diferència dels objectes literals.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes">MDN: Classes</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_properties">MDN: Propietats privades</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/extends">MDN: extends</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/static">MDN: static</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

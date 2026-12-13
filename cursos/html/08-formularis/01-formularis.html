@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formularis · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Què és un formulari i com funciona: l&#x27;element form, camps de text amb label, botons d&#x27;opció, caselles de selecció, el botó d&#x27;enviar i l&#x27;atribut name.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-08-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Formularis</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què és un formulari i què passa quan s'envia.</li>
+          <li>Com fer camps de text amb <code>&lt;input&gt;</code> i associar-hi una etiqueta amb <code>&lt;label&gt;</code>.</li>
+          <li>Per què cada camp necessita l'atribut <code>name</code>.</li>
+          <li>Com fer botons d'opció (<code>radio</code>) i caselles (<code>checkbox</code>).</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">Què és un formulari</h2>
+      <p>Un <strong>formulari</strong> recull dades de l'usuari i les envia a un servidor: un inici de sessió, una inscripció, una cerca, una comanda. L'HTML s'encarrega de les <strong>caselles i els botons</strong>; qui rep i processa les dades és un programa al servidor (en PHP, Java, Node.js, Python...), que veuràs en altres mòduls del cicle.</p>
+      <p>Tot formulari va dins de l'element <code>&lt;form&gt;</code>:</p>
+      <pre><code>&lt;form action="/inscripcio" method="post"&gt;
+  &lt;label for="nom"&gt;Nom&lt;/label&gt;
+  &lt;input type="text" id="nom" name="nom"&gt;
+
+  &lt;button type="submit"&gt;Envia&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+      <ul>
+  <li><code>action</code>: l'adreça del programa del servidor que rebrà les dades.</li>
+  <li><code>method</code>: com s'envien (<code>get</code> o <code>post</code>). Ho veuràs a la lliçó següent.</li>
+</ul>
+      <h2 id="input">L'element input</h2>
+      <p><code>&lt;input&gt;</code> és l'element de formulari més habitual. És <strong>buit</strong> (no té etiqueta de tancament) i l'atribut <code>type</code> diu quina mena de camp és. Si no poses <code>type</code>, és <code>text</code>: un camp d'una sola línia.</p>
+      <pre><code>&lt;input type="text" name="ciutat"&gt;</code></pre>
+      <p>Hi ha més de vint tipus (correu, data, número, color...): els veuràs a la lliçó «Tipus d'input».</p>
+      <h2 id="label">L'etiqueta: label</h2>
+      <p>Cada camp ha de tenir una <strong>etiqueta</strong> que digui què s'hi ha d'escriure. Es fa amb <code>&lt;label&gt;</code>, i s'associa al camp així: l'atribut <code>for</code> de l'etiqueta té el mateix valor que l'<code>id</code> del camp.</p>
+      <pre><code>&lt;label for="correu"&gt;Correu electrònic&lt;/label&gt;
+&lt;input type="email" id="correu" name="correu"&gt;</code></pre>
+      <p>Associar-los bé és molt important:</p>
+      <ul>
+  <li>El <strong>lector de pantalla</strong> diu el text de l'etiqueta quan l'usuari arriba al camp. Sense etiqueta, només diria «edició de text».</li>
+  <li>En <strong>clicar l'etiqueta</strong>, el focus va al camp (o es marca la casella). L'àrea on es pot clicar es fa més gran, i això ajuda molt al mòbil.</li>
+</ul>
+      <p>També es pot posar el camp <strong>dins</strong> de l'etiqueta, i llavors no cal <code>for</code>:</p>
+      <pre><code>&lt;label&gt;Correu electrònic &lt;input type="email" name="correu"&gt;&lt;/label&gt;</code></pre>
+      <h2 id="name">L'atribut name</h2>
+      <p>Quan s'envia un formulari, el navegador envia una parella <strong>nom=valor</strong> per cada camp. El nom és l'atribut <code>name</code>, i el valor, el que ha escrit l'usuari. Amb l'exemple de dalt, si l'usuari escriu «Marta», s'envia <code>nom=Marta</code>.</p>
+      <div class="caixa caixa-avis">
+  <p class="caixa-titol">Sense name, no s'envia</p>
+  <p>Un camp sense <code>name</code> no s'envia mai, encara que l'usuari hi hagi escrit. L'<code>id</code> serveix per a l'etiqueta, el CSS i el JavaScript; el <code>name</code>, per a les dades. Normalment tenen el mateix valor.</p>
+</div>
+      <h2 id="radio">Botons d'opció: radio</h2>
+      <p>Serveixen per triar <strong>una sola opció</strong> entre diverses. Tots els del mateix grup comparteixen el <strong>mateix <code>name</code></strong>, i cada un té el seu <code>value</code>, que és el que s'envia:</p>
+      <pre><code>&lt;p&gt;Torn:&lt;/p&gt;
+&lt;input type="radio" id="mati" name="torn" value="mati"&gt;
+&lt;label for="mati"&gt;Matí&lt;/label&gt;
+&lt;input type="radio" id="tarda" name="torn" value="tarda"&gt;
+&lt;label for="tarda"&gt;Tarda&lt;/label&gt;</code></pre>
+      <p>Si l'usuari tria «Tarda», s'envia <code>torn=tarda</code>. Amb l'atribut <code>checked</code>, una opció surt marcada d'entrada.</p>
+      <h2 id="checkbox">Caselles: checkbox</h2>
+      <p>Serveixen per marcar <strong>cap, una o diverses</strong> opcions, o per a un sí o no (acceptar les condicions):</p>
+      <pre><code>&lt;input type="checkbox" id="butlleti" name="butlleti" value="si"&gt;
+&lt;label for="butlleti"&gt;Vull rebre el butlletí&lt;/label&gt;</code></pre>
+      <p>Si la casella no està marcada, <strong>no s'envia res</strong> d'aquest camp. Si està marcada, s'envia <code>butlleti=si</code> (si no poses <code>value</code>, s'envia <code>on</code>).</p>
+      <h2 id="enviar">El botó d'enviar</h2>
+      <p>El formulari s'envia amb un <code>&lt;button type="submit"&gt;</code> (o amb <code>&lt;input type="submit" value="Envia"&gt;</code>). També s'envia si l'usuari prem <kbd>Retorn</kbd> en un camp de text.</p>
+      <p>Als editors de CodiClar, en enviar un formulari apareix un requadre amb les dades que s'enviarien: prova-ho a l'exemple de sota.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Omple el formulari i prem «Envia»: mira quines parelles nom=valor s'enviarien. Treu el <code>name</code> d'un camp i torna-ho a provar. Clica les etiquetes: el focus va al camp.</p>
+      <div class="editor" data-titol="Prova-ho: un formulari d'inscripció">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;form action="/inscripcio" method="post"&gt;
+  &lt;p&gt;
+    &lt;label for="nom"&gt;Nom&lt;/label&gt;
+    &lt;input type="text" id="nom" name="nom"&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;label for="correu"&gt;Correu electrònic&lt;/label&gt;
+    &lt;input type="email" id="correu" name="correu"&gt;
+  &lt;/p&gt;
+
+  &lt;p&gt;Torn:&lt;/p&gt;
+  &lt;p&gt;
+    &lt;input type="radio" id="mati" name="torn" value="mati" checked&gt;
+    &lt;label for="mati"&gt;Matí&lt;/label&gt;
+    &lt;input type="radio" id="tarda" name="torn" value="tarda"&gt;
+    &lt;label for="tarda"&gt;Tarda&lt;/label&gt;
+  &lt;/p&gt;
+
+  &lt;p&gt;
+    &lt;input type="checkbox" id="butlleti" name="butlleti" value="si"&gt;
+    &lt;label for="butlleti"&gt;Vull rebre el butlletí&lt;/label&gt;
+  &lt;/p&gt;
+
+  &lt;button type="submit"&gt;Envia&lt;/button&gt;
+&lt;/form&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Camp sense name</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;input type="text" id="nom"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;input type="text" id="nom" name="nom"&gt;</code></pre>
+          <p>Sense <code>name</code>, el valor no s'envia.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Etiqueta no associada</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;label&gt;Nom&lt;/label&gt;
+&lt;input type="text" id="nom" name="nom"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;label for="nom"&gt;Nom&lt;/label&gt;
+&lt;input type="text" id="nom" name="nom"&gt;</code></pre>
+          <p>Sense <code>for</code> (o sense el camp a dins), l'etiqueta no està connectada al camp.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir el placeholder com a etiqueta</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;input type="text" name="nom" placeholder="Nom"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;label for="nom"&gt;Nom&lt;/label&gt;
+&lt;input type="text" id="nom" name="nom"&gt;</code></pre>
+          <p>El text d'exemple desapareix quan s'escriu i molts lectors de pantalla no el tracten com una etiqueta.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Botons d'opció amb noms diferents</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;input type="radio" name="mati" value="mati"&gt;
+&lt;input type="radio" name="tarda" value="tarda"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;input type="radio" name="torn" value="mati"&gt;
+&lt;input type="radio" name="torn" value="tarda"&gt;</code></pre>
+          <p>Amb noms diferents, són grups diferents i es poden marcar tots dos.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Un formulari va dins de <code>&lt;form action="..." method="..."&gt;</code>.</li>
+          <li><code>&lt;input&gt;</code> és buit; <code>type="text"</code> és el valor per defecte.</li>
+          <li>Cada camp necessita un <code>&lt;label&gt;</code> associat amb <code>for</code> i <code>id</code>.</li>
+          <li>Només s'envien els camps amb <code>name</code>, en parelles nom=valor.</li>
+          <li><code>radio</code>: una opció del grup (mateix <code>name</code>); <code>checkbox</code>: cap, una o diverses.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "form[action=\"/hackato\"][method=\"post\" i]", "missatge": "Un form amb action=\"/hackato\" i method=\"post\""},
+          {"selector": "form input[name=\"equip\"]:not([type]), form input[name=\"equip\"][type=\"text\"]", "missatge": "Un camp de text amb name=\"equip\""},
+          {"selector": "form input[type=\"radio\"][name=\"categoria\"][value]", "minim": 3, "missatge": "Tres botons d’opció amb name=\"categoria\" i value"},
+          {"selector": "form input[type=\"checkbox\"][name=\"normes\"]", "missatge": "Una casella amb name=\"normes\""},
+          {"selector": "form label[for]", "minim": 5, "noBuit": true, "missatge": "Una etiqueta (label for) per a cada camp: cinc en total"},
+          {"selector": "form button[type=\"submit\"], form button:not([type]), form input[type=\"submit\"]", "missatge": "Un botó per enviar"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">La inscripció a la hackató</h3>
+        <p><strong>Enunciat:</strong> fes el formulari d'inscripció a una hackató, que enviï les dades a <code>/hackato</code> amb el mètode <code>post</code>:
+<ol>
+  <li>Un camp de text per al <strong>nom de l'equip</strong> (<code>name="equip"</code>), amb la seva etiqueta associada.</li>
+  <li>Tres botons d'opció per triar la <strong>categoria</strong> (<code>name="categoria"</code>): web, mòbil i jocs, cadascun amb el seu <code>value</code> i la seva etiqueta.</li>
+  <li>Una casella per <strong>acceptar les normes</strong> (<code>name="normes"</code>), amb la seva etiqueta.</li>
+  <li>Un botó per enviar.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Inscripció a la hackató&lt;/h1&gt;
+
+</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Cada camp: <code>&lt;label for="equip"&gt;Nom de l'equip&lt;/label&gt; &lt;input type="text" id="equip" name="equip"&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Els tres <code>radio</code> comparteixen <code>name="categoria"</code> i tenen <code>id</code> i <code>value</code> diferents.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>La casella: <code>&lt;input type="checkbox" id="normes" name="normes" value="si"&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Inscripció a la hackató&lt;/h1&gt;
+
+&lt;form action="/hackato" method="post"&gt;
+  &lt;p&gt;
+    &lt;label for="equip"&gt;Nom de l'equip&lt;/label&gt;
+    &lt;input type="text" id="equip" name="equip"&gt;
+  &lt;/p&gt;
+
+  &lt;p&gt;Categoria:&lt;/p&gt;
+  &lt;p&gt;
+    &lt;input type="radio" id="cat-web" name="categoria" value="web" checked&gt;
+    &lt;label for="cat-web"&gt;Web&lt;/label&gt;
+    &lt;input type="radio" id="cat-mobil" name="categoria" value="mobil"&gt;
+    &lt;label for="cat-mobil"&gt;Mòbil&lt;/label&gt;
+    &lt;input type="radio" id="cat-jocs" name="categoria" value="jocs"&gt;
+    &lt;label for="cat-jocs"&gt;Jocs&lt;/label&gt;
+  &lt;/p&gt;
+
+  &lt;p&gt;
+    &lt;input type="checkbox" id="normes" name="normes" value="si"&gt;
+    &lt;label for="normes"&gt;Accepto les normes de la hackató&lt;/label&gt;
+  &lt;/p&gt;
+
+  &lt;button type="submit"&gt;Inscriu l'equip&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> cada camp té un <code>name</code>, i per això les seves dades s'envien, i un <code>&lt;label&gt;</code> amb <code>for</code> igual al seu <code>id</code>. Els tres <code>radio</code> comparteixen <code>name="categoria"</code>, així que només se'n pot triar un, i s'envia el <code>value</code> del triat. Prem «Inscriu l'equip» a l'editor per veure les dades: per exemple, <code>equip=Els Bytes</code>, <code>categoria=web</code> i <code>normes=si</code>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què passa amb un camp que no té atribut <code>name</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> S'envia amb el nom de l'<code>id</code></label>
+          <label><input type="radio" name="q1" value="b"> No s'envia</label>
+          <label><input type="radio" name="q1" value="c"> El formulari no funciona</label>
+          <p class="explicacio">Només s'envien els camps amb <code>name</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Com s'associa un <code>&lt;label&gt;</code> a un camp?</legend>
+          <label><input type="radio" name="q2" value="a"> Amb <code>for</code> igual a l'<code>id</code> del camp, o posant el camp dins del <code>&lt;label&gt;</code></label>
+          <label><input type="radio" name="q2" value="b"> Amb <code>name</code> igual al del camp</label>
+          <label><input type="radio" name="q2" value="c"> Posant-lo just abans del camp</label>
+          <p class="explicacio">Estar al costat no és suficient: s'han de connectar.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Vols que l'usuari triï només un torn: matí o tarda. Què fas servir?</legend>
+          <label><input type="radio" name="q3" value="a"> Dues <code>checkbox</code> amb noms diferents</label>
+          <label><input type="radio" name="q3" value="b"> Dos <code>radio</code> amb el mateix <code>name</code></label>
+          <label><input type="radio" name="q3" value="c"> Dos <code>radio</code> amb noms diferents</label>
+          <p class="explicacio">Els <code>radio</code> del mateix grup només deixen marcar-ne un.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>4. Què s'envia d'una <code>checkbox</code> que no està marcada?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>nom=off</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>nom=</code> (buit)</label>
+          <label><input type="radio" name="q4" value="c"> Res</label>
+          <p class="explicacio">Les caselles sense marcar no s'envien.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Your_first_form">El teu primer formulari (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form">L'element form</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label">L'element label</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

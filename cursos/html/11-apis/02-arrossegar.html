@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arrossegar i deixar anar · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="L&#x27;API d&#x27;arrossegar i deixar anar (drag and drop): l&#x27;atribut draggable, els esdeveniments dragstart, dragover i drop, l&#x27;objecte dataTransfer, com marcar la zona de destinació i com oferir una alternativa sense arrossegar.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-11-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Arrossegar i deixar anar</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com fer que un element es pugui arrossegar amb <code>draggable="true"</code>.</li>
+          <li>Quins esdeveniments es disparen i a quin element (l'arrossegat o la destinació).</li>
+          <li>Com passar dades amb <code>dataTransfer.setData()</code> i <code>getData()</code>.</li>
+          <li>Per què cal <code>preventDefault()</code> a <code>dragover</code> i a <code>drop</code>.</li>
+          <li>Com fer-ho accessible: sempre una alternativa amb un clic.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">Què és</h2>
+      <p>Arrossegar i deixar anar (<em>drag and drop</em>) és agafar un element amb el ratolí, moure'l i deixar-lo a sobre d'un altre: ordenar tasques en un tauler, pujar un fitxer deixant-lo a la pàgina, posar productes a una cistella. HTML té una API per fer-ho: l'element que s'arrossega és l'<strong>origen</strong> i el lloc on es deixa, la <strong>destinació</strong>.</p>
+      <h2 id="draggable">L'atribut draggable</h2>
+      <p>Per defecte, en HTML ja es poden arrossegar les <strong>imatges</strong>, els <strong>enllaços</strong> i el <strong>text seleccionat</strong>. Qualsevol altre element es pot fer arrossegable amb l'atribut <code>draggable="true"</code>:</p>
+      <pre><code>&lt;p id="nota" draggable="true"&gt;Arrossega'm!&lt;/p&gt;</code></pre>
+      <ul>
+  <li>Cal escriure el valor: <code>draggable="true"</code>. No és un atribut booleà com <code>disabled</code>; els valors són <code>true</code> i <code>false</code>.</li>
+  <li>Amb <code>draggable="false"</code> impedeixes arrossegar una imatge o un enllaç.</li>
+  <li>El text d'un element arrossegable ja no es pot seleccionar arrossegant amb el ratolí (cal mantenir premuda la tecla Alt, o fer-ho amb el teclat).</li>
+</ul>
+      <h2 id="esdeveniments">Els esdeveniments</h2>
+      <p>Mentre arrossegues, el navegador dispara aquests esdeveniments. Uns van a l'element que arrossegues i els altres a l'element que tens a sota:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Esdeveniment</th><th scope="col">On es dispara</th><th scope="col">Quan</th></tr></thead>
+    <tbody>
+      <tr><td><code>dragstart</code></td><td>Origen</td><td>Comença l'arrossegament.</td></tr>
+      <tr><td><code>drag</code></td><td>Origen</td><td>Mentre s'arrossega (es repeteix contínuament).</td></tr>
+      <tr><td><code>dragend</code></td><td>Origen</td><td>S'acaba l'arrossegament, tant si s'ha deixat bé com si s'ha cancel·lat.</td></tr>
+      <tr><td><code>dragenter</code></td><td>Destinació</td><td>L'element arrossegat hi entra.</td></tr>
+      <tr><td><code>dragover</code></td><td>Destinació</td><td>L'element arrossegat hi és a sobre (es repeteix contínuament).</td></tr>
+      <tr><td><code>dragleave</code></td><td>Destinació</td><td>L'element arrossegat en surt.</td></tr>
+      <tr><td><code>drop</code></td><td>Destinació</td><td>Es deixa anar a sobre (només si és una destinació vàlida).</td></tr>
+    </tbody>
+  </table>
+</div>
+      <h2 id="passos">Els tres passos bàsics</h2>
+      <p><strong>1. A l'origen, guarda què arrossegues.</strong> A <code>dragstart</code>, posa les dades a <code>dataTransfer</code>. Les dades són text (o fitxers), i s'indica el tipus, normalment <code>"text/plain"</code>. Aquí guardem l'<code>id</code> de l'element:</p>
+      <pre><code>nota.addEventListener("dragstart", (e) =&gt; {
+  e.dataTransfer.setData("text/plain", e.target.id);
+});</code></pre>
+      <p><strong>2. Converteix la destinació en vàlida.</strong> Per defecte, gairebé cap element accepta que hi deixis res (veuràs com l'element «torna» al seu lloc). Perquè una zona l'accepti, has de <strong>cancel·lar l'esdeveniment <code>dragover</code></strong> amb <code>preventDefault()</code>:</p>
+      <pre><code>zona.addEventListener("dragover", (e) =&gt; {
+  e.preventDefault(); // sense això, no es dispara el drop
+});</code></pre>
+      <p><strong>3. A la destinació, llegeix les dades.</strong> A <code>drop</code>, torna a cridar <code>preventDefault()</code> (perquè el navegador consideri el drop correcte i no faci la seva acció per defecte) i llegeix les dades amb <code>getData()</code>:</p>
+      <pre><code>zona.addEventListener("drop", (e) =&gt; {
+  e.preventDefault();
+  const id = e.dataTransfer.getData("text/plain");
+  zona.append(document.getElementById(id)); // mou l'element a la zona
+});</code></pre>
+      <p><code>append()</code> d'un element que ja és a la pàgina el <strong>mou</strong> (no el copia).</p>
+      <div class="caixa caixa-nota">
+  <p class="caixa-titol">Quan es poden llegir i escriure les dades</p>
+  <p>Només pots <strong>escriure</strong> a <code>dataTransfer</code> dins de <code>dragstart</code>, i només pots <strong>llegir</strong> les dades a <code>dragstart</code> i a <code>drop</code>. A <code>dragover</code> o <code>dragenter</code>, <code>getData()</code> no et dona res.</p>
+</div>
+      <h2 id="destacar">Marcar la zona de destinació</h2>
+      <p>Ajuda molt que la zona canviï d'aspecte quan hi passes per sobre. Afegeix una classe a <code>dragenter</code> (o <code>dragover</code>) i treu-la a <code>dragleave</code> i a <code>drop</code>:</p>
+      <pre><code>zona.addEventListener("dragenter", () =&gt; zona.classList.add("a-sobre"));
+zona.addEventListener("dragleave", () =&gt; zona.classList.remove("a-sobre"));
+zona.addEventListener("drop", () =&gt; zona.classList.remove("a-sobre"));</code></pre>
+      <p><code>dragleave</code> també es dispara si l'usuari cancel·la l'arrossegament (per exemple, amb Esc), així que és un bon lloc per netejar.</p>
+      <h2 id="efectes">Copiar, moure o enllaçar</h2>
+      <p>Pots indicar quin tipus d'operació és: a l'origen, <code>e.dataTransfer.effectAllowed</code> (per exemple <code>"move"</code> o <code>"copy"</code>), i a la destinació, durant <code>dragover</code>, <code>e.dataTransfer.dropEffect</code> (<code>"copy"</code>, <code>"move"</code>, <code>"link"</code> o <code>"none"</code>). El navegador canvia el cursor segons l'efecte. A <code>dragend</code>, si <code>dropEffect</code> val <code>"none"</code>, vol dir que l'arrossegament s'ha cancel·lat.</p>
+      <h2 id="accessibilitat">Accessibilitat: sempre una alternativa</h2>
+      <p>Hi ha persones que no poden arrossegar: fan servir el teclat, un commutador, un dispositiu tàctil amb dificultat de moviment… Les WCAG 2.2 (criteri <strong>2.5.7 Moviments d'arrossegament</strong>, nivell AA) demanen que tot el que es fa arrossegant també es pugui fer <strong>amb un sol clic o toc, sense arrossegar</strong>, llevat que arrossegar sigui imprescindible.</p>
+      <p>La solució habitual és afegir botons: «Mou a Fet», «Puja», «Baixa». Els botons, a més, funcionen amb el teclat.</p>
+      <pre><code>&lt;li id="t1" draggable="true"&gt;
+  Fer la pràctica &lt;button type="button" class="mou"&gt;Mou a Fet&lt;/button&gt;
+&lt;/li&gt;</code></pre>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Arrossega les tasques d'una columna a l'altra, o fes servir els botons. Fixa't en com canvia la columna quan hi passes per sobre.</p>
+      <div class="editor" data-titol="Prova-ho: un tauler de tasques">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  .tauler { display: flex; gap: 1rem; }
+  .columna { flex: 1; min-height: 8rem; padding: .5rem; border: 2px dashed #9ca3af; border-radius: 8px; }
+  .columna.a-sobre { border-color: #1d4ed8; background-color: #eff6ff; }
+  .columna ul { list-style: none; padding: 0; margin: 0; }
+  .tasca { padding: .5rem; margin-bottom: .5rem; background-color: #fef3c7; border-radius: 6px; cursor: grab; }
+  h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
+&lt;/style&gt;
+
+&lt;div class="tauler"&gt;
+  &lt;section class="columna" data-columna="Per fer"&gt;
+    &lt;h2&gt;Per fer&lt;/h2&gt;
+    &lt;ul&gt;
+      &lt;li class="tasca" id="t1" draggable="true"&gt;Llegir el tema 3 &lt;button type="button" class="mou"&gt;Mou&lt;/button&gt;&lt;/li&gt;
+      &lt;li class="tasca" id="t2" draggable="true"&gt;Fer la pràctica &lt;button type="button" class="mou"&gt;Mou&lt;/button&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+  &lt;section class="columna" data-columna="Fet"&gt;
+    &lt;h2&gt;Fet&lt;/h2&gt;
+    &lt;ul&gt;&lt;/ul&gt;
+  &lt;/section&gt;
+&lt;/div&gt;
+&lt;p id="estat" aria-live="polite"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const columnes = document.querySelectorAll(".columna");
+  const estat = document.getElementById("estat");
+
+  function mou(tasca, columna) {
+    columna.querySelector("ul").append(tasca);
+    estat.textContent = "Tasca moguda a «" + columna.dataset.columna + "».";
+  }
+
+  document.querySelectorAll(".tasca").forEach((tasca) =&gt; {
+    tasca.addEventListener("dragstart", (e) =&gt; {
+      e.dataTransfer.setData("text/plain", tasca.id);
+      e.dataTransfer.effectAllowed = "move";
+    });
+    // Alternativa sense arrossegar: el botó la passa a l'altra columna
+    tasca.querySelector(".mou").addEventListener("click", () =&gt; {
+      const actual = tasca.closest(".columna");
+      const altra = [...columnes].find((c) =&gt; c !== actual);
+      mou(tasca, altra);
+    });
+  });
+
+  columnes.forEach((columna) =&gt; {
+    columna.addEventListener("dragover", (e) =&gt; {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "move";
+    });
+    columna.addEventListener("dragenter", () =&gt; columna.classList.add("a-sobre"));
+    columna.addEventListener("dragleave", (e) =&gt; {
+      if (!columna.contains(e.relatedTarget)) columna.classList.remove("a-sobre");
+    });
+    columna.addEventListener("drop", (e) =&gt; {
+      e.preventDefault();
+      columna.classList.remove("a-sobre");
+      const id = e.dataTransfer.getData("text/plain");
+      mou(document.getElementById(id), columna);
+    });
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Escriure draggable sense valor</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;li draggable&gt;Tasca&lt;/li&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;li draggable="true"&gt;Tasca&lt;/li&gt;</code></pre>
+          <p>No és booleà: el valor ha de ser <code>true</code> (o <code>false</code>).</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Oblidar preventDefault a dragover</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>zona.addEventListener("drop", (e) =&gt; {
+  zona.append(document.getElementById(e.dataTransfer.getData("text/plain")));
+});</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>zona.addEventListener("dragover", (e) =&gt; {
+  e.preventDefault();
+});
+zona.addEventListener("drop", (e) =&gt; {
+  e.preventDefault();
+  zona.append(document.getElementById(e.dataTransfer.getData("text/plain")));
+});</code></pre>
+          <p>Si no cancel·les <code>dragover</code>, la zona no és una destinació vàlida i el <code>drop</code> no es dispara mai.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Llegir les dades a dragover</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>zona.addEventListener("dragover", (e) =&gt; {
+  const id = e.dataTransfer.getData("text/plain"); // dona ""
+});</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>zona.addEventListener("drop", (e) =&gt; {
+  const id = e.dataTransfer.getData("text/plain");
+});</code></pre>
+          <p>Les dades només es poden llegir a <code>dragstart</code> i a <code>drop</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Només es pot fer arrossegant</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;li draggable="true"&gt;Fer la pràctica&lt;/li&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;li draggable="true"&gt;
+  Fer la pràctica &lt;button type="button"&gt;Mou a Fet&lt;/button&gt;
+&lt;/li&gt;</code></pre>
+          <p>Qui no pot arrossegar necessita una manera de fer el mateix amb un sol clic (WCAG 2.5.7).</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Imatges, enllaços i text seleccionat ja es poden arrossegar; la resta, amb <code>draggable="true"</code>.</li>
+          <li>A l'origen: <code>dragstart</code> i <code>dataTransfer.setData("text/plain", ...)</code>.</li>
+          <li>A la destinació: <code>preventDefault()</code> a <code>dragover</code> (si no, no hi ha <code>drop</code>) i a <code>drop</code>, on es llegeix amb <code>getData()</code>.</li>
+          <li>Destaca la zona amb <code>dragenter</code> i treu el destacat a <code>dragleave</code> i <code>drop</code>.</li>
+          <li>Ofereix sempre una alternativa sense arrossegar, com un botó (WCAG 2.5.7).</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "li[id][draggable=\"true\"]", "minim": 3, "missatge": "Almenys 3 fruites (li) amb id i draggable=\"true\""},
+          {"selector": "li[draggable=\"true\"] button[type=\"button\"]", "minim": 3, "missatge": "Un botó de tipus button dins de cada fruita"},
+          {"selector": "#cistella", "missatge": "Una zona amb id=\"cistella\""},
+          {"patro": "\"dragstart\"", "missatge": "Escoltar l’esdeveniment dragstart"},
+          {"patro": "dataTransfer.setData(\"text/plain\"", "missatge": "Guardar l’id amb dataTransfer.setData(\"text/plain\", ...)"},
+          {"patro": "\"dragover\"", "missatge": "Escoltar l’esdeveniment dragover a la cistella"},
+          {"patro": "preventDefault()", "missatge": "Cancel·lar dragover amb preventDefault()"},
+          {"patro": "\"drop\"", "missatge": "Escoltar l’esdeveniment drop"},
+          {"patro": "dataTransfer.getData(\"text/plain\")", "missatge": "Llegir l’id amb dataTransfer.getData(\"text/plain\")"},
+          {"patro": "\"click\"", "missatge": "Escoltar el clic dels botons (l’alternativa sense arrossegar)"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">La cistella de la compra</h3>
+        <p><strong>Enunciat:</strong> fes una botiga on es puguin posar fruites a la cistella arrossegant-les o amb un botó.
+<ol>
+  <li>Una llista amb almenys 3 fruites (<code>&lt;li&gt;</code>), cadascuna amb un <code>id</code> diferent i <code>draggable="true"</code>.</li>
+  <li>Dins de cada fruita, un botó de tipus <code>button</code> «Afegeix» que la mogui a la cistella sense arrossegar.</li>
+  <li>Una zona amb l'<code>id</code> <code>cistella</code> (pot ser un <code>&lt;ul&gt;</code>) on es deixen les fruites.</li>
+  <li>A <code>dragstart</code>, guarda l'<code>id</code> de la fruita amb <code>dataTransfer.setData("text/plain", ...)</code>.</li>
+  <li>A la cistella, cancel·la <code>dragover</code> amb <code>preventDefault()</code> i, a <code>drop</code>, llegeix l'<code>id</code> amb <code>getData</code> i hi afegeix la fruita.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Fruiteria&lt;/h1&gt;
+
+</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Pots recórrer totes les fruites amb <code>document.querySelectorAll("[draggable]").forEach((fruita) =&gt; { ... })</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Dins del recorregut, el botó de cada fruita és <code>fruita.querySelector("button")</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Per moure una fruita a la cistella: <code>cistella.append(fruita);</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Fruiteria&lt;/h1&gt;
+
+&lt;ul&gt;
+  &lt;li id="poma" draggable="true"&gt;Poma &lt;button type="button"&gt;Afegeix&lt;/button&gt;&lt;/li&gt;
+  &lt;li id="pera" draggable="true"&gt;Pera &lt;button type="button"&gt;Afegeix&lt;/button&gt;&lt;/li&gt;
+  &lt;li id="taronja" draggable="true"&gt;Taronja &lt;button type="button"&gt;Afegeix&lt;/button&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Cistella&lt;/h2&gt;
+&lt;ul id="cistella"&gt;&lt;/ul&gt;
+
+&lt;script&gt;
+  const cistella = document.getElementById("cistella");
+
+  document.querySelectorAll("[draggable]").forEach((fruita) =&gt; {
+    fruita.addEventListener("dragstart", (e) =&gt; {
+      e.dataTransfer.setData("text/plain", fruita.id);
+    });
+    fruita.querySelector("button").addEventListener("click", () =&gt; {
+      cistella.append(fruita);
+    });
+  });
+
+  cistella.addEventListener("dragover", (e) =&gt; {
+    e.preventDefault();
+  });
+
+  cistella.addEventListener("drop", (e) =&gt; {
+    e.preventDefault();
+    const id = e.dataTransfer.getData("text/plain");
+    cistella.append(document.getElementById(id));
+  });
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> cada fruita és arrossegable i, a <code>dragstart</code>, guarda el seu <code>id</code>. La cistella cancel·la <code>dragover</code> (així accepta el drop) i a <code>drop</code> llegeix l'<code>id</code> i hi mou la fruita amb <code>append</code>. El botó de cada fruita fa el mateix amb un clic, per a qui no pot arrossegar.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin d'aquests elements es pot arrossegar sense afegir-hi res?</legend>
+          <label><input type="radio" name="q1" value="a"> Un <code>&lt;p&gt;</code></label>
+          <label><input type="radio" name="q1" value="b"> Un <code>&lt;img&gt;</code></label>
+          <label><input type="radio" name="q1" value="c"> Un <code>&lt;div&gt;</code></label>
+          <p class="explicacio">Les imatges, els enllaços i el text seleccionat ja es poden arrossegar per defecte.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Tens el codi del <code>drop</code>, però quan deixes anar l'element no passa res. Què falta probablement?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>preventDefault()</code> a <code>dragover</code></label>
+          <label><input type="radio" name="q2" value="b"> L'atribut <code>droppable</code></label>
+          <label><input type="radio" name="q2" value="c"> Un <code>dragend</code></label>
+          <p class="explicacio">Sense cancel·lar <code>dragover</code>, la zona no és una destinació vàlida.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. On guardes les dades que vols passar a la destinació?</legend>
+          <label><input type="radio" name="q3" value="a"> A <code>dragstart</code>, amb <code>dataTransfer.setData()</code></label>
+          <label><input type="radio" name="q3" value="b"> A <code>dragover</code>, amb <code>dataTransfer.getData()</code></label>
+          <label><input type="radio" name="q3" value="c"> En un atribut <code>data-drop</code></label>
+          <p class="explicacio">Només es pot escriure a <code>dragstart</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quin esdeveniment es dispara a l'element arrossegat, i no a la destinació?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>dragover</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>dragend</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>drop</code></label>
+          <p class="explicacio"><code>dragstart</code>, <code>drag</code> i <code>dragend</code> van a l'origen.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. Què demana el criteri WCAG 2.5.7?</legend>
+          <label><input type="radio" name="q5" value="a"> Que tot el que es fa arrossegant també es pugui fer amb un sol clic, sense arrossegar</label>
+          <label><input type="radio" name="q5" value="b"> Que no es faci servir mai drag and drop</label>
+          <label><input type="radio" name="q5" value="c"> Que els elements arrossegables siguin grocs</label>
+          <p class="explicacio">Per exemple, amb un botó «Mou a Fet».</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs i del W3C (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API">L'API de drag and drop</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API/Drag_operations">Operacions d'arrossegament (guia)</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html">WCAG 2.5.7 Moviments d'arrossegament (W3C)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

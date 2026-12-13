@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rendiment · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Com fer que una pàgina carregui ràpid i no faci salts des de l&#x27;HTML: les mètriques Core Web Vitals (LCP, INP, CLS), imatges amb width, height, loading=&quot;lazy&quot; i fetchpriority, scripts amb defer, vídeos i iframes, i les pistes de recursos preconnect, preload i prefetch.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/multimedia.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-12-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Rendiment</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què mesuren les Core Web Vitals (LCP, INP i CLS) i quins valors es consideren bons.</li>
+          <li>Com evitar salts de contingut amb <code>width</code> i <code>height</code> a les imatges.</li>
+          <li>Quan fer servir <code>loading="lazy"</code> i <code>fetchpriority="high"</code>.</li>
+          <li>Com carregar scripts, vídeos i iframes sense alentir la pàgina.</li>
+          <li>Què fan <code>preconnect</code>, <code>dns-prefetch</code>, <code>preload</code> i <code>prefetch</code>, i per què no se n'ha d'abusar.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="per-que">Per què importa</h2>
+      <p>Una pàgina lenta fa marxar la gent, sobretot al mòbil i amb mala connexió. A més, una pàgina ràpida consumeix menys dades i bateria. El rendiment no és només cosa del servidor: amb l'HTML també hi pots fer molt.</p>
+      <h2 id="vitals">Com es mesura: les Core Web Vitals</h2>
+      <p>Google defineix tres mètriques bàsiques, les <strong>Core Web Vitals</strong>, i recomana tenir-les bé també pensant en el cercador:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Mètrica</th><th scope="col">Què mesura</th><th scope="col">Valor bo</th></tr></thead>
+    <tbody>
+      <tr><td><strong>LCP</strong> (<em>Largest Contentful Paint</em>)</td><td>La càrrega: quan es mostra l'element més gran de la pantalla (sovint la imatge principal o el títol).</td><td>2,5 s o menys</td></tr>
+      <tr><td><strong>INP</strong> (<em>Interaction to Next Paint</em>)</td><td>La resposta: quant triga la pàgina a reaccionar quan l'usuari hi interactua.</td><td>Menys de 200 ms</td></tr>
+      <tr><td><strong>CLS</strong> (<em>Cumulative Layout Shift</em>)</td><td>L'estabilitat: quant salta el contingut mentre es carrega.</td><td>Menys de 0,1</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>Les pots mesurar amb <strong>Lighthouse</strong>, que és a les eines de desenvolupament de Chrome (F12 → pestanya Lighthouse), o amb <strong>PageSpeed Insights</strong> de Google per a una web publicada.</p>
+      <h2 id="imatges">Imatges: el que més pesa</h2>
+      <p>Les imatges i els vídeos solen ser la major part del que es descarrega. Per ordre d'importància:</p>
+      <ol>
+  <li><strong>La mida adequada.</strong> No serveixis una foto de 4000 píxels per mostrar-la a 400. Amb <code>srcset</code> i <code>&lt;picture&gt;</code> el navegador tria la més adequada (ho vas veure a <a href="../04-enllacos-imatges/06-picture.html">L'element picture</a>). Els formats moderns, com WebP i AVIF, pesen menys.</li>
+  <li><strong><code>width</code> i <code>height</code></strong> sempre. Amb aquests atributs, el navegador calcula la proporció de la imatge <strong>abans de descarregar-la</strong> i en reserva l'espai. Sense, el text salta quan arriba la imatge (això és el CLS).</li>
+  <li><strong><code>loading="lazy"</code></strong> a les imatges que no es veuen d'entrada. El navegador no les descarrega fins que l'usuari s'hi acosta en fer scroll. El valor per defecte és <code>eager</code> (es descarrega de seguida).</li>
+  <li><strong><code>fetchpriority="high"</code></strong> a la imatge més important de dalt de tot (la que sol ser l'LCP), perquè es descarregui abans que les altres.</li>
+</ol>
+      <pre><code>&lt;!-- La imatge principal, visible en obrir la pàgina --&gt;
+&lt;img src="portada.webp" alt="Alumnes al laboratori" width="1200" height="600" fetchpriority="high"&gt;
+
+&lt;!-- Imatges de més avall --&gt;
+&lt;img src="galeria-1.webp" alt="Sortida a Montserrat" width="400" height="300" loading="lazy"&gt;</code></pre>
+      <div class="caixa caixa-nota">
+  <p class="caixa-titol">No posis lazy a la imatge principal</p>
+  <p>Una imatge amb <code>loading="lazy"</code> no es comença a descarregar fins que el navegador sap on queda a la pàgina. Si és la que es veu de seguida, la retardes. Fes servir <code>lazy</code> per a les de més avall. I a les <code>lazy</code>, <code>width</code> i <code>height</code> encara són més importants: una imatge sense carregar no té mida.</p>
+</div>
+      <h2 id="scripts">Scripts i CSS</h2>
+      <ul>
+  <li>Un <code>&lt;script&gt;</code> normal <strong>atura</strong> la lectura de l'HTML mentre es descarrega i s'executa. Fes servir <code>defer</code> (o <code>async</code> per a scripts independents), com vas veure a <a href="../07-interactius/06-html-javascript.html">HTML i JavaScript</a>.</li>
+  <li>El CSS va al <code>&lt;head&gt;</code>: el navegador l'espera abans de pintar, i és el que vols, perquè així la pàgina no es veu un moment sense estils.</li>
+  <li>No carreguis llibreries enormes per fer una cosa petita. El codi que no es descarrega és el més ràpid.</li>
+</ul>
+      <h2 id="video-iframes">Vídeos i iframes</h2>
+      <ul>
+  <li>En un vídeo que no es reprodueix sol, <code>preload="none"</code> evita descarregar-ne res fins que l'usuari prem play, i <code>preload="metadata"</code> només en descarrega la informació bàsica (com la durada). Afegeix un <code>poster</code>.</li>
+  <li>Els <code>&lt;iframe&gt;</code> carreguen una pàgina sencera a dins: fes-ne servir només els necessaris, i amb <code>loading="lazy"</code> si són més avall.</li>
+</ul>
+      <pre><code>&lt;video controls preload="none" poster="poster.jpg" width="640" height="360"&gt;
+  &lt;source src="presentacio.mp4" type="video/mp4"&gt;
+&lt;/video&gt;
+
+&lt;iframe src="https://www.exemple.cat/mapa" title="Mapa de l'institut" width="600" height="400" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+      <h2 id="pistes">Pistes per al navegador: preconnect, preload, prefetch</h2>
+      <p>Amb <code>&lt;link&gt;</code> al <code>&lt;head&gt;</code> pots avisar el navegador del que necessitarà:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Pista</th><th scope="col">Què fa</th><th scope="col">Quan</th></tr></thead>
+    <tbody>
+      <tr><td><code>&lt;link rel="preconnect" href="https://fonts.example.com"&gt;</code></td><td>Obre la connexió amb un altre domini abans d'hora (DNS, TCP i TLS).</td><td>Un o dos dominis externs crítics, com el de les fonts.</td></tr>
+      <tr><td><code>&lt;link rel="dns-prefetch" href="https://..."&gt;</code></td><td>Només resol el DNS.</td><td>Dominis externs menys importants.</td></tr>
+      <tr><td><code>&lt;link rel="preload" href="..." as="..."&gt;</code></td><td>Descarrega amb prioritat alta un recurs que la pàgina <strong>actual</strong> farà servir aviat. Cal <code>as</code> (<code>style</code>, <code>script</code>, <code>font</code>, <code>image</code>...).</td><td>Recursos importants que el navegador descobriria tard, com una font que només apareix dins del CSS.</td></tr>
+      <tr><td><code>&lt;link rel="prefetch" href="..."&gt;</code></td><td>Descarrega amb prioritat baixa un recurs per a una navegació <strong>futura</strong>.</td><td>La pàgina a la qual l'usuari probablement anirà després.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <pre><code>&lt;link rel="preconnect" href="https://fonts.example.com"&gt;
+&lt;link rel="preload" href="fonts/lletra.woff2" as="font" type="font/woff2" crossorigin&gt;</code></pre>
+      <p>Les fonts carregades amb <code>preload</code> necessiten l'atribut <code>crossorigin</code>, encara que siguin del mateix domini. I sobretot: <strong>no ho precarreguis tot</strong>. Si tot té prioritat, res no en té, i a més es descarreguen coses que potser no calen.</p>
+      <h2 id="altres">I el pes de l'HTML?</h2>
+      <p>L'HTML sol pesar molt poc al costat de les imatges i els vídeos. No et preocupis per treure espais de l'HTML: preocupa't primer de les imatges. El servidor, a més, sol enviar els fitxers de text comprimits.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>L'script del final revisa les imatges i els scripts de la pàgina, com faria una eina d'auditoria. Corregeix el codi (afegeix <code>width</code>, <code>height</code>, <code>loading</code>, <code>fetchpriority</code> i <code>defer</code>) fins que no quedi cap avís.</p>
+      <div class="editor" data-titol="Prova-ho: un petit auditor de rendiment">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Notícies de l'institut&lt;/title&gt;
+  &lt;script src="exemple/galeria.js"&gt;&lt;/script&gt;
+  &lt;style&gt;
+    img { max-width: 100%; height: auto; }
+    #auditoria { border: 2px solid #1d4ed8; padding: .5rem 1rem; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Notícies&lt;/h1&gt;
+  &lt;img class="principal" src="exemple/paisatge.svg" alt="Sortida de final de curs"&gt;
+
+  &lt;h2&gt;Més fotos&lt;/h2&gt;
+  &lt;img src="exemple/paisatge.svg" alt="Concurs de robòtica"&gt;
+  &lt;img src="exemple/paisatge.svg" alt="Festival de música"&gt;
+
+  &lt;section id="auditoria" aria-live="polite"&gt;
+    &lt;h2&gt;Auditoria&lt;/h2&gt;
+    &lt;ul id="avisos"&gt;&lt;/ul&gt;
+  &lt;/section&gt;
+
+  &lt;script&gt;
+    const avisos = [];
+    document.querySelectorAll("img").forEach((img, i) =&gt; {
+      const nom = `Imatge ${i + 1} (${img.alt})`;
+      if (!img.hasAttribute("width") || !img.hasAttribute("height")) {
+        avisos.push(`${nom}: falten width i height (el contingut saltarà).`);
+      }
+      if (img.classList.contains("principal")) {
+        if (img.loading === "lazy") avisos.push(`${nom}: és la principal, no li posis loading="lazy".`);
+        if (img.fetchPriority !== "high") avisos.push(`${nom}: és la principal, posa-li fetchpriority="high".`);
+      } else if (img.loading !== "lazy") {
+        avisos.push(`${nom}: és més avall, posa-li loading="lazy".`);
+      }
+    });
+    document.querySelectorAll("head script[src]").forEach((script) =&gt; {
+      if (!script.defer &amp;&amp; !script.async) {
+        avisos.push(`Un script del head atura la lectura de l'HTML: posa-li defer.`);
+      }
+    });
+
+    if (avisos.length === 0) avisos.push("Cap avís. Bona feina!");
+    const llista = document.getElementById("avisos");
+    avisos.forEach((text) =&gt; {
+      const li = document.createElement("li");
+      li.textContent = text;
+      llista.append(li);
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Imatges sense width i height</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;img src="foto.jpg" alt="Classe de 1r"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;img src="foto.jpg" alt="Classe de 1r" width="800" height="533"&gt;</code></pre>
+          <p>Sense mides, el navegador no pot reservar l'espai i el contingut salta en arribar la imatge. Amb CSS (<code>max-width: 100%; height: auto</code>) continua sent adaptable.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>lazy a la imatge principal</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;img src="portada.webp" alt="..." width="1200" height="600" loading="lazy"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;img src="portada.webp" alt="..." width="1200" height="600" fetchpriority="high"&gt;</code></pre>
+          <p>La imatge que es veu d'entrada s'ha de descarregar com abans millor.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Precarregar-ho tot</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;link rel="preload" href="a.js" as="script"&gt;
+&lt;link rel="preload" href="b.js" as="script"&gt;
+&lt;link rel="preload" href="foto1.jpg" as="image"&gt;
+&lt;link rel="preload" href="foto2.jpg" as="image"&gt;
+&lt;!-- ... --&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;link rel="preload" href="fonts/lletra.woff2" as="font" type="font/woff2" crossorigin&gt;</code></pre>
+          <p>Precarrega només un o dos recursos crítics que el navegador descobriria tard.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Script al head sense defer</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;head&gt;
+  &lt;script src="app.js"&gt;&lt;/script&gt;
+&lt;/head&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;head&gt;
+  &lt;script src="app.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;</code></pre>
+          <p>Sense <code>defer</code>, la lectura de l'HTML s'atura fins que l'script s'ha descarregat i executat.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Core Web Vitals: LCP (càrrega, ≤ 2,5 s), INP (resposta, < 200 ms) i CLS (estabilitat, < 0,1). Mesura amb Lighthouse.</li>
+          <li>Imatges: mida adequada i formats moderns, <code>width</code> i <code>height</code> sempre, <code>loading="lazy"</code> per a les de més avall i <code>fetchpriority="high"</code> per a la principal.</li>
+          <li>Scripts amb <code>defer</code>; CSS al <code>&lt;head&gt;</code>; vídeos amb <code>preload="none"</code> o <code>metadata</code> i <code>poster</code>; iframes amb <code>loading="lazy"</code>.</li>
+          <li><code>preconnect</code> i <code>dns-prefetch</code> per a dominis externs, <code>preload</code> per a recursos crítics d'aquesta pàgina (amb <code>as</code>) i <code>prefetch</code> per a la següent. Sense abusar-ne.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "img:not([width]), img:not([height])", "minim": 0, "maxim": 0, "missatge": "Totes les imatges amb width i height"},
+          {"selector": "img.portada[fetchpriority=\"high\"]", "missatge": "La portada amb fetchpriority=\"high\""},
+          {"selector": "img.portada[loading=\"lazy\"]", "minim": 0, "maxim": 0, "missatge": "La portada sense loading=\"lazy\""},
+          {"selector": "img.galeria[loading=\"lazy\"]", "minim": 3, "missatge": "Les 3 imatges de la galeria amb loading=\"lazy\""},
+          {"selector": "head script[src][defer]", "missatge": "L’script del head amb defer"},
+          {"selector": "head link[rel=\"preconnect\"][href=\"https://fonts.example.com\"]", "missatge": "Un link rel=\"preconnect\" cap a https://fonts.example.com"},
+          {"selector": "video[preload=\"none\"][poster]", "missatge": "El vídeo amb preload=\"none\" i poster"},
+          {"selector": "img.galeria", "minim": 3, "missatge": "Les 3 imatges de la galeria (no les esborris)"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Accelera la pàgina de l'exposició</h3>
+        <p><strong>Enunciat:</strong> la pàgina de l'exposició de fotografia de l'institut va lenta i fa salts. El codi inicial funciona, però millora'n el rendiment:
+<ol>
+  <li>Totes les imatges han de tenir <code>width</code> i <code>height</code> (les fotos són de 800 × 400).</li>
+  <li>La imatge de portada (la primera) ha de tenir <code>fetchpriority="high"</code> i <strong>no</strong> ha de ser <code>lazy</code>.</li>
+  <li>Les tres imatges de la galeria han de tenir <code>loading="lazy"</code>.</li>
+  <li>L'script del <code>&lt;head&gt;</code> ha de tenir <code>defer</code>.</li>
+  <li>La pàgina farà servir fonts del servidor <code>https://fonts.example.com</code>: afegeix-hi un <code>&lt;link rel="preconnect"&gt;</code>.</li>
+  <li>El vídeo ha de tenir <code>preload="none"</code> i un <code>poster</code> (<code>exemple/poster.jpg</code>).</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Exposició de fotografia&lt;/title&gt;
+  &lt;script src="exemple/galeria.js"&gt;&lt;/script&gt;
+  &lt;style&gt; img { max-width: 100%; height: auto; } &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Exposició de fotografia&lt;/h1&gt;
+  &lt;img class="portada" src="exemple/paisatge.svg" alt="Posta de sol a la platja"&gt;
+
+  &lt;h2&gt;Galeria&lt;/h2&gt;
+  &lt;img class="galeria" src="exemple/paisatge.svg" alt="Muntanyes nevades"&gt;
+  &lt;img class="galeria" src="exemple/paisatge.svg" alt="Camp de blat"&gt;
+  &lt;img class="galeria" src="exemple/paisatge.svg" alt="Port de pescadors"&gt;
+
+  &lt;h2&gt;Vídeo de la inauguració&lt;/h2&gt;
+  &lt;video controls width="640" height="360"&gt;
+    &lt;source src="exemple/video.mp4" type="video/mp4"&gt;
+  &lt;/video&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Cada imatge: <code>width="800" height="400"</code>. El CSS <code>height: auto</code> fa que continuïn sent adaptables.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>El <code>preconnect</code> va al <code>&lt;head&gt;</code>: <code>&lt;link rel="preconnect" href="https://fonts.example.com"&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>&lt;video controls preload="none" poster="exemple/poster.jpg" ...&gt;</code></p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Exposició de fotografia&lt;/title&gt;
+  &lt;link rel="preconnect" href="https://fonts.example.com"&gt;
+  &lt;script src="exemple/galeria.js" defer&gt;&lt;/script&gt;
+  &lt;style&gt; img { max-width: 100%; height: auto; } &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Exposició de fotografia&lt;/h1&gt;
+  &lt;img class="portada" src="exemple/paisatge.svg" alt="Posta de sol a la platja" width="800" height="400" fetchpriority="high"&gt;
+
+  &lt;h2&gt;Galeria&lt;/h2&gt;
+  &lt;img class="galeria" src="exemple/paisatge.svg" alt="Muntanyes nevades" width="800" height="400" loading="lazy"&gt;
+  &lt;img class="galeria" src="exemple/paisatge.svg" alt="Camp de blat" width="800" height="400" loading="lazy"&gt;
+  &lt;img class="galeria" src="exemple/paisatge.svg" alt="Port de pescadors" width="800" height="400" loading="lazy"&gt;
+
+  &lt;h2&gt;Vídeo de la inauguració&lt;/h2&gt;
+  &lt;video controls preload="none" poster="exemple/poster.jpg" width="640" height="360"&gt;
+    &lt;source src="exemple/video.mp4" type="video/mp4"&gt;
+  &lt;/video&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>width</code> i <code>height</code> reserven l'espai de cada imatge (menys CLS). La portada es descarrega amb prioritat (<code>fetchpriority="high"</code>), i les de la galeria només quan l'usuari s'hi acosta (<code>loading="lazy"</code>). L'script amb <code>defer</code> no atura la lectura de l'HTML, el <code>preconnect</code> avança la connexió amb el servidor de fonts, i el vídeo no es descarrega fins que es prem play.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>1. Quina mètrica mesura quant salta el contingut mentre es carrega la pàgina?</legend>
+          <label><input type="radio" name="q1" value="a"> LCP</label>
+          <label><input type="radio" name="q1" value="b"> INP</label>
+          <label><input type="radio" name="q1" value="c"> CLS</label>
+          <p class="explicacio"><em>Cumulative Layout Shift</em>. Un valor bo és inferior a 0,1.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Per què cal posar <code>width</code> i <code>height</code> a les imatges?</legend>
+          <label><input type="radio" name="q2" value="a"> Perquè el navegador en reservi l'espai abans de descarregar-les</label>
+          <label><input type="radio" name="q2" value="b"> Perquè no es puguin fer més grans</label>
+          <label><input type="radio" name="q2" value="c"> Perquè carreguin més ràpid</label>
+          <p class="explicacio">Així el text no salta quan arriba la imatge.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. A quina imatge NO hauries de posar <code>loading="lazy"</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> A les de la galeria de més avall</label>
+          <label><input type="radio" name="q3" value="b"> A la imatge principal, visible en obrir la pàgina</label>
+          <label><input type="radio" name="q3" value="c"> A les del peu de pàgina</label>
+          <p class="explicacio">A la principal li va millor <code>fetchpriority="high"</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Què fa <code>&lt;link rel="preload" href="lletra.woff2" as="font" type="font/woff2" crossorigin&gt;</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Descarrega la font amb prioritat perquè la pàgina actual la farà servir</label>
+          <label><input type="radio" name="q4" value="b"> Prepara la font per a la pàgina següent</label>
+          <label><input type="radio" name="q4" value="c"> Aplica la font a tota la pàgina</label>
+          <p class="explicacio">Per a navegacions futures seria <code>prefetch</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. Un vídeo no es reprodueix sol. Com evites que es descarregui abans que l'usuari premi play?</legend>
+          <label><input type="radio" name="q5" value="a"> <code>preload="none"</code></label>
+          <label><input type="radio" name="q5" value="b"> <code>loading="eager"</code></label>
+          <label><input type="radio" name="q5" value="c"> <code>autoplay</code></label>
+          <p class="explicacio">I amb <code>poster</code> mostres una imatge mentrestant.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació de MDN Web Docs i de Google (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Performance/HTML">Rendiment amb HTML (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img">L'element img (loading, fetchpriority, width i height)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Speculative_loading">Càrrega especulativa: preconnect, preload, prefetch</a></li>
+        <li><a href="https://developers.google.com/search/docs/appearance/core-web-vitals">Core Web Vitals (Google, en anglès)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

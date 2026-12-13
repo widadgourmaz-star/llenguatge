@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DOM i navegador · Referència · CodiClar</title>
+  <meta name="description" content="Referència dels objectes del navegador per a JavaScript: window, document, els elements, la consola, l&#x27;emmagatzematge, location, history, navigator i altres Web APIs.">
+  <link rel="stylesheet" href="../assets/css/estil.css">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/temari.js" defer></script>
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/referencia.js" defer></script>
+</head>
+<body data-arrel="../" data-pagina="referencia">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <main id="contingut" class="contenidor referencia">
+    <nav class="engrunes" aria-label="Ruta"><a href="index.html">Referència</a> › <span aria-current="page">DOM i navegador</span></nav>
+    <h1>DOM i navegador</h1>
+    <p class="entradeta">El navegador dona a JavaScript objectes per treballar amb la pàgina (el <strong>DOM</strong>) i amb la finestra. Els noms que comencen amb <strong>punt</strong>, com <code>.querySelector()</code>, es fan servir darrere de l'objecte de la secció: <code>document.querySelector("h1")</code>, <code>boto.addEventListener(...)</code>.</p>
+
+    <div class="ref-cerca">
+      <label for="cerca">Cerca</label>
+      <input type="search" id="cerca" placeholder="Escriu un mètode o una paraula (p. ex. querySelector, classList, localStorage)" autocomplete="off">
+      <p class="ref-resultat" id="resultat-cerca" role="status">219 entrades</p>
+    </div>
+
+    <details class="ref-llegenda">
+      <summary>Com es llegeix aquesta taula</summary>
+      <ul>
+        <li>El nom enllaça a la pàgina de <strong>MDN</strong> (en anglès), amb tots els detalls.</li>
+        <li><strong>Disponibilitat</strong> segueix l'indicador <strong>Baseline</strong>: <span class="estat ampli">Tots els navegadors</span> vol dir que fa més de 30 mesos que funciona a Chrome, Edge, Firefox i Safari; <span class="estat recent">Recent</span>, que ja funciona a l'última versió de tots quatre; <span class="estat limitat">Limitat</span>, que encara no funciona a tots; <span class="estat obsolet">Obsolet</span>, que no l'has de fer servir.</li>
+        <li><strong>Lliçó</strong> és la lliçó de CodiClar on s'explica.</li>
+      </ul>
+      <p>Les dades de disponibilitat són de <a href="https://github.com/web-platform-dx/web-features">web-features</a> i <a href="https://github.com/mdn/browser-compat-data">MDN browser-compat-data</a> (desembre del 2026).</p>
+    </details>
+
+    <nav class="ref-index" aria-label="Seccions">
+      <ul>
+        <li><a href="#window">window (la finestra)</a> (36)</li>
+        <li><a href="#document">document (la pàgina)</a> (24)</li>
+        <li><a href="#element">Elements</a> (49)</li>
+        <li><a href="#node">Nodes</a> (16)</li>
+        <li><a href="#esdeveniments">Esdeveniments (EventTarget i Event)</a> (10)</li>
+        <li><a href="#consola">console (la consola)</a> (15)</li>
+        <li><a href="#storage">localStorage i sessionStorage</a> (6)</li>
+        <li><a href="#location">location (la URL)</a> (12)</li>
+        <li><a href="#history">history (l&#x27;historial)</a> (7)</li>
+        <li><a href="#navigator">navigator (el navegador)</a> (10)</li>
+        <li><a href="#screen">screen (la pantalla)</a> (6)</li>
+        <li><a href="#formularis">Formularis</a> (13)</li>
+        <li><a href="#apis">Altres Web APIs</a> (15)</li>
+      </ul>
+    </nav>
+
+    <section class="ref-seccio" aria-labelledby="window">
+      <h2 id="window">window (la finestra)</h2>
+      <p>L'objecte global del navegador. No cal escriure <code>window.</code> davant: <code>alert()</code> és el mateix que <code>window.alert()</code>.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Nom</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/alert" lang="en"><code>.alert()</code></a></th>
+          <td>Mostra un missatge en una finestra que bloqueja la pàgina.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/01-introduccio/03-mostrar-resultats.html">Mostrar resultats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/confirm" lang="en"><code>.confirm()</code></a></th>
+          <td>Fa una pregunta amb Accepta i Cancel·la. Torna <code>true</code> o <code>false</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/prompt" lang="en"><code>.prompt()</code></a></th>
+          <td>Demana un text a l'usuari. Torna el text o <code>null</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout" lang="en"><code>.setTimeout()</code></a></th>
+          <td>Executa una funció una sola vegada després d'uns mil·lisegons.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/05-funcions/04-temporitzadors.html">Temporitzadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/clearTimeout" lang="en"><code>.clearTimeout()</code></a></th>
+          <td>Cancel·la un <code>setTimeout()</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/05-funcions/04-temporitzadors.html">Temporitzadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval" lang="en"><code>.setInterval()</code></a></th>
+          <td>Executa una funció repetidament, cada uns mil·lisegons.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/05-funcions/04-temporitzadors.html">Temporitzadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/clearInterval" lang="en"><code>.clearInterval()</code></a></th>
+          <td>Atura un <code>setInterval()</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/05-funcions/04-temporitzadors.html">Temporitzadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame" lang="en"><code>.requestAnimationFrame()</code></a></th>
+          <td>Executa una funció just abans del pròxim redibuixat de la pantalla. Ideal per a animacions.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/05-funcions/04-temporitzadors.html">Temporitzadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/cancelAnimationFrame" lang="en"><code>.cancelAnimationFrame()</code></a></th>
+          <td>Cancel·la un <code>requestAnimationFrame()</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/queueMicrotask" lang="en"><code>.queueMicrotask()</code></a></th>
+          <td>Executa una funció tan aviat com acabi el codi actual.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone" lang="en"><code>.structuredClone()</code></a></th>
+          <td>Fa una còpia profunda d'un valor (objectes dins d'objectes, dates, Maps...).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch" lang="en"><code>.fetch()</code></a></th>
+          <td>Fa una petició a una URL i torna una promesa amb la resposta.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/getComputedStyle" lang="en"><code>.getComputedStyle()</code></a></th>
+          <td>Els estils finals que té un element, després d'aplicar tot el CSS.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/matchMedia" lang="en"><code>.matchMedia()</code></a></th>
+          <td>Comprova una media query des de JavaScript: <code>matchMedia("(width &lt; 600px)").matches</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/scrollTo" lang="en"><code>.scrollTo()</code></a></th>
+          <td>Desplaça la pàgina fins a una posició.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/scrollBy" lang="en"><code>.scrollBy()</code></a></th>
+          <td>Desplaça la pàgina una quantitat.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/open" lang="en"><code>.open()</code></a></th>
+          <td>Obre una finestra o pestanya nova.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/close" lang="en"><code>.close()</code></a></th>
+          <td>Tanca una finestra oberta amb <code>open()</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/print" lang="en"><code>.print()</code></a></th>
+          <td>Obre el diàleg d'imprimir.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/01-introduccio/03-mostrar-resultats.html">Mostrar resultats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage" lang="en"><code>.postMessage()</code></a></th>
+          <td>Envia un missatge a una altra finestra o <code>&lt;iframe&gt;</code>, encara que sigui d'un altre origen.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/atob" lang="en"><code>.atob()</code></a></th>
+          <td>Descodifica un text Base64.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/btoa" lang="en"><code>.btoa()</code></a></th>
+          <td>Codifica un text en Base64 (només caràcters Latin-1).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/innerWidth" lang="en"><code>.innerWidth</code></a></th>
+          <td>L'amplada de la finestra en píxels CSS.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/innerHeight" lang="en"><code>.innerHeight</code></a></th>
+          <td>L'alçada de la finestra.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/scrollX" lang="en"><code>.scrollX</code></a></th>
+          <td>Quants píxels s'ha desplaçat la pàgina en horitzontal.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/scrollY" lang="en"><code>.scrollY</code></a></th>
+          <td>Quants píxels s'ha desplaçat la pàgina en vertical.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio" lang="en"><code>.devicePixelRatio</code></a></th>
+          <td>Quants píxels reals de la pantalla hi ha per cada píxel CSS.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/document" lang="en"><code>.document</code></a></th>
+          <td>El document que mostra la finestra.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/01-introduccio/03-mostrar-resultats.html">Mostrar resultats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" lang="en"><code>.localStorage</code></a></th>
+          <td>Emmagatzematge que es manté encara que tanquis el navegador.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage" lang="en"><code>.sessionStorage</code></a></th>
+          <td>Emmagatzematge que dura mentre la pestanya està oberta.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/location" lang="en"><code>.location</code></a></th>
+          <td>La URL de la pàgina (vegeu la secció <code>location</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/history" lang="en"><code>.history</code></a></th>
+          <td>L'historial de la pestanya (vegeu la secció <code>history</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/navigator" lang="en"><code>.navigator</code></a></th>
+          <td>Informació del navegador (vegeu la secció <code>navigator</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/screen" lang="en"><code>.screen</code></a></th>
+          <td>Informació de la pantalla (vegeu la secció <code>screen</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/console" lang="en"><code>.console</code></a></th>
+          <td>La consola de les eines de desenvolupament.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/01-introduccio/03-mostrar-resultats.html">Mostrar resultats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/crypto" lang="en"><code>.crypto</code></a></th>
+          <td>Funcions criptogràfiques, com <code>crypto.randomUUID()</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="document">
+      <h2 id="document">document (la pàgina)</h2>
+      <p>Representa la pàgina carregada. És el punt d'entrada al DOM.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Nom</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector" lang="en"><code>.querySelector()</code></a></th>
+          <td>El primer element que compleix un selector CSS: <code>document.querySelector(".menu a")</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/02-seleccionar-elements.html">Seleccionar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelectorAll" lang="en"><code>.querySelectorAll()</code></a></th>
+          <td>Tots els elements que compleixen un selector, en una <code>NodeList</code> que es pot recórrer amb <code>forEach()</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/02-seleccionar-elements.html">Seleccionar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementById" lang="en"><code>.getElementById()</code></a></th>
+          <td>L'element que té un <code>id</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/02-seleccionar-elements.html">Seleccionar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementsByClassName" lang="en"><code>.getElementsByClassName()</code></a></th>
+          <td>Els elements amb una classe (llista que s'actualitza sola).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/02-seleccionar-elements.html">Seleccionar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementsByTagName" lang="en"><code>.getElementsByTagName()</code></a></th>
+          <td>Els elements d'una etiqueta, com <code>p</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/02-seleccionar-elements.html">Seleccionar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementsByName" lang="en"><code>.getElementsByName()</code></a></th>
+          <td>Els elements amb un atribut <code>name</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement" lang="en"><code>.createElement()</code></a></th>
+          <td>Crea un element nou: <code>document.createElement("li")</code>. Després cal afegir-lo a la pàgina.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/03-modificar-elements.html">Modificar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/createTextNode" lang="en"><code>.createTextNode()</code></a></th>
+          <td>Crea un node de text.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/createDocumentFragment" lang="en"><code>.createDocumentFragment()</code></a></th>
+          <td>Crea un contenidor temporal per afegir molts elements de cop.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/03-modificar-elements.html">Modificar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/body" lang="en"><code>.body</code></a></th>
+          <td>L'element <code>&lt;body&gt;</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/01-que-es-el-dom.html">Què és el DOM</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/head" lang="en"><code>.head</code></a></th>
+          <td>L'element <code>&lt;head&gt;</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/01-que-es-el-dom.html">Què és el DOM</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/documentElement" lang="en"><code>.documentElement</code></a></th>
+          <td>L'element arrel, <code>&lt;html&gt;</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/01-que-es-el-dom.html">Què és el DOM</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/title" lang="en"><code>.title</code></a></th>
+          <td>El títol de la pàgina (es pot llegir i canviar).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/01-que-es-el-dom.html">Què és el DOM</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/forms" lang="en"><code>.forms</code></a></th>
+          <td>Tots els <code>&lt;form&gt;</code> de la pàgina.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/01-que-es-el-dom.html">Què és el DOM</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/images" lang="en"><code>.images</code></a></th>
+          <td>Totes les imatges de la pàgina.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/01-que-es-el-dom.html">Què és el DOM</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/links" lang="en"><code>.links</code></a></th>
+          <td>Tots els enllaços amb <code>href</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/01-que-es-el-dom.html">Què és el DOM</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/activeElement" lang="en"><code>.activeElement</code></a></th>
+          <td>L'element que té el focus.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/readyState" lang="en"><code>.readyState</code></a></th>
+          <td>Com va la càrrega: <code>"loading"</code>, <code>"interactive"</code> o <code>"complete"</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilityState" lang="en"><code>.visibilityState</code></a></th>
+          <td>Si la pestanya es veu (<code>"visible"</code>) o no (<code>"hidden"</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/URL" lang="en"><code>.URL</code></a></th>
+          <td>La URL del document.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/01-que-es-el-dom.html">Què és el DOM</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/referrer" lang="en"><code>.referrer</code></a></th>
+          <td>La URL de la pàgina d'on ve l'usuari.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/cookie" lang="en"><code>.cookie</code></a></th>
+          <td>Les galetes (*cookies*) de la pàgina, en un string.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/startViewTransition" lang="en"><code>.startViewTransition()</code></a></th>
+          <td>Fa una transició animada entre dos estats de la pàgina.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/write" lang="en"><code>.write()</code></a></th>
+          <td>Escriu HTML al document mentre es carrega. No el facis servir: si la pàgina ja s'ha carregat, l'esborra tota.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="element">
+      <h2 id="element">Elements</h2>
+      <p>Cada etiqueta de la pàgina és un element. Els obtens amb <code>querySelector()</code> i similars.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Nom</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/querySelector" lang="en"><code>.querySelector()</code></a></th>
+          <td>El primer descendent de l'element que compleix un selector.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/02-seleccionar-elements.html">Seleccionar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/querySelectorAll" lang="en"><code>.querySelectorAll()</code></a></th>
+          <td>Tots els descendents que compleixen un selector.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/02-seleccionar-elements.html">Seleccionar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/closest" lang="en"><code>.closest()</code></a></th>
+          <td>L'avantpassat més proper (o ell mateix) que compleix un selector.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/02-seleccionar-elements.html">Seleccionar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/matches" lang="en"><code>.matches()</code></a></th>
+          <td>Diu si l'element compleix un selector.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/02-seleccionar-elements.html">Seleccionar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/id" lang="en"><code>.id</code></a></th>
+          <td>L'<code>id</code> de l'element.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/02-seleccionar-elements.html">Seleccionar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/className" lang="en"><code>.className</code></a></th>
+          <td>L'atribut <code>class</code>, com a string.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/03-modificar-elements.html">Modificar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/classList" lang="en"><code>.classList</code></a></th>
+          <td>Les classes, amb mètodes <code>add()</code>, <code>remove()</code>, <code>toggle()</code>, <code>contains()</code> i <code>replace()</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/03-modificar-elements.html">Modificar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/tagName" lang="en"><code>.tagName</code></a></th>
+          <td>El nom de l'etiqueta en majúscules, com <code>"DIV"</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/04-navegacio-dom.html">Navegació pel DOM</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML" lang="en"><code>.innerHTML</code></a></th>
+          <td>L'HTML de dins de l'element. Si hi poses text de l'usuari, et poden injectar codi: per a text, millor <code>textContent</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/03-modificar-elements.html">Modificar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/outerHTML" lang="en"><code>.outerHTML</code></a></th>
+          <td>L'HTML de l'element, ell inclòs.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent" lang="en"><code>.textContent</code></a></th>
+          <td>Tot el text de l'element, sense etiquetes. Posar-hi text és segur.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/03-modificar-elements.html">Modificar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/innerText" lang="en"><code>.innerText</code></a></th>
+          <td>El text tal com es veu a la pantalla (sense el text amagat amb CSS).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/03-modificar-elements.html">Modificar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/getAttribute" lang="en"><code>.getAttribute()</code></a></th>
+          <td>El valor d'un atribut.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/03-modificar-elements.html">Modificar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/setAttribute" lang="en"><code>.setAttribute()</code></a></th>
+          <td>Posa o canvia un atribut.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/03-modificar-elements.html">Modificar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/removeAttribute" lang="en"><code>.removeAttribute()</code></a></th>
+          <td>Treu un atribut.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/03-modificar-elements.html">Modificar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/hasAttribute" lang="en"><code>.hasAttribute()</code></a></th>
+          <td>Diu si l'element té un atribut.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/toggleAttribute" lang="en"><code>.toggleAttribute()</code></a></th>
+          <td>Posa un atribut booleà si no hi és, o el treu si hi és.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/attributes" lang="en"><code>.attributes</code></a></th>
+          <td>Tots els atributs de l'element.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dataset" lang="en"><code>.dataset</code></a></th>
+          <td>Els atributs <code>data-*</code>: <code>data-preu</code> es llegeix com <code>element.dataset.preu</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/03-modificar-elements.html">Modificar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style" lang="en"><code>.style</code></a></th>
+          <td>Els estils en línia: <code>element.style.color = "red"</code>. Les propietats amb guió s'escriuen en *camelCase*: <code>backgroundColor</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/03-modificar-elements.html">Modificar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/hidden" lang="en"><code>.hidden</code></a></th>
+          <td>Amaga o mostra l'element (l'atribut <code>hidden</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/03-modificar-elements.html">Modificar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/append" lang="en"><code>.append()</code></a></th>
+          <td>Afegeix elements o text al final de l'element.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/03-modificar-elements.html">Modificar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/prepend" lang="en"><code>.prepend()</code></a></th>
+          <td>Afegeix elements o text al principi de l'element.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/03-modificar-elements.html">Modificar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/before" lang="en"><code>.before()</code></a></th>
+          <td>Afegeix elements o text just abans de l'element.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/03-modificar-elements.html">Modificar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/after" lang="en"><code>.after()</code></a></th>
+          <td>Afegeix elements o text just després de l'element.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/03-modificar-elements.html">Modificar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/remove" lang="en"><code>.remove()</code></a></th>
+          <td>Treu l'element de la pàgina.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/03-modificar-elements.html">Modificar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/replaceWith" lang="en"><code>.replaceWith()</code></a></th>
+          <td>Substitueix l'element per uns altres.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/03-modificar-elements.html">Modificar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/replaceChildren" lang="en"><code>.replaceChildren()</code></a></th>
+          <td>Substitueix tots els fills (sense arguments, el buida).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/03-modificar-elements.html">Modificar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/insertAdjacentHTML" lang="en"><code>.insertAdjacentHTML()</code></a></th>
+          <td>Insereix HTML en una posició: <code>beforebegin</code>, <code>afterbegin</code>, <code>beforeend</code> o <code>afterend</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/03-modificar-elements.html">Modificar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/insertAdjacentElement" lang="en"><code>.insertAdjacentElement()</code></a></th>
+          <td>Insereix un element en una d'aquestes posicions.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/children" lang="en"><code>.children</code></a></th>
+          <td>Els elements fills (sense nodes de text).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/04-navegacio-dom.html">Navegació pel DOM</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/firstElementChild" lang="en"><code>.firstElementChild</code></a></th>
+          <td>El primer element fill.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/04-navegacio-dom.html">Navegació pel DOM</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/lastElementChild" lang="en"><code>.lastElementChild</code></a></th>
+          <td>L'últim element fill.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/04-navegacio-dom.html">Navegació pel DOM</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/nextElementSibling" lang="en"><code>.nextElementSibling</code></a></th>
+          <td>L'element germà següent.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/04-navegacio-dom.html">Navegació pel DOM</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/previousElementSibling" lang="en"><code>.previousElementSibling</code></a></th>
+          <td>L'element germà anterior.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/04-navegacio-dom.html">Navegació pel DOM</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect" lang="en"><code>.getBoundingClientRect()</code></a></th>
+          <td>La mida i la posició de l'element respecte de la finestra.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView" lang="en"><code>.scrollIntoView()</code></a></th>
+          <td>Desplaça la pàgina perquè l'element es vegi.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollTop" lang="en"><code>.scrollTop</code></a></th>
+          <td>Quant s'ha desplaçat el contingut de l'element en vertical.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/clientWidth" lang="en"><code>.clientWidth</code></a></th>
+          <td>L'amplada interior de l'element (amb el farciment, sense vores ni barres).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/clientHeight" lang="en"><code>.clientHeight</code></a></th>
+          <td>L'alçada interior de l'element.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/offsetWidth" lang="en"><code>.offsetWidth</code></a></th>
+          <td>L'amplada total de l'element, amb vores.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/offsetHeight" lang="en"><code>.offsetHeight</code></a></th>
+          <td>L'alçada total de l'element, amb vores.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus" lang="en"><code>.focus()</code></a></th>
+          <td>Posa el focus a l'element.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/blur" lang="en"><code>.blur()</code></a></th>
+          <td>Treu el focus de l'element.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/click" lang="en"><code>.click()</code></a></th>
+          <td>Simula un clic a l'element.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/animate" lang="en"><code>.animate()</code></a></th>
+          <td>Anima l'element des de JavaScript (Web Animations API).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/requestFullscreen" lang="en"><code>.requestFullscreen()</code></a></th>
+          <td>Posa l'element en pantalla completa.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/attachShadow" lang="en"><code>.attachShadow()</code></a></th>
+          <td>Crea un Shadow DOM a l'element, per a components web.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/setHTML" lang="en"><code>.setHTML()</code></a></th>
+          <td>Posa HTML a l'element, però abans en treu el codi perillós.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="node">
+      <h2 id="node">Nodes</h2>
+      <p>Tot el que hi ha al DOM és un node: elements, text, comentaris... Aquests mètodes també compten els nodes de text.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Nom</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/appendChild" lang="en"><code>.appendChild()</code></a></th>
+          <td>Afegeix un node com a últim fill.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/03-modificar-elements.html">Modificar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/insertBefore" lang="en"><code>.insertBefore()</code></a></th>
+          <td>Afegeix un node abans d'un altre fill.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/03-modificar-elements.html">Modificar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/removeChild" lang="en"><code>.removeChild()</code></a></th>
+          <td>Treu un fill.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/replaceChild" lang="en"><code>.replaceChild()</code></a></th>
+          <td>Substitueix un fill per un altre.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/cloneNode" lang="en"><code>.cloneNode()</code></a></th>
+          <td>Copia el node. Amb <code>true</code>, també tot el que té a dins.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/03-modificar-elements.html">Modificar elements</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/contains" lang="en"><code>.contains()</code></a></th>
+          <td>Diu si un node és a dins d'aquest.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/04-navegacio-dom.html">Navegació pel DOM</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/hasChildNodes" lang="en"><code>.hasChildNodes()</code></a></th>
+          <td>Diu si té fills.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/parentNode" lang="en"><code>.parentNode</code></a></th>
+          <td>El node pare.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/04-navegacio-dom.html">Navegació pel DOM</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/parentElement" lang="en"><code>.parentElement</code></a></th>
+          <td>L'element pare.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/04-navegacio-dom.html">Navegació pel DOM</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/childNodes" lang="en"><code>.childNodes</code></a></th>
+          <td>Tots els fills, també els nodes de text.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/04-navegacio-dom.html">Navegació pel DOM</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/firstChild" lang="en"><code>.firstChild</code></a></th>
+          <td>El primer fill (pot ser text).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/04-navegacio-dom.html">Navegació pel DOM</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/lastChild" lang="en"><code>.lastChild</code></a></th>
+          <td>L'últim fill.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/04-navegacio-dom.html">Navegació pel DOM</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/nextSibling" lang="en"><code>.nextSibling</code></a></th>
+          <td>El germà següent (pot ser text).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/04-navegacio-dom.html">Navegació pel DOM</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/previousSibling" lang="en"><code>.previousSibling</code></a></th>
+          <td>El germà anterior.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/04-navegacio-dom.html">Navegació pel DOM</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/nodeType" lang="en"><code>.nodeType</code></a></th>
+          <td>El tipus de node: <code>1</code> és un element i <code>3</code> un text.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/04-navegacio-dom.html">Navegació pel DOM</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/nodeName" lang="en"><code>.nodeName</code></a></th>
+          <td>El nom del node: l'etiqueta, o <code>"#text"</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/04-navegacio-dom.html">Navegació pel DOM</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="esdeveniments">
+      <h2 id="esdeveniments">Esdeveniments (EventTarget i Event)</h2>
+      <p>Per reaccionar al que fa l'usuari. La llista d'esdeveniments és a la pàgina d'esdeveniments.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Nom</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener" lang="en"><code>.addEventListener()</code></a></th>
+          <td>Executa una funció quan passa un esdeveniment: <code>boto.addEventListener("click", fes)</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/removeEventListener" lang="en"><code>.removeEventListener()</code></a></th>
+          <td>Deixa d'escoltar un esdeveniment (cal passar la mateixa funció).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/dispatchEvent" lang="en"><code>.dispatchEvent()</code></a></th>
+          <td>Llança un esdeveniment des de codi.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Event/target" lang="en"><code>.target</code></a></th>
+          <td>L'element on ha passat l'esdeveniment.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Event/currentTarget" lang="en"><code>.currentTarget</code></a></th>
+          <td>L'element que té l'oient que s'està executant.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Event/type" lang="en"><code>.type</code></a></th>
+          <td>El nom de l'esdeveniment, com <code>"click"</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault" lang="en"><code>.preventDefault()</code></a></th>
+          <td>Evita l'acció per defecte (per exemple, que un formulari s'enviï o un enllaç s'obri).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Event/stopPropagation" lang="en"><code>.stopPropagation()</code></a></th>
+          <td>Evita que l'esdeveniment arribi als elements pare.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Event/timeStamp" lang="en"><code>.timeStamp</code></a></th>
+          <td>Quan ha passat l'esdeveniment.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Event/Event" lang="en"><code>new Event()</code></a></th>
+          <td>Crea un esdeveniment per llançar-lo amb <code>dispatchEvent()</code>. Per enviar dades, <code>new CustomEvent(nom, { detail })</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="consola">
+      <h2 id="consola">console (la consola)</h2>
+      <p>Per escriure missatges a la consola de les eines de desenvolupament (F12).</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Nom</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/console/log_static" lang="en"><code>.log()</code></a></th>
+          <td>Escriu un missatge.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/08-errors-depuracio/03-depuracio.html">Depuració</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/console/info_static" lang="en"><code>.info()</code></a></th>
+          <td>Escriu un missatge informatiu.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/08-errors-depuracio/03-depuracio.html">Depuració</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/console/warn_static" lang="en"><code>.warn()</code></a></th>
+          <td>Escriu un avís (en groc).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/01-introduccio/03-mostrar-resultats.html">Mostrar resultats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/console/error_static" lang="en"><code>.error()</code></a></th>
+          <td>Escriu un error (en vermell).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/01-introduccio/03-mostrar-resultats.html">Mostrar resultats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/console/debug_static" lang="en"><code>.debug()</code></a></th>
+          <td>Escriu un missatge de depuració.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/console/table_static" lang="en"><code>.table()</code></a></th>
+          <td>Mostra un array o un objecte en forma de taula.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/08-errors-depuracio/03-depuracio.html">Depuració</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/console/dir_static" lang="en"><code>.dir()</code></a></th>
+          <td>Mostra totes les propietats d'un objecte.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/08-errors-depuracio/03-depuracio.html">Depuració</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/console/group_static" lang="en"><code>.group()</code></a></th>
+          <td>Comença un grup de missatges sagnats.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/08-errors-depuracio/03-depuracio.html">Depuració</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/console/groupEnd_static" lang="en"><code>.groupEnd()</code></a></th>
+          <td>Acaba el grup.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/08-errors-depuracio/03-depuracio.html">Depuració</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/console/time_static" lang="en"><code>.time()</code></a></th>
+          <td>Engega un cronòmetre.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/08-errors-depuracio/03-depuracio.html">Depuració</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/console/timeEnd_static" lang="en"><code>.timeEnd()</code></a></th>
+          <td>Atura el cronòmetre i mostra quant ha trigat.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/08-errors-depuracio/03-depuracio.html">Depuració</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/console/count_static" lang="en"><code>.count()</code></a></th>
+          <td>Compta quantes vegades s'ha cridat amb la mateixa etiqueta.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/08-errors-depuracio/03-depuracio.html">Depuració</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/console/assert_static" lang="en"><code>.assert()</code></a></th>
+          <td>Escriu un error només si una condició és falsa.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/08-errors-depuracio/03-depuracio.html">Depuració</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/console/trace_static" lang="en"><code>.trace()</code></a></th>
+          <td>Mostra per quines funcions s'ha arribat fins aquí.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/08-errors-depuracio/03-depuracio.html">Depuració</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/console/clear_static" lang="en"><code>.clear()</code></a></th>
+          <td>Esborra la consola.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/08-errors-depuracio/03-depuracio.html">Depuració</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="storage">
+      <h2 id="storage">localStorage i sessionStorage</h2>
+      <p>Guarden parelles de clau i valor de text al navegador. Per guardar objectes, converteix-los amb <code>JSON.stringify()</code>.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Nom</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Storage/setItem" lang="en"><code>.setItem()</code></a></th>
+          <td>Guarda un valor: <code>localStorage.setItem("tema", "fosc")</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/04-altres-web-apis.html">Altres Web APIs</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Storage/getItem" lang="en"><code>.getItem()</code></a></th>
+          <td>Llegeix un valor (o <code>null</code> si no hi és).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/04-altres-web-apis.html">Altres Web APIs</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Storage/removeItem" lang="en"><code>.removeItem()</code></a></th>
+          <td>Esborra una clau.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/04-altres-web-apis.html">Altres Web APIs</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Storage/clear" lang="en"><code>.clear()</code></a></th>
+          <td>Ho esborra tot.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/04-altres-web-apis.html">Altres Web APIs</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Storage/key" lang="en"><code>.key()</code></a></th>
+          <td>El nom de la clau d'una posició.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/04-altres-web-apis.html">Altres Web APIs</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Storage/length" lang="en"><code>.length</code></a></th>
+          <td>Quantes claus hi ha.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="location">
+      <h2 id="location">location (la URL)</h2>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Nom</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Location/href" lang="en"><code>.href</code></a></th>
+          <td>La URL completa. Si la canvies, el navegador hi va.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Location/protocol" lang="en"><code>.protocol</code></a></th>
+          <td>El protocol, com <code>"https:"</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Location/host" lang="en"><code>.host</code></a></th>
+          <td>El domini i el port.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Location/hostname" lang="en"><code>.hostname</code></a></th>
+          <td>El domini, com <code>"exemple.cat"</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Location/port" lang="en"><code>.port</code></a></th>
+          <td>El port.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Location/origin" lang="en"><code>.origin</code></a></th>
+          <td>El protocol, el domini i el port.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Location/pathname" lang="en"><code>.pathname</code></a></th>
+          <td>La ruta, com <code>"/cursos/js.html"</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Location/search" lang="en"><code>.search</code></a></th>
+          <td>La part de la consulta, com <code>"?q=hola"</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Location/hash" lang="en"><code>.hash</code></a></th>
+          <td>La part del fragment, com <code>"#seccio"</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Location/assign" lang="en"><code>.assign()</code></a></th>
+          <td>Va a una altra URL (queda a l'historial).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Location/replace" lang="en"><code>.replace()</code></a></th>
+          <td>Va a una altra URL sense deixar la d'ara a l'historial.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Location/reload" lang="en"><code>.reload()</code></a></th>
+          <td>Torna a carregar la pàgina.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="history">
+      <h2 id="history">history (l&#x27;historial)</h2>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Nom</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/History/back" lang="en"><code>.back()</code></a></th>
+          <td>Torna a la pàgina anterior.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/History/forward" lang="en"><code>.forward()</code></a></th>
+          <td>Va a la pàgina següent.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/History/go" lang="en"><code>.go()</code></a></th>
+          <td>Es mou un nombre de pàgines enrere (negatiu) o endavant.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/History/length" lang="en"><code>.length</code></a></th>
+          <td>Quantes entrades té l'historial de la pestanya.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/History/pushState" lang="en"><code>.pushState()</code></a></th>
+          <td>Afegeix una entrada a l'historial i canvia la URL sense carregar cap pàgina.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/History/replaceState" lang="en"><code>.replaceState()</code></a></th>
+          <td>Canvia l'entrada actual de l'historial sense carregar res.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/History/state" lang="en"><code>.state</code></a></th>
+          <td>Les dades de l'entrada actual (les de <code>pushState()</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="navigator">
+      <h2 id="navigator">navigator (el navegador)</h2>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Nom</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Navigator/language" lang="en"><code>.language</code></a></th>
+          <td>L'idioma preferit de l'usuari, com <code>"ca"</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Navigator/languages" lang="en"><code>.languages</code></a></th>
+          <td>Tots els idiomes preferits, en ordre.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine" lang="en"><code>.onLine</code></a></th>
+          <td>Si el navegador té connexió.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Navigator/userAgent" lang="en"><code>.userAgent</code></a></th>
+          <td>El text que identifica el navegador. No el facis servir per detectar funcionalitats.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Navigator/cookieEnabled" lang="en"><code>.cookieEnabled</code></a></th>
+          <td>Si les galetes estan activades.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Navigator/clipboard" lang="en"><code>.clipboard</code></a></th>
+          <td>Llegir i escriure al porta-retalls: <code>navigator.clipboard.writeText("...")</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Navigator/geolocation" lang="en"><code>.geolocation</code></a></th>
+          <td>La ubicació de l'usuari, si dona permís.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/04-altres-web-apis.html">Altres Web APIs</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Navigator/share" lang="en"><code>.share()</code></a></th>
+          <td>Obre el menú de compartir del sistema.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Navigator/serviceWorker" lang="en"><code>.serviceWorker</code></a></th>
+          <td>Per registrar *service workers* (per a webs que funcionen sense connexió).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Navigator/maxTouchPoints" lang="en"><code>.maxTouchPoints</code></a></th>
+          <td>Quants dits detecta la pantalla tàctil a la vegada.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="screen">
+      <h2 id="screen">screen (la pantalla)</h2>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Nom</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Screen/width" lang="en"><code>.width</code></a></th>
+          <td>L'amplada de la pantalla.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Screen/height" lang="en"><code>.height</code></a></th>
+          <td>L'alçada de la pantalla.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Screen/availWidth" lang="en"><code>.availWidth</code></a></th>
+          <td>L'amplada disponible (sense barres del sistema).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Screen/availHeight" lang="en"><code>.availHeight</code></a></th>
+          <td>L'alçada disponible.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Screen/colorDepth" lang="en"><code>.colorDepth</code></a></th>
+          <td>Quants bits de color té la pantalla.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Screen/orientation" lang="en"><code>.orientation</code></a></th>
+          <td>L'orientació de la pantalla (vertical o horitzontal).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="formularis">
+      <h2 id="formularis">Formularis</h2>
+      <p>Propietats i mètodes dels camps i formularis.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Nom</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/value" lang="en"><code>.value</code></a></th>
+          <td>El valor d'un camp (<code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code>). Sempre és un string.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/06-formularis.html">Formularis i inputs</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/valueAsNumber" lang="en"><code>.valueAsNumber</code></a></th>
+          <td>El valor d'un <code>&lt;input&gt;</code> numèric o de data, com a número.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/06-formularis.html">Formularis i inputs</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/checked" lang="en"><code>.checked</code></a></th>
+          <td>Si una casella o un botó d'opció està marcat.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/06-formularis.html">Formularis i inputs</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/disabled" lang="en"><code>.disabled</code></a></th>
+          <td>Si el camp està desactivat.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/checkValidity" lang="en"><code>.checkValidity()</code></a></th>
+          <td>Diu si el camp (o el formulari) és vàlid.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/06-formularis.html">Formularis i inputs</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/reportValidity" lang="en"><code>.reportValidity()</code></a></th>
+          <td>Com <code>checkValidity()</code>, però també mostra el missatge d'error.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/06-formularis.html">Formularis i inputs</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/setCustomValidity" lang="en"><code>.setCustomValidity()</code></a></th>
+          <td>Posa un missatge d'error propi (amb <code>""</code> el treu).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/06-formularis.html">Formularis i inputs</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/validity" lang="en"><code>.validity</code></a></th>
+          <td>L'estat de validació, amb propietats com <code>valueMissing</code> o <code>typeMismatch</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/06-formularis.html">Formularis i inputs</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/submit" lang="en"><code>.submit()</code></a></th>
+          <td>Envia el formulari (sense validar-lo ni llançar l'esdeveniment <code>submit</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/06-formularis.html">Formularis i inputs</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/requestSubmit" lang="en"><code>.requestSubmit()</code></a></th>
+          <td>Envia el formulari com si l'usuari hi fes clic: valida i llança <code>submit</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/06-formularis.html">Formularis i inputs</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/reset" lang="en"><code>.reset()</code></a></th>
+          <td>Torna el formulari als valors inicials.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/06-formularis.html">Formularis i inputs</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/elements" lang="en"><code>.elements</code></a></th>
+          <td>Tots els camps del formulari.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/06-formularis.html">Formularis i inputs</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/FormData/FormData" lang="en"><code>new FormData()</code></a></th>
+          <td>Llegeix tots els camps d'un formulari: <code>new FormData(formulari)</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/06-formularis.html">Formularis i inputs</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="apis">
+      <h2 id="apis">Altres Web APIs</h2>
+      <p>Algunes de les APIs més útils del navegador.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Nom</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Response/json" lang="en"><code>Response.json()</code></a></th>
+          <td>Llegeix el cos d'una resposta de <code>fetch()</code> com a JSON.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/URL/URL" lang="en"><code>new URL()</code></a></th>
+          <td>Llegeix i construeix URLs per parts.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/URLSearchParams" lang="en"><code>new URLSearchParams()</code></a></th>
+          <td>Llegeix i construeix la part <code>?clau=valor</code> d'una URL.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/AbortController/AbortController" lang="en"><code>new AbortController()</code></a></th>
+          <td>Permet cancel·lar un <code>fetch()</code> o altres operacions.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Crypto/randomUUID" lang="en"><code>crypto.randomUUID()</code></a></th>
+          <td>Genera un identificador únic aleatori.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/IntersectionObserver" lang="en"><code>new IntersectionObserver()</code></a></th>
+          <td>Avisa quan un element entra o surt de la part visible de la pàgina.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver/ResizeObserver" lang="en"><code>new ResizeObserver()</code></a></th>
+          <td>Avisa quan un element canvia de mida.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver/MutationObserver" lang="en"><code>new MutationObserver()</code></a></th>
+          <td>Avisa quan canvia el DOM.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Worker/Worker" lang="en"><code>new Worker()</code></a></th>
+          <td>Executa un fitxer JavaScript en un altre fil, sense bloquejar la pàgina.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/WebSocket/WebSocket" lang="en"><code>new WebSocket()</code></a></th>
+          <td>Connexió permanent de dues direccions amb un servidor.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Notification/Notification" lang="en"><code>new Notification()</code></a></th>
+          <td>Mostra una notificació del sistema (amb permís).</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/getCurrentPosition" lang="en"><code>getCurrentPosition()</code></a></th>
+          <td>Demana la ubicació actual: <code>navigator.geolocation.getCurrentPosition(funcio)</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/04-altres-web-apis.html">Altres Web APIs</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Blob/Blob" lang="en"><code>new Blob()</code></a></th>
+          <td>Un bloc de dades, com un fitxer en memòria.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/FileReader/FileReader" lang="en"><code>new FileReader()</code></a></th>
+          <td>Llegeix fitxers que tria l'usuari.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/getContext" lang="en"><code>getContext()</code></a></th>
+          <td>Obté el context de dibuix d'un <code>&lt;canvas&gt;</code>: <code>canvas.getContext("2d")</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <p class="ref-cap" id="cap-resultat" hidden>No hi ha cap resultat per a aquesta cerca.</p>
+
+    <h2 id="altres">Altres referències</h2>
+    <ul>
+      <li><a href="js-esdeveniments.html">Esdeveniments</a></li>
+      <li><a href="js-objectes.html">Objectes de JavaScript</a></li>
+      <li><a href="js-sentencies.html">Sentències i operadors de JavaScript</a></li>
+      <li><a href="html-etiquetes.html">Etiquetes HTML</a></li>
+      <li><a href="index.html">Totes les referències</a></li>
+    </ul>
+  </main>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mètodes d'array · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Els mètodes per buscar (indexOf, includes, find), extreure i modificar (slice, splice, concat, join, flat, fill), crear (Array.from) i ordenar arrays (sort, reverse), i les versions que no modifiquen l&#x27;original (toSorted, toReversed, toSpliced, with).">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-06-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Mètodes d'array</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="65"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Buscar elements amb <code>indexOf</code>, <code>includes</code>, <code>find</code> i <code>findIndex</code>.</li>
+          <li>Extreure, inserir i treure elements amb <code>slice</code> i <code>splice</code>, i saber-ne la diferència.</li>
+          <li>Convertir entre arrays i text amb <code>join</code> i <code>split</code>, i crear arrays amb <code>Array.from</code>.</li>
+          <li>Ordenar números i textos correctament amb <code>sort</code> i una funció de comparació.</li>
+          <li>Saber quins mètodes modifiquen l'array i fer servir les versions que no ho fan.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="buscar">Buscar</h2>
+      <p>Per buscar un valor concret:</p>
+      <pre><code>const classe = ["Marta", "Pau", "Laia", "Pau"];
+
+classe.indexOf("Pau");      // 1  (primera posició)
+classe.lastIndexOf("Pau");  // 3  (última posició)
+classe.indexOf("Nil");      // -1 (no hi és)
+classe.includes("Laia");    // true</code></pre>
+      <ul>
+        <li><code>indexOf</code> torna la posició o <strong><code>-1</code></strong> si no el troba. Per això la comprovació típica és <code>if (llista.indexOf(x) !== -1)</code>.</li>
+        <li>Si només vols saber si hi és, <code>includes</code> és més clar. A més, <code>includes</code> troba <code>NaN</code> i <code>indexOf</code> no.</li>
+      </ul>
+      <p>Per buscar segons una <strong>condició</strong>, hi ha mètodes que reben una funció (un callback) que es crida per a cada element fins que torna <code>true</code>:</p>
+      <pre><code>const notes = [4.5, 7, 3, 9, 6];
+
+notes.find((n) =&gt; n &gt;= 5);           // 7  (el primer que compleix)
+notes.findIndex((n) =&gt; n &gt;= 5);      // 1  (la seva posició)
+notes.findLast((n) =&gt; n &lt; 5);        // 3  (l'últim que compleix)
+notes.findLastIndex((n) =&gt; n &lt; 5);   // 2
+notes.find((n) =&gt; n &gt; 10);           // undefined (cap)</code></pre>
+      <p>Si no en troben cap, <code>find</code> i <code>findLast</code> tornen <code>undefined</code>, i <code>findIndex</code> i <code>findLastIndex</code> tornen <code>-1</code>.</p>
+      <h2 id="slice">slice: copiar un tros</h2>
+      <p><code>slice(inici, fi)</code> torna un array <strong>nou</strong> amb els elements des de <code>inici</code> fins <strong>abans de</strong> <code>fi</code>. No modifica l'original:</p>
+      <pre><code>const a = ["Marta", "Pau", "Laia", "Jordi", "Ona"];
+
+a.slice(1, 3);   // ["Pau", "Laia"]   (posicions 1 i 2)
+a.slice(2);      // ["Laia", "Jordi", "Ona"] (fins al final)
+a.slice(-2);     // ["Jordi", "Ona"]  (els dos últims)
+a.slice();       // una còpia de tot</code></pre>
+      <h2 id="splice">splice: treure i inserir pel mig</h2>
+      <p><code>splice(inici, quants, ...nous)</code> <strong>modifica</strong> l'array: a partir de la posició <code>inici</code>, treu <code>quants</code> elements i hi posa els <code>nous</code>. Torna un array amb els elements que ha tret.</p>
+      <pre><code>const a = ["Marta", "Pau", "Laia", "Jordi", "Ona"];
+
+a.splice(1, 2);            // treu Pau i Laia; torna ["Pau", "Laia"]
+// a = ["Marta", "Jordi", "Ona"]
+
+a.splice(1, 0, "Nil");     // no treu res i insereix Nil a la posició 1
+// a = ["Marta", "Nil", "Jordi", "Ona"]
+
+a.splice(2, 1, "Pere");    // substitueix Jordi per Pere
+// a = ["Marta", "Nil", "Pere", "Ona"]</code></pre>
+      <p>Per treure un valor concret, es combina amb <code>indexOf</code>, i comprovant que hi és (si no, <code>splice(-1, 1)</code> treuria l'últim!):</p>
+      <pre><code>const i = a.indexOf("Nil");
+if (i !== -1) {
+  a.splice(i, 1);
+}</code></pre>
+      <p><code>slice</code> i <code>splice</code> s'assemblen molt en el nom: recorda que <code>slice</code> <strong>copia</strong> i <code>splice</code> <strong>talla</strong>.</p>
+      <h2 id="unir">Unir, convertir a text i aplanar</h2>
+      <pre><code>const grupA = ["Marta", "Pau"];
+const grupB = ["Laia"];
+
+grupA.concat(grupB);       // ["Marta", "Pau", "Laia"] (array nou)
+[...grupA, ...grupB];      // el mateix, amb ...
+
+grupA.join(", ");          // "Marta, Pau"
+grupA.join("");            // "MartaPau"
+grupA.toString();          // "Marta,Pau"
+
+"dl,dt,dc".split(",");     // ["dl", "dt", "dc"] (de text a array)
+
+[1, [2, [3]]].flat();          // [1, 2, [3]] (un nivell)
+[1, [2, [3]]].flat(Infinity);  // [1, 2, 3]   (tots els nivells)</code></pre>
+      <p><code>join</code> és el contrari de <code>split</code> (mètode dels strings).</p>
+      <h2 id="crear">Crear arrays</h2>
+      <pre><code>Array.from("hola");                        // ["h", "o", "l", "a"]
+Array.from({ length: 5 }, (_, i) =&gt; i + 1); // [1, 2, 3, 4, 5]
+Array.of(3);                               // [3] (no 3 posicions buides)
+new Array(3).fill(0);                      // [0, 0, 0]</code></pre>
+      <p><code>Array.from</code> converteix en array qualsevol cosa que es pugui recórrer (un text, un <code>Set</code>, una llista d'elements del DOM...) i, opcionalment, transforma cada element amb una funció. El <code>_</code> és un nom de paràmetre que, per costum, indica "aquest no el faig servir".</p>
+      <h2 id="sort">Ordenar: sort</h2>
+      <p><code>sort()</code> ordena l'array <strong>modificant-lo</strong>. Però, sense arguments, <strong>converteix els elements en text</strong> i els ordena com a text, caràcter a caràcter:</p>
+      <pre><code>[10, 1, 5, 100].sort();   // [1, 10, 100, 5]  ← "10" va abans que "5"</code></pre>
+      <p>Per ordenar números cal passar una <strong>funció de comparació</strong> <code>(a, b) =&gt;</code> que torni un número <strong>negatiu</strong> si <code>a</code> va abans, <strong>positiu</strong> si <code>b</code> va abans, i <strong>0</strong> si és igual. Restar-los ho fa:</p>
+      <pre><code>[10, 1, 5, 100].sort((a, b) =&gt; a - b);   // [1, 5, 10, 100] (ascendent)
+[10, 1, 5, 100].sort((a, b) =&gt; b - a);   // [100, 10, 5, 1] (descendent)</code></pre>
+      <p>Amb textos, l'ordre per defecte segueix els codis Unicode: les majúscules van abans que les minúscules, i les lletres amb accent van al final. Per a un ordre alfabètic correcte en català, fes servir <code>localeCompare</code>:</p>
+      <pre><code>["Òscar", "avió", "Ona", "Àlex"].sort();
+// ["Ona", "avió", "Àlex", "Òscar"]  ← no és alfabètic
+
+["Òscar", "avió", "Ona", "Àlex"].sort((a, b) =&gt; a.localeCompare(b, "ca"));
+// ["Àlex", "avió", "Ona", "Òscar"]</code></pre>
+      <p><code>reverse()</code> inverteix l'ordre (també modificant l'array).</p>
+      <h2 id="copia">Modificar o no modificar</h2>
+      <p>Alguns mètodes canvien l'array original i d'altres en tornen un de nou. Confondre'ls és una font d'errors habitual, sobretot quan l'array es fa servir en altres llocs.</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Modifica l'original</th><th>Torna un array nou</th></tr></thead>
+  <tbody>
+    <tr><td><code>push</code>, <code>pop</code>, <code>shift</code>, <code>unshift</code></td><td><code>slice</code>, <code>concat</code>, <code>flat</code></td></tr>
+    <tr><td><code>splice</code></td><td><code>toSpliced</code></td></tr>
+    <tr><td><code>sort</code></td><td><code>toSorted</code></td></tr>
+    <tr><td><code>reverse</code></td><td><code>toReversed</code></td></tr>
+    <tr><td><code>llista[i] = valor</code></td><td><code>with(i, valor)</code></td></tr>
+    <tr><td><code>fill</code></td><td><code>Array.from</code>, <code>[...llista]</code></td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Els quatre mètodes <code>toSorted</code>, <code>toReversed</code>, <code>toSpliced</code> i <code>with</code> van arribar a ES2023 justament per això: fan el mateix que els seus germans, però <strong>sense tocar l'original</strong>. Funcionen a tots els navegadors actuals.</p>
+      <pre><code>const notes = [7, 4, 9];
+const ordenades = notes.toSorted((a, b) =&gt; a - b);   // [4, 7, 9]
+console.log(notes);                                  // [7, 4, 9] (intacte)
+
+notes.with(1, 5);   // [7, 5, 9]</code></pre>
+      <p>Amb <code>sort</code> i <code>reverse</code> hi ha un parany: a més de modificar l'array, <strong>el tornen</strong>. Per això <code>const b = a.sort()</code> fa que <code>a</code> i <code>b</code> siguin el mateix array ordenat. Si vols conservar l'original, fes servir <code>toSorted</code>, o bé <code>[...a].sort()</code>.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia les condicions dels <code>find</code>.</p>
+      <div class="editor" data-titol="Prova-ho: buscar" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const classe = ["Marta", "Pau", "Laia", "Pau"];
+  console.log(classe.indexOf("Pau"), classe.lastIndexOf("Pau"), classe.indexOf("Nil"));
+  console.log(classe.includes("Laia"));
+
+  const notes = [4.5, 7, 3, 9, 6];
+  console.log("Primer aprovat:", notes.find((n) =&gt; n &gt;= 5));
+  console.log("Posició:", notes.findIndex((n) =&gt; n &gt;= 5));
+  console.log("Últim suspès:", notes.findLast((n) =&gt; n &lt; 5));
+  console.log("Més de 10:", notes.find((n) =&gt; n &gt; 10));
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Mira què torna cada un i com queda l'array.</p>
+      <div class="editor" data-titol="Prova-ho: slice i splice" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const a = ["Marta", "Pau", "Laia", "Jordi", "Ona"];
+
+  console.log("slice(1, 3):", a.slice(1, 3), "a:", a);
+
+  console.log("splice(1, 2) torna:", a.splice(1, 2), "a:", a);
+  a.splice(1, 0, "Nil");
+  console.log("després d'inserir Nil:", a);
+
+  const i = a.indexOf("Nil");
+  if (i !== -1) {
+    a.splice(i, 1);
+  }
+  console.log("després de treure Nil:", a);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Compara el <code>sort</code> sense funció amb el que en porta.</p>
+      <div class="editor" data-titol="Prova-ho: ordenar" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const nombres = [10, 1, 5, 100];
+  console.log("sort():", [...nombres].sort());
+  console.log("ascendent:", nombres.toSorted((a, b) =&gt; a - b));
+  console.log("descendent:", nombres.toSorted((a, b) =&gt; b - a));
+  console.log("original:", nombres);
+
+  const noms = ["Òscar", "avió", "Ona", "Àlex"];
+  console.log("sort():", noms.toSorted());
+  console.log("localeCompare:", noms.toSorted((a, b) =&gt; a.localeCompare(b, "ca")));
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Ordenar números sense funció</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>[25, 3, 100].sort();   // [100, 25, 3]</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>[25, 3, 100].sort((a, b) =&gt; a - b);   // [3, 25, 100]</code></pre>
+          <p>Sense funció, <code>sort</code> compara com a text.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>splice amb un índex -1</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const i = llista.indexOf("Nil");   // -1 si no hi és
+llista.splice(i, 1);   // treu l'últim!</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const i = llista.indexOf("Nil");
+if (i !== -1) {
+  llista.splice(i, 1);
+}</code></pre>
+          <p>Un índex negatiu compta des del final.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Comprovar indexOf com a booleà</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>if (llista.indexOf("Marta")) { ... }   // falla si és a la posició 0</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>if (llista.includes("Marta")) { ... }</code></pre>
+          <p>La posició 0 és falsy; <code>-1</code> és truthy.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar que sort no toqui l'original</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const ordenades = notes.sort((a, b) =&gt; a - b);
+// notes també ha quedat ordenat</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const ordenades = notes.toSorted((a, b) =&gt; a - b);</code></pre>
+          <p><code>sort</code> modifica l'array i el torna.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>indexOf</code> (o <code>-1</code>), <code>includes</code>, i <code>find</code>/<code>findIndex</code>/<code>findLast</code> amb una condició.</li>
+          <li><code>slice(inici, fi)</code> copia un tros; <code>splice(inici, quants, ...nous)</code> treu i insereix modificant l'array.</li>
+          <li><code>join</code> converteix l'array en text; <code>split</code> fa el contrari. <code>flat</code> aplana arrays niats.</li>
+          <li><code>Array.from</code> crea arrays a partir de textos, sets, llistes del DOM o <code>{ length: n }</code>.</li>
+          <li>Per ordenar números: <code>sort((a, b) =&gt; a - b)</code>. Per a textos en català: <code>localeCompare(b, "ca")</code>.</li>
+          <li><code>toSorted</code>, <code>toReversed</code>, <code>toSpliced</code> i <code>with</code> fan el mateix sense modificar l'original.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "posicio([&#39;Pau&#39;, &#39;Laia&#39;, &#39;Jordi&#39;], &#39;Pau&#39;) === 1 &amp;&amp; posicio([&#39;Pau&#39;, &#39;Laia&#39;, &#39;Jordi&#39;], &#39;Jordi&#39;) === 3", "missatge": "posicio torna 1 per al primer i 3 per al tercer"},
+          {"js": "posicio([&#39;Pau&#39;, &#39;Laia&#39;], &#39;Nil&#39;) === 0", "missatge": "posicio torna 0 si el nom no hi és"},
+          {"js": "(function(){ const l = [&#39;Pau&#39;, &#39;Laia&#39;, &#39;Jordi&#39;, &#39;Laia&#39;]; const r = treu(l, &#39;Laia&#39;); return Array.isArray(r) &amp;&amp; r.join(&#39;,&#39;) === &#39;Pau,Jordi,Laia&#39; &amp;&amp; l.join(&#39;,&#39;) === &#39;Pau,Laia,Jordi,Laia&#39;; })()", "missatge": "treu([&#39;Pau&#39;, &#39;Laia&#39;, &#39;Jordi&#39;, &#39;Laia&#39;], &#39;Laia&#39;) torna [&#39;Pau&#39;, &#39;Jordi&#39;, &#39;Laia&#39;] i l&#39;original no canvia"},
+          {"js": "(function(){ const l = [&#39;Pau&#39;, &#39;Laia&#39;]; const r = treu(l, &#39;Nil&#39;); return Array.isArray(r) &amp;&amp; r !== l &amp;&amp; r.join(&#39;,&#39;) === &#39;Pau,Laia&#39; &amp;&amp; l.length === 2; })()", "missatge": "Si el nom no hi és, treu torna una còpia (un array nou) igual"},
+          {"js": "(function(){ const n = [7, 10, 4.5, 9, 100]; const r = ordena(n); return Array.isArray(r) &amp;&amp; r.join(&#39;,&#39;) === &#39;100,10,9,7,4.5&#39; &amp;&amp; n.join(&#39;,&#39;) === &#39;7,10,4.5,9,100&#39;; })()", "missatge": "ordena([7, 10, 4.5, 9, 100]) torna [100, 10, 9, 7, 4.5] i l&#39;original no canvia"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La llista d'espera</h3>
+        <p>Escriu tres funcions que treballin amb arrays <strong>sense modificar mai l'array que reben</strong>:</p>
+      <ol>
+        <li><code>posicio(llista, nom)</code>: torna la posició del nom <strong>comptant des d'1</strong> (el primer és el 1), o <code>0</code> si no hi és. Ex.: <code>posicio(["Pau", "Laia"], "Laia")</code> → <code>2</code>.</li>
+        <li><code>treu(llista, nom)</code>: torna un array <strong>nou</strong> sense aquell nom (la primera vegada que apareix). Si no hi és, torna una còpia igual.</li>
+        <li><code>ordena(notes)</code>: torna un array <strong>nou</strong> amb les notes de més alta a més baixa. Ex.: <code>ordena([7, 10, 4.5])</code> → <code>[10, 7, 4.5]</code>.</li>
+      </ol>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  function posicio(llista, nom) {
+
+  }
+
+  function treu(llista, nom) {
+
+  }
+
+  function ordena(notes) {
+
+  }
+
+  const espera = ["Pau", "Laia", "Jordi", "Ona"];
+  console.log(posicio(espera, "Jordi"));
+  console.log(treu(espera, "Laia"));
+  console.log(ordena([7, 10, 4.5, 9]));
+  console.log(espera);
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>posicio: <code>indexOf</code> torna -1 si no hi és. Si li sumes 1, què passa amb el -1?</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>treu: busca la posició amb <code>indexOf</code>. Si és -1, torna <code>[...llista]</code>; si no, <code>llista.toSpliced(i, 1)</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>ordena: <code>notes.toSorted((a, b) =&gt; b - a)</code>. Sense funció, el 100 aniria malament.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  function posicio(llista, nom) {
+    return llista.indexOf(nom) + 1;
+  }
+
+  function treu(llista, nom) {
+    const i = llista.indexOf(nom);
+    if (i === -1) {
+      return [...llista];
+    }
+    return llista.toSpliced(i, 1);
+  }
+
+  function ordena(notes) {
+    return notes.toSorted((a, b) =&gt; b - a);
+  }
+
+  const espera = ["Pau", "Laia", "Jordi", "Ona"];
+  console.log(posicio(espera, "Jordi"));
+  console.log(treu(espera, "Laia"));
+  console.log(ordena([7, 10, 4.5, 9]));
+  console.log(espera);
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>indexOf</code> comença a comptar per 0 i torna -1 si no troba res: sumant-hi 1, el primer és 1 i el que no hi és queda en 0. <code>toSpliced</code> fa el mateix que <code>splice</code> però en un array nou, i es comprova abans el -1 per no treure l'últim per error. <code>toSorted</code> amb <code>b - a</code> ordena de més gran a més petit sense tocar l'array original, i la funció de comparació fa que els números es comparin com a números i no com a text.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què torna <code>["a", "b"].indexOf("z")</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> 0</label>
+          <label><input type="radio" name="q1" value="b"> -1</label>
+          <label><input type="radio" name="q1" value="c"> undefined</label>
+          <label><input type="radio" name="q1" value="d"> false</label>
+          <p class="explicacio">-1 vol dir que no hi és.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Quin d'aquests mètodes NO modifica l'array?</legend>
+          <label><input type="radio" name="q2" value="a"> splice</label>
+          <label><input type="radio" name="q2" value="b"> sort</label>
+          <label><input type="radio" name="q2" value="c"> slice</label>
+          <label><input type="radio" name="q2" value="d"> reverse</label>
+          <p class="explicacio">slice torna una còpia d'un tros.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>3. Què dona <code>[10, 9, 1].sort()</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> [1, 9, 10]</label>
+          <label><input type="radio" name="q3" value="b"> [10, 9, 1]</label>
+          <label><input type="radio" name="q3" value="c"> [1, 10, 9]</label>
+          <label><input type="radio" name="q3" value="d"> [9, 10, 1]</label>
+          <p class="explicacio">Sense funció, compara com a text: "1" < "10" < "9".</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Amb <code>const a = [1, 2, 3, 4];</code>, què fa <code>a.splice(1, 2)</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Torna [2, 3] i a queda [1, 4]</label>
+          <label><input type="radio" name="q4" value="b"> Torna [1, 2] i a no canvia</label>
+          <label><input type="radio" name="q4" value="c"> Torna [2, 3] i a no canvia</label>
+          <label><input type="radio" name="q4" value="d"> Torna [1, 4]</label>
+          <p class="explicacio">splice treu 2 elements a partir de la posició 1.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Quin mètode ordena sense modificar l'original?</legend>
+          <label><input type="radio" name="q5" value="a"> sort</label>
+          <label><input type="radio" name="q5" value="b"> toSorted</label>
+          <label><input type="radio" name="q5" value="c"> order</label>
+          <label><input type="radio" name="q5" value="d"> sorted</label>
+          <p class="explicacio">Va arribar a ES2023, com toReversed, toSpliced i with.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>6. Què torna <code>find</code> si cap element compleix la condició?</legend>
+          <label><input type="radio" name="q6" value="a"> -1</label>
+          <label><input type="radio" name="q6" value="b"> null</label>
+          <label><input type="radio" name="q6" value="c"> undefined</label>
+          <label><input type="radio" name="q6" value="d"> false</label>
+          <p class="explicacio">findIndex, en canvi, torna -1.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array">MDN: Array (llista de mètodes)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice">MDN: Array.prototype.splice()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort">MDN: Array.prototype.sort()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toSorted">MDN: Array.prototype.toSorted()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/from">MDN: Array.from()</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

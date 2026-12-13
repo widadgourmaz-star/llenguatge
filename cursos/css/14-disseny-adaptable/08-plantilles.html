@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plantilles · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Una plantilla adaptable completa feta des de zero, pas a pas: el reinici bàsic, variables, tipografia fluida amb clamp(), capçalera i menú amb Flexbox, targetes amb Grid, contingut i barra lateral amb una media query, i una llista de comprovació per a qualsevol plantilla.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-14-08">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Plantilles</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="60"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Començar un full d'estils amb un reinici bàsic i variables.</li>
+          <li>Fer títols que creixen amb la pantalla amb <code>clamp()</code>.</li>
+          <li>Combinar Flexbox, Grid i media queries en una pàgina sencera.</li>
+          <li>Revisar una plantilla amb una llista de comprovació.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="esquelet">L'esquelet</h2>
+      <p>Una <strong>plantilla</strong> és una pàgina base que es reutilitza: canvies el contingut i l'estructura es manté. Moltes webs en tenen poques: portada, pàgina de contingut, llistat. Aquí en faràs una de completa, <em>mobile first</em>, amb tot el que has après.</p>
+      <pre><code>&lt;header class="capcalera"&gt;  logotip + menú
+&lt;main class="contingut"&gt;
+  &lt;article&gt;                 text principal
+  &lt;aside&gt;                   informació lateral
+&lt;/main&gt;
+&lt;section class="targetes"&gt;  graella de targetes
+&lt;footer&gt;</code></pre>
+      <h2 id="base">1. La base</h2>
+      <pre><code>*, *::before, *::after {
+  box-sizing: border-box;
+}
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+:root {
+  --color-principal: #0f766e;
+  --espai: 1rem;
+  --amplada-maxima: 70rem;
+}
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}</code></pre>
+      <p>Les variables fan que canviar el color o els espais de tota la plantilla sigui canviar una línia.</p>
+      <h2 id="tipografia">2. Tipografia fluida</h2>
+      <p>En lloc de canviar la mida dels títols a cada media query, <code>clamp()</code> (lliçó de funcions matemàtiques) la fa créixer de mica en mica:</p>
+      <pre><code>h1 {
+  font-size: clamp(1.75rem, 5vw, 3rem);   /* mínim, preferit, màxim */
+}</code></pre>
+      <p>Al mòbil fa 1,75rem; en pantalles grans, 3rem; entremig, creix amb l'amplada. Els límits en <code>rem</code> fan que continuï responent al zoom i a la mida de lletra que tria cada persona.</p>
+      <h2 id="capcalera">3. Capçalera i menú: Flexbox</h2>
+      <pre><code>.capcalera {
+  display: flex;
+  flex-wrap: wrap;                  /* si no hi cap, el menú baixa */
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espai);
+}</code></pre>
+      <h2 id="targetes">4. Targetes: Grid</h2>
+      <pre><code>.targetes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--espai);
+}</code></pre>
+      <p>Sense cap media query: una columna al mòbil, dues o tres a l'ordinador.</p>
+      <h2 id="contingut">5. Contingut i lateral: una media query</h2>
+      <pre><code>.contingut {
+  display: grid;
+  gap: calc(var(--espai) * 2);
+}
+@media (min-width: 900px) {
+  .contingut {
+    grid-template-columns: 2fr 1fr;
+  }
+}</code></pre>
+      <p>Al mòbil, el lateral va després del text; a partir de 900px, al costat.</p>
+      <h2 id="amplada">6. Amplada màxima</h2>
+      <p>En pantalles molt grans, les línies de text massa llargues costen de llegir. Un contenidor centrat ho evita:</p>
+      <pre><code>.capcalera, .contingut, .targetes, footer {
+  max-width: var(--amplada-maxima);
+  margin-inline: auto;
+  padding: var(--espai);
+}</code></pre>
+      <h2 id="comprovacio">Llista de comprovació</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Comprova</th><th>Com</th></tr></thead>
+  <tbody>
+    <tr><td>Té la meta viewport i no bloqueja el zoom</td><td>Mira el <code>&lt;head&gt;</code>.</td></tr>
+    <tr><td>No hi ha desplaçament horitzontal a 320px</td><td>Mode de dispositiu, 320 d'ample (WCAG 1.4.10).</td></tr>
+    <tr><td>Es pot ampliar el text al 200% sense perdre res</td><td>Zoom del navegador (WCAG 1.4.4).</td></tr>
+    <tr><td>Les imatges no sobresurten ni es deformen</td><td>Estreny la finestra.</td></tr>
+    <tr><td>L'ordre visual és el de l'HTML</td><td>Recorre la pàgina amb el tabulador.</td></tr>
+    <tr><td>Els botons i enllaços es poden tocar amb el dit</td><td>Almenys 24×24 píxels CSS (WCAG 2.5.8).</td></tr>
+    <tr><td>Es veu bé en mode fosc i en imprimir (si cal)</td><td>Eines de desenvolupador i Ctrl+P.</td></tr>
+  </tbody>
+</table>
+</div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Aquesta és la plantilla completa. Fes la vista prèvia estreta i ampla. Canvia <code>--color-principal</code> o <code>--espai</code> i mira com canvia tot.</p>
+      <div class="editor" data-titol="Prova-ho: la plantilla sencera">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  :root {
+    --color-principal: #0f766e;
+    --espai: 1rem;
+    --amplada-maxima: 70rem;
+  }
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+  }
+  .capcalera, .contingut, .targetes, footer {
+    max-width: var(--amplada-maxima);
+    margin-inline: auto;
+    padding: var(--espai);
+  }
+  .capcalera {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--espai);
+    border-bottom: 3px solid var(--color-principal);
+  }
+  .capcalera ul {
+    display: flex;
+    gap: var(--espai);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  h1 {
+    font-size: clamp(1.75rem, 5vw, 3rem);
+    line-height: 1.2;
+  }
+  .contingut {
+    display: grid;
+    gap: calc(var(--espai) * 2);
+  }
+  aside {
+    padding: var(--espai);
+    border-left: 4px solid var(--color-principal);
+    background: #f0fdfa;
+  }
+  .targetes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--espai);
+  }
+  .targetes article {
+    padding: var(--espai);
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+  }
+  @media (min-width: 900px) {
+    .contingut {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+&lt;/style&gt;
+
+&lt;header class="capcalera"&gt;
+  &lt;strong&gt;Institut Exemple&lt;/strong&gt;
+  &lt;nav aria-label="Principal"&gt;
+    &lt;ul&gt;&lt;li&gt;&lt;a href="#"&gt;Inici&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#"&gt;Cicles&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#"&gt;Contacte&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;main class="contingut"&gt;
+  &lt;article&gt;
+    &lt;h1&gt;Cicle de Desenvolupament d'Aplicacions Web&lt;/h1&gt;
+    &lt;p&gt;Dos cursos per aprendre a fer webs i aplicacions, de l'HTML a les bases de dades.&lt;/p&gt;
+  &lt;/article&gt;
+  &lt;aside&gt;Preinscripció: del 12 al 26 de maig.&lt;/aside&gt;
+&lt;/main&gt;
+&lt;section class="targetes" aria-label="Mòduls"&gt;
+  &lt;article&gt;&lt;h2&gt;Llenguatges de marques&lt;/h2&gt;&lt;p&gt;HTML, CSS i XML.&lt;/p&gt;&lt;/article&gt;
+  &lt;article&gt;&lt;h2&gt;Programació&lt;/h2&gt;&lt;p&gt;Lògica i estructures de dades.&lt;/p&gt;&lt;/article&gt;
+  &lt;article&gt;&lt;h2&gt;Bases de dades&lt;/h2&gt;&lt;p&gt;Disseny i SQL.&lt;/p&gt;&lt;/article&gt;
+&lt;/section&gt;
+&lt;footer&gt;Institut Exemple · info@exemple.cat&lt;/footer&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Mides de títol a cada media query</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>h1 { font-size: 1.75rem; }
+@media (min-width: 600px) { h1 { font-size: 2.25rem; } }
+@media (min-width: 900px) { h1 { font-size: 3rem; } }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>h1 { font-size: clamp(1.75rem, 5vw, 3rem); }</code></pre>
+          <p><code>clamp()</code> fa el mateix en una línia i sense salts.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>clamp() només amb vw</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>h1 { font-size: 5vw; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>h1 { font-size: clamp(1.75rem, 5vw, 3rem); }</code></pre>
+          <p>Només amb <code>vw</code>, el text no creix amb el zoom i al mòbil es fa minúscul (WCAG 1.4.4).</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Línies de text infinites</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>main { /* sense amplada màxima */ }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>main { max-width: 70rem; margin-inline: auto; }</code></pre>
+          <p>En una pantalla ampla, les línies llarguíssimes costen de seguir.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Comença amb un reinici: <code>box-sizing</code>, imatges fluides, variables i <code>body</code>.</li>
+          <li><code>clamp(mínim, preferit, màxim)</code> per a títols que creixen amb la pantalla.</li>
+          <li>Flexbox per a la capçalera; Grid amb <code>auto-fit</code> per a les targetes.</li>
+          <li>Una media query per posar el lateral al costat del contingut.</li>
+          <li>Amplada màxima centrada perquè el text es llegeixi bé.</li>
+          <li>Revisa sempre: viewport, 320px, zoom 200%, imatges, ordre, mida dels botons.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ["*", "html"], "propietat": "box-sizing", "valor": "border-box", "missatge": "box-sizing: border-box a tots els elements"},
+          {"css": "img", "propietat": "max-width", "valor": "100%", "missatge": "img amb max-width: 100%"},
+          {"css": "img", "propietat": "height", "valor": "auto", "missatge": "img amb height: auto"},
+          {"css": "h1", "propietat": "font-size", "valor": "clamp(1.75rem, 5vw, 3rem)", "exacte": true, "missatge": "h1 amb font-size: clamp(1.75rem, 5vw, 3rem)"},
+          {"css": ".capcalera", "propietat": "display", "valor": "flex", "missatge": ".capcalera amb display: flex"},
+          {"css": ".capcalera", "propietat": "flex-wrap", "valor": "wrap", "missatge": ".capcalera amb flex-wrap: wrap"},
+          {"css": ".capcalera", "propietat": "justify-content", "valor": "space-between", "missatge": ".capcalera amb justify-content: space-between"},
+          {"css": ".capcalera", "propietat": "align-items", "valor": "center", "missatge": ".capcalera amb align-items: center"},
+          {"css": ".targetes", "propietat": "display", "valor": "grid", "missatge": ".targetes amb display: grid"},
+          {"css": ".targetes", "propietat": "grid-template-columns", "valor": "repeat(auto-fit, minmax(220px, 1fr))", "missatge": ".targetes amb grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))"},
+          {"css": ".contingut", "media": "900px", "propietat": "grid-template-columns", "valor": "2fr 1fr", "missatge": "@media (min-width: 900px) amb .contingut { grid-template-columns: 2fr 1fr }"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">La plantilla de la web del cicle</h3>
+        <p>L'HTML i alguns estils ja hi són. Completa la plantilla.</p>
+      <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>*, *::before, *::after</code>: <code>box-sizing: border-box</code>.</li>
+  <li><code>img</code>: <code>max-width: 100%</code> i <code>height: auto</code>.</li>
+  <li><code>h1</code>: <code>font-size: clamp(1.75rem, 5vw, 3rem)</code>.</li>
+  <li><code>.capcalera</code>: <code>display: flex</code>, <code>flex-wrap: wrap</code>, <code>justify-content: space-between</code> i <code>align-items: center</code>.</li>
+  <li><code>.targetes</code>: <code>display: grid</code> i <code>grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))</code>.</li>
+  <li>Dins de <code>@media (min-width: 900px)</code>: <code>.contingut</code> amb <code>grid-template-columns: 2fr 1fr</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  :root {
+    --color-principal: #0f766e;
+    --espai: 1rem;
+  }
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+  }
+  .capcalera, .contingut, .targetes, footer {
+    max-width: 70rem;
+    margin-inline: auto;
+    padding: var(--espai);
+  }
+  .capcalera {
+    gap: var(--espai);
+    border-bottom: 3px solid var(--color-principal);
+  }
+  .capcalera ul {
+    display: flex;
+    gap: var(--espai);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  h1 {
+    line-height: 1.2;
+  }
+  .contingut {
+    display: grid;
+    gap: calc(var(--espai) * 2);
+  }
+  aside {
+    padding: var(--espai);
+    border-left: 4px solid var(--color-principal);
+    background: #f0fdfa;
+  }
+  .targetes {
+    gap: var(--espai);
+  }
+  .targetes article {
+    padding: var(--espai);
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+  }
+&lt;/style&gt;
+
+&lt;header class="capcalera"&gt;
+  &lt;strong&gt;Institut Exemple&lt;/strong&gt;
+  &lt;nav aria-label="Principal"&gt;
+    &lt;ul&gt;&lt;li&gt;&lt;a href="#"&gt;Inici&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#"&gt;Cicles&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#"&gt;Contacte&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;main class="contingut"&gt;
+  &lt;article&gt;
+    &lt;h1&gt;Cicle de Desenvolupament d'Aplicacions Web&lt;/h1&gt;
+    &lt;img src="exemple/portatil.svg" width="400" height="300" alt="Un portàtil obert"&gt;
+    &lt;p&gt;Dos cursos per aprendre a fer webs i aplicacions, de l'HTML a les bases de dades.&lt;/p&gt;
+  &lt;/article&gt;
+  &lt;aside&gt;Preinscripció: del 12 al 26 de maig.&lt;/aside&gt;
+&lt;/main&gt;
+&lt;section class="targetes" aria-label="Mòduls"&gt;
+  &lt;article&gt;&lt;h2&gt;Llenguatges de marques&lt;/h2&gt;&lt;p&gt;HTML, CSS i XML.&lt;/p&gt;&lt;/article&gt;
+  &lt;article&gt;&lt;h2&gt;Programació&lt;/h2&gt;&lt;p&gt;Lògica i estructures de dades.&lt;/p&gt;&lt;/article&gt;
+  &lt;article&gt;&lt;h2&gt;Bases de dades&lt;/h2&gt;&lt;p&gt;Disseny i SQL.&lt;/p&gt;&lt;/article&gt;
+&lt;/section&gt;
+&lt;footer&gt;Institut Exemple · info@exemple.cat&lt;/footer&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Hi ha regles <code>.capcalera</code>, <code>h1</code> i <code>.targetes</code> que ja existeixen: afegeix-hi les declaracions que falten.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>La <code>@media</code> va al final.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Estreny i eixampla la vista prèvia per comprovar tots els canvis.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+  :root {
+    --color-principal: #0f766e;
+    --espai: 1rem;
+  }
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+  }
+  .capcalera, .contingut, .targetes, footer {
+    max-width: 70rem;
+    margin-inline: auto;
+    padding: var(--espai);
+  }
+  .capcalera {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--espai);
+    border-bottom: 3px solid var(--color-principal);
+  }
+  .capcalera ul {
+    display: flex;
+    gap: var(--espai);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  h1 {
+    font-size: clamp(1.75rem, 5vw, 3rem);
+    line-height: 1.2;
+  }
+  .contingut {
+    display: grid;
+    gap: calc(var(--espai) * 2);
+  }
+  aside {
+    padding: var(--espai);
+    border-left: 4px solid var(--color-principal);
+    background: #f0fdfa;
+  }
+  .targetes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--espai);
+  }
+  .targetes article {
+    padding: var(--espai);
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+  }
+  @media (min-width: 900px) {
+    .contingut {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+&lt;/style&gt;
+
+&lt;header class="capcalera"&gt;
+  &lt;strong&gt;Institut Exemple&lt;/strong&gt;
+  &lt;nav aria-label="Principal"&gt;
+    &lt;ul&gt;&lt;li&gt;&lt;a href="#"&gt;Inici&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#"&gt;Cicles&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#"&gt;Contacte&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;main class="contingut"&gt;
+  &lt;article&gt;
+    &lt;h1&gt;Cicle de Desenvolupament d'Aplicacions Web&lt;/h1&gt;
+    &lt;img src="exemple/portatil.svg" width="400" height="300" alt="Un portàtil obert"&gt;
+    &lt;p&gt;Dos cursos per aprendre a fer webs i aplicacions, de l'HTML a les bases de dades.&lt;/p&gt;
+  &lt;/article&gt;
+  &lt;aside&gt;Preinscripció: del 12 al 26 de maig.&lt;/aside&gt;
+&lt;/main&gt;
+&lt;section class="targetes" aria-label="Mòduls"&gt;
+  &lt;article&gt;&lt;h2&gt;Llenguatges de marques&lt;/h2&gt;&lt;p&gt;HTML, CSS i XML.&lt;/p&gt;&lt;/article&gt;
+  &lt;article&gt;&lt;h2&gt;Programació&lt;/h2&gt;&lt;p&gt;Lògica i estructures de dades.&lt;/p&gt;&lt;/article&gt;
+  &lt;article&gt;&lt;h2&gt;Bases de dades&lt;/h2&gt;&lt;p&gt;Disseny i SQL.&lt;/p&gt;&lt;/article&gt;
+&lt;/section&gt;
+&lt;footer&gt;Institut Exemple · info@exemple.cat&lt;/footer&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Amb sis peces tens una plantilla que funciona de 320px a pantalles enormes: el reinici evita sorpreses de mida, el títol creix amb la pantalla sense salts, el menú baixa si no hi cap, les targetes es reparteixen soles, i el lateral es col·loca al costat del text quan hi ha prou espai. Per fer una pàgina nova, copies la plantilla i canvies el contingut.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què fa <code>font-size: clamp(1.75rem, 5vw, 3rem)</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Sempre 5vw</label>
+          <label><input type="radio" name="q1" value="b"> 5vw, però mai menys d'1,75rem ni més de 3rem</label>
+          <label><input type="radio" name="q1" value="c"> 3rem al mòbil i 1,75rem a l'ordinador</label>
+          <p class="explicacio">Mínim, preferit, màxim.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Per què és millor <code>clamp()</code> amb límits en <code>rem</code> que només <code>5vw</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Perquè amb només <code>vw</code> el text no creix amb el zoom</label>
+          <label><input type="radio" name="q2" value="b"> Perquè <code>vw</code> no existeix</label>
+          <label><input type="radio" name="q2" value="c"> No hi ha diferència</label>
+          <p class="explicacio">WCAG 1.4.4 demana poder ampliar el text.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Per què es posa una amplada màxima al contingut?</legend>
+          <label><input type="radio" name="q3" value="a"> Perquè les línies massa llargues costen de llegir</label>
+          <label><input type="radio" name="q3" value="b"> Perquè Grid ho necessita</label>
+          <label><input type="radio" name="q3" value="c"> Per estalviar memòria</label>
+          <p class="explicacio">I centrar-lo amb <code>margin-inline: auto</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Quina d'aquestes comprovacions correspon a la WCAG 1.4.10?</legend>
+          <label><input type="radio" name="q4" value="a"> Que no hi hagi desplaçament horitzontal a 320px d'ample</label>
+          <label><input type="radio" name="q4" value="b"> Que els colors tinguin contrast</label>
+          <label><input type="radio" name="q4" value="c"> Que hi hagi subtítols</label>
+          <p class="explicacio">Redistribució.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/clamp">clamp()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design">Disseny adaptable (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Common_grid_layouts">Dissenys habituals amb Grid (MDN)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

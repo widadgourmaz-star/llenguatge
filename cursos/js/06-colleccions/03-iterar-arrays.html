@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iterar arrays · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Recórrer i transformar arrays amb funcions: forEach, map, filter, reduce, some, every i flatMap, encadenar-los, recórrer amb for...of i entries(), i agrupar amb Object.groupBy.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-06-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Iterar arrays</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="60"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Recórrer un array amb <code>for...of</code> i amb <code>forEach</code>.</li>
+          <li>Transformar amb <code>map</code>, filtrar amb <code>filter</code> i resumir amb <code>reduce</code>.</li>
+          <li>Comprovar condicions amb <code>some</code> i <code>every</code>.</li>
+          <li>Encadenar mètodes per resoldre un problema en poques línies llegibles.</li>
+          <li>Agrupar elements amb <code>Object.groupBy</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="idea">La idea</h2>
+      <p>Molts problemes amb llistes són sempre els mateixos: fer alguna cosa amb cada element, transformar-los tots, quedar-se amb els que compleixen una condició, o calcular un sol valor (una suma, un màxim...). Els arrays porten mètodes per a cada cas. Tots reben un <strong>callback</strong> que es crida una vegada per element, amb tres arguments:</p>
+      <pre><code>llista.metode((element, index, array) =&gt; { ... });</code></pre>
+      <p>Normalment només et cal el primer, l'element. No modifiquen l'array original (excepte si el callback el modifica).</p>
+      <h2 id="forof">Recórrer: for...of i forEach</h2>
+      <p>Ja coneixes <code>for...of</code>. Si també necessites l'índex, fes servir <code>entries()</code> amb desestructuració:</p>
+      <pre><code>const classe = ["Marta", "Pau", "Laia"];
+
+for (const [i, nom] of classe.entries()) {
+  console.log(i + 1, nom);   // 1 Marta, 2 Pau, 3 Laia
+}</code></pre>
+      <p><code>forEach</code> fa el mateix amb un callback:</p>
+      <pre><code>classe.forEach((nom, i) =&gt; {
+  console.log(i + 1, nom);
+});</code></pre>
+      <p><code>forEach</code> torna <code>undefined</code> i <strong>no es pot aturar</strong> amb <code>break</code>. Si has de sortir abans d'hora, fes servir <code>for...of</code>, <code>find</code> o <code>some</code>.</p>
+      <h2 id="map">map: transformar</h2>
+      <p><code>map</code> crea un array <strong>nou, de la mateixa mida</strong>, amb el que torna el callback per a cada element:</p>
+      <pre><code>const notes = [7, 4.5, 9];
+
+notes.map((n) =&gt; n * 10);        // [70, 45, 90]
+notes.map((n) =&gt; Math.round(n)); // [7, 5, 9]
+notes.map((n) =&gt; n &gt;= 5 ? "Apte" : "No apte");
+// ["Apte", "No apte", "Apte"]</code></pre>
+      <p>Si el callback no torna res (per exemple, perquè has posat claus sense <code>return</code>), l'array nou s'omple d'<code>undefined</code>.</p>
+      <h2 id="filter">filter: quedar-se amb alguns</h2>
+      <p><code>filter</code> crea un array nou <strong>només amb els elements per als quals el callback torna <code>true</code></strong>:</p>
+      <pre><code>const notes = [7, 4.5, 9, 3, 6];
+
+notes.filter((n) =&gt; n &gt;= 5);   // [7, 9, 6]
+notes.filter((n) =&gt; n &gt; 10);   // [] (cap)</code></pre>
+      <h2 id="reduce">reduce: resumir en un valor</h2>
+      <p><code>reduce</code> recorre l'array acumulant un resultat. El callback rep l'<strong>acumulador</strong> (el resultat fins ara) i l'element actual, i torna el nou acumulador. El segon argument de <code>reduce</code> és el <strong>valor inicial</strong>:</p>
+      <pre><code>const notes = [7, 4.5, 9];
+
+const suma = notes.reduce((total, n) =&gt; total + n, 0);
+// volta 1: total = 0,    n = 7   → 7
+// volta 2: total = 7,    n = 4.5 → 11.5
+// volta 3: total = 11.5, n = 9   → 20.5
+
+const mitjana = suma / notes.length;   // 6.833...</code></pre>
+      <p>Posa sempre el valor inicial: sense, <code>reduce</code> agafa el primer element com a acumulador, i amb un array buit dona <code>TypeError: Reduce of empty array with no initial value</code>.</p>
+      <h2 id="some">some i every: preguntes de sí o no</h2>
+      <pre><code>const notes = [7, 4.5, 9];
+
+notes.some((n) =&gt; n === 10);   // false: n'hi ha ALGUN de 10?
+notes.every((n) =&gt; n &gt;= 5);    // false: TOTS són aprovats?
+notes.some((n) =&gt; n &lt; 5);      // true</code></pre>
+      <p>Deixen de recórrer l'array tan aviat com saben la resposta. Amb un array buit, <code>some</code> torna <code>false</code> i <code>every</code> torna <code>true</code>.</p>
+      <h2 id="encadenar">Encadenar</h2>
+      <p>Com que <code>map</code> i <code>filter</code> tornen arrays, se'ls pot cridar un darrere l'altre. Cada pas es llegeix com una frase:</p>
+      <pre><code>const alumnes = [
+  { nom: "Marta", nota: 7 },
+  { nom: "Pau", nota: 4.5 },
+  { nom: "Laia", nota: 9 }
+];
+
+const aprovats = alumnes
+  .filter((a) =&gt; a.nota &gt;= 5)   // els que han aprovat
+  .map((a) =&gt; a.nom)            // només el nom
+  .join(", ");                  // en un text
+
+// "Marta, Laia"</code></pre>
+      <p>(Cada element és un <strong>objecte</strong> amb propietats <code>nom</code> i <code>nota</code>; els veuràs a fons al mòdul següent. <code>a.nom</code> llegeix la propietat <code>nom</code>.)</p>
+      <h2 id="flatmap">flatMap</h2>
+      <p><code>flatMap</code> fa un <code>map</code> i després un <code>flat</code> d'un nivell. És útil quan cada element es converteix en diversos:</p>
+      <pre><code>["hola món", "bon dia"].flatMap((frase) =&gt; frase.split(" "));
+// ["hola", "món", "bon", "dia"]</code></pre>
+      <h2 id="groupby">Agrupar: Object.groupBy</h2>
+      <p><code>Object.groupBy(llista, callback)</code> reparteix els elements en grups. El callback torna el nom del grup de cada element:</p>
+      <pre><code>Object.groupBy(alumnes, (a) =&gt; a.nota &gt;= 5 ? "aprovats" : "suspesos");
+// {
+//   aprovats: [{ nom: "Marta", nota: 7 }, { nom: "Laia", nota: 9 }],
+//   suspesos: [{ nom: "Pau", nota: 4.5 }]
+// }</code></pre>
+      <p>Va arribar a ES2024 i funciona a tots els navegadors actuals. També existeix <code>Map.groupBy</code>, que fa el mateix però torna un <code>Map</code> (lliçó de Maps).</p>
+      <h2 id="quin">Quin faig servir?</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Vull...</th><th>Mètode</th><th>Torna</th></tr></thead>
+  <tbody>
+    <tr><td>Fer alguna cosa amb cada element</td><td><code>for...of</code> o <code>forEach</code></td><td>res</td></tr>
+    <tr><td>Transformar tots els elements</td><td><code>map</code></td><td>array de la mateixa mida</td></tr>
+    <tr><td>Quedar-me amb alguns</td><td><code>filter</code></td><td>array igual o més curt</td></tr>
+    <tr><td>Un sol resultat (suma, màxim...)</td><td><code>reduce</code></td><td>un valor</td></tr>
+    <tr><td>El primer que compleix una condició</td><td><code>find</code></td><td>un element o <code>undefined</code></td></tr>
+    <tr><td>Saber si algun o tots compleixen</td><td><code>some</code> / <code>every</code></td><td><code>true</code> o <code>false</code></td></tr>
+    <tr><td>Repartir-los en grups</td><td><code>Object.groupBy</code></td><td>un objecte amb arrays</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Un bucle <code>for</code> clàssic continua sent correcte, i a vegades més clar. Aquests mètodes brillen quan el que fas encaixa exactament amb un d'ells.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia les notes i les condicions.</p>
+      <div class="editor" data-titol="Prova-ho: map, filter i reduce" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const notes = [7, 4.5, 9, 3, 6];
+
+  console.log("Per 10:", notes.map((n) =&gt; n * 10));
+  console.log("Qualificació:", notes.map((n) =&gt; n &gt;= 5 ? "Apte" : "No apte"));
+  console.log("Aprovades:", notes.filter((n) =&gt; n &gt;= 5));
+
+  const suma = notes.reduce((total, n) =&gt; total + n, 0);
+  console.log("Suma:", suma, "Mitjana:", suma / notes.length);
+
+  console.log("Algun 10?", notes.some((n) =&gt; n === 10));
+  console.log("Tots aprovats?", notes.every((n) =&gt; n &gt;= 5));
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Afegeix alumnes a la llista.</p>
+      <div class="editor" data-titol="Prova-ho: encadenar i agrupar" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const alumnes = [
+    { nom: "Marta", nota: 7 },
+    { nom: "Pau", nota: 4.5 },
+    { nom: "Laia", nota: 9 },
+    { nom: "Jordi", nota: 3 }
+  ];
+
+  const aprovats = alumnes
+    .filter((a) =&gt; a.nota &gt;= 5)
+    .map((a) =&gt; a.nom)
+    .join(", ");
+  console.log("Aprovats:", aprovats);
+
+  console.log(Object.groupBy(alumnes, (a) =&gt; a.nota &gt;= 5 ? "aprovats" : "suspesos"));
+&lt;/script&gt;</textarea>
+      </div>
+      <p><code>map</code> converteix cada nom en un element <code>li</code>, i <code>forEach</code> els afegeix a la pàgina.</p>
+      <div class="editor" data-titol="Prova-ho: una llista a la pàgina" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;ul id="llista"&gt;&lt;/ul&gt;
+
+&lt;script&gt;
+  const classe = ["Marta Vidal", "Pau Soler", "Laia Puig"];
+
+  const elements = classe.map((nom) =&gt; {
+    const li = document.createElement("li");
+    li.textContent = nom;
+    return li;
+  });
+
+  elements.forEach((li) =&gt; document.getElementById("llista").append(li));
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>map sense return</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>notes.map((n) =&gt; { n * 2 });   // [undefined, undefined, ...]</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>notes.map((n) =&gt; n * 2);</code></pre>
+          <p>Amb claus, cal <code>return</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir map per recórrer</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>notes.map((n) =&gt; console.log(n));   // crea un array que no fas servir</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>notes.forEach((n) =&gt; console.log(n));</code></pre>
+          <p>Si no necessites l'array nou, fes servir <code>forEach</code> o <code>for...of</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>reduce sense valor inicial</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>[].reduce((t, n) =&gt; t + n);   // TypeError</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>[].reduce((t, n) =&gt; t + n, 0);   // 0</code></pre>
+          <p>Posa sempre el valor inicial.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>map amb parseInt</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>["1", "2", "3"].map(parseInt);   // [1, NaN, NaN]</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>["1", "2", "3"].map(Number);   // [1, 2, 3]</code></pre>
+          <p><code>map</code> passa també l'índex, i <code>parseInt</code> l'interpreta com la base de numeració.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Els mètodes d'iteració reben un callback <code>(element, index, array) =&gt; ...</code>.</li>
+          <li><code>forEach</code> recorre (no es pot aturar); <code>for...of</code> amb <code>entries()</code> dona índex i valor.</li>
+          <li><code>map</code> transforma (mateixa mida); <code>filter</code> filtra; <code>reduce(callback, inicial)</code> resumeix.</li>
+          <li><code>some</code> i <code>every</code> responen sí o no.</li>
+          <li>Es poden encadenar: <code>.filter(...).map(...).join(...)</code>.</li>
+          <li><code>Object.groupBy</code> reparteix els elements en grups.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "(function(){ const r = aprovades([7, 4.5, 9, 3, 6, 10, 5]); return Array.isArray(r) &amp;&amp; r.join(&#39;,&#39;) === &#39;7,9,6,10,5&#39;; })()", "missatge": "aprovades torna [7, 9, 6, 10, 5]"},
+          {"js": "(function(){ const r = arrodonides([7, 4.5, 9, 3.2, 6.7]); return Array.isArray(r) &amp;&amp; r.join(&#39;,&#39;) === &#39;7,5,9,3,7&#39;; })()", "missatge": "arrodonides([7, 4.5, 9, 3.2, 6.7]) torna [7, 5, 9, 3, 7]"},
+          {"js": "mitjana([7, 4.5, 9, 3, 6, 10, 5]) === 6.36 &amp;&amp; mitjana([5, 6]) === 5.5", "missatge": "mitjana torna 6.36 i 5.5"},
+          {"js": "mitjana([]) === 0", "missatge": "mitjana([]) torna 0"},
+          {"js": "totsAprovats([7, 4.5, 9]) === false &amp;&amp; totsAprovats([5, 8, 10]) === true", "missatge": "totsAprovats torna false i true correctament"},
+          {"js": "(function(){ const n = [7, 4.5, 9]; aprovades(n); arrodonides(n); mitjana(n); totsAprovats(n); return n.join(&#39;,&#39;) === &#39;7,4.5,9&#39;; })()", "missatge": "Cap funció modifica l&#39;array que rep"},
+          {"js": "![aprovades, arrodonides, mitjana, totsAprovats].some(function (f) { return /\\b(for|while)\\s*\\(/.test(f.toString()); })", "missatge": "Cap funció fa servir bucles for o while"},
+          {"patro": ".filter(", "missatge": "Fas servir filter"},
+          {"patro": ".map(", "missatge": "Fas servir map"},
+          {"patro": ".reduce(", "missatge": "Fas servir reduce"},
+          {"patro": ".every(", "missatge": "Fas servir every"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Estadístiques de notes</h3>
+        <p>Escriu quatre funcions que rebin un array de notes. Fes-les <strong>sense bucles</strong> (<code>for</code> o <code>while</code>): fes servir els mètodes de la lliçó.</p>
+      <ol>
+        <li><code>aprovades(notes)</code>: torna un array amb les notes de 5 o més.</li>
+        <li><code>arrodonides(notes)</code>: torna un array amb cada nota arrodonida a l'enter amb <code>Math.round</code>.</li>
+        <li><code>mitjana(notes)</code>: torna la mitjana arrodonida a <strong>2 decimals</strong> (<code>Math.round(x * 100) / 100</code>). Amb un array buit, torna <code>0</code>.</li>
+        <li><code>totsAprovats(notes)</code>: torna <code>true</code> si totes les notes són de 5 o més.</li>
+      </ol>
+      <p>Amb <code>[7, 4.5, 9, 3, 6, 10, 5]</code>: aprovades → <code>[7, 9, 6, 10, 5]</code>, arrodonides → <code>[7, 5, 9, 3, 6, 10, 5]</code>, mitjana → <code>6.36</code>, totsAprovats → <code>false</code>.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  function aprovades(notes) {
+
+  }
+
+  function arrodonides(notes) {
+
+  }
+
+  function mitjana(notes) {
+
+  }
+
+  function totsAprovats(notes) {
+
+  }
+
+  const notes = [7, 4.5, 9, 3, 6, 10, 5];
+  console.log(aprovades(notes));
+  console.log(arrodonides(notes));
+  console.log(mitjana(notes));
+  console.log(totsAprovats(notes));
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>return notes.filter((n) =&gt; n &gt;= 5);</code> i <code>return notes.map((n) =&gt; Math.round(n));</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>mitjana: primer <code>if (notes.length === 0) return 0;</code>. Després la suma amb <code>notes.reduce((total, n) =&gt; total + n, 0)</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Divideix la suma per <code>notes.length</code> i arrodoneix amb <code>Math.round(x * 100) / 100</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 4</summary>
+          <div><p>totsAprovats: <code>return notes.every((n) =&gt; n &gt;= 5);</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  function aprovades(notes) {
+    return notes.filter((n) =&gt; n &gt;= 5);
+  }
+
+  function arrodonides(notes) {
+    return notes.map((n) =&gt; Math.round(n));
+  }
+
+  function mitjana(notes) {
+    if (notes.length === 0) {
+      return 0;
+    }
+    const suma = notes.reduce((total, n) =&gt; total + n, 0);
+    return Math.round(suma / notes.length * 100) / 100;
+  }
+
+  function totsAprovats(notes) {
+    return notes.every((n) =&gt; n &gt;= 5);
+  }
+
+  const notes = [7, 4.5, 9, 3, 6, 10, 5];
+  console.log(aprovades(notes));
+  console.log(arrodonides(notes));
+  console.log(mitjana(notes));
+  console.log(totsAprovats(notes));
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>filter</code> es queda amb els elements que compleixen la condició, <code>map</code> crea un array nou amb cada nota transformada i <code>every</code> torna <code>true</code> només si tots la compleixen. A <code>mitjana</code>, el cas buit es resol abans (dividir per 0 donaria <code>NaN</code>), i <code>reduce</code> amb valor inicial 0 suma totes les notes. Cap d'aquests mètodes modifica l'array original.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>1. Què torna <code>[1, 2, 3].map((n) =&gt; n * 2)</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> [2, 4, 6]</label>
+          <label><input type="radio" name="q1" value="b"> 12</label>
+          <label><input type="radio" name="q1" value="c"> [1, 2, 3]</label>
+          <label><input type="radio" name="q1" value="d"> undefined</label>
+          <p class="explicacio">map transforma cada element.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Què torna <code>[1, 2, 3, 4].filter((n) =&gt; n &gt; 2)</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> [3, 4]</label>
+          <label><input type="radio" name="q2" value="b"> [1, 2]</label>
+          <label><input type="radio" name="q2" value="c"> true</label>
+          <label><input type="radio" name="q2" value="d"> 2</label>
+          <p class="explicacio">Es queda amb els que compleixen la condició.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què val <code>[1, 2, 3].reduce((t, n) =&gt; t + n, 10)</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> 6</label>
+          <label><input type="radio" name="q3" value="b"> 16</label>
+          <label><input type="radio" name="q3" value="c"> 10</label>
+          <label><input type="radio" name="q3" value="d"> [11, 12, 13]</label>
+          <p class="explicacio">Comença a 10 i suma 1, 2 i 3.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quin mètode torna true si ALGUN element compleix la condició?</legend>
+          <label><input type="radio" name="q4" value="a"> every</label>
+          <label><input type="radio" name="q4" value="b"> some</label>
+          <label><input type="radio" name="q4" value="c"> find</label>
+          <label><input type="radio" name="q4" value="d"> filter</label>
+          <p class="explicacio">every exigeix que tots la compleixin.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Què torna <code>forEach</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> Un array nou</label>
+          <label><input type="radio" name="q5" value="b"> undefined</label>
+          <label><input type="radio" name="q5" value="c"> El primer element</label>
+          <label><input type="radio" name="q5" value="d"> true</label>
+          <p class="explicacio">forEach només recorre.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>6. Quin mètode reparteix els elements en grups?</legend>
+          <label><input type="radio" name="q6" value="a"> Object.groupBy</label>
+          <label><input type="radio" name="q6" value="b"> Array.split</label>
+          <label><input type="radio" name="q6" value="c"> reduce</label>
+          <label><input type="radio" name="q6" value="d"> flat</label>
+          <p class="explicacio">Torna un objecte amb un array per grup.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map">MDN: Array.prototype.map()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter">MDN: Array.prototype.filter()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce">MDN: Array.prototype.reduce()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/groupBy">MDN: Object.groupBy()</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Server-Sent Events · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Els Server-Sent Events (SSE): com una pàgina rep actualitzacions del servidor sense demanar-les, amb l&#x27;objecte EventSource. El format text/event-stream (data, event, id, retry), la reconnexió automàtica, close() i un servidor d&#x27;exemple amb Node.js.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-11-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Server-Sent Events</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què són els Server-Sent Events i quan fer-los servir (i quan no).</li>
+          <li>Com obrir una connexió amb <code>new EventSource()</code> i rebre missatges amb <code>onmessage</code>.</li>
+          <li>El format que envia el servidor: <code>data</code>, <code>event</code>, <code>id</code>, <code>retry</code> i la línia en blanc.</li>
+          <li>Com escoltar esdeveniments amb nom, tractar errors i tancar la connexió amb <code>close()</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-son">Què són</h2>
+      <p>Normalment, la pàgina <strong>demana</strong> i el servidor <strong>respon</strong>: si vols saber si hi ha notícies noves, has de tornar a preguntar. Amb els <strong>Server-Sent Events</strong> (SSE) és al revés: la pàgina obre una connexió i la deixa oberta, i el <strong>servidor hi envia missatges quan vol</strong>: el resultat d'un partit en directe, un avís nou, el progrés d'una tasca llarga, les notificacions d'una app.</p>
+      <p>La comunicació és <strong>en un sol sentit</strong>: del servidor cap a la pàgina. Si la pàgina ha d'enviar dades, ho fa per un altre camí (un formulari, <code>fetch()</code>). Si necessites comunicació constant en tots dos sentits, com en un xat o un joc en línia, l'eina és <strong>WebSocket</strong>.</p>
+      <h2 id="eventsource">A la pàgina: EventSource</h2>
+      <pre><code>const font = new EventSource("/noticies");
+
+font.onmessage = (e) =&gt; {
+  console.log("Missatge nou: " + e.data);
+};</code></pre>
+      <ul>
+  <li><code>new EventSource(url)</code> obre la connexió. Si la URL és d'un altre origen, el servidor l'ha de permetre (CORS); per enviar-hi cookies, s'afegeix <code>{ withCredentials: true }</code>.</li>
+  <li>Cada missatge arriba a l'esdeveniment <code>message</code>; el text és a <code>e.data</code>.</li>
+  <li><code>font.readyState</code> indica l'estat: <code>0</code> connectant (<code>EventSource.CONNECTING</code>), <code>1</code> oberta (<code>OPEN</code>) i <code>2</code> tancada (<code>CLOSED</code>).</li>
+</ul>
+      <h2 id="format">Al servidor: el format text/event-stream</h2>
+      <p>El servidor respon amb el tipus <code>Content-Type: text/event-stream</code> i va escrivint text, sense tancar la resposta. Cada línia és un <strong>camp</strong>, amb el nom, dos punts i el valor, i <strong>cada missatge acaba amb una línia en blanc</strong>:</p>
+      <pre><code>data: Comença la jornada de portes obertes
+
+event: avis
+data: L'aula 12 canvia a l'aula 20
+
+id: 3
+data: Primera línia
+data: Segona línia
+
+: això és un comentari
+
+retry: 5000</code></pre>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Camp</th><th scope="col">Què fa</th></tr></thead>
+    <tbody>
+      <tr><td><code>data</code></td><td>El contingut del missatge. Si n'hi ha diverses línies seguides, s'uneixen amb un salt de línia.</td></tr>
+      <tr><td><code>event</code></td><td>Un nom per al tipus de missatge. Sense <code>event</code>, el missatge va a <code>onmessage</code>; amb <code>event: avis</code>, cal escoltar l'esdeveniment <code>avis</code>.</td></tr>
+      <tr><td><code>id</code></td><td>Un identificador del missatge. Si la connexió es talla, el navegador l'envia en reconnectar perquè el servidor sàpiga per on continuar.</td></tr>
+      <tr><td><code>retry</code></td><td>Quants mil·lisegons ha d'esperar el navegador abans de reconnectar. Ha de ser un número enter.</td></tr>
+      <tr><td><code>:</code> al començament</td><td>Comentari: s'ignora. Se'n solen enviar de tant en tant perquè la connexió no es tanqui per inactivitat.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <h2 id="esdeveniments">Esdeveniments amb nom, errors i tancar</h2>
+      <p>Els missatges amb <code>event:</code> <strong>no</strong> arriben a <code>onmessage</code>: cal escoltar-los pel seu nom amb <code>addEventListener</code>.</p>
+      <pre><code>font.addEventListener("avis", (e) =&gt; {
+  document.getElementById("avis").textContent = e.data;
+});
+
+font.onopen = () =&gt; console.log("Connexió oberta");
+
+font.onerror = () =&gt; {
+  console.log("Hi ha hagut un error o s'ha tallat la connexió");
+};
+
+// Quan ja no vulguis rebre res més:
+font.close();</code></pre>
+      <p>Si la connexió es talla, el navegador <strong>es torna a connectar sol</strong> al cap d'una estona (la que indiqui <code>retry</code>). Si no vols que ho faci, crida <code>close()</code>: després de <code>close()</code> ja no es reconnecta.</p>
+      <h2 id="servidor">Un servidor d'exemple amb Node.js</h2>
+      <p>Els SSE necessiten un servidor que vagi enviant missatges. Aquest exemple, amb Node.js i sense cap llibreria, envia l'hora cada segon. Desa els dos fitxers a la mateixa carpeta, executa <code>node servidor.js</code> i obre <code>http://localhost:3000</code>:</p>
+      <pre><code>// servidor.js
+const http = require("node:http");
+const fs = require("node:fs");
+
+http.createServer((req, res) =&gt; {
+  if (req.url === "/hora") {
+    res.writeHead(200, {
+      "Content-Type": "text/event-stream",
+      "Cache-Control": "no-cache"
+    });
+    const temporitzador = setInterval(() =&gt; {
+      res.write("data: " + new Date().toLocaleTimeString("ca") + "\n\n");
+    }, 1000);
+    // Quan la pàgina es tanca, deixem d'enviar
+    req.on("close", () =&gt; clearInterval(temporitzador));
+  } else {
+    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+    res.end(fs.readFileSync("index.html"));
+  }
+}).listen(3000);
+
+console.log("Obre http://localhost:3000");</code></pre>
+      <pre><code>&lt;!-- index.html --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Rellotge en directe&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;p&gt;Hora del servidor: &lt;strong id="hora"&gt;connectant...&lt;/strong&gt;&lt;/p&gt;
+  &lt;script&gt;
+    const font = new EventSource("/hora");
+    font.onmessage = (e) =&gt; {
+      document.getElementById("hora").textContent = e.data;
+    };
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <p>Fixa't en el <code>"\n\n"</code> del final de cada <code>res.write</code>: és la línia en blanc que tanca cada missatge. Sense això, el navegador no rep res.</p>
+      <div class="caixa caixa-nota">
+  <p class="caixa-titol">Un límit a tenir en compte</p>
+  <p>Amb HTTP/1.1, el navegador només pot tenir unes poques connexions obertes alhora amb el mateix domini (6), i cada <code>EventSource</code> n'ocupa una. Si l'usuari obre la web en moltes pestanyes, les altres peticions es poden quedar esperant. Amb HTTP/2 aquest límit és molt més alt.</p>
+</div>
+      <h2 id="editor">I als editors de CodiClar?</h2>
+      <p>Als editors no hi ha cap servidor. Per provar el costat de la pàgina, fem servir una adreça <code>data:</code> que conté el text que enviaria el servidor. El navegador la llegeix com un flux de veritat, amb dues diferències: tots els missatges arriben de cop, i en acabar-se el text la connexió «es talla», així que salta <code>onerror</code> i el navegador intentaria reconnectar (per això fem <code>close()</code>).</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>El text de <code>flux</code> és el que enviaria el servidor. Afegeix-hi un missatge nou (recorda la línia en blanc del final) o un altre <code>event: avis</code>, i mira on apareix.</p>
+      <div class="editor" data-titol="Prova-ho: avisos de l'institut">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;h1&gt;Avisos en directe&lt;/h1&gt;
+&lt;p&gt;Estat: &lt;strong id="estat"&gt;connectant...&lt;/strong&gt;&lt;/p&gt;
+&lt;p id="avis" role="status"&gt;&lt;/p&gt;
+&lt;ul id="missatges"&gt;&lt;/ul&gt;
+
+&lt;script&gt;
+  // El que enviaria el servidor, en format text/event-stream
+  const flux =
+    "data: Bon dia! Comença la jornada\n\n" +
+    "event: avis\n" +
+    "data: L'aula 12 canvia a l'aula 20\n\n" +
+    "id: 3\n" +
+    "data: El menjador obre a les 13:00\n\n" +
+    ": això és un comentari i s'ignora\n\n" +
+    "data: Primera línia\n" +
+    "data: Segona línia del mateix missatge\n\n";
+
+  // Als editors fem servir una adreça data:. Amb un servidor seria: new EventSource("/avisos")
+  const font = new EventSource("data:text/event-stream," + encodeURIComponent(flux));
+  const estats = ["connectant", "oberta", "tancada"];
+  const estat = document.getElementById("estat");
+
+  font.onopen = () =&gt; {
+    estat.textContent = estats[font.readyState];
+  };
+
+  font.onmessage = (e) =&gt; {
+    const li = document.createElement("li");
+    li.textContent = e.data;
+    document.getElementById("missatges").append(li);
+  };
+
+  font.addEventListener("avis", (e) =&gt; {
+    document.getElementById("avis").textContent = "Avís: " + e.data;
+  });
+
+  font.onerror = () =&gt; {
+    // S'ha acabat el text: tanquem perquè no es reconnecti
+    font.close();
+    estat.textContent = estats[font.readyState] + " (fi del flux)";
+  };
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar la línia en blanc</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>res.write("data: Hola\n");</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>res.write("data: Hola\n\n");</code></pre>
+          <p>Un missatge no s'entrega fins que arriba la línia en blanc que el tanca.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar un event amb nom a onmessage</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>// El servidor envia "event: avis"
+font.onmessage = (e) =&gt; { mostraAvis(e.data); };</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>font.addEventListener("avis", (e) =&gt; { mostraAvis(e.data); });</code></pre>
+          <p>Els missatges amb <code>event:</code> només arriben als listeners d'aquell nom.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Tipus de contingut incorrecte</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>res.writeHead(200, { "Content-Type": "text/plain" });</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>res.writeHead(200, { "Content-Type": "text/event-stream" });</code></pre>
+          <p>El navegador només accepta la connexió si el tipus és <code>text/event-stream</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Voler enviar dades al servidor per la mateixa connexió</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>font.send("Hola servidor"); // no existeix</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>fetch("/missatge", { method: "POST", body: "Hola servidor" });</code></pre>
+          <p>SSE és només del servidor cap a la pàgina. Per enviar, fes una petició a part; per a comunicació en tots dos sentits, WebSocket.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Amb SSE, el servidor envia missatges a la pàgina quan vol, per una connexió que queda oberta. Només en un sentit.</li>
+          <li><code>new EventSource(url)</code> obre la connexió; els missatges arriben a <code>onmessage</code>, a <code>e.data</code>.</li>
+          <li>El servidor respon <code>text/event-stream</code>: camps <code>data</code>, <code>event</code>, <code>id</code>, <code>retry</code>, i una línia en blanc al final de cada missatge.</li>
+          <li>Els missatges amb <code>event: nom</code> s'escolten amb <code>addEventListener("nom", ...)</code>.</li>
+          <li>El navegador es reconnecta sol; <code>close()</code> tanca la connexió del tot.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "ul#jugades", "missatge": "Una llista ul amb id=\"jugades\""},
+          {"selector": "p#final", "missatge": "Un paràgraf amb id=\"final\""},
+          {"patro": "new EventSource(", "missatge": "Obrir la connexió amb new EventSource(...)"},
+          {"patro": "onmessage", "missatge": "Rebre els missatges normals amb onmessage"},
+          {"patro": "createElement(\"li\")", "missatge": "Crear un li nou per a cada missatge"},
+          {"patro": "textContent", "missatge": "Posar el text amb textContent"},
+          {"patro": "addEventListener(\"final\"", "missatge": "Escoltar l’esdeveniment final amb addEventListener(\"final\", ...)"},
+          {"patro": "onerror", "missatge": "Tractar l’error amb onerror"},
+          {"patro": ".close()", "missatge": "Tancar la connexió amb close()"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">El marcador en directe</h3>
+        <p><strong>Enunciat:</strong> el servidor d'un torneig de bàsquet de l'institut envia el resultat de cada cistella com a missatge normal, i el final del partit com a esdeveniment <code>final</code>. Al codi inicial tens el <code>flux</code> que enviaria. Completa la pàgina:
+<ol>
+  <li>Afegeix una llista <code>&lt;ul&gt;</code> amb l'<code>id</code> <code>jugades</code> i un paràgraf amb l'<code>id</code> <code>final</code>.</li>
+  <li>Obre la connexió amb <code>new EventSource("data:text/event-stream," + encodeURIComponent(flux))</code>.</li>
+  <li>Amb <code>onmessage</code>, afegeix cada missatge a la llista com un <code>&lt;li&gt;</code> nou (amb <code>textContent</code>).</li>
+  <li>Escolta l'esdeveniment <code>final</code> amb <code>addEventListener("final", ...)</code> i mostra'n el text al paràgraf.</li>
+  <li>A <code>onerror</code>, tanca la connexió amb <code>close()</code> perquè no es reconnecti.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Torneig de bàsquet: 1r DAW contra 1r ASIX&lt;/h1&gt;
+
+&lt;script&gt;
+  const flux =
+    "data: 2-0 Cistella de 1r DAW\n\n" +
+    "data: 2-3 Triple de 1r ASIX\n\n" +
+    "data: 4-3 Cistella de 1r DAW\n\n" +
+    "event: final\n" +
+    "data: Final del partit: 4-3, guanya 1r DAW\n\n";
+
+  // Escriu aquí el teu codi
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Guarda la connexió en una constant: <code>const font = new EventSource(...);</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Per afegir un element: <code>const li = document.createElement("li"); li.textContent = e.data; llista.append(li);</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>font.onerror = () =&gt; { font.close(); };</code></p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Torneig de bàsquet: 1r DAW contra 1r ASIX&lt;/h1&gt;
+
+&lt;ul id="jugades"&gt;&lt;/ul&gt;
+&lt;p id="final"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const flux =
+    "data: 2-0 Cistella de 1r DAW\n\n" +
+    "data: 2-3 Triple de 1r ASIX\n\n" +
+    "data: 4-3 Cistella de 1r DAW\n\n" +
+    "event: final\n" +
+    "data: Final del partit: 4-3, guanya 1r DAW\n\n";
+
+  const font = new EventSource("data:text/event-stream," + encodeURIComponent(flux));
+
+  font.onmessage = (e) =&gt; {
+    const li = document.createElement("li");
+    li.textContent = e.data;
+    document.getElementById("jugades").append(li);
+  };
+
+  font.addEventListener("final", (e) =&gt; {
+    document.getElementById("final").textContent = e.data;
+  });
+
+  font.onerror = () =&gt; {
+    font.close();
+  };
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>EventSource</code> obre la connexió amb el flux. Els missatges sense nom arriben a <code>onmessage</code> i cadascun es converteix en un <code>&lt;li&gt;</code>. El missatge amb <code>event: final</code> no arriba a <code>onmessage</code>: s'escolta amb <code>addEventListener("final", ...)</code>. Quan s'acaba el flux salta <code>onerror</code>, i <code>close()</code> evita que el navegador es torni a connectar.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. En quin sentit van les dades amb Server-Sent Events?</legend>
+          <label><input type="radio" name="q1" value="a"> De la pàgina al servidor</label>
+          <label><input type="radio" name="q1" value="b"> Del servidor a la pàgina</label>
+          <label><input type="radio" name="q1" value="c"> En tots dos sentits</label>
+          <p class="explicacio">Per a tots dos sentits, WebSocket.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quin <code>Content-Type</code> ha d'enviar el servidor?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>application/json</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>text/event-stream</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>text/html</code></label>
+          <p class="explicacio">Si no, el navegador no accepta la connexió.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. El servidor envia <code>event: gol</code> i <code>data: 1-0</code>. Com ho reps?</legend>
+          <label><input type="radio" name="q3" value="a"> Amb <code>onmessage</code></label>
+          <label><input type="radio" name="q3" value="b"> Amb <code>addEventListener("gol", ...)</code></label>
+          <label><input type="radio" name="q3" value="c"> Amb <code>onerror</code></label>
+          <p class="explicacio">Els missatges amb nom no van a <code>onmessage</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Què indica el final d'un missatge?</legend>
+          <label><input type="radio" name="q4" value="a"> Una línia en blanc</label>
+          <label><input type="radio" name="q4" value="b"> El camp <code>end</code></label>
+          <label><input type="radio" name="q4" value="c"> Un punt i coma</label>
+          <p class="explicacio">Per això al servidor s'escriu <code>"\n\n"</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Es talla la connexió. Què fa el navegador?</legend>
+          <label><input type="radio" name="q5" value="a"> Res: cal recarregar la pàgina</label>
+          <label><input type="radio" name="q5" value="b"> Es reconnecta sol al cap d'una estona, llevat que s'hagi cridat <code>close()</code></label>
+          <label><input type="radio" name="q5" value="c"> Mostra un error a l'usuari</label>
+          <p class="explicacio">El temps d'espera es pot canviar amb el camp <code>retry</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events">Fer servir Server-Sent Events (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/EventSource/readyState">EventSource.readyState</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

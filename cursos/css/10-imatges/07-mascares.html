@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Màscares · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Una màscara decideix quines parts d&#x27;un element es veuen i quines no, a partir d&#x27;una imatge o d&#x27;un degradat: on la màscara és opaca, l&#x27;element es veu; on és transparent, desapareix. Serveix per esvair vores, fer vinyetes o retallar amb formes complexes.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-10-07">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Màscares</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com funciona una màscara (opac = visible, transparent = invisible).</li>
+          <li>Com esvair un element amb un degradat a <code>mask-image</code>.</li>
+          <li>Com controlar la mida, la repetició i la posició de la màscara.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">Què és una màscara</h2>
+      <p><code>mask-image</code> posa una imatge (o un degradat) <strong>sobre</strong> l'element i fa servir la seva <strong>transparència</strong> com a plantilla:</p>
+      <ul>
+  <li>On la màscara és <strong>opaca</strong> (no importa el color), l'element es veu.</li>
+  <li>On és <strong>transparent</strong>, l'element desapareix.</li>
+  <li>On és semitransparent, l'element es veu semitransparent.</li>
+</ul>
+      <p>A diferència de <code>clip-path</code>, que talla amb una vora neta, una màscara permet transicions suaus.</p>
+      <h2 id="degradat">Esvair amb un degradat</h2>
+      <p>L'ús més habitual: que una imatge o un text s'esvaeixi cap a una vora.</p>
+      <pre><code>.foto {
+  /* opaca fins al 60 %, i després es va fent transparent */
+  mask-image: linear-gradient(to bottom, black 60%, transparent);
+}
+.vinyeta {
+  mask-image: radial-gradient(circle, black 50%, transparent 70%);
+}</code></pre>
+      <p>El color <code>black</code> no vol dir que l'element es torni negre: només compta que és <strong>opac</strong>. Podries escriure <code>red</code> i el resultat seria el mateix.</p>
+      <h2 id="propietats">Mida, repetició i posició</h2>
+      <p>La màscara funciona com un fons, i té les mateixes propietats:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Propietat</th><th>Com a...</th></tr></thead>
+  <tbody>
+    <tr><td><code>mask-size</code></td><td><code>background-size</code> (<code>cover</code>, <code>contain</code>, <code>20px 20px</code>...)</td></tr>
+    <tr><td><code>mask-repeat</code></td><td><code>background-repeat</code> (<code>no-repeat</code>, <code>repeat</code>...)</td></tr>
+    <tr><td><code>mask-position</code></td><td><code>background-position</code></td></tr>
+    <tr><td><code>mask</code></td><td>La drecera de totes.</td></tr>
+  </tbody>
+</table>
+</div>
+      <pre><code>.puntejat {
+  mask-image: radial-gradient(circle, black 40%, transparent 41%);
+  mask-size: 16px 16px;        /* un cercle cada 16px, repetit */
+}</code></pre>
+      <h2 id="imatge">Una imatge com a màscara</h2>
+      <p>Amb una imatge PNG o SVG amb parts transparents, l'element pren la <strong>forma</strong> del dibuix. És una manera habitual de pintar icones del color que vulguis:</p>
+      <pre><code>.icona-estrella {
+  width: 32px;
+  height: 32px;
+  background-color: currentColor;        /* el color del text */
+  mask-image: url("estrella.svg");
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}</code></pre>
+      <p><code>mask-image</code> funciona sense prefix a tots els navegadors actuals des del desembre del 2023. En codi més antic trobaràs <code>-webkit-mask-image</code>.</p>
+      <div class="caixa caixa-nota"><p class="caixa-titol">Contingut que no es veu, però hi és</p><p>Les parts amagades per una màscara continuen sent a la pàgina: el text tapat es pot seleccionar i els lectors de pantalla el llegeixen. Si esvaeixes el final d'un text llarg, posa un enllaç o un botó «Llegeix més» perquè també es pugui veure sencer.</p></div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia els percentatges dels degradats o la <code>mask-size</code> del puntejat. Canvia <code>black</code> per qualsevol altre color opac: el resultat no canvia.</p>
+      <div class="editor" data-titol="Prova-ho: màscares">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .fila {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .fila img {
+    display: block;
+    width: 150px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+  .esvair {
+    mask-image: linear-gradient(to bottom, black 60%, transparent);
+  }
+  .vinyeta {
+    mask-image: radial-gradient(circle, black 50%, transparent 70%);
+  }
+  .puntejat {
+    mask-image: radial-gradient(circle, black 40%, transparent 41%);
+    mask-size: 16px 16px;
+  }
+  .text {
+    max-width: 22rem;
+    max-height: 6.5em;
+    overflow: hidden;
+    mask-image: linear-gradient(black 50%, transparent);
+  }
+&lt;/style&gt;
+
+&lt;div class="fila"&gt;
+  &lt;img class="esvair" src="exemple/paisatge.svg" alt=""&gt;
+  &lt;img class="vinyeta" src="exemple/paisatge.svg" alt=""&gt;
+  &lt;img class="puntejat" src="exemple/paisatge.svg" alt=""&gt;
+&lt;/div&gt;
+&lt;p class="text"&gt;Aquest text és massa llarg per a la caixa. En lloc de tallar-lo de cop, la màscara l'esvaeix cap a baix, i l'usuari entén que continua. A sota hi hauria d'haver un enllaç per llegir-lo sencer, perquè la part esvaïda també s'ha de poder llegir.&lt;/p&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Pensar que el color de la màscara pinta</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>mask-image: linear-gradient(red, transparent);  /* esperant un tint vermell */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/* Per tenyir: filter, background o mix-blend-mode */</code></pre>
+          <p>De la màscara només compta l'opacitat, no el color.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Màscara d'imatge repetida</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.icona { mask-image: url("estrella.svg"); }  /* surten moltes estrelles */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.icona { mask-image: url("estrella.svg"); mask-size: contain; mask-repeat: no-repeat; }</code></pre>
+          <p>Com els fons, les màscares es repeteixen per defecte.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Amagar contingut important</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.article { mask-image: linear-gradient(black 30%, transparent 60%); }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/* Esvaeix el final i afegeix «Llegeix més» */</code></pre>
+          <p>El text tapat continua a la pàgina, però molta gent no el podrà llegir.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>mask-image</code>: opac = es veu; transparent = no es veu; només compta l'opacitat.</li>
+          <li>Amb degradats: esvair vores (<code>linear-gradient</code>) o vinyetes (<code>radial-gradient</code>).</li>
+          <li><code>mask-size</code>, <code>mask-repeat</code>, <code>mask-position</code> i <code>mask</code> funcionen com les de fons.</li>
+          <li>Amb una imatge amb transparència, l'element pren la forma del dibuix.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".cartell", "propietat": "mask-image", "valors": ["linear-gradient(to bottom, black 60%, transparent)", "linear-gradient(black 60%, transparent)", "linear-gradient(180deg, black 60%, transparent)"], "missatge": ".cartell amb mask-image: linear-gradient(to bottom, black 60%, transparent)"},
+          {"css": ".rodo", "propietat": "mask-image", "valor": "radial-gradient(circle, black 50%, transparent 70%)", "missatge": ".rodo amb mask-image: radial-gradient(circle, black 50%, transparent 70%)"},
+          {"css": ".trama", "propietat": "mask-image", "valor": "radial-gradient(circle, black 40%, transparent 41%)", "missatge": ".trama amb mask-image: radial-gradient(circle, black 40%, transparent 41%)"},
+          {"css": ".trama", "propietat": "mask-size", "valor": "12px 12px", "missatge": ".trama amb mask-size: 12px 12px"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Els cartells del festival de cinema de l'institut</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>.cartell</code>: <code>mask-image: linear-gradient(to bottom, black 60%, transparent)</code>.</li>
+  <li><code>.rodo</code>: <code>mask-image: radial-gradient(circle, black 50%, transparent 70%)</code>.</li>
+  <li><code>.trama</code>: <code>mask-image: radial-gradient(circle, black 40%, transparent 41%)</code> i <code>mask-size: 12px 12px</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    background: #0f172a;
+    color: white;
+  }
+  .cartells {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .cartells img {
+    display: block;
+    width: 160px;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Festival de cinema&lt;/h1&gt;
+&lt;div class="cartells"&gt;
+  &lt;img class="cartell" src="exemple/paisatge.svg" alt="Cartell de «La muntanya»"&gt;
+  &lt;img class="rodo" src="exemple/paisatge-quadrat.svg" alt="Cartell de «El sol»"&gt;
+  &lt;img class="trama" src="exemple/portatil.svg" alt="Cartell de «Codi font»"&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Els degradats s'escriuen igual que a <code>background-image</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Amb <code>mask-size</code> petit, la màscara es repeteix i fa una trama de punts.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    background: #0f172a;
+    color: white;
+  }
+  .cartells {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .cartells img {
+    display: block;
+    width: 160px;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+  .cartell {
+    mask-image: linear-gradient(to bottom, black 60%, transparent);
+  }
+  .rodo {
+    mask-image: radial-gradient(circle, black 50%, transparent 70%);
+  }
+  .trama {
+    mask-image: radial-gradient(circle, black 40%, transparent 41%);
+    mask-size: 12px 12px;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Festival de cinema&lt;/h1&gt;
+&lt;div class="cartells"&gt;
+  &lt;img class="cartell" src="exemple/paisatge.svg" alt="Cartell de «La muntanya»"&gt;
+  &lt;img class="rodo" src="exemple/paisatge-quadrat.svg" alt="Cartell de «El sol»"&gt;
+  &lt;img class="trama" src="exemple/portatil.svg" alt="Cartell de «Codi font»"&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> El primer cartell s'esvaeix cap a baix sobre el fons fosc, el segon té una vinyeta rodona amb la vora difuminada i el tercer es veu a través d'una trama de punts: la màscara de 12 × 12 píxels es repeteix per tota la imatge.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. On la màscara és transparent, l'element...</legend>
+          <label><input type="radio" name="q1" value="a"> ...es veu</label>
+          <label><input type="radio" name="q1" value="b"> ...no es veu</label>
+          <label><input type="radio" name="q1" value="c"> ...es torna negre</label>
+          <p class="explicacio">On és opaca, es veu.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què passa si la màscara és vermella en lloc de negra?</legend>
+          <label><input type="radio" name="q2" value="a"> L'element es torna vermell</label>
+          <label><input type="radio" name="q2" value="b"> El mateix: només compta l'opacitat</label>
+          <label><input type="radio" name="q2" value="c"> No funciona</label>
+          <p class="explicacio">El color de la màscara no s'aplica a l'element.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Quina diferència principal hi ha entre <code>clip-path</code> i <code>mask-image</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>mask-image</code> permet transicions suaus de transparència; <code>clip-path</code> talla amb una vora neta</label>
+          <label><input type="radio" name="q3" value="b"> Cap</label>
+          <label><input type="radio" name="q3" value="c"> <code>clip-path</code> només funciona amb text</label>
+          <p class="explicacio">Una màscara pot ser semitransparent.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Quina propietat evita que una màscara d'imatge es repeteixi?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>mask-repeat: no-repeat</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>mask-size: 0</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>repeat: none</code></label>
+          <p class="explicacio">Com <code>background-repeat</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mask-image">mask-image</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Masking/Introduction">Introducció a les màscares (MDN)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

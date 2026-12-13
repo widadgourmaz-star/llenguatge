@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fonts personalitzades · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Com fer servir fonts que l&#x27;usuari no té instal·lades: la regla @font-face, el format WOFF2, font-display, les fonts variables, Google Fonts i les seves implicacions de privacitat, les llicències i el rendiment.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/multimedia.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-04-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Fonts personalitzades</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com carregar una font pròpia amb <code>@font-face</code>.</li>
+          <li>Quin format de fitxer cal fer servir i per què.</li>
+          <li>Què fa <code>font-display</code> i per què <code>swap</code> és una bona opció.</li>
+          <li>Quines opcions hi ha per fer servir Google Fonts, i què cal tenir en compte sobre privacitat i llicències.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="problema">Fonts que l'usuari no té</h2>
+      <p>Amb <code>font-family</code> només pots fer servir les fonts que hi ha a l'ordinador de l'usuari. Si el disseny de la web necessita una font concreta, cal que el navegador la <strong>descarregui</strong>. Això es fa amb una <strong>font web</strong> i la regla <code>@font-face</code>.</p>
+      <h2 id="font-face">La regla @font-face</h2>
+      <p><code>@font-face</code> diu al navegador: «hi ha una font amb aquest nom, i el fitxer és aquí».</p>
+      <pre><code>@font-face {
+  font-family: "Lletra";                          /* el nom que li dones tu */
+  src: url("fonts/lletra.woff2") format("woff2");  /* on és el fitxer */
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+h1 {
+  font-family: "Lletra", cursive;   /* i ara la fas servir com qualsevol altra */
+}</code></pre>
+      <ul>
+  <li><code>font-family</code>: el nom amb què la faràs servir. El tries tu.</li>
+  <li><code>src</code>: la ruta del fitxer (relativa al fitxer CSS, com les imatges de fons) i, opcionalment, el format.</li>
+  <li><code>font-weight</code> i <code>font-style</code>: per a quin gruix i estil serveix aquest fitxer.</li>
+</ul>
+      <p>El navegador només descarrega el fitxer si algun element de la pàgina fa servir la font.</p>
+      <div class="caixa caixa-nota"><p class="caixa-titol">La font d'aquest curs</p><p>Als editors, <code>exemple/lletra.woff2</code> carrega la <strong>Lletra CodiClar</strong>, una font lliure (una versió reduïda de la font Lobster, amb llicència SIL Open Font License). Funciona fins i tot sense Internet.</p></div>
+      <h2 id="variants">Negreta i cursiva</h2>
+      <p>Cada gruix i cada estil d'una font sol ser un <strong>fitxer diferent</strong>. Es declaren amb el <strong>mateix nom</strong> i diferents <code>font-weight</code> o <code>font-style</code>, i el navegador tria el fitxer adequat:</p>
+      <pre><code>@font-face {
+  font-family: "Lectura";
+  src: url("fonts/lectura-regular.woff2") format("woff2");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Lectura";
+  src: url("fonts/lectura-bold.woff2") format("woff2");
+  font-weight: 700;
+}</code></pre>
+      <p>Les <strong>fonts variables</strong> porten tots els gruixos en un sol fitxer. Es declaren amb un interval: <code>font-weight: 100 900;</code>.</p>
+      <h2 id="formats">Formats de fitxer</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Format</th><th scope="col">Comentari</th></tr></thead>
+    <tbody>
+      <tr><td><strong>WOFF2</strong></td><td>Fet per al web, amb la millor compressió. Funciona a tots els navegadors actuals. <strong>El que has de fer servir.</strong></td></tr>
+      <tr><td>WOFF</td><td>L'anterior, comprimeix menys. Només calia per a navegadors molt antics.</td></tr>
+      <tr><td>TTF / OTF</td><td>Les fonts d'escriptori. Funcionen, però pesen molt més.</td></tr>
+      <tr><td>EOT, fonts SVG</td><td>Obsolets: no els facis servir.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <h2 id="display">font-display: què es veu mentre es descarrega</h2>
+      <p>Mentre la font es descarrega, el navegador pot amagar el text (i l'usuari veu la pàgina sense lletres) o mostrar-lo amb una font de reserva i canviar-lo quan arribi la bona. <code>font-display</code> decideix què fa:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Valor</th><th scope="col">Comportament</th></tr></thead>
+    <tbody>
+      <tr><td><code>auto</code></td><td>El que decideixi el navegador.</td></tr>
+      <tr><td><code>block</code></td><td>Amaga el text una estona curta; quan arriba la font, la fa servir.</td></tr>
+      <tr><td><code>swap</code></td><td>Mostra <strong>de seguida</strong> el text amb la font de reserva i la canvia quan arriba la bona.</td></tr>
+      <tr><td><code>fallback</code></td><td>Com <code>swap</code>, però si la font triga massa, ja no la canvia.</td></tr>
+      <tr><td><code>optional</code></td><td>Només la fa servir si arriba gairebé a l'instant; si no, es queda amb la de reserva.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p><code>swap</code> és una bona opció per a la majoria de textos: el contingut es pot llegir des del primer moment. Per això és important triar bé la font de reserva, que s'hi assembli tant com sigui possible.</p>
+      <h2 id="google">Google Fonts</h2>
+      <p>Google Fonts (fonts.google.com) té centenars de fonts lliures. La manera ràpida és enganxar el <code>&lt;link&gt;</code> que et dona la seva web:</p>
+      <pre><code>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Lobster&amp;display=swap" rel="stylesheet"&gt;</code></pre>
+      <p>Això carrega la font des dels servidors de Google, i el navegador de cada visitant hi envia la seva adreça IP. A Europa això té implicacions de <strong>protecció de dades</strong>: el gener de 2022, un tribunal regional de Munic (Alemanya) va considerar que fer-ho sense el consentiment del visitant vulnerava el RGPD. Per això moltes webs europees <strong>allotgen les fonts al seu propi servidor</strong>: descarreguen els fitxers WOFF2 i els carreguen amb <code>@font-face</code>, com has vist abans. A més, així no depens d'un servei extern.</p>
+      <h2 id="llicencies">Llicències</h2>
+      <p>Les fonts també tenen <strong>drets d'autor</strong>. Que una font estigui instal·lada al teu ordinador no vol dir que la puguis publicar a la teva web. Fes servir fonts amb una llicència que ho permeti, com la <strong>SIL Open Font License</strong> (la de la majoria de fonts de Google Fonts), o fonts comprades amb llicència web.</p>
+      <h2 id="rendiment">Rendiment</h2>
+      <ul>
+  <li>Cada fitxer de font és una descàrrega: fes servir <strong>pocs</strong> gruixos i estils.</li>
+  <li>Sempre <strong>WOFF2</strong>.</li>
+  <li>Si una font es fa servir a la part de dalt de la pàgina, la pots demanar abans amb <code>&lt;link rel="preload" href="fonts/lletra.woff2" as="font" type="font/woff2" crossorigin&gt;</code> (l'atribut <code>crossorigin</code> és obligatori per a les fonts, encara que siguin del mateix servidor).</li>
+</ul>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>El títol fa servir la font carregada amb <code>@font-face</code>. Canvia el nom de la font al <code>h1</code> (per exemple, <code>"LletraX"</code>): com que no existeix, es veurà la de reserva, <code>cursive</code>.</p>
+      <div class="editor" data-titol="Prova-ho: una font web amb @font-face">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  @font-face {
+    font-family: "Lletra";
+    src: url("exemple/lletra.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  h1 {
+    font-family: "Lletra", cursive;
+    font-size: 2.5rem;
+    font-weight: 400;
+    color: #1d4ed8;
+  }
+  .comparacio p {
+    font-size: 1.5rem;
+    margin: 6px 0;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Festa de final de curs&lt;/h1&gt;
+&lt;div class="comparacio"&gt;
+  &lt;p style="font-family: 'Lletra', cursive"&gt;Amb la font web: Lletra&lt;/p&gt;
+  &lt;p style="font-family: cursive"&gt;Amb la reserva: cursive&lt;/p&gt;
+  &lt;p style="font-family: system-ui, sans-serif"&gt;Amb system-ui&lt;/p&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fer servir el nom de la font sense @font-face</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>h1 { font-family: "Lobster", cursive; }  /* l'usuari no la té */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>@font-face { font-family: "Lobster"; src: url("fonts/lobster.woff2") format("woff2"); }
+h1 { font-family: "Lobster", cursive; }</code></pre>
+          <p>Si la font no està instal·lada, cal dir al navegador d'on la pot descarregar.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Ruta relativa a la pàgina en un CSS extern</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>/* css/estils.css */
+src: url("fonts/lletra.woff2");</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/* css/estils.css */
+src: url("../fonts/lletra.woff2");</code></pre>
+          <p>Com a <code>background-image</code>, <code>url()</code> és relativa al fitxer CSS.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Oblidar la font de reserva</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>h1 { font-family: "Lletra"; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>h1 { font-family: "Lletra", cursive; }</code></pre>
+          <p>Mentre es descarrega, o si falla, el navegador necessita una alternativa.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Carregar molts gruixos que no es fan servir</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>family=Roboto:wght@100;200;300;400;500;600;700;800;900</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>family=Roboto:wght@400;700</code></pre>
+          <p>Cada gruix és un fitxer més per descarregar.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>@font-face</code> declara una font web: <code>font-family</code> (el nom que tries) i <code>src: url(...) format("woff2")</code>.</li>
+          <li>Cada gruix o estil sol ser un fitxer amb el mateix nom de família; les fonts variables ho porten tot en un.</li>
+          <li>WOFF2 és el format que cal fer servir.</li>
+          <li><code>font-display: swap</code> mostra el text de seguida amb la font de reserva.</li>
+          <li>Google Fonts és còmode, però envia la IP dels visitants a Google; allotjar les fonts al teu servidor evita aquest problema. Respecta sempre la llicència de la font.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": "@font-face", "propietat": "font-family", "conte": "lletra", "missatge": "una regla @font-face amb font-family: \"Lletra\""},
+          {"css": "@font-face", "propietat": "src", "conte": "exemple/lletra.woff2", "missatge": "@font-face amb src: url(\"exemple/lletra.woff2\")"},
+          {"css": "@font-face", "propietat": "src", "conte": "format(\"woff2\")", "missatge": "@font-face amb el format \"woff2\""},
+          {"css": "@font-face", "propietat": "font-display", "valor": "swap", "missatge": "@font-face amb font-display: swap"},
+          {"css": "h1", "propietat": "font-family", "conte": "lletra", "missatge": "h1 amb la font \"Lletra\""},
+          {"css": "h1", "propietat": "font-family", "conte": "cursive", "missatge": "h1 amb la família de reserva cursive"},
+          {"css": "h1", "propietat": "font-weight", "valors": ["400", "normal"], "missatge": "h1 amb font-weight: 400"},
+          {"css": "body", "propietat": "font-family", "valor": "system-ui, sans-serif", "missatge": "body amb font-family: system-ui, sans-serif"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La invitació a la festa</h3>
+        <p><strong>Enunciat:</strong> la invitació necessita una font especial per al títol:
+<ol>
+  <li>Escriu una regla <code>@font-face</code> amb el nom de família <code>"Lletra"</code>, el fitxer <code>exemple/lletra.woff2</code> en format <code>"woff2"</code> i <code>font-display: swap</code>.</li>
+  <li><code>h1</code>: <code>font-family: "Lletra", cursive</code> i <code>font-weight: 400</code>.</li>
+  <li><code>body</code>: <code>font-family: system-ui, sans-serif</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Festa de final de curs&lt;/h1&gt;
+&lt;p&gt;Divendres 19 de juny, a les 19 h, al pati de l'institut.&lt;/p&gt;
+&lt;p&gt;Porteu alguna cosa per compartir!&lt;/p&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>La regla comença amb <code>@font-face {</code> i té les declaracions a dins, com una regla normal.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>src: url("exemple/lletra.woff2") format("woff2");</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Els títols són negreta per defecte, i aquesta font només té el gruix 400: per això cal <code>font-weight: 400</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  @font-face {
+    font-family: "Lletra";
+    src: url("exemple/lletra.woff2") format("woff2");
+    font-display: swap;
+  }
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  h1 {
+    font-family: "Lletra", cursive;
+    font-weight: 400;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Festa de final de curs&lt;/h1&gt;
+&lt;p&gt;Divendres 19 de juny, a les 19 h, al pati de l'institut.&lt;/p&gt;
+&lt;p&gt;Porteu alguna cosa per compartir!&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> El navegador descarrega la font quan el <code>h1</code> la necessita i, mentrestant, mostra el text amb <code>cursive</code> gràcies a <code>swap</code>. Com que aquesta font només té el gruix 400, posar-la a 400 evita que el navegador en simuli una negreta.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>1. Per a què serveix <code>@font-face</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Per fer servir una font que el navegador ha de descarregar</label>
+          <label><input type="radio" name="q1" value="b"> Per canviar la mida de la lletra</label>
+          <label><input type="radio" name="q1" value="c"> Per instal·lar una font a l'ordinador de l'usuari</label>
+          <p class="explicacio">La font només es fa servir a la web; no s'instal·la.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quin format de font cal fer servir al web?</legend>
+          <label><input type="radio" name="q2" value="a"> TTF</label>
+          <label><input type="radio" name="q2" value="b"> WOFF2</label>
+          <label><input type="radio" name="q2" value="c"> EOT</label>
+          <p class="explicacio">És el que comprimeix més i funciona a tots els navegadors actuals.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què fa <code>font-display: swap</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Amaga el text fins que arriba la font</label>
+          <label><input type="radio" name="q3" value="b"> Mostra el text de seguida amb la font de reserva i la canvia quan arriba la bona</label>
+          <label><input type="radio" name="q3" value="c"> No carrega mai la font</label>
+          <p class="explicacio">El contingut es pot llegir des del primer moment.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Per què moltes webs europees allotgen les fonts al seu servidor en lloc de carregar-les de Google Fonts?</legend>
+          <label><input type="radio" name="q4" value="a"> Perquè Google Fonts és de pagament</label>
+          <label><input type="radio" name="q4" value="b"> Per no enviar la IP dels visitants a un tercer sense consentiment (RGPD)</label>
+          <label><input type="radio" name="q4" value="c"> Perquè els fitxers de Google no són WOFF2</label>
+          <p class="explicacio">Un tribunal de Munic ho va considerar contrari al RGPD el 2022.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Tens una font instal·lada al teu ordinador. La pots publicar a la teva web?</legend>
+          <label><input type="radio" name="q5" value="a"> Sí, sempre</label>
+          <label><input type="radio" name="q5" value="b"> Només si la seva llicència ho permet</label>
+          <label><input type="radio" name="q5" value="c"> Només si és WOFF2</label>
+          <p class="explicacio">Les fonts tenen drets d'autor.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling/Web_fonts">Fonts web (aprendre)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-face">@font-face</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-face/font-display">font-display</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Fonts/Variable_fonts">Fonts variables</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

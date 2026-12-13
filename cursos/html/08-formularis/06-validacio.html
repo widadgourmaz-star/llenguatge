@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Validació · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="La validació de formularis al navegador: les restriccions d&#x27;HTML, les pseudoclasses :valid, :invalid i :user-invalid, novalidate, missatges propis amb setCustomValidity i l&#x27;API de validació, i per què cal validar també al servidor.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-08-06">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Validació</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com valida el navegador un formulari amb els atributs d'HTML, sense JavaScript.</li>
+          <li>Com donar estil als camps vàlids i invàlids amb CSS (<code>:user-invalid</code>).</li>
+          <li>Com fer comprovacions pròpies amb <code>setCustomValidity()</code> i la propietat <code>validity</code>.</li>
+          <li>Per què la validació del navegador no substitueix mai la del servidor.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">Validar al navegador</h2>
+      <p><strong>Validar</strong> és comprovar que les dades tenen sentit abans d'enviar-les: que els camps obligatoris no són buits, que el correu té forma de correu, que la nota és entre 0 i 10. El navegador ho fa sol amb els atributs que ja coneixes:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Restricció</th><th scope="col">Atribut</th></tr></thead>
+    <tbody>
+      <tr><td>Camp obligatori</td><td><code>required</code></td></tr>
+      <tr><td>Format de correu o d'URL</td><td><code>type="email"</code>, <code>type="url"</code></td></tr>
+      <tr><td>Llargada mínima i màxima</td><td><code>minlength</code>, <code>maxlength</code></td></tr>
+      <tr><td>Valors mínim, màxim i increment</td><td><code>min</code>, <code>max</code>, <code>step</code></td></tr>
+      <tr><td>Un format concret</td><td><code>pattern</code></td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>Quan l'usuari prem «Envia», el navegador comprova tots els camps. Si n'hi ha cap d'invàlid, <strong>no envia el formulari</strong>: posa el focus al primer camp amb error i mostra un missatge (en l'idioma del navegador).</p>
+      <h2 id="css">Estil segons la validesa</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Pseudoclasse</th><th scope="col">Selecciona</th></tr></thead>
+    <tbody>
+      <tr><td><code>:valid</code> / <code>:invalid</code></td><td>Camps vàlids / invàlids, en qualsevol moment.</td></tr>
+      <tr><td><code>:user-valid</code> / <code>:user-invalid</code></td><td>El mateix, però <strong>només després que l'usuari hi hagi interactuat</strong>.</td></tr>
+      <tr><td><code>:required</code> / <code>:optional</code></td><td>Camps obligatoris / opcionals.</td></tr>
+      <tr><td><code>:in-range</code> / <code>:out-of-range</code></td><td>Valors dins / fora de <code>min</code> i <code>max</code>.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>El problema de <code>:invalid</code> és que un camp obligatori buit ja és invàlid <strong>abans que l'usuari hi escrigui res</strong>: el formulari surt ple de vores vermelles d'entrada. Per això és millor <code>:user-invalid</code>:</p>
+      <pre><code>input:user-invalid {
+  border: 2px solid #b91c1c;
+  background-color: #fef2f2;
+}
+input:user-valid {
+  border: 2px solid #15803d;
+}</code></pre>
+      <p>No marquis els errors <strong>només amb el color</strong>: afegeix-hi un text o una icona, perquè hi ha persones que no distingeixen el vermell del verd.</p>
+      <h2 id="novalidate">Desactivar la validació</h2>
+      <ul>
+  <li><code>&lt;form novalidate&gt;</code>: el navegador no bloqueja l'enviament ni mostra els seus missatges. Es fa servir quan vols mostrar els errors tu mateix amb JavaScript (les pseudoclasses i l'API continuen funcionant).</li>
+  <li><code>&lt;button type="submit" formnovalidate&gt;</code>: només aquest botó envia sense validar. Útil per a «Desa l'esborrany», on encara pot faltar informació.</li>
+</ul>
+      <h2 id="js">Validació amb JavaScript</h2>
+      <p>Hi ha comprovacions que l'HTML no pot fer, com que les dues contrasenyes coincideixin. Per a aquests casos, cada camp té:</p>
+      <ul>
+  <li><code>setCustomValidity("missatge")</code>: marca el camp com a invàlid amb aquest missatge. Amb <code>setCustomValidity("")</code> el tornes a fer vàlid. <strong>Si no el buides, el formulari no s'enviarà mai.</strong></li>
+  <li><code>validity</code>: un objecte que diu quin error hi ha: <code>valueMissing</code> (buit i obligatori), <code>typeMismatch</code> (format de correu o URL), <code>patternMismatch</code>, <code>tooShort</code>, <code>tooLong</code>, <code>rangeUnderflow</code>, <code>rangeOverflow</code>, <code>stepMismatch</code> i <code>valid</code> (tot correcte).</li>
+  <li><code>validationMessage</code>: el missatge d'error que mostraria el navegador.</li>
+  <li><code>checkValidity()</code> i <code>reportValidity()</code>: comproven el camp (o tot el formulari); el segon, a més, mostra els missatges.</li>
+</ul>
+      <pre><code>&lt;label for="contrasenya"&gt;Contrasenya&lt;/label&gt;
+&lt;input type="password" id="contrasenya" name="contrasenya" minlength="12" required&gt;
+
+&lt;label for="repeteix"&gt;Repeteix la contrasenya&lt;/label&gt;
+&lt;input type="password" id="repeteix" required&gt;
+
+&lt;script&gt;
+  const contrasenya = document.getElementById("contrasenya");
+  const repeteix = document.getElementById("repeteix");
+
+  function comprova() {
+    if (repeteix.value !== contrasenya.value) {
+      repeteix.setCustomValidity("Les contrasenyes no coincideixen.");
+    } else {
+      repeteix.setCustomValidity("");
+    }
+  }
+  contrasenya.addEventListener("input", comprova);
+  repeteix.addEventListener("input", comprova);
+&lt;/script&gt;</code></pre>
+      <h2 id="accessibles">Missatges d'error accessibles</h2>
+      <p>Si mostres els errors tu mateix (amb <code>novalidate</code>), connecta el missatge amb el camp perquè el lector de pantalla el llegeixi:</p>
+      <pre><code>&lt;label for="correu"&gt;Correu&lt;/label&gt;
+&lt;input type="email" id="correu" name="correu" required aria-describedby="error-correu"&gt;
+&lt;p id="error-correu" class="error"&gt;&lt;/p&gt;</code></pre>
+      <ul>
+  <li><code>aria-describedby</code> diu que el paràgraf descriu el camp: el lector de pantalla el llegeix en arribar-hi.</li>
+  <li>Escriu missatges que diguin <strong>com arreglar-ho</strong>: «Escriu un correu com nom@exemple.cat», no «Error de format».</li>
+</ul>
+      <div class="caixa caixa-avis">
+  <p class="caixa-titol">Valida sempre també al servidor</p>
+  <p>La validació del navegador és per ajudar l'usuari, <strong>no és seguretat</strong>. Qualsevol pot desactivar-la amb les eines de desenvolupament, o enviar dades al servidor sense passar per la teva pàgina. El servidor ha de tornar a comprovar totes les dades, sempre.</p>
+</div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Intenta enviar el formulari buit, escriu un correu incorrecte i posa dues contrasenyes diferents. Fixa't que les vores no es tornen vermelles fins que no toques el camp.</p>
+      <div class="editor" data-titol="Prova-ho: validació">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  input:user-invalid { border: 2px solid #b91c1c; background-color: #fef2f2; }
+  input:user-valid { border: 2px solid #15803d; }
+  .ajuda { font-size: 0.9em; color: #555; margin: 0.2em 0 0; }
+&lt;/style&gt;
+
+&lt;form action="/registre" method="post"&gt;
+  &lt;p&gt;
+    &lt;label for="correu"&gt;Correu&lt;/label&gt;&lt;br&gt;
+    &lt;input type="email" id="correu" name="correu" required&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;label for="contrasenya"&gt;Contrasenya&lt;/label&gt;&lt;br&gt;
+    &lt;input type="password" id="contrasenya" name="contrasenya" minlength="12" required aria-describedby="ajuda-contrasenya"&gt;
+    &lt;span class="ajuda" id="ajuda-contrasenya"&gt;Almenys 12 caràcters.&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;label for="repeteix"&gt;Repeteix la contrasenya&lt;/label&gt;&lt;br&gt;
+    &lt;input type="password" id="repeteix" required&gt;
+  &lt;/p&gt;
+  &lt;button type="submit"&gt;Registra'm&lt;/button&gt;
+  &lt;button type="submit" formnovalidate&gt;Envia sense validar&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+  const contrasenya = document.getElementById("contrasenya");
+  const repeteix = document.getElementById("repeteix");
+  function comprova() {
+    repeteix.setCustomValidity(repeteix.value !== contrasenya.value ? "Les contrasenyes no coincideixen." : "");
+  }
+  contrasenya.addEventListener("input", comprova);
+  repeteix.addEventListener("input", comprova);
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fiar-se només de la validació del navegador</h3>
+          <p>Si el servidor no comprova les dades, qualsevol pot enviar-li un preu negatiu, un correu buit o codi maliciós. La validació del navegador és comoditat, no seguretat.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Oblidar buidar setCustomValidity</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>if (repeteix.value !== contrasenya.value) {
+  repeteix.setCustomValidity("No coincideixen.");
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>if (repeteix.value !== contrasenya.value) {
+  repeteix.setCustomValidity("No coincideixen.");
+} else {
+  repeteix.setCustomValidity("");
+}</code></pre>
+          <p>Un cop posat un missatge, el camp és invàlid fins que el buides.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Vermell d'entrada amb :invalid</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>input:invalid { border-color: red; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>input:user-invalid { border-color: red; }</code></pre>
+          <p>Amb <code>:invalid</code>, els camps obligatoris surten en vermell abans d'escriure-hi res.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Missatges que no ajuden</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>Error: camp invàlid.</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>Escriu un correu com nom@exemple.cat.</code></pre>
+          <p>Digues què cal fer per arreglar-ho.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>El navegador valida sol amb <code>required</code>, <code>type</code>, <code>minlength</code>/<code>maxlength</code>, <code>min</code>/<code>max</code>/<code>step</code> i <code>pattern</code>, i no envia el formulari si hi ha errors.</li>
+          <li>Fes servir <code>:user-invalid</code> i <code>:user-valid</code> per marcar els camps després que l'usuari els toqui, i no només amb color.</li>
+          <li><code>novalidate</code> (formulari) i <code>formnovalidate</code> (botó) desactiven la validació.</li>
+          <li><code>setCustomValidity()</code> fa comprovacions pròpies (buida-la amb <code>""</code>); <code>validity</code> diu quin error hi ha.</li>
+          <li>Valida sempre també al servidor.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "form[action=\"/contrasenya\"][method=\"post\" i]", "missatge": "Un form amb action=\"/contrasenya\" i method=\"post\""},
+          {"selector": "input[type=\"password\"][name=\"actual\"][required][autocomplete=\"current-password\"]", "missatge": "El camp actual: password, required i autocomplete=\"current-password\""},
+          {"selector": "input[type=\"password\"][name=\"nova\"][required][minlength=\"12\"][autocomplete=\"new-password\"]", "missatge": "El camp nova: password, required, minlength=\"12\" i autocomplete=\"new-password\""},
+          {"selector": "input[name=\"nova\"][aria-describedby]", "missatge": "El camp nova amb aria-describedby"},
+          {"selector": "input[type=\"password\"][required]#repeteix, input[type=\"password\"][required][name=\"repeteix\"]", "missatge": "Un camp repeteix de tipus password i required"},
+          {"selector": "label[for]", "minim": 3, "noBuit": true, "missatge": "Tres etiquetes associades"},
+          {"patro": "setCustomValidity(\"\")", "missatge": "Buidar el missatge amb setCustomValidity(\"\") quan coincideixen"},
+          {"patro": "setCustomValidity(\"", "missatge": "Un missatge d’error amb setCustomValidity"},
+          {"patro": ":user-invalid", "missatge": "L’estil dels errors amb :user-invalid"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">El canvi de contrasenya</h3>
+        <p><strong>Enunciat:</strong> fes un formulari per canviar la contrasenya (<code>action="/contrasenya"</code>, <code>method="post"</code>):
+<ol>
+  <li>Un camp <code>actual</code> (contrasenya actual) obligatori, amb <code>autocomplete="current-password"</code>.</li>
+  <li>Un camp <code>nova</code> obligatori, d'almenys 12 caràcters, amb <code>autocomplete="new-password"</code> i un text d'ajuda visible connectat amb <code>aria-describedby</code>.</li>
+  <li>Un camp <code>repeteix</code> obligatori, que sigui invàlid amb <code>setCustomValidity</code> si no coincideix amb <code>nova</code>.</li>
+  <li>CSS que marqui els camps invàlids amb <code>:user-invalid</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Canvia la contrasenya&lt;/h1&gt;
+
+</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>El text d'ajuda: <code>&lt;p id="ajuda-nova"&gt;Almenys 12 caràcters.&lt;/p&gt;</code>, i al camp, <code>aria-describedby="ajuda-nova"</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Fes una funció que compari <code>repeteix.value</code> i <code>nova.value</code> i cridi <code>setCustomValidity</code> amb un missatge o amb <code>""</code>. Connecta-la a l'esdeveniment <code>input</code> dels dos camps.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>El CSS: <code>input:user-invalid { border: 2px solid #b91c1c; }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  input:user-invalid { border: 2px solid #b91c1c; background-color: #fef2f2; }
+&lt;/style&gt;
+
+&lt;h1&gt;Canvia la contrasenya&lt;/h1&gt;
+
+&lt;form action="/contrasenya" method="post"&gt;
+  &lt;p&gt;
+    &lt;label for="actual"&gt;Contrasenya actual&lt;/label&gt;&lt;br&gt;
+    &lt;input type="password" id="actual" name="actual" required autocomplete="current-password"&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;label for="nova"&gt;Contrasenya nova&lt;/label&gt;&lt;br&gt;
+    &lt;input type="password" id="nova" name="nova" required minlength="12"
+           autocomplete="new-password" aria-describedby="ajuda-nova"&gt;
+  &lt;/p&gt;
+  &lt;p id="ajuda-nova"&gt;Almenys 12 caràcters. Pots fer servir una frase.&lt;/p&gt;
+  &lt;p&gt;
+    &lt;label for="repeteix"&gt;Repeteix la contrasenya nova&lt;/label&gt;&lt;br&gt;
+    &lt;input type="password" id="repeteix" name="repeteix" required autocomplete="new-password"&gt;
+  &lt;/p&gt;
+  &lt;button type="submit"&gt;Canvia-la&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+  const nova = document.getElementById("nova");
+  const repeteix = document.getElementById("repeteix");
+
+  function comprova() {
+    if (repeteix.value !== nova.value) {
+      repeteix.setCustomValidity("Les contrasenyes no coincideixen.");
+    } else {
+      repeteix.setCustomValidity("");
+    }
+  }
+  nova.addEventListener("input", comprova);
+  repeteix.addEventListener("input", comprova);
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> els atributs d'HTML fan la major part de la feina (camps obligatoris i llargada mínima). La comprovació que l'HTML no pot fer, que les dues contrasenyes coincideixin, la fa <code>setCustomValidity</code>, que es buida amb <code>""</code> quan tot és correcte. <code>aria-describedby</code> fa que el lector de pantalla llegeixi l'ajuda, i <code>:user-invalid</code> marca els errors només quan l'usuari ha tocat el camp.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què fa el navegador si prems «Envia» i un camp <code>required</code> és buit?</legend>
+          <label><input type="radio" name="q1" value="a"> L'envia igualment</label>
+          <label><input type="radio" name="q1" value="b"> No envia el formulari i mostra un missatge al camp</label>
+          <label><input type="radio" name="q1" value="c"> Esborra el formulari</label>
+          <p class="explicacio">I posa el focus al primer camp amb error.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Per què és millor <code>:user-invalid</code> que <code>:invalid</code> per pintar els errors?</legend>
+          <label><input type="radio" name="q2" value="a"> Perquè funciona sense CSS</label>
+          <label><input type="radio" name="q2" value="b"> Perquè només s'aplica després que l'usuari hagi interactuat amb el camp</label>
+          <label><input type="radio" name="q2" value="c"> Perquè també valida al servidor</label>
+          <p class="explicacio">Amb <code>:invalid</code>, els camps obligatoris surten en vermell d'entrada.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Has cridat <code>camp.setCustomValidity("No coincideixen.")</code>. Com el tornes a fer vàlid?</legend>
+          <label><input type="radio" name="q3" value="a"> Amb <code>setCustomValidity("")</code></label>
+          <label><input type="radio" name="q3" value="b"> Es fa vàlid sol quan l'usuari escriu</label>
+          <label><input type="radio" name="q3" value="c"> Amb <code>checkValidity()</code></label>
+          <p class="explicacio">Si no el buides, el formulari no s'enviarà.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Si el formulari ja valida al navegador, cal validar al servidor?</legend>
+          <label><input type="radio" name="q4" value="a"> No, ja està validat</label>
+          <label><input type="radio" name="q4" value="b"> Sí: la validació del navegador es pot saltar fàcilment</label>
+          <label><input type="radio" name="q4" value="c"> Només si és GET</label>
+          <p class="explicacio">Mai et fiïs de les dades que arriben del client.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation">Validació de formularis al client (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:user-invalid">:user-invalid</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

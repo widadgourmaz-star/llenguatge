@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maps · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Un Map guarda parelles clau-valor amb claus de qualsevol tipus. set, get, has, delete i size, recórrer-lo, convertir-lo des d&#x27;objectes i arrays, comptar amb un Map, Map.groupBy i els nous getOrInsert i getOrInsertComputed.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-06-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Maps</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="50"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Crear un <code>Map</code> i fer servir <code>set</code>, <code>get</code>, <code>has</code>, <code>delete</code> i <code>size</code>.</li>
+          <li>Recórrer un Map amb <code>for...of</code> i convertir-lo en array o en objecte.</li>
+          <li>Saber quan fer servir un Map i quan un objecte.</li>
+          <li>Comptar aparicions amb un Map.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">Què és un Map</h2>
+      <p>Un <strong><code>Map</code></strong> ('mapa', 'diccionari') guarda <strong>parelles clau-valor</strong>: a partir d'una clau, trobes el seu valor. Com un diccionari, on la paraula és la clau i la definició el valor.</p>
+      <pre><code>const notes = new Map();
+
+notes.set("Marta", 7);
+notes.set("Pau", 5);
+
+notes.get("Marta");   // 7
+notes.get("Nil");     // undefined (no hi és)
+notes.size;           // 2</code></pre>
+      <p>Cada clau només hi pot ser una vegada: si fas <code>set</code> d'una clau que ja existeix, se <strong>substitueix</strong> el valor.</p>
+      <p>També es pot crear amb un array de parelles <code>[clau, valor]</code>:</p>
+      <pre><code>const notes = new Map([
+  ["Marta", 7],
+  ["Pau", 5]
+]);</code></pre>
+      <h2 id="metodes">Els mètodes</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Mètode</th><th>Què fa</th></tr></thead>
+  <tbody>
+    <tr><td><code>set(clau, valor)</code></td><td>Guarda el valor per a la clau. Torna el Map (es pot encadenar).</td></tr>
+    <tr><td><code>get(clau)</code></td><td>Torna el valor, o <code>undefined</code> si la clau no hi és.</td></tr>
+    <tr><td><code>has(clau)</code></td><td><code>true</code> si la clau hi és.</td></tr>
+    <tr><td><code>delete(clau)</code></td><td>Treu la parella. Torna <code>true</code> si hi era.</td></tr>
+    <tr><td><code>clear()</code></td><td>El buida.</td></tr>
+    <tr><td><code>size</code></td><td>Quantes parelles té.</td></tr>
+  </tbody>
+</table>
+</div>
+      <h2 id="recorrer">Recórrer</h2>
+      <p>Els Maps recorden l'<strong>ordre d'inserció</strong>. En recórrer-los amb <code>for...of</code>, cada element és una parella <code>[clau, valor]</code>, que es pot desestructurar:</p>
+      <pre><code>for (const [nom, nota] of notes) {
+  console.log(nom + ": " + nota);
+}
+
+notes.forEach((nota, nom) =&gt; console.log(nom, nota));   // compte: primer el valor
+
+[...notes.keys()];     // ["Marta", "Pau"]
+[...notes.values()];   // [7, 5]
+[...notes];            // [["Marta", 7], ["Pau", 5]]</code></pre>
+      <h2 id="objectes">Map o objecte?</h2>
+      <p>Un objecte (<code>{ Marta: 7, Pau: 5 }</code>) també guarda parelles. Les diferències principals:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th></th><th>Map</th><th>Objecte</th></tr></thead>
+  <tbody>
+    <tr><td>Tipus de clau</td><td><strong>Qualsevol</strong> (números, objectes, elements del DOM...)</td><td>Només textos (i símbols)</td></tr>
+    <tr><td>Mida</td><td><code>size</code></td><td><code>Object.keys(obj).length</code></td></tr>
+    <tr><td>Ordre</td><td>Sempre el d'inserció</td><td>Gairebé sempre, però les claus numèriques van primer i ordenades</td></tr>
+    <tr><td>Recórrer</td><td>Directament amb <code>for...of</code></td><td>Cal <code>Object.entries(obj)</code></td></tr>
+    <tr><td>Afegir i treure sovint</td><td>Optimitzat per a això</td><td>Més lent</td></tr>
+    <tr><td>Convertir a JSON</td><td>No directament</td><td>Sí</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>En un objecte, una clau que no és un text es converteix en text. Per això dos objectes diferents com a clau acaben sent la mateixa clau <code>"[object Object]"</code>. Amb un Map no passa.</p>
+      <p>Regla pràctica: un <strong>objecte</strong> per a dades amb una estructura fixa (un alumne amb <code>nom</code>, <code>edat</code>, <code>curs</code>); un <strong>Map</strong> per a una col·lecció que creix i decreix, sobretot si les claus no són textos o no les coneixes per endavant.</p>
+      <p>Per passar d'un a l'altre:</p>
+      <pre><code>const obj = { Marta: 7, Pau: 5 };
+const mapa = new Map(Object.entries(obj));   // objecte → Map
+const obj2 = Object.fromEntries(mapa);       // Map → objecte</code></pre>
+      <h2 id="comptar">Comptar amb un Map</h2>
+      <p>Un ús molt habitual és comptar quantes vegades surt cada valor:</p>
+      <pre><code>const vots = ["Pau", "Laia", "Pau", "Marta", "Pau", "Laia"];
+const recompte = new Map();
+
+for (const nom of vots) {
+  recompte.set(nom, (recompte.get(nom) ?? 0) + 1);
+}
+// Map { "Pau" =&gt; 3, "Laia" =&gt; 2, "Marta" =&gt; 1 }</code></pre>
+      <p><code>recompte.get(nom) ?? 0</code> dona el compte actual, o 0 si encara no hi és.</p>
+      <h2 id="groupby">Map.groupBy</h2>
+      <p>Com <code>Object.groupBy</code> (lliçó anterior), però torna un Map. És útil quan la clau del grup no és un text:</p>
+      <pre><code>Map.groupBy([7, 4, 9], (n) =&gt; n &gt;= 5);
+// Map { true =&gt; [7, 9], false =&gt; [4] }</code></pre>
+      <h2 id="getorinsert">getOrInsert i getOrInsertComputed</h2>
+      <p>ES2026 afegeix dos mètodes per a un cas molt freqüent: "dona'm el valor d'aquesta clau i, si no hi és, posa-hi aquest primer".</p>
+      <pre><code>const grups = new Map();
+
+grups.getOrInsert("DAW", []).push("Marta");
+grups.getOrInsert("DAW", []).push("Pau");
+// Map { "DAW" =&gt; ["Marta", "Pau"] }
+
+// Amb Computed, el valor inicial el calcula una funció (només si cal):
+grups.getOrInsertComputed("ASIX", (clau) =&gt; []);</code></pre>
+      <p>Funcionen a Chrome i Edge des de la versió 145, a Firefox des de la 144 i a Safari des de la 26.2, però són molt recents (<em>Baseline newly available</em> des de febrer del 2026). En una web pública, comprova que el navegador els tingui o fes servir la forma clàssica amb <code>has</code>, <code>get</code> i <code>set</code>.</p>
+      <h2 id="weakmap">WeakMap</h2>
+      <p><code>WeakMap</code> només accepta objectes com a clau i no impedeix que el navegador els esborri de la memòria quan ja no es fan servir. No es pot recórrer ni té <code>size</code>. Serveix per associar dades a objectes (per exemple, a elements del DOM) sense haver-los de netejar a mà.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Torna a fer <code>set</code> d'una clau que ja existeix.</p>
+      <div class="editor" data-titol="Prova-ho: set, get i has" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const notes = new Map();
+  notes.set("Marta", 7);
+  notes.set("Pau", 5);
+  notes.set("Laia", 9);
+
+  console.log(notes);
+  console.log("Nota de Marta:", notes.get("Marta"));
+  console.log("Nota de Nil:", notes.get("Nil"));
+  console.log("Hi és Laia?", notes.has("Laia"));
+
+  notes.set("Pau", 6);
+  notes.delete("Laia");
+  console.log(notes, "mida:", notes.size);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Fixa't en l'ordre dels arguments de <code>forEach</code>.</p>
+      <div class="editor" data-titol="Prova-ho: recórrer i convertir" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const notes = new Map([["Marta", 7], ["Pau", 5]]);
+
+  for (const [nom, nota] of notes) {
+    console.log(nom + ": " + nota);
+  }
+
+  console.log("Claus:", [...notes.keys()]);
+  console.log("Valors:", [...notes.values()]);
+  console.log("Objecte:", Object.fromEntries(notes));
+  console.log("De nou a Map:", new Map(Object.entries({ Laia: 9 })));
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Afegeix vots a l'array.</p>
+      <div class="editor" data-titol="Prova-ho: comptar vots" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const vots = ["Pau", "Laia", "Pau", "Marta", "Pau", "Laia"];
+  const recompte = new Map();
+
+  for (const nom of vots) {
+    recompte.set(nom, (recompte.get(nom) ?? 0) + 1);
+  }
+
+  console.log(recompte);
+  for (const [nom, total] of recompte) {
+    console.log(nom + ": " + "★".repeat(total));
+  }
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fer servir claudàtors</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const m = new Map();
+m["Marta"] = 7;   // no fa servir el Map
+m.get("Marta");   // undefined</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>m.set("Marta", 7);
+m.get("Marta");   // 7</code></pre>
+          <p>Amb un Map, sempre <code>set</code> i <code>get</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>L'ordre dels arguments de forEach</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>notes.forEach((clau, valor) =&gt; { ... });   // al revés</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>notes.forEach((valor, clau) =&gt; { ... });
+for (const [clau, valor] of notes) { ... }</code></pre>
+          <p><code>forEach</code> dona primer el valor; <code>for...of</code>, la parella <code>[clau, valor]</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Claus de tipus diferent</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>m.set(1, "u");
+m.get("1");   // undefined</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>m.get(1);   // "u"</code></pre>
+          <p>El número 1 i el text "1" són claus diferents en un Map.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>new Map()</code> o <code>new Map([[clau, valor], ...])</code> crea un mapa de parelles clau-valor.</li>
+          <li><code>set</code>, <code>get</code>, <code>has</code>, <code>delete</code>, <code>clear</code> i <code>size</code>.</li>
+          <li>Les claus poden ser de qualsevol tipus i es manté l'ordre d'inserció.</li>
+          <li><code>for (const [clau, valor] of mapa)</code> el recorre.</li>
+          <li><code>Object.entries</code> i <code>Object.fromEntries</code> converteixen entre objecte i Map.</li>
+          <li>Per comptar: <code>m.set(k, (m.get(k) ?? 0) + 1)</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "recompte([&#39;Pau&#39;]) instanceof Map", "missatge": "recompte torna un Map"},
+          {"js": "(function(){ const m = recompte([&#39;Pau&#39;, &#39;Laia&#39;, &#39;Pau&#39;, &#39;Marta&#39;, &#39;Laia&#39;, &#39;Pau&#39;]); return m instanceof Map &amp;&amp; m.size === 3 &amp;&amp; m.get(&#39;Pau&#39;) === 3 &amp;&amp; m.get(&#39;Laia&#39;) === 2 &amp;&amp; m.get(&#39;Marta&#39;) === 1 &amp;&amp; [...m.keys()].join(&#39;,&#39;) === &#39;Pau,Laia,Marta&#39;; })()", "missatge": "El recompte és Pau → 3, Laia → 2, Marta → 1, en aquest ordre"},
+          {"js": "(function(){ const m = recompte([]); return m instanceof Map &amp;&amp; m.size === 0; })()", "missatge": "Amb un array buit, recompte torna un Map buit"},
+          {"js": "guanyador([&#39;Pau&#39;, &#39;Laia&#39;, &#39;Pau&#39;, &#39;Marta&#39;, &#39;Laia&#39;, &#39;Pau&#39;]) === &#39;Pau&#39; &amp;&amp; guanyador([&#39;Ona&#39;, &#39;Nil&#39;, &#39;Nil&#39;]) === &#39;Nil&#39;", "missatge": "guanyador torna el nom amb més vots"},
+          {"js": "guanyador([&#39;Laia&#39;, &#39;Marta&#39;, &#39;Marta&#39;, &#39;Laia&#39;]) === &#39;Laia&#39;", "missatge": "En cas d&#39;empat guanya qui ha rebut abans el primer vot"},
+          {"js": "guanyador([]) === null", "missatge": "Amb un array buit, guanyador torna null"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Recompte de vots</h3>
+        <p>La classe ha votat delegat o delegada. Escriu dues funcions:</p>
+      <ol>
+        <li><code>recompte(vots)</code>: rep un array de noms i torna un <strong>Map</strong> amb cada nom i el seu nombre de vots, en l'ordre en què apareix cada nom per primer cop.</li>
+        <li><code>guanyador(vots)</code>: torna el nom amb <strong>més vots</strong>. Si hi ha empat, guanya el que ha rebut abans el seu primer vot. Amb un array buit, torna <code>null</code>.</li>
+      </ol>
+      <p>Per exemple, amb <code>["Pau", "Laia", "Pau", "Marta", "Laia", "Pau"]</code>, el recompte és <code>Pau → 3</code>, <code>Laia → 2</code>, <code>Marta → 1</code> i el guanyador és <code>"Pau"</code>.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  function recompte(vots) {
+
+  }
+
+  function guanyador(vots) {
+
+  }
+
+  const vots = ["Pau", "Laia", "Pau", "Marta", "Laia", "Pau"];
+  console.log(recompte(vots));
+  console.log(guanyador(vots));
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>recompte: <code>const m = new Map();</code>, un <code>for...of</code> sobre els vots amb <code>m.set(nom, (m.get(nom) ?? 0) + 1);</code> i <code>return m;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>guanyador: crida <code>recompte(vots)</code> i recorre'l amb <code>for (const [nom, total] of m)</code>, guardant el nom i el total més alts.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Comença amb <code>let millor = null;</code> i <code>let maxim = 0;</code>. Actualitza'ls només si <code>total &gt; maxim</code> (amb <code>&gt;</code> i no <code>&gt;=</code>, l'empat el guanya el primer).</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  function recompte(vots) {
+    const m = new Map();
+    for (const nom of vots) {
+      m.set(nom, (m.get(nom) ?? 0) + 1);
+    }
+    return m;
+  }
+
+  function guanyador(vots) {
+    let millor = null;
+    let maxim = 0;
+    for (const [nom, total] of recompte(vots)) {
+      if (total &gt; maxim) {
+        millor = nom;
+        maxim = total;
+      }
+    }
+    return millor;
+  }
+
+  const vots = ["Pau", "Laia", "Pau", "Marta", "Laia", "Pau"];
+  console.log(recompte(vots));
+  console.log(guanyador(vots));
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> El Map guarda cada nom la primera vegada que surt, i per això manté l'ordre de la primera aparició. <code>?? 0</code> fa que el primer vot de cada nom compti des de 0. A <code>guanyador</code>, el Map es recorre en ordre d'inserció i només es canvia de líder si el total és estrictament més gran: en un empat, es queda el que ha aparegut abans. Si no hi ha vots, el bucle no fa cap volta i es torna el <code>null</code> inicial.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Com es llegeix el valor de la clau "Pau" d'un Map <code>m</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>m["Pau"]</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>m.get("Pau")</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>m.Pau</code></label>
+          <label><input type="radio" name="q1" value="d"> <code>m.read("Pau")</code></label>
+          <p class="explicacio">Amb un Map, sempre get i set.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Què passa si fas <code>set</code> d'una clau que ja existeix?</legend>
+          <label><input type="radio" name="q2" value="a"> Dona error</label>
+          <label><input type="radio" name="q2" value="b"> Es crea una segona entrada</label>
+          <label><input type="radio" name="q2" value="c"> Se substitueix el valor</label>
+          <label><input type="radio" name="q2" value="d"> No fa res</label>
+          <p class="explicacio">Cada clau és única.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quin d'aquests NO pot ser clau d'un objecte normal (sense convertir-se en text)?</legend>
+          <label><input type="radio" name="q3" value="a"> "nom"</label>
+          <label><input type="radio" name="q3" value="b"> Un element del DOM</label>
+          <label><input type="radio" name="q3" value="c"> "1"</label>
+          <label><input type="radio" name="q3" value="d"> "curs"</label>
+          <p class="explicacio">En un objecte es convertiria en text; en un Map no.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>4. En un <code>for (const x of mapa)</code>, què és x?</legend>
+          <label><input type="radio" name="q4" value="a"> Només la clau</label>
+          <label><input type="radio" name="q4" value="b"> Només el valor</label>
+          <label><input type="radio" name="q4" value="c"> Una parella [clau, valor]</label>
+          <label><input type="radio" name="q4" value="d"> L'índex</label>
+          <p class="explicacio">Per això es desestructura: const [clau, valor].</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. Com es converteix un Map en objecte?</legend>
+          <label><input type="radio" name="q5" value="a"> <code>Object.fromEntries(mapa)</code></label>
+          <label><input type="radio" name="q5" value="b"> <code>mapa.toObject()</code></label>
+          <label><input type="radio" name="q5" value="c"> <code>{...mapa}</code></label>
+          <label><input type="radio" name="q5" value="d"> <code>JSON.parse(mapa)</code></label>
+          <p class="explicacio">I Object.entries fa el camí contrari.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map">MDN: Map</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/getOrInsert">MDN: Map.prototype.getOrInsert()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/groupBy">MDN: Map.groupBy()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WeakMap">MDN: WeakMap</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

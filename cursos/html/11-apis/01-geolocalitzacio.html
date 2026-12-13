@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geolocalització · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="L&#x27;API de geolocalització: com demanar la ubicació de l&#x27;usuari amb getCurrentPosition i watchPosition, què retorna, com tractar els errors i les opcions, i quan es pot fer servir (HTTPS i permís).">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-11-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Geolocalització</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què és una API del navegador i com es comprova si existeix.</li>
+          <li>Com obtenir la ubicació amb <code>navigator.geolocation.getCurrentPosition()</code>.</li>
+          <li>Què conté la posició (<code>coords.latitude</code>, <code>coords.longitude</code>, <code>coords.accuracy</code>).</li>
+          <li>Com tractar els errors (permís denegat, posició no disponible, temps esgotat) i les opcions.</li>
+          <li>Com seguir la ubicació amb <code>watchPosition()</code> i aturar-ho amb <code>clearWatch()</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="apis">Què és una API del navegador</h2>
+      <p>Una <strong>API</strong> (interfície de programació) és un conjunt d'objectes i funcions que el navegador posa a disposició del JavaScript. Ja n'has fet servir: el DOM és una API. En aquest mòdul en veuràs unes quantes que W3Schools agrupa com a «HTML APIs»: geolocalització, arrossegar i deixar anar, emmagatzematge, workers i Server-Sent Events. No són etiquetes HTML noves: es fan servir des del JavaScript, dins d'una pàgina HTML.</p>
+      <h2 id="requisits">Abans de començar: HTTPS i permís</h2>
+      <p>La ubicació és una dada personal. Per això el navegador posa dues condicions:</p>
+      <ul>
+  <li><strong>Context segur.</strong> Només funciona en pàgines servides amb <strong>HTTPS</strong> (mentre desenvolupes, <code>http://localhost</code> també compta com a segur).</li>
+  <li><strong>Permís de l'usuari.</strong> La primera vegada que la pàgina la demana, el navegador pregunta a l'usuari si ho permet. Si diu que no, el teu codi rep un error.</li>
+</ul>
+      <p>A més, dins d'un <code>&lt;iframe&gt;</code> d'un altre origen només funciona si l'iframe té <code>allow="geolocation"</code>. Els editors de CodiClar ja el tenen: quan provis els exemples, el navegador et demanarà permís.</p>
+      <div class="caixa caixa-nota">
+  <p class="caixa-titol">Demana-la només quan calgui</p>
+  <p>No demanis la ubicació en carregar la pàgina: l'usuari no sap per a què la vols i és fàcil que digui que no. Demana-la quan premi un botó com «Troba la botiga més propera», i explica per què la necessites.</p>
+</div>
+      <h2 id="getcurrentposition">Obtenir la ubicació: getCurrentPosition</h2>
+      <p>L'API és a <code>navigator.geolocation</code>. Primer comprova que existeix; després crida <code>getCurrentPosition()</code>:</p>
+      <pre><code>if ("geolocation" in navigator) {
+  navigator.geolocation.getCurrentPosition(exit, error);
+} else {
+  console.log("Aquest navegador no té geolocalització");
+}
+
+function exit(posicio) {
+  const lat = posicio.coords.latitude;
+  const lon = posicio.coords.longitude;
+  console.log("Ets a " + lat + ", " + lon);
+}
+
+function error(err) {
+  console.log("No s'ha pogut obtenir la ubicació: " + err.message);
+}</code></pre>
+      <p>La funció <strong>no retorna</strong> la ubicació (retorna <code>undefined</code>): trobar-la pot trigar uns segons, així que li passes dues funcions perquè les cridi quan acabi. Això s'anomena programació <strong>asíncrona</strong>:</p>
+      <ol>
+  <li>La funció d'<strong>èxit</strong> (obligatòria) rep un objet <code>GeolocationPosition</code>.</li>
+  <li>La funció d'<strong>error</strong> (opcional, però posa-la sempre) rep un objet <code>GeolocationPositionError</code>.</li>
+  <li>Un objecte d'<strong>opcions</strong> (opcional), que veurem més avall.</li>
+</ol>
+      <h2 id="posicio">Què hi ha dins de la posició</h2>
+      <p>L'objecte que rep la funció d'èxit té <code>timestamp</code> (quan s'ha obtingut) i <code>coords</code>, amb aquestes dades:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Propietat</th><th scope="col">Què és</th></tr></thead>
+    <tbody>
+      <tr><td><code>coords.latitude</code></td><td>Latitud, en graus decimals.</td></tr>
+      <tr><td><code>coords.longitude</code></td><td>Longitud, en graus decimals.</td></tr>
+      <tr><td><code>coords.accuracy</code></td><td>Precisió de la latitud i la longitud, en metres.</td></tr>
+      <tr><td><code>coords.altitude</code>, <code>coords.altitudeAccuracy</code></td><td>Altitud i la seva precisió, en metres. Poden ser <code>null</code> si el dispositiu no ho sap.</td></tr>
+      <tr><td><code>coords.heading</code>, <code>coords.speed</code></td><td>Direcció i velocitat. També poden ser <code>null</code>.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>En un ordinador sense GPS, la ubicació s'estima (per exemple, a partir de la xarxa), i la precisió pot ser de centenars de metres o més. Mostra sempre <code>accuracy</code> si la precisió importa.</p>
+      <h2 id="errors">Tractar els errors</h2>
+      <p>L'objecte d'error té <code>code</code> (un número) i <code>message</code> (un text per al programador). Els codis són:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">code</th><th scope="col">Constant</th><th scope="col">Què ha passat</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><code>PERMISSION_DENIED</code></td><td>La pàgina no té permís (l'usuari ha dit que no, o està bloquejat).</td></tr>
+      <tr><td>2</td><td><code>POSITION_UNAVAILABLE</code></td><td>El dispositiu no ha pogut obtenir la posició.</td></tr>
+      <tr><td>3</td><td><code>TIMEOUT</code></td><td>No s'ha obtingut a temps (vegeu l'opció <code>timeout</code>).</td></tr>
+    </tbody>
+  </table>
+</div>
+      <pre><code>function error(err) {
+  if (err.code === err.PERMISSION_DENIED) {
+    resultat.textContent = "No ens has donat permís. Pots escriure la ciutat a mà.";
+  } else if (err.code === err.TIMEOUT) {
+    resultat.textContent = "Ha trigat massa. Torna-ho a provar.";
+  } else {
+    resultat.textContent = "No s'ha pogut trobar la ubicació.";
+  }
+}</code></pre>
+      <p>Fixa't que l'exemple ofereix una alternativa (escriure la ciutat). Una pàgina ben feta continua funcionant encara que l'usuari no doni permís.</p>
+      <h2 id="opcions">Opcions</h2>
+      <p>El tercer paràmetre és un objecte amb tres opcions:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Opció</th><th scope="col">Què fa</th><th scope="col">Per defecte</th></tr></thead>
+    <tbody>
+      <tr><td><code>enableHighAccuracy</code></td><td>Si és <code>true</code>, demana la posició més precisa possible (pot trigar més i gastar més bateria).</td><td><code>false</code></td></tr>
+      <tr><td><code>timeout</code></td><td>Temps màxim d'espera, en mil·lisegons.</td><td><code>Infinity</code> (espera sense límit)</td></tr>
+      <tr><td><code>maximumAge</code></td><td>Antiguitat màxima, en mil·lisegons, d'una posició guardada que es pot reaprofitar. Amb <code>0</code>, sempre en busca una de nova.</td><td><code>0</code></td></tr>
+    </tbody>
+  </table>
+</div>
+      <pre><code>navigator.geolocation.getCurrentPosition(exit, error, {
+  enableHighAccuracy: true,
+  timeout: 10000,     // 10 segons
+  maximumAge: 60000   // accepta una posició d'1 minut com a màxim
+});</code></pre>
+      <p>Com que per defecte <code>timeout</code> és infinit, és bona idea posar-hi un valor: així l'usuari no es queda esperant per sempre.</p>
+      <h2 id="watchposition">Seguir la ubicació: watchPosition</h2>
+      <p><code>watchPosition()</code> rep els mateixos paràmetres, però crida la funció d'èxit <strong>cada vegada que la posició canvia</strong> (útil per a una app de córrer o de navegació). Retorna un número que identifica el seguiment; amb <code>clearWatch()</code> l'atures:</p>
+      <pre><code>const id = navigator.geolocation.watchPosition(exit, error);
+
+// Més tard, quan ja no cal:
+navigator.geolocation.clearWatch(id);</code></pre>
+      <p>Atura sempre el seguiment quan no el necessitis: gasta bateria.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Prem el botó. El navegador et demanarà permís: prova de dir que sí i que no, i mira què mostra la pàgina en cada cas.</p>
+      <div class="editor" data-titol="Prova-ho: on soc?">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;h1&gt;On soc?&lt;/h1&gt;
+&lt;button type="button" id="localitza"&gt;Mostra la meva ubicació&lt;/button&gt;
+&lt;p id="resultat"&gt;Encara no has demanat la ubicació.&lt;/p&gt;
+
+&lt;script&gt;
+  const resultat = document.getElementById("resultat");
+
+  document.getElementById("localitza").addEventListener("click", () =&gt; {
+    if (!("geolocation" in navigator)) {
+      resultat.textContent = "Aquest navegador no té geolocalització.";
+      return;
+    }
+    resultat.textContent = "Buscant...";
+    navigator.geolocation.getCurrentPosition(exit, error, { timeout: 10000 });
+  });
+
+  function exit(posicio) {
+    const c = posicio.coords;
+    resultat.textContent = "Latitud " + c.latitude.toFixed(4) +
+      ", longitud " + c.longitude.toFixed(4) +
+      " (precisió: " + Math.round(c.accuracy) + " m)";
+  }
+
+  function error(err) {
+    if (err.code === err.PERMISSION_DENIED) {
+      resultat.textContent = "No has donat permís per veure la ubicació.";
+    } else if (err.code === err.TIMEOUT) {
+      resultat.textContent = "Ha trigat massa. Torna-ho a provar.";
+    } else {
+      resultat.textContent = "No s'ha pogut obtenir la ubicació (codi " + err.code + ").";
+    }
+  }
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Esperar que la funció retorni la posició</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const posicio = navigator.geolocation.getCurrentPosition();
+console.log(posicio.coords.latitude);</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>navigator.geolocation.getCurrentPosition((posicio) =&gt; {
+  console.log(posicio.coords.latitude);
+});</code></pre>
+          <p><code>getCurrentPosition()</code> retorna <code>undefined</code>. La posició arriba més tard, a la funció d'èxit.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>No posar la funció d'error</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>navigator.geolocation.getCurrentPosition(exit);</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>navigator.geolocation.getCurrentPosition(exit, error);</code></pre>
+          <p>Si l'usuari no dona permís i no hi ha funció d'error, la pàgina no fa res i ningú sap per què.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Demanar la ubicació en carregar la pàgina</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;script&gt;
+  navigator.geolocation.getCurrentPosition(exit, error);
+&lt;/script&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;button type="button" id="localitza"&gt;Troba la botiga més propera&lt;/button&gt;
+&lt;script&gt;
+  document.getElementById("localitza").addEventListener("click", () =&gt; {
+    navigator.geolocation.getCurrentPosition(exit, error);
+  });
+&lt;/script&gt;</code></pre>
+          <p>Demana-la quan l'usuari fa una acció que la necessita: entén per què i és més probable que accepti.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Provar-ho en una pàgina HTTP</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>http://www.exemple.cat/mapa.html</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>https://www.exemple.cat/mapa.html</code></pre>
+          <p>Fora d'un context segur (HTTPS o localhost), la geolocalització no està disponible.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Les APIs del navegador es fan servir des de JavaScript. Comprova primer que existeixen: <code>"geolocation" in navigator</code>.</li>
+          <li>Només funciona amb HTTPS (o localhost) i amb permís de l'usuari.</li>
+          <li><code>getCurrentPosition(exit, error, opcions)</code> és asíncrona: la posició arriba a la funció d'èxit, a <code>posicio.coords</code>.</li>
+          <li>Els errors tenen <code>code</code>: 1 permís denegat, 2 no disponible, 3 temps esgotat.</li>
+          <li>Opcions: <code>enableHighAccuracy</code>, <code>timeout</code> i <code>maximumAge</code>. <code>watchPosition()</code> segueix la posició i <code>clearWatch()</code> l'atura.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "button#localitza[type=\"button\"]", "noBuit": true, "missatge": "Un botó de tipus button amb id=\"localitza\""},
+          {"selector": "p#resultat", "missatge": "Un paràgraf amb id=\"resultat\""},
+          {"patro": "addEventListener(\"click\"", "missatge": "Escoltar el clic del botó amb addEventListener"},
+          {"patro": "\"geolocation\" in navigator", "missatge": "Comprovar que existeix la geolocalització amb \"geolocation\" in navigator"},
+          {"patro": "navigator.geolocation.getCurrentPosition(", "missatge": "Demanar la posició amb navigator.geolocation.getCurrentPosition"},
+          {"patro": "timeout:10000", "missatge": "L’opció timeout: 10000 (10 segons)"},
+          {"patro": "coords.latitude", "missatge": "Mostrar coords.latitude"},
+          {"patro": "coords.longitude", "missatge": "Mostrar coords.longitude"},
+          {"patro": "coords.accuracy", "missatge": "Mostrar la precisió amb coords.accuracy"},
+          {"patro": "PERMISSION_DENIED", "missatge": "Tractar l’error de permís (PERMISSION_DENIED)"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Troba el punt de recollida</h3>
+        <p><strong>Enunciat:</strong> una web de préstec de llibres vol mostrar on és l'usuari per indicar-li el punt de recollida més proper. Fes una pàgina que:
+<ol>
+  <li>Tingui un botó de tipus <code>button</code> amb l'<code>id</code> <code>localitza</code> i un paràgraf amb l'<code>id</code> <code>resultat</code>.</li>
+  <li>En clicar el botó, comprovi que existeix la geolocalització (<code>"geolocation" in navigator</code>) i, si no, ho digui al paràgraf.</li>
+  <li>Demani la posició amb <code>getCurrentPosition</code>, amb una funció d'èxit, una d'error i l'opció <code>timeout</code> de 10 segons.</li>
+  <li>Si va bé, mostri al paràgraf la latitud i la longitud (<code>coords.latitude</code> i <code>coords.longitude</code>) i la precisió (<code>coords.accuracy</code>).</li>
+  <li>Si falla perquè no hi ha permís (<code>PERMISSION_DENIED</code>), mostri un missatge que convidi a escriure el codi postal; si falla per un altre motiu, un missatge general.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Punt de recollida més proper&lt;/h1&gt;
+
+</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Comença com a l'exemple «Prova-ho»: un <code>addEventListener("click", ...)</code> al botó.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Les opcions són el tercer paràmetre: <code>getCurrentPosition(exit, error, { timeout: 10000 })</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>A la funció d'error, compara <code>err.code === err.PERMISSION_DENIED</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Punt de recollida més proper&lt;/h1&gt;
+
+&lt;button type="button" id="localitza"&gt;On soc?&lt;/button&gt;
+&lt;p id="resultat"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const resultat = document.getElementById("resultat");
+
+  document.getElementById("localitza").addEventListener("click", () =&gt; {
+    if (!("geolocation" in navigator)) {
+      resultat.textContent = "El teu navegador no permet la geolocalització. Escriu el teu codi postal.";
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(exit, error, { timeout: 10000 });
+  });
+
+  function exit(posicio) {
+    resultat.textContent = "Ets a " + posicio.coords.latitude.toFixed(4) + ", " +
+      posicio.coords.longitude.toFixed(4) + " (precisió: " +
+      Math.round(posicio.coords.accuracy) + " m).";
+  }
+
+  function error(err) {
+    if (err.code === err.PERMISSION_DENIED) {
+      resultat.textContent = "Sense permís no podem saber on ets. Escriu el teu codi postal.";
+    } else {
+      resultat.textContent = "No hem pogut trobar la teva ubicació. Torna-ho a provar.";
+    }
+  }
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> la ubicació es demana només quan l'usuari prem el botó. Primer es comprova que l'API existeix; després <code>getCurrentPosition</code> rep la funció d'èxit, la d'error i un <code>timeout</code> de 10 segons perquè no s'esperi per sempre. Si va bé, es mostren la latitud, la longitud i la precisió; si l'usuari no dona permís, la pàgina ofereix una alternativa.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què retorna <code>navigator.geolocation.getCurrentPosition(exit, error)</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> La posició</label>
+          <label><input type="radio" name="q1" value="b"> <code>undefined</code>: la posició arriba després, a la funció <code>exit</code></label>
+          <label><input type="radio" name="q1" value="c"> Una cadena amb les coordenades</label>
+          <p class="explicacio">És asíncrona: el navegador crida la funció d'èxit quan té la posició.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. En quina d'aquestes adreces funcionarà la geolocalització?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>http://www.exemple.cat</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>https://www.exemple.cat</code></label>
+          <label><input type="radio" name="q2" value="c"> A totes dues igual</label>
+          <p class="explicacio">Cal un context segur: HTTPS (o localhost mentre desenvolupes).</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. L'error té <code>code</code> igual a 1. Què vol dir?</legend>
+          <label><input type="radio" name="q3" value="a"> Temps esgotat</label>
+          <label><input type="radio" name="q3" value="b"> Permís denegat</label>
+          <label><input type="radio" name="q3" value="c"> Posició no disponible</label>
+          <p class="explicacio">1 és <code>PERMISSION_DENIED</code>, 2 <code>POSITION_UNAVAILABLE</code> i 3 <code>TIMEOUT</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quin és el valor per defecte de l'opció <code>timeout</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> 10 segons</label>
+          <label><input type="radio" name="q4" value="b"> <code>Infinity</code>: espera sense límit</label>
+          <label><input type="radio" name="q4" value="c"> 0</label>
+          <p class="explicacio">Per això convé posar-hi un valor.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. Com atures un seguiment començat amb <code>watchPosition()</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> Amb <code>clearWatch(id)</code>, passant el número que va retornar <code>watchPosition()</code></label>
+          <label><input type="radio" name="q5" value="b"> Tancant la funció d'èxit</label>
+          <label><input type="radio" name="q5" value="c"> No es pot aturar</label>
+          <p class="explicacio">Atura'l quan no el necessitis, perquè gasta bateria.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API">L'API de geolocalització</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/getCurrentPosition">getCurrentPosition()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/GeolocationPositionError/code">Codis d'error (GeolocationPositionError.code)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

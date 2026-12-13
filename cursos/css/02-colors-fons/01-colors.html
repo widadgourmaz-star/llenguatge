@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Colors · Curs de CSS · CodiClar</title>
+  <meta name="description" content="On es fan servir els colors en CSS (text, fons, vores), els noms de color, les paraules clau transparent i currentcolor, què s&#x27;hereta i què no, i com triar colors amb prou contrast perquè tothom pugui llegir el text.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-02-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Colors</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="30"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Quines propietats donen color al text, al fons i a les vores.</li>
+          <li>Com fer servir els noms de color i les paraules clau <code>transparent</code> i <code>currentcolor</code>.</li>
+          <li>Per què el <code>color</code> s'hereta i el <code>background-color</code> no.</li>
+          <li>Com comprovar que el text té prou contrast amb el fons.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="on">On es posa el color</h2>
+      <p>Gairebé tot el que veus d'una pàgina pot tenir color. Aquestes són les propietats que faràs servir més:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Propietat</th><th scope="col">Què pinta</th></tr></thead>
+    <tbody>
+      <tr><td><code>color</code></td><td>El <strong>text</strong> (i, si no dius el contrari, també les vores i el subratllat).</td></tr>
+      <tr><td><code>background-color</code></td><td>El <strong>fons</strong> de l'element.</td></tr>
+      <tr><td><code>border-color</code></td><td>Les <strong>vores</strong> (ho veuràs al mòdul «Model de caixa»).</td></tr>
+      <tr><td><code>outline-color</code></td><td>El contorn de fora de la vora, que es veu sobretot quan un element té el focus.</td></tr>
+      <tr><td><code>text-decoration-color</code></td><td>El subratllat o el ratllat del text.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <pre><code>h1 {
+  color: navy;
+  background-color: lightyellow;
+}</code></pre>
+      <h2 id="noms">Noms de color</h2>
+      <p>La manera més ràpida d'escriure un color és pel <strong>nom</strong>. CSS en defineix uns 140, en anglès: <code>red</code>, <code>navy</code>, <code>crimson</code>, <code>darkgreen</code>, <code>lightyellow</code>, <code>rebeccapurple</code>... No distingeixen majúscules de minúscules (<code>Red</code> i <code>red</code> són el mateix), però el costum és escriure'ls en minúscules.</p>
+      <p>Els noms van bé per fer proves i exemples, però són pocs i no sempre exactes: <code>darkgray</code> és <strong>més clar</strong> que <code>gray</code>, per raons històriques. En un projecte real, els colors de la marca s'escriuen amb un valor exacte, com veuràs a la lliçó següent (<code>#1d4ed8</code>, <code>rgb(...)</code>, <code>hsl(...)</code>).</p>
+      <h2 id="transparent">transparent</h2>
+      <p><code>transparent</code> és un color totalment transparent: deixa veure el que hi ha a sota. És el valor inicial de <code>background-color</code>, i per això, si no poses fons, veus el fons del pare.</p>
+      <pre><code>.boto-secundari {
+  background-color: transparent;
+  border: 2px solid navy;
+}</code></pre>
+      <h2 id="currentcolor">currentcolor</h2>
+      <p>La paraula clau <code>currentcolor</code> vol dir «el valor de <code>color</code> d'aquest element». Va molt bé per no repetir un color:</p>
+      <pre><code>.avis {
+  color: saddlebrown;
+  border: 2px solid currentcolor;   /* la vora agafa el color del text */
+}
+.avis.urgent {
+  color: crimson;                   /* el text i la vora canvien alhora */
+}</code></pre>
+      <p>De fet, si no poses color a una vora, el navegador ja fa servir <code>currentcolor</code>: el valor inicial de <code>border-color</code> és el color del text.</p>
+      <h2 id="herencia">Què s'hereta i què no</h2>
+      <p>La propietat <code>color</code> <strong>s'hereta</strong>: si la poses al <code>&lt;body&gt;</code>, tots els paràgrafs, títols i llistes de dins tenen aquest color, tret que en tinguin un de propi.</p>
+      <p>En canvi, <code>background-color</code> <strong>no s'hereta</strong>. Els fills tenen fons <code>transparent</code> i, per això, <em>es veu</em> el fons del pare a través seu. El resultat sembla el mateix, però és diferent: si el fill es mou fora del pare, ja no té fons. Ho estudiaràs a fons a la lliçó «Herència».</p>
+      <div class="caixa caixa-nota"><p class="caixa-titol">Els enllaços no hereten el color</p><p>Els enllaços tenen un color propi que posa el navegador (blau o lila), i per això no agafen el <code>color</code> del pare. Si vols que l'heretin, escriu <code>a { color: inherit; }</code>. Ho veuràs a la lliçó «Enllaços».</p></div>
+      <h2 id="contrast">Contrast: que tothom ho pugui llegir</h2>
+      <p>El text ha de tenir prou <strong>contrast</strong> amb el fons. Les pautes d'accessibilitat WCAG demanen, al nivell AA:</p>
+      <ul>
+  <li>Una relació de contrast de com a mínim <strong>4,5:1</strong> per al text normal.</li>
+  <li>Com a mínim <strong>3:1</strong> per al text gran (a partir de 18 punts, o 14 punts en negreta).</li>
+</ul>
+      <p>La relació va d'1:1 (el mateix color) a 21:1 (negre sobre blanc). Text gris clar sobre blanc, o groc sobre blanc, sovint no arriba al mínim.</p>
+      <p>No cal calcular-ho a mà: a les eines de desenvolupament de Chrome, quan inspecciones un element i obres el selector de color de la propietat <code>color</code>, et mostra la relació de contrast i si compleix AA i AAA.</p>
+      <div class="caixa caixa-avis"><p class="caixa-titol">No ho diguis només amb el color</p><p>Algunes persones no distingeixen bé certs colors (per exemple, el vermell del verd). Si un camp amb error només es marca en vermell, no tothom ho veurà. Afegeix-hi també text o una icona: «Error: falta el correu».</p></div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia el <code>color</code> de <code>.avis.urgent</code> i mira com la vora canvia alhora. Després prova de posar <code>color: silver</code> al paràgraf normal: costa molt de llegir, perquè té poc contrast.</p>
+      <div class="editor" data-titol="Prova-ho: color, fons i currentcolor">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    color: #1f2937;
+  }
+  h1 {
+    color: navy;
+  }
+  .avis {
+    color: saddlebrown;
+    background-color: lightyellow;
+    border: 2px solid currentcolor;
+    padding: 8px;
+  }
+  .avis.urgent {
+    color: crimson;
+  }
+  .fantasma {
+    background-color: transparent;
+    border: 2px solid navy;
+    color: navy;
+    padding: 6px 12px;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Secretaria&lt;/h1&gt;
+&lt;p&gt;Aquest paràgraf hereta el color del body.&lt;/p&gt;
+&lt;p class="avis"&gt;La secretaria tanca a les 14 h.&lt;/p&gt;
+&lt;p class="avis urgent"&gt;Últim dia de matrícula: divendres.&lt;/p&gt;
+&lt;button class="fantasma"&gt;Botó amb fons transparent&lt;/button&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fer servir «background» per al text</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>p { background-color: red; }  /* volia el text vermell */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>p { color: red; }</code></pre>
+          <p><code>color</code> és el color del text; <code>background-color</code>, el del fons.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Posar «font-color» o «text-color»</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>p { font-color: navy; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>p { color: navy; }</code></pre>
+          <p>Aquestes propietats no existeixen. El navegador ignora la declaració sense avisar.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Text clar sobre fons clar</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.nota { color: lightgray; background-color: white; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.nota { color: #4b5563; background-color: white; }</code></pre>
+          <p>Comprova el contrast a les eines de desenvolupament. El text normal necessita com a mínim 4,5:1.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Repetir el mateix color a tot arreu</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.avis { color: crimson; border: 2px solid crimson; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.avis { color: crimson; border: 2px solid currentcolor; }</code></pre>
+          <p>Amb <code>currentcolor</code> només canvies el color en un lloc.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>color</code> pinta el text, <code>background-color</code> el fons i <code>border-color</code> les vores.</li>
+          <li>Hi ha uns 140 noms de color; van bé per a proves, però per als colors de la marca fes servir valors exactes.</li>
+          <li><code>transparent</code> deixa veure el que hi ha sota; <code>currentcolor</code> reaprofita el <code>color</code> de l'element.</li>
+          <li><code>color</code> s'hereta; <code>background-color</code> no.</li>
+          <li>Text normal amb contrast de 4,5:1 com a mínim, text gran 3:1, i mai informació només amb el color.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": "body", "propietat": "color", "valor": "darkslategray", "missatge": "body amb color: darkslategray"},
+          {"css": "h1", "propietat": "color", "valor": "navy", "missatge": "h1 amb color: navy"},
+          {"css": ".avis", "propietat": "background-color", "valor": "lightyellow", "missatge": ".avis amb background-color: lightyellow"},
+          {"css": ".avis", "propietat": "color", "valor": "saddlebrown", "missatge": ".avis amb color: saddlebrown"},
+          {"css": ".avis", "propietat": "border-top-color", "valor": "currentcolor", "missatge": ".avis amb una vora de color currentcolor"},
+          {"css": [".urgent", ".avis.urgent"], "propietat": "color", "valor": "crimson", "missatge": ".urgent amb color: crimson"},
+          {"css": [".urgent", ".avis.urgent"], "propietat": "border-top-color", "cap": true, "missatge": "que .urgent no torni a posar color a la vora (ja ho fa currentcolor)"},
+          {"css": ".etiqueta", "propietat": "color", "valor": "white", "missatge": ".etiqueta amb color: white"},
+          {"css": ".etiqueta", "propietat": "background-color", "valor": "darkgreen", "missatge": ".etiqueta amb background-color: darkgreen"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">Els avisos del tauler</h3>
+        <p><strong>Enunciat:</strong> al codi inicial tens tres avisos. Escriu un <code>&lt;style&gt;</code> amb aquestes regles (fes servir noms de color):
+<ol>
+  <li>El <code>body</code>: text de color <code>darkslategray</code>.</li>
+  <li>El <code>h1</code>: text <code>navy</code>.</li>
+  <li>La classe <code>avis</code>: fons <code>lightyellow</code>, text <code>saddlebrown</code> i <code>border: 2px solid currentcolor</code>.</li>
+  <li>La classe <code>urgent</code>: text <code>crimson</code> (la vora ha de canviar sola, gràcies a <code>currentcolor</code>).</li>
+  <li>La classe <code>etiqueta</code>: text <code>white</code> i fons <code>darkgreen</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Tauler d'avisos&lt;/h1&gt;
+&lt;p class="avis"&gt;Reunió de delegats dimecres a l'esbarjo.&lt;/p&gt;
+&lt;p class="avis urgent"&gt;Entrega del projecte: divendres a les 23.59 h.&lt;/p&gt;
+&lt;p&gt;Inscripcions obertes &lt;span class="etiqueta"&gt;Nou&lt;/span&gt;&lt;/p&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>El color del text és <code>color</code>, i el del fons, <code>background-color</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>A la vora: <code>border: 2px solid currentcolor;</code> dins de <code>.avis</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>A <code>.urgent</code> només cal canviar <code>color</code>; la vora el segueix sola.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    color: darkslategray;
+  }
+  h1 {
+    color: navy;
+  }
+  .avis {
+    background-color: lightyellow;
+    color: saddlebrown;
+    border: 2px solid currentcolor;
+  }
+  .urgent {
+    color: crimson;
+  }
+  .etiqueta {
+    color: white;
+    background-color: darkgreen;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Tauler d'avisos&lt;/h1&gt;
+&lt;p class="avis"&gt;Reunió de delegats dimecres a l'esbarjo.&lt;/p&gt;
+&lt;p class="avis urgent"&gt;Entrega del projecte: divendres a les 23.59 h.&lt;/p&gt;
+&lt;p&gt;Inscripcions obertes &lt;span class="etiqueta"&gt;Nou&lt;/span&gt;&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> La vora de <code>.avis</code> fa servir <code>currentcolor</code>, i per això a l'avís urgent es torna carmesí sense escriure-ho dues vegades. El paràgraf normal hereta el color del <code>body</code>, però el fons no s'hereta: cada element en té un de propi.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quina propietat canvia el color del text?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>text-color</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>color</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>font-color</code></label>
+          <p class="explicacio">Les altres dues no existeixen en CSS.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què vol dir <code>border-color: currentcolor</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Que la vora és transparent</label>
+          <label><input type="radio" name="q2" value="b"> Que la vora té el mateix color que el text de l'element</label>
+          <label><input type="radio" name="q2" value="c"> Que la vora agafa el color del fons</label>
+          <p class="explicacio"><code>currentcolor</code> és el valor de <code>color</code> de l'element.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Quina d'aquestes propietats s'hereta?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>color</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>background-color</code></label>
+          <label><input type="radio" name="q3" value="c"> Les dues</label>
+          <p class="explicacio">El fons no s'hereta; els fills són transparents i deixen veure el del pare.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quin contrast mínim demana WCAG (nivell AA) per al text normal?</legend>
+          <label><input type="radio" name="q4" value="a"> 3:1</label>
+          <label><input type="radio" name="q4" value="b"> 4,5:1</label>
+          <label><input type="radio" name="q4" value="c"> 21:1</label>
+          <p class="explicacio">3:1 és per al text gran; 21:1 és el màxim possible (negre sobre blanc).</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Un formulari marca els camps amb error només amb una vora vermella. Quin és el problema?</legend>
+          <label><input type="radio" name="q5" value="a"> Cap, el vermell és prou clar</label>
+          <label><input type="radio" name="q5" value="b"> Les persones que no distingeixen bé els colors poden no veure l'error</label>
+          <label><input type="radio" name="q5" value="c"> El vermell no es pot fer servir en vores</label>
+          <p class="explicacio">Cal afegir text o una icona que expliqui l'error.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Colors/Applying_color">Aplicar color als elements</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value">El tipus de valor &lt;color&gt;</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Colors/Using_color_wisely">Fer servir el color amb seny</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

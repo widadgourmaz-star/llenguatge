@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSON · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="JSON és el format de text més fet servir per intercanviar dades. Les seves regles de sintaxi, la diferència amb els objectes de JavaScript, JSON.parse i JSON.stringify amb totes les seves opcions, i el que es perd pel camí.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-11-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>JSON</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="65"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Saber què és JSON i per què es fa servir.</li>
+          <li>Escriure i reconèixer JSON vàlid.</li>
+          <li>Convertir text JSON en valors de JavaScript amb <code>JSON.parse</code>.</li>
+          <li>Convertir valors en text JSON amb <code>JSON.stringify</code>, amb sagnat i filtres.</li>
+          <li>Saber què no es pot representar en JSON.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">Què és JSON</h2>
+      <p><strong>JSON</strong> (<em>JavaScript Object Notation</em>) és un <strong>format de text</strong> per guardar i intercanviar dades. La seva sintaxi està basada en la dels objectes i arrays de JavaScript, però és independent del llenguatge: el fan servir Python, Java, PHP i pràcticament qualsevol llenguatge.</p>
+      <p>És el format habitual per:</p>
+      <ul>
+        <li>Les respostes de les APIs web (ho veuràs a la lliçó següent, Fetch API).</li>
+        <li>Fitxers de configuració, com el <code>package.json</code> dels projectes de Node.js.</li>
+        <li>Guardar dades a <code>localStorage</code>, que només desa text.</li>
+      </ul>
+      <p>Un fitxer JSON té l'extensió <code>.json</code>, i el seu tipus MIME és <code>application/json</code>. El format està definit a l'estàndard <strong>ECMA-404</strong> i a l'<strong>RFC 8259</strong>.</p>
+      <pre><code>{
+  "nom": "Marta Vidal",
+  "curs": 2,
+  "delegada": true,
+  "tutor": null,
+  "notes": [7, 8.5, 6],
+  "adreca": {
+    "ciutat": "Girona",
+    "cp": "17001"
+  }
+}</code></pre>
+      <h2 id="sintaxi">Les regles de JSON</h2>
+      <p>Els <strong>valors</strong> poden ser de sis tipus:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Tipus</th><th>Exemple</th></tr></thead>
+  <tbody>
+    <tr><td>text (<em>string</em>)</td><td><code>"Marta"</code>, sempre amb <strong>cometes dobles</strong></td></tr>
+    <tr><td>número</td><td><code>7</code>, <code>-3.5</code>, <code>1e3</code></td></tr>
+    <tr><td>booleà</td><td><code>true</code>, <code>false</code></td></tr>
+    <tr><td><code>null</code></td><td><code>null</code></td></tr>
+    <tr><td>objecte</td><td><code>{ "clau": valor, ... }</code></td></tr>
+    <tr><td>array</td><td><code>[valor, valor, ...]</code></td></tr>
+  </tbody>
+</table>
+</div>
+      <p>JSON és <strong>més estricte</strong> que JavaScript. Això <strong>no</strong> és vàlid en JSON:</p>
+      <ul>
+        <li>Claus sense cometes (<code>{ nom: "Marta" }</code>) o amb cometes simples (<code>{ 'nom': "Marta" }</code>).</li>
+        <li>Textos amb cometes simples (<code>'Marta'</code>) o accents greus.</li>
+        <li>Una coma després de l'últim element (<code>[1, 2, 3,]</code>).</li>
+        <li>Comentaris (<code>//</code> o <code>/* */</code>).</li>
+        <li><code>undefined</code>, funcions, <code>NaN</code>, <code>Infinity</code>, dates o expressions regulars.</li>
+        <li>Números amb zeros al davant (<code>007</code>) o en hexadecimal (<code>0xFF</code>).</li>
+      </ul>
+      <h2 id="diferencia">JSON no és un objecte</h2>
+      <p>Un objecte de JavaScript i un text JSON s'assemblen molt, però no són el mateix:</p>
+      <pre><code>const objecte = { nom: "Marta", nota: 7 };        // un objecte: objecte.nom funciona
+const text = '{"nom":"Marta","nota":7}';          // un text: text.nom és undefined</code></pre>
+      <p>Per passar d'un a l'altre hi ha l'objecte global <strong><code>JSON</code></strong>, amb dos mètodes:</p>
+      <ul>
+        <li><strong><code>JSON.parse(text)</code></strong>: text JSON → valor de JavaScript.</li>
+        <li><strong><code>JSON.stringify(valor)</code></strong>: valor de JavaScript → text JSON.</li>
+      </ul>
+      <h2 id="parse">JSON.parse</h2>
+      <pre><code>const text = '{"nom":"Marta Vidal","notes":[7,8.5,6]}';
+const alumne = JSON.parse(text);
+
+alumne.nom;        // "Marta Vidal"
+alumne.notes[1];   // 8.5</code></pre>
+      <p>Si el text <strong>no és JSON vàlid</strong>, <code>JSON.parse</code> llança un <strong><code>SyntaxError</code></strong>. Quan el text ve de fora (un servidor, <code>localStorage</code>, el que escriu l'usuari), posa-ho dins d'un <code>try...catch</code>:</p>
+      <pre><code>try {
+  const dades = JSON.parse(text);
+} catch (error) {
+  console.log("El JSON no és vàlid:", error.message);
+}</code></pre>
+      <p>A Chrome, <code>JSON.parse("{nom: \"Marta\"}")</code> dona el missatge <strong>Expected property name or '}' in JSON at position 1 (line 1 column 2)</strong>: et diu on és el problema.</p>
+      <p>Les <strong>dates</strong> no existeixen en JSON: arriben com a text. Per convertir-les, <code>JSON.parse</code> accepta una segona funció, el <strong><em>reviver</strong></em>, que rep cada clau i valor i torna el valor que s'hi ha de posar:</p>
+      <pre><code>const examen = JSON.parse('{"materia":"JS","data":"2026-10-05"}', (clau, valor) =&gt; {
+  return clau === "data" ? new Date(valor) : valor;
+});
+examen.data.getFullYear();   // 2026</code></pre>
+      <h2 id="stringify">JSON.stringify</h2>
+      <pre><code>const alumne = { nom: "Marta Vidal", notes: [7, 8.5, 6] };
+
+JSON.stringify(alumne);
+// '{"nom":"Marta Vidal","notes":[7,8.5,6]}'</code></pre>
+      <p>Té dos paràmetres opcionals: <code>JSON.stringify(valor, filtre, sagnat)</code>.</p>
+      <ul>
+        <li><strong>Sagnat</strong>: un número d'espais (fins a 10) o un text. Fa el JSON llegible per a persones:</li>
+      </ul>
+      <pre><code>JSON.stringify(alumne, null, 2);
+// {
+//   "nom": "Marta Vidal",
+//   "notes": [
+//     7,
+//     8.5,
+//     6
+//   ]
+// }</code></pre>
+      <ul>
+        <li><strong>Filtre</strong> (<em>replacer</em>): un array amb les claus que vols conservar, o una funció <code>(clau, valor) =&gt; ...</code> que torna el valor que s'hi ha de posar (si torna <code>undefined</code>, la propietat no hi surt):</li>
+      </ul>
+      <pre><code>const usuari = { nom: "Pau", email: "pau@exemple.cat", contrasenya: "1234" };
+
+JSON.stringify(usuari, ["nom", "email"]);
+// '{"nom":"Pau","email":"pau@exemple.cat"}'
+
+JSON.stringify(usuari, (clau, valor) =&gt; clau === "contrasenya" ? undefined : valor);
+// '{"nom":"Pau","email":"pau@exemple.cat"}'</code></pre>
+      <h2 id="perdues">El que es perd</h2>
+      <p>Com que JSON només té sis tipus de valors, <code>JSON.stringify</code> ha de convertir o descartar la resta:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Valor</th><th>Dins d'un objecte</th><th>Dins d'un array</th></tr></thead>
+  <tbody>
+    <tr><td><code>undefined</code>, funcions, <code>Symbol</code></td><td>la propietat desapareix</td><td>es converteix en <code>null</code></td></tr>
+    <tr><td><code>NaN</code>, <code>Infinity</code></td><td><code>null</code></td><td><code>null</code></td></tr>
+    <tr><td><code>Date</code></td><td>un text amb la data en format ISO, com <code>"2026-10-05T00:00:00.000Z"</code></td><td>igual</td></tr>
+    <tr><td><code>Map</code>, <code>Set</code></td><td><code>{}</code> (es perden les dades)</td><td>igual</td></tr>
+    <tr><td><code>BigInt</code></td><td>dona un <code>TypeError</code></td><td>igual</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Si un objecte té un mètode <strong><code>toJSON()</code></strong>, <code>JSON.stringify</code> fa servir el que torna aquest mètode (així funcionen les dates). Un objecte que es conté a si mateix dona un <code>TypeError</code> (<em>Converting circular structure to JSON</em>).</p>
+      <h2 id="usos">Usos habituals</h2>
+      <pre><code>// Desar i recuperar dades de localStorage (que només desa text)
+localStorage.setItem("alumne", JSON.stringify(alumne));
+const recuperat = JSON.parse(localStorage.getItem("alumne"));
+
+// Comparar si dos arrays o objectes simples tenen el mateix contingut
+JSON.stringify([1, 2, 3]) === JSON.stringify([1, 2, 3]);   // true</code></pre>
+      <p>Per <strong>copiar</strong> un objecte amb tot el seu contingut, <code>JSON.parse(JSON.stringify(obj))</code> funciona, però perd les dates, els <code>Map</code> i tot el que hem vist a la taula. És millor <strong><code>structuredClone(obj)</code></strong>, que es fa servir per això.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Fixa't en la diferència entre l'objecte i el text.</p>
+      <div class="editor" data-titol="Prova-ho: parse i stringify" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const text = '{"nom":"Marta Vidal","curs":2,"notes":[7,8.5,6],"tutor":null}';
+  console.log(typeof text, text.nom);
+
+  const alumne = JSON.parse(text);
+  console.log(typeof alumne, alumne.nom, alumne.notes[1], alumne.tutor);
+
+  alumne.notes.push(9);
+  console.log(JSON.stringify(alumne));
+  console.log(JSON.stringify(alumne, null, 2));
+  console.log(JSON.stringify(alumne, ["nom", "curs"]));
+
+  console.log(JSON.stringify("hola"), JSON.stringify(5), JSON.stringify([true, null]));
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Cada línia té un error diferent. Corregeix-les una a una.</p>
+      <div class="editor" data-titol="Prova-ho: JSON no vàlid" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const proves = [
+    '{nom: "Marta"}',
+    "{'nom': 'Marta'}",
+    '{"nom": "Marta",}',
+    '{"notes": [7, 8, NaN]}',
+    '{"nom": "Marta"}'
+  ];
+
+  for (const text of proves) {
+    try {
+      const valor = JSON.parse(text);
+      console.log("Vàlid:", text, valor);
+    } catch (error) {
+      console.log("No vàlid:", text, "→", error.message);
+    }
+  }
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Compara l'objecte original amb el que en surt.</p>
+      <div class="editor" data-titol="Prova-ho: el que es perd" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const original = {
+    nom: "Laia",
+    sense: undefined,
+    saluda() { return "hola"; },
+    nota: NaN,
+    data: new Date(Date.UTC(2026, 9, 5)),
+    materies: new Set(["JS", "CSS"]),
+    llista: [1, undefined, () =&gt; 2]
+  };
+
+  const text = JSON.stringify(original);
+  console.log(text);
+
+  const copia = JSON.parse(text);
+  console.log("data és una Date?", copia.data instanceof Date);
+
+  const clon = structuredClone({ data: original.data, materies: original.materies });
+  console.log("structuredClone conserva la Date?", clon.data instanceof Date, clon.materies);
+
+  const examen = JSON.parse('{"materia":"JS","data":"2026-10-05"}', (clau, valor) =&gt;
+    clau === "data" ? new Date(valor) : valor
+  );
+  console.log("Amb reviver:", examen.data instanceof Date, examen.data.getFullYear());
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fer servir el text JSON com si fos un objecte</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const resposta = '{"nom":"Marta"}';
+console.log(resposta.nom);   // undefined</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const alumne = JSON.parse(resposta);
+console.log(alumne.nom);   // "Marta"</code></pre>
+          <p>Un text JSON s'ha de convertir abans amb <code>JSON.parse</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Escriure JSON amb sintaxi de JavaScript</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>{ nom: 'Marta', notes: [7, 8,], }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>{ "nom": "Marta", "notes": [7, 8] }</code></pre>
+          <p>Claus i textos amb cometes dobles, i sense comes al final.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>No capturar l'error de JSON.parse</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const dades = JSON.parse(localStorage.getItem("dades"));
+// si el text està malmès, el programa s'atura</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>let dades = [];
+try {
+  dades = JSON.parse(localStorage.getItem("dades")) ?? [];
+} catch (error) {
+  console.log("Dades malmeses");
+}</code></pre>
+          <p>El text que ve de fora pot no ser JSON vàlid.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar dates després de JSON.parse</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const e = JSON.parse(text);
+e.data.getFullYear();   // TypeError: és un text</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const e = JSON.parse(text);
+new Date(e.data).getFullYear();</code></pre>
+          <p>Les dates viatgen com a text: converteix-les amb <code>new Date</code> o amb un <em>reviver</em>.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>JSON és un format de text per a dades: objectes, arrays, textos, números, booleans i <code>null</code>.</li>
+          <li>És més estricte que JavaScript: cometes dobles a claus i textos, sense comes finals ni comentaris.</li>
+          <li><code>JSON.parse(text)</code> torna el valor; si el text no és vàlid, llança un <code>SyntaxError</code>.</li>
+          <li><code>JSON.stringify(valor, filtre, sagnat)</code> torna el text; el sagnat (com <code>2</code>) el fa llegible.</li>
+          <li><code>undefined</code>, funcions i símbols es perden; <code>NaN</code> i <code>Infinity</code> passen a <code>null</code>; les dates, a text.</li>
+          <li>Per copiar objectes amb dates o <code>Map</code>, millor <code>structuredClone</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "(function(){ const a = llegeixAlumnes(DADES); return Array.isArray(a) &amp;&amp; a.length === 3 &amp;&amp; a[1].nom === &#39;Pau Soler&#39; &amp;&amp; a[2].nota === 9; })()", "missatge": "llegeixAlumnes(DADES) torna l&#39;array dels tres alumnes"},
+          {"js": "(function(){ const a = llegeixAlumnes(&#39;{nom: \"Ona\"}&#39;); const b = llegeixAlumnes(&#39;&#39;); return Array.isArray(a) &amp;&amp; a.length === 0 &amp;&amp; Array.isArray(b) &amp;&amp; b.length === 0; })()", "missatge": "Amb un text que no és JSON vàlid, llegeixAlumnes torna []"},
+          {"js": "aprovats(DADES) === &#39;[\"Marta Vidal\",\"Laia Puig\"]&#39;", "missatge": "aprovats(DADES) torna el text JSON amb els noms dels aprovats"},
+          {"js": "aprovats(&#39;[{\"nom\":\"Ona\",\"nota\":5},{\"nom\":\"Nil\",\"nota\":4.99}]&#39;) === &#39;[\"Ona\"]&#39;", "missatge": "aprovats compta com a aprovada la nota 5"},
+          {"js": "resum(DADES) === JSON.stringify({ total: 3, aprovats: 2, mitjana: 6.83 }, null, 2)", "missatge": "resum(DADES) torna el text JSON amb total, aprovats i mitjana, sagnat amb 2 espais"},
+          {"js": "resum(&#39;[{\"nom\":\"Ona\",\"nota\":6},{\"nom\":\"Nil\",\"nota\":3}]&#39;) === JSON.stringify({ total: 2, aprovats: 1, mitjana: 4.5 }, null, 2)", "missatge": "resum funciona amb altres dades"},
+          {"consola": "\"mitjana\": 6.83", "missatge": "La consola mostra el resum de DADES"},
+          {"patro": "JSON.parse(", "missatge": "Fas servir JSON.parse"},
+          {"patro": "JSON.stringify(", "missatge": "Fas servir JSON.stringify"},
+          {"patro": "catch", "missatge": "Captures l&#39;error amb try...catch"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Informe de notes en JSON</h3>
+        <p>El servidor de l'institut t'envia les notes com a <strong>text JSON</strong> (la constant <code>DADES</code>). Escriu tres funcions:</p>
+      <ol>
+        <li><code>llegeixAlumnes(text)</code>: torna l'array d'alumnes que hi ha al text. Si el text <strong>no és JSON vàlid</strong>, ha de tornar un array buit <code>[]</code> (sense que el programa s'aturi).</li>
+        <li><code>aprovats(text)</code>: torna un <strong>text JSON</strong> amb l'array dels <strong>noms</strong> dels alumnes amb nota 5 o més. Per a <code>DADES</code>, torna <code>'["Marta Vidal","Laia Puig"]'</code>.</li>
+        <li><code>resum(text)</code>: torna un <strong>text JSON sagnat amb 2 espais</strong> amb un objecte amb <code>total</code> (quants alumnes hi ha), <code>aprovats</code> (quants han aprovat) i <code>mitjana</code> (arrodonida a <strong>2 decimals</strong>, com a número).</li>
+      </ol>
+      <p>Al final, mostra <code>resum(DADES)</code> a la consola. Ha de sortir:</p>
+      <pre><code>{
+  "total": 3,
+  "aprovats": 2,
+  "mitjana": 6.83
+}</code></pre>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  const DADES = '[{"nom":"Marta Vidal","nota":7},{"nom":"Pau Soler","nota":4.5},{"nom":"Laia Puig","nota":9}]';
+
+  function llegeixAlumnes(text) {
+
+  }
+
+  function aprovats(text) {
+
+  }
+
+  function resum(text) {
+
+  }
+
+  // Mostra el resum de DADES
+
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>llegeixAlumnes</code>: <code>try { return JSON.parse(text); } catch (error) { return []; }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>aprovats</code>: fes servir <code>llegeixAlumnes</code>, després <code>filter</code> (nota >= 5) i <code>map</code> (el nom), i al final <code>JSON.stringify(...)</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>resum</code>: calcula la suma amb <code>reduce</code>; per arrodonir a 2 decimals com a número, <code>Math.round(x * 100) / 100</code>. Torna <code>JSON.stringify(objecte, null, 2)</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  const DADES = '[{"nom":"Marta Vidal","nota":7},{"nom":"Pau Soler","nota":4.5},{"nom":"Laia Puig","nota":9}]';
+
+  function llegeixAlumnes(text) {
+    try {
+      return JSON.parse(text);
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function aprovats(text) {
+    const noms = llegeixAlumnes(text)
+      .filter((a) =&gt; a.nota &gt;= 5)
+      .map((a) =&gt; a.nom);
+    return JSON.stringify(noms);
+  }
+
+  function resum(text) {
+    const alumnes = llegeixAlumnes(text);
+    const suma = alumnes.reduce((total, a) =&gt; total + a.nota, 0);
+    return JSON.stringify({
+      total: alumnes.length,
+      aprovats: alumnes.filter((a) =&gt; a.nota &gt;= 5).length,
+      mitjana: Math.round((suma / alumnes.length) * 100) / 100
+    }, null, 2);
+  }
+
+  console.log(resum(DADES));
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>JSON.parse</code> converteix el text en un array d'objectes de veritat, i el <code>try...catch</code> evita que un text malmès aturi el programa. Un cop tens l'array, treballes amb els mètodes de sempre (<code>filter</code>, <code>map</code>, <code>reduce</code>), i <code>JSON.stringify</code> torna a convertir el resultat en text, que és el que s'enviaria a un servidor o es desaria. El tercer paràmetre, <code>2</code>, posa cada propietat en una línia amb 2 espais de sagnat.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>1. Quin d'aquests textos és JSON vàlid?</legend>
+          <label><input type="radio" name="q1" value="a"> {nom: "Ona"}</label>
+          <label><input type="radio" name="q1" value="b"> {'nom': 'Ona'}</label>
+          <label><input type="radio" name="q1" value="c"> {"nom": "Ona", "edat": 17}</label>
+          <label><input type="radio" name="q1" value="d"> {"nom": "Ona",}</label>
+          <p class="explicacio">Claus i textos amb cometes dobles, i sense coma final.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Què fa <code>JSON.parse</code> si el text no és JSON vàlid?</legend>
+          <label><input type="radio" name="q2" value="a"> Torna null</label>
+          <label><input type="radio" name="q2" value="b"> Torna undefined</label>
+          <label><input type="radio" name="q2" value="c"> Llança un SyntaxError</label>
+          <label><input type="radio" name="q2" value="d"> Torna el text tal qual</label>
+          <p class="explicacio">Per això es posa dins d'un try...catch.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>3. Què torna <code>JSON.stringify({ a: 1, b: undefined })</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> '{"a":1,"b":undefined}'</label>
+          <label><input type="radio" name="q3" value="b"> '{"a":1,"b":null}'</label>
+          <label><input type="radio" name="q3" value="c"> '{"a":1}'</label>
+          <label><input type="radio" name="q3" value="d"> Un error</label>
+          <p class="explicacio">Les propietats amb undefined desapareixen.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Per a què serveix el tercer paràmetre de <code>JSON.stringify</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Per triar quines claus surten</label>
+          <label><input type="radio" name="q4" value="b"> Per sagnar el resultat i fer-lo llegible</label>
+          <label><input type="radio" name="q4" value="c"> Per convertir les dates</label>
+          <label><input type="radio" name="q4" value="d"> Per comprimir el text</label>
+          <p class="explicacio">El segon paràmetre és el filtre.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Què passa amb una <code>Date</code> en fer <code>JSON.parse(JSON.stringify(objecte))</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> Es manté com a Date</label>
+          <label><input type="radio" name="q5" value="b"> Es converteix en un text</label>
+          <label><input type="radio" name="q5" value="c"> Desapareix</label>
+          <label><input type="radio" name="q5" value="d"> Es converteix en un número</label>
+          <p class="explicacio">Cal tornar-la a convertir, o fer servir structuredClone.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON">MDN: JSON</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse">MDN: JSON.parse()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify">MDN: JSON.stringify()</a></li>
+        <li><a href="https://www.json.org/json-ca.html">JSON.org (en català)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

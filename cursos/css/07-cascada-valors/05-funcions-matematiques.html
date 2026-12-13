@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funcions matemàtiques · Curs de CSS · CodiClar</title>
+  <meta name="description" content="calc(), min(), max() i clamp(): com barrejar unitats diferents i fer que les mides s&#x27;adaptin a la pantalla dins d&#x27;uns límits, sense media queries.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-07-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Funcions matemàtiques</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com fer càlculs amb unitats diferents amb <code>calc()</code>.</li>
+          <li>Com triar el valor més petit o més gran amb <code>min()</code> i <code>max()</code>.</li>
+          <li>Com fer una mida fluida amb límits amb <code>clamp()</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="calc">calc()</h2>
+      <p><code>calc()</code> fa operacions (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>) i, sobretot, permet <strong>barrejar unitats</strong> que el navegador només pot combinar quan dibuixa la pàgina:</p>
+      <pre><code>.contingut {
+  height: calc(100dvh - 60px);   /* tota la pantalla menys la capçalera */
+}
+.columna {
+  width: calc(100% / 3);         /* un terç */
+}
+.targeta {
+  padding: calc(1rem + 2px);
+}</code></pre>
+      <div class="caixa caixa-avis"><p class="caixa-titol">Espais al voltant de + i -</p><p><code>calc(100% - 60px)</code> funciona; <code>calc(100%-60px)</code> <strong>no</strong>, perquè el navegador llegeix <code>-60px</code> com un número negatiu enganxat. Amb <code>*</code> i <code>/</code> l'espai no és obligatori, però posa'l sempre per costum.</p></div>
+      <p>Regles de les operacions: en una suma o una resta, els dos costats han de ser del mateix tipus (dues longituds, per exemple); en una multiplicació, un dels dos ha de ser un número sense unitat; en una divisió, normalment el de la dreta és un número sense unitat (<code>100% / 3</code>). Alguns navegadors recents també permeten dividir dues mides del mateix tipus (<code>100vw / 1px</code> dona un número), però això és avançat.</p>
+      <h2 id="min-max">min() i max()</h2>
+      <p><code>min()</code> agafa el valor <strong>més petit</strong> de la llista; <code>max()</code>, el <strong>més gran</strong>. Es calculen en cada moment, segons la mida real de la pantalla.</p>
+      <pre><code>.contingut {
+  width: min(100%, 60rem);   /* tota l'amplada, però com a màxim 60rem */
+}
+.foto {
+  width: max(50%, 240px);    /* la meitat, però com a mínim 240px */
+}</code></pre>
+      <p>Atenció al nom, que confon: <code>min()</code> fa de <strong>límit màxim</strong> (com <code>max-width</code>) i <code>max()</code> fa de <strong>límit mínim</strong> (com <code>min-width</code>).</p>
+      <h2 id="clamp">clamp()</h2>
+      <p><code>clamp(MÍNIM, IDEAL, MÀXIM)</code> fa servir el valor ideal mentre estigui entre el mínim i el màxim:</p>
+      <pre><code>h1 {
+  font-size: clamp(1.75rem, 1rem + 3vw, 3rem);
+}</code></pre>
+      <p>En un mòbil, <code>1rem + 3vw</code> dona menys de <code>1.75rem</code> i el títol es queda a <code>1.75rem</code>; en una pantalla gran passaria de <code>3rem</code> i es queda a <code>3rem</code>; entremig, creix suaument amb l'amplada de la pantalla. És la <strong>tipografia fluida</strong>.</p>
+      <div class="caixa caixa-nota"><p class="caixa-titol">Posa sempre rem a la lletra fluida</p><p>Si la mida ideal fos només <code>5vw</code>, la lletra no canviaria quan l'usuari amplia la pàgina (zoom) o tria una lletra més gran. Sumar <code>rem</code> (<code>1rem + 3vw</code>) i posar els límits en <code>rem</code> ho manté accessible (WCAG 1.4.4, canviar la mida del text).</p></div>
+      <p>Les funcions es poden niuar: <code>width: min(100% - 2rem, 60rem)</code> (dins de <code>min()</code>, <code>max()</code> i <code>clamp()</code> pots fer operacions sense escriure <code>calc()</code>).</p>
+      <h2 id="altres">Altres funcions</h2>
+      <p>CSS té més funcions matemàtiques, més noves: <code>round()</code> (arrodonir a un múltiple), <code>mod()</code> i <code>rem()</code> (residu), <code>abs()</code>, <code>sign()</code>, i les trigonomètriques <code>sin()</code>, <code>cos()</code>, <code>tan()</code>... i <code>pow()</code>, <code>sqrt()</code>. Les faràs servir poc; abans, comprova-ne la compatibilitat a MDN.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Fes més estreta o més ampla la finestra del navegador i mira com canvien el títol i la caixa. Canvia els límits de <code>clamp()</code>.</p>
+      <div class="editor" data-titol="Prova-ho: mides fluides">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  header {
+    height: 50px;
+    background: #0f766e;
+    color: white;
+    display: grid;
+    place-items: center;
+  }
+  main {
+    width: min(100% - 2rem, 40rem);
+    margin: 0 auto;
+    min-height: calc(100dvh - 50px);
+    background: #f0fdfa;
+  }
+  h1 {
+    font-size: clamp(1.5rem, 1rem + 3vw, 3rem);
+  }
+&lt;/style&gt;
+
+&lt;header&gt;Capçalera de 50px&lt;/header&gt;
+&lt;main&gt;
+  &lt;h1&gt;Títol fluid amb clamp()&lt;/h1&gt;
+  &lt;p&gt;Aquest bloc fa tota l'amplada menys 2rem, però com a màxim 40rem, i com a mínim tota l'alçada de la pantalla menys la capçalera.&lt;/p&gt;
+&lt;/main&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Sense espais a calc</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>width: calc(100%-60px);</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>width: calc(100% - 60px);</code></pre>
+          <p>Sense espais, la declaració no és vàlida.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Confondre min i max</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>width: max(100%, 60rem);  /* mai menys de 60rem: surt de la pantalla */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>width: min(100%, 60rem);</code></pre>
+          <p><code>min()</code> posa el límit superior; <code>max()</code>, l'inferior.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Lletra fluida només amb vw</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>h1 { font-size: 5vw; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>h1 { font-size: clamp(1.75rem, 1rem + 3vw, 3rem); }</code></pre>
+          <p>Amb només <code>vw</code>, el zoom i la lletra de l'usuari no hi fan res, i al mòbil queda massa petita.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>clamp amb l'ordre canviat</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>font-size: clamp(3rem, 4vw, 1.5rem);</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>font-size: clamp(1.5rem, 4vw, 3rem);</code></pre>
+          <p>L'ordre és mínim, ideal, màxim. Si el mínim és més gran que el màxim, guanya el mínim.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>calc()</code> barreja unitats: <code>calc(100% - 60px)</code>, amb espais al voltant de <code>+</code> i <code>-</code>.</li>
+          <li><code>min()</code> agafa el més petit (límit màxim); <code>max()</code>, el més gran (límit mínim).</li>
+          <li><code>clamp(mínim, ideal, màxim)</code>: mides fluides amb límits.</li>
+          <li>Per a la lletra fluida, combina <code>rem</code> i <code>vw</code> perquè respecti el zoom.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": "main", "propietat": "width", "valors": ["min(100% - 2rem, 50rem)", "min(50rem, 100% - 2rem)", "min(calc(100% - 2rem), 50rem)"], "exacte": true, "missatge": "main amb width: min(100% - 2rem, 50rem)"},
+          {"css": "main", "propietat": "min-height", "valor": "calc(100dvh - 60px)", "exacte": true, "missatge": "main amb min-height: calc(100dvh - 60px)"},
+          {"css": "h1", "propietat": "font-size", "valors": ["clamp(1.75rem, 1rem + 3vw, 3rem)", "clamp(1.75rem, 3vw + 1rem, 3rem)", "clamp(1.75rem, calc(1rem + 3vw), 3rem)"], "exacte": true, "missatge": "h1 amb font-size: clamp(1.75rem, 1rem + 3vw, 3rem)"},
+          {"css": [".logo", "img.logo"], "propietat": "width", "valors": ["max(25%, 120px)", "max(120px, 25%)"], "exacte": true, "missatge": ".logo amb width: max(25%, 120px)"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La landing de la marató de programació</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>main</code>: <code>width: min(100% - 2rem, 50rem)</code> i <code>min-height: calc(100dvh - 60px)</code> (la capçalera fa 60px).</li>
+  <li><code>h1</code>: <code>font-size: clamp(1.75rem, 1rem + 3vw, 3rem)</code>.</li>
+  <li><code>.logo</code>: <code>width: max(25%, 120px)</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  header {
+    height: 60px;
+    background: #4338ca;
+    color: white;
+  }
+  main {
+    margin: 0 auto;
+    background: #eef2ff;
+  }
+&lt;/style&gt;
+
+&lt;header&gt;Marató de programació 2026&lt;/header&gt;
+&lt;main&gt;
+  &lt;img class="logo" src="exemple/logo.svg" alt="Logotip de la marató"&gt;
+  &lt;h1&gt;24 hores programant en equip&lt;/h1&gt;
+  &lt;p&gt;Organitza: Institut Exemple. Coordinador: Pau Soler.&lt;/p&gt;
+&lt;/main&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Dins de <code>min()</code>, <code>max()</code> i <code>clamp()</code> pots escriure operacions sense <code>calc()</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>A <code>calc()</code>, posa espais a banda i banda del <code>-</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Comprova l'ordre de <code>clamp()</code>: mínim, ideal, màxim.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  header {
+    height: 60px;
+    background: #4338ca;
+    color: white;
+  }
+  main {
+    width: min(100% - 2rem, 50rem);
+    min-height: calc(100dvh - 60px);
+    margin: 0 auto;
+    background: #eef2ff;
+  }
+  h1 {
+    font-size: clamp(1.75rem, 1rem + 3vw, 3rem);
+  }
+  .logo {
+    width: max(25%, 120px);
+  }
+&lt;/style&gt;
+
+&lt;header&gt;Marató de programació 2026&lt;/header&gt;
+&lt;main&gt;
+  &lt;img class="logo" src="exemple/logo.svg" alt="Logotip de la marató"&gt;
+  &lt;h1&gt;24 hores programant en equip&lt;/h1&gt;
+  &lt;p&gt;Organitza: Institut Exemple. Coordinador: Pau Soler.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> El contingut deixa sempre 1rem a cada costat en pantalles petites i no passa de 50rem en les grans; ocupa, com a mínim, l'alçada visible que deixa la capçalera. El títol creix amb la pantalla, però mai baixa de 1.75rem ni passa de 3rem, i el logotip fa un quart de l'amplada sense quedar mai per sota de 120px.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quina d'aquestes és correcta?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>calc(100%-20px)</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>calc(100% - 20px)</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>calc(100% 20px)</code></label>
+          <p class="explicacio">Cal un espai a banda i banda de <code>+</code> i <code>-</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quan fa <code>width: min(100%, 40rem)</code> en una pantalla de 1200px?</legend>
+          <label><input type="radio" name="q2" value="a"> 1200px</label>
+          <label><input type="radio" name="q2" value="b"> 40rem (640px amb la lletra per defecte)</label>
+          <label><input type="radio" name="q2" value="c"> 0</label>
+          <p class="explicacio">Agafa el més petit dels dos.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quin és l'ordre dels valors de <code>clamp()</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Ideal, mínim, màxim</label>
+          <label><input type="radio" name="q3" value="b"> Mínim, ideal, màxim</label>
+          <label><input type="radio" name="q3" value="c"> Màxim, ideal, mínim</label>
+          <p class="explicacio"><code>clamp(MIN, IDEAL, MAX)</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Per què <code>font-size: 5vw</code> és una mala idea?</legend>
+          <label><input type="radio" name="q4" value="a"> Perquè <code>vw</code> no existeix</label>
+          <label><input type="radio" name="q4" value="b"> Perquè no canvia amb el zoom ni amb la lletra de l'usuari</label>
+          <label><input type="radio" name="q4" value="c"> Perquè és massa gran</label>
+          <p class="explicacio">Combina-ho amb <code>rem</code> dins d'un <code>clamp()</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/calc">calc()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/clamp">clamp()</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html">Redimensionar el text (WCAG 1.4.4)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

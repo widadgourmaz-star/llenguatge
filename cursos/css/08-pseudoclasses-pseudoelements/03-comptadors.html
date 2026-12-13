@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comptadors · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Els comptadors de CSS numeren automàticament seccions, passos o figures: counter-reset per crear-los, counter-increment per sumar, counter() per mostrar-los i counters() per a numeracions niuades com 1.2.3.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-08-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Comptadors</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com crear, incrementar i mostrar un comptador.</li>
+          <li>Com numerar seccions i subseccions (1, 1.1, 1.2...).</li>
+          <li>Quan fer servir comptadors i quan una llista <code>&lt;ol&gt;</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-son">Què és un comptador</h2>
+      <p>Un <strong>comptador</strong> és una variable numèrica que el navegador va sumant a mesura que troba elements. Serveix per numerar coses que no són una llista: els títols d'un document («Secció 1», «Secció 2»), els passos d'un tutorial, les figures d'un treball.</p>
+      <p>Es fa en tres passos:</p>
+      <pre><code>/* 1. Crear (i posar a zero) el comptador al contenidor */
+.tutorial {
+  counter-reset: pas;
+}
+
+/* 2. Sumar 1 cada vegada que apareix un element */
+.tutorial h3 {
+  counter-increment: pas;
+}
+
+/* 3. Mostrar el valor amb counter() dins de content */
+.tutorial h3::before {
+  content: "Pas " counter(pas) ": ";
+}</code></pre>
+      <p>Resultat: «Pas 1: ...», «Pas 2: ...», «Pas 3: ...». Si afegeixes o treus un pas a l'HTML, la numeració es refà sola.</p>
+      <ul>
+  <li>El nom (<code>pas</code>) el tries tu.</li>
+  <li><code>counter-reset: pas 10</code> comença a 10; <code>counter-increment: pas 2</code> suma de 2 en 2.</li>
+  <li><code>counter-set: pas 5</code> canvia el valor a 5 en un element concret.</li>
+  <li><code>counter(pas, upper-roman)</code> mostra el número amb un altre estil (<code>upper-roman</code>, <code>lower-alpha</code>, <code>decimal-leading-zero</code>...), els mateixos de <code>list-style-type</code>.</li>
+</ul>
+      <h2 id="niuats">Numeració niuada: counters()</h2>
+      <p>Per numerar seccions dins de seccions (1, 1.1, 1.2, 2, 2.1...), hi ha dues opcions:</p>
+      <p><strong>Amb dos comptadors</strong>, un per a cada nivell:</p>
+      <pre><code>body { counter-reset: seccio; }
+h2   { counter-increment: seccio; counter-reset: subseccio; }
+h3   { counter-increment: subseccio; }
+h2::before { content: counter(seccio) ". "; }
+h3::before { content: counter(seccio) "." counter(subseccio) ". "; }</code></pre>
+      <p>Fixa't que cada <code>h2</code> <strong>reinicia</strong> el comptador de les subseccions.</p>
+      <p><strong>Amb <code>counters()</code></strong>, en llistes niuades: cada <code>&lt;ol&gt;</code> crea un comptador nou del mateix nom, i <code>counters(nom, ".")</code> els mostra tots units amb el separador:</p>
+      <pre><code>ol {
+  counter-reset: apartat;
+  list-style: none;
+}
+li {
+  counter-increment: apartat;
+}
+li::before {
+  content: counters(apartat, ".") " ";
+}</code></pre>
+      <h2 id="ol">Comptadors o &lt;ol&gt;?</h2>
+      <p>Si el contingut <strong>és</strong> una llista ordenada (una recepta, unes instruccions), fes servir <code>&lt;ol&gt;</code>: el navegador ja la numera, i els lectors de pantalla anuncien la llista i el nombre d'elements. Fes servir comptadors per a elements que no són una llista (títols, figures), o quan necessitis un format que <code>&lt;ol&gt;</code> no permet («Pas 1:», «1.2.3»).</p>
+      <p>El número d'un <code>&lt;ol&gt;</code> és, de fet, un comptador implícit que es diu <code>list-item</code>.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Afegeix un <code>&lt;h2&gt;</code> o un <code>&lt;h3&gt;</code> nou: la numeració es refà. Canvia <code>counter(seccio)</code> per <code>counter(seccio, upper-roman)</code>.</p>
+      <div class="editor" data-titol="Prova-ho: seccions numerades">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    counter-reset: seccio;
+  }
+  h2 {
+    counter-increment: seccio;
+    counter-reset: subseccio;
+  }
+  h3 {
+    counter-increment: subseccio;
+  }
+  h2::before {
+    content: counter(seccio) ". ";
+    color: #0f766e;
+  }
+  h3::before {
+    content: counter(seccio) "." counter(subseccio) " ";
+    color: #0f766e;
+  }
+&lt;/style&gt;
+
+&lt;h2&gt;Introducció&lt;/h2&gt;
+&lt;h3&gt;Objectius&lt;/h3&gt;
+&lt;h3&gt;Metodologia&lt;/h3&gt;
+&lt;h2&gt;Desenvolupament&lt;/h2&gt;
+&lt;h3&gt;Base de dades&lt;/h3&gt;
+&lt;h3&gt;Interfície&lt;/h3&gt;
+&lt;h3&gt;Proves&lt;/h3&gt;
+&lt;h2&gt;Conclusions&lt;/h2&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Incrementar sense haver creat el comptador</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>h3 { counter-increment: pas; }  /* sense counter-reset en cap pare */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.tutorial { counter-reset: pas; }
+h3 { counter-increment: pas; }</code></pre>
+          <p>Sense <code>counter-reset</code> en un contenidor comú, el comptador no queda ben delimitat i pots tenir numeracions inesperades.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Posar counter-reset a l'element que es compta</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>h3 { counter-reset: pas; counter-increment: pas; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.tutorial { counter-reset: pas; }
+h3 { counter-increment: pas; }</code></pre>
+          <p>Cada <code>h3</code> reinicia el comptador i tots surten amb el número 1.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Comptador en lloc d'una llista</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;div class="pas"&gt;Escalfa l'aigua&lt;/div&gt;  /* numerat amb CSS */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;ol&gt;&lt;li&gt;Escalfa l'aigua&lt;/li&gt;&lt;/ol&gt;</code></pre>
+          <p>Si és una llista ordenada, <code>&lt;ol&gt;</code> ja la numera i és més accessible.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>counter-reset: nom</code> crea el comptador (al contenidor).</li>
+          <li><code>counter-increment: nom</code> suma 1 a cada element que el té.</li>
+          <li><code>content: counter(nom)</code> el mostra, normalment en un <code>::before</code>.</li>
+          <li><code>counters(nom, ".")</code> mostra els nivells niuats: 1.2.3.</li>
+          <li>Per a llistes de debò, <code>&lt;ol&gt;</code>; comptadors per a títols, figures o formats especials.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".tutorial", "propietat": "counter-reset", "conte": "pas", "missatge": ".tutorial amb counter-reset: pas"},
+          {"css": ".tutorial h3", "propietat": "counter-increment", "conte": "pas", "missatge": ".tutorial h3 amb counter-increment: pas"},
+          {"css": ".tutorial h3::before", "propietat": "content", "conte": "counter(pas)", "missatge": ".tutorial h3::before amb content: \"Pas \" counter(pas) \": \""},
+          {"css": ".tutorial h3::before", "propietat": "content", "conte": "\"pas \"", "missatge": "el text \"Pas \" davant del número"},
+          {"css": ".tutorial", "propietat": "counter-reset", "conte": "figura", "missatge": ".tutorial reinicia també el comptador figura (counter-reset: pas figura)"},
+          {"css": ["figcaption", ".tutorial figcaption", "figure figcaption"], "propietat": "counter-increment", "conte": "figura", "missatge": "figcaption amb counter-increment: figura"},
+          {"css": ["figcaption::before", ".tutorial figcaption::before", "figure figcaption::before"], "propietat": "content", "conte": "counter(figura)", "missatge": "figcaption::before amb content: \"Figura \" counter(figura) \". \""}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">El tutorial d'instal·lació del servidor</h3>
+        <p><strong>Enunciat:</strong> numera els passos del tutorial:
+<ol>
+  <li><code>.tutorial</code>: <code>counter-reset: pas</code>.</li>
+  <li><code>.tutorial h3</code>: <code>counter-increment: pas</code>.</li>
+  <li><code>.tutorial h3::before</code>: <code>content: "Pas " counter(pas) ": "</code>.</li>
+  <li>Numera també les figures: <code>.tutorial</code> ha de reiniciar un segon comptador, <code>figura</code> (<code>counter-reset: pas figura</code>); <code>figcaption</code> el incrementa (<code>counter-increment: figura</code>) i <code>figcaption::before</code> mostra <code>content: "Figura " counter(figura) ". "</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  figure {
+    margin: 8px 0;
+  }
+  figcaption {
+    color: #475569;
+    font-size: 0.9rem;
+  }
+&lt;/style&gt;
+
+&lt;article class="tutorial"&gt;
+  &lt;h3&gt;Descarrega la imatge del sistema&lt;/h3&gt;
+  &lt;figure&gt;
+    &lt;img src="exemple/servidor.svg" alt="Servidor" width="60"&gt;
+    &lt;figcaption&gt;El servidor de l'aula&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;h3&gt;Crea la màquina virtual&lt;/h3&gt;
+  &lt;h3&gt;Instal·la el servidor web&lt;/h3&gt;
+  &lt;figure&gt;
+    &lt;img src="exemple/portatil.svg" alt="Portàtil amb codi HTML" width="120"&gt;
+    &lt;figcaption&gt;La primera pàgina servida&lt;/figcaption&gt;
+  &lt;/figure&gt;
+&lt;/article&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Dos comptadors al mateix <code>counter-reset</code>: separats per un espai, <code>counter-reset: pas figura;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Si escrius dues vegades <code>counter-reset</code> a la mateixa regla, la segona substitueix la primera.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>A <code>content</code>, els textos van entre cometes i <code>counter()</code> sense.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .tutorial {
+    counter-reset: pas figura;
+  }
+  .tutorial h3 {
+    counter-increment: pas;
+  }
+  .tutorial h3::before {
+    content: "Pas " counter(pas) ": ";
+  }
+  figure {
+    margin: 8px 0;
+  }
+  figcaption {
+    color: #475569;
+    font-size: 0.9rem;
+    counter-increment: figura;
+  }
+  figcaption::before {
+    content: "Figura " counter(figura) ". ";
+  }
+&lt;/style&gt;
+
+&lt;article class="tutorial"&gt;
+  &lt;h3&gt;Descarrega la imatge del sistema&lt;/h3&gt;
+  &lt;figure&gt;
+    &lt;img src="exemple/servidor.svg" alt="Servidor" width="60"&gt;
+    &lt;figcaption&gt;El servidor de l'aula&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;h3&gt;Crea la màquina virtual&lt;/h3&gt;
+  &lt;h3&gt;Instal·la el servidor web&lt;/h3&gt;
+  &lt;figure&gt;
+    &lt;img src="exemple/portatil.svg" alt="Portàtil amb codi HTML" width="120"&gt;
+    &lt;figcaption&gt;La primera pàgina servida&lt;/figcaption&gt;
+  &lt;/figure&gt;
+&lt;/article&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Els passos i les figures es numeren sols, cadascun amb el seu comptador. Si afegeixes un pas o una figura enmig, tots els números es refan. Els dos comptadors es creen a la mateixa declaració <code>counter-reset</code>, perquè si n'escrivissis dues, la segona anul·laria la primera.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quina propietat crea un comptador i el posa a zero?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>counter-increment</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>counter-reset</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>counter()</code></label>
+          <p class="explicacio">Es posa al contenidor dels elements que es compten.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. On es mostra el valor d'un comptador?</legend>
+          <label><input type="radio" name="q2" value="a"> A <code>content</code>, amb <code>counter(nom)</code></label>
+          <label><input type="radio" name="q2" value="b"> A <code>display</code></label>
+          <label><input type="radio" name="q2" value="c"> A l'atribut <code>value</code> de l'HTML</label>
+          <p class="explicacio">Normalment en un <code>::before</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què mostra <code>counters(apartat, ".")</code> en una llista dins d'una altra?</legend>
+          <label><input type="radio" name="q3" value="a"> Només el número del nivell actual</label>
+          <label><input type="radio" name="q3" value="b"> Tots els nivells units amb punts, com 2.3</label>
+          <label><input type="radio" name="q3" value="c"> Un punt</label>
+          <p class="explicacio"><code>counter()</code> només mostra el nivell més proper.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Tots els títols surten com «Pas 1». Per què?</legend>
+          <label><input type="radio" name="q4" value="a"> Perquè cada títol té <code>counter-reset</code></label>
+          <label><input type="radio" name="q4" value="b"> Perquè falta <code>!important</code></label>
+          <label><input type="radio" name="q4" value="c"> Perquè els títols no es poden comptar</label>
+          <p class="explicacio">El <code>counter-reset</code> ha d'anar al contenidor, no a l'element comptat.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Counter_styles/Using_counters">Fer servir comptadors (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/counter-reset">counter-reset</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

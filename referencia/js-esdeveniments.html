@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Esdeveniments · Referència · CodiClar</title>
+  <meta name="description" content="Llista dels esdeveniments del navegador (click, input, submit, keydown, load...) per fer servir amb addEventListener, i les propietats més útils de l&#x27;objecte event.">
+  <link rel="stylesheet" href="../assets/css/estil.css">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/temari.js" defer></script>
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/referencia.js" defer></script>
+</head>
+<body data-arrel="../" data-pagina="referencia">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <main id="contingut" class="contenidor referencia">
+    <nav class="engrunes" aria-label="Ruta"><a href="index.html">Referència</a> › <span aria-current="page">Esdeveniments</span></nav>
+    <h1>Esdeveniments</h1>
+    <p class="entradeta">Un esdeveniment és una cosa que passa a la pàgina: un clic, una tecla, el final de la càrrega... Per reaccionar-hi: <code>element.addEventListener("click", funcio)</code>. El nom s'escriu <strong>sense</strong> el prefix <code>on</code>. Si vols fer-ho amb un atribut HTML, llavors sí que el porta: <code>onclick</code>.</p>
+
+    <div class="ref-cerca">
+      <label for="cerca">Cerca</label>
+      <input type="search" id="cerca" placeholder="Escriu un esdeveniment o una paraula (p. ex. click, tecla, formulari, vídeo)" autocomplete="off">
+      <p class="ref-resultat" id="resultat-cerca" role="status">119 entrades</p>
+    </div>
+
+    <details class="ref-llegenda">
+      <summary>Com es llegeix aquesta taula</summary>
+      <ul>
+        <li>El nom enllaça a la pàgina de <strong>MDN</strong> (en anglès), amb tots els detalls.</li>
+        <li><strong>Disponibilitat</strong> segueix l'indicador <strong>Baseline</strong>: <span class="estat ampli">Tots els navegadors</span> vol dir que fa més de 30 mesos que funciona a Chrome, Edge, Firefox i Safari; <span class="estat recent">Recent</span>, que ja funciona a l'última versió de tots quatre; <span class="estat limitat">Limitat</span>, que encara no funciona a tots; <span class="estat obsolet">Obsolet</span>, que no l'has de fer servir.</li>
+        <li><strong>Lliçó</strong> és la lliçó de CodiClar on s'explica.</li>
+      </ul>
+      <p>Les dades de disponibilitat són de <a href="https://github.com/web-platform-dx/web-features">web-features</a> i <a href="https://github.com/mdn/browser-compat-data">MDN browser-compat-data</a> (desembre del 2026).</p>
+    </details>
+
+    <nav class="ref-index" aria-label="Seccions">
+      <ul>
+        <li><a href="#ratoli">Ratolí</a> (11)</li>
+        <li><a href="#punter">Punter i tàctil</a> (12)</li>
+        <li><a href="#teclat">Teclat</a> (3)</li>
+        <li><a href="#formularis">Formularis</a> (7)</li>
+        <li><a href="#focus">Focus</a> (4)</li>
+        <li><a href="#pagina">Pàgina i finestra</a> (21)</li>
+        <li><a href="#porta-retalls">Porta-retalls</a> (4)</li>
+        <li><a href="#arrossegar">Arrossegar i deixar anar</a> (7)</li>
+        <li><a href="#multimedia">Àudio i vídeo</a> (20)</li>
+        <li><a href="#animacions">Animacions i transicions CSS</a> (8)</li>
+        <li><a href="#altres">Altres elements</a> (4)</li>
+        <li><a href="#propietats">Propietats de l&#x27;objecte event</a> (18)</li>
+      </ul>
+    </nav>
+
+    <section class="ref-seccio" aria-labelledby="ratoli">
+      <h2 id="ratoli">Ratolí</h2>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Esdeveniment</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/click_event" lang="en"><code>click</code></a></th>
+          <td>Clic (o toc a la pantalla, o Enter en un botó).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/dblclick_event" lang="en"><code>dblclick</code></a></th>
+          <td>Doble clic.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/contextmenu_event" lang="en"><code>contextmenu</code></a></th>
+          <td>Clic amb el botó dret (abans d'obrir el menú contextual).</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/mousedown_event" lang="en"><code>mousedown</code></a></th>
+          <td>Es prem un botó del ratolí.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseup_event" lang="en"><code>mouseup</code></a></th>
+          <td>Es deixa anar un botó del ratolí.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/mousemove_event" lang="en"><code>mousemove</code></a></th>
+          <td>El ratolí es mou a sobre de l'element.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseenter_event" lang="en"><code>mouseenter</code></a></th>
+          <td>El ratolí entra a l'element (no es propaga als pares).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseleave_event" lang="en"><code>mouseleave</code></a></th>
+          <td>El ratolí surt de l'element (no es propaga als pares).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseover_event" lang="en"><code>mouseover</code></a></th>
+          <td>El ratolí entra a l'element o a un dels seus fills.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseout_event" lang="en"><code>mouseout</code></a></th>
+          <td>El ratolí surt de l'element o d'un dels seus fills.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/wheel_event" lang="en"><code>wheel</code></a></th>
+          <td>Es fa girar la roda del ratolí.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="punter">
+      <h2 id="punter">Punter i tàctil</h2>
+      <p>Els esdeveniments <code>pointer</code> funcionen igual amb ratolí, dit o llapis. Són millor opció que els <code>touch</code>.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Esdeveniment</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerdown_event" lang="en"><code>pointerdown</code></a></th>
+          <td>Es prem (botó del ratolí, dit o llapis).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerup_event" lang="en"><code>pointerup</code></a></th>
+          <td>Es deixa anar.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/pointermove_event" lang="en"><code>pointermove</code></a></th>
+          <td>El punter es mou.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerenter_event" lang="en"><code>pointerenter</code></a></th>
+          <td>El punter entra a l'element.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerleave_event" lang="en"><code>pointerleave</code></a></th>
+          <td>El punter surt de l'element.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerover_event" lang="en"><code>pointerover</code></a></th>
+          <td>El punter entra a l'element o a un fill.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/pointerout_event" lang="en"><code>pointerout</code></a></th>
+          <td>El punter surt de l'element o d'un fill.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/pointercancel_event" lang="en"><code>pointercancel</code></a></th>
+          <td>El navegador cancel·la el punter (per exemple, perquè comença a desplaçar la pàgina).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/touchstart_event" lang="en"><code>touchstart</code></a></th>
+          <td>Un dit toca la pantalla.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/touchmove_event" lang="en"><code>touchmove</code></a></th>
+          <td>Un dit es mou per la pantalla.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/touchend_event" lang="en"><code>touchend</code></a></th>
+          <td>Un dit deixa de tocar la pantalla.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/touchcancel_event" lang="en"><code>touchcancel</code></a></th>
+          <td>El toc s'interromp.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="teclat">
+      <h2 id="teclat">Teclat</h2>
+      <p>Per saber quina tecla és, fes servir <code>event.key</code>.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Esdeveniment</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/keydown_event" lang="en"><code>keydown</code></a></th>
+          <td>Es prem una tecla (es repeteix si la mantens premuda).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/keyup_event" lang="en"><code>keyup</code></a></th>
+          <td>Es deixa anar una tecla.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/keypress_event" lang="en"><code>keypress</code></a></th>
+          <td>Obsolet: fes servir <code>keydown</code>.</td>
+          <td><span class="estat obsolet" title="Obsolet: no l’has de fer servir">Obsolet</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="formularis">
+      <h2 id="formularis">Formularis</h2>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Esdeveniment</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/input_event" lang="en"><code>input</code></a></th>
+          <td>El valor d'un camp canvia, a cada tecla o canvi.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/06-formularis.html">Formularis i inputs</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/change_event" lang="en"><code>change</code></a></th>
+          <td>El valor d'un camp ha canviat i s'ha confirmat (en sortir del camp, en triar una opció, en marcar una casella...).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/06-formularis.html">Formularis i inputs</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/beforeinput_event" lang="en"><code>beforeinput</code></a></th>
+          <td>Just abans que canviï el contingut d'un camp editable.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/submit_event" lang="en"><code>submit</code></a></th>
+          <td>S'envia el formulari. Amb <code>event.preventDefault()</code> evites que la pàgina es recarregui.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/06-formularis.html">Formularis i inputs</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/reset_event" lang="en"><code>reset</code></a></th>
+          <td>Es restableix el formulari.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/06-formularis.html">Formularis i inputs</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/invalid_event" lang="en"><code>invalid</code></a></th>
+          <td>Un camp no passa la validació en enviar el formulari.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/06-formularis.html">Formularis i inputs</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/select_event" lang="en"><code>select</code></a></th>
+          <td>Se selecciona text dins d'un camp.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/06-formularis.html">Formularis i inputs</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="focus">
+      <h2 id="focus">Focus</h2>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Esdeveniment</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/focus_event" lang="en"><code>focus</code></a></th>
+          <td>L'element rep el focus (no es propaga).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/blur_event" lang="en"><code>blur</code></a></th>
+          <td>L'element perd el focus (no es propaga).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/focusin_event" lang="en"><code>focusin</code></a></th>
+          <td>L'element o un fill rep el focus (es propaga).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/focusout_event" lang="en"><code>focusout</code></a></th>
+          <td>L'element o un fill perd el focus (es propaga).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="pagina">
+      <h2 id="pagina">Pàgina i finestra</h2>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Esdeveniment</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/DOMContentLoaded_event" lang="en"><code>DOMContentLoaded</code></a></th>
+          <td>L'HTML s'ha carregat i el DOM és a punt (sense esperar imatges ni fulls d'estil).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/load_event" lang="en"><code>load</code></a></th>
+          <td>La pàgina s'ha carregat del tot, imatges incloses. També existeix en imatges, scripts i <code>&lt;iframe&gt;</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/resize_event" lang="en"><code>resize</code></a></th>
+          <td>La finestra canvia de mida.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/scroll_event" lang="en"><code>scroll</code></a></th>
+          <td>Es desplaça la pàgina o un element. A la pàgina, escolta'l a <code>window</code> o <code>document</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollend_event" lang="en"><code>scrollend</code></a></th>
+          <td>S'acaba un desplaçament.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilitychange_event" lang="en"><code>visibilitychange</code></a></th>
+          <td>La pestanya passa a veure's o a amagar-se.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/pageshow_event" lang="en"><code>pageshow</code></a></th>
+          <td>Es mostra la pàgina (també quan es torna enrere amb la memòria cau).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/pagehide_event" lang="en"><code>pagehide</code></a></th>
+          <td>L'usuari surt de la pàgina.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeunload_event" lang="en"><code>beforeunload</code></a></th>
+          <td>L'usuari està a punt de sortir: es pot demanar confirmació si hi ha canvis sense desar.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/unload_event" lang="en"><code>unload</code></a></th>
+          <td>Obsolet: fes servir <code>pagehide</code> o <code>visibilitychange</code>.</td>
+          <td><span class="estat obsolet" title="Obsolet: no l’has de fer servir">Obsolet</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/hashchange_event" lang="en"><code>hashchange</code></a></th>
+          <td>Canvia la part <code>#</code> de la URL.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/popstate_event" lang="en"><code>popstate</code></a></th>
+          <td>L'usuari es mou per l'historial (enrere o endavant).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/online_event" lang="en"><code>online</code></a></th>
+          <td>El navegador recupera la connexió.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/offline_event" lang="en"><code>offline</code></a></th>
+          <td>El navegador perd la connexió.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/storage_event" lang="en"><code>storage</code></a></th>
+          <td>Una <strong>altra</strong> pestanya canvia el <code>localStorage</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/04-altres-web-apis.html">Altres Web APIs</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/message_event" lang="en"><code>message</code></a></th>
+          <td>Arriba un missatge d'una altra finestra amb <code>postMessage()</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/04-altres-web-apis.html">Altres Web APIs</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeprint_event" lang="en"><code>beforeprint</code></a></th>
+          <td>Està a punt d'imprimir-se.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/afterprint_event" lang="en"><code>afterprint</code></a></th>
+          <td>S'ha imprès o s'ha tancat el diàleg d'imprimir.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/error_event" lang="en"><code>error</code></a></th>
+          <td>Un recurs (com una imatge o un script) no s'ha pogut carregar.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/10-asincronia-moduls/01-callbacks.html">Callbacks</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/fullscreenchange_event" lang="en"><code>fullscreenchange</code></a></th>
+          <td>L'element entra o surt de pantalla completa.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/fullscreenerror_event" lang="en"><code>fullscreenerror</code></a></th>
+          <td>No s'ha pogut posar en pantalla completa.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="porta-retalls">
+      <h2 id="porta-retalls">Porta-retalls</h2>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Esdeveniment</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/copy_event" lang="en"><code>copy</code></a></th>
+          <td>L'usuari copia.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/cut_event" lang="en"><code>cut</code></a></th>
+          <td>L'usuari retalla.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/paste_event" lang="en"><code>paste</code></a></th>
+          <td>L'usuari enganxa.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/selectionchange_event" lang="en"><code>selectionchange</code></a></th>
+          <td>Canvia el text seleccionat.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="arrossegar">
+      <h2 id="arrossegar">Arrossegar i deixar anar</h2>
+      <p>Per a elements amb <code>draggable="true"</code>. Perquè un element accepti <code>drop</code>, cal fer <code>event.preventDefault()</code> a <code>dragover</code>.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Esdeveniment</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dragstart_event" lang="en"><code>dragstart</code></a></th>
+          <td>Es comença a arrossegar un element.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/drag_event" lang="en"><code>drag</code></a></th>
+          <td>L'element s'està arrossegant.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dragend_event" lang="en"><code>dragend</code></a></th>
+          <td>S'acaba d'arrossegar (s'hagi deixat anar o no).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dragenter_event" lang="en"><code>dragenter</code></a></th>
+          <td>L'element arrossegat entra en una zona.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dragover_event" lang="en"><code>dragover</code></a></th>
+          <td>L'element arrossegat és a sobre d'una zona.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dragleave_event" lang="en"><code>dragleave</code></a></th>
+          <td>L'element arrossegat surt d'una zona.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/drop_event" lang="en"><code>drop</code></a></th>
+          <td>Es deixa anar l'element en una zona.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="multimedia">
+      <h2 id="multimedia">Àudio i vídeo</h2>
+      <p>Esdeveniments de <code>&lt;audio&gt;</code> i <code>&lt;video&gt;</code>.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Esdeveniment</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/play_event" lang="en"><code>play</code></a></th>
+          <td>Comença o es reprèn la reproducció.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/playing_event" lang="en"><code>playing</code></a></th>
+          <td>La reproducció ja està en marxa (després d'una pausa o d'esperar dades).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/pause_event" lang="en"><code>pause</code></a></th>
+          <td>Es posa en pausa.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/ended_event" lang="en"><code>ended</code></a></th>
+          <td>S'acaba.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/timeupdate_event" lang="en"><code>timeupdate</code></a></th>
+          <td>Canvia el moment actual (<code>currentTime</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/volumechange_event" lang="en"><code>volumechange</code></a></th>
+          <td>Canvia el volum o se silencia.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/ratechange_event" lang="en"><code>ratechange</code></a></th>
+          <td>Canvia la velocitat de reproducció.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/seeking_event" lang="en"><code>seeking</code></a></th>
+          <td>Es comença a saltar a un altre moment.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/seeked_event" lang="en"><code>seeked</code></a></th>
+          <td>S'ha acabat de saltar.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/loadstart_event" lang="en"><code>loadstart</code></a></th>
+          <td>Comença a carregar.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/loadedmetadata_event" lang="en"><code>loadedmetadata</code></a></th>
+          <td>Ja se sap la durada i la mida.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/loadeddata_event" lang="en"><code>loadeddata</code></a></th>
+          <td>Ja hi ha dades per mostrar el moment actual.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/canplay_event" lang="en"><code>canplay</code></a></th>
+          <td>Ja es pot començar a reproduir.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/canplaythrough_event" lang="en"><code>canplaythrough</code></a></th>
+          <td>Es pot reproduir fins al final sense aturar-se a carregar.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/durationchange_event" lang="en"><code>durationchange</code></a></th>
+          <td>Canvia la durada.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/progress_event" lang="en"><code>progress</code></a></th>
+          <td>S'estan descarregant dades.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/waiting_event" lang="en"><code>waiting</code></a></th>
+          <td>S'atura perquè falten dades.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/stalled_event" lang="en"><code>stalled</code></a></th>
+          <td>No arriben dades.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/suspend_event" lang="en"><code>suspend</code></a></th>
+          <td>S'ha aturat la descàrrega.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/abort_event" lang="en"><code>abort</code></a></th>
+          <td>S'ha cancel·lat la càrrega.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="animacions">
+      <h2 id="animacions">Animacions i transicions CSS</h2>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Esdeveniment</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/transitionrun_event" lang="en"><code>transitionrun</code></a></th>
+          <td>Es crea una transició CSS (abans del retard).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/transitionstart_event" lang="en"><code>transitionstart</code></a></th>
+          <td>Comença una transició CSS.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/transitionend_event" lang="en"><code>transitionend</code></a></th>
+          <td>Acaba una transició CSS.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/transitioncancel_event" lang="en"><code>transitioncancel</code></a></th>
+          <td>Es cancel·la una transició CSS.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/animationstart_event" lang="en"><code>animationstart</code></a></th>
+          <td>Comença una animació CSS.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/animationiteration_event" lang="en"><code>animationiteration</code></a></th>
+          <td>Acaba una volta d'una animació CSS i en comença una altra.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/animationend_event" lang="en"><code>animationend</code></a></th>
+          <td>Acaba una animació CSS.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/animationcancel_event" lang="en"><code>animationcancel</code></a></th>
+          <td>Es cancel·la una animació CSS.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="altres">
+      <h2 id="altres">Altres elements</h2>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Esdeveniment</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/toggle_event" lang="en"><code>toggle</code></a></th>
+          <td>S'obre o es tanca un <code>&lt;details&gt;</code> o un *popover*.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/beforetoggle_event" lang="en"><code>beforetoggle</code></a></th>
+          <td>Just abans d'obrir o tancar un *popover* (o un <code>&lt;details&gt;</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/close_event" lang="en"><code>close</code></a></th>
+          <td>Es tanca un <code>&lt;dialog&gt;</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/11-apis-web/01-window-api.html">Window API</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/cancel_event" lang="en"><code>cancel</code></a></th>
+          <td>L'usuari tanca un <code>&lt;dialog&gt;</code> amb la tecla Esc.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="propietats">
+      <h2 id="propietats">Propietats de l&#x27;objecte event</h2>
+      <p>La funció que escolta un esdeveniment rep un objecte amb informació: <code>element.addEventListener("click", (event) =&gt; { ... })</code>.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Esdeveniment</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Event/target" lang="en"><code>event.target</code></a></th>
+          <td>L'element on ha passat.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Event/currentTarget" lang="en"><code>event.currentTarget</code></a></th>
+          <td>L'element que té l'oient.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Event/type" lang="en"><code>event.type</code></a></th>
+          <td>El nom de l'esdeveniment.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault" lang="en"><code>event.preventDefault()</code></a></th>
+          <td>Evita l'acció per defecte.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Event/stopPropagation" lang="en"><code>event.stopPropagation()</code></a></th>
+          <td>Evita que arribi als pares.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/key" lang="en"><code>event.key</code></a></th>
+          <td>La tecla, com <code>"a"</code>, <code>"Enter"</code> o <code>"ArrowUp"</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/09-dom/05-esdeveniments.html">Esdeveniments</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code" lang="en"><code>event.code</code></a></th>
+          <td>La tecla física, sense importar l'idioma del teclat, com <code>"KeyA"</code>.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/repeat" lang="en"><code>event.repeat</code></a></th>
+          <td>Si la tecla es manté premuda.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/ctrlKey" lang="en"><code>event.ctrlKey</code></a></th>
+          <td>Si la tecla Ctrl estava premuda. També <code>shiftKey</code>, <code>altKey</code> i <code>metaKey</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/clientX" lang="en"><code>event.clientX</code></a></th>
+          <td>La posició horitzontal del punter dins de la finestra. També <code>clientY</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/pageX" lang="en"><code>event.pageX</code></a></th>
+          <td>La posició horitzontal dins de tota la pàgina. També <code>pageY</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/offsetX" lang="en"><code>event.offsetX</code></a></th>
+          <td>La posició horitzontal dins de l'element. També <code>offsetY</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/button" lang="en"><code>event.button</code></a></th>
+          <td>Quin botó: <code>0</code> esquerre, <code>1</code> del mig, <code>2</code> dret.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/pointerType" lang="en"><code>event.pointerType</code></a></th>
+          <td>Amb què: <code>"mouse"</code>, <code>"pen"</code> o <code>"touch"</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/WheelEvent/deltaY" lang="en"><code>event.deltaY</code></a></th>
+          <td>Quant s'ha girat la roda en vertical.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/DragEvent/dataTransfer" lang="en"><code>event.dataTransfer</code></a></th>
+          <td>Les dades que s'arrosseguen.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/InputEvent/data" lang="en"><code>event.data</code></a></th>
+          <td>El text que s'ha escrit (a <code>input</code> i <code>beforeinput</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/API/SubmitEvent/submitter" lang="en"><code>event.submitter</code></a></th>
+          <td>El botó que ha enviat el formulari.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <p class="ref-cap" id="cap-resultat" hidden>No hi ha cap resultat per a aquesta cerca.</p>
+
+    <h2 id="altres">Altres referències</h2>
+    <ul>
+      <li><a href="js-dom.html">DOM i navegador</a></li>
+      <li><a href="js-objectes.html">Objectes de JavaScript</a></li>
+      <li><a href="html-atributs.html">Atributs HTML</a></li>
+      <li><a href="index.html">Totes les referències</a></li>
+    </ul>
+  </main>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

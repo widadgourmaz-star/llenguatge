@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Imatges a la vora · Curs de CSS · CodiClar</title>
+  <meta name="description" content="La propietat border-image: fer servir una imatge o un degradat com a vora, com es talla la imatge en nou trossos amb border-image-slice, com es repeteixen els trossos, i les seves limitacions.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-03-10">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Imatges a la vora</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="30"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com fer servir una imatge o un degradat com a vora amb <code>border-image</code>.</li>
+          <li>Com es divideix la imatge en nou trossos amb <code>border-image-slice</code>.</li>
+          <li>Què fan els valors <code>stretch</code>, <code>repeat</code>, <code>round</code> i <code>space</code>.</li>
+          <li>Quines limitacions té <code>border-image</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">Una imatge com a vora</h2>
+      <p>Amb <code>border-image</code> pots substituir la vora normal per una <strong>imatge</strong> o per un <strong>degradat</strong>. Va bé per a marcs decoratius, vores amb patrons o vores de colors.</p>
+      <pre><code>.marc {
+  border: 20px solid #f59e0b;    /* gruix i vora de reserva */
+  border-image: url("img/marc.png") 30 round;
+}</code></pre>
+      <p>Fixa't que també cal una vora normal (<code>border</code>): dona el <strong>gruix</strong> de la vora, i és la que es veu si la imatge no es carrega.</p>
+      <h2 id="slice">Els nou trossos: border-image-slice</h2>
+      <p>El navegador talla la imatge amb quatre línies, com un joc del tres en ratlla, i n'obté <strong>nou trossos</strong>:</p>
+      <ul>
+  <li>Les quatre <strong>cantonades</strong> van a les cantonades de la vora, sense deformar-se.</li>
+  <li>Els quatre <strong>costats</strong> van als costats de la vora, i s'estiren o es repeteixen.</li>
+  <li>El <strong>centre</strong> no es fa servir, tret que hi afegeixis la paraula <code>fill</code>.</li>
+</ul>
+      <p><code>border-image-slice</code> diu a quina distància de cada costat de la imatge es fan els talls. Igual que el marge, accepta d'un a quatre valors (dalt, dreta, baix, esquerra):</p>
+      <pre><code>border-image-slice: 30;          /* talls a 30 de cada costat */
+border-image-slice: 30 fill;     /* i el centre també es pinta, com un fons */
+border-image-slice: 33%;         /* talls a un terç de la imatge */</code></pre>
+      <p>Els números <strong>sense unitat</strong> són píxels de la imatge (o coordenades, si és un SVG). No s'hi pot posar <code>px</code>. El valor inicial és <code>100%</code>: tota la imatge va a les cantonades, i normalment no és el que vols.</p>
+      <h2 id="repeat">border-image-repeat</h2>
+      <p>Com s'omplen els costats amb el tros corresponent:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Valor</th><th scope="col">Resultat</th></tr></thead>
+    <tbody>
+      <tr><td><code>stretch</code></td><td>El tros s'<strong>estira</strong> per ocupar tot el costat (valor inicial).</td></tr>
+      <tr><td><code>repeat</code></td><td>El tros es <strong>repeteix</strong>; les còpies dels extrems es poden tallar.</td></tr>
+      <tr><td><code>round</code></td><td>Es repeteix i s'<strong>ajusta</strong> la mida perquè hi càpiga un nombre exacte de còpies, sense talls.</td></tr>
+      <tr><td><code>space</code></td><td>Es repeteix sense tallar ni deformar, i l'espai que sobra es reparteix <strong>entre</strong> les còpies.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>Pots donar dos valors: el primer per als costats de dalt i baix, i el segon per als de l'esquerra i la dreta.</p>
+      <h2 id="abreujada">L'abreujada border-image</h2>
+      <p>Les parts són <code>border-image-source</code> (la imatge), <code>-slice</code>, <code>-width</code> (el gruix de la imatge, si vols que sigui diferent de la vora), <code>-outset</code> (quant surt cap a fora) i <code>-repeat</code>:</p>
+      <pre><code>/* imatge, slice, repetició */
+border-image: url("img/marc.svg") 30 round;
+
+/* amb amplada i outset: slice / width / outset */
+border-image: url("img/marc.svg") 30 / 20px / 4px round;</code></pre>
+      <h2 id="degradat">Vores amb degradat</h2>
+      <p>Com que un degradat és una imatge, també pot fer de vora. Amb un slice d'<code>1</code>, el degradat omple tota la vora:</p>
+      <pre><code>.destacat {
+  border: 6px solid #1d4ed8;
+  border-image: linear-gradient(to right, #1d4ed8, #9333ea) 1;
+}</code></pre>
+      <h2 id="limitacions">Limitacions</h2>
+      <ul>
+  <li><code>border-radius</code> <strong>no</strong> afecta la imatge de la vora: les cantonades queden rectes. Si necessites una vora de degradat arrodonida, cal fer-ho amb fons múltiples i <code>background-clip</code>.</li>
+  <li>Si la vora és <code>none</code> o té gruix 0, la imatge no es veu.</li>
+  <li>Els lectors de pantalla no en diuen res: com les imatges de fons, <code>border-image</code> és només decoració.</li>
+</ul>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia <code>round</code> per <code>stretch</code>, <code>repeat</code> o <code>space</code> al primer marc. La imatge fa 60 × 60, i el slice de 20 la talla en terços: cercles a les cantonades i rombes als costats. Prova també d'afegir <code>border-radius: 20px</code> al degradat: les cantonades no s'arrodoneixen.</p>
+      <div class="editor" data-titol="Prova-ho: marcs amb imatge i amb degradat">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .marc {
+    border: 24px solid #f59e0b;
+    border-image: url("exemple/marc.svg") 20 round;
+    padding: 12px;
+    margin-bottom: 16px;
+  }
+  .omplert {
+    border: 24px solid #f59e0b;
+    border-image: url("exemple/marc.svg") 20 fill round;
+    padding: 12px;
+    margin-bottom: 16px;
+  }
+  .degradat {
+    border: 6px solid #1d4ed8;
+    border-image: linear-gradient(to right, #1d4ed8, #9333ea) 1;
+    padding: 12px;
+  }
+&lt;/style&gt;
+
+&lt;div class="marc"&gt;Marc fet amb una imatge (round)&lt;/div&gt;
+&lt;div class="omplert"&gt;Amb fill: el centre de la imatge també es pinta&lt;/div&gt;
+&lt;div class="degradat"&gt;Vora amb degradat&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>border-image sense vora</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.marc { border-image: url("marc.svg") 30 round; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.marc { border: 20px solid #f59e0b; border-image: url("marc.svg") 30 round; }</code></pre>
+          <p>Sense <code>border-style</code>, la vora té gruix 0 i la imatge no es veu.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Posar px al slice</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>border-image-slice: 30px;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>border-image-slice: 30;</code></pre>
+          <p>El slice és un número sense unitat o un percentatge.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>border després de border-image</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.marc {
+  border-image: url("marc.svg") 30 round;
+  border: 20px solid orange;
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.marc {
+  border: 20px solid orange;
+  border-image: url("marc.svg") 30 round;
+}</code></pre>
+          <p>L'abreujada <code>border</code> també reinicia <code>border-image</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar cantonades arrodonides</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.boto { border-image: linear-gradient(red, blue) 1; border-radius: 12px; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/* border-image no s'arrodoneix: fes servir fons múltiples i background-clip */</code></pre>
+          <p><code>border-radius</code> no afecta <code>border-image</code>.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>border-image</code> fa servir una imatge o un degradat com a vora; cal una <code>border</code> normal que doni el gruix.</li>
+          <li><code>border-image-slice</code> talla la imatge en nou trossos: cantonades, costats i centre (amb <code>fill</code>).</li>
+          <li><code>border-image-repeat</code>: <code>stretch</code> (inicial), <code>repeat</code>, <code>round</code> o <code>space</code>.</li>
+          <li>Un degradat amb slice <code>1</code> fa una vora de colors.</li>
+          <li>No s'arrodoneix amb <code>border-radius</code>, i <code>border</code> la reinicia.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".diploma", "propietat": "border-top-width", "valor": "24px", "missatge": ".diploma amb una vora de 24px"},
+          {"css": ".diploma", "propietat": "border-top-style", "valor": "solid", "missatge": ".diploma amb una vora sòlida (la de reserva)"},
+          {"css": ".diploma", "propietat": "border-image-source", "conte": "marc.svg", "missatge": ".diploma amb border-image de la imatge exemple/marc.svg (escrit després de border)"},
+          {"css": ".diploma", "propietat": "border-image-slice", "valor": "20", "missatge": ".diploma amb un slice de 20"},
+          {"css": ".diploma", "propietat": "border-image-repeat", "valor": "round", "missatge": ".diploma amb repetició round"},
+          {"css": ".guanyadora", "propietat": "border-top-width", "valor": "4px", "missatge": ".guanyadora amb una vora de 4px"},
+          {"css": ".guanyadora", "propietat": "border-image-source", "conte": "linear-gradient(", "missatge": ".guanyadora amb border-image d’un linear-gradient (escrit després de border)"},
+          {"css": ".guanyadora", "propietat": "border-image-source", "valors": ["linear-gradient(to right, #1d4ed8, #9333ea)", "linear-gradient(90deg, #1d4ed8, #9333ea)"], "missatge": "el degradat de .guanyadora d’esquerra a dreta, de #1d4ed8 a #9333ea"},
+          {"css": ".guanyadora", "propietat": "border-image-slice", "valor": "1", "missatge": ".guanyadora amb un slice de 1"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">El diploma del concurs de programació</h3>
+        <p><strong>Enunciat:</strong> el diploma del concurs de programació necessita un marc:
+<ol>
+  <li><code>.diploma</code>: <code>border: 24px solid #f59e0b</code> i, <strong>després</strong>, <code>border-image</code> amb la imatge <code>exemple/marc.svg</code>, un slice de <code>20</code> (la imatge fa 60 × 60, i així es talla en terços) i repetició <code>round</code>.</li>
+  <li><code>.guanyadora</code>: <code>border: 4px solid #1d4ed8</code> i, després, un <code>border-image</code> amb un <strong>degradat lineal d'esquerra a dreta</strong> de <code>#1d4ed8</code> a <code>#9333ea</code> i slice <code>1</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  .diploma {
+    padding: 20px;
+    text-align: center;
+    font-family: Georgia, serif;
+  }
+  .guanyadora {
+    display: inline-block;
+    padding: 6px 12px;
+  }
+&lt;/style&gt;
+
+&lt;div class="diploma"&gt;
+  &lt;h1&gt;Diploma&lt;/h1&gt;
+  &lt;p&gt;Primer premi del concurs de programació&lt;/p&gt;
+  &lt;p class="guanyadora"&gt;Marta Vidal&lt;/p&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Primer <code>border</code>, després <code>border-image</code>: si ho poses al revés, <code>border</code> reinicia la imatge.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>border-image: url("exemple/marc.svg") 20 round;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>border-image: linear-gradient(to right, #1d4ed8, #9333ea) 1;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  .diploma {
+    padding: 20px;
+    text-align: center;
+    font-family: Georgia, serif;
+    border: 24px solid #f59e0b;
+    border-image: url("exemple/marc.svg") 20 round;
+  }
+  .guanyadora {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 4px solid #1d4ed8;
+    border-image: linear-gradient(to right, #1d4ed8, #9333ea) 1;
+  }
+&lt;/style&gt;
+
+&lt;div class="diploma"&gt;
+  &lt;h1&gt;Diploma&lt;/h1&gt;
+  &lt;p&gt;Primer premi del concurs de programació&lt;/p&gt;
+  &lt;p class="guanyadora"&gt;Marta Vidal&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> La <code>border</code> dona el gruix (i una vora taronja de reserva si la imatge falla), i <code>border-image</code> la substitueix per la imatge. Amb <code>round</code>, els rombes dels costats es repeteixen sense tallar-se, i els cercles queden a les cantonades. Al nom, el degradat amb slice 1 omple tota la vora.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>1. Per què cal posar també <code>border</code> quan fas servir <code>border-image</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Perquè dona el gruix i és la vora de reserva</label>
+          <label><input type="radio" name="q1" value="b"> No cal</label>
+          <label><input type="radio" name="q1" value="c"> Per arrodonir les cantonades</label>
+          <p class="explicacio">Sense estil de vora, el gruix és 0 i la imatge no es veu.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. En quants trossos es talla la imatge?</legend>
+          <label><input type="radio" name="q2" value="a"> 4</label>
+          <label><input type="radio" name="q2" value="b"> 8</label>
+          <label><input type="radio" name="q2" value="c"> 9</label>
+          <p class="explicacio">Quatre cantonades, quatre costats i el centre.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>3. Quin valor de repetició ajusta les còpies perquè no en quedi cap de tallada?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>stretch</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>repeat</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>round</code></label>
+          <p class="explicacio"><code>repeat</code> pot tallar les còpies dels extrems; <code>stretch</code> no repeteix.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què passa si poses <code>border-radius: 12px</code> a un element amb <code>border-image</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> La imatge de la vora s'arrodoneix</label>
+          <label><input type="radio" name="q4" value="b"> Les cantonades de la imatge de la vora continuen rectes</label>
+          <label><input type="radio" name="q4" value="c"> La vora desapareix</label>
+          <p class="explicacio"><code>border-radius</code> no afecta <code>border-image</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-image">border-image</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-image-slice">border-image-slice</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-image-repeat">border-image-repeat</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

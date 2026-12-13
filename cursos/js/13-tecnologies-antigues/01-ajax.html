@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AJAX · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="AJAX és la tècnica de demanar dades al servidor sense recarregar la pàgina. Com va néixer, com es fa amb l&#x27;objecte XMLHttpRequest (que trobaràs en molt de codi antic) i com es compara amb fetch.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-13-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>AJAX</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="60"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Saber què és AJAX i per què va canviar la web.</li>
+          <li>Fer peticions amb <code>XMLHttpRequest</code>.</li>
+          <li>Entendre <code>readyState</code>, <code>status</code>, <code>responseText</code> i els esdeveniments <code>load</code> i <code>error</code>.</li>
+          <li>Convertir codi amb <code>XMLHttpRequest</code> en codi amb promeses o <code>fetch</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">Què és AJAX</h2>
+      <p><strong>AJAX</strong> vol dir <em>Asynchronous JavaScript And XML</em>. No és un llenguatge ni una API: és el nom d'una <strong>tècnica</strong>, la de fer servir JavaScript per <strong>demanar dades al servidor en segon pla</strong> i actualitzar només una part de la pàgina, <strong>sense recarregar-la</strong>.</p>
+      <p>Abans d'AJAX, cada clic en un enllaç o cada formulari enviat carregava una pàgina sencera nova. Amb AJAX van arribar webs que semblaven aplicacions: <strong>Gmail</strong> (2004) o <strong>Google Maps</strong> (2005), on el mapa es movia sense recarregar res. El nom AJAX el va popularitzar <strong>Jesse James Garrett</strong> en un article del <strong>2005</strong>.</p>
+      <p>La peça clau era l'objecte <strong><code>XMLHttpRequest</code></strong> (XHR), que Microsoft havia creat per a Internet Explorer 5 (1999) i que els altres navegadors van copiar. Malgrat el nom, no serveix només per a XML: avui les dades gairebé sempre són <strong>JSON</strong>.</p>
+      <p>Avui la manera moderna de fer AJAX és <strong><code>fetch</code></strong> (lliçó <a href="../11-apis-web/03-fetch-api.html">Fetch API</a>), però <code>XMLHttpRequest</code> continua funcionant a tots els navegadors i el trobaràs en molt de codi.</p>
+      <h2 id="xhr">Una petició amb XMLHttpRequest</h2>
+      <pre><code>const xhr = new XMLHttpRequest();
+xhr.open("GET", "https://exemple.cat/api/alumnes");   // 1. prepara la petició
+
+xhr.onload = () =&gt; {                                  // 3. quan arriba la resposta
+  if (xhr.status &gt;= 200 &amp;&amp; xhr.status &lt; 300) {
+    const alumnes = JSON.parse(xhr.responseText);
+    console.log(alumnes);
+  } else {
+    console.log("Error HTTP " + xhr.status);
+  }
+};
+
+xhr.onerror = () =&gt; {                                 // si no s'ha pogut fer la petició
+  console.log("Error de xarxa");
+};
+
+xhr.send();                                           // 2. l'envia</code></pre>
+      <p>Els passos són sempre els mateixos:</p>
+      <ol>
+        <li><strong>Crear</strong> l'objecte amb <code>new XMLHttpRequest()</code>.</li>
+        <li><strong><code>open(mètode, url)</code></strong>: prepara la petició (<code>"GET"</code>, <code>"POST"</code>...). Un tercer paràmetre, <code>false</code>, la faria <strong>síncrona</strong> (bloquejaria la pàgina): està desaconsellat i no ho has de fer mai.</li>
+        <li>Posar els <strong>gestors d'esdeveniments</strong> (<code>onload</code>, <code>onerror</code>...).</li>
+        <li><strong><code>send(cos)</code></strong>: l'envia. Amb <code>GET</code>, sense cos.</li>
+      </ol>
+      <p>Igual que amb <code>fetch</code>, un error HTTP (404, 500) <strong>no</strong> és un error de xarxa: arriba a <code>onload</code> i l'has de comprovar amb <code>status</code>.</p>
+      <h2 id="propietats">Propietats i esdeveniments</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Propietat</th><th>Què és</th></tr></thead>
+  <tbody>
+    <tr><td><code>status</code></td><td>el codi d'estat HTTP (<code>200</code>, <code>404</code>...). Si no s'ha pogut fer la petició, <code>0</code></td></tr>
+    <tr><td><code>statusText</code></td><td>el text de l'estat (<code>"OK"</code>, <code>"Not Found"</code>...)</td></tr>
+    <tr><td><code>responseText</code></td><td>el cos de la resposta, com a text</td></tr>
+    <tr><td><code>responseType</code></td><td>si el poses a <code>"json"</code> abans d'enviar, <code>response</code> ja és l'objecte</td></tr>
+    <tr><td><code>response</code></td><td>el cos, en el format que diu <code>responseType</code></td></tr>
+    <tr><td><code>readyState</code></td><td>en quin punt és la petició, de 0 a 4</td></tr>
+    <tr><td><code>timeout</code></td><td>mil·lisegons màxims abans de cancel·lar-la</td></tr>
+  </tbody>
+</table>
+</div>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Esdeveniment</th><th>Quan</th></tr></thead>
+  <tbody>
+    <tr><td><code>load</code></td><td>ha arribat la resposta (bona o amb error HTTP)</td></tr>
+    <tr><td><code>error</code></td><td>no s'ha pogut fer la petició</td></tr>
+    <tr><td><code>timeout</code></td><td>s'ha esgotat el temps</td></tr>
+    <tr><td><code>progress</code></td><td>arriben dades (útil per a barres de progrés)</td></tr>
+    <tr><td><code>readystatechange</code></td><td>canvia <code>readyState</code></td></tr>
+  </tbody>
+</table>
+</div>
+      <p>En codi antic veuràs sovint <strong><code>onreadystatechange</code></strong> en lloc d'<code>onload</code>. <code>readyState</code> val <code>0</code> (creat), <code>1</code> (obert), <code>2</code> (capçaleres rebudes), <code>3</code> (rebent) i <code>4</code> (acabat):</p>
+      <pre><code>xhr.onreadystatechange = function () {
+  if (xhr.readyState === 4 &amp;&amp; xhr.status === 200) {
+    var dades = JSON.parse(xhr.responseText);
+  }
+};</code></pre>
+      <h2 id="post">Enviar dades</h2>
+      <pre><code>const xhr = new XMLHttpRequest();
+xhr.open("POST", "https://exemple.cat/api/notes");
+xhr.setRequestHeader("Content-Type", "application/json");   // després d'open
+xhr.onload = () =&gt; console.log(xhr.status);
+xhr.send(JSON.stringify({ alumne: "Pau Soler", nota: 6 }));</code></pre>
+      <h2 id="promesa">De XMLHttpRequest a promeses</h2>
+      <p><code>XMLHttpRequest</code> fa servir esdeveniments i callbacks. Per fer-lo servir amb <code>await</code>, es pot embolcallar en una promesa, com vas fer a la lliçó de <a href="../10-asincronia-moduls/02-promeses.html">promeses</a>:</p>
+      <pre><code>function carrega(url) {
+  return new Promise((resolve, reject) =&gt; {
+    const xhr = new XMLHttpRequest();
+    xhr.open("GET", url);
+    xhr.onload = () =&gt; {
+      if (xhr.status &gt;= 200 &amp;&amp; xhr.status &lt; 300) resolve(JSON.parse(xhr.responseText));
+      else reject(new Error("Error HTTP " + xhr.status));
+    };
+    xhr.onerror = () =&gt; reject(new Error("Error de xarxa"));
+    xhr.send();
+  });
+}</code></pre>
+      <h2 id="fetch">XMLHttpRequest o fetch?</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th></th><th>XMLHttpRequest</th><th>fetch</th></tr></thead>
+  <tbody>
+    <tr><td>Estil</td><td>esdeveniments i callbacks</td><td>promeses (<code>await</code>)</td></tr>
+    <tr><td>Llegir JSON</td><td><code>JSON.parse(xhr.responseText)</code></td><td><code>await resposta.json()</code></td></tr>
+    <tr><td>Cancel·lar</td><td><code>xhr.abort()</code></td><td><code>AbortController</code></td></tr>
+    <tr><td>Progrés de pujada d'un fitxer</td><td>sí (<code>xhr.upload.onprogress</code>)</td><td>no directament</td></tr>
+    <tr><td>Funciona als Web Workers</td><td>sí</td><td>sí</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Per a codi nou, fes servir <strong><code>fetch</code></strong>. <code>XMLHttpRequest</code> només té avantatge si necessites el progrés de la pujada d'un fitxer.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Mira com canvia <code>readyState</code> i què arriba amb cada adreça.</p>
+      <div class="editor" data-titol="Prova-ho: XMLHttpRequest" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  // Simulem un servidor: URL_ALUMNES funciona i URL_TRENCADA simula un servidor caigut
+  const URL_ALUMNES = URL.createObjectURL(new Blob([JSON.stringify([
+    { nom: "Marta Vidal", nota: 7 },
+    { nom: "Pau Soler", nota: 4.5 },
+    { nom: "Laia Puig", nota: 9 }
+  ])], { type: "application/json" }));
+  const URL_TRENCADA = URL.createObjectURL(new Blob(["x"]));
+  URL.revokeObjectURL(URL_TRENCADA);
+
+  function demana(url) {
+    const xhr = new XMLHttpRequest();
+    console.log("Creat. readyState:", xhr.readyState);
+
+    xhr.onreadystatechange = () =&gt; {
+      console.log("readyState:", xhr.readyState);
+    };
+    xhr.onload = () =&gt; {
+      console.log("load. status:", xhr.status, xhr.statusText);
+      const alumnes = JSON.parse(xhr.responseText);
+      alumnes.forEach((a) =&gt; console.log(a.nom, a.nota));
+    };
+    xhr.onerror = () =&gt; {
+      console.log("error. status:", xhr.status);
+    };
+
+    xhr.open("GET", url);
+    xhr.send();
+  }
+
+  demana(URL_ALUMNES);
+  setTimeout(() =&gt; demana(URL_TRENCADA), 500);
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fer servir les dades abans que arribin</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>xhr.send();
+const dades = JSON.parse(xhr.responseText);   // encara és ""</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>xhr.onload = () =&gt; {
+  const dades = JSON.parse(xhr.responseText);
+};
+xhr.send();</code></pre>
+          <p>La petició és asíncrona: treballa amb les dades dins d'<code>onload</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>No comprovar status</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>xhr.onload = () =&gt; {
+  mostra(JSON.parse(xhr.responseText));   // amb un 404, falla
+};</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>xhr.onload = () =&gt; {
+  if (xhr.status &gt;= 200 &amp;&amp; xhr.status &lt; 300) mostra(JSON.parse(xhr.responseText));
+  else mostraError(xhr.status);
+};</code></pre>
+          <p>Els errors HTTP també arriben a <code>onload</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer peticions síncrones</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>xhr.open("GET", url, false);   // bloqueja la pàgina</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>xhr.open("GET", url);   // asíncrona (per defecte)</code></pre>
+          <p>Les peticions síncrones congelen la pàgina i estan desaconsellades.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Posar la capçalera abans d'open</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>xhr.setRequestHeader("Content-Type", "application/json");
+xhr.open("POST", url);   // error</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>xhr.open("POST", url);
+xhr.setRequestHeader("Content-Type", "application/json");</code></pre>
+          <p><code>setRequestHeader</code> s'ha de cridar després d'<code>open</code> i abans de <code>send</code>.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>AJAX és la tècnica de demanar dades al servidor sense recarregar la pàgina (el nom és del 2005).</li>
+          <li>Amb <code>XMLHttpRequest</code>: <code>new</code>, <code>open(mètode, url)</code>, gestors (<code>onload</code>, <code>onerror</code>) i <code>send()</code>.</li>
+          <li><code>status</code> diu el codi HTTP i <code>responseText</code> el cos; els errors HTTP arriben a <code>onload</code>.</li>
+          <li><code>readyState</code> va de 0 a 4; el codi antic fa servir <code>onreadystatechange</code> i comprova <code>readyState === 4</code>.</li>
+          <li>Es pot embolcallar en una promesa, però per a codi nou és millor <code>fetch</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "new Promise((ok) => { carregaXHR(URL_ALUMNES, (error, dades) => ok(error === null &amp;&amp; Array.isArray(dades) &amp;&amp; dades.length === 3 &amp;&amp; dades[2].nom === &#39;Laia Puig&#39;)); setTimeout(() => ok(false), 2000); })", "missatge": "carregaXHR(URL_ALUMNES, ...) crida el callback amb null i les dades"},
+          {"js": "new Promise((ok) => { carregaXHR(URL_TRENCADA, (error, dades) => ok(error instanceof Error &amp;&amp; error.message === &#39;Error de xarxa&#39;)); setTimeout(() => ok(false), 2000); })", "missatge": "Si no es pot fer la petició, el callback rep «Error de xarxa»"},
+          {"js": "(() => { const original = window.XMLHttpRequest; window.XMLHttpRequest = class FalsXHR extends EventTarget { constructor(){ super(); this.readyState = 0; this.status = 0; this.statusText = &#39;&#39;; this.responseText = &#39;&#39;; this.responseType = &#39;&#39;; this.response = null; this.onload = null; this.onerror = null; this.onreadystatechange = null; } open(m, u){ this.readyState = 1; } setRequestHeader(){} send(){ setTimeout(() => { this.readyState = 4; this.status = 404; this.statusText = &#39;Not Found&#39;; this.responseText = &#39;No trobat&#39;; this.response = this.responseType === &#39;json&#39; ? null : this.responseText; if (this.onreadystatechange) this.onreadystatechange(); if (this.onload) this.onload(new Event(&#39;load&#39;)); this.dispatchEvent(new Event(&#39;load&#39;)); }, 20); } abort(){} }; return new Promise((ok) => { const fi = (v) => { window.XMLHttpRequest = original; ok(v); }; try { carregaXHR(&#39;https://exemple.cat/api/res&#39;, (error) => fi(error instanceof Error &amp;&amp; error.message === &#39;Error HTTP 404&#39;)); } catch (e) { fi(false); } setTimeout(() => fi(false), 1500); }); })()", "missatge": "Amb una resposta 404, el callback rep «Error HTTP 404»"},
+          {"js": "(function(){ const p = carregaPromesa(URL_ALUMNES); return p instanceof Promise &amp;&amp; p.then((d) => Array.isArray(d) &amp;&amp; d[0].nom === &#39;Marta Vidal&#39;); })()", "missatge": "carregaPromesa(URL_ALUMNES) torna una promesa amb les dades"},
+          {"js": "carregaPromesa(URL_TRENCADA).then(() => false, (e) => e instanceof Error &amp;&amp; e.message === &#39;Error de xarxa&#39;)", "missatge": "carregaPromesa(URL_TRENCADA) es rebutja amb «Error de xarxa»"},
+          {"consola": "Marta Vidal, Pau Soler, Laia Puig", "exacte": true, "missatge": "La consola mostra els tres noms"},
+          {"patro": "new XMLHttpRequest(", "missatge": "Fas servir XMLHttpRequest"},
+          {"patro": "new Promise(", "missatge": "Crees una promesa a carregaPromesa"},
+          {"noConte": "fetch(", "missatge": "No fas servir fetch"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Del callback a la promesa</h3>
+        <p>Escriu dues funcions per carregar dades amb <code>XMLHttpRequest</code>.</p>
+      <p><strong><code>carregaXHR(url, callback)</code></strong> fa una petició GET i crida <code>callback</code> seguint el patró de l'<strong>error primer</strong>:</p>
+      <ul>
+        <li>Si la resposta té un <code>status</code> entre 200 i 299: <code>callback(null, dades)</code>, amb les dades del JSON ja convertides.</li>
+        <li>Si el <code>status</code> és un altre: <code>callback</code> amb un <code>Error</code> amb el missatge <strong>Error HTTP 404</strong> (amb el codi que toqui).</li>
+        <li>Si no s'ha pogut fer la petició (esdeveniment <code>error</code>): <code>callback</code> amb un <code>Error</code> amb el missatge <strong>Error de xarxa</strong>.</li>
+      </ul>
+      <p><strong><code>carregaPromesa(url)</code></strong> fa el mateix, però torna una <strong>promesa</strong> que es compleix amb les dades o es rebutja amb l'error. Per dins, ha de fer servir <code>carregaXHR</code>.</p>
+      <p>Al final, fes servir <code>carregaPromesa(URL_ALUMNES)</code> per mostrar a la consola <strong>Marta Vidal, Pau Soler, Laia Puig</strong>.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  // Simulem un servidor: URL_ALUMNES funciona i URL_TRENCADA simula un servidor caigut
+  const URL_ALUMNES = URL.createObjectURL(new Blob([JSON.stringify([
+    { nom: "Marta Vidal", nota: 7 },
+    { nom: "Pau Soler", nota: 4.5 },
+    { nom: "Laia Puig", nota: 9 }
+  ])], { type: "application/json" }));
+  const URL_TRENCADA = URL.createObjectURL(new Blob(["x"]));
+  URL.revokeObjectURL(URL_TRENCADA);
+
+  function carregaXHR(url, callback) {
+
+  }
+
+  function carregaPromesa(url) {
+
+  }
+
+  // Mostra els noms dels alumnes de URL_ALUMNES
+
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Dins de <code>carregaXHR</code>: <code>const xhr = new XMLHttpRequest(); xhr.open("GET", url);</code>, després els gestors i, al final, <code>xhr.send();</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>A <code>xhr.onload</code>: <code>if (xhr.status &gt;= 200 &amp;&amp; xhr.status &lt; 300) callback(null, JSON.parse(xhr.responseText)); else callback(new Error("Error HTTP " + xhr.status));</code>. A <code>xhr.onerror</code>: <code>callback(new Error("Error de xarxa"));</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>carregaPromesa</code>: <code>return new Promise((resolve, reject) =&gt; { carregaXHR(url, (error, dades) =&gt; { if (error) reject(error); else resolve(dades); }); });</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 4</summary>
+          <div><p>Per mostrar-los: <code>carregaPromesa(URL_ALUMNES).then((alumnes) =&gt; console.log(alumnes.map((a) =&gt; a.nom).join(", ")));</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  // Simulem un servidor: URL_ALUMNES funciona i URL_TRENCADA simula un servidor caigut
+  const URL_ALUMNES = URL.createObjectURL(new Blob([JSON.stringify([
+    { nom: "Marta Vidal", nota: 7 },
+    { nom: "Pau Soler", nota: 4.5 },
+    { nom: "Laia Puig", nota: 9 }
+  ])], { type: "application/json" }));
+  const URL_TRENCADA = URL.createObjectURL(new Blob(["x"]));
+  URL.revokeObjectURL(URL_TRENCADA);
+
+  function carregaXHR(url, callback) {
+    const xhr = new XMLHttpRequest();
+    xhr.open("GET", url);
+    xhr.onload = () =&gt; {
+      if (xhr.status &gt;= 200 &amp;&amp; xhr.status &lt; 300) {
+        callback(null, JSON.parse(xhr.responseText));
+      } else {
+        callback(new Error("Error HTTP " + xhr.status));
+      }
+    };
+    xhr.onerror = () =&gt; {
+      callback(new Error("Error de xarxa"));
+    };
+    xhr.send();
+  }
+
+  function carregaPromesa(url) {
+    return new Promise((resolve, reject) =&gt; {
+      carregaXHR(url, (error, dades) =&gt; {
+        if (error) {
+          reject(error);
+        } else {
+          resolve(dades);
+        }
+      });
+    });
+  }
+
+  carregaPromesa(URL_ALUMNES)
+    .then((alumnes) =&gt; console.log(alumnes.map((a) =&gt; a.nom).join(", ")))
+    .catch((error) =&gt; console.log(error.message));
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>onload</code> s'executa quan arriba qualsevol resposta, també un 404, i per això cal mirar <code>status</code>. <code>onerror</code> només s'executa quan la petició no s'ha pogut fer. <code>carregaPromesa</code> no repeteix codi: crida <code>carregaXHR</code> i tradueix el callback a la promesa (<code>reject</code> si hi ha error, <code>resolve</code> si no). És el mateix que fan moltes biblioteques per convertir APIs antigues en promeses.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què és AJAX?</legend>
+          <label><input type="radio" name="q1" value="a"> Un llenguatge de programació</label>
+          <label><input type="radio" name="q1" value="b"> La tècnica de demanar dades al servidor sense recarregar la pàgina</label>
+          <label><input type="radio" name="q1" value="c"> Una biblioteca de JavaScript</label>
+          <label><input type="radio" name="q1" value="d"> Un format de dades</label>
+          <p class="explicacio">El nom es va popularitzar el 2005.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. En quin ordre es fan servir aquests mètodes?</legend>
+          <label><input type="radio" name="q2" value="a"> send, open</label>
+          <label><input type="radio" name="q2" value="b"> open, send</label>
+          <label><input type="radio" name="q2" value="c"> send, new</label>
+          <label><input type="radio" name="q2" value="d"> open, new, send</label>
+          <p class="explicacio">Primer new, després open i, al final, send.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Si el servidor respon amb un 404, quin esdeveniment es dispara?</legend>
+          <label><input type="radio" name="q3" value="a"> error</label>
+          <label><input type="radio" name="q3" value="b"> load</label>
+          <label><input type="radio" name="q3" value="c"> timeout</label>
+          <label><input type="radio" name="q3" value="d"> Cap</label>
+          <p class="explicacio">error només es dispara si no s'ha pogut fer la petició.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què vol dir <code>readyState === 4</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Que hi ha hagut 4 errors</label>
+          <label><input type="radio" name="q4" value="b"> Que la petició ha acabat</label>
+          <label><input type="radio" name="q4" value="c"> Que el status és 400</label>
+          <label><input type="radio" name="q4" value="d"> Que s'ha obert</label>
+          <p class="explicacio">Va de 0 (creat) a 4 (acabat).</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Què és millor fer servir per a codi nou?</legend>
+          <label><input type="radio" name="q5" value="a"> XMLHttpRequest síncron</label>
+          <label><input type="radio" name="q5" value="b"> fetch</label>
+          <label><input type="radio" name="q5" value="c"> JSONP</label>
+          <label><input type="radio" name="q5" value="d"> Recarregar la pàgina</label>
+          <p class="explicacio">XMLHttpRequest només té avantatge per al progrés de pujada.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest_API/Using_XMLHttpRequest">MDN: Fer servir XMLHttpRequest</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest">MDN: XMLHttpRequest</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/AJAX">MDN: AJAX (glossari)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codi d'ordinador · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Com mostrar codi i text informàtic en HTML: code, pre, kbd, samp i var.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-02-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Codi d'ordinador</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="15"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com mostrar fragments de codi dins d'un text amb <code>&lt;code&gt;</code>.</li>
+          <li>Com mostrar blocs de codi de diverses línies amb <code>&lt;pre&gt;</code> i <code>&lt;code&gt;</code>.</li>
+          <li>Com marcar tecles i dreceres amb <code>&lt;kbd&gt;</code>, la sortida d'un programa amb <code>&lt;samp&gt;</code> i variables amb <code>&lt;var&gt;</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <p>Com a informàtic, escriuràs molta documentació: manuals, tutorials, apunts, el README d'un projecte. HTML té cinc elements pensats per a això. Per defecte, tots excepte <code>&lt;var&gt;</code> es mostren amb una font d'amplada fixa (<i lang="en">monospace</i>).</p>
+
+      <h2 id="code">Codi dins d'un text: code</h2>
+      <p><code>&lt;code&gt;</code> marca un <strong>fragment de codi</strong>: un nom d'element, de funció, de fitxer, una ordre curta...</p>
+<pre><code>&lt;p&gt;Per mostrar un missatge a la consola fes servir &lt;code&gt;console.log()&lt;/code&gt;.&lt;/p&gt;</code></pre>
+
+      <h2 id="pre-code">Blocs de codi: pre + code</h2>
+      <p><code>&lt;code&gt;</code> sol no conserva els espais ni els salts de línia. Per a un bloc de diverses línies, posa'l dins d'un <code>&lt;pre&gt;</code>, que sí que els conserva (ho vas veure a la lliçó de paràgrafs):</p>
+<pre><code>&lt;pre&gt;&lt;code&gt;function suma(a, b) {
+  return a + b;
+}&lt;/code&gt;&lt;/pre&gt;</code></pre>
+      <div class="caixa caixa-avis">
+        <p class="caixa-titol">I si el codi que vols mostrar és HTML?</p>
+        <p>Si escrius <code>&lt;p&gt;</code> dins d'un <code>&lt;code&gt;</code>, el navegador el tractarà com una etiqueta de veritat, no com a text. Per mostrar-lo com a text, has d'escriure <code>&amp;lt;</code> en lloc de <code>&lt;</code> i <code>&amp;gt;</code> en lloc de <code>&gt;</code>. Ho veuràs a fons a la lliçó següent, <a href="06-entitats.html">Entitats</a>.</p>
+<pre><code>&lt;code&gt;&amp;lt;p&amp;gt;&lt;/code&gt;   &lt;!-- es veu: &lt;p&gt; --&gt;</code></pre>
+      </div>
+
+      <h2 id="kbd">Entrada de l'usuari: kbd</h2>
+      <p><code>&lt;kbd&gt;</code> marca el que l'usuari ha d'<strong>escriure o prémer</strong>: una tecla, una drecera o una ordre que ha de teclejar. Per a una combinació de tecles, la recomanació és posar cada tecla en un <code>&lt;kbd&gt;</code> i tota la combinació dins d'un altre:</p>
+<pre><code>&lt;p&gt;Per guardar, prem &lt;kbd&gt;&lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;S&lt;/kbd&gt;&lt;/kbd&gt;.&lt;/p&gt;</code></pre>
+
+      <h2 id="samp">Sortida d'un programa: samp</h2>
+      <p><code>&lt;samp&gt;</code> marca el text que <strong>mostra un programa</strong>: un missatge d'error, el resultat d'una ordre a la terminal...</p>
+<pre><code>&lt;p&gt;Si el fitxer no existeix, veuràs &lt;samp&gt;No such file or directory&lt;/samp&gt;.&lt;/p&gt;</code></pre>
+
+      <h2 id="var">Variables: var</h2>
+      <p><code>&lt;var&gt;</code> marca el nom d'una <strong>variable</strong> en una expressió matemàtica o en un text de programació, o un valor que l'usuari ha de substituir pel seu. Per defecte es mostra en cursiva.</p>
+<pre><code>&lt;p&gt;L'àrea d'un rectangle és &lt;var&gt;b&lt;/var&gt; × &lt;var&gt;h&lt;/var&gt;.&lt;/p&gt;
+&lt;p&gt;Escriu &lt;kbd&gt;ping &lt;var&gt;adreça&lt;/var&gt;&lt;/kbd&gt; per comprovar la connexió.&lt;/p&gt;</code></pre>
+
+      <h2 id="taula">Resum dels elements</h2>
+      <div class="taula-contenidor">
+        <table class="taula">
+          <thead>
+            <tr><th scope="col">Element</th><th scope="col">Què marca</th><th scope="col">Exemple</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>code</code></td><td>Un fragment de codi</td><td><code>console.log()</code></td></tr>
+            <tr><td><code>pre</code> + <code>code</code></td><td>Un bloc de codi de diverses línies</td><td>Una funció sencera</td></tr>
+            <tr><td><code>kbd</code></td><td>El que l'usuari escriu o prem</td><td><kbd><kbd>Ctrl</kbd>+<kbd>C</kbd></kbd></td></tr>
+            <tr><td><code>samp</code></td><td>La sortida d'un programa</td><td><samp>Permission denied</samp></td></tr>
+            <tr><td><code>var</code></td><td>Una variable o un valor a substituir</td><td><var>x</var></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Fixa't que a la línia del bloc de codi s'han hagut d'escriure <code>&amp;lt;</code> i <code>&amp;gt;</code> per mostrar l'etiqueta.</p>
+      <div class="editor" data-titol="Prova-ho: codi d'ordinador">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false"><p>Fes servir <code>git status</code> per veure els canvis.</p>
+
+<p>Per copiar, prem <kbd><kbd>Ctrl</kbd>+<kbd>C</kbd></kbd>.</p>
+
+<p>La terminal respon: <samp>bash: gti: command not found</samp></p>
+
+<p>Si <var>x</var> = 3, aleshores 2<var>x</var> = 6.</p>
+
+<pre><code>&amp;lt;p&amp;gt;Hola!&amp;lt;/p&amp;gt;
+function saluda() {
+  console.log("Hola");
+}</code></pre></textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fer un bloc de codi només amb code</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;code&gt;
+if (nota &gt;= 5) {
+  aprovat = true;
+}
+&lt;/code&gt;</code></pre>
+          <p>Es veurà tot en una sola línia. Posa'l dins d'un <code>&lt;pre&gt;</code>.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Escriure etiquetes HTML sense escapar-les</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;code&gt;&lt;h1&gt;Títol&lt;/h1&gt;&lt;/code&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;code&gt;&amp;lt;h1&amp;gt;Títol&amp;lt;/h1&amp;gt;&lt;/code&gt;</code></pre>
+          <p>En el primer cas el navegador crea un títol de veritat en lloc de mostrar el codi.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Fer servir code per a tot</h3>
+          <p>Si és una tecla que l'usuari prem, és <code>&lt;kbd&gt;</code>; si és el que respon el programa, és <code>&lt;samp&gt;</code>. Triar bé ajuda a entendre qui fa què.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>&lt;code&gt;</code>: codi dins d'un text. Per a blocs, <code>&lt;pre&gt;&lt;code&gt;...&lt;/code&gt;&lt;/pre&gt;</code>.</li>
+          <li><code>&lt;kbd&gt;</code>: el que l'usuari escriu o prem; les combinacions, amb <code>&lt;kbd&gt;</code> niats.</li>
+          <li><code>&lt;samp&gt;</code>: el que mostra el programa.</li>
+          <li><code>&lt;var&gt;</code>: variables i valors a substituir.</li>
+          <li>Per mostrar <code>&lt;</code> i <code>&gt;</code> com a text, escriu <code>&amp;lt;</code> i <code>&amp;gt;</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "h1", "noBuit": true, "missatge": "Un títol h1"},
+          {"selector": "p code", "noBuit": true, "missatge": "Una ordre dins d’un paràgraf amb code"},
+          {"selector": "kbd kbd", "minim": 2, "noBuit": true, "missatge": "Una drecera amb kbd niats (una tecla per kbd)"},
+          {"selector": "samp", "noBuit": true, "missatge": "Un missatge de la terminal amb samp"},
+          {"selector": "var", "noBuit": true, "missatge": "Un valor a substituir amb var"},
+          {"selector": "pre > code", "noBuit": true, "missatge": "Un bloc de codi amb pre i code"},
+          {"patro": "&amp;lt;", "missatge": "Dins del bloc de codi, una etiqueta HTML escapada amb &amp;lt;"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">Una pàgina d'ajuda per a la terminal</h3>
+        <p><strong>Enunciat:</strong> escriu una petita pàgina d'ajuda per a companys que comencen a fer servir la terminal i un editor. Ha de tenir:</p>
+        <ol>
+          <li>Un títol <code>&lt;h1&gt;</code>.</li>
+          <li>Un paràgraf que expliqui una ordre, com <code>ls</code> o <code>cd</code>, marcada com a codi.</li>
+          <li>Un paràgraf amb una drecera de teclat de dues o més tecles, ben marcada.</li>
+          <li>Un paràgraf amb un missatge d'error que pot mostrar la terminal.</li>
+          <li>Un paràgraf amb una ordre on l'usuari ha de posar un valor seu, com <code>mkdir <var>nom-carpeta</var></code>.</li>
+          <li>Un bloc de codi de diverses línies que inclogui almenys una etiqueta HTML, com <code>&lt;h1&gt;</code>, que es vegi com a text.</li>
+        </ol>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Una drecera de dues tecles: <code>&lt;kbd&gt;&lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Z&lt;/kbd&gt;&lt;/kbd&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>El valor a substituir va dins de l'ordre: <code>&lt;kbd&gt;mkdir &lt;var&gt;nom-carpeta&lt;/var&gt;&lt;/kbd&gt;</code>. I per mostrar <code>&lt;h1&gt;</code> al bloc de codi, escriu <code>&amp;lt;h1&amp;gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Primers passos amb la terminal&lt;/h1&gt;
+&lt;p&gt;L'ordre &lt;code&gt;ls&lt;/code&gt; mostra els fitxers de la carpeta actual.&lt;/p&gt;
+&lt;p&gt;Per aturar un programa, prem &lt;kbd&gt;&lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;C&lt;/kbd&gt;&lt;/kbd&gt;.&lt;/p&gt;
+&lt;p&gt;Si et deixes una lletra, veuràs &lt;samp&gt;command not found&lt;/samp&gt;.&lt;/p&gt;
+&lt;p&gt;Per crear una carpeta escriu &lt;kbd&gt;mkdir &lt;var&gt;nom-carpeta&lt;/var&gt;&lt;/kbd&gt;.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&amp;lt;!DOCTYPE html&amp;gt;
+&amp;lt;html lang="ca"&amp;gt;
+  &amp;lt;h1&amp;gt;Hola&amp;lt;/h1&amp;gt;
+&amp;lt;/html&amp;gt;&lt;/code&gt;&lt;/pre&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> cada tipus de text té el seu element: l'ordre és <code>code</code>, la drecera i l'ordre a teclejar són <code>kbd</code>, el missatge de la terminal és <code>samp</code> i el valor que canvia cada usuari és <code>var</code>. Al bloc de codi, les etiquetes estan escapades amb <code>&amp;lt;</code> i <code>&amp;gt;</code>, així que es veuen com a text.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Com mostres un bloc de codi de diverses línies conservant el sagnat?</legend>
+          <label><input type="radio" name="q1" value="a"> Només amb <code>&lt;code&gt;</code></label>
+          <label><input type="radio" name="q1" value="b"> Amb <code>&lt;pre&gt;&lt;code&gt;...&lt;/code&gt;&lt;/pre&gt;</code></label>
+          <label><input type="radio" name="q1" value="c"> Amb un <code>&lt;br&gt;</code> al final de cada línia</label>
+          <p class="explicacio"><code>&lt;pre&gt;</code> conserva els espais i salts de línia; <code>&lt;code&gt;</code> indica que és codi.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Quin element fas servir per a la tecla <kbd>Enter</kbd>?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>&lt;code&gt;</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>&lt;samp&gt;</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>&lt;kbd&gt;</code></label>
+          <p class="explicacio"><code>&lt;kbd&gt;</code> marca el que l'usuari prem o escriu.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Un programa mostra «Access denied». Quin element hi va?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>&lt;samp&gt;</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>&lt;var&gt;</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>&lt;kbd&gt;</code></label>
+          <p class="explicacio"><code>&lt;samp&gt;</code> és per a la sortida d'un programa.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què passa si escrius <code>&lt;code&gt;&lt;b&gt;hola&lt;/b&gt;&lt;/code&gt;</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Es veu el text <code>&lt;b&gt;hola&lt;/b&gt;</code></label>
+          <label><input type="radio" name="q4" value="b"> Es veu «hola» en negreta, perquè <code>&lt;b&gt;</code> es tracta com una etiqueta</label>
+          <label><input type="radio" name="q4" value="c"> El navegador mostra un error</label>
+          <p class="explicacio">Per veure l'etiqueta com a text cal escriure <code>&amp;lt;b&amp;gt;</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/code">L'element code</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/kbd">L'element kbd</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/samp">L'element samp</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/var">L'element var</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/pre">L'element pre</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Columnes múltiples · Curs de CSS · CodiClar</title>
+  <meta name="description" content="El disseny en columnes de text, com en un diari: column-count, column-width i la forma curta columns, l&#x27;espai i la línia entre columnes (column-gap i column-rule), elements que ocupen totes les columnes amb column-span, evitar talls amb break-inside, i quan no fer servir columnes.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-14-09">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Columnes múltiples</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Repartir un text en columnes amb <code>column-count</code> o <code>column-width</code>.</li>
+          <li>Fer columnes adaptables amb <code>column-width</code>, sense media queries.</li>
+          <li>Separar les columnes amb <code>column-gap</code> i <code>column-rule</code>.</li>
+          <li>Fer que un títol ocupi totes les columnes i evitar que un bloc es parteixi.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">Columnes de text</h2>
+      <p>El disseny en <strong>columnes múltiples</strong> (<em>multi-column layout</em>) reparteix el contingut d'un element en columnes, com en un diari: quan s'omple la primera, el text continua a la segona. És diferent de Grid i Flexbox: aquí no col·loques elements en cel·les, sinó que <strong>un mateix flux de contingut</strong> passa d'una columna a la següent.</p>
+      <h2 id="count-width">column-count i column-width</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Propietat</th><th>Exemple</th><th>Què fa</th></tr></thead>
+  <tbody>
+    <tr><td><code>column-count</code></td><td><code>3</code></td><td>Exactament tres columnes, sigui quina sigui l'amplada.</td></tr>
+    <tr><td><code>column-width</code></td><td><code>220px</code></td><td>Tantes columnes com hi càpiguen d'almenys 220px. Si el contenidor és més estret que una columna, n'hi ha una, més estreta.</td></tr>
+    <tr><td>Totes dues</td><td><code>column-count: 3; column-width: 220px;</code></td><td>Columnes d'almenys 220px, però <strong>com a màxim</strong> tres.</td></tr>
+    <tr><td><code>columns</code> (forma curta)</td><td><code>columns: 220px</code> o <code>columns: 3</code> o <code>columns: 3 220px</code></td><td>Un número és el nombre; una longitud, l'amplada.</td></tr>
+  </tbody>
+</table>
+</div>
+      <p><code>column-width</code> és la manera <strong>adaptable</strong>: al mòbil hi ha una columna, i en pantalles més grans n'hi ha més, sense cap media query. Amb <code>column-count: 3</code> sol, en un mòbil tindries tres columnes estretíssimes.</p>
+      <h2 id="separar">Espai i línia entre columnes</h2>
+      <pre><code>.butlleti {
+  column-width: 220px;
+  column-gap: 32px;                  /* per defecte (normal), 1em */
+  column-rule: 1px solid #cbd5e1;    /* línia al mig de l'espai, com border */
+}</code></pre>
+      <p><code>column-rule</code> és la forma curta de <code>column-rule-width</code>, <code>column-rule-style</code> i <code>column-rule-color</code>, i no ocupa espai: es dibuixa dins del <code>column-gap</code>.</p>
+      <h2 id="span">column-span: ocupar totes les columnes</h2>
+      <pre><code>.butlleti h2 {
+  column-span: all;
+}</code></pre>
+      <p>Només té dos valors: <code>none</code> (per defecte) i <code>all</code>. No es pot ocupar «dues de tres». Quan un element ocupa totes les columnes, les columnes <strong>es tornen a començar</strong> a sota.</p>
+      <h2 id="break">break-inside: que no es parteixi</h2>
+      <p>Per defecte, un paràgraf o una notícia pot començar al final d'una columna i acabar a la següent. Per a blocs que han d'anar sencers (una notícia curta, una imatge amb el seu peu):</p>
+      <pre><code>.noticia {
+  break-inside: avoid;
+}</code></pre>
+      <p>Els navegadors ho prenen com un <strong>suggeriment</strong>: si un bloc és més alt que la columna, el partiran igualment.</p>
+      <h2 id="equilibri">Equilibri</h2>
+      <p>Per defecte (<code>column-fill: balance</code>), el navegador reparteix el contingut perquè totes les columnes facin una alçada semblant. Amb <code>column-fill: auto</code> i una alçada fixa al contenidor, omple les columnes d'una en una.</p>
+      <h2 id="quan">Quan fer-les servir (i quan no)</h2>
+      <ul>
+        <li><strong>Sí:</strong> llistes llargues de coses curtes (enllaços, glossaris, índexs), notícies breus, peus de pàgina amb molts enllaços.</li>
+        <li><strong>Compte:</strong> si les columnes són més altes que la pantalla, per llegir s'ha de baixar fins al final d'una columna i tornar a pujar per començar la següent. En pantalla, per a textos llargs, sovint és millor una sola columna d'amplada còmoda.</li>
+      </ul>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia <code>column-width: 180px</code> per <code>column-count: 3</code> i fes la vista prèvia estreta: veuràs la diferència. Treu el <code>column-span</code> del títol o el <code>break-inside</code> de les notícies.</p>
+      <div class="editor" data-titol="Prova-ho: count, width i span">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .text {
+    column-width: 180px;
+    column-gap: 24px;
+    column-rule: 1px solid #cbd5e1;
+  }
+  .text h2 {
+    column-span: all;
+    margin: 0 0 8px;
+    padding: 6px 10px;
+    background: #134e4a;
+    color: white;
+  }
+  .text p {
+    margin: 0 0 12px;
+    padding: 8px;
+    background: #f0fdfa;
+    break-inside: avoid;
+  }
+&lt;/style&gt;
+
+&lt;div class="text"&gt;
+  &lt;h2&gt;Notícies breus&lt;/h2&gt;
+  &lt;p&gt;La biblioteca amplia l'horari durant els exàmens: obrirà fins a les vuit del vespre.&lt;/p&gt;
+  &lt;p&gt;L'equip de robòtica s'ha classificat per a la final.&lt;/p&gt;
+  &lt;p&gt;Dimecres hi haurà simulacre d'evacuació a tercera hora. Seguiu les indicacions del professorat.&lt;/p&gt;
+  &lt;p&gt;La sortida a la serra es fa el divendres 23.&lt;/p&gt;
+  &lt;p&gt;Nous ordinadors a l'aula 2.&lt;/p&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>column-count al mòbil</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.article { column-count: 3; }   /* al mòbil, columnes de 100px */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.article { column-width: 220px; }   /* o: columns: 3 220px; */</code></pre>
+          <p><code>column-width</code> posa les columnes que hi caben.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar que column-span ocupi dues columnes</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>h2 { column-span: 2; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>h2 { column-span: all; }</code></pre>
+          <p>Només hi ha <code>none</code> i <code>all</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Columnes més altes que la pantalla</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.article-llarg { column-count: 2; }   /* cal pujar i baixar per llegir */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.article-llarg { max-width: 65ch; }   /* una columna còmoda */</code></pre>
+          <p>En pantalla, els textos llargs es llegeixen millor en una columna.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Notícies partides</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.noticia { }   /* el títol queda a una columna i el text a la següent */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.noticia { break-inside: avoid; }</code></pre>
+          <p>Evita que un bloc curt es parteixi.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Columnes múltiples: un mateix contingut que passa d'una columna a la següent.</li>
+          <li><code>column-count</code>: un nombre fix. <code>column-width</code>: tantes com hi càpiguen (adaptable).</li>
+          <li><code>columns: 3 220px</code>: com a màxim tres, d'almenys 220px.</li>
+          <li><code>column-gap</code> (per defecte 1em) i <code>column-rule</code> (la línia del mig).</li>
+          <li><code>column-span: all</code> per a títols que travessen; <code>break-inside: avoid</code> perquè un bloc no es parteixi.</li>
+          <li>Ideals per a llistes i textos curts; per a textos llargs en pantalla, millor una columna.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".butlleti", "propietat": "column-width", "valor": "220px", "missatge": ".butlleti amb column-width: 220px"},
+          {"css": ".butlleti", "propietat": "column-gap", "valor": "32px", "missatge": ".butlleti amb column-gap: 32px"},
+          {"css": ".butlleti", "propietat": "column-rule-style", "valor": "solid", "missatge": ".butlleti amb column-rule: 1px solid #cbd5e1 (estil)"},
+          {"css": ".butlleti", "propietat": "column-rule-width", "valor": "1px", "missatge": ".butlleti amb column-rule: 1px solid #cbd5e1 (gruix)"},
+          {"css": ".butlleti", "propietat": "column-rule-color", "valor": "#cbd5e1", "missatge": ".butlleti amb column-rule: 1px solid #cbd5e1 (color)"},
+          {"css": ".butlleti h2", "propietat": "column-span", "valor": "all", "missatge": ".butlleti h2 amb column-span: all"},
+          {"css": ".noticia", "propietat": "break-inside", "valors": ["avoid", "avoid-column"], "missatge": ".noticia amb break-inside: avoid"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">El butlletí de notícies de l'institut</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>.butlleti</code>: <code>column-width: 220px</code>, <code>column-gap: 32px</code> i <code>column-rule: 1px solid #cbd5e1</code>.</li>
+  <li><code>.butlleti h2</code>: <code>column-span: all</code>.</li>
+  <li><code>.noticia</code>: <code>break-inside: avoid</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    padding: 16px;
+  }
+  .butlleti h2 {
+    margin: 0 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 3px solid #0f766e;
+  }
+  .noticia {
+    margin: 0 0 16px;
+  }
+  .noticia h3 {
+    margin: 0 0 4px;
+    font-size: 1rem;
+  }
+  .noticia p {
+    margin: 0;
+  }
+&lt;/style&gt;
+
+&lt;section class="butlleti"&gt;
+  &lt;h2&gt;Butlletí del mes de maig&lt;/h2&gt;
+  &lt;article class="noticia"&gt;
+    &lt;h3&gt;Jornada de tecnologia&lt;/h3&gt;
+    &lt;p&gt;El 14 de maig, tallers, xerrades i l'exposició de projectes del cicle. Entrada lliure per a famílies.&lt;/p&gt;
+  &lt;/article&gt;
+  &lt;article class="noticia"&gt;
+    &lt;h3&gt;Horari de la biblioteca&lt;/h3&gt;
+    &lt;p&gt;Durant els exàmens obrirà fins a les vuit del vespre.&lt;/p&gt;
+  &lt;/article&gt;
+  &lt;article class="noticia"&gt;
+    &lt;h3&gt;Robòtica&lt;/h3&gt;
+    &lt;p&gt;L'equip de l'institut s'ha classificat per a la final, que es farà a Barcelona el mes que ve.&lt;/p&gt;
+  &lt;/article&gt;
+  &lt;article class="noticia"&gt;
+    &lt;h3&gt;Simulacre&lt;/h3&gt;
+    &lt;p&gt;Dimecres a tercera hora. Seguiu les indicacions del professorat i no us atureu a recollir res.&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/section&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>columns: 220px</code> també compta com <code>column-width: 220px</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Fes la vista prèvia estreta: amb <code>column-width</code> hi ha una sola columna; ampla, dues o tres.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Sense <code>break-inside</code>, una notícia pot quedar partida entre dues columnes.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    padding: 16px;
+  }
+  .butlleti {
+    column-width: 220px;
+    column-gap: 32px;
+    column-rule: 1px solid #cbd5e1;
+  }
+  .butlleti h2 {
+    column-span: all;
+    margin: 0 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 3px solid #0f766e;
+  }
+  .noticia {
+    margin: 0 0 16px;
+    break-inside: avoid;
+  }
+  .noticia h3 {
+    margin: 0 0 4px;
+    font-size: 1rem;
+  }
+  .noticia p {
+    margin: 0;
+  }
+&lt;/style&gt;
+
+&lt;section class="butlleti"&gt;
+  &lt;h2&gt;Butlletí del mes de maig&lt;/h2&gt;
+  &lt;article class="noticia"&gt;
+    &lt;h3&gt;Jornada de tecnologia&lt;/h3&gt;
+    &lt;p&gt;El 14 de maig, tallers, xerrades i l'exposició de projectes del cicle. Entrada lliure per a famílies.&lt;/p&gt;
+  &lt;/article&gt;
+  &lt;article class="noticia"&gt;
+    &lt;h3&gt;Horari de la biblioteca&lt;/h3&gt;
+    &lt;p&gt;Durant els exàmens obrirà fins a les vuit del vespre.&lt;/p&gt;
+  &lt;/article&gt;
+  &lt;article class="noticia"&gt;
+    &lt;h3&gt;Robòtica&lt;/h3&gt;
+    &lt;p&gt;L'equip de l'institut s'ha classificat per a la final, que es farà a Barcelona el mes que ve.&lt;/p&gt;
+  &lt;/article&gt;
+  &lt;article class="noticia"&gt;
+    &lt;h3&gt;Simulacre&lt;/h3&gt;
+    &lt;p&gt;Dimecres a tercera hora. Seguiu les indicacions del professorat i no us atureu a recollir res.&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/section&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Les notícies es reparteixen en tantes columnes de 220px com hi caben, separades per 32px i una línia fina. El títol del butlletí travessa totes les columnes i les columnes comencen a sota. Cap notícia queda partida entre dues columnes.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quina propietat fa columnes adaptables sense media queries?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>column-count</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>column-width</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>column-gap</code></label>
+          <p class="explicacio">Posa tantes columnes com hi caben.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Què vol dir <code>columns: 3 200px</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Columnes d'almenys 200px, com a màxim tres</label>
+          <label><input type="radio" name="q2" value="b"> Tres columnes de 200px exactes</label>
+          <label><input type="radio" name="q2" value="c"> 200 columnes de 3px</label>
+          <p class="explicacio">Amb les dues, <code>column-count</code> fa de màxim.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quins valors té <code>column-span</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Qualsevol número</label>
+          <label><input type="radio" name="q3" value="b"> <code>none</code> i <code>all</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>start</code> i <code>end</code></label>
+          <p class="explicacio">No es pot ocupar només una part de les columnes.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Per a què serveix <code>break-inside: avoid</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Per evitar que un bloc es parteixi entre dues columnes</label>
+          <label><input type="radio" name="q4" value="b"> Per evitar els salts de línia</label>
+          <label><input type="radio" name="q4" value="c"> Per amagar el contingut que sobresurt</label>
+          <p class="explicacio">És un suggeriment: si el bloc no hi cap, es partirà.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Multicol_layout/Basic_concepts">Conceptes bàsics de les columnes múltiples (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Multicol_layout/Spanning_balancing_columns">Ocupar i equilibrar columnes (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/break-inside">break-inside</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

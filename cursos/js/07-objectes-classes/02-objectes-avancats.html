@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Objectes avançats · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Com funcionen els objectes per dins: funcions constructores i new, prototips i herència, Object.create, getters i setters, descriptors de propietat, congelar objectes (freeze i seal), Object.assign, còpies profundes amb structuredClone i claus Symbol.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-07-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Objectes avançats</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="65"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Crear objectes amb una funció constructora i <code>new</code>.</li>
+          <li>Entendre el prototip i la cadena de prototips.</li>
+          <li>Definir propietats calculades amb <code>get</code> i <code>set</code>.</li>
+          <li>Protegir objectes amb <code>Object.freeze</code> i <code>Object.seal</code>, i configurar propietats amb <code>Object.defineProperty</code>.</li>
+          <li>Fer còpies profundes amb <code>structuredClone</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="constructores">Funcions constructores i new</h2>
+      <p>Si necessites molts objectes amb la mateixa forma, escriure'ls a mà és repetitiu. Abans de les classes (lliçó següent), es feia amb una <strong>funció constructora</strong>, que per costum comença amb majúscula i es crida amb <strong><code>new</code></strong>:</p>
+      <pre><code>function Alumne(nom, curs) {
+  this.nom = nom;
+  this.curs = curs;
+}
+
+const a = new Alumne("Marta", "DAW");
+const b = new Alumne("Pau", "ASIX");
+a.nom;   // "Marta"</code></pre>
+      <p><code>new</code> fa quatre coses: crea un objecte buit, l'enllaça amb el prototip de la funció (ara ho veuràs), executa la funció amb <code>this</code> apuntant a l'objecte nou i el torna.</p>
+      <p>Els objectes predefinits funcionen igual: <code>new Date()</code>, <code>new Map()</code>, <code>new Set()</code>... Per als tipus bàsics, en canvi, no facis servir <code>new String</code>, <code>new Number</code> ni <code>new Boolean</code>: creen objectes embolcall que es comporten de manera estranya (<code>new Boolean(false)</code> és truthy). Fes servir els literals.</p>
+      <h2 id="prototip">El prototip</h2>
+      <p>Tot objecte té un enllaç ocult a un altre objecte, el seu <strong>prototip</strong>. Quan llegeixes una propietat que l'objecte no té, JavaScript la busca al prototip; si tampoc hi és, al prototip del prototip, i així fins a arribar a <code>null</code>. És la <strong>cadena de prototips</strong>, i és la manera com JavaScript fa l'<strong>herència</strong>.</p>
+      <p>Per això un array té <code>push</code> sense que l'hagis definit: és a <code>Array.prototype</code>. I per això qualsevol objecte té <code>toString</code>: és a <code>Object.prototype</code>, al final de gairebé totes les cadenes.</p>
+      <p>Els mètodes que han de compartir tots els objectes creats amb una constructora es posen al seu <code>prototype</code>, i així només existeixen una vegada en memòria:</p>
+      <pre><code>Alumne.prototype.saluda = function () {
+  return "Hola, soc " + this.nom;
+};
+
+a.saluda();   // "Hola, soc Marta"
+b.saluda();   // "Hola, soc Pau"
+
+Object.hasOwn(a, "saluda");                    // false: és al prototip
+Object.getPrototypeOf(a) === Alumne.prototype; // true
+a instanceof Alumne;                           // true</code></pre>
+      <p>En codi antic veuràs <code>obj.__proto__</code> per llegir el prototip. Està desaconsellat: fes servir <code>Object.getPrototypeOf()</code>.</p>
+      <p>No afegeixis mètodes als prototips dels objectes predefinits (<code>Array.prototype.elMeuMetode = ...</code>): pot xocar amb futures versions del llenguatge o amb altres biblioteques.</p>
+      <h2 id="create">Object.create</h2>
+      <p><code>Object.create(proto)</code> crea un objecte nou amb el prototip que vulguis:</p>
+      <pre><code>const personaBase = {
+  saluda() {
+    return "Hola, soc " + this.nom;
+  }
+};
+
+const laia = Object.create(personaBase);
+laia.nom = "Laia";
+laia.saluda();   // "Hola, soc Laia"
+
+const buit = Object.create(null);   // sense prototip: ni tan sols toString</code></pre>
+      <h2 id="getset">Getters i setters</h2>
+      <p>Un <strong>getter</strong> (<code>get</code>) és una propietat que es <strong>calcula</strong> quan es llegeix. Un <strong>setter</strong> (<code>set</code>) s'executa quan s'hi <strong>assigna</strong> un valor. Des de fora semblen propietats normals, sense parèntesis:</p>
+      <pre><code>const temperatura = {
+  _celsius: 20,
+  get fahrenheit() {
+    return this._celsius * 9 / 5 + 32;
+  },
+  set fahrenheit(f) {
+    this._celsius = (f - 32) * 5 / 9;
+  }
+};
+
+temperatura.fahrenheit;         // 68
+temperatura.fahrenheit = 212;   // crida el setter
+temperatura._celsius;           // 100</code></pre>
+      <ul>
+        <li>El valor real es guarda en una altra propietat. El guió baix (<code>_celsius</code>) és un costum per dir "no la toquis des de fora", però no impedeix res (les classes tenen camps privats de veritat).</li>
+        <li>Si un getter no té setter, la propietat és de <strong>només lectura</strong>: assignar-hi no fa res (o dona error en mode estricte).</li>
+        <li>Un setter és un bon lloc per <strong>validar</strong>: si el valor no és correcte, no el guardes.</li>
+      </ul>
+      <h2 id="descriptors">Descriptors de propietat</h2>
+      <p>Cada propietat té, a més del valor, uns atributs que diuen què s'hi pot fer:</p>
+      <ul>
+        <li><code>writable</code>: si es pot canviar el valor.</li>
+        <li><code>enumerable</code>: si surt a <code>Object.keys</code>, <code>for...in</code> i <code>JSON.stringify</code>.</li>
+        <li><code>configurable</code>: si es pot esborrar o canviar-ne els atributs.</li>
+      </ul>
+      <p>Les propietats creades normalment els tenen tots a <code>true</code>. Amb <code>Object.defineProperty</code> pots crear-ne amb altres valors (els que no indiquis són <code>false</code>):</p>
+      <pre><code>const alumne = { nom: "Pau" };
+
+Object.defineProperty(alumne, "id", {
+  value: 1234,
+  writable: false,
+  enumerable: false
+});
+
+alumne.id;            // 1234
+alumne.id = 5;        // s'ignora (o TypeError en mode estricte)
+Object.keys(alumne);  // ["nom"]: id no és enumerable
+
+Object.getOwnPropertyDescriptor(alumne, "id");
+// { value: 1234, writable: false, enumerable: false, configurable: false }</code></pre>
+      <h2 id="protegir">Protegir un objecte</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Mètode</th><th>Afegir</th><th>Esborrar</th><th>Canviar valors</th></tr></thead>
+  <tbody>
+    <tr><td><code>Object.preventExtensions(obj)</code></td><td>No</td><td>Sí</td><td>Sí</td></tr>
+    <tr><td><code>Object.seal(obj)</code></td><td>No</td><td>No</td><td>Sí</td></tr>
+    <tr><td><code>Object.freeze(obj)</code></td><td>No</td><td>No</td><td>No</td></tr>
+  </tbody>
+</table>
+</div>
+      <pre><code>const CONFIG = Object.freeze({ curs: "2026-2027", maxAlumnes: 30 });
+CONFIG.maxAlumnes = 40;   // s'ignora
+CONFIG.maxAlumnes;        // 30
+Object.isFrozen(CONFIG);  // true</code></pre>
+      <p>Fora del mode estricte, els canvis prohibits <strong>s'ignoren en silenci</strong>; en mode estricte (que és l'habitual en mòduls i classes) donen un <code>TypeError</code>.</p>
+      <p><code>freeze</code> és <strong>superficial</strong>: si una propietat conté un altre objecte o un array, aquest es pot continuar modificant.</p>
+      <h2 id="assign">Object.assign</h2>
+      <p><code>Object.assign(destí, ...orígens)</code> copia les propietats dels orígens al destí (modificant-lo) i el torna. Avui sol ser més clar fer servir <code>...</code>, però és habitual en codi existent:</p>
+      <pre><code>Object.assign({ a: 1 }, { b: 2 }, { a: 3 });   // { a: 3, b: 2 }</code></pre>
+      <h2 id="clone">Còpies profundes: structuredClone</h2>
+      <p><code>{ ...obj }</code> i <code>Object.assign</code> copien només el primer nivell. <strong><code>structuredClone(obj)</code></strong> fa una còpia <strong>profunda</strong>: també copia els objectes i arrays de dins, i entén <code>Date</code>, <code>Map</code>, <code>Set</code> i molts altres tipus:</p>
+      <pre><code>const original = { nom: "Marta", notes: [7, 8], alta: new Date() };
+const copia = structuredClone(original);
+
+copia.notes.push(10);
+original.notes;   // [7, 8]: no ha canviat</code></pre>
+      <p>No pot copiar funcions (dona un error <code>DataCloneError</code>) ni elements del DOM, i els objectes copiats perden el seu prototip (es converteixen en objectes normals).</p>
+      <h2 id="symbol">Claus Symbol</h2>
+      <p>Una clau també pot ser un <strong><code>Symbol</code></strong>: un valor únic que no pot coincidir amb cap altre.</p>
+      <pre><code>const id = Symbol("id");
+const alumne = { nom: "Pau", [id]: 1234 };
+
+alumne[id];             // 1234
+Object.keys(alumne);    // ["nom"]: els Symbol no hi surten</code></pre>
+      <p>Serveixen per afegir propietats sense risc de xocar amb altres. JavaScript en té alguns de predefinits, com <code>Symbol.iterator</code>, que veuràs a la lliçó de metaprogramació.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Crea un tercer alumne i comprova que també té <code>saluda</code>.</p>
+      <div class="editor" data-titol="Prova-ho: constructora i prototip" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  function Alumne(nom, curs) {
+    this.nom = nom;
+    this.curs = curs;
+  }
+
+  Alumne.prototype.saluda = function () {
+    return "Hola, soc " + this.nom + " de " + this.curs;
+  };
+
+  const a = new Alumne("Marta", "DAW");
+  const b = new Alumne("Pau", "ASIX");
+
+  console.log(a.saluda());
+  console.log(b.saluda());
+  console.log("saluda és propi?", Object.hasOwn(a, "saluda"));
+  console.log("És un Alumne?", a instanceof Alumne);
+  console.log(Object.getPrototypeOf(a) === Alumne.prototype);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Prova d'assignar una temperatura en Fahrenheit.</p>
+      <div class="editor" data-titol="Prova-ho: getters i setters" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const temperatura = {
+    _celsius: 20,
+    get fahrenheit() {
+      return this._celsius * 9 / 5 + 32;
+    },
+    set fahrenheit(f) {
+      this._celsius = (f - 32) * 5 / 9;
+    }
+  };
+
+  console.log("°F:", temperatura.fahrenheit);
+  temperatura.fahrenheit = 212;
+  console.log("°C:", temperatura._celsius);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Afegeix <code>"use strict";</code> com a primera línia del script i torna a executar.</p>
+      <div class="editor" data-titol="Prova-ho: freeze i structuredClone" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const CONFIG = Object.freeze({ curs: "2026-2027", maxAlumnes: 30, grups: ["A", "B"] });
+  CONFIG.maxAlumnes = 40;
+  CONFIG.grups.push("C");
+  console.log(CONFIG);
+
+  const original = { nom: "Marta", notes: [7, 8] };
+  const superficial = { ...original };
+  const profunda = structuredClone(original);
+
+  superficial.notes.push(9);
+  profunda.notes.push(10);
+  console.log("original:", original.notes);
+  console.log("profunda:", profunda.notes);
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar new</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const a = Alumne("Marta", "DAW");   // a és undefined</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const a = new Alumne("Marta", "DAW");</code></pre>
+          <p>Sense <code>new</code>, la funció s'executa com una funció normal i no torna l'objecte.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Getter que es crida a si mateix</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>get nom() {
+  return this.nom;   // es crida infinitament
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>get nom() {
+  return this._nom;
+}</code></pre>
+          <p>Guarda el valor en una altra propietat.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Cridar un getter amb parèntesis</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>temperatura.fahrenheit();   // TypeError: no és una funció</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>temperatura.fahrenheit;</code></pre>
+          <p>Un getter es llegeix com una propietat.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Pensar que freeze és profund</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const c = Object.freeze({ grups: ["A"] });
+c.grups.push("B");   // funciona</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const c = Object.freeze({ grups: Object.freeze(["A"]) });</code></pre>
+          <p>Cal congelar també els objectes de dins.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Una funció constructora amb <code>new</code> crea objectes amb la mateixa forma.</li>
+          <li>Cada objecte té un prototip; les propietats que no té es busquen a la cadena de prototips.</li>
+          <li>Els mètodes compartits van a <code>Constructora.prototype</code>. <code>Object.create(proto)</code> tria el prototip.</li>
+          <li><code>get</code> i <code>set</code> defineixen propietats calculades i validades.</li>
+          <li><code>Object.defineProperty</code> configura <code>writable</code>, <code>enumerable</code> i <code>configurable</code>.</li>
+          <li><code>freeze</code> (res), <code>seal</code> (només canviar valors) i <code>preventExtensions</code> (no afegir) protegeixen, de manera superficial.</li>
+          <li><code>structuredClone</code> fa còpies profundes.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "typeof Object.getOwnPropertyDescriptor(termometre, &#39;celsius&#39;)?.get === &#39;function&#39; &amp;&amp; typeof Object.getOwnPropertyDescriptor(termometre, &#39;celsius&#39;)?.set === &#39;function&#39;", "missatge": "celsius té getter i setter"},
+          {"js": "(function(){ const d = Object.getOwnPropertyDescriptor(termometre, &#39;fahrenheit&#39;); return d !== undefined &amp;&amp; typeof d.get === &#39;function&#39; &amp;&amp; d.set === undefined; })()", "missatge": "fahrenheit és un getter sense setter"},
+          {"js": "termometre.celsius === 20 &amp;&amp; termometre.fahrenheit === 68", "missatge": "Inicialment marca 20 °C i 68 °F"},
+          {"js": "termometre.celsius = 100; termometre.celsius === 100 &amp;&amp; termometre.fahrenheit === 212 &amp;&amp; termometre._celsius === 100", "missatge": "Amb celsius = 100, fahrenheit és 212"},
+          {"js": "termometre.celsius = -300; termometre.celsius === 100", "missatge": "Un valor per sota de −273.15 s&#39;ignora"},
+          {"js": "termometre.celsius = -273.15; termometre.celsius === -273.15", "missatge": "−273.15 sí que s&#39;accepta"},
+          {"js": "termometre.celsius = &#39;calent&#39;; termometre.celsius === -273.15", "missatge": "Un valor que no és un número s&#39;ignora"},
+          {"js": "Object.isFrozen(LIMITS) &amp;&amp; LIMITS.minim === -273.15", "missatge": "LIMITS està congelat"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Un termòmetre amb validació</h3>
+        <p>Crea un objecte <code>termometre</code> que guardi la temperatura en una propietat <code>_celsius</code> (inicialment <code>20</code>) i tingui:</p>
+      <ol>
+        <li>Un <strong>getter i un setter</strong> <code>celsius</code>. El setter només ha de guardar el valor si és un número igual o més gran que <strong>−273.15</strong> (el zero absolut); si no, l'ignora.</li>
+        <li>Un <strong>getter</strong> <code>fahrenheit</code> (sense setter), que calculi <code>celsius × 9 / 5 + 32</code>.</li>
+      </ol>
+      <p>A més, crea una constant <code>LIMITS</code> amb l'objecte <code>{ minim: -273.15 }</code> <strong>congelat</strong> amb <code>Object.freeze</code>, i fes-la servir al setter.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  const LIMITS = { minim: -273.15 };
+
+  const termometre = {
+    _celsius: 20,
+
+  };
+
+  console.log(termometre.celsius, termometre.fahrenheit);
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>get celsius() { return this._celsius; },</code></p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>set celsius(valor) { if (typeof valor === "number" &amp;&amp; valor &gt;= LIMITS.minim) { this._celsius = valor; } },</code></p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>get fahrenheit() { return this._celsius * 9 / 5 + 32; }</code></p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 4</summary>
+          <div><p>Per congelar: <code>const LIMITS = Object.freeze({ minim: -273.15 });</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  const LIMITS = Object.freeze({ minim: -273.15 });
+
+  const termometre = {
+    _celsius: 20,
+    get celsius() {
+      return this._celsius;
+    },
+    set celsius(valor) {
+      if (typeof valor === "number" &amp;&amp; valor &gt;= LIMITS.minim) {
+        this._celsius = valor;
+      }
+    },
+    get fahrenheit() {
+      return this._celsius * 9 / 5 + 32;
+    }
+  };
+
+  console.log(termometre.celsius, termometre.fahrenheit);
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Des de fora, <code>celsius</code> i <code>fahrenheit</code> semblen propietats normals, però cada lectura executa el getter i cada assignació a <code>celsius</code> executa el setter, que valida abans de guardar a <code>_celsius</code>. Com que <code>fahrenheit</code> no té setter, és de només lectura i sempre es calcula a partir dels graus Celsius actuals. <code>typeof valor === "number"</code> evita guardar textos.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què passa si crides una funció constructora sense <code>new</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Funciona igual</label>
+          <label><input type="radio" name="q1" value="b"> No crea l'objecte (torna undefined)</label>
+          <label><input type="radio" name="q1" value="c"> Crea dos objectes</label>
+          <label><input type="radio" name="q1" value="d"> Sempre dona un error de sintaxi</label>
+          <p class="explicacio">Sense new, this no és un objecte nou.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. On busca JavaScript una propietat que l'objecte no té?</legend>
+          <label><input type="radio" name="q2" value="a"> Enlloc: torna undefined directament</label>
+          <label><input type="radio" name="q2" value="b"> Al seu prototip, i al prototip d'aquest...</label>
+          <label><input type="radio" name="q2" value="c"> A les variables globals</label>
+          <label><input type="radio" name="q2" value="d"> Al DOM</label>
+          <p class="explicacio">És la cadena de prototips.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Com es llegeix un getter <code>total</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>obj.total()</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>obj.total</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>obj.get(total)</code></label>
+          <label><input type="radio" name="q3" value="d"> <code>obj.getTotal()</code></label>
+          <p class="explicacio">Es llegeix com una propietat.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>4. Què NO permet <code>Object.seal</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Canviar valors</label>
+          <label><input type="radio" name="q4" value="b"> Llegir propietats</label>
+          <label><input type="radio" name="q4" value="c"> Afegir o esborrar propietats</label>
+          <label><input type="radio" name="q4" value="d"> Recórrer l'objecte</label>
+          <p class="explicacio">freeze, a més, impedeix canviar valors.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Quina diferència hi ha entre <code>{ ...obj }</code> i <code>structuredClone(obj)</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> Cap</label>
+          <label><input type="radio" name="q5" value="b"> structuredClone també copia els objectes de dins</label>
+          <label><input type="radio" name="q5" value="c"> ... és més profund</label>
+          <label><input type="radio" name="q5" value="d"> structuredClone copia funcions</label>
+          <p class="explicacio">... fa una còpia superficial.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain">MDN: Herència i cadena de prototips</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get">MDN: get</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty">MDN: Object.defineProperty()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/freeze">MDN: Object.freeze()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone">MDN: structuredClone()</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Focus i tabindex · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Com funciona el focus del teclat: quins elements el reben, l&#x27;ordre de tabulació, l&#x27;atribut tabindex (0, -1 i per què no fer servir valors positius), el focus visible amb :focus-visible, moure el focus amb JavaScript i l&#x27;atribut inert.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-10-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Focus i tabindex</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Quins elements reben el focus i en quin ordre.</li>
+          <li>Què fan <code>tabindex="0"</code> i <code>tabindex="-1"</code>, i per què no s'han de fer servir valors positius.</li>
+          <li>Com fer que el focus sempre es vegi.</li>
+          <li>Com moure el focus amb JavaScript i desactivar zones amb <code>inert</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="focus">Què és el focus</h2>
+      <p>El <strong>focus</strong> indica quin element rep el que es fa amb el teclat. Qui navega amb teclat va d'un element a l'altre amb <kbd>Tab</kbd> (endavant) i <kbd>Maj</kbd>+<kbd>Tab</kbd> (enrere), i activa amb <kbd>Retorn</kbd> o <kbd>Espai</kbd>.</p>
+      <p>Reben el focus <strong>per si sols</strong> els elements interactius: enllaços amb <code>href</code>, <code>&lt;button&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code>, el <code>&lt;summary&gt;</code> d'un <code>&lt;details&gt;</code>, els <code>&lt;iframe&gt;</code> i els elements amb <code>contenteditable</code>. Els paràgrafs, els títols i els <code>&lt;div&gt;</code>, no: no tindria sentit, perquè no s'hi pot fer res.</p>
+      <h2 id="ordre">L'ordre de tabulació</h2>
+      <p>El focus segueix <strong>l'ordre del codi HTML</strong>, no l'ordre en què es veuen les coses. Si amb CSS (Grid, Flexbox amb <code>order</code>, <code>position</code>) poses visualment un element en un altre lloc, el focus saltarà d'una manera que no té sentit per a qui mira la pantalla. Escriu l'HTML en l'ordre lògic, i que el CSS només el col·loqui.</p>
+      <h2 id="tabindex">L'atribut tabindex</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Valor</th><th scope="col">Què fa</th><th scope="col">Quan</th></tr></thead>
+    <tbody>
+      <tr><td><code>tabindex="0"</code></td><td>L'element entra a l'ordre de tabulació, al lloc que li toca pel codi.</td><td>Components propis que han de rebre el focus (i que ja tenen rol i teclat programats). Poques vegades.</td></tr>
+      <tr><td><code>tabindex="-1"</code></td><td>L'element no s'hi arriba amb <kbd>Tab</kbd>, però pot rebre el focus amb JavaScript (<code>element.focus()</code>).</td><td>Moure el focus a un títol o a un missatge d'error.</td></tr>
+      <tr><td><code>tabindex="1"</code> o més</td><td>L'element passa <strong>davant de tots</strong> els altres de la pàgina.</td><td><strong>Mai.</strong> Trenca l'ordre lògic i és molt difícil de mantenir.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>Posar <code>tabindex="0"</code> a un <code>&lt;div&gt;</code> no el converteix en un botó: rep el focus, però no respon a <kbd>Retorn</kbd> ni el lector de pantalla diu que és un botó. Si necessites un botó, fes servir <code>&lt;button&gt;</code>.</p>
+      <h2 id="visible">El focus ha de veure's</h2>
+      <p>Si l'usuari no veu on és el focus, no pot fer servir la pàgina amb el teclat. Els navegadors hi dibuixen un contorn, però a vegades el disseny el treu. La regla:</p>
+      <ul>
+  <li><strong>Mai</strong> <code>outline: none</code> sense posar-hi un altre indicador clar.</li>
+  <li>Fes servir <code>:focus-visible</code>: el navegador el mostra quan es navega amb el teclat i no quan es clica amb el ratolí.</li>
+  <li>Que tingui prou contrast amb el fons i que cap capçalera fixa el tapi.</li>
+</ul>
+      <pre><code>:focus-visible {
+  outline: 3px solid #b45309;
+  outline-offset: 2px;
+}</code></pre>
+      <h2 id="moure">Moure el focus amb JavaScript</h2>
+      <p>Quan JavaScript canvia una part important de la pàgina, de vegades cal portar-hi el focus perquè l'usuari de teclat (o de lector de pantalla) no es quedi perdut a dalt de tot:</p>
+      <pre><code>&lt;button type="button" id="cerca"&gt;Cerca&lt;/button&gt;
+&lt;h2 id="resultats" tabindex="-1"&gt;Resultats&lt;/h2&gt;
+
+&lt;script&gt;
+  document.getElementById("cerca").addEventListener("click", () =&gt; {
+    // ... mostra els resultats ...
+    document.getElementById("resultats").focus();
+  });
+&lt;/script&gt;</code></pre>
+      <p>El títol té <code>tabindex="-1"</code> perquè pugui rebre el focus amb <code>focus()</code>, però sense entrar a l'ordre de <kbd>Tab</kbd>. Els diàlegs fets amb <code>&lt;dialog&gt;</code> i <code>showModal()</code> ja mouen el focus sols.</p>
+      <h2 id="inert">Zones inactives: inert</h2>
+      <p>L'atribut booleà <code>inert</code> fa que tot el que hi ha dins d'un element <strong>no es pugui fer servir</strong>: no rep el focus, no es pot clicar i els lectors de pantalla l'ignoren. És útil quan un panell lateral és obert i la resta de la pàgina no s'ha de poder fer servir, o per a contingut que encara no està disponible:</p>
+      <pre><code>&lt;main inert&gt;
+  &lt;!-- mentre el panell és obert, aquí no s'hi pot arribar --&gt;
+&lt;/main&gt;</code></pre>
+      <h2 id="trampes">Trampes de teclat</h2>
+      <p>Una <strong>trampa de teclat</strong> és un lloc on el focus entra i no en pot sortir (un reproductor incrustat, un component mal programat). Comprova sempre que amb <kbd>Tab</kbd> i <kbd>Maj</kbd>+<kbd>Tab</kbd> es pot entrar i sortir de tots els components.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Clica dins del resultat i prem <kbd>Tab</kbd> diverses vegades: el <code>tabindex="1"</code> salta davant de tot. Després prem «Cerca» i mira on va el focus. Treu el <code>tabindex="1"</code>.</p>
+      <div class="editor" data-titol="Prova-ho: l'ordre del focus">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  :focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+  .sense-focus:focus { outline: none; }
+&lt;/style&gt;
+
+&lt;p&gt;
+  &lt;a href="#"&gt;Primer enllaç&lt;/a&gt;
+  &lt;a href="#"&gt;Segon enllaç&lt;/a&gt;
+  &lt;a href="#" tabindex="1"&gt;Enllaç amb tabindex="1"&lt;/a&gt;
+  &lt;button type="button" class="sense-focus"&gt;Botó sense focus visible&lt;/button&gt;
+&lt;/p&gt;
+
+&lt;p&gt;
+  &lt;label for="q"&gt;Cerca&lt;/label&gt; &lt;input type="search" id="q"&gt;
+  &lt;button type="button" id="cerca"&gt;Cerca&lt;/button&gt;
+&lt;/p&gt;
+
+&lt;h2 id="resultats" tabindex="-1"&gt;Resultats&lt;/h2&gt;
+&lt;p id="llista"&gt;Encara no has cercat res.&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById("cerca").addEventListener("click", () =&gt; {
+    document.getElementById("llista").textContent = "3 resultats per a «" + document.getElementById("q").value + "».";
+    document.getElementById("resultats").focus();
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Treure el contorn del focus</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>*:focus { outline: none; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }</code></pre>
+          <p>Sense indicador, qui fa servir el teclat no sap on és.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>tabindex positius</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;input tabindex="1"&gt;
+&lt;input tabindex="2"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;input&gt;
+&lt;input&gt;</code></pre>
+          <p>Ordena l'HTML; el focus seguirà aquest ordre.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>tabindex="0" a elements no interactius</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p tabindex="0"&gt;Text informatiu&lt;/p&gt;</code></pre>
+          <p>Els usuaris de teclat hi aturen el focus per res. Els paràgrafs es llegeixen amb el lector de pantalla sense necessitat de focus.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Desordenar visualment amb CSS</h3>
+          <p>Si amb <code>order</code> o <code>position</code> mous els elements, l'ordre visual i el de tabulació ja no coincideixen. Canvia l'ordre a l'HTML.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>El focus el reben els elements interactius i segueix l'ordre de l'HTML.</li>
+          <li><code>tabindex="0"</code>: entra a l'ordre. <code>tabindex="-1"</code>: només amb <code>focus()</code>. Valors positius: mai.</li>
+          <li>El focus s'ha de veure sempre: fes servir <code>:focus-visible</code> i no treguis l'<code>outline</code> sense alternativa.</li>
+          <li>Mou el focus amb <code>element.focus()</code> quan canvia una part important de la pàgina.</li>
+          <li><code>inert</code> desactiva tota una zona; evita les trampes de teclat.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "[tabindex]:not([tabindex=\"0\"]):not([tabindex=\"-1\"])", "minim": 0, "maxim": 0, "missatge": "Cap tabindex positiu"},
+          {"noConte": "outline: none", "missatge": "Treure outline: none"},
+          {"noConte": "outline:none", "missatge": "Treure outline:none"},
+          {"patro": ":focus-visible", "missatge": "Un estil amb :focus-visible"},
+          {"selector": "button#cerca", "noBuit": true, "missatge": "El botó de cercar fet amb button i id=\"cerca\""},
+          {"selector": "div#cerca, div.boto", "minim": 0, "maxim": 0, "missatge": "Cap div fent de botó"},
+          {"selector": "h2#resultats[tabindex=\"-1\"]", "missatge": "El títol Resultats amb tabindex=\"-1\""},
+          {"patro": ".focus()", "missatge": "Moure el focus amb focus()"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Arregla el focus de la cerca</h3>
+        <p><strong>Enunciat:</strong> aquesta cerca té problemes amb el teclat. Arregla'ls:
+<ol>
+  <li>Treu tots els <code>tabindex</code> positius.</li>
+  <li>Treu la regla que amaga el focus i posa'n una amb <code>:focus-visible</code> que es vegi bé.</li>
+  <li>El «botó» de cercar és un <code>div</code> amb <code>tabindex="0"</code>: canvia'l per un <code>&lt;button&gt;</code>.</li>
+  <li>Fes que el títol «Resultats» pugui rebre el focus amb JavaScript (però no amb <kbd>Tab</kbd>), i que l'script hi porti el focus en cercar.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  *:focus { outline: none; }
+  .boto { display: inline-block; padding: 4px 8px; background: #1d4ed8; color: white; }
+&lt;/style&gt;
+
+&lt;label for="q"&gt;Cerca&lt;/label&gt;
+&lt;input type="search" id="q" tabindex="2"&gt;
+&lt;div class="boto" id="cerca" tabindex="0"&gt;Cerca&lt;/div&gt;
+&lt;a href="ajuda.html" tabindex="1"&gt;Ajuda&lt;/a&gt;
+
+&lt;h2 id="resultats"&gt;Resultats&lt;/h2&gt;
+&lt;p id="llista"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById("cerca").addEventListener("click", () =&gt; {
+    document.getElementById("llista").textContent = "Cap resultat.";
+  });
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Esborra <code>tabindex="2"</code> i <code>tabindex="1"</code>, i canvia la regla CSS per <code>:focus-visible { outline: 3px solid #b45309; }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>El botó: <code>&lt;button type="button" id="cerca"&gt;Cerca&lt;/button&gt;</code> (l'script continua funcionant, perquè fa servir el mateix <code>id</code>).</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Al títol, <code>tabindex="-1"</code>; a l'script, <code>document.getElementById("resultats").focus();</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  :focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+&lt;/style&gt;
+
+&lt;label for="q"&gt;Cerca&lt;/label&gt;
+&lt;input type="search" id="q"&gt;
+&lt;button type="button" id="cerca"&gt;Cerca&lt;/button&gt;
+&lt;a href="ajuda.html"&gt;Ajuda&lt;/a&gt;
+
+&lt;h2 id="resultats" tabindex="-1"&gt;Resultats&lt;/h2&gt;
+&lt;p id="llista"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById("cerca").addEventListener("click", () =&gt; {
+    document.getElementById("llista").textContent = "Cap resultat.";
+    document.getElementById("resultats").focus();
+  });
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> sense <code>tabindex</code> positius, el focus segueix l'ordre del codi: camp, botó, ajuda. El focus es torna a veure gràcies a <code>:focus-visible</code>. El <code>&lt;button&gt;</code> funciona amb <kbd>Retorn</kbd> i <kbd>Espai</kbd> (el <code>div</code> no ho feia), i en cercar el focus va al títol de resultats, que té <code>tabindex="-1"</code> per poder-lo rebre sense entrar a l'ordre de tabulació.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin ordre segueix el focus amb <kbd>Tab</kbd>?</legend>
+          <label><input type="radio" name="q1" value="a"> L'ordre visual de la pantalla</label>
+          <label><input type="radio" name="q1" value="b"> L'ordre de l'HTML</label>
+          <label><input type="radio" name="q1" value="c"> D'esquerra a dreta</label>
+          <p class="explicacio">Per això l'HTML ha d'estar en l'ordre lògic.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què fa <code>tabindex="-1"</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Amaga l'element</label>
+          <label><input type="radio" name="q2" value="b"> Permet donar-li el focus amb JavaScript, però no s'hi arriba amb <kbd>Tab</kbd></label>
+          <label><input type="radio" name="q2" value="c"> El posa el primer de l'ordre</label>
+          <p class="explicacio">Útil per moure el focus a un títol o a un missatge.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Per què no s'han de fer servir <code>tabindex</code> positius?</legend>
+          <label><input type="radio" name="q3" value="a"> Perquè no funcionen</label>
+          <label><input type="radio" name="q3" value="b"> Perquè trenquen l'ordre lògic del focus</label>
+          <label><input type="radio" name="q3" value="c"> Perquè només funcionen en enllaços</label>
+          <p class="explicacio">Els elements amb valor positiu passen davant de tots els altres.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Com fas un indicador de focus que només surti amb el teclat?</legend>
+          <label><input type="radio" name="q4" value="a"> Amb <code>:hover</code></label>
+          <label><input type="radio" name="q4" value="b"> Amb <code>:focus-visible</code></label>
+          <label><input type="radio" name="q4" value="c"> Amb <code>outline: none</code></label>
+          <p class="explicacio">El navegador decideix quan cal mostrar-lo.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/tabindex">tabindex</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible">:focus-visible</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inert">inert</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML">HTML accessible (guia)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

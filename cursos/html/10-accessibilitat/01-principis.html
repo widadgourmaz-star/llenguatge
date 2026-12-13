@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Principis d'accessibilitat · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Què és l&#x27;accessibilitat web, a qui ajuda, com naveguen les persones amb tecnologies d&#x27;assistència, les pautes WCAG (perceptible, operable, comprensible, robust) i els seus nivells, la llei, i com comprovar una pàgina.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-10-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Principis d'accessibilitat</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què és l'accessibilitat web i a qui beneficia.</li>
+          <li>Com naveguen les persones que fan servir lector de pantalla, teclat o ampliació.</li>
+          <li>Què són les WCAG, els quatre principis i els nivells A, AA i AAA.</li>
+          <li>Com fer una primera comprovació d'accessibilitat d'una pàgina.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">Què és l'accessibilitat web</h2>
+      <p>Una web és <strong>accessible</strong> quan la pot fer servir <strong>tothom</strong>, independentment de com hi accedeixi: amb la vista o sense, amb ratolí o només amb teclat, amb la veu, amb un lector de pantalla, amb la lletra ampliada al 200 %.</p>
+      <p>No és només per a «unes poques persones». Hi ha discapacitats <strong>permanents</strong> (ceguesa, sordesa, mobilitat reduïda), <strong>temporals</strong> (un braç enguixat) i <strong>situacionals</strong> (sol a la pantalla, soroll, una sola mà lliure perquè portes una bossa). Les millores d'accessibilitat ajuden tothom: els subtítols, el bon contrast o els botons grans els fa servir molta més gent que la que els necessita.</p>
+      <h2 id="com-naveguen">Com navega la gent</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Qui</th><th scope="col">Com</th><th scope="col">Què necessita de l'HTML</th></tr></thead>
+    <tbody>
+      <tr><td>Persones cegues</td><td>Un <strong>lector de pantalla</strong> (NVDA, JAWS, VoiceOver, TalkBack) llegeix la pàgina en veu alta o en braille. Salten de títol en títol, d'enllaç en enllaç o de zona en zona.</td><td>Títols ben jerarquitzats, <code>alt</code> a les imatges, etiquetes als camps, elements semàntics.</td></tr>
+      <tr><td>Persones amb baixa visió</td><td>Amplien la pàgina o fan servir un ampliador de pantalla; canvien colors.</td><td>Bon contrast, que la pàgina funcioni amb zoom i amb text gran.</td></tr>
+      <tr><td>Persones amb mobilitat reduïda</td><td>Només <strong>teclat</strong>, commutadors o control per veu.</td><td>Que tot funcioni amb teclat i que el focus es vegi.</td></tr>
+      <tr><td>Persones sordes</td><td>Llegeixen en lloc d'escoltar.</td><td>Subtítols i transcripcions.</td></tr>
+      <tr><td>Persones amb discapacitat cognitiva</td><td>Necessiten claredat i temps.</td><td>Textos clars, estructura previsible, sense límits de temps ni moviment que distregui.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <h2 id="wcag">Les pautes WCAG</h2>
+      <p>Les <strong>WCAG</strong> (<i lang="en">Web Content Accessibility Guidelines</i>) són les pautes internacionals d'accessibilitat del W3C. La versió actual és la <strong>2.2</strong> (del 2023). S'organitzen en quatre <strong>principis</strong>:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Principi</th><th scope="col">Vol dir</th><th scope="col">Exemples</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Perceptible</strong></td><td>La informació s'ha de poder percebre amb algun sentit.</td><td><code>alt</code> a les imatges, subtítols, contrast, no fer servir només el color.</td></tr>
+      <tr><td><strong>Operable</strong></td><td>La interfície s'ha de poder fer servir.</td><td>Tot amb teclat, focus visible, temps suficient, res que parpellegi.</td></tr>
+      <tr><td><strong>Comprensible</strong></td><td>El contingut i el funcionament s'han d'entendre.</td><td>Idioma declarat (<code>lang</code>), textos clars, errors de formulari explicats.</td></tr>
+      <tr><td><strong>Robust</strong></td><td>Ha de funcionar amb diferents navegadors i tecnologies d'assistència.</td><td>HTML vàlid i semàntic, noms i rols correctes als controls.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>Cada pauta té <strong>criteris de compliment</strong> en tres nivells: <strong>A</strong> (el mínim), <strong>AA</strong> (el que exigeixen les lleis) i <strong>AAA</strong> (el màxim, no sempre possible).</p>
+      <h2 id="llei">La llei</h2>
+      <p>L'accessibilitat no és opcional. A Espanya, el Reial decret 1112/2018 obliga els webs i les aplicacions del <strong>sector públic</strong> (també els dels centres educatius públics) a complir la norma europea UNE-EN 301 549, que recull els criteris de les WCAG de nivell AA. A més, des del 28 de juny de 2025 la Llei europea d'accessibilitat (<i lang="en">European Accessibility Act</i>) també obliga moltes empreses privades: botigues en línia, bancs, transport...</p>
+      <h2 id="html">El 80 % és HTML ben fet</h2>
+      <p>La bona notícia: gran part de l'accessibilitat surt sola si fas servir bé l'HTML que ja coneixes:</p>
+      <ul>
+  <li><code>&lt;html lang="ca"&gt;</code> perquè el lector de pantalla llegeixi amb la pronúncia correcta.</li>
+  <li>Un <code>&lt;title&gt;</code> descriptiu i títols <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code> en ordre.</li>
+  <li><code>alt</code> a totes les imatges (buit si són decoratives).</li>
+  <li><code>&lt;button&gt;</code> per a accions i <code>&lt;a href&gt;</code> per anar a llocs; mai <code>&lt;div&gt;</code> amb clics.</li>
+  <li><code>&lt;label&gt;</code> a cada camp; <code>&lt;fieldset&gt;</code> i <code>&lt;legend&gt;</code> als grups.</li>
+  <li>Elements semàntics: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code>.</li>
+  <li>Taules amb <code>&lt;th&gt;</code> i <code>&lt;caption&gt;</code>; subtítols als vídeos.</li>
+</ul>
+      <h2 id="comprovar">Com comprovar-ho</h2>
+      <ol>
+  <li><strong>Prova amb el teclat.</strong> Deixa el ratolí i recorre la pàgina amb <kbd>Tab</kbd>, <kbd>Maj</kbd>+<kbd>Tab</kbd>, <kbd>Retorn</kbd> i <kbd>Espai</kbd>. Arribes a tot? Veus sempre on és el focus?</li>
+  <li><strong>Fes zoom al 200 %.</strong> Es llegeix tot sense desplaçament horitzontal?</li>
+  <li><strong>Passa una eina automàtica.</strong> L'auditoria Lighthouse de Chrome (a les eines de desenvolupament, <kbd>F12</kbd>) o extensions com WAVE o axe DevTools troben errors com imatges sense <code>alt</code> o poc contrast. Només en detecten una part: no substitueixen les proves manuals.</li>
+  <li><strong>Prova un lector de pantalla.</strong> NVDA és gratuït per a Windows; VoiceOver ve amb macOS i iOS; TalkBack, amb Android; Orca, amb molts escriptoris Linux.</li>
+</ol>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Clica dins del resultat i fes servir només <kbd>Tab</kbd>, <kbd>Maj</kbd>+<kbd>Tab</kbd> i <kbd>Retorn</kbd>. Al primer bloc, el «botó» fet amb <code>div</code> no s'hi pot arribar; al segon, sí.</p>
+      <div class="editor" data-titol="Prova-ho: navegar només amb el teclat">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  .fals-boto { display: inline-block; padding: 0.4rem 0.8rem; background: #1d4ed8; color: white; border-radius: 4px; cursor: pointer; }
+  button { padding: 0.4rem 0.8rem; }
+  :focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+&lt;/style&gt;
+
+&lt;h2&gt;Malament&lt;/h2&gt;
+&lt;p&gt;
+  &lt;span class="fals-boto" onclick="alert('Desat')"&gt;Desa&lt;/span&gt;
+  &lt;img src="exemple/logo.svg" width="32" height="32"&gt;
+&lt;/p&gt;
+
+&lt;h2&gt;Bé&lt;/h2&gt;
+&lt;p&gt;
+  &lt;button type="button" id="desa"&gt;Desa&lt;/button&gt;
+  &lt;img src="exemple/logo.svg" width="32" height="32" alt="Logotip de CodiClar"&gt;
+&lt;/p&gt;
+&lt;p&gt;&lt;label for="nom"&gt;Nom&lt;/label&gt; &lt;input type="text" id="nom"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById("desa").addEventListener("click", () =&gt; alert("Desat"));
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Pensar que l'accessibilitat és només per a persones cegues</h3>
+          <p>També és per a qui fa servir només el teclat, qui té baixa visió, qui és sord, qui té dificultats cognitives, i per a tothom en situacions temporals.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Deixar-la per al final</h3>
+          <p>Arreglar una web acabada costa molt més que fer-la bé des del principi amb HTML semàntic.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fiar-se només de les eines automàtiques</h3>
+          <p>Una eina et diu si una imatge té <code>alt</code>, però no si el text és útil. Prova sempre amb el teclat i, si pots, amb un lector de pantalla.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Accessible: que la pugui fer servir tothom, de qualsevol manera. Ajuda molta més gent de la que sembla.</li>
+          <li>Lectors de pantalla, teclat, ampliació, subtítols: cada manera de navegar necessita coses concretes de l'HTML.</li>
+          <li>WCAG 2.2: perceptible, operable, comprensible i robust; nivells A, AA (el que demana la llei) i AAA.</li>
+          <li>L'HTML semàntic ben fet resol gran part de l'accessibilitat.</li>
+          <li>Comprova amb teclat, zoom, eines automàtiques i lector de pantalla.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "html[lang]:not([lang=\"\"])", "missatge": "L’idioma del document (html lang)"},
+          {"selector": "img[alt]:not([alt=\"\"])", "missatge": "Un text alternatiu al logotip"},
+          {"selector": "h1", "noBuit": true, "missatge": "Un h1 amb el títol"},
+          {"selector": "label[for=\"correu\"]", "noBuit": true, "missatge": "Una etiqueta per al camp del correu"},
+          {"selector": "form button", "noBuit": true, "missatge": "Un button per enviar"},
+          {"selector": "div[onclick], .boto[onclick]", "minim": 0, "maxim": 0, "missatge": "Cap div fent de botó"},
+          {"noConte": "clica aquí", "missatge": "Un enllaç que no digui «clica aquí»"},
+          {"selector": "a[href=\"horari.html\"]", "noBuit": true, "missatge": "L’enllaç a horari.html amb un text descriptiu"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Arregla la pàgina de contacte</h3>
+        <p><strong>Enunciat:</strong> aquesta pàgina té sis problemes d'accessibilitat. Arregla'ls:
+<ol>
+  <li>Falta l'idioma del document.</li>
+  <li>El logotip no té text alternatiu.</li>
+  <li>El títol principal està fet amb un <code>div</code> gran: ha de ser un <code>&lt;h1&gt;</code>.</li>
+  <li>El camp del correu no té etiqueta.</li>
+  <li>El botó d'enviar és un <code>div</code>: ha de ser un <code>&lt;button&gt;</code>.</li>
+  <li>L'enllaç diu «clica aquí»: el text ha de dir on porta.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Contacte · Institut Exemple&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;img src="exemple/logo.svg" width="64" height="64"&gt;
+  &lt;div style="font-size: 2em; font-weight: bold"&gt;Contacte&lt;/div&gt;
+
+  &lt;form action="/contacte" method="post"&gt;
+    &lt;input type="email" id="correu" name="correu" placeholder="Correu"&gt;
+    &lt;div class="boto" onclick="envia()"&gt;Envia&lt;/div&gt;
+  &lt;/form&gt;
+
+  &lt;p&gt;Per veure l'horari de secretaria, &lt;a href="horari.html"&gt;clica aquí&lt;/a&gt;.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>&lt;html lang="ca"&gt;</code> i <code>&lt;img ... alt="Logotip de l'Institut Exemple"&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>L'etiqueta: <code>&lt;label for="correu"&gt;Correu electrònic&lt;/label&gt;</code>. El botó: <code>&lt;button type="submit"&gt;Envia&lt;/button&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>L'enllaç: <code>&lt;a href="horari.html"&gt;horari de secretaria&lt;/a&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Contacte · Institut Exemple&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;img src="exemple/logo.svg" width="64" height="64" alt="Logotip de l'Institut Exemple"&gt;
+  &lt;h1&gt;Contacte&lt;/h1&gt;
+
+  &lt;form action="/contacte" method="post"&gt;
+    &lt;label for="correu"&gt;Correu electrònic&lt;/label&gt;
+    &lt;input type="email" id="correu" name="correu" placeholder="nom@exemple.cat"&gt;
+    &lt;button type="submit"&gt;Envia&lt;/button&gt;
+  &lt;/form&gt;
+
+  &lt;p&gt;Consulta l'&lt;a href="horari.html"&gt;horari de secretaria&lt;/a&gt;.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> cada canvi resol una barrera concreta: <code>lang</code> fa que el lector de pantalla pronunciï en català, l'<code>alt</code> descriu el logotip, l'<code>&lt;h1&gt;</code> dona l'estructura (un <code>div</code> gran només ho sembla), l'etiqueta diu què és el camp, el <code>&lt;button&gt;</code> funciona amb el teclat i s'anuncia com a botó, i l'enllaç té un text que s'entén fora de context, perquè els usuaris de lector de pantalla sovint recorren la llista d'enllaços.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quins són els quatre principis de les WCAG?</legend>
+          <label><input type="radio" name="q1" value="a"> Visible, ràpid, bonic i segur</label>
+          <label><input type="radio" name="q1" value="b"> Perceptible, operable, comprensible i robust</label>
+          <label><input type="radio" name="q1" value="c"> HTML, CSS, JavaScript i ARIA</label>
+          <p class="explicacio">Totes les pautes s'organitzen en aquests quatre principis.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quin nivell de les WCAG exigeixen normalment les lleis?</legend>
+          <label><input type="radio" name="q2" value="a"> A</label>
+          <label><input type="radio" name="q2" value="b"> AA</label>
+          <label><input type="radio" name="q2" value="c"> AAA</label>
+          <p class="explicacio">AA és el nivell de referència de la norma europea.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Quina és la primera prova d'accessibilitat que pots fer sense instal·lar res?</legend>
+          <label><input type="radio" name="q3" value="a"> Recórrer la pàgina només amb el teclat</label>
+          <label><input type="radio" name="q3" value="b"> Canviar el color de fons</label>
+          <label><input type="radio" name="q3" value="c"> Mirar el codi font</label>
+          <p class="explicacio">Comprova si s'arriba a tot i si el focus es veu.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Una eina automàtica diu que la pàgina no té errors. Vol dir que és accessible?</legend>
+          <label><input type="radio" name="q4" value="a"> Sí</label>
+          <label><input type="radio" name="q4" value="b"> No necessàriament: només detecten una part dels problemes</label>
+          <label><input type="radio" name="q4" value="c"> Només si és de nivell AAA</label>
+          <p class="explicacio">Cal combinar-les amb proves manuals.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/What_is_accessibility">Què és l'accessibilitat (MDN)</a></li>
+        <li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/">Resum de les WCAG (W3C WAI)</a></li>
+        <li><a href="https://www.w3.org/TR/WCAG22/">Les WCAG 2.2</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

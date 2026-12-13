@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>const · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="const crea variables que no es poden tornar a assignar. Per què és l&#x27;opció per defecte, què vol dir que un array o un objecte const es pugui modificar, i quan fer servir let.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-02-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>const</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Declarar constants amb <code>const</code> i donar-los valor al mateix moment.</li>
+          <li>Entendre que <code>const</code> impedeix reassignar, no modificar un array o un objecte.</li>
+          <li>Triar <code>const</code> per defecte i <code>let</code> només quan el valor canvia.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">const: un valor que no es reassigna</h2>
+      <p><code>const</code> declara una variable que <strong>no es pot tornar a assignar</strong>. Un cop té un valor, el nom queda lligat a aquell valor:</p>
+      <pre><code>const IVA = 0.21;
+const nomCentre = "Institut Exemple";
+
+IVA = 0.10;   // TypeError: Assignment to constant variable.</code></pre>
+      <p>Com que no es pot assignar més tard, una <code>const</code> <strong>ha de rebre el valor en declarar-la</strong>:</p>
+      <pre><code>const curs;          // SyntaxError: Missing initializer in const declaration
+const curs = "DAW";  // correcte</code></pre>
+      <p>Pel que fa a l'àmbit, <code>const</code> funciona exactament com <code>let</code>: només existeix dins del seu bloc, no es pot redeclarar i té zona morta temporal.</p>
+      <h2 id="perque">Per què const per defecte</h2>
+      <p>En un programa, la majoria de variables no canvien mai després de crear-les: l'element que has buscat a la pàgina, una configuració, el resultat d'un càlcul... Declarar-les amb <code>const</code> té dos avantatges:</p>
+      <ul>
+        <li>Qui llegeix el codi sap que aquell valor no canviarà més avall.</li>
+        <li>Si per error intentes canviar-lo, JavaScript t'avisa amb un <code>TypeError</code>.</li>
+      </ul>
+      <pre><code>const boto = document.getElementById("enviar");     // l'element sempre és el mateix
+const preuFinal = preu * (1 + IVA);                 // el resultat ja no canvia
+
+let intents = 0;                                    // aquest sí que canviarà</code></pre>
+      <p>La norma pràctica: escriu <code>const</code>, i si més endavant necessites canviar el valor, canvia-la per <code>let</code>.</p>
+      <h2 id="objectes">Arrays i objectes const</h2>
+      <p>Aquí hi ha la confusió més habitual. <code>const</code> vol dir que <strong>el nom no pot apuntar a un altre valor</strong>, no que el valor no es pugui modificar per dins.</p>
+      <p>Un <strong>array</strong> (una llista) o un <strong>objecte</strong> declarat amb <code>const</code> es pot modificar: afegir-hi elements, canviar-ne propietats... El que no pots és substituir-lo per un altre:</p>
+      <pre><code>const alumnes = ["Marta", "Pau"];
+alumnes.push("Laia");               // correcte: afegeix un element a la mateixa llista
+console.log(alumnes);               // ['Marta', 'Pau', 'Laia']
+
+alumnes = ["Marta", "Pau", "Laia"]; // TypeError: és una llista nova, una reassignació
+
+const alumne = { nom: "Pau", curs: "1r" };
+alumne.curs = "2n";                 // correcte: canvies una propietat</code></pre>
+      <p>Pensa en una capsa amb una etiqueta enganxada: <code>const</code> vol dir que l'etiqueta no es pot moure a una altra capsa, però el que hi ha dins de la capsa sí que es pot canviar. Veuràs els arrays i els objectes a fons als seus mòduls.</p>
+      <p>Si vols que un objecte no es pugui modificar gens, existeix <code>Object.freeze()</code>, que veuràs a la lliçó d'objectes avançats.</p>
+      <h2 id="majuscules">Majúscules o camelCase?</h2>
+      <p>No totes les <code>const</code> s'escriuen en majúscules. Com has vist a la guia d'estil:</p>
+      <ul>
+        <li><code>const IVA = 0.21;</code> i <code>const NOTA_MINIMA = 5;</code>: valors fixos que configuren el programa.</li>
+        <li><code>const boto = ...;</code> i <code>const mitjana = ...;</code>: la resta, en camelCase.</li>
+      </ul>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>La tercera línia dona un error. Comenta-la amb <code>//</code> i torna a executar.</p>
+      <div class="editor" data-titol="Prova-ho: reassignar una const" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const IVA = 0.21;
+  console.log("IVA:", IVA);
+  IVA = 0.10;
+  console.log("Això no s'arriba a executar si hi ha l'error");
+&lt;/script&gt;</textarea>
+      </div>
+      <p><code>push</code> afegeix un element a la mateixa llista. Treu les <code>//</code> de l'última línia per veure què passa si en poses una de nova.</p>
+      <div class="editor" data-titol="Prova-ho: modificar un array const" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const alumnes = ["Marta", "Pau"];
+  alumnes.push("Laia");
+  console.log(alumnes);
+
+  const alumne = { nom: "Pau", curs: "1r" };
+  alumne.curs = "2n";
+  console.log(alumne);
+
+  // alumnes = ["Joan"];
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Reassignar una const</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const total = 0;
+total = total + 10;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>let total = 0;
+total = total + 10;</code></pre>
+          <p>Si el valor ha de canviar, fes servir <code>let</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Declarar una const sense valor</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const resultat;
+resultat = 5;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const resultat = 5;</code></pre>
+          <p>SyntaxError: Missing initializer.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Pensar que un array const no es pot modificar</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>// «No puc afegir-hi alumnes, és const»
+let alumnes = ["Marta"];</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const alumnes = ["Marta"];
+alumnes.push("Pau");</code></pre>
+          <p>Pots modificar-ne el contingut; només no el pots substituir per un altre array.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Substituir un array const per un de nou</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const notes = [5, 7];
+notes = [5, 7, 9];</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const notes = [5, 7];
+notes.push(9);</code></pre>
+          <p>TypeError: és una reassignació.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>const</code> declara una variable que no es pot reassignar i que ha de rebre valor en declarar-la.</li>
+          <li>Té el mateix àmbit de bloc que <code>let</code>.</li>
+          <li>Fes servir <code>const</code> per defecte i <code>let</code> només si el valor canvia.</li>
+          <li>Un array o un objecte <code>const</code> es pot modificar per dins, però no substituir.</li>
+          <li>MAJÚSCULES només per a valors fixos de configuració.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"consola": ["Descompte: 10", "Alumnes: Marta,Pau"], "exacte": true, "missatge": "La consola mostra el descompte i els alumnes"},
+          {"patro": "let descompte", "missatge": "descompte es declara amb let"},
+          {"patro": "const alumnes", "missatge": "alumnes continua sent const"},
+          {"patro": "alumnes.push(", "missatge": "Afegeixes Pau amb alumnes.push"},
+          {"noConte": "alumnes = [\"Marta\", \"Pau\"]", "missatge": "Ja no es crea una llista nova"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">Arregla les constants</h3>
+        <p>Aquest codi dona errors perquè intenta reassignar constants. Arregla'l així:</p>
+      <ol>
+        <li><code>descompte</code> ha de poder canviar: declara-la amb <strong><code>let</code></strong>.</li>
+        <li><code>alumnes</code> s'ha de quedar amb <strong><code>const</code></strong>: en lloc de crear una llista nova, afegeix <strong>Pau</strong> a la mateixa llista amb <code>push</code>.</li>
+      </ol>
+      <p>La consola ha de mostrar <strong>Descompte: 10</strong> i després <strong>Alumnes: Marta,Pau</strong>.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  const descompte = 5;
+  descompte = 10;
+  console.log("Descompte: " + descompte);
+
+  const alumnes = ["Marta"];
+  alumnes = ["Marta", "Pau"];
+  console.log("Alumnes: " + alumnes);
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Canvia el <code>const</code> de la primera línia per <code>let</code>. La segona línia ja és correcta.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Per afegir un element: <code>alumnes.push("Pau");</code></p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Quan s'enganxa un array a un text amb <code>+</code>, els elements surten separats per comes i sense espais.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  let descompte = 5;
+  descompte = 10;
+  console.log("Descompte: " + descompte);
+
+  const alumnes = ["Marta"];
+  alumnes.push("Pau");
+  console.log("Alumnes: " + alumnes);
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>descompte</code> canvia de valor, i per això és <code>let</code>. La llista <code>alumnes</code> és sempre la mateixa: <code>push</code> hi afegeix un element sense reassignar el nom, i per això pot continuar sent <code>const</code>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>1. Què passa amb <code>const a = 1; a = 2;</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> a val 2</label>
+          <label><input type="radio" name="q1" value="b"> a val 1 i no passa res</label>
+          <label><input type="radio" name="q1" value="c"> TypeError: no es pot assignar a una constant</label>
+          <label><input type="radio" name="q1" value="d"> SyntaxError</label>
+          <p class="explicacio">Una <code>const</code> no es pot reassignar.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quin codi és correcte?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>const x;</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>const x = 3;</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>const x; x = 3;</code></label>
+          <label><input type="radio" name="q2" value="d"> <code>const = x 3;</code></label>
+          <p class="explicacio">Una <code>const</code> ha de rebre el valor en declarar-la.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Amb <code>const notes = [5, 7];</code>, què funciona?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>notes = [5, 7, 9];</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>notes.push(9);</code></label>
+          <label><input type="radio" name="q3" value="c"> Cap de les dues</label>
+          <label><input type="radio" name="q3" value="d"> Les dues</label>
+          <p class="explicacio">Modificar el contingut sí; substituir l'array no.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quan fas servir <code>let</code> en lloc de <code>const</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Sempre</label>
+          <label><input type="radio" name="q4" value="b"> Quan el valor ha de canviar</label>
+          <label><input type="radio" name="q4" value="c"> Quan el valor és un número</label>
+          <label><input type="radio" name="q4" value="d"> Mai</label>
+          <p class="explicacio"><code>const</code> per defecte, <code>let</code> quan cal reassignar.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const">MDN: const</a></li>
+        <li><a href="https://javascript.info/variables#constants">javascript.info: Variables (constants)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

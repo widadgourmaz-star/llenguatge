@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comentaris · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Comentaris d&#x27;una línia i de diverses línies, per explicar el codi i per desactivar-ne una part mentre proves. Què cal comentar i què no, i els comentaris JSDoc.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-01-06">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Comentaris</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="25"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Escriure comentaris d'una línia (<code>//</code>) i de diverses línies (<code>/* */</code>).</li>
+          <li>Fer servir comentaris per desactivar codi temporalment.</li>
+          <li>Saber què val la pena comentar.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">Què és un comentari</h2>
+      <p>Un <strong>comentari</strong> és text que JavaScript ignora. Serveix per explicar el codi a qui el llegeixi (que sovint seràs tu mateix d'aquí a uns mesos) i per desactivar línies mentre proves coses.</p>
+      <h2 id="linia">Comentaris d'una línia: //</h2>
+      <p>Tot el que hi ha després de <code>//</code>, fins al final de la línia, és un comentari:</p>
+      <pre><code>// Calcula el preu amb l'IVA del 21 %
+let preuFinal = preu * 1.21;
+
+let descompte = 5;   // en euros, no en percentatge</code></pre>
+      <h2 id="multi">Comentaris de diverses línies: /* */</h2>
+      <p>Tot el que hi ha entre <code>/*</code> i <code>*/</code> és un comentari, encara que ocupi diverses línies:</p>
+      <pre><code>/*
+  Calculadora de notes de l'Institut Exemple.
+  La nota final és la mitjana de les dues proves.
+*/
+let notaFinal = (nota1 + nota2) / 2;</code></pre>
+      <p>Els comentaris <code>/* */</code> <strong>no es poden niar</strong>: el primer <code>*/</code> tanca el comentari, i el que ve després torna a ser codi (probablement amb un error de sintaxi).</p>
+      <h2 id="desactivar">Desactivar codi</h2>
+      <p>Quan busques un error o vols provar una alternativa, pots convertir codi en comentari en lloc d'esborrar-lo:</p>
+      <pre><code>console.log("Inici");
+// console.log("Aquesta línia no s'executa");
+
+/*
+alert("Aquest bloc");
+alert("tampoc s'executa");
+*/</code></pre>
+      <p>A la majoria d'editors, <strong>Ctrl+/</strong> (Cmd+/ al Mac) comenta o descomenta les línies seleccionades. Això sí, no deixis codi comentat per sempre: quan ja no el necessitis, esborra'l.</p>
+      <h2 id="bons">Què cal comentar</h2>
+      <p>Un bon comentari explica <strong>per què</strong> fas una cosa, no <strong>què</strong> fa el codi, que ja es veu llegint-lo:</p>
+      <pre><code>// Malament: repeteix el que diu el codi
+let total = preu * 3;   // multiplica el preu per 3
+
+// Bé: explica una cosa que el codi no diu
+let total = preu * 3;   // el pack del curs inclou 3 llibres</code></pre>
+      <p>Un nom clar sovint estalvia un comentari: <code>let preuAmbIva</code> s'entén sense explicació; <code>let p2</code> no.</p>
+      <h2 id="jsdoc">Comentaris JSDoc</h2>
+      <p>En molts projectes trobaràs comentaris que comencen amb <code>/**</code>. Segueixen el format <strong>JSDoc</strong>, que descriu què fa una funció i què rep. Els editors com VS Code els llegeixen i te'ls mostren quan fas servir la funció:</p>
+      <pre><code>/**
+ * Calcula la mitjana de dues notes.
+ * @param {number} nota1 La primera nota.
+ * @param {number} nota2 La segona nota.
+ * @returns {number} La mitjana.
+ */
+function mitjana(nota1, nota2) {
+  return (nota1 + nota2) / 2;
+}</code></pre>
+      <h2 id="llenguatges">Comentaris a cada llenguatge</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Llenguatge</th><th>Sintaxi</th></tr></thead>
+  <tbody>
+    <tr><td>HTML</td><td><code>&lt;!-- comentari --&gt;</code></td></tr>
+    <tr><td>CSS</td><td><code>/* comentari */</code> (no hi ha <code>//</code>)</td></tr>
+    <tr><td>JavaScript</td><td><code>// comentari</code> i <code>/* comentari */</code></td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Dins d'un <code>&lt;script&gt;</code>, fes servir els comentaris de JavaScript, no els d'HTML.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Treu les <code>//</code> de la tercera línia, o el <code>/*</code> i el <code>*/</code> del bloc, i torna a executar.</p>
+      <div class="editor" data-titol="Prova-ho: comentaris i codi desactivat" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  // Aquest comentari no fa res
+  console.log("Primera línia");
+  // console.log("Línia desactivada");
+
+  /*
+  console.log("Bloc desactivat 1");
+  console.log("Bloc desactivat 2");
+  */
+
+  console.log("Última línia");   // un comentari al final d'una línia
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Aquest codi dona un error de sintaxi perquè el primer <code>*/</code> tanca el comentari. Esborra el comentari de dins i torna a executar.</p>
+      <div class="editor" data-titol="Prova-ho: comentaris niats" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  /*
+  console.log("Desactivat");
+  /* un comentari a dins */
+  console.log("També desactivat?");
+  */
+  console.log("Fi");
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Niar comentaris /* */</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>/*
+  codi();
+  /* comentari */
+  mesCodi();
+*/</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/*
+  codi();
+  // comentari
+  mesCodi();
+*/</code></pre>
+          <p>El primer <code>*/</code> tanca el comentari. A dins, fes servir <code>//</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Comentaris d'HTML dins de JavaScript</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;script&gt;
+  &lt;!-- Calcula el total --&gt;
+  let total = 5;
+&lt;/script&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;script&gt;
+  // Calcula el total
+  let total = 5;
+&lt;/script&gt;</code></pre>
+          <p>Dins del script, fes servir comentaris de JavaScript.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Comentaris que repeteixen el codi</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>edat = edat + 1;   // suma 1 a l'edat</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>edat = edat + 1;   // ha fet anys aquest curs</code></pre>
+          <p>Explica el perquè, no el què.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>// en CSS</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>/* a estils.css */
+// color principal
+h1 { color: navy; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/* color principal */
+h1 { color: navy; }</code></pre>
+          <p>En CSS només existeix <code>/* */</code>. Amb <code>//</code>, la regla següent s'ignora.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>//</code> comenta fins al final de la línia.</li>
+          <li><code>/* */</code> comenta diverses línies; no es pot niar.</li>
+          <li>Els comentaris serveixen per explicar el perquè i per desactivar codi mentre proves.</li>
+          <li>Ctrl+/ comenta i descomenta a la majoria d'editors.</li>
+          <li><code>/** */</code> és el format JSDoc, per documentar funcions.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"consola": ["Benvinguts a CodiClar", "Curs 2026-2027"], "exacte": true, "missatge": "La consola mostra la benvinguda i el curs"},
+          {"consola": "Missatge de prova", "cap": true, "missatge": "El missatge de prova ja no surt"},
+          {"consola": "Versió antiga", "cap": true, "missatge": "Les línies de la versió antiga ja no surten"},
+          {"patro": "console.log(\"Missatge de prova\")", "missatge": "La línia del missatge de prova continua al codi (desactivada, no esborrada)"},
+          {"patro": "//", "missatge": "Hi ha algun comentari //"},
+          {"patro": "/*", "missatge": "Hi ha un comentari /* */"},
+          {"patro": "Versió antiga: línia 2", "missatge": "Les línies de la versió antiga continuen al codi, comentades"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">Neteja el codi amb comentaris</h3>
+        <p>Fes aquests canvis <strong>sense esborrar cap línia de codi</strong>:</p>
+      <ol>
+        <li>Desactiva amb <code>//</code> la línia que mostra <strong>Missatge de prova</strong>.</li>
+        <li>Desactiva amb un sol comentari <code>/* */</code> les dues línies que mostren <strong>Versió antiga</strong>.</li>
+        <li>Afegeix a dalt de tot del script un comentari d'una línia que expliqui què fa el programa.</li>
+      </ol>
+      <p>La consola ha de mostrar només <strong>Benvinguts a CodiClar</strong> i <strong>Curs 2026-2027</strong>.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  console.log("Benvinguts a CodiClar");
+  console.log("Missatge de prova");
+  console.log("Versió antiga: línia 1");
+  console.log("Versió antiga: línia 2");
+  console.log("Curs 2026-2027");
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Escriu <code>// </code> just davant de <code>console.log("Missatge de prova");</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Posa <code>/*</code> en una línia abans de la primera línia de la versió antiga i <code>*/</code> en una línia després de la segona.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>El comentari de dalt pot ser, per exemple: <code>// Mostra els missatges de benvinguda del curs</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  // Mostra els missatges de benvinguda del curs
+  console.log("Benvinguts a CodiClar");
+  // console.log("Missatge de prova");
+  /*
+  console.log("Versió antiga: línia 1");
+  console.log("Versió antiga: línia 2");
+  */
+  console.log("Curs 2026-2027");
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Les línies comentades continuen al codi, però JavaScript les ignora. Un sol <code>/* */</code> n'agrupa diverses, i <code>//</code> és més pràctic per a una sola línia.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quina línia és un comentari de JavaScript?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>&lt;!-- nota --&gt;</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>// nota</code></label>
+          <label><input type="radio" name="q1" value="c"> <code># nota</code></label>
+          <label><input type="radio" name="q1" value="d"> <code>-- nota</code></label>
+          <p class="explicacio"><code>//</code> comenta fins al final de la línia.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què passa amb <code>/* a /* b */ c */</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Tot és un comentari</label>
+          <label><input type="radio" name="q2" value="b"> El primer <code>*/</code> tanca el comentari i <code>c */</code> dona un error</label>
+          <label><input type="radio" name="q2" value="c"> Només <code>b</code> és comentari</label>
+          <label><input type="radio" name="q2" value="d"> Res: és vàlid</label>
+          <p class="explicacio">Els comentaris <code>/* */</code> no es poden niar.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quin comentari és més útil?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>total = total + 1; // suma 1</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>total = total + 1; // compta també l'alumne que ha fet la matrícula tard</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>total = total + 1; // total</code></label>
+          <label><input type="radio" name="q3" value="d"> Cap: el codi no s'ha de comentar mai</label>
+          <p class="explicacio">Un bon comentari explica el perquè.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Per a què serveix un comentari que comença amb <code>/**</code> damunt d'una funció?</legend>
+          <label><input type="radio" name="q4" value="a"> Per desactivar la funció</label>
+          <label><input type="radio" name="q4" value="b"> Per documentar-la amb el format JSDoc</label>
+          <label><input type="radio" name="q4" value="c"> Per fer-la més ràpida</label>
+          <label><input type="radio" name="q4" value="d"> Per res: és un error</label>
+          <p class="explicacio">Els editors llegeixen els comentaris JSDoc i en mostren la informació.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Lexical_grammar#comments">MDN: Comentaris (gramàtica lèxica)</a></li>
+        <li><a href="https://jsdoc.app/">JSDoc: documentació oficial</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

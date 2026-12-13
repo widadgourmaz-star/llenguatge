@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Què és el DOM · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="El DOM és la representació de la pàgina que el navegador crea a partir de l&#x27;HTML i que JavaScript pot llegir i canviar. L&#x27;arbre de nodes, l&#x27;objecte document, la diferència entre l&#x27;HTML i el DOM, i quan és a punt per fer-lo servir.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-09-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Què és el DOM</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="45"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Entendre què és el DOM i per què JavaScript el necessita.</li>
+          <li>Veure la pàgina com un arbre de nodes: elements, textos i comentaris.</li>
+          <li>Conèixer l'objecte <code>document</code> i algunes de les seves propietats.</li>
+          <li>Saber quan és a punt el DOM perquè el codi el pugui fer servir.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">Què és el DOM</h2>
+      <p>Quan el navegador carrega una pàgina, llegeix l'HTML i en construeix una representació en memòria: el <strong>DOM</strong> (<em>Document Object Model</em>, 'model d'objectes del document'). Cada etiqueta, cada text i cada atribut es converteix en un <strong>objecte</strong> amb propietats i mètodes.</p>
+      <p>El navegador fa servir el DOM per dibuixar la pàgina. JavaScript el fa servir per <strong>llegir-la i canviar-la</strong>: amagar un missatge, afegir un element a una llista, reaccionar a un clic... Tot el que has fet fins ara amb <code>document.getElementById(...).textContent</code> era treballar amb el DOM.</p>
+      <p>El DOM no forma part de JavaScript: és una <strong>API</strong> que ofereixen els navegadors, definida a l'estàndard <strong>DOM</strong> del WHATWG (abans, del W3C). Per això a Node.js, fora del navegador, no hi ha <code>document</code>.</p>
+      <h2 id="arbre">Un arbre de nodes</h2>
+      <p>El DOM té forma d'<strong>arbre</strong>, com un arbre genealògic. Aquesta pàgina:</p>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+  &lt;head&gt;
+    &lt;title&gt;Institut Exemple&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Benvinguts&lt;/h1&gt;
+    &lt;p&gt;Curs &lt;strong&gt;2026-2027&lt;/strong&gt;&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <p>es converteix en aquest arbre:</p>
+      <pre><code>document
+└── html
+    ├── head
+    │   └── title
+    │       └── "Institut Exemple"
+    └── body
+        ├── h1
+        │   └── "Benvinguts"
+        └── p
+            ├── "Curs "
+            └── strong
+                └── "2026-2027"</code></pre>
+      <p>Cada punt de l'arbre és un <strong>node</strong>. Els més importants:</p>
+      <ul>
+        <li><strong>Nodes element:</strong> les etiquetes (<code>html</code>, <code>body</code>, <code>p</code>...). Són els que faràs servir gairebé sempre.</li>
+        <li><strong>Nodes de text:</strong> el text de dins dels elements. També els espais i salts de línia entre etiquetes es converteixen en nodes de text.</li>
+        <li><strong>Nodes comentari:</strong> els <code>&lt;!-- ... --&gt;</code>.</li>
+        <li>El node <strong>document</strong>, l'arrel de tot.</li>
+      </ul>
+      <p>Les relacions es diuen com en una família: <code>body</code> és el <strong>pare</strong> (<em>parent</em>) de <code>h1</code> i <code>p</code>; <code>h1</code> i <code>p</code> són <strong>fills</strong> (<em>children</em>) de <code>body</code> i <strong>germans</strong> (<em>siblings</em>) entre ells. Ho faràs servir a la lliçó de navegació.</p>
+      <h2 id="html-dom">L'HTML no és el DOM</h2>
+      <p>L'HTML és el text del fitxer; el DOM és l'arbre viu que en surt. No sempre són iguals:</p>
+      <ul>
+        <li>El navegador <strong>corregeix</strong> l'HTML incorrecte: si falta el <code>&lt;body&gt;</code> o una etiqueta de tancament, al DOM hi seran.</li>
+        <li>Quan JavaScript canvia el DOM, <strong>el fitxer HTML no canvia</strong>. Si recarregues la pàgina, tot torna a l'estat original.</li>
+      </ul>
+      <p>Per això "Mostra el codi font" (Ctrl + U) ensenya l'HTML original, i el panell <strong>Elements</strong> de les DevTools ensenya el DOM actual, amb els canvis que hagi fet JavaScript.</p>
+      <h2 id="document">L'objecte document</h2>
+      <p><strong><code>document</code></strong> és la porta d'entrada al DOM. Representa tota la pàgina i té propietats per arribar a les parts principals:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Propietat</th><th>Què és</th></tr></thead>
+  <tbody>
+    <tr><td><code>document.documentElement</code></td><td>L'element <code>&lt;html&gt;</code></td></tr>
+    <tr><td><code>document.head</code></td><td>L'element <code>&lt;head&gt;</code></td></tr>
+    <tr><td><code>document.body</code></td><td>L'element <code>&lt;body&gt;</code></td></tr>
+    <tr><td><code>document.title</code></td><td>El text del <code>&lt;title&gt;</code> (es pot canviar)</td></tr>
+    <tr><td><code>document.URL</code></td><td>L'adreça de la pàgina</td></tr>
+    <tr><td><code>document.links</code></td><td>Tots els enllaços amb <code>href</code></td></tr>
+    <tr><td><code>document.images</code></td><td>Totes les imatges</td></tr>
+    <tr><td><code>document.forms</code></td><td>Tots els formularis</td></tr>
+  </tbody>
+</table>
+</div>
+      <pre><code>console.log(document.title);
+document.title = "Nou títol";   // canvia el text de la pestanya
+console.log(document.links.length);</code></pre>
+      <p>I sobretot té els mètodes per <strong>buscar</strong> elements (<code>getElementById</code>, <code>querySelector</code>...) i per <strong>crear-ne</strong> de nous (<code>createElement</code>), que veuràs a les lliçons següents.</p>
+      <p><code>document</code> és una propietat de <strong><code>window</code></strong>, l'objecte global que representa la finestra o pestanya del navegador (<code>window.document</code>). Ho veuràs al mòdul d'APIs web.</p>
+      <h2 id="quan">Quan és a punt el DOM?</h2>
+      <p>El navegador construeix el DOM llegint l'HTML de dalt a baix. Un <code>&lt;script&gt;</code> normal s'executa <strong>en el moment que el troba</strong>, i només pot fer servir els elements que hi ha <strong>abans</strong>:</p>
+      <pre><code>&lt;script&gt;
+  document.getElementById("titol");   // null: encara no existeix
+&lt;/script&gt;
+&lt;h1 id="titol"&gt;Hola&lt;/h1&gt;</code></pre>
+      <p>Les solucions, de més a menys recomanada (ho vas veure a la lliçó d'on posar JavaScript):</p>
+      <ol>
+        <li>Un script extern amb <strong><code>defer</code></strong> al <code>&lt;head&gt;</code>: s'executa quan tot el DOM és a punt.</li>
+        <li>Posar els <code>&lt;script&gt;</code> al <strong>final del <code>&lt;body&gt;</code></strong>.</li>
+        <li>Esperar l'esdeveniment <strong><code>DOMContentLoaded</code></strong>:</li>
+      </ol>
+      <pre><code>document.addEventListener("DOMContentLoaded", () =&gt; {
+  // aquí tot el DOM ja existeix
+});</code></pre>
+      <p><code>DOMContentLoaded</code> es produeix quan el DOM està construït, sense esperar les imatges. L'esdeveniment <code>load</code> de <code>window</code>, en canvi, espera que s'hagi carregat tot, imatges incloses.</p>
+      <h2 id="interfaces">Objectes i més objectes</h2>
+      <p>Cada tipus de node és un objecte d'una "classe" del DOM: un paràgraf és un <code>HTMLParagraphElement</code>, un enllaç un <code>HTMLAnchorElement</code>... Totes hereten d'<code>HTMLElement</code>, que hereta d'<code>Element</code>, que hereta de <code>Node</code>. Per això tots els elements comparteixen mètodes com <code>addEventListener</code> o <code>remove</code>, i cada tipus n'afegeix de propis (un <code>input</code> té <code>value</code>, un enllaç té <code>href</code>). Ho pots veure amb <code>console.dir(element)</code>.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia el títol i mira quants enllaços troba.</p>
+      <div class="editor" data-titol="Prova-ho: l'objecte document" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;h1&gt;Institut Exemple&lt;/h1&gt;
+&lt;p&gt;Consulta el &lt;a href="https://exemple.cat/horari"&gt;horari&lt;/a&gt; i el &lt;a href="https://exemple.cat/calendari"&gt;calendari&lt;/a&gt;.&lt;/p&gt;
+
+&lt;script&gt;
+  console.log("Títol:", document.title);
+  document.title = "Institut Exemple · Inici";
+  console.log("Títol nou:", document.title);
+
+  console.log("Idioma:", document.documentElement.lang);
+  console.log("Enllaços:", document.links.length);
+  console.log("Primer enllaç:", document.links[0].href);
+  console.log(document.body);
+&lt;/script&gt;</textarea>
+      </div>
+      <p><code>childNodes</code> inclou els nodes de text (també els salts de línia); <code>children</code>, només els elements.</p>
+      <div class="editor" data-titol="Prova-ho: nodes de text" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;p id="frase"&gt;Curs &lt;strong&gt;2026-2027&lt;/strong&gt; a l'&lt;em&gt;Institut Exemple&lt;/em&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const p = document.getElementById("frase");
+  console.log("Tots els nodes:", p.childNodes.length);
+  for (const node of p.childNodes) {
+    console.log(node.nodeType === 1 ? "Element" : "Text", "→", node.nodeName, JSON.stringify(node.textContent));
+  }
+  console.log("Només elements:", p.children.length);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>El primer script s'executa abans que existeixi el títol.</p>
+      <div class="editor" data-titol="Prova-ho: massa d'hora" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  console.log("Abans:", document.getElementById("titol"));
+&lt;/script&gt;
+
+&lt;h1 id="titol"&gt;Hola&lt;/h1&gt;
+
+&lt;script&gt;
+  console.log("Després:", document.getElementById("titol").textContent);
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Script abans dels elements</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;script&gt;
+  document.getElementById("boto").addEventListener(...);
+  // TypeError: Cannot read properties of null
+&lt;/script&gt;
+&lt;button id="boto"&gt;OK&lt;/button&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;button id="boto"&gt;OK&lt;/button&gt;
+&lt;script&gt;
+  document.getElementById("boto").addEventListener(...);
+&lt;/script&gt;</code></pre>
+          <p>O un script extern amb <code>defer</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Pensar que JavaScript canvia el fitxer</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>// "He esborrat l'element amb JS però al codi font encara hi és"</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>// El codi font és l'HTML original.
+// El DOM actual es veu al panell Elements de les DevTools.</code></pre>
+          <p>Els canvis del DOM són a la pàgina oberta, no al fitxer.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Buscar document fora del navegador</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>// node fitxer.js
+document.title;   // ReferenceError: document is not defined</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>// El DOM només existeix al navegador</code></pre>
+          <p><code>document</code> és una API del navegador, no del llenguatge.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>El DOM és l'arbre d'objectes que el navegador crea a partir de l'HTML; JavaScript el pot llegir i canviar.</li>
+          <li>Els nodes poden ser elements, textos o comentaris; tenen pares, fills i germans.</li>
+          <li>El DOM pot ser diferent de l'HTML: el navegador el corregeix i JavaScript el modifica.</li>
+          <li><code>document</code> és l'entrada: <code>body</code>, <code>head</code>, <code>title</code>, <code>links</code>, <code>forms</code>...</li>
+          <li>Un script només troba els elements que ja existeixen: fes servir <code>defer</code>, posa'l al final o espera <code>DOMContentLoaded</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "document.title === &#39;Informe DOM&#39;", "missatge": "El títol del document és «Informe DOM»"},
+          {"consola": "Títol: Informe DOM", "exacte": true, "missatge": "La consola mostra «Títol: Informe DOM»"},
+          {"consola": "Enllaços: 2", "exacte": true, "missatge": "La consola mostra «Enllaços: 2»"},
+          {"patro": "document.links.length", "missatge": "Fas servir document.links.length"},
+          {"js": "document.body.lastChild.textContent.trim() === &#39;Revisat&#39;", "missatge": "L&#39;últim contingut del body és el text «Revisat»"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">Informe de la pàgina</h3>
+        <p>Fent servir només l'objecte <code>document</code>:</p>
+      <ol>
+        <li>Canvia el títol del document a <strong>Informe DOM</strong>.</li>
+        <li>Mostra a la consola <code>Títol: Informe DOM</code>, llegint el títol de <code>document.title</code>.</li>
+        <li>Mostra a la consola <code>Enllaços: 2</code>, fent servir <code>document.links.length</code> (no escriguis el número a mà).</li>
+        <li>Afegeix al final del <code>body</code> el text <strong>Revisat</strong> amb <code>document.body.append("Revisat")</code>.</li>
+      </ol>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Institut Exemple&lt;/h1&gt;
+&lt;p&gt;Consulta l'&lt;a href="https://exemple.cat/horari"&gt;horari&lt;/a&gt; i el &lt;a href="https://exemple.cat/calendari"&gt;calendari&lt;/a&gt;.&lt;/p&gt;
+
+&lt;script&gt;
+  // Escriu aquí el teu codi
+
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>document.title = "Informe DOM";</code></p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>console.log("Títol: " + document.title);</code> i el mateix amb <code>"Enllaços: " + document.links.length</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>L'últim pas és literalment <code>document.body.append("Revisat");</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Institut Exemple&lt;/h1&gt;
+&lt;p&gt;Consulta l'&lt;a href="https://exemple.cat/horari"&gt;horari&lt;/a&gt; i el &lt;a href="https://exemple.cat/calendari"&gt;calendari&lt;/a&gt;.&lt;/p&gt;
+
+&lt;script&gt;
+  document.title = "Informe DOM";
+  console.log("Títol: " + document.title);
+  console.log("Enllaços: " + document.links.length);
+  document.body.append("Revisat");
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>document.title</code> es pot llegir i escriure: en assignar-hi un text, canvia el títol de la pestanya. <code>document.links</code> és una col·lecció amb tots els enllaços de la pàgina, i <code>length</code> en diu quants n'hi ha. <code>document.body.append</code> afegeix un node de text al final del <code>body</code>: ara el DOM té un text que l'HTML original no tenia.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què és el DOM?</legend>
+          <label><input type="radio" name="q1" value="a"> Un llenguatge de programació</label>
+          <label><input type="radio" name="q1" value="b"> La representació en forma d'arbre de la pàgina, que JavaScript pot llegir i canviar</label>
+          <label><input type="radio" name="q1" value="c"> Un fitxer .dom</label>
+          <label><input type="radio" name="q1" value="d"> Una versió nova de l'HTML</label>
+          <p class="explicacio">És una API del navegador.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Si JavaScript esborra un element del DOM, què passa amb el fitxer HTML?</legend>
+          <label><input type="radio" name="q2" value="a"> També s'esborra</label>
+          <label><input type="radio" name="q2" value="b"> No canvia</label>
+          <label><input type="radio" name="q2" value="c"> Es crea una còpia</label>
+          <label><input type="radio" name="q2" value="d"> Dona un error</label>
+          <p class="explicacio">Els canvis són a la pàgina oberta.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quina relació hi ha entre <code>body</code> i un <code>h1</code> que hi ha a dins?</legend>
+          <label><input type="radio" name="q3" value="a"> body és fill de h1</label>
+          <label><input type="radio" name="q3" value="b"> body és el pare de h1</label>
+          <label><input type="radio" name="q3" value="c"> Són germans</label>
+          <label><input type="radio" name="q3" value="d"> Cap</label>
+          <p class="explicacio">h1 és fill de body.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què és <code>document.body</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> El text del body</label>
+          <label><input type="radio" name="q4" value="b"> L'element <body></label>
+          <label><input type="radio" name="q4" value="c"> Tots els paràgrafs</label>
+          <label><input type="radio" name="q4" value="d"> El CSS del body</label>
+          <p class="explicacio">És l'objecte de l'element.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Quan es produeix <code>DOMContentLoaded</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> Quan s'han carregat totes les imatges</label>
+          <label><input type="radio" name="q5" value="b"> Quan el DOM ja s'ha construït</label>
+          <label><input type="radio" name="q5" value="c"> Quan l'usuari fa clic</label>
+          <label><input type="radio" name="q5" value="d"> Quan es tanca la pàgina</label>
+          <p class="explicacio">load espera també les imatges.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction">MDN: Introducció al DOM</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document">MDN: Document</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/DOMContentLoaded_event">MDN: DOMContentLoaded</a></li>
+        <li><a href="https://dom.spec.whatwg.org/">WHATWG: Estàndard DOM</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desplaçaments (top, right, bottom, left) · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Com funcionen top, right, bottom i left (i la drecera inset) en els elements posicionats: valors negatius i percentatges, com estirar un element entre dos costats i com centrar un element absolut.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-06-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Desplaçaments (top, right, bottom, left)</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què indica cada propietat de desplaçament segons el valor de <code>position</code>.</li>
+          <li>Com fer servir la drecera <code>inset</code>.</li>
+          <li>Com fer que un element absolut ocupi tot el pare o s'hi centri.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-son">Què són els desplaçaments</h2>
+      <p><code>top</code>, <code>right</code>, <code>bottom</code> i <code>left</code> només funcionen si l'element té un <code>position</code> diferent de <code>static</code>. El seu significat depèn del valor:</p>
+      <ul>
+  <li>Amb <code>absolute</code> i <code>fixed</code>: la <strong>distància</strong> entre la vora de l'element i la vora corresponent del bloc contenidor (el pare posicionat o la finestra). <code>top: 10px</code> vol dir «la vora de dalt, a 10 píxels de la vora de dalt del contenidor».</li>
+  <li>Amb <code>relative</code>: quant es <strong>mou</strong> des del seu lloc normal. <code>top: 10px</code> el baixa 10 píxels (l'aparta 10 píxels de dalt); <code>left: 10px</code> el mou cap a la dreta.</li>
+  <li>Amb <code>sticky</code>: el <strong>llindar</strong> en què s'enganxa.</li>
+</ul>
+      <p>Accepten qualsevol longitud, valors <strong>negatius</strong> (<code>top: -10px</code> el treu per dalt) i <strong>percentatges</strong>: <code>top</code> i <code>bottom</code> es calculen sobre l'alçada del bloc contenidor, i <code>left</code> i <code>right</code> sobre la seva amplada.</p>
+      <p>Si poses alhora <code>top</code> i <code>bottom</code> en un element <code>relative</code>, guanya <code>top</code> (i <code>left</code> sobre <code>right</code>, en text d'esquerra a dreta).</p>
+      <h2 id="inset">La drecera inset</h2>
+      <p><code>inset</code> escriu els quatre desplaçaments de cop, en el mateix ordre que <code>margin</code> (dalt, dreta, baix, esquerra):</p>
+      <pre><code>.capa {
+  position: absolute;
+  inset: 0;       /* top: 0; right: 0; bottom: 0; left: 0; */
+}</code></pre>
+      <h2 id="estirar">Estirar entre dos costats</h2>
+      <p>Si un element absolut té <code>left</code> i <code>right</code> (i no té <code>width</code>), s'estira per complir els dos: ocupa l'amplada que queda entre les dues distàncies. Igual amb <code>top</code> i <code>bottom</code> per a l'alçada.</p>
+      <p>Per això <code>inset: 0</code> fa que un element absolut cobreixi <strong>tot</strong> el seu pare: és la manera habitual de posar una capa fosca sobre una imatge.</p>
+      <pre><code>.peu-foto {
+  position: absolute;
+  left: 0;
+  right: 0;       /* tota l'amplada de la foto */
+  bottom: 0;      /* enganxat a baix */
+}</code></pre>
+      <h2 id="centrar">Centrar un element absolut</h2>
+      <p>Dues maneres habituals:</p>
+      <pre><code>/* 1. Amb inset i margin: auto (cal una mida) */
+.finestra {
+  position: absolute;
+  inset: 0;
+  width: 300px;
+  height: 200px;
+  margin: auto;
+}
+
+/* 2. Amb percentatges i transform (no cal saber la mida) */
+.finestra {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}</code></pre>
+      <p>A la segona, <code>top: 50%</code> i <code>left: 50%</code> posen la cantonada de dalt a l'esquerra al centre del pare, i <code>translate(-50%, -50%)</code> mou l'element enrere la meitat de la seva pròpia mida. <code>transform</code> s'explica al mòdul d'efectes. Per centrar en el flux normal hi ha maneres més senzilles, que veuràs a la lliçó d'alineació i centrat.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia els valors de <code>inset</code>, posa valors negatius o percentatges, i prova el centrat.</p>
+      <div class="editor" data-titol="Prova-ho: desplaçaments">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .foto {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    border-radius: 8px;
+  }
+  .peu-foto {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 6px 10px;
+    background: rgb(0 0 0 / 60%);
+    color: white;
+  }
+  .punt {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 4px 10px;
+    background: white;
+    border-radius: 999px;
+  }
+  .cantonada {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: crimson;
+  }
+&lt;/style&gt;
+
+&lt;div class="foto"&gt;
+  &lt;span class="cantonada"&gt;&lt;/span&gt;
+  &lt;span class="punt"&gt;Centrat&lt;/span&gt;
+  &lt;p class="peu-foto"&gt;Sortida de 1r a la muntanya&lt;/p&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Desplaçaments sense position</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.insignia { top: 8px; right: 8px; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.insignia { position: absolute; top: 8px; right: 8px; }</code></pre>
+          <p>Amb <code>position: static</code>, els desplaçaments no fan res.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Pensar que top: 10px puja</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.pujat { position: relative; top: 10px; }  /* baixa! */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.pujat { position: relative; top: -10px; }</code></pre>
+          <p><code>top</code> és la distància respecte a dalt: un valor positiu l'aparta de dalt, és a dir, el baixa.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>margin: auto sense mida</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.finestra { position: absolute; inset: 0; margin: auto; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.finestra { position: absolute; inset: 0; margin: auto; width: 300px; height: 200px; }</code></pre>
+          <p>Sense amplada i alçada, l'element s'estira i ocupa tot el pare.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>top</code>, <code>right</code>, <code>bottom</code> i <code>left</code> només funcionen amb <code>position</code> diferent de <code>static</code>.</li>
+          <li>Amb <code>absolute</code>/<code>fixed</code>: distància a les vores del contenidor. Amb <code>relative</code>: desplaçament des del seu lloc.</li>
+          <li>Accepten valors negatius i percentatges (de l'alçada o l'amplada del contenidor).</li>
+          <li><code>inset</code> és la drecera dels quatre; <code>inset: 0</code> cobreix tot el pare.</li>
+          <li><code>left</code> + <code>right</code> estira l'amplada; <code>inset: 0</code> + mida + <code>margin: auto</code> centra.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".capa", "propietat": "position", "valor": "absolute", "missatge": ".capa amb position: absolute"},
+          {"css": ".capa", "propietat": "top", "valor": "0", "missatge": ".capa amb inset: 0 (top)"},
+          {"css": ".capa", "propietat": "right", "valor": "0", "missatge": ".capa amb inset: 0 (right)"},
+          {"css": ".capa", "propietat": "bottom", "valor": "0", "missatge": ".capa amb inset: 0 (bottom)"},
+          {"css": ".capa", "propietat": "left", "valor": "0", "missatge": ".capa amb inset: 0 (left)"},
+          {"css": ".titol", "propietat": "position", "valor": "absolute", "missatge": ".titol amb position: absolute"},
+          {"css": ".titol", "propietat": "left", "valor": "0", "missatge": ".titol amb left: 0"},
+          {"css": ".titol", "propietat": "right", "valor": "0", "missatge": ".titol amb right: 0"},
+          {"css": ".titol", "propietat": "bottom", "valor": "0", "missatge": ".titol amb bottom: 0"},
+          {"css": ".preu", "propietat": "position", "valor": "absolute", "missatge": ".preu amb position: absolute"},
+          {"css": ".preu", "propietat": "top", "valor": "-12px", "missatge": ".preu amb top: -12px"},
+          {"css": ".preu", "propietat": "right", "valor": "-12px", "missatge": ".preu amb right: -12px"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">El cartell de la sortida de fi de curs</h3>
+        <p><strong>Enunciat:</strong> la <code>.foto</code> ja té <code>position: relative</code>. Afegeix:
+<ol>
+  <li><code>.capa</code>: <code>position: absolute</code> i <code>inset: 0</code> (ha de cobrir tota la foto).</li>
+  <li><code>.titol</code>: <code>position: absolute</code>, <code>left: 0</code>, <code>right: 0</code> i <code>bottom: 0</code> (una franja a baix de tot, de banda a banda).</li>
+  <li><code>.preu</code>: <code>position: absolute</code>, <code>top: -12px</code> i <code>right: -12px</code> (un cercle que surt per la cantonada).</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    padding: 20px;
+  }
+  .foto {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: linear-gradient(135deg, #22c55e, #0ea5e9);
+    border-radius: 8px;
+  }
+  .capa {
+    background: rgb(0 0 0 / 25%);
+    border-radius: 8px;
+  }
+  .titol {
+    margin: 0;
+    padding: 8px;
+    background: rgb(0 0 0 / 60%);
+    color: white;
+  }
+  .preu {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #f59e0b;
+    text-align: center;
+    line-height: 56px;
+    font-weight: bold;
+  }
+&lt;/style&gt;
+
+&lt;div class="foto"&gt;
+  &lt;div class="capa"&gt;&lt;/div&gt;
+  &lt;p class="titol"&gt;Sortida de fi de curs: Delta de l'Ebre&lt;/p&gt;
+  &lt;div class="preu"&gt;25 €&lt;/div&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>inset: 0;</code> equival a <code>top: 0; right: 0; bottom: 0; left: 0;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Un valor negatiu fa que l'element surti per aquella vora.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    padding: 20px;
+  }
+  .foto {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: linear-gradient(135deg, #22c55e, #0ea5e9);
+    border-radius: 8px;
+  }
+  .capa {
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / 25%);
+    border-radius: 8px;
+  }
+  .titol {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    padding: 8px;
+    background: rgb(0 0 0 / 60%);
+    color: white;
+  }
+  .preu {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #f59e0b;
+    text-align: center;
+    line-height: 56px;
+    font-weight: bold;
+  }
+&lt;/style&gt;
+
+&lt;div class="foto"&gt;
+  &lt;div class="capa"&gt;&lt;/div&gt;
+  &lt;p class="titol"&gt;Sortida de fi de curs: Delta de l'Ebre&lt;/p&gt;
+  &lt;div class="preu"&gt;25 €&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Els tres elements es col·loquen respecte a la <code>.foto</code>, que és el seu pare posicionat. La capa cobreix tota la foto perquè té els quatre desplaçaments a 0; el títol s'estira entre <code>left: 0</code> i <code>right: 0</code>; i el preu surt 12 píxels per dalt i per la dreta gràcies als valors negatius.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què fa <code>top: 20px</code> en un element amb <code>position: relative</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> El puja 20 píxels</label>
+          <label><input type="radio" name="q1" value="b"> El baixa 20 píxels</label>
+          <label><input type="radio" name="q1" value="c"> No fa res</label>
+          <p class="explicacio">L'aparta 20 píxels de dalt respecte al seu lloc normal.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què equival a <code>inset: 0</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>margin: 0</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>top: 0; right: 0; bottom: 0; left: 0</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>position: static</code></label>
+          <p class="explicacio"><code>inset</code> és la drecera dels quatre desplaçaments.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Un element absolut amb <code>left: 0</code> i <code>right: 0</code> i sense <code>width</code>...</legend>
+          <label><input type="radio" name="q3" value="a"> ...s'estira de banda a banda del contenidor</label>
+          <label><input type="radio" name="q3" value="b"> ...fa 0 píxels d'amplada</label>
+          <label><input type="radio" name="q3" value="c"> ...ignora <code>right</code></label>
+          <p class="explicacio">S'estira per complir les dues distàncies.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Sobre què es calcula <code>left: 50%</code> en un element absolut?</legend>
+          <label><input type="radio" name="q4" value="a"> Sobre l'amplada de l'element</label>
+          <label><input type="radio" name="q4" value="b"> Sobre l'amplada del bloc contenidor</label>
+          <label><input type="radio" name="q4" value="c"> Sobre l'alçada de la finestra</label>
+          <p class="explicacio"><code>top</code> i <code>bottom</code> es calculen sobre l'alçada del contenidor.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/top">top</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/inset">inset</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Positioning">Posicionament (MDN Learn)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

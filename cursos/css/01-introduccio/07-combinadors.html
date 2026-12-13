@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Combinadors · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Els combinadors de CSS: descendent (espai), fill directe (&gt;), germà immediatament següent (+) i germans següents (~). Com seleccionar elements segons on són a l&#x27;arbre de l&#x27;HTML, i com no fer selectors massa llargs.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-01-07">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Combinadors</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="30"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què és un combinador i com relaciona dos selectors.</li>
+          <li>La diferència entre descendent (espai) i fill directe (<code>&gt;</code>).</li>
+          <li>Com seleccionar germans amb <code>+</code> i <code>~</code>.</li>
+          <li>Per què convé que els selectors siguin curts.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-son">Què és un combinador</h2>
+      <p>Un <strong>combinador</strong> uneix dos selectors i diu quina <strong>relació</strong> ha d'haver-hi entre els elements dins de l'arbre de l'HTML. Recorda les relacions de família de l'arbre: un element té un <strong>pare</strong>, pot tenir <strong>fills</strong> (i fills dels fills: <strong>descendents</strong>) i <strong>germans</strong> (els que tenen el mateix pare).</p>
+      <pre><code>&lt;article&gt;              &lt;!-- pare de h2, p i ul --&gt;
+  &lt;h2&gt;Títol&lt;/h2&gt;         &lt;!-- germà de p i de ul --&gt;
+  &lt;p&gt;Introducció&lt;/p&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;p&gt;Dins d'un li&lt;/p&gt;&lt;/li&gt;   &lt;!-- descendent d'article, però no fill --&gt;
+  &lt;/ul&gt;
+&lt;/article&gt;</code></pre>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Combinador</th><th scope="col">Exemple</th><th scope="col">Selecciona</th></tr></thead>
+    <tbody>
+      <tr><td>Descendent (espai)</td><td><code>article p</code></td><td>Tots els <code>p</code> que són <strong>en algun lloc dins</strong> d'un <code>article</code>.</td></tr>
+      <tr><td>Fill directe (<code>&gt;</code>)</td><td><code>article &gt; p</code></td><td>Els <code>p</code> que són <strong>fills directes</strong> d'un <code>article</code>.</td></tr>
+      <tr><td>Germà immediatament següent (<code>+</code>)</td><td><code>h2 + p</code></td><td>El <code>p</code> que va <strong>immediatament després</strong> d'un <code>h2</code>, amb el mateix pare.</td></tr>
+      <tr><td>Germans següents (<code>~</code>)</td><td><code>h2 ~ p</code></td><td><strong>Tots</strong> els <code>p</code> que van després d'un <code>h2</code>, amb el mateix pare.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>Sempre s'acaba seleccionant l'element de l'<strong>última</strong> part del selector. A <code>article p</code>, s'estilitzen els <code>p</code>, no l'<code>article</code>.</p>
+      <h2 id="descendent">Descendent (espai)</h2>
+      <p>El més habitual. Serveix per donar estil a elements segons la zona on són:</p>
+      <pre><code>nav a {
+  color: white;           /* només els enllaços del menú */
+  text-decoration: none;
+}
+footer p {
+  font-size: 0.875rem;    /* només els paràgrafs del peu */
+}</code></pre>
+      <h2 id="fill">Fill directe (>)</h2>
+      <p>Només un nivell avall. És útil quan hi ha estructures niades, com un menú amb submenús:</p>
+      <pre><code>.menu &gt; li {
+  display: inline-block;   /* els elements del primer nivell, en línia */
+}
+/* Els li dels submenús no queden afectats */</code></pre>
+      <h2 id="germans">Germans: + i ~</h2>
+      <pre><code>h2 + p {
+  font-size: 1.125rem;     /* el paràgraf just després de cada títol, més gran */
+}
+
+.error ~ .ajuda {
+  display: block;          /* els textos d'ajuda que van després d'un error */
+}</code></pre>
+      <p>Només funcionen <strong>cap endavant</strong>: no hi ha cap combinador per seleccionar el germà anterior. (La pseudoclasse <code>:has()</code>, que veuràs més endavant, permet fer coses així.)</p>
+      <h2 id="combinar">Combinar-ho tot</h2>
+      <p>Es poden encadenar i barrejar amb classes:</p>
+      <pre><code>.targeta &gt; h2 + p { ... }     /* el p just després del h2 fill directe d'una .targeta */
+nav.principal ul li a { ... }</code></pre>
+      <div class="caixa caixa-nota">
+  <p class="caixa-titol">Selectors curts</p>
+  <p>Un selector com <code>body div.contingut section article ul li a</code> funciona, però depèn tant de l'estructura que si canvies l'HTML deixa de funcionar, i és molt específic (costa de sobreescriure). Normalment n'hi ha prou amb una o dues parts: <code>.menu a</code>. Si et cal molt més, potser l'element necessita una classe.</p>
+</div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Cada regla pinta de color diferent. Mira quins paràgrafs agafa cadascuna i prova de canviar <code>&gt;</code> per un espai, o <code>+</code> per <code>~</code>.</p>
+      <div class="editor" data-titol="Prova-ho: els quatre combinadors">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  /* Descendent: tots els p dins de .article (vora esquerra blava) */
+  .article p {
+    border-left: 4px solid #1d4ed8;
+    padding-left: 8px;
+  }
+  /* Fill directe: només els p fills de .article (fons gris) */
+  .article &gt; p {
+    background-color: #f3f4f6;
+  }
+  /* Germà immediatament següent: el p just després del h2 (negreta) */
+  h2 + p {
+    font-weight: bold;
+  }
+  /* Germans següents: tots els p després del h2 (text verd) */
+  h2 ~ p {
+    color: darkgreen;
+  }
+&lt;/style&gt;
+
+&lt;div class="article"&gt;
+  &lt;p&gt;Paràgraf abans del títol.&lt;/p&gt;
+  &lt;h2&gt;Títol&lt;/h2&gt;
+  &lt;p&gt;Primer paràgraf després del títol.&lt;/p&gt;
+  &lt;p&gt;Segon paràgraf després del títol.&lt;/p&gt;
+  &lt;blockquote&gt;
+    &lt;p&gt;Paràgraf dins d'una cita (descendent, però no fill).&lt;/p&gt;
+  &lt;/blockquote&gt;
+&lt;/div&gt;
+&lt;p&gt;Paràgraf fora de .article.&lt;/p&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Confondre descendent i fill directe</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.menu li { display: inline-block; } /* també els li dels submenús */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.menu &gt; li { display: inline-block; } /* només el primer nivell */</code></pre>
+          <p>L'espai arriba a qualsevol profunditat; <code>&gt;</code> només un nivell.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Pensar que + selecciona tots els germans</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>h2 + p { color: gray; } /* només el primer p després del h2 */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>h2 ~ p { color: gray; } /* tots els p després del h2 */</code></pre>
+          <p><code>+</code> és només el germà immediatament següent.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar seleccionar el pare</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>article p { border: 1px solid; } /* «vull vorejar l'article» */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>article { border: 1px solid; }</code></pre>
+          <p>El selector sempre apunta a l'últim element: aquí, els <code>p</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Selectors massa llargs</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>body main div.contingut section article ul li a { color: navy; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.contingut a { color: navy; }</code></pre>
+          <p>Com més llarg, més fràgil i més difícil de sobreescriure.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Espai = descendent (a qualsevol profunditat); <code>&gt;</code> = fill directe.</li>
+          <li><code>+</code> = germà immediatament següent; <code>~</code> = tots els germans següents (amb el mateix pare).</li>
+          <li>S'estilitza l'element de l'última part del selector. No hi ha combinador per al pare ni per al germà anterior.</li>
+          <li>Fes selectors curts; si cal un selector molt llarg, posa una classe a l'element.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".menu > li", "propietat": "display", "valor": "inline-block", "missatge": ".menu > li amb display: inline-block"},
+          {"css": ".menu a", "propietat": "color", "valor": "#1d4ed8", "missatge": ".menu a amb color: #1d4ed8"},
+          {"css": ["h2 + p", "article > h2 + p"], "propietat": "font-size", "valor": "1.25rem", "missatge": "h2 + p amb font-size: 1.25rem"},
+          {"css": ["h2 ~ p", "article > h2 ~ p"], "propietat": "line-height", "valor": "1.6", "missatge": "h2 ~ p amb line-height: 1.6"},
+          {"css": ".menu li", "propietat": "display", "cap": true, "missatge": "Que el display no sigui per a tots els li del menú (.menu li), sinó per al primer nivell"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">El menú i la notícia</h3>
+        <p><strong>Enunciat:</strong> al codi inicial tens un menú amb un submenú i una notícia. Escriu un <code>&lt;style&gt;</code> amb aquestes regles, fent servir el combinador que toca:
+<ol>
+  <li>Els <code>li</code> <strong>fills directes</strong> de <code>.menu</code> (només el primer nivell): <code>display: inline-block</code>.</li>
+  <li>Tots els enllaços (<code>a</code>) <strong>de dins</strong> de <code>.menu</code>, de qualsevol nivell: <code>color: #1d4ed8</code>.</li>
+  <li>El paràgraf que va <strong>just després</strong> del <code>h2</code>: <code>font-size: 1.25rem</code>.</li>
+  <li><strong>Tots</strong> els paràgrafs que van després del <code>h2</code> (germans): <code>line-height: 1.6</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;ul class="menu"&gt;
+  &lt;li&gt;&lt;a href="#"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="#"&gt;Cicles&lt;/a&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#"&gt;DAW&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;ASIX&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;&lt;a href="#"&gt;Contacte&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;article&gt;
+  &lt;h2&gt;Nou laboratori d'informàtica&lt;/h2&gt;
+  &lt;p&gt;Aquest curs estrenem un laboratori amb 30 ordinadors.&lt;/p&gt;
+  &lt;p&gt;Hi farem les pràctiques de xarxes i de programació.&lt;/p&gt;
+&lt;/article&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Fill directe: <code>.menu &gt; li</code>. Descendent: <code>.menu a</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>El paràgraf just després: <code>h2 + p</code>. Tots els de després: <code>h2 ~ p</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Fixa't que el primer paràgraf rep les dues regles de germans.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  .menu &gt; li {
+    display: inline-block;
+  }
+  .menu a {
+    color: #1d4ed8;
+  }
+  h2 + p {
+    font-size: 1.25rem;
+  }
+  h2 ~ p {
+    line-height: 1.6;
+  }
+&lt;/style&gt;
+
+&lt;ul class="menu"&gt;
+  &lt;li&gt;&lt;a href="#"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="#"&gt;Cicles&lt;/a&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#"&gt;DAW&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;ASIX&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;&lt;a href="#"&gt;Contacte&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;article&gt;
+  &lt;h2&gt;Nou laboratori d'informàtica&lt;/h2&gt;
+  &lt;p&gt;Aquest curs estrenem un laboratori amb 30 ordinadors.&lt;/p&gt;
+  &lt;p&gt;Hi farem les pràctiques de xarxes i de programació.&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>.menu &gt; li</code> només posa en línia el primer nivell: el submenú no queda afectat. En canvi, <code>.menu a</code> arriba a tots els enllaços, també els del submenú. <code>h2 + p</code> només agafa el primer paràgraf, i <code>h2 ~ p</code>, tots dos.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què selecciona <code>nav a</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Els enllaços que són fills directes d'un <code>nav</code></label>
+          <label><input type="radio" name="q1" value="b"> Tots els enllaços que són en algun lloc dins d'un <code>nav</code></label>
+          <label><input type="radio" name="q1" value="c"> Els <code>nav</code> que contenen enllaços</label>
+          <p class="explicacio">L'espai és el combinador descendent.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Què selecciona <code>ul &gt; li</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Els <code>li</code> fills directes d'un <code>ul</code></label>
+          <label><input type="radio" name="q2" value="b"> Tots els <code>li</code> de dins d'un <code>ul</code>, a qualsevol nivell</label>
+          <label><input type="radio" name="q2" value="c"> El <code>li</code> que va després d'un <code>ul</code></label>
+          <p class="explicacio"><code>&gt;</code> només baixa un nivell.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Tens un <code>h2</code> seguit de tres <code>p</code>. Quants en selecciona <code>h2 + p</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> 1</label>
+          <label><input type="radio" name="q3" value="b"> 3</label>
+          <label><input type="radio" name="q3" value="c"> Cap</label>
+          <p class="explicacio">Només el germà immediatament següent. Per a tots, <code>h2 ~ p</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>4. Amb quin combinador pots seleccionar el germà anterior d'un element?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>-</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>&lt;</code></label>
+          <label><input type="radio" name="q4" value="c"> Amb cap: els combinadors només van cap endavant</label>
+          <p class="explicacio">Per a casos així hi ha la pseudoclasse <code>:has()</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Combinators">Combinadors (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Child_combinator">Combinador de fill directe</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Next-sibling_combinator">Combinador de germà següent</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

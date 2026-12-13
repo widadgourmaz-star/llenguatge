@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El títol de la pàgina · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="L'element title: on es mostra, per què és important per a l'accessibilitat i els cercadors, i com escriure un bon títol per a cada pàgina.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-04-08">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>El títol de la pàgina</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="15"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>On es fa servir el contingut de l'element <code>&lt;title&gt;</code>.</li>
+          <li>Per què és important per a l'accessibilitat i per als cercadors.</li>
+          <li>Com escriure un bon títol per a cada pàgina d'una web.</li>
+          <li>La diferència entre <code>&lt;title&gt;</code> i <code>&lt;h1&gt;</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="title">L'element title</h2>
+      <p>Ja el vas escriure al teu primer document: <code>&lt;title&gt;</code> va dins del <code>&lt;head&gt;</code> i conté el títol de la pàgina. Cada document n'ha de tenir <strong>exactament un</strong>, i només pot contenir text (si hi poses etiquetes, es mostren com a text).</p>
+<pre><code>&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Horaris de DAW · Institut Exemple&lt;/title&gt;
+&lt;/head&gt;</code></pre>
+
+      <h2 id="on">On es veu</h2>
+      <p>El títol no apareix dins de la pàgina, però és molt més visible del que sembla:</p>
+      <ul>
+        <li>A la <strong>pestanya</strong> del navegador (i a la barra de títol de la finestra).</li>
+        <li>Com a nom per defecte quan algú desa la pàgina als <strong>marcadors</strong>, i a l'<strong>historial</strong>.</li>
+        <li>Als <strong>resultats dels cercadors</strong>, normalment com a text de l'enllaç.</li>
+        <li>Quan algú comparteix l'enllaç en algunes xarxes o aplicacions de missatgeria.</li>
+        <li>És el primer que anuncia un <strong>lector de pantalla</strong> en obrir la pàgina: és com la persona sap on és.</li>
+      </ul>
+      <p>Mira la pestanya d'aquesta lliçó: diu «El títol de la pàgina · Curs d'HTML · CodiClar».</p>
+
+      <h2 id="bo">Com escriure un bon títol</h2>
+      <ol>
+        <li><strong>Únic per a cada pàgina.</strong> Si totes es diuen «Institut Exemple», amb deu pestanyes obertes no se'n distingeix cap, i l'historial és inútil.</li>
+        <li><strong>El més concret primer.</strong> Comença pel contingut de la pàgina i acaba amb el nom de la web. A la pestanya, que és estreta, es veurà la part important.</li>
+        <li><strong>Descriptiu i breu.</strong> Que digui de què va la pàgina en poques paraules. Els cercadors acostumen a retallar els títols llargs als resultats.</li>
+        <li><strong>Sense farciment.</strong> No repeteixis paraules clau per «enganyar» els cercadors: «Cursos, cursos online, millors cursos» és pitjor que «Cursos d'informàtica a distància».</li>
+      </ol>
+<pre><code>&lt;!-- Massa genèric --&gt;
+&lt;title&gt;Pàgina 2&lt;/title&gt;
+
+&lt;!-- Bé: concret primer, separador, nom de la web --&gt;
+&lt;title&gt;Preinscripció 2026-2027 · Institut Exemple&lt;/title&gt;</code></pre>
+      <p>El separador (<code>·</code>, <code>|</code>, <code>-</code>...) és qüestió d'estil; el que importa és fer servir el mateix a tota la web.</p>
+
+      <h2 id="h1">title i h1 no són el mateix</h2>
+      <p>Sovint diuen coses semblants, però tenen funcions diferents:</p>
+      <div class="taula-contenidor">
+        <table class="taula">
+          <thead><tr><th scope="col"></th><th scope="col"><code>&lt;title&gt;</code></th><th scope="col"><code>&lt;h1&gt;</code></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">On és</th><td>Al <code>&lt;head&gt;</code></td><td>Al <code>&lt;body&gt;</code></td></tr>
+            <tr><th scope="row">On es veu</th><td>Pestanya, marcadors, cercadors</td><td>Dins de la pàgina</td></tr>
+            <tr><th scope="row">Inclou el nom de la web?</th><td>Normalment, sí, al final</td><td>Normalment, no</td></tr>
+            <tr><th scope="row">Pot tenir etiquetes?</th><td>No, només text</td><td>Sí (per exemple <code>&lt;em&gt;</code>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Per exemple, aquesta pàgina té el <code>&lt;h1&gt;</code> «El títol de la pàgina», i el <code>&lt;title&gt;</code> hi afegeix el curs i el nom de la web.</p>
+
+      <h2 id="js">Canviar el títol amb JavaScript</h2>
+      <p>El títol també es pot llegir i canviar amb JavaScript, a través de <code>document.title</code>. Ho fan, per exemple, les aplicacions que mostren a la pestanya els missatges sense llegir: «(3) Correu». Ho veuràs al curs de JavaScript.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>El requadre del resultat no té pestanya, així que aquest exemple mostra el títol del document amb un petit script. Canvia el text del <code>&lt;title&gt;</code> i mira com canvia.</p>
+      <div class="editor" data-titol="Prova-ho: el títol">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false"><!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <title>Preinscripció 2026-2027 · Institut Exemple</title>
+</head>
+<body>
+  <h1>Preinscripció</h1>
+  <p>Aquest document es diu: <strong id="titol"></strong></p>
+  <script>
+    document.getElementById("titol").textContent = document.title;
+  </script>
+</body>
+</html></textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>El mateix títol a totes les pàgines</h3>
+          <p>Passa molt quan copies una pàgina per fer-ne una altra i oblides canviar el <code>&lt;title&gt;</code>. Revisa'l sempre.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Posar etiquetes dins del title</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;title&gt;&lt;strong&gt;Contacte&lt;/strong&gt; · Institut Exemple&lt;/title&gt;</code></pre>
+          <p>A la pestanya es veurà literalment «&lt;strong&gt;Contacte&lt;/strong&gt; · Institut Exemple».</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Posar el title al body</h3>
+          <p>El <code>&lt;title&gt;</code> va al <code>&lt;head&gt;</code>. Un <code>&lt;title&gt;</code> al <code>&lt;body&gt;</code> no és vàlid, i el validador t'ho marcarà.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Un sol <code>&lt;title&gt;</code> per document, al <code>&lt;head&gt;</code>, només amb text.</li>
+          <li>Es veu a la pestanya, els marcadors, l'historial i els cercadors, i és el primer que anuncia un lector de pantalla.</li>
+          <li>Únic per pàgina, el més concret primer, breu i sense farciment: «Contingut · Nom de la web».</li>
+          <li><code>&lt;title&gt;</code> identifica el document; <code>&lt;h1&gt;</code> és el títol visible del contingut.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"patro": "<!doctype html>", "missatge": "La declaració <!DOCTYPE html>"},
+          {"selector": "html[lang]", "missatge": "L’element html amb lang"},
+          {"selector": "head meta[charset]", "missatge": "El meta charset al head"},
+          {"selector": "head title", "minim": 1, "maxim": 1, "noBuit": true, "missatge": "Un sol title, al head"},
+          {"patro": "Horaris de DAW · Institut Exemple</title>", "missatge": "El títol en el format «Horaris de DAW · Institut Exemple»"},
+          {"selector": "head link[rel=\"icon\"]", "missatge": "El favicon (img/favicon.svg)"},
+          {"selector": "body h1", "noBuit": true, "missatge": "Un h1 visible al body"},
+          {"noConte": "<title><", "missatge": "Sense etiquetes dins del title"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">La capçalera de la pàgina d'horaris</h3>
+        <p><strong>Enunciat:</strong> la web «Institut Exemple» fa servir el format <code>Contingut · Institut Exemple</code> als títols. Escriu el document complet de la pàgina d'horaris de DAW:</p>
+        <ol>
+          <li>La declaració de tipus de document, l'element <code>&lt;html&gt;</code> amb l'idioma i el <code>&lt;meta charset&gt;</code>.</li>
+          <li>El títol <strong>exactament</strong>: <code>Horaris de DAW · Institut Exemple</code>, amb el punt volat (·) escrit directament, no com a entitat.</li>
+          <li>El favicon <code>img/favicon.svg</code>, que ja coneixes de la lliçó anterior.</li>
+          <li>Al cos, un <code>&lt;h1&gt;</code> «Horaris de DAW» i un paràgraf.</li>
+        </ol>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Si no tens el punt volat al teclat, copia'l d'aquí: <strong>·</strong> (amb el teclat espanyol o català és <kbd><kbd>Maj</kbd>+<kbd>3</kbd></kbd>).</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Recorda l'ordre del <code>&lt;head&gt;</code>: primer el <code>&lt;meta charset&gt;</code>, després el <code>&lt;title&gt;</code> i els <code>&lt;link&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Horaris de DAW · Institut Exemple&lt;/title&gt;
+  &lt;link rel="icon" href="img/favicon.svg" type="image/svg+xml"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Horaris de DAW&lt;/h1&gt;
+  &lt;p&gt;Consulta l'horari de primer i de segon curs.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> el títol és únic, comença pel contingut concret («Horaris de DAW») i acaba amb el nom de la web, amb el mateix separador que la resta de pàgines. El <code>&lt;h1&gt;</code> diu el mateix però sense el nom de la web, perquè l'usuari ja és dins.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>1. Quin és el millor títol per a la pàgina de contacte d'una botiga anomenada «InfoTech»?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>InfoTech</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>InfoTech · Botiga · Informàtica · Ordinadors · Contacte</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>Contacte · InfoTech</code></label>
+          <p class="explicacio">El més concret primer i el nom de la web al final, sense farciment.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Quina d'aquestes coses <strong>no</strong> fa el <code>&lt;title&gt;</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Mostrar-se com a títol gran dins de la pàgina</label>
+          <label><input type="radio" name="q2" value="b"> Aparèixer a la pestanya del navegador</label>
+          <label><input type="radio" name="q2" value="c"> Ser anunciat per un lector de pantalla en obrir la pàgina</label>
+          <p class="explicacio">El títol visible dins de la pàgina és l'<code>&lt;h1&gt;</code>.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quants elements <code>&lt;title&gt;</code> ha de tenir un document?</legend>
+          <label><input type="radio" name="q3" value="a"> Un per secció</label>
+          <label><input type="radio" name="q3" value="b"> Exactament un</label>
+          <label><input type="radio" name="q3" value="c"> Cap: és opcional</label>
+          <p class="explicacio">Un, dins del <code>&lt;head&gt;</code>.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>4. Per què és útil començar el títol pel contingut i no pel nom de la web?</legend>
+          <label><input type="radio" name="q4" value="a"> Perquè és obligatori a HTML5</label>
+          <label><input type="radio" name="q4" value="b"> Perquè els cercadors ignoren el final</label>
+          <label><input type="radio" name="q4" value="c"> Perquè amb moltes pestanyes obertes només es veu el principi</label>
+          <p class="explicacio">Les pestanyes estretes només mostren les primeres paraules.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/title">L'element title (MDN)</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html">Criteri 2.4.2, pàgines amb títol (W3C)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

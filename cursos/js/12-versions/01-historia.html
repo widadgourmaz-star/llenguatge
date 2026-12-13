@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Història de JavaScript · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="D&#x27;on surt JavaScript i com ha arribat a ser el llenguatge de la web: Netscape i Brendan Eich, l&#x27;estàndard ECMAScript, el comitè TC39 i com s&#x27;aproven les novetats, els motors de JavaScript i on es fa servir avui.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-12-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Història de JavaScript</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="45"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Conèixer l'origen de JavaScript i la diferència entre JavaScript i ECMAScript.</li>
+          <li>Entendre com es numeren les versions (ES5, ES6, ES2015...).</li>
+          <li>Saber com s'aproven les novetats del llenguatge (TC39 i les fases).</li>
+          <li>Conèixer els motors de JavaScript i on s'executa avui.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="origen">L'origen: Netscape, 1995</h2>
+      <p>El <strong>1995</strong>, l'empresa <strong>Netscape</strong> feia el navegador més fet servir del moment, <strong>Netscape Navigator</strong>, i volia un llenguatge senzill per donar vida a les pàgines web. L'encàrrec el va rebre <strong>Brendan Eich</strong>, que en va fer el primer prototip en uns <strong>deu dies</strong>, al maig.</p>
+      <p>El llenguatge es va dir primer <strong>Mocha</strong>, després <strong>LiveScript</strong> i, al desembre de 1995, <strong>JavaScript</strong>. El nom va ser sobretot una decisió de màrqueting: <strong>Java</strong> (de Sun Microsystems) estava molt de moda, i Netscape i Sun tenien un acord. Però <strong>JavaScript i Java són llenguatges diferents</strong>, amb una sintaxi que s'assembla perquè totes dues s'inspiren en C.</p>
+      <p>El 1996, JavaScript va arribar amb <strong>Netscape Navigator 2.0</strong>. Aquell mateix any, Microsoft va incloure al seu navegador, Internet Explorer 3, una versió pròpia anomenada <strong>JScript</strong>. Cada navegador feia les coses a la seva manera, i calia un estàndard.</p>
+      <h2 id="ecmascript">L'estàndard: ECMAScript</h2>
+      <p>A finals de 1996, Netscape va portar el llenguatge a <strong>Ecma International</strong>, una organització d'estàndards. El <strong>1997</strong> es va publicar la primera edició de l'estàndard <strong>ECMA-262</strong>, i el llenguatge que defineix es diu <strong>ECMAScript</strong> (perquè el nom <em>JavaScript</em> era una marca registrada).</p>
+      <p>Per tant:</p>
+      <ul>
+        <li><strong>ECMAScript</strong> és l'<strong>especificació</strong>: el document que diu com ha de funcionar el llenguatge.</li>
+        <li><strong>JavaScript</strong> és el nom amb què tothom coneix el llenguatge que implementa aquesta especificació.</li>
+      </ul>
+      <p>L'estàndard ECMAScript defineix el <strong>llenguatge</strong> (variables, funcions, objectes, <code>Array</code>, <code>Promise</code>...). Les coses del navegador, com el DOM, <code>fetch</code> o <code>localStorage</code>, <strong>no</strong> hi són: les defineixen altres estàndards (com l'estàndard HTML de WHATWG).</p>
+      <h2 id="versions">Les versions</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Edició</th><th>Any</th><th>Què va suposar</th></tr></thead>
+  <tbody>
+    <tr><td>ES1</td><td>1997</td><td>la primera versió estàndard</td></tr>
+    <tr><td>ES2</td><td>1998</td><td>canvis menors per adaptar-la a la norma ISO</td></tr>
+    <tr><td>ES3</td><td>1999</td><td>expressions regulars, <code>try...catch</code>, <code>switch</code>... La base durant deu anys</td></tr>
+    <tr><td>ES4</td><td>—</td><td><strong>abandonada</strong> el 2008: els canvis eren massa grans i no hi va haver acord</td></tr>
+    <tr><td>ES5</td><td>2009</td><td>mode estricte, <code>JSON</code>, mètodes d'array com <code>forEach</code>, <code>map</code> i <code>filter</code></td></tr>
+    <tr><td>ES6 / ES2015</td><td>2015</td><td>el canvi més gran: <code>let</code>, <code>const</code>, fletxes, classes, mòduls, promeses...</td></tr>
+    <tr><td>ES2016 en endavant</td><td>cada any</td><td>una versió nova cada juny, amb menys novetats cada vegada</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Des del 2015, les versions es diuen per l'<strong>any</strong>: ES2015, ES2016... ES2026. Però a ES2015 encara se l'anomena sovint <strong>ES6</strong>, i hi ha qui diu ES7 a ES2016, ES8 a ES2017, etc.</p>
+      <p>A les lliçons següents veuràs què va portar <a href="02-es5.html">ES5</a>, <a href="03-es6.html">ES6</a> i les <a href="04-versions-posteriors.html">versions posteriors</a>.</p>
+      <h2 id="tc39">Com s'aproven les novetats: TC39</h2>
+      <p>L'estàndard el manté el comitè <strong>TC39</strong> d'Ecma, on hi ha representants dels navegadors (Google, Mozilla, Apple, Microsoft...), d'altres empreses i experts. Qualsevol novetat és una <strong>proposta</strong> que passa per unes <strong>fases</strong> (<em>stages</em>):</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Fase</th><th>Significat</th></tr></thead>
+  <tbody>
+    <tr><td>0</td><td>una idea</td></tr>
+    <tr><td>1</td><td>el comitè creu que val la pena estudiar-la</td></tr>
+    <tr><td>2</td><td>hi ha un primer esborrany de l'especificació</td></tr>
+    <tr><td>2.7</td><td>l'especificació està gairebé acabada; falten proves</td></tr>
+    <tr><td>3</td><td>es recomana que els navegadors la implementin</td></tr>
+    <tr><td>4</td><td>acabada: entra a la propera edició de l'estàndard</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Cada any, al juny, Ecma aprova una edició nova amb totes les propostes que han arribat a la fase 4. Moltes vegades, els navegadors ja les tenien implementades abans.</p>
+      <p>Pots veure totes les propostes, i en quina fase són, al repositori del TC39 a GitHub.</p>
+      <h2 id="motors">Els motors de JavaScript</h2>
+      <p>El programa que llegeix i executa el codi JavaScript és el <strong>motor</strong>. Els principals són:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Motor</th><th>On es fa servir</th></tr></thead>
+  <tbody>
+    <tr><td><strong>V8</strong> (Google)</td><td>Chrome, Edge, Opera, Node.js, Deno</td></tr>
+    <tr><td><strong>SpiderMonkey</strong> (Mozilla)</td><td>Firefox. És el descendent del primer motor, el de Netscape</td></tr>
+    <tr><td><strong>JavaScriptCore</strong> (Apple)</td><td>Safari (i, en general, els navegadors d'iPhone i iPad), Bun</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Fins al 2008, JavaScript era lent. Aquell any, Google va presentar <strong>Chrome</strong> amb el motor <strong>V8</strong>, que compilava el codi a codi màquina mentre s'executava (compilació JIT). Els altres motors el van seguir, i JavaScript es va fer prou ràpid per a aplicacions grans.</p>
+      <h2 id="avui">JavaScript avui</h2>
+      <p>Algunes fites que expliquen per què avui JavaScript és a tot arreu:</p>
+      <ul>
+        <li><strong>2005</strong>: es popularitza el terme <strong>AJAX</strong> (pàgines que demanen dades sense recarregar-se). El veuràs al mòdul de tecnologies antigues.</li>
+        <li><strong>2006</strong>: surt <strong>jQuery</strong>, la biblioteca que va fer fàcil treballar amb el DOM a tots els navegadors.</li>
+        <li><strong>2009</strong>: <strong>Node.js</strong> permet executar JavaScript <strong>fora del navegador</strong>, als servidors.</li>
+        <li><strong>2012</strong>: Microsoft presenta <strong>TypeScript</strong>, JavaScript amb tipus, molt fet servir en projectes grans.</li>
+      </ul>
+      <p>Avui JavaScript es fa servir:</p>
+      <ul>
+        <li>Al <strong>navegador</strong>: és l'únic llenguatge de programació que tots els navegadors executen directament (a més de WebAssembly, que és un format binari).</li>
+        <li>Al <strong>servidor</strong>: Node.js, Deno, Bun.</li>
+        <li>En aplicacions <strong>mòbils</strong> (React Native) i d'<strong>escriptori</strong> (Electron, que fan servir aplicacions com Visual Studio Code).</li>
+      </ul>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Aquest codi no diu el motor directament, però comprova algunes funcionalitats de versions diferents.</p>
+      <div class="editor" data-titol="Prova-ho: quin motor tens?" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  console.log("Navegador:", navigator.userAgent);
+
+  const proves = {
+    "ES5: JSON": typeof JSON === "object",
+    "ES2015: Promise": typeof Promise === "function",
+    "ES2017: Object.entries": typeof Object.entries === "function",
+    "ES2019: Array.prototype.flat": typeof [].flat === "function",
+    "ES2022: Array.prototype.at": typeof [].at === "function",
+    "ES2024: Object.groupBy": typeof Object.groupBy === "function",
+    "ES2025: Promise.try": typeof Promise.try === "function",
+    "ES2026: Error.isError": typeof Error.isError === "function"
+  };
+
+  for (const [nom, hiEs] of Object.entries(proves)) {
+    console.log((hiEs ? "Sí " : "No ") + "→ " + nom);
+  }
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Pensar que JavaScript és una versió de Java</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>// "JavaScript és Java per a la web"</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>// Són llenguatges diferents.
+// El nom va ser una decisió de màrqueting.</code></pre>
+          <p>Només s'assemblen en la sintaxi, perquè totes dues s'inspiren en C.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Confondre ES6 amb ES2016</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>// ES6 = ES2016</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>// ES6 = ES2015
+// ES2016 seria "ES7"</code></pre>
+          <p>La sisena edició és la del 2015.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Pensar que el DOM forma part de JavaScript</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>// "document.querySelector és ECMAScript"</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>// El DOM és una Web API del navegador.
+// A Node.js no hi ha document.</code></pre>
+          <p>ECMAScript defineix el llenguatge; el navegador hi afegeix les Web APIs.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>JavaScript el va crear Brendan Eich a Netscape el 1995; no té res a veure amb Java.</li>
+          <li>ECMAScript (ECMA-262, des del 1997) és l'estàndard; JavaScript és el llenguatge que l'implementa.</li>
+          <li>Versions clau: ES3 (1999), ES5 (2009), ES6/ES2015 (el gran canvi) i, des de llavors, una per any.</li>
+          <li>El comitè TC39 aprova les novetats en fases (0, 1, 2, 2.7, 3, 4); a la fase 4 entren a l'estàndard.</li>
+          <li>Els motors principals són V8, SpiderMonkey i JavaScriptCore.</li>
+          <li>Avui JavaScript s'executa als navegadors, als servidors (Node.js), al mòbil i a l'escriptori.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "(function(){ const o = ordena(FETS); return Array.isArray(o) &amp;&amp; o.length === 6 &amp;&amp; o.map((f) => f.any).join() === &#39;1995,1997,1999,2008,2009,2015&#39;; })()", "missatge": "ordena torna els fets ordenats per any"},
+          {"js": "(function(){ const copia = FETS.map((f) => f.any).join(); const o = ordena(FETS); return o !== FETS &amp;&amp; FETS.map((f) => f.any).join() === copia &amp;&amp; copia.startsWith(&#39;2015&#39;); })()", "missatge": "ordena torna un array nou i no modifica FETS"},
+          {"js": "(function(){ const e = fetsEntre(FETS, 1997, 2008); return Array.isArray(e) &amp;&amp; e.length === 3 &amp;&amp; e.every((f) => f.any >= 1997 &amp;&amp; f.any <= 2008); })()", "missatge": "fetsEntre(FETS, 1997, 2008) torna els tres fets d&#39;aquests anys (inclosos)"},
+          {"js": "(function(){ const e = fetsEntre(FETS, 2010, 2014); return Array.isArray(e) &amp;&amp; e.length === 0; })()", "missatge": "fetsEntre torna un array buit si no hi ha cap fet"},
+          {"consola": ["1995: Brendan Eich crea JavaScript a Netscape", "1997: Primera edició de l&#39;estàndard ECMAScript", "1999: Surt ES3", "2008: Google presenta Chrome i el motor V8", "2009: Surten ES5 i Node.js", "2015: Surt ES6 (ES2015)"], "exacte": true, "missatge": "La consola mostra els sis fets en ordre"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">La cronologia de JavaScript</h3>
+        <p>L'array <code>FETS</code> té alguns fets de la història de JavaScript, desordenats. Escriu dues funcions:</p>
+      <ol>
+        <li><code>ordena(fets)</code>: torna un <strong>array nou</strong> amb els fets ordenats per any, del més antic al més nou, <strong>sense modificar</strong> l'array original.</li>
+        <li><code>fetsEntre(fets, des, fins)</code>: torna només els fets amb un any entre <code>des</code> i <code>fins</code> (tots dos inclosos).</li>
+      </ol>
+      <p>Al final, mostra a la consola tots els fets en ordre, un per línia, amb el format <strong>1995: Brendan Eich crea JavaScript a Netscape</strong>.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  const FETS = [
+    { any: 2015, fet: "Surt ES6 (ES2015)" },
+    { any: 1995, fet: "Brendan Eich crea JavaScript a Netscape" },
+    { any: 2009, fet: "Surten ES5 i Node.js" },
+    { any: 1997, fet: "Primera edició de l'estàndard ECMAScript" },
+    { any: 2008, fet: "Google presenta Chrome i el motor V8" },
+    { any: 1999, fet: "Surt ES3" }
+  ];
+
+  function ordena(fets) {
+
+  }
+
+  function fetsEntre(fets, des, fins) {
+
+  }
+
+  // Mostra els fets en ordre
+
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>ordena</code>: <code>return fets.toSorted((a, b) =&gt; a.any - b.any);</code>. <code>toSorted</code> (ES2023) no modifica l'original. També pots fer <code>[...fets].sort(...)</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>fetsEntre</code>: <code>return fets.filter((f) =&gt; f.any &gt;= des &amp;&amp; f.any &lt;= fins);</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Per mostrar-los: <code>for (const f of ordena(FETS)) { console.log(f.any + ": " + f.fet); }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  const FETS = [
+    { any: 2015, fet: "Surt ES6 (ES2015)" },
+    { any: 1995, fet: "Brendan Eich crea JavaScript a Netscape" },
+    { any: 2009, fet: "Surten ES5 i Node.js" },
+    { any: 1997, fet: "Primera edició de l'estàndard ECMAScript" },
+    { any: 2008, fet: "Google presenta Chrome i el motor V8" },
+    { any: 1999, fet: "Surt ES3" }
+  ];
+
+  function ordena(fets) {
+    return fets.toSorted((a, b) =&gt; a.any - b.any);
+  }
+
+  function fetsEntre(fets, des, fins) {
+    return fets.filter((f) =&gt; f.any &gt;= des &amp;&amp; f.any &lt;= fins);
+  }
+
+  for (const f of ordena(FETS)) {
+    console.log(f.any + ": " + f.fet);
+  }
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>toSorted</code> torna una còpia ordenada (amb <code>sort</code>, en canvi, es modificaria <code>FETS</code>). La funció de comparació <code>a.any - b.any</code> dona un número negatiu quan <code>a</code> va abans. <code>filter</code> es queda amb els fets que compleixen les dues condicions, i si no n'hi ha cap torna un array buit.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Qui va crear JavaScript, i on?</legend>
+          <label><input type="radio" name="q1" value="a"> James Gosling, a Sun</label>
+          <label><input type="radio" name="q1" value="b"> Brendan Eich, a Netscape</label>
+          <label><input type="radio" name="q1" value="c"> Tim Berners-Lee, al CERN</label>
+          <label><input type="radio" name="q1" value="d"> Microsoft, per a Internet Explorer</label>
+          <p class="explicacio">El 1995, en uns deu dies.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què és ECMAScript?</legend>
+          <label><input type="radio" name="q2" value="a"> Un altre llenguatge</label>
+          <label><input type="radio" name="q2" value="b"> L'estàndard que defineix el llenguatge JavaScript</label>
+          <label><input type="radio" name="q2" value="c"> Un motor de JavaScript</label>
+          <label><input type="radio" name="q2" value="d"> Una biblioteca</label>
+          <p class="explicacio">El document és l'ECMA-262.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quina versió és ES6?</legend>
+          <label><input type="radio" name="q3" value="a"> ES2016</label>
+          <label><input type="radio" name="q3" value="b"> ES2015</label>
+          <label><input type="radio" name="q3" value="c"> ES2009</label>
+          <label><input type="radio" name="q3" value="d"> ES2020</label>
+          <p class="explicacio">Des de llavors, les versions es diuen per l'any.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="d">
+          <legend>4. En quina fase entra una proposta a l'estàndard?</legend>
+          <label><input type="radio" name="q4" value="a"> Fase 1</label>
+          <label><input type="radio" name="q4" value="b"> Fase 2</label>
+          <label><input type="radio" name="q4" value="c"> Fase 3</label>
+          <label><input type="radio" name="q4" value="d"> Fase 4</label>
+          <p class="explicacio">A la fase 3 ja es recomana implementar-la.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Quin motor fa servir Firefox?</legend>
+          <label><input type="radio" name="q5" value="a"> V8</label>
+          <label><input type="radio" name="q5" value="b"> SpiderMonkey</label>
+          <label><input type="radio" name="q5" value="c"> JavaScriptCore</label>
+          <label><input type="radio" name="q5" value="d"> Node.js</label>
+          <p class="explicacio">V8 és el de Chrome i Node.js.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_is_JavaScript">MDN: Què és JavaScript</a></li>
+        <li><a href="https://ecma-international.org/publications-and-standards/standards/ecma-262/">Ecma: ECMA-262</a></li>
+        <li><a href="https://tc39.es/process-document/">TC39: el procés de propostes</a></li>
+        <li><a href="https://github.com/tc39/proposals">Propostes del TC39 (GitHub)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

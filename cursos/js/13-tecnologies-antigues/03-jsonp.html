@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSONP · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="JSONP era el truc que es feia servir per demanar dades a un altre domini abans que existís CORS: carregar-les com un script. Com funciona, per què és insegur i per què avui s&#x27;ha substituït per fetch amb CORS.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-13-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>JSONP</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="45"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Entendre el problema que resolia JSONP: la política del mateix origen.</li>
+          <li>Saber com funciona JSONP: un <code>&lt;script&gt;</code> i una funció de callback.</li>
+          <li>Conèixer-ne les limitacions i els riscos de seguretat.</li>
+          <li>Saber que avui es fa amb CORS i <code>fetch</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="problema">El problema: la política del mateix origen</h2>
+      <p>Per seguretat, els navegadors apliquen la <strong>política del mateix origen</strong> (<em>same-origin policy</em>): el JavaScript d'una pàgina <strong>no pot llegir</strong> les respostes d'un altre origen (un altre domini, protocol o port). Si no fos així, qualsevol web que visitessis podria llegir el teu correu o el teu banc fent peticions amb la teva sessió.</p>
+      <p>Abans del 2010, aproximadament, no hi havia cap manera estàndard de saltar aquesta limitació quan <strong>sí</strong> que volies compartir dades entre dominis, per exemple una API pública. <strong>CORS</strong>, el mecanisme estàndard per fer-ho, va trigar anys a funcionar a tots els navegadors.</p>
+      <p>Però hi havia una excepció: l'element <strong><code>&lt;script&gt;</code></strong> pot carregar codi de <strong>qualsevol domini</strong> (és com es carreguen les biblioteques des d'un CDN). D'aquí va sortir el truc.</p>
+      <h2 id="com">Com funciona JSONP</h2>
+      <p><strong>JSONP</strong> (<em>JSON with Padding</em>, JSON amb farciment) es va proposar el 2005. La idea és:</p>
+      <ol>
+        <li>La pàgina defineix una <strong>funció global</strong>, per exemple <code>mostraAlumnes</code>.</li>
+        <li>Afegeix un <code>&lt;script&gt;</code> que apunta a l'API, i li diu el <strong>nom de la funció</strong> amb un paràmetre (normalment <code>callback</code>):</li>
+      </ol>
+      <pre><code>&lt;script&gt;
+  function mostraAlumnes(alumnes) {
+    console.log(alumnes);
+  }
+&lt;/script&gt;
+&lt;script src="https://api.exemple.cat/alumnes?callback=mostraAlumnes"&gt;&lt;/script&gt;</code></pre>
+      <ol>
+        <li>El servidor no torna JSON sol, sinó <strong>codi JavaScript</strong> que <strong>crida aquesta funció</strong> amb les dades:</li>
+      </ol>
+      <pre><code>mostraAlumnes([{"nom":"Marta Vidal","nota":7},{"nom":"Pau Soler","nota":4.5}]);</code></pre>
+      <ol>
+        <li>El navegador executa l'script, i la funció rep les dades.</li>
+      </ol>
+      <p>El "farciment" és el <code>mostraAlumnes( ... );</code> que embolcalla el JSON.</p>
+      <p>Per fer-ho quan l'usuari fa alguna cosa (i no només en carregar la pàgina), l'script es crea amb JavaScript:</p>
+      <pre><code>function carregaJSONP(url, nomCallback) {
+  const script = document.createElement("script");
+  script.src = url + "?callback=" + nomCallback;
+  document.head.append(script);
+}</code></pre>
+      <p>jQuery ho feia automàticament amb <code>$.ajax({ url, dataType: "jsonp" })</code>.</p>
+      <h2 id="problemes">Els problemes de JSONP</h2>
+      <ul>
+        <li><strong>Seguretat</strong>: no carregues dades, carregues <strong>codi</strong> que s'executa a la teva pàgina amb tots els permisos. Si el servidor és maliciós o l'ataquen, pot fer qualsevol cosa a la teva web (robar dades, canviar la pàgina...). Només s'hauria fet servir amb servidors de molta confiança.</li>
+        <li><strong>Només GET</strong>: un <code>&lt;script&gt;</code> no pot enviar dades amb <code>POST</code> ni posar capçaleres.</li>
+        <li><strong>Errors</strong>: no saps el codi d'estat (404, 500...). Com a molt, l'esdeveniment <code>error</code> de l'script et diu que no s'ha pogut carregar.</li>
+        <li><strong>Funcions globals</strong>: cal una funció global per a cada petició, i esborrar-la després.</li>
+        <li>El servidor ha de tenir suport específic per a JSONP.</li>
+      </ul>
+      <h2 id="avui">Avui: CORS i fetch</h2>
+      <p>Avui la solució estàndard és <strong>CORS</strong> (<em>Cross-Origin Resource Sharing</em>): el servidor diu quins orígens poden llegir les seves respostes amb la capçalera <code>Access-Control-Allow-Origin</code>, i la pàgina fa una petició normal amb <code>fetch</code>:</p>
+      <pre><code>const resposta = await fetch("https://api.exemple.cat/alumnes");
+const alumnes = await resposta.json();</code></pre>
+      <p>Amb CORS es poden fer servir tots els mètodes i capçaleres, se sap el codi d'estat, i es reben <strong>dades</strong>, no codi. Per això <strong>JSONP no s'ha de fer servir en projectes nous</strong>. L'has de conèixer perquè el trobaràs en codi i APIs antigues, i per entendre per què existeix CORS.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>El «servidor» és un text convertit en script amb <code>Blob</code>. Mira què hi ha a l'script i com es crida la funció.</p>
+      <div class="editor" data-titol="Prova-ho: JSONP simulat" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  function mostraAlumnes(alumnes) {
+    console.log("Ha arribat:", alumnes.length, "alumnes");
+    alumnes.forEach((a) =&gt; console.log(a.nom, a.nota));
+  }
+
+  // El que tornaria el servidor per a ?callback=mostraAlumnes
+  const resposta = 'mostraAlumnes([{"nom":"Marta Vidal","nota":7},{"nom":"Pau Soler","nota":4.5}]);';
+  console.log("Codi que torna el servidor:", resposta);
+
+  const script = document.createElement("script");
+  script.src = URL.createObjectURL(new Blob([resposta], { type: "text/javascript" }));
+  script.onload = () =&gt; console.log("Script carregat i executat");
+  document.head.append(script);
+
+  // El perill: el servidor pot tornar qualsevol codi
+  const maliciosa = 'document.body.style.background = "crimson"; console.log("Codi del servidor executat a la teva pàgina!");';
+  setTimeout(() =&gt; {
+    const s = document.createElement("script");
+    s.src = URL.createObjectURL(new Blob([maliciosa], { type: "text/javascript" }));
+    document.head.append(s);
+  }, 1000);
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fer servir JSONP en un projecte nou</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const s = document.createElement("script");
+s.src = "https://api.exemple.cat/alumnes?callback=mostra";
+document.head.append(s);</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const r = await fetch("https://api.exemple.cat/alumnes");
+const alumnes = await r.json();</code></pre>
+          <p>Avui el servidor ha de permetre CORS, i la pàgina fa servir <code>fetch</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Carregar JSONP d'un servidor que no és de confiança</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>// Qualsevol API JSONP que trobis per internet</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>// Només fonts de molta confiança, o millor: fetch amb CORS</code></pre>
+          <p>L'script del servidor s'executa amb tots els permisos a la teva pàgina.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir el mateix nom de callback per a peticions simultànies</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>// dues peticions alhora amb ?callback=resposta
+// la segona sobreescriu la funció de la primera</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>// un nom diferent per a cada petició:
+const nom = "jsonp_" + comptador++;</code></pre>
+          <p>Cada petició ha de tenir la seva pròpia funció.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>La política del mateix origen impedeix llegir respostes d'altres dominis.</li>
+          <li>JSONP aprofitava que <code>&lt;script&gt;</code> pot carregar codi de qualsevol domini: el servidor torna <code>callback(dades);</code>.</li>
+          <li>Només permet GET, no dona el codi d'estat i obliga a fer servir funcions globals.</li>
+          <li>És insegur: executes codi del servidor a la teva pàgina.</li>
+          <li>Avui es fa amb CORS (la capçalera <code>Access-Control-Allow-Origin</code>) i <code>fetch</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "(function(){ const p = jsonp(adrecaAlumnes); return p instanceof Promise &amp;&amp; p.then((d) => Array.isArray(d) &amp;&amp; d.length === 3 &amp;&amp; d[1].nom === &#39;Pau Soler&#39;); })()", "missatge": "jsonp(adrecaAlumnes) torna una promesa amb les dades"},
+          {"js": "(function(){ const noms = []; const servidor = (text) => (cb) => { noms.push(cb); return URL.createObjectURL(new Blob([cb + &#39;(&#39; + JSON.stringify(text) + &#39;);&#39;], { type: &#39;text/javascript&#39; })); }; return Promise.all([jsonp(servidor(&#39;A&#39;)), jsonp(servidor(&#39;B&#39;)), jsonp(servidor(&#39;C&#39;))]).then((r) => r.join() === &#39;A,B,C&#39; &amp;&amp; new Set(noms).size === 3); })()", "missatge": "Es poden fer diverses peticions alhora (cada una té el seu callback)"},
+          {"js": "(function(){ const abans = Object.keys(window).length; return jsonp(adrecaAlumnes).then(() => Object.keys(window).length === abans &amp;&amp; document.querySelectorAll(&#39;script[src^=\"blob:\"]&#39;).length === 0); })()", "missatge": "En acabar, esborra la funció global i treu l&#39;script"},
+          {"js": "jsonp(adrecaCaiguda).then(() => false, (e) => e instanceof Error)", "missatge": "Si l&#39;script no es pot carregar, la promesa es rebutja amb un Error"},
+          {"js": "(function(){ const abans = Object.keys(window).length; return jsonp(adrecaCaiguda).catch(() => {}).then(() => Object.keys(window).length === abans &amp;&amp; document.querySelectorAll(&#39;script[src^=\"blob:\"]&#39;).length === 0); })()", "missatge": "També neteja quan hi ha error"},
+          {"consola": "Marta Vidal, Pau Soler, Laia Puig", "exacte": true, "missatge": "La consola mostra els tres noms"},
+          {"patro": "createElement(", "missatge": "Crees l&#39;element script"},
+          {"patro": "new Promise(", "missatge": "Tornes una promesa"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">Una funció jsonp amb promeses</h3>
+        <p>Per poder treballar amb una API antiga que només ofereix JSONP, escriu la funció <code>jsonp(adreca)</code>. Rep una funció <code>adreca</code> que, donat el nom d'un callback, torna l'adreça de l'script (com <code>adrecaAlumnes</code>, que ja tens). La funció <code>jsonp</code> ha de:</p>
+      <ul>
+        <li>Tornar una <strong>promesa</strong> que es compleixi amb les dades que envia el servidor.</li>
+        <li>Fer servir un <strong>nom de callback diferent per a cada crida</strong>, perquè es puguin fer diverses peticions alhora.</li>
+        <li>Crear la funció global amb aquest nom, crear un <code>&lt;script&gt;</code> amb <code>src</code> igual a <code>adreca(nom)</code> i afegir-lo a la pàgina.</li>
+        <li>Si l'script no es pot carregar (esdeveniment <code>error</code>), rebutjar la promesa amb un <code>Error</code>.</li>
+        <li>En acabar, tant si ha anat bé com si no, <strong>netejar</strong>: treure l'script de la pàgina i esborrar la funció global (<code>delete window[nom]</code>).</li>
+      </ul>
+      <p>Al final, fes servir <code>jsonp(adrecaAlumnes)</code> per mostrar a la consola <strong>Marta Vidal, Pau Soler, Laia Puig</strong>.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  const DADES = [
+    { nom: "Marta Vidal", nota: 7 },
+    { nom: "Pau Soler", nota: 4.5 },
+    { nom: "Laia Puig", nota: 9 }
+  ];
+
+  // Simulen dos servidors JSONP. Reben el nom del callback i tornen l'adreça de l'script.
+  // A internet serien, per exemple: "https://exemple.cat/api/alumnes?callback=" + callback
+  function adrecaAlumnes(callback) {
+    const codi = callback + "(" + JSON.stringify(DADES) + ");";
+    return URL.createObjectURL(new Blob([codi], { type: "text/javascript" }));
+  }
+
+  function adrecaCaiguda(callback) {
+    const url = URL.createObjectURL(new Blob([""]));
+    URL.revokeObjectURL(url);   // ja no existeix: l'script no es podrà carregar
+    return url;
+  }
+
+  function jsonp(adreca) {
+
+  }
+
+  // Mostra els noms dels alumnes
+
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Fora de la funció, crea un comptador: <code>let comptador = 0;</code>. A dins, <code>const nom = "jsonp_" + comptador++;</code>. Amb <code>Date.now()</code> no n'hi ha prou: dues crides poden ser en el mateix mil·lisegon.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Dins de <code>return new Promise((resolve, reject) =&gt; { ... })</code>: crea <code>const script = document.createElement("script");</code> i una funció <code>neteja</code> que faci <code>script.remove(); delete window[nom];</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>window[nom] = (dades) =&gt; { neteja(); resolve(dades); };</code> i <code>script.onerror = () =&gt; { neteja(); reject(new Error("No s'ha pogut carregar")); };</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 4</summary>
+          <div><p>Al final: <code>script.src = adreca(nom); document.head.append(script);</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  const DADES = [
+    { nom: "Marta Vidal", nota: 7 },
+    { nom: "Pau Soler", nota: 4.5 },
+    { nom: "Laia Puig", nota: 9 }
+  ];
+
+  // Simulen dos servidors JSONP. Reben el nom del callback i tornen l'adreça de l'script.
+  // A internet serien, per exemple: "https://exemple.cat/api/alumnes?callback=" + callback
+  function adrecaAlumnes(callback) {
+    const codi = callback + "(" + JSON.stringify(DADES) + ");";
+    return URL.createObjectURL(new Blob([codi], { type: "text/javascript" }));
+  }
+
+  function adrecaCaiguda(callback) {
+    const url = URL.createObjectURL(new Blob([""]));
+    URL.revokeObjectURL(url);   // ja no existeix: l'script no es podrà carregar
+    return url;
+  }
+
+  let comptador = 0;
+
+  function jsonp(adreca) {
+    return new Promise((resolve, reject) =&gt; {
+      const nom = "jsonp_" + comptador++;
+      const script = document.createElement("script");
+
+      function neteja() {
+        script.remove();
+        delete window[nom];
+      }
+
+      window[nom] = (dades) =&gt; {
+        neteja();
+        resolve(dades);
+      };
+
+      script.onerror = () =&gt; {
+        neteja();
+        reject(new Error("No s'ha pogut carregar"));
+      };
+
+      script.src = adreca(nom);
+      document.head.append(script);
+    });
+  }
+
+  jsonp(adrecaAlumnes)
+    .then((alumnes) =&gt; console.log(alumnes.map((a) =&gt; a.nom).join(", ")))
+    .catch((error) =&gt; console.log(error.message));
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> La promesa es resol des de la funció global que crida l'script del servidor, o es rebutja des de l'<code>onerror</code> de l'script. El comptador dona un nom únic a cada petició, així que diverses crides simultànies no es trepitgen. La funció <code>neteja</code> s'executa en tots dos casos perquè no quedin scripts ni funcions globals. Així funcionava per dins el <code>dataType: "jsonp"</code> de jQuery.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin problema resolia JSONP?</legend>
+          <label><input type="radio" name="q1" value="a"> Fer les pàgines més ràpides</label>
+          <label><input type="radio" name="q1" value="b"> Llegir dades d'un altre domini quan encara no existia CORS</label>
+          <label><input type="radio" name="q1" value="c"> Comprimir el JSON</label>
+          <label><input type="radio" name="q1" value="d"> Enviar formularis</label>
+          <p class="explicacio">La política del mateix origen no deixava llegir respostes d'altres dominis.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què torna un servidor JSONP per a <code>?callback=mostra</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> {"nom":"Marta"}</label>
+          <label><input type="radio" name="q2" value="b"> mostra({"nom":"Marta"});</label>
+          <label><input type="radio" name="q2" value="c"> Un fitxer HTML</label>
+          <label><input type="radio" name="q2" value="d"> Un error CORS</label>
+          <p class="explicacio">Codi JavaScript que crida la funció amb les dades.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Per què JSONP és insegur?</legend>
+          <label><input type="radio" name="q3" value="a"> Perquè fa servir HTTP</label>
+          <label><input type="radio" name="q3" value="b"> Perquè executa a la teva pàgina el codi que envia el servidor</label>
+          <label><input type="radio" name="q3" value="c"> Perquè el JSON no és segur</label>
+          <label><input type="radio" name="q3" value="d"> Perquè només funciona a Internet Explorer</label>
+          <p class="explicacio">El servidor pot enviar qualsevol codi.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Quin mètode HTTP permet JSONP?</legend>
+          <label><input type="radio" name="q4" value="a"> Només GET</label>
+          <label><input type="radio" name="q4" value="b"> GET i POST</label>
+          <label><input type="radio" name="q4" value="c"> Tots</label>
+          <label><input type="radio" name="q4" value="d"> Només POST</label>
+          <p class="explicacio">Un script només es pot carregar amb GET.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Què es fa servir avui en lloc de JSONP?</legend>
+          <label><input type="radio" name="q5" value="a"> XMLHttpRequest síncron</label>
+          <label><input type="radio" name="q5" value="b"> CORS i fetch</label>
+          <label><input type="radio" name="q5" value="c"> iframes</label>
+          <label><input type="radio" name="q5" value="d"> jQuery</label>
+          <p class="explicacio">El servidor dona permís amb Access-Control-Allow-Origin.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy">MDN: Política del mateix origen</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS">MDN: CORS</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/JSONP">MDN: JSONP (glossari)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

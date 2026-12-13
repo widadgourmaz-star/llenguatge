@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>async i await · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="async i await permeten escriure codi amb promeses com si fos codi normal, de dalt a baix. Funcions async, await, errors amb try...catch, tasques en sèrie o en paral·lel, i els errors típics amb bucles.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-10-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>async i await</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="60"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Declarar funcions <code>async</code> i saber que sempre tornen una promesa.</li>
+          <li>Esperar una promesa amb <code>await</code>.</li>
+          <li>Gestionar errors asíncrons amb <code>try...catch</code>.</li>
+          <li>Distingir entre tasques en sèrie i en paral·lel (<code>Promise.all</code>).</li>
+          <li>Saber on es pot fer servir <code>await</code> i on no.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">Promeses més fàcils de llegir</h2>
+      <p>A la lliçó anterior has vist que les promeses s'encadenen amb <code>then</code>. Funciona, però continua sent una manera diferent d'escriure codi. Les paraules clau <strong><code>async</code></strong> i <strong><code>await</code></strong> (ES2017) permeten fer servir promeses amb codi que es llegeix <strong>de dalt a baix</strong>, com el codi normal:</p>
+      <pre><code>// Amb then
+function mostraAlumne(id) {
+  return carregaAlumne(id)
+    .then((alumne) =&gt; console.log(alumne.nom))
+    .catch((error) =&gt; console.log("Error:", error.message));
+}
+
+// Amb async i await
+async function mostraAlumne(id) {
+  try {
+    const alumne = await carregaAlumne(id);
+    console.log(alumne.nom);
+  } catch (error) {
+    console.log("Error:", error.message);
+  }
+}</code></pre>
+      <p>Fan el mateix: <code>async</code> i <code>await</code> <strong>no substitueixen</strong> les promeses, són una altra manera d'escriure-les.</p>
+      <h2 id="async">Funcions async</h2>
+      <p>Si poses <strong><code>async</code></strong> davant d'una funció, aquesta funció <strong>sempre torna una promesa</strong>:</p>
+      <ul>
+        <li>El valor que fas <code>return</code> és el valor amb què es compleix la promesa.</li>
+        <li>Si hi ha un error (un <code>throw</code>), la promesa es rebutja.</li>
+      </ul>
+      <pre><code>async function doble(n) {
+  return n * 2;
+}
+
+console.log(doble(5));               // Promise {...}, no pas 10
+doble(5).then((v) =&gt; console.log(v)); // 10</code></pre>
+      <p>Es pot posar <code>async</code> a qualsevol tipus de funció:</p>
+      <pre><code>async function carrega() { ... }          // declaració
+const carrega = async () =&gt; { ... };      // fletxa
+const obj = { async carrega() { ... } };  // mètode
+class Api { async carrega() { ... } }     // mètode de classe</code></pre>
+      <h2 id="await">await</h2>
+      <p><strong><code>await</code></strong> davant d'una promesa <strong>atura la funció</strong> fins que la promesa es resol:</p>
+      <ul>
+        <li>Si es <strong>compleix</strong>, <code>await</code> torna el valor.</li>
+        <li>Si es <strong>rebutja</strong>, <code>await</code> <strong>llança</strong> l'error, com si hi hagués un <code>throw</code> en aquella línia.</li>
+      </ul>
+      <pre><code>async function informe() {
+  console.log("Començo");
+  const alumne = await carregaAlumne(1);   // espera 300 ms
+  console.log(alumne.nom);                 // Marta Vidal
+  return alumne.nota;
+}</code></pre>
+      <p>Atenció: <code>await</code> atura <strong>només aquella funció</strong>, no tota la pàgina. Mentre espera, la resta del programa (botons, animacions, altres funcions) continua funcionant. Per això el codi que hi ha <strong>després de la crida</strong> a una funció async s'executa abans que la funció acabi:</p>
+      <pre><code>informe();
+console.log("Això surt abans que Marta Vidal");</code></pre>
+      <p>Si vols el resultat d'una funció async, l'has d'esperar: amb <code>await</code> (si ets dins d'una altra funció async) o amb <code>then</code>.</p>
+      <h2 id="errors">Errors amb try...catch</h2>
+      <p>Com que una promesa rebutjada fa que <code>await</code> llanci l'error, es captura amb el <strong><code>try...catch</code></strong> de sempre (el que vas veure a la lliçó d'errors). També pots afegir <code>finally</code>:</p>
+      <pre><code>async function mostra(id) {
+  try {
+    const alumne = await carregaAlumne(id);
+    console.log(alumne.nom);
+  } catch (error) {
+    console.log("No s'ha pogut carregar:", error.message);
+  } finally {
+    console.log("Fi de la càrrega");
+  }
+}</code></pre>
+      <p>Si no poses <code>try...catch</code>, la promesa que torna la funció es rebutja, i qui la crida ha de gestionar l'error. Si ningú ho fa, la consola mostra un error <strong>Uncaught (in promise)</strong>.</p>
+      <h2 id="paral">En sèrie o en paral·lel</h2>
+      <p>Cada <code>await</code> espera que acabi la promesa abans de passar a la línia següent. Si les tasques <strong>no depenen</strong> l'una de l'altra, fer-les una darrere l'altra és perdre temps:</p>
+      <pre><code>// En sèrie: 300 + 300 + 300 = 900 ms
+const a = await carregaAlumne(1);
+const b = await carregaAlumne(2);
+const c = await carregaAlumne(3);
+
+// En paral·lel: unes 300 ms
+const [a, b, c] = await Promise.all([
+  carregaAlumne(1),
+  carregaAlumne(2),
+  carregaAlumne(3)
+]);</code></pre>
+      <p><code>await</code> funciona amb qualsevol promesa, també amb les de <code>Promise.all</code>, <code>allSettled</code>, <code>race</code> i <code>any</code>.</p>
+      <p>Fes-ho en sèrie <strong>només quan una tasca necessita el resultat de l'anterior</strong> (per exemple, primer carregar l'alumne i després les notes del seu id).</p>
+      <h2 id="bucles">await dins de bucles</h2>
+      <ul>
+        <li>Amb <strong><code>for...of</code></strong>, l'<code>await</code> funciona com esperes: cada volta espera que acabi l'anterior (en sèrie).</li>
+        <li>Amb <strong><code>forEach</code></strong>, <strong>no</strong>: <code>forEach</code> no espera les funcions async, de manera que el codi que hi ha després del bucle s'executa abans que acabin.</li>
+      </ul>
+      <pre><code>// Bé: en sèrie, en ordre
+for (const id of [1, 2, 3]) {
+  const alumne = await carregaAlumne(id);
+  console.log(alumne.nom);
+}
+
+// Malament: el forEach no espera
+[1, 2, 3].forEach(async (id) =&gt; {
+  const alumne = await carregaAlumne(id);
+  console.log(alumne.nom);
+});
+console.log("Fet");   // surt el primer!</code></pre>
+      <p>Per fer-ho en paral·lel, fes servir <code>Promise.all</code> amb <code>map</code>, com a la secció anterior.</p>
+      <p>També existeix <strong><code>for await...of</code></strong>, per recórrer valors que arriben de manera asíncrona (iterables asíncrons, com les dades d'un <code>ReadableStream</code>). Accepta també un array de promeses.</p>
+      <h2 id="on">On es pot fer servir await</h2>
+      <ul>
+        <li><strong>Dins d'una funció <code>async</code>.</strong></li>
+        <li><strong>Al nivell superior d'un mòdul</strong> (<code>&lt;script type="module"&gt;</code>), des d'ES2022. Ho veuràs a la lliçó següent.</li>
+      </ul>
+      <p>En un <code>&lt;script&gt;</code> normal, fora d'una funció async, <code>await</code> és un <strong>error de sintaxi</strong> i no s'executa res de l'script. A Chrome el missatge és <strong>await is only valid in async functions and the top level bodies of modules</strong>.</p>
+      <p>En un script normal, si necessites fer servir <code>await</code> al nivell superior, embolcalla el codi en una funció async i crida-la:</p>
+      <pre><code>async function inici() {
+  const alumne = await carregaAlumne(1);
+  console.log(alumne.nom);
+}
+inici();</code></pre>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Mira l'ordre dels missatges. Després canvia l'1 per un 7.</p>
+      <div class="editor" data-titol="Prova-ho: async i await" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const ALUMNES = {
+    1: { nom: "Marta Vidal", nota: 7 },
+    2: { nom: "Pau Soler", nota: 4.5 },
+    3: { nom: "Laia Puig", nota: 9 }
+  };
+
+  function carregaAlumne(id) {
+    return new Promise((resolve, reject) =&gt; {
+      setTimeout(() =&gt; {
+        const alumne = ALUMNES[id];
+        if (alumne) {
+          resolve(alumne);
+        } else {
+          reject(new Error("No existeix l'alumne " + id));
+        }
+      }, 300);
+    });
+  }
+
+  async function mostra(id) {
+    try {
+      console.log("Carrego l'alumne " + id + "...");
+      const alumne = await carregaAlumne(id);
+      console.log("Nom:", alumne.nom);
+      return alumne.nota;
+    } catch (error) {
+      console.log("Error:", error.message);
+    } finally {
+      console.log("Fi de mostra");
+    }
+  }
+
+  const promesa = mostra(1);
+  console.log("mostra torna:", promesa);
+  console.log("Aquesta línia no espera");
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Compara el temps de cada versió.</p>
+      <div class="editor" data-titol="Prova-ho: en sèrie i en paral·lel" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const ALUMNES = {
+    1: { nom: "Marta Vidal", nota: 7 },
+    2: { nom: "Pau Soler", nota: 4.5 },
+    3: { nom: "Laia Puig", nota: 9 }
+  };
+
+  function carregaAlumne(id) {
+    return new Promise((resolve, reject) =&gt; {
+      setTimeout(() =&gt; {
+        const alumne = ALUMNES[id];
+        if (alumne) {
+          resolve(alumne);
+        } else {
+          reject(new Error("No existeix l'alumne " + id));
+        }
+      }, 300);
+    });
+  }
+
+  async function enSerie() {
+    const inici = Date.now();
+    const a = await carregaAlumne(1);
+    const b = await carregaAlumne(2);
+    const c = await carregaAlumne(3);
+    console.log("En sèrie:", Date.now() - inici, "ms", [a.nom, b.nom, c.nom]);
+  }
+
+  async function enParallel() {
+    const inici = Date.now();
+    const [a, b, c] = await Promise.all([carregaAlumne(1), carregaAlumne(2), carregaAlumne(3)]);
+    console.log("En paral·lel:", Date.now() - inici, "ms", [a.nom, b.nom, c.nom]);
+  }
+
+  async function prova() {
+    await enSerie();
+    await enParallel();
+  }
+
+  prova();
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Compara els dos bucles. Fixa't en quan surt cada «Fet».</p>
+      <div class="editor" data-titol="Prova-ho: forEach no espera" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const ALUMNES = {
+    1: { nom: "Marta Vidal", nota: 7 },
+    2: { nom: "Pau Soler", nota: 4.5 },
+    3: { nom: "Laia Puig", nota: 9 }
+  };
+
+  function carregaAlumne(id) {
+    return new Promise((resolve, reject) =&gt; {
+      setTimeout(() =&gt; {
+        const alumne = ALUMNES[id];
+        if (alumne) {
+          resolve(alumne);
+        } else {
+          reject(new Error("No existeix l'alumne " + id));
+        }
+      }, 300);
+    });
+  }
+
+  async function ambForOf() {
+    for (const id of [1, 2, 3]) {
+      const alumne = await carregaAlumne(id);
+      console.log("for...of:", alumne.nom);
+    }
+    console.log("Fet (for...of)");
+  }
+
+  function ambForEach() {
+    [1, 2, 3].forEach(async (id) =&gt; {
+      const alumne = await carregaAlumne(id);
+      console.log("forEach:", alumne.nom);
+    });
+    console.log("Fet (forEach)");
+  }
+
+  ambForEach();
+  ambForOf();
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar el await</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>async function nom(id) {
+  const alumne = carregaAlumne(id);
+  return alumne.nom;   // undefined: alumne és una promesa
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>async function nom(id) {
+  const alumne = await carregaAlumne(id);
+  return alumne.nom;
+}</code></pre>
+          <p>Sense <code>await</code>, tens la promesa, no pas el valor.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir await fora d'una funció async</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>function mostra() {
+  const a = await carregaAlumne(1);   // SyntaxError
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>async function mostra() {
+  const a = await carregaAlumne(1);
+}</code></pre>
+          <p><code>await</code> només funciona dins de funcions <code>async</code> (o al nivell superior d'un mòdul).</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar que una funció async torni el valor directament</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const nota = mostra(1);
+console.log(nota + 1);   // "[object Promise]1"</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>mostra(1).then((nota) =&gt; console.log(nota + 1));
+// o, dins d'una funció async:
+const nota = await mostra(1);</code></pre>
+          <p>Una funció <code>async</code> sempre torna una promesa.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir forEach amb await</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>ids.forEach(async (id) =&gt; {
+  await carregaAlumne(id);
+});
+console.log("Fet");   // surt abans</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>for (const id of ids) {
+  await carregaAlumne(id);
+}
+console.log("Fet");</code></pre>
+          <p><code>forEach</code> no espera les funcions async. Fes servir <code>for...of</code> o <code>Promise.all</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer en sèrie el que pot anar en paral·lel</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const a = await carregaAlumne(1);
+const b = await carregaAlumne(2);</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const [a, b] = await Promise.all([
+  carregaAlumne(1),
+  carregaAlumne(2)
+]);</code></pre>
+          <p>Si les tasques no depenen l'una de l'altra, <code>Promise.all</code> les fa alhora.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Una funció <code>async</code> sempre torna una promesa: el <code>return</code> la compleix i un error la rebutja.</li>
+          <li><code>await promesa</code> atura la funció (no la pàgina) i torna el valor, o llança l'error si es rebutja.</li>
+          <li>Els errors es capturen amb <code>try...catch...finally</code>, com el codi normal.</li>
+          <li>Diversos <code>await</code> seguits van en sèrie; per fer-ho en paral·lel, <code>await Promise.all([...])</code>.</li>
+          <li>Dins de bucles, <code>for...of</code> espera; <code>forEach</code> no.</li>
+          <li><code>await</code> només es pot fer servir dins de funcions <code>async</code> i al nivell superior dels mòduls.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "notaDe(1) instanceof Promise &amp;&amp; mitjanaDe([1]) instanceof Promise &amp;&amp; mostra([]) instanceof Promise", "missatge": "notaDe, mitjanaDe i mostra són funcions async (tornen promeses)"},
+          {"js": "notaDe(1).then((t) => t === &#39;Marta Vidal: 7&#39;)", "missatge": "notaDe(1) torna «Marta Vidal: 7»"},
+          {"js": "notaDe(2).then((t) => t === &#39;Pau Soler: 4.5&#39;)", "missatge": "notaDe(2) torna «Pau Soler: 4.5»"},
+          {"js": "(function(){ const inici = Date.now(); return mitjanaDe([1, 3, 2]).then((m) => Math.abs(m - 20.5 / 3) < 1e-9 &amp;&amp; Date.now() - inici < 700); })()", "missatge": "mitjanaDe([1, 3, 2]) torna la mitjana, carregant els alumnes en paral·lel"},
+          {"js": "mitjanaDe([3, 9]).then(() => false, (e) => e instanceof Error &amp;&amp; e.message === \"No existeix l&#39;alumne 9\")", "missatge": "mitjanaDe es rebutja si algun alumne no existeix"},
+          {"consola": "Mitjana: 6.83", "exacte": true, "missatge": "La consola mostra «Mitjana: 6.83»"},
+          {"consola": "Error: No existeix l&#39;alumne 7", "exacte": true, "missatge": "La consola mostra «Error: No existeix l&#39;alumne 7»"},
+          {"patro": "await", "missatge": "Fas servir await"},
+          {"patro": "Promise.all(", "missatge": "Fas servir Promise.all"},
+          {"patro": "catch", "missatge": "Captures l&#39;error amb try...catch"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Mitjana de la classe amb async i await</h3>
+        <p>Ja tens l'objecte <code>ALUMNES</code> i la funció <code>carregaAlumne(id)</code>, que torna una promesa (com a la lliçó anterior). Escriu tres funcions <strong>async</strong>:</p>
+      <ol>
+        <li><code>notaDe(id)</code>: espera l'alumne i torna un text com <strong>Marta Vidal: 7</strong>.</li>
+        <li><code>mitjanaDe(ids)</code>: carrega <strong>en paral·lel</strong> tots els alumnes de l'array <code>ids</code> (amb <code>Promise.all</code>) i torna la <strong>mitjana</strong> de les seves notes, com a número. Si algun alumne no existeix, ha de fallar (no capturis l'error aquí).</li>
+        <li><code>mostra(ids)</code>: fa servir <code>mitjanaDe</code> i mostra a la consola <strong>Mitjana: 6.83</strong> (amb dos decimals). Si hi ha un error, l'ha de capturar amb <code>try...catch</code> i mostrar <strong>Error: No existeix l'alumne 7</strong> (el missatge de l'error).</li>
+      </ol>
+      <p>Al final, crida <code>mostra([1, 2, 3])</code> i <code>mostra([1, 7])</code>.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  const ALUMNES = {
+    1: { nom: "Marta Vidal", nota: 7 },
+    2: { nom: "Pau Soler", nota: 4.5 },
+    3: { nom: "Laia Puig", nota: 9 }
+  };
+
+  function carregaAlumne(id) {
+    return new Promise((resolve, reject) =&gt; {
+      setTimeout(() =&gt; {
+        const alumne = ALUMNES[id];
+        if (alumne) {
+          resolve(alumne);
+        } else {
+          reject(new Error("No existeix l'alumne " + id));
+        }
+      }, 300);
+    });
+  }
+
+  // 1. notaDe(id)
+
+
+  // 2. mitjanaDe(ids)
+
+
+  // 3. mostra(ids)
+
+
+  // Quan les tinguis, treu les barres d'aquestes dues línies:
+  // mostra([1, 2, 3]);
+  // mostra([1, 7]);
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>async function notaDe(id) { const alumne = await carregaAlumne(id); return alumne.nom + ": " + alumne.nota; }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>A <code>mitjanaDe</code>: <code>const alumnes = await Promise.all(ids.map((id) =&gt; carregaAlumne(id)));</code> i després suma les notes (amb un bucle o amb <code>reduce</code>) i divideix per <code>alumnes.length</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>A <code>mostra</code>: dins del <code>try</code>, <code>const m = await mitjanaDe(ids);</code> i <code>console.log("Mitjana: " + m.toFixed(2));</code>. Al <code>catch (error)</code>, <code>console.log("Error: " + error.message);</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  const ALUMNES = {
+    1: { nom: "Marta Vidal", nota: 7 },
+    2: { nom: "Pau Soler", nota: 4.5 },
+    3: { nom: "Laia Puig", nota: 9 }
+  };
+
+  function carregaAlumne(id) {
+    return new Promise((resolve, reject) =&gt; {
+      setTimeout(() =&gt; {
+        const alumne = ALUMNES[id];
+        if (alumne) {
+          resolve(alumne);
+        } else {
+          reject(new Error("No existeix l'alumne " + id));
+        }
+      }, 300);
+    });
+  }
+
+  async function notaDe(id) {
+    const alumne = await carregaAlumne(id);
+    return alumne.nom + ": " + alumne.nota;
+  }
+
+  async function mitjanaDe(ids) {
+    const alumnes = await Promise.all(ids.map((id) =&gt; carregaAlumne(id)));
+    const suma = alumnes.reduce((total, a) =&gt; total + a.nota, 0);
+    return suma / alumnes.length;
+  }
+
+  async function mostra(ids) {
+    try {
+      const mitjana = await mitjanaDe(ids);
+      console.log("Mitjana: " + mitjana.toFixed(2));
+    } catch (error) {
+      console.log("Error: " + error.message);
+    }
+  }
+
+  mostra([1, 2, 3]);
+  mostra([1, 7]);
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Com que les tres funcions són <code>async</code>, totes tornen una promesa. A <code>mitjanaDe</code>, <code>map</code> engega totes les càrregues alhora i <code>await Promise.all</code> espera que acabin; si alguna falla, l'<code>await</code> llança l'error i la promesa de <code>mitjanaDe</code> es rebutja. <code>mostra</code> l'espera dins d'un <code>try</code>, de manera que l'error arriba al <code>catch</code> i es mostra el missatge en lloc d'un error no capturat.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què torna sempre una funció <code>async</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> El valor del return</label>
+          <label><input type="radio" name="q1" value="b"> Una promesa</label>
+          <label><input type="radio" name="q1" value="c"> undefined</label>
+          <label><input type="radio" name="q1" value="d"> Un objecte Error</label>
+          <p class="explicacio">El valor del return és el valor amb què es compleix la promesa.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què fa <code>await</code> si la promesa es rebutja?</legend>
+          <label><input type="radio" name="q2" value="a"> Torna undefined</label>
+          <label><input type="radio" name="q2" value="b"> Llança l'error</label>
+          <label><input type="radio" name="q2" value="c"> Torna false</label>
+          <label><input type="radio" name="q2" value="d"> Espera per sempre</label>
+          <p class="explicacio">Per això es captura amb try...catch.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què atura <code>await</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Tota la pàgina</label>
+          <label><input type="radio" name="q3" value="b"> Només la funció async on és</label>
+          <label><input type="radio" name="q3" value="c"> Tots els temporitzadors</label>
+          <label><input type="radio" name="q3" value="d"> El navegador</label>
+          <p class="explicacio">La resta del programa continua funcionant mentre espera.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quina d'aquestes carrega els dos alumnes en paral·lel?</legend>
+          <label><input type="radio" name="q4" value="a"> const a = await carregaAlumne(1); const b = await carregaAlumne(2);</label>
+          <label><input type="radio" name="q4" value="b"> const [a, b] = await Promise.all([carregaAlumne(1), carregaAlumne(2)]);</label>
+          <label><input type="radio" name="q4" value="c"> [1, 2].forEach(await carregaAlumne);</label>
+          <label><input type="radio" name="q4" value="d"> await carregaAlumne(1, 2);</label>
+          <p class="explicacio">Promise.all espera les dues, que s'han engegat alhora.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>5. On NO es pot fer servir <code>await</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> Dins d'una funció async</label>
+          <label><input type="radio" name="q5" value="b"> Al nivell superior d'un mòdul</label>
+          <label><input type="radio" name="q5" value="c"> Al nivell superior d'un script normal</label>
+          <label><input type="radio" name="q5" value="d"> Dins d'un mètode async</label>
+          <p class="explicacio">En un script normal és un error de sintaxi.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function">MDN: async function</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await">MDN: await</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for-await...of">MDN: for await...of</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

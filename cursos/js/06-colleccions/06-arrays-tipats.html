@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arrays tipats · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Els arrays tipats guarden números en binari, amb una mida fixa i un tipus concret. ArrayBuffer i vistes, els tipus (Uint8Array, Int16Array, Float32Array...), què passa quan un valor no hi cap, Uint8ClampedArray, DataView i la conversió a base64 i hexadecimal.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-06-06">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Arrays tipats</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="45"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Saber per a què serveixen els arrays tipats i en què es diferencien d'un array normal.</li>
+          <li>Triar el tipus adequat segons el rang de valors.</li>
+          <li>Entendre què passa quan un valor no hi cap (desbordament i saturació).</li>
+          <li>Relacionar <code>ArrayBuffer</code>, vistes i <code>DataView</code>.</li>
+          <li>Convertir bytes a base64 i a hexadecimal.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="perque">Per a què serveixen</h2>
+      <p>Els arrays normals poden guardar qualsevol cosa i canviar de mida, però això té un cost. Quan treballes amb <strong>dades binàries</strong> (els píxels d'una imatge, el so, un fitxer, dades que arriben per la xarxa, gràfics 3D amb WebGL o WebGPU), necessites guardar molts números d'un tipus concret, ocupant exactament els bytes que toca. Per a això hi ha els <strong>arrays tipats</strong> (<em>typed arrays</em>):</p>
+      <pre><code>const bytes = new Uint8Array(4);   // 4 números de 0 a 255, tots a 0
+bytes[0] = 72;
+bytes[1] = 300;   // no hi cap: es guarda 44
+console.log(bytes);   // Uint8Array(4) [72, 44, 0, 0]</code></pre>
+      <p>Diferències amb un array normal:</p>
+      <ul>
+        <li>Tots els elements són <strong>del mateix tipus numèric</strong>.</li>
+        <li>La <strong>mida és fixa</strong>: no hi ha <code>push</code>, <code>pop</code>, <code>shift</code>, <code>unshift</code> ni <code>splice</code>. Assignar fora de la mida no fa res.</li>
+        <li>Els elements comencen a <strong>0</strong>, no buits.</li>
+        <li>Sí que tenen gairebé tots els altres mètodes: <code>map</code>, <code>filter</code>, <code>reduce</code>, <code>forEach</code>, <code>slice</code>, <code>sort</code>, <code>includes</code>, <code>join</code>... <code>map</code> torna un array <strong>del mateix tipus</strong>.</li>
+        <li><code>Array.isArray()</code> torna <code>false</code>. Per convertir-lo en array normal: <code>Array.from(t)</code> o <code>[...t]</code>.</li>
+      </ul>
+      <h2 id="tipus">Els tipus</h2>
+      <p>El nom diu el tipus: <strong>Int</strong> (enter amb signe), <strong>Uint</strong> (enter sense signe, <em>unsigned</em>), <strong>Float</strong> (decimal), i el nombre de <strong>bits</strong> de cada element.</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Tipus</th><th>Bytes</th><th>Valors</th></tr></thead>
+  <tbody>
+    <tr><td><code>Int8Array</code></td><td>1</td><td>−128 a 127</td></tr>
+    <tr><td><code>Uint8Array</code></td><td>1</td><td>0 a 255</td></tr>
+    <tr><td><code>Uint8ClampedArray</code></td><td>1</td><td>0 a 255 (saturat)</td></tr>
+    <tr><td><code>Int16Array</code></td><td>2</td><td>−32.768 a 32.767</td></tr>
+    <tr><td><code>Uint16Array</code></td><td>2</td><td>0 a 65.535</td></tr>
+    <tr><td><code>Int32Array</code></td><td>4</td><td>−2.147.483.648 a 2.147.483.647</td></tr>
+    <tr><td><code>Uint32Array</code></td><td>4</td><td>0 a 4.294.967.295</td></tr>
+    <tr><td><code>Float16Array</code></td><td>2</td><td>Decimals de precisió baixa</td></tr>
+    <tr><td><code>Float32Array</code></td><td>4</td><td>Decimals de precisió simple</td></tr>
+    <tr><td><code>Float64Array</code></td><td>8</td><td>Decimals com els <code>Number</code> normals</td></tr>
+    <tr><td><code>BigInt64Array</code></td><td>8</td><td>Enters <code>BigInt</code> amb signe</td></tr>
+    <tr><td><code>BigUint64Array</code></td><td>8</td><td>Enters <code>BigInt</code> sense signe</td></tr>
+  </tbody>
+</table>
+</div>
+      <p><code>Float16Array</code> va arribar a ES2025 i funciona a tots els navegadors actuals des del 2025 (Chrome i Edge 135, Firefox 129, Safari 18.2). S'usa sobretot en gràfics i intel·ligència artificial, on importa més ocupar poc que la precisió.</p>
+      <h2 id="crear">Crear-ne</h2>
+      <pre><code>new Uint8Array(3);               // [0, 0, 0]: per mida
+new Uint8Array([10, 20, 30]);    // a partir d'un array
+Int16Array.from([1, 2, 3]);      // amb from
+Uint8Array.of(1, 2);             // amb of
+
+const t = new Float32Array(10);
+t.length;               // 10 elements
+t.byteLength;           // 40 bytes (10 × 4)
+t.BYTES_PER_ELEMENT;    // 4</code></pre>
+      <h2 id="desbordament">Quan un valor no hi cap</h2>
+      <p>Un array tipat no dona error si li assignes un valor fora del rang: el converteix.</p>
+      <ul>
+        <li><strong>Decimals en un tipus enter:</strong> es trunquen (es treu la part decimal). <code>new Int8Array([3.9])</code> guarda <code>3</code>.</li>
+        <li><strong>Massa gran o negatiu:</strong> el valor "dona la volta" (desbordament). En un <code>Uint8Array</code>, <code>256</code> passa a <code>0</code>, <code>300</code> a <code>44</code> (300 − 256) i <code>−1</code> a <code>255</code>.</li>
+        <li><strong><code>Uint8ClampedArray</code></strong> és diferent: <strong>satura</strong>. Els valors per sobre de 255 es queden a 255, els negatius a 0, i els decimals s'arrodoneixen. És el tipus que fa servir el <code>&lt;canvas&gt;</code> per als píxels: si aclareixes una imatge sumant 50 a un píxel de 250, vols 255 (blanc), no 44 (gairebé negre).</li>
+      </ul>
+      <pre><code>new Uint8Array([300, -5, 1.5]);          // [44, 251, 1]
+new Uint8ClampedArray([300, -5, 1.5]);   // [255, 0, 2]</code></pre>
+      <p>Amb els tipus <code>Float</code>, els decimals s'aproximen a la precisió del tipus: <code>new Float32Array([0.1])[0]</code> dona <code>0.10000000149011612</code>.</p>
+      <h2 id="buffer">ArrayBuffer i vistes</h2>
+      <p>Per dins, les dades són en un <strong><code>ArrayBuffer</code></strong>: un bloc de bytes que no es pot llegir directament. Els arrays tipats són <strong>vistes</strong>: maneres d'interpretar aquests bytes. Diverses vistes poden compartir el mateix buffer:</p>
+      <pre><code>const buffer = new ArrayBuffer(4);       // 4 bytes
+const bytes = new Uint8Array(buffer);    // vist com 4 números d'1 byte
+const enter = new Uint32Array(buffer);   // vist com 1 número de 4 bytes
+
+enter[0] = 1;
+console.log(bytes);   // [1, 0, 0, 0] en gairebé tots els ordinadors</code></pre>
+      <p>Canviar el valor per una vista el canvia per a totes, perquè els bytes són els mateixos. Que el <code>1</code> quedi al primer byte depèn de l'ordre dels bytes de l'ordinador (<em>endianness</em>): els processadors habituals fan servir <em>little-endian</em>, el byte menys significatiu primer.</p>
+      <p>Quan aquest ordre importa (per exemple, en llegir un format de fitxer), es fa servir un <strong><code>DataView</code></strong>, que permet llegir i escriure qualsevol tipus a qualsevol posició triant l'ordre:</p>
+      <pre><code>const vista = new DataView(new ArrayBuffer(4));
+vista.setUint16(0, 258);          // big-endian per defecte: bytes [1, 2]
+vista.getUint16(0);               // 258
+vista.getUint16(0, true);         // 513: llegit en little-endian</code></pre>
+      <h2 id="base64">Base64 i hexadecimal</h2>
+      <p>ES2026 afegeix a <code>Uint8Array</code> mètodes per convertir bytes a text i al revés, molt útils per enviar dades binàries en formats de text com JSON:</p>
+      <pre><code>const bytes = new Uint8Array([72, 111, 108, 97]);
+
+bytes.toBase64();                   // "SG9sYQ=="
+bytes.toHex();                      // "486f6c61"
+Uint8Array.fromBase64("SG9sYQ==");  // Uint8Array [72, 111, 108, 97]
+Uint8Array.fromHex("ff00");         // Uint8Array [255, 0]</code></pre>
+      <p>Funcionen a Chrome i Edge des de la versió 140, a Firefox des de la 133 i a Safari des de la 18.2.</p>
+      <p>Per convertir un text en bytes (en UTF-8) i al revés, hi ha les API web <code>TextEncoder</code> i <code>TextDecoder</code>:</p>
+      <pre><code>new TextEncoder().encode("Hola");   // Uint8Array [72, 111, 108, 97]</code></pre>
+      <h2 id="quan">Quan en faràs servir</h2>
+      <p>Probablement no en crearàs gaires al principi, però els trobaràs en APIs com <code>canvas</code> (píxels), <code>fetch</code> (<code>response.arrayBuffer()</code>), els fitxers (<code>File</code>, <code>Blob</code>), l'àudio (Web Audio), WebGL/WebGPU i la criptografia (<code>crypto.getRandomValues</code>).</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia els valors i compara els dos tipus.</p>
+      <div class="editor" data-titol="Prova-ho: desbordament i saturació" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const valors = [100, 255, 256, 300, -1, 1.5];
+
+  console.log("Uint8Array:", new Uint8Array(valors));
+  console.log("Uint8ClampedArray:", new Uint8ClampedArray(valors));
+  console.log("Int8Array:", new Int8Array(valors));
+  console.log("Float32Array:", new Float32Array([0.1, 1 / 3]));
+&lt;/script&gt;</textarea>
+      </div>
+      <p><code>map</code> torna un array del mateix tipus. Prova de descomentar el <code>push</code>.</p>
+      <div class="editor" data-titol="Prova-ho: mètodes i mida fixa" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const t = new Int16Array([5, 10, 15]);
+
+  console.log("Mida:", t.length, "Bytes:", t.byteLength);
+  console.log("map:", t.map((n) =&gt; n * 2));
+  console.log("Suma:", t.reduce((a, n) =&gt; a + n, 0));
+  console.log("És array?", Array.isArray(t), Array.isArray([...t]));
+
+  t[10] = 99;
+  console.log("Després d'assignar a la posició 10:", t);
+  // t.push(20);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Canvia el valor de <code>enter[0]</code>.</p>
+      <div class="editor" data-titol="Prova-ho: buffer, vistes i base64" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const buffer = new ArrayBuffer(4);
+  const bytes = new Uint8Array(buffer);
+  const enter = new Uint32Array(buffer);
+
+  enter[0] = 258;
+  console.log("Com a bytes:", bytes);
+
+  const hola = new TextEncoder().encode("Hola");
+  console.log(hola);
+  console.log("Base64:", hola.toBase64());
+  console.log("Hexadecimal:", hola.toHex());
+  console.log("De tornada:", new TextDecoder().decode(Uint8Array.fromBase64("SG9sYQ==")));
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fer servir push</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const t = new Uint8Array(2);
+t.push(5);   // TypeError: t.push is not a function</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const t = new Uint8Array(3);
+t[2] = 5;</code></pre>
+          <p>La mida és fixa: crea'l prou gran des del principi.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Triar un tipus massa petit</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const punts = new Uint8Array([120, 250, 310]);   // 310 → 54</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const punts = new Uint16Array([120, 250, 310]);</code></pre>
+          <p>Comprova el rang abans de triar el tipus.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Uint8Array per a píxels</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const pixels = new Uint8Array([250]);
+pixels[0] += 10;   // 4</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const pixels = new Uint8ClampedArray([250]);
+pixels[0] += 10;   // 255</code></pre>
+          <p>Per a colors, el desbordament dona resultats absurds: fes servir el tipus saturat.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Els arrays tipats guarden números binaris d'un sol tipus, amb mida fixa.</li>
+          <li>Int (amb signe), Uint (sense signe), Float (decimals), i el nombre de bits de cada element.</li>
+          <li>Els valors que no hi caben donen la volta; a <code>Uint8ClampedArray</code>, se saturen entre 0 i 255.</li>
+          <li>Tenen <code>map</code>, <code>filter</code>, <code>reduce</code>..., però no <code>push</code> ni <code>splice</code>.</li>
+          <li>Són vistes d'un <code>ArrayBuffer</code>; <code>DataView</code> llegeix qualsevol tipus triant l'ordre dels bytes.</li>
+          <li><code>toBase64</code>, <code>toHex</code>, <code>fromBase64</code> i <code>fromHex</code> (ES2026) converteixen bytes en text.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "aclareix(new Uint8ClampedArray([1]), 1) instanceof Uint8ClampedArray", "missatge": "aclareix torna un Uint8ClampedArray"},
+          {"js": "(function(){ const p = new Uint8ClampedArray([0, 100, 250]); const r = aclareix(p, 50); return r.join(&#39;,&#39;) === &#39;50,150,255&#39; &amp;&amp; p.join(&#39;,&#39;) === &#39;0,100,250&#39;; })()", "missatge": "aclareix([0, 100, 250], 50) torna [50, 150, 255] i l&#39;original no canvia"},
+          {"js": "aclareix(new Uint8ClampedArray([30, 200]), -60).join(&#39;,&#39;) === &#39;0,140&#39;", "missatge": "Amb una quantitat negativa, cap píxel baixa de 0"},
+          {"js": "brillantor(new Uint8ClampedArray([50, 150, 255])) === 152 &amp;&amp; brillantor(new Uint8ClampedArray([0, 255])) === 128", "missatge": "brillantor torna 152 i 128"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Retocar una imatge</h3>
+        <p>Una imatge en blanc i negre es pot guardar com una llista de píxels amb valors de 0 (negre) a 255 (blanc). Escriu dues funcions:</p>
+      <ol>
+        <li><code>aclareix(pixels, quantitat)</code>: rep un <code>Uint8ClampedArray</code> i torna un <strong><code>Uint8ClampedArray</code> nou</strong> amb <code>quantitat</code> sumada a cada píxel. Cap valor pot passar de 255 ni baixar de 0 (una quantitat negativa enfosqueix). L'original no ha de canviar.</li>
+        <li><code>brillantor(pixels)</code>: torna la mitjana dels píxels arrodonida a l'enter.</li>
+      </ol>
+      <p>Per exemple, <code>aclareix(new Uint8ClampedArray([0, 100, 250]), 50)</code> torna <code>[50, 150, 255]</code>, i <code>brillantor</code> d'aquest resultat és <code>152</code>.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  function aclareix(pixels, quantitat) {
+
+  }
+
+  function brillantor(pixels) {
+
+  }
+
+  const imatge = new Uint8ClampedArray([0, 100, 250]);
+  console.log(aclareix(imatge, 50));
+  console.log(brillantor(new Uint8ClampedArray([50, 150, 255])));
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>map</code> d'un <code>Uint8ClampedArray</code> torna un altre <code>Uint8ClampedArray</code>, i el tipus ja satura els valors.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>aclareix: <code>return pixels.map((p) =&gt; p + quantitat);</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>brillantor: suma amb <code>reduce((total, p) =&gt; total + p, 0)</code>, divideix per <code>pixels.length</code> i arrodoneix amb <code>Math.round</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  function aclareix(pixels, quantitat) {
+    return pixels.map((p) =&gt; p + quantitat);
+  }
+
+  function brillantor(pixels) {
+    const suma = pixels.reduce((total, p) =&gt; total + p, 0);
+    return Math.round(suma / pixels.length);
+  }
+
+  const imatge = new Uint8ClampedArray([0, 100, 250]);
+  console.log(aclareix(imatge, 50));
+  console.log(brillantor(new Uint8ClampedArray([50, 150, 255])));
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>map</code> crea un array tipat nou del mateix tipus i no toca l'original. Com que és un <code>Uint8ClampedArray</code>, el 300 que surt de 250 + 50 es guarda com a 255 i els valors negatius com a 0, sense haver d'escriure cap <code>if</code>. A <code>brillantor</code>, la suma es fa amb un <code>Number</code> normal (l'acumulador de <code>reduce</code>), així que no hi ha desbordament: (50 + 150 + 255) / 3 = 151,67, que arrodonit és 152.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin rang de valors té un <code>Uint8Array</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> −128 a 127</label>
+          <label><input type="radio" name="q1" value="b"> 0 a 255</label>
+          <label><input type="radio" name="q1" value="c"> 0 a 65.535</label>
+          <label><input type="radio" name="q1" value="d"> Qualsevol número</label>
+          <p class="explicacio">Uint = sense signe, 8 bits = 1 byte.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Què guarda <code>new Uint8Array([260])</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> 255</label>
+          <label><input type="radio" name="q2" value="b"> 260</label>
+          <label><input type="radio" name="q2" value="c"> 4</label>
+          <label><input type="radio" name="q2" value="d"> Un error</label>
+          <p class="explicacio">El valor dona la volta: 260 − 256 = 4.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. I <code>new Uint8ClampedArray([260])</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> 255</label>
+          <label><input type="radio" name="q3" value="b"> 260</label>
+          <label><input type="radio" name="q3" value="c"> 4</label>
+          <label><input type="radio" name="q3" value="d"> 0</label>
+          <p class="explicacio">Satura al màxim.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>4. Quin d'aquests mètodes NO tenen els arrays tipats?</legend>
+          <label><input type="radio" name="q4" value="a"> map</label>
+          <label><input type="radio" name="q4" value="b"> reduce</label>
+          <label><input type="radio" name="q4" value="c"> push</label>
+          <label><input type="radio" name="q4" value="d"> includes</label>
+          <p class="explicacio">La mida és fixa.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Què és un ArrayBuffer?</legend>
+          <label><input type="radio" name="q5" value="a"> Un array normal més ràpid</label>
+          <label><input type="radio" name="q5" value="b"> Un bloc de bytes que es llegeix a través de vistes</label>
+          <label><input type="radio" name="q5" value="c"> Una còpia d'un array</label>
+          <label><input type="radio" name="q5" value="d"> Un tipus de Set</label>
+          <p class="explicacio">Els arrays tipats i DataView són vistes del buffer.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Typed_arrays">MDN: Arrays tipats (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray">MDN: TypedArray</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8ClampedArray">MDN: Uint8ClampedArray</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView">MDN: DataView</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array/toBase64">MDN: Uint8Array.prototype.toBase64()</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

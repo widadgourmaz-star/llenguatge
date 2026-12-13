@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editors de codi · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Quines eines necessites per crear webs: editor de codi, navegadors i eines per a desenvolupadors, i com organitzar els fitxers d'un projecte.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-01-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Editors de codi</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="15"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Per què el codi s'escriu amb un editor de codi i no amb un processador de textos.</li>
+          <li>Quines eines necessites per desenvolupar webs: editor, navegadors i eines per a desenvolupadors.</li>
+          <li>Com organitzar les carpetes d'un projecte i com anomenar els fitxers.</li>
+          <li>El cicle de treball: escriure, desar i recarregar al navegador.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="text-pla">Text pla, no documents de Word</h2>
+      <p>Un fitxer HTML és un fitxer de <strong>text pla</strong>: només conté caràcters, sense format. Un processador de textos com Word o Writer desa molta informació extra (tipus de lletra, marges, estils) en un format propi, i el resultat no és un fitxer HTML vàlid.</p>
+      <p>Per això el codi s'escriu amb un <strong>editor de codi</strong>: un editor de text pensat per programar. Tècnicament n'hi hauria prou amb el Bloc de notes, però un bon editor t'estalvia molts errors.</p>
+
+      <h2 id="que-ofereix">Què t'ofereix un editor de codi</h2>
+      <ul>
+        <li><strong>Ressaltat de sintaxi:</strong> pinta etiquetes, atributs i text de colors diferents, i així veus d'un cop d'ull si has tancat bé una etiqueta.</li>
+        <li><strong>Autocompletat:</strong> quan escrius l'inici d'una etiqueta, et proposa com acabar-la i sovint tanca l'element automàticament.</li>
+        <li><strong>Abreviatures Emmet:</strong> escrius una abreviatura curta i l'editor la converteix en codi. Per exemple, <code>ul&gt;li*3</code> genera una llista <code>ul</code> amb tres elements <code>li</code> a dins.</li>
+        <li><strong>Explorador de fitxers i terminal integrats</strong>, per treballar amb tot el projecte des d'una sola finestra.</li>
+        <li><strong>Extensions</strong> per afegir funcions noves, com una vista prèvia en directe.</li>
+      </ul>
+
+      <h3 id="quin-editor">Quin editor triar</h3>
+      <p>La documentació de MDN recomana <strong>Visual Studio Code</strong>: és gratuït, funciona a Windows, macOS i Linux i té moltes extensions. Porta Emmet integrat, sense instal·lar res més. Altres editors, com <strong>Antigravity</strong>, estan basats en Visual Studio Code i funcionen pràcticament igual. A CodiClar tots els exemples serveixen per a qualsevol editor.</p>
+
+      <h2 id="navegadors">Els navegadors i les eines per a desenvolupadors</h2>
+      <p>El navegador és on comproves el resultat. És recomanable tenir-ne instal·lats almenys dos amb <strong>motors de renderitzat diferents</strong>, perquè un error pot afectar només un motor. Per exemple:</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Motor</th><th scope="col">Navegadors</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Chromium (Blink)</td><td>Google Chrome, Microsoft Edge</td></tr>
+          <tr><td>Gecko</td><td>Mozilla Firefox</td></tr>
+        </tbody>
+      </table>
+      <p>Tots els navegadors d'escriptori porten <strong>eines per a desenvolupadors</strong>, que s'obren amb <kbd>F12</kbd>. Hi pots inspeccionar l'HTML de la pàgina, veure el CSS que s'aplica a cada element i llegir els errors de JavaScript a la consola. Les faràs servir a totes les lliçons.</p>
+
+      <h2 id="carpetes">Com organitzar un projecte</h2>
+      <p>Cada web ha de tenir la seva pròpia carpeta. L'estructura més habitual és aquesta:</p>
+<pre><code>la-meva-web/
+├── index.html     ← la pàgina principal
+├── images/        ← les imatges
+├── styles/        ← els fulls d'estil CSS
+└── scripts/       ← els fitxers de JavaScript</code></pre>
+      <p>La pàgina principal es diu <code>index.html</code> perquè els servidors web reconeixen els fitxers <code>index</code> com la pàgina d'inici d'una carpeta.</p>
+
+      <h3 id="noms">Com anomenar fitxers i carpetes</h3>
+      <ul>
+        <li><strong>Tot en minúscules.</strong> La majoria de servidors web distingeixen majúscules i minúscules: per a ells, <code>Foto.jpg</code> i <code>foto.jpg</code> són fitxers diferents.</li>
+        <li><strong>Sense espais.</strong> Als enllaços, els espais es converteixen en <code>%20</code> i poden provocar errors difícils de trobar.</li>
+        <li><strong>Paraules separades amb guions:</strong> <code>contacte-alumnes.html</code> en lloc de <code>contacte alumnes.html</code>.</li>
+      </ul>
+      <div class="caixa caixa-avis">
+        <p class="caixa-titol">Compte amb les extensions amagades</p>
+        <p>Alguns sistemes amaguen l'extensió dels fitxers. Si crees el fitxer fora de l'editor, comprova que es diu <code>index.html</code> i no <code>index.html.txt</code>.</p>
+      </div>
+
+      <h2 id="cicle">El cicle de treball</h2>
+      <ol>
+        <li>Obre la carpeta del projecte a l'editor (a Visual Studio Code i a Antigravity: menú <em>File › Open Folder</em>).</li>
+        <li>Crea el fitxer <code>index.html</code> i escriu-hi el codi.</li>
+        <li>Desa'l amb <kbd>Ctrl</kbd> + <kbd>S</kbd>.</li>
+        <li>Obre'l al navegador (doble clic al fitxer).</li>
+        <li>Cada vegada que canviïs el codi, desa i recarrega la pàgina amb <kbd>F5</kbd>.</li>
+      </ol>
+      <p>Obrir el fitxer directament funciona per a la majoria d'exemples. Més endavant, alguns exemples de JavaScript necessitaran un <strong>servidor local</strong>. La manera més fàcil és una extensió de l'editor, com <em>Live Preview</em> per a Visual Studio Code, que t'ho explicarem quan calgui.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Aquest editor funciona igual que el teu: escriu a l'esquerra i mira el resultat a la dreta. Canvia el títol i afegeix-hi un paràgraf nou.</p>
+      <div class="editor" data-titol="Prova-ho: el teu primer codi">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false"><h1>La meva primera web</h1>
+<p>Aquest text l'he escrit amb un editor de codi.</p></textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Escriure HTML amb un processador de textos</h3>
+          <p>Word o Writer desen el document en el seu propi format. El navegador no hi trobarà un HTML vàlid. Fes servir sempre un editor de codi.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>No desar abans de recarregar</h3>
+          <p>El navegador mostra el fitxer tal com està desat al disc. Si canvies el codi però no deses, recarregar no canviarà res. Molts editors mostren un punt a la pestanya quan hi ha canvis sense desar.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Noms de fitxers amb majúscules i espais</h3>
+          <p>A l'ordinador pot funcionar, però quan publiquis la web en un servidor, els enllaços poden deixar de funcionar.</p>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>Pagina Contacte.HTML
+Fotos/Logo Institut.PNG</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>contacte.html
+images/logo-institut.png</code></pre>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>L'HTML és text pla: s'escriu amb un editor de codi, no amb un processador de textos.</li>
+          <li>Un bon editor ofereix ressaltat de sintaxi, autocompletat, Emmet i extensions.</li>
+          <li>Prova les webs en almenys dos navegadors amb motors diferents i fes servir les eines per a desenvolupadors (<kbd>F12</kbd>).</li>
+          <li>Cada projecte té la seva carpeta, amb <code>index.html</code> com a pàgina principal.</li>
+          <li>Noms de fitxers en minúscules, sense espais i amb guions.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "h1", "noBuit": true, "missatge": "Un títol principal h1 amb text"},
+          {"selector": "p", "minim": 2, "noBuit": true, "missatge": "Almenys dos paràgrafs p amb text"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">Prepara el teu entorn de treball</h3>
+        <p><strong>Enunciat:</strong> aquesta activitat es fa al teu ordinador.</p>
+        <ol>
+          <li>Crea una carpeta anomenada <code>practiques-html</code>.</li>
+          <li>Obre-la amb el teu editor de codi i crea-hi les carpetes <code>images</code>, <code>styles</code> i <code>scripts</code>.</li>
+          <li>Crea el fitxer <code>index.html</code> amb un títol <code>&lt;h1&gt;</code> i dos paràgrafs <code>&lt;p&gt;</code>: un que digui quin editor fas servir i un altre amb els navegadors que tens instal·lats.</li>
+          <li>Obre <code>index.html</code> en dos navegadors diferents i comprova que es veu igual.</li>
+          <li>Prem <kbd>F12</kbd> en un dels navegadors i busca el teu <code>&lt;h1&gt;</code> a la pestanya on es mostra l'HTML (s'anomena <em>Elements</em> a Chrome i Edge, i <em>Inspector</em> a Firefox).</li>
+        </ol>
+        <p><strong>Resultat esperat:</strong> una carpeta amb <code>index.html</code> i tres subcarpetes, i la pàgina oberta al navegador. Per comprovar el codi, enganxa el contingut del teu <code>index.html</code> aquí sota i prem Comprova.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"><!-- Enganxa aquí el codi del teu index.html --></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>A Visual Studio Code i a Antigravity, a l'explorador de fitxers de l'esquerra hi ha botons per crear un fitxer nou i una carpeta nova. També ho pots fer amb el botó dret del ratolí.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Si al navegador hi veus el codi en lloc de la pàgina, segurament el fitxer no acaba en <code>.html</code>. Revisa'n el nom.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Les meves pràctiques d'HTML&lt;/h1&gt;
+&lt;p&gt;Faig servir l'editor Visual Studio Code.&lt;/p&gt;
+&lt;p&gt;Tinc instal·lats Firefox i Chrome.&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> el fitxer es diu <code>index.html</code>, en minúscules, i és dins la carpeta del projecte. Firefox (Gecko) i Chrome (Chromium) tenen motors diferents, així que si es veu bé a tots dos, és més probable que es vegi bé a tot arreu.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>1. Per què no s'ha d'escriure HTML amb Word?</legend>
+          <label><input type="radio" name="q1" value="a"> Perquè Word no deixa escriure els signes &lt; i &gt;</label>
+          <label><input type="radio" name="q1" value="b"> Perquè els fitxers de Word són massa grans</label>
+          <label><input type="radio" name="q1" value="c"> Perquè desa el document en un format propi amb format extra, no en text pla</label>
+          <p class="explicacio">Un fitxer HTML ha de ser text pla. Un processador de textos hi afegeix informació de format en el seu propi format de fitxer.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quin nom de fitxer segueix les bones pràctiques?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>Horari Classes.html</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>horari-classes.html</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>HorariClasses.HTML</code></label>
+          <p class="explicacio">Minúscules, sense espais i amb les paraules separades per guions.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Amb quins navegadors és millor provar una web?</legend>
+          <label><input type="radio" name="q3" value="a"> Amb almenys dos que tinguin motors diferents, com Firefox i Chrome</label>
+          <label><input type="radio" name="q3" value="b"> Amb Chrome i Edge, perquè són els més utilitzats</label>
+          <label><input type="radio" name="q3" value="c"> N'hi ha prou amb un, perquè tots mostren igual les pàgines</label>
+          <p class="explicacio">Chrome i Edge fan servir el mateix motor (Chromium). Per detectar errors que només afecten un motor, cal provar-ne almenys dos de diferents.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>4. Has canviat el codi i recarregues el navegador, però no canvia res. Què és el més probable?</legend>
+          <label><input type="radio" name="q4" value="a"> Que el navegador està espatllat</label>
+          <label><input type="radio" name="q4" value="b"> Que cal reiniciar l'ordinador</label>
+          <label><input type="radio" name="q4" value="c"> Que no has desat el fitxer</label>
+          <p class="explicacio">El navegador llegeix el fitxer desat al disc. Desa amb Ctrl + S i torna a recarregar.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup/Installing_software">MDN: Installing basic software</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup/Dealing_with_files">MDN: Dealing with files</a></li>
+        <li><a href="https://code.visualstudio.com/docs/languages/emmet">Visual Studio Code: Emmet</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SVG · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Gràfics vectorials amb SVG dins de l&#x27;HTML: l&#x27;element svg i viewBox, les formes bàsiques (rect, circle, ellipse, line, polyline, polygon, path, text), fill i stroke, estil amb CSS i accessibilitat.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-09-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>SVG</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què és SVG i per què no es pixela.</li>
+          <li>Com posar un SVG dins de l'HTML i què fa <code>viewBox</code>.</li>
+          <li>Com dibuixar les formes bàsiques i donar-los color amb <code>fill</code> i <code>stroke</code>.</li>
+          <li>Com fer un SVG accessible i quan fer-lo servir en lloc de canvas.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">Què és SVG</h2>
+      <p><strong>SVG</strong> (<i lang="en">Scalable Vector Graphics</i>) és un format de gràfics <strong>vectorials</strong>: en lloc de guardar píxels, guarda formes («un cercle de radi 40 al punt 50, 50»). Per això es veu nítid a qualsevol mida, i els fitxers d'icones i logotips són molt petits.</p>
+      <p>Un SVG és un document en format XML. Es pot fer servir de dues maneres:</p>
+      <ul>
+  <li>Com una imatge: <code>&lt;img src="logo.svg" alt="Institut Exemple"&gt;</code>.</li>
+  <li><strong>Dins de l'HTML</strong> (en línia), amb l'element <code>&lt;svg&gt;</code>. Així cada forma és un element de la pàgina, i la pots canviar amb CSS i JavaScript.</li>
+</ul>
+      <pre><code>&lt;svg width="120" height="120" viewBox="0 0 100 100"&gt;
+  &lt;circle cx="50" cy="50" r="40" fill="#1d4ed8" /&gt;
+&lt;/svg&gt;</code></pre>
+      <h2 id="viewbox">width, height i viewBox</h2>
+      <ul>
+  <li><code>width</code> i <code>height</code>: la mida que ocupa l'SVG a la pàgina.</li>
+  <li><code>viewBox="x y amplada alçada"</code>: el sistema de coordenades de dins. Amb <code>viewBox="0 0 100 100"</code>, el dibuix fa 100 unitats d'ample, i el navegador les escala a la mida de <code>width</code> i <code>height</code>.</li>
+</ul>
+      <p>Gràcies al <code>viewBox</code>, pots canviar només <code>width</code> i <code>height</code> (o la mida amb CSS) i tot el dibuix s'escala sense deformar-se. Com al canvas, la <code>y</code> creix <strong>cap avall</strong>.</p>
+      <h2 id="formes">Les formes bàsiques</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Element</th><th scope="col">Atributs principals</th></tr></thead>
+    <tbody>
+      <tr><td><code>&lt;rect&gt;</code></td><td><code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>; <code>rx</code> per arrodonir les cantonades</td></tr>
+      <tr><td><code>&lt;circle&gt;</code></td><td><code>cx</code>, <code>cy</code> (centre), <code>r</code> (radi)</td></tr>
+      <tr><td><code>&lt;ellipse&gt;</code></td><td><code>cx</code>, <code>cy</code>, <code>rx</code>, <code>ry</code> (radis horitzontal i vertical)</td></tr>
+      <tr><td><code>&lt;line&gt;</code></td><td><code>x1</code>, <code>y1</code>, <code>x2</code>, <code>y2</code> (necessita <code>stroke</code> per veure's)</td></tr>
+      <tr><td><code>&lt;polyline&gt;</code></td><td><code>points="x,y x,y ..."</code>: una línia de diversos trams, oberta</td></tr>
+      <tr><td><code>&lt;polygon&gt;</code></td><td><code>points="..."</code>: com <code>polyline</code>, però tancada</td></tr>
+      <tr><td><code>&lt;path&gt;</code></td><td><code>d="..."</code>: qualsevol forma, amb ordres (<code>M</code> mou, <code>L</code> línia, <code>C</code> corba, <code>Z</code> tanca...)</td></tr>
+      <tr><td><code>&lt;text&gt;</code></td><td><code>x</code>, <code>y</code>: text dins de l'SVG</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>Els elements de forma no tenen contingut i es tanquen amb <code>/&gt;</code>. Dins d'un <code>&lt;svg&gt;</code>, aquesta barra és vàlida i habitual.</p>
+      <h2 id="colors">Colors: fill i stroke</h2>
+      <ul>
+  <li><code>fill</code>: el color de dins. Per defecte, negre. <code>fill="none"</code> el deixa buit.</li>
+  <li><code>stroke</code>: el color de la vora. Per defecte, cap.</li>
+  <li><code>stroke-width</code>: el gruix de la vora.</li>
+</ul>
+      <p>Aquests atributs també són propietats CSS. Així pots donar estil a l'SVG des del full d'estil, fins i tot amb <code>:hover</code>:</p>
+      <pre><code>&lt;style&gt;
+  .estrella { fill: #f59e0b; stroke: #b45309; stroke-width: 2; }
+  .estrella:hover { fill: #fbbf24; }
+&lt;/style&gt;
+
+&lt;svg width="100" height="100" viewBox="0 0 100 100"&gt;
+  &lt;polygon class="estrella" points="50,5 61,38 95,38 67,58 78,92 50,72 22,92 33,58 5,38 39,38" /&gt;
+&lt;/svg&gt;</code></pre>
+      <h2 id="path">Un tast de path</h2>
+      <p><code>&lt;path&gt;</code> pot dibuixar qualsevol forma. Les icones que trobaràs a internet són gairebé totes <code>path</code>:</p>
+      <pre><code>&lt;!-- Una casa: M = mou-te a, L = línia fins a, Z = tanca la forma --&gt;
+&lt;path d="M 10 50 L 50 10 L 90 50 L 90 90 L 10 90 Z" fill="#1d4ed8" /&gt;</code></pre>
+      <p>No cal aprendre's les ordres de memòria: els programes de disseny (Inkscape, Figma, Illustrator) exporten l'SVG per tu.</p>
+      <h2 id="accessibilitat">Accessibilitat</h2>
+      <ul>
+  <li>Si l'SVG <strong>transmet informació</strong> (un logotip, un gràfic), posa-hi <code>role="img"</code> i un <code>&lt;title&gt;</code> com a primer fill, connectat amb <code>aria-labelledby</code>:</li>
+</ul>
+      <pre><code>&lt;svg role="img" aria-labelledby="titol-logo" width="64" height="64" viewBox="0 0 64 64"&gt;
+  &lt;title id="titol-logo"&gt;Logotip de l'Institut Exemple&lt;/title&gt;
+  ...
+&lt;/svg&gt;</code></pre>
+      <ul>
+  <li>Si és <strong>decoratiu</strong> (una icona al costat d'un text que ja diu el mateix), amaga'l amb <code>aria-hidden="true"</code>.</li>
+</ul>
+      <h2 id="svg-canvas">SVG o canvas?</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">SVG</th><th scope="col">Canvas</th></tr></thead>
+    <tbody>
+      <tr><td>Vectorial: nítid a qualsevol mida</td><td>Mapa de bits: es pixela en ampliar</td></tr>
+      <tr><td>Cada forma és un element: CSS, esdeveniments, accessibilitat</td><td>Només hi ha píxels: tot es fa amb JavaScript</td></tr>
+      <tr><td>Ideal per a icones, logotips, il·lustracions i gràfics amb pocs elements</td><td>Ideal per a jocs, milers d'elements i edició de fotos</td></tr>
+    </tbody>
+  </table>
+</div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia els colors i les coordenades. Passa el ratolí per sobre de l'estrella. Canvia <code>width</code> i <code>height</code> de l'<code>&lt;svg&gt;</code> i mira com s'escala tot.</p>
+      <div class="editor" data-titol="Prova-ho: formes SVG">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  .estrella { fill: #f59e0b; stroke: #b45309; stroke-width: 2; }
+  .estrella:hover { fill: #fde047; }
+&lt;/style&gt;
+
+&lt;svg width="320" height="200" viewBox="0 0 320 200" role="img" aria-labelledby="titol"&gt;
+  &lt;title id="titol"&gt;Paisatge amb casa, sol i estrella&lt;/title&gt;
+  &lt;rect x="0" y="0" width="320" height="200" fill="#e0f2fe" /&gt;
+  &lt;circle cx="270" cy="45" r="25" fill="#f59e0b" /&gt;
+  &lt;ellipse cx="80" cy="40" rx="40" ry="15" fill="white" /&gt;
+  &lt;line x1="0" y1="170" x2="320" y2="170" stroke="#15803d" stroke-width="4" /&gt;
+  &lt;path d="M 40 170 L 40 120 L 80 85 L 120 120 L 120 170 Z" fill="#1d4ed8" /&gt;
+  &lt;rect x="70" y="140" width="20" height="30" fill="#fbbf24" /&gt;
+  &lt;polyline points="150,160 180,120 210,150 240,110" fill="none" stroke="#7c3aed" stroke-width="3" /&gt;
+  &lt;polygon class="estrella" points="200,20 206,37 224,37 210,48 215,65 200,55 185,65 190,48 176,37 194,37" /&gt;
+  &lt;text x="150" y="195" font-family="sans-serif" font-size="14"&gt;Hola, SVG!&lt;/text&gt;
+&lt;/svg&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Una línia sense stroke</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;line x1="0" y1="0" x2="100" y2="100" /&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;line x1="0" y1="0" x2="100" y2="100" stroke="black" /&gt;</code></pre>
+          <p>Les línies no tenen emplenat: sense <code>stroke</code>, no es veuen.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>SVG sense viewBox que no s'escala</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;svg width="200" height="200"&gt;
+  &lt;circle cx="50" cy="50" r="40" /&gt;
+&lt;/svg&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;svg width="200" height="200" viewBox="0 0 100 100"&gt;
+  &lt;circle cx="50" cy="50" r="40" /&gt;
+&lt;/svg&gt;</code></pre>
+          <p>Sense <code>viewBox</code>, en fer l'SVG més gran el dibuix no creix: només hi ha més espai buit.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>SVG informatiu sense nom accessible</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;svg width="64" height="64"&gt;...&lt;/svg&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;svg role="img" aria-labelledby="t" width="64" height="64"&gt;
+  &lt;title id="t"&gt;Logotip de l'institut&lt;/title&gt;
+  ...
+&lt;/svg&gt;</code></pre>
+          <p>El lector de pantalla no sabria què és.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>SVG és vectorial: nítid a qualsevol mida. Es pot fer servir amb <code>&lt;img&gt;</code> o en línia amb <code>&lt;svg&gt;</code>.</li>
+          <li><code>viewBox</code> defineix les coordenades de dins i fa que el dibuix s'escali.</li>
+          <li>Formes: <code>rect</code>, <code>circle</code>, <code>ellipse</code>, <code>line</code>, <code>polyline</code>, <code>polygon</code>, <code>path</code> i <code>text</code>.</li>
+          <li><code>fill</code> (dins) i <code>stroke</code> (vora) també es poden posar amb CSS.</li>
+          <li>Informatiu: <code>role="img"</code> i <code>&lt;title&gt;</code>; decoratiu: <code>aria-hidden="true"</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "svg[viewBox=\"0 0 60 160\"][width=\"60\"][height=\"160\"]", "missatge": "Un svg amb viewBox=\"0 0 60 160\", width=\"60\" i height=\"160\""},
+          {"selector": "svg rect[rx]", "missatge": "Un rect amb rx (cantonades arrodonides)"},
+          {"selector": "svg circle[cx][cy][r]", "minim": 3, "missatge": "Tres circle amb cx, cy i r"},
+          {"selector": "svg[role=\"img\"]", "missatge": "L’svg amb role=\"img\""},
+          {"selector": "svg > title", "noBuit": true, "missatge": "Un title dins de l’svg"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La icona del semàfor</h3>
+        <p><strong>Enunciat:</strong> dibuixa un semàfor amb SVG:
+<ol>
+  <li>Un <code>&lt;svg&gt;</code> amb <code>viewBox="0 0 60 160"</code>, <code>width="60"</code> i <code>height="160"</code>.</li>
+  <li>Un rectangle gris fosc amb les cantonades arrodonides (<code>rx</code>) que faci de caixa.</li>
+  <li>Tres cercles (vermell, groc i verd) un sota l'altre.</li>
+  <li>Que sigui accessible: <code>role="img"</code> i un <code>&lt;title&gt;</code> «Semàfor en vermell».</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Semàfor&lt;/h1&gt;
+
+</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>La caixa: <code>&lt;rect x="0" y="0" width="60" height="160" rx="10" fill="#333" /&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Els cercles, centrats a <code>cx="30"</code> i a alçades diferents: <code>cy="30"</code>, <code>cy="80"</code> i <code>cy="130"</code>, amb <code>r="20"</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Semàfor&lt;/h1&gt;
+
+&lt;svg role="img" aria-labelledby="titol-semafor" width="60" height="160" viewBox="0 0 60 160"&gt;
+  &lt;title id="titol-semafor"&gt;Semàfor en vermell&lt;/title&gt;
+  &lt;rect x="0" y="0" width="60" height="160" rx="10" fill="#333" /&gt;
+  &lt;circle cx="30" cy="30" r="20" fill="#ef4444" /&gt;
+  &lt;circle cx="30" cy="80" r="20" fill="#78350f" /&gt;
+  &lt;circle cx="30" cy="130" r="20" fill="#14532d" /&gt;
+&lt;/svg&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> el <code>viewBox</code> defineix un espai de 60 × 160 unitats on es col·loquen la caixa i els tres cercles. El vermell té un color viu i els altres, apagats, i per això el semàfor «està en vermell». <code>role="img"</code> i el <code>&lt;title&gt;</code> connectat amb <code>aria-labelledby</code> fan que un lector de pantalla digui «Semàfor en vermell, imatge».</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Per què un SVG no es pixela en ampliar-lo?</legend>
+          <label><input type="radio" name="q1" value="a"> Perquè té molta resolució</label>
+          <label><input type="radio" name="q1" value="b"> Perquè guarda formes, no píxels</label>
+          <label><input type="radio" name="q1" value="c"> Perquè el navegador el comprimeix</label>
+          <p class="explicacio">És un format vectorial.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Què fa l'atribut <code>viewBox</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Defineix el sistema de coordenades de dins i permet escalar el dibuix</label>
+          <label><input type="radio" name="q2" value="b"> Posa una vora</label>
+          <label><input type="radio" name="q2" value="c"> Amaga el que surt fora</label>
+          <p class="explicacio">El dibuix s'escala a la mida de <code>width</code> i <code>height</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quin atribut dona el color de dins d'una forma SVG?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>color</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>fill</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>stroke</code></label>
+          <p class="explicacio"><code>stroke</code> és el color de la vora.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Vols fer un joc amb milers d'objectes que es mouen. Què és més adequat?</legend>
+          <label><input type="radio" name="q4" value="a"> SVG</label>
+          <label><input type="radio" name="q4" value="b"> Canvas</label>
+          <label><input type="radio" name="q4" value="c"> Una taula</label>
+          <p class="explicacio">Canvas és més ràpid amb molts elements.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch">Tutorial d'SVG</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/svg">L'element svg</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

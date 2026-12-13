@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Optimització · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Com fer que el CSS no alenteixi la pàgina: per què el CSS bloqueja el pintat, fulls d&#x27;estil amb l&#x27;atribut media, evitar @import, minificar i comprimir, treure el CSS que no s&#x27;usa, animar només transform i opacity, will-change amb mesura, font-display per a les fonts i content-visibility per a pàgines llargues.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/multimedia.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-15-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Optimització</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="45"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Entendre per què el CSS bloqueja el pintat de la pàgina i com reduir-ne l'efecte.</li>
+          <li>Reduir el pes del CSS: minificar, comprimir i treure el que no s'usa.</li>
+          <li>Fer animacions fluides i fer servir <code>will-change</code> només quan cal.</li>
+          <li>Fer servir <code>font-display</code> i <code>content-visibility</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="bloqueja">El CSS bloqueja el pintat</h2>
+      <p>El navegador no pinta la pàgina fins que no té el CSS que li cal: si no, es veuria un moment sense estils i després «saltaria». Per això el CSS és un recurs <strong>que bloqueja el pintat</strong> (<em>render-blocking</em>). No és dolent, però vol dir que com més gran i lent sigui el CSS principal, més triga a aparèixer la pàgina.</p>
+      <h3>L'atribut media</h3>
+      <p>Si un full d'estils només s'aplica en certes condicions, digues-ho amb <code>media</code>. El navegador el descarrega igualment, però <strong>no espera</strong> per pintar:</p>
+      <pre><code>&lt;link rel="stylesheet" href="estils.css"&gt;
+&lt;link rel="stylesheet" href="impressio.css" media="print"&gt;
+&lt;link rel="stylesheet" href="pantalla-gran.css" media="(width &gt;= 1200px)"&gt;</code></pre>
+      <h3>Evita @import</h3>
+      <p><code>@import url("altre.css");</code> dins d'un fitxer CSS fa que el navegador no descobreixi el segon fitxer fins que no ha descarregat i llegit el primer: es descarreguen <strong>un darrere l'altre</strong>. Amb diversos <code>&lt;link&gt;</code> a l'HTML, es descarreguen alhora.</p>
+      <h2 id="pes">Menys pes</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Tècnica</th><th>Què és</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Minificar</strong></td><td>Treure espais, salts de línia i comentaris. Ho fan eines com Lightning CSS, esbuild o cssnano, normalment dins del procés de publicació. Treballes amb el fitxer llegible i publiques el minificat.</td></tr>
+    <tr><td><strong>Comprimir</strong></td><td>El servidor envia el CSS comprimit (gzip o Brotli) i el navegador el descomprimeix. Es configura al servidor; la majoria d'allotjaments ja ho fan.</td></tr>
+    <tr><td><strong>Treure el que no s'usa</strong></td><td>El navegador llegeix totes les regles, s'usin o no. A Chrome, la pestanya <strong>Coverage</strong> de les eines de desenvolupador marca en vermell el CSS que no s'ha fet servir.</td></tr>
+  </tbody>
+</table>
+</div>
+      <div class="caixa caixa-nota">
+La velocitat dels <strong>selectors</strong> gairebé mai és un problema real: els navegadors actuals són molt ràpids. Escriu selectors clars i simples per poder-los mantenir, no per guanyar microsegons.
+</div>
+      <h2 id="animacions">Animacions fluides</h2>
+      <p>Ho vas veure al mòdul d'efectes: anima <code>transform</code> i <code>opacity</code> (i <code>filter</code>). Animar <code>width</code>, <code>height</code>, <code>top</code>, <code>left</code> o <code>margin</code> obliga a recalcular la disposició de la pàgina a cada fotograma.</p>
+      <h3>will-change, amb mesura</h3>
+      <p><code>will-change: transform</code> avisa el navegador que un element s'animarà, perquè s'hi prepari. Però consumeix memòria. MDN diu que és un <strong>últim recurs</strong> per a problemes de rendiment que ja tens, no per prevenir-los. No el posis mai a molts elements (i encara menys a <code>*</code>).</p>
+      <h2 id="fonts">Fonts: font-display</h2>
+      <p>Mentre una font web es descarrega, el navegador pot amagar el text (i la pàgina sembla buida). <code>font-display</code> dins de <code>@font-face</code> ho controla:</p>
+      <pre><code>@font-face {
+  font-family: "Lletra";
+  src: url("lletra.woff2") format("woff2");
+  font-display: swap;   /* mostra el text amb una font del sistema i canvia quan arribi */
+}</code></pre>
+      <p><code>swap</code> mostra el text de seguida; <code>fallback</code> i <code>optional</code> són més prudents i, si la font triga, es queden amb la del sistema. Fes servir el format <strong>WOFF2</strong>, que és el més comprimit.</p>
+      <h2 id="content-visibility">Pàgines llargues: content-visibility</h2>
+      <pre><code>.seccio {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 500px;
+}</code></pre>
+      <p>Amb <code>auto</code>, el navegador <strong>no dibuixa</strong> les seccions que queden lluny de la zona visible fins que t'hi acostes. <code>contain-intrinsic-size</code> li dona una alçada provisional perquè la barra de desplaçament no salti. El contingut continua disponible per a la cerca de la pàgina, el tabulador i els lectors de pantalla. Funciona a tots els navegadors principals des del setembre del 2024.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Les dues caixes fan el mateix moviment. La primera anima <code>left</code> (el navegador recalcula la disposició a cada fotograma); la segona, <code>transform</code>. En una pàgina senzilla no notaràs la diferència, però a les eines de desenvolupador (pestanya Performance) es veu la feina de més.</p>
+      <div class="editor" data-titol="Prova-ho: animar left contra transform">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .caixa {
+    position: relative;
+    width: 120px;
+    margin: 12px 0;
+    padding: 12px;
+    border-radius: 6px;
+    background: #ccfbf1;
+  }
+  @keyframes amb-left {
+    from { left: 0; }
+    to { left: 200px; }
+  }
+  @keyframes amb-transform {
+    from { transform: translateX(0); }
+    to { transform: translateX(200px); }
+  }
+  .lenta { animation: amb-left 2s ease-in-out infinite alternate; }
+  .rapida { animation: amb-transform 2s ease-in-out infinite alternate; }
+  @media (prefers-reduced-motion: reduce) {
+    .caixa { animation: none; }
+  }
+&lt;/style&gt;
+
+&lt;div class="caixa lenta"&gt;left&lt;/div&gt;
+&lt;div class="caixa rapida"&gt;transform&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>@import en cadena</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>/* estils.css */
+@import url("base.css");
+@import url("components.css");</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;link rel="stylesheet" href="base.css"&gt;
+&lt;link rel="stylesheet" href="components.css"&gt;</code></pre>
+          <p>Amb <code>&lt;link&gt;</code>, es descarreguen alhora.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>will-change a tot arreu</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>* { will-change: transform; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.menu-lateral { will-change: transform; }   /* només si hi ha un problema real */</code></pre>
+          <p>Consumeix memòria; és un últim recurs.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Text invisible mentre carrega la font</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>@font-face { font-family: "Lletra"; src: url("lletra.woff2"); }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>@font-face { font-family: "Lletra"; src: url("lletra.woff2") format("woff2"); font-display: swap; }</code></pre>
+          <p>Amb <code>swap</code>, el text es veu des del primer moment.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Publicar el CSS sense minificar ni comprimir</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;!-- estils.css: 180 KB amb comentaris i espais --&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;!-- estils.min.css, servit amb gzip o Brotli --&gt;</code></pre>
+          <p>El mateix CSS pot pesar una fracció.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>El CSS bloqueja el pintat: CSS principal petit i ràpid.</li>
+          <li><code>&lt;link media="print"&gt;</code> i altres condicions: es descarrega però no bloqueja.</li>
+          <li>Evita <code>@import</code>: els fitxers es descarreguen un darrere l'altre.</li>
+          <li>Minifica, comprimeix (gzip o Brotli) i treu el CSS que no s'usa (pestanya Coverage).</li>
+          <li>Anima <code>transform</code> i <code>opacity</code>; <code>will-change</code> només com a últim recurs.</li>
+          <li><code>font-display: swap</code> i WOFF2; <code>content-visibility: auto</code> per a seccions llargues.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": "*", "propietat": "will-change", "cap": true, "missatge": "Sense will-change a tots els elements"},
+          {"css": "@font-face", "propietat": "font-display", "valor": "swap", "missatge": "@font-face amb font-display: swap"},
+          {"css": ["@keyframes entra from", "@keyframes entra 0%"], "propietat": "transform", "valors": ["translateX(-100%)", "translate(-100%)", "translate(-100%, 0)"], "missatge": "@keyframes entra: from amb transform: translateX(-100%)"},
+          {"css": ["@keyframes entra to", "@keyframes entra 100%"], "propietat": "transform", "valors": ["translateX(0)", "translate(0)", "translate(0, 0)", "none"], "missatge": "@keyframes entra: to amb transform: translateX(0)"},
+          {"css": ["@keyframes entra from", "@keyframes entra to"], "propietat": "left", "cap": true, "missatge": "@keyframes entra sense left"},
+          {"css": ".seccio", "propietat": "content-visibility", "valor": "auto", "missatge": ".seccio amb content-visibility: auto"},
+          {"css": ".seccio", "propietat": "contain-intrinsic-size", "valor": "auto 400px", "missatge": ".seccio amb contain-intrinsic-size: auto 400px"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">El CSS lent de la web de l'hort escolar</h3>
+        <p>Aquest CSS funciona, però té quatre problemes de rendiment. Arregla'ls.</p>
+      <p><strong>Enunciat:</strong>
+<ol>
+  <li>Treu la regla <code>* { will-change: transform; }</code>.</li>
+  <li>A <code>@font-face</code>, afegeix <code>font-display: swap</code>.</li>
+  <li>Canvia l'animació <code>entra</code> perquè faci servir <code>transform</code> en lloc de <code>left</code>: <code>from</code> amb <code>transform: translateX(-100%)</code> i <code>to</code> amb <code>transform: translateX(0)</code>.</li>
+  <li><code>.seccio</code>: <code>content-visibility: auto</code> i <code>contain-intrinsic-size: auto 400px</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  * {
+    will-change: transform;
+  }
+  @font-face {
+    font-family: "Lletra CodiClar";
+    src: url("exemple/lletra.woff2") format("woff2");
+  }
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  h1 {
+    font-family: "Lletra CodiClar", system-ui, sans-serif;
+  }
+  @keyframes entra {
+    from { left: -100%; }
+    to { left: 0; }
+  }
+  .avis {
+    position: relative;
+    margin: 16px;
+    padding: 12px;
+    background: #fef3c7;
+    animation: entra 0.6s ease-out;
+  }
+  .seccio {
+    padding: 16px;
+    border-top: 1px solid #cbd5e1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .avis { animation: none; }
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;L'hort de l'institut&lt;/h1&gt;
+&lt;p class="avis"&gt;Dijous plantem tomaqueres. Porta guants!&lt;/p&gt;
+&lt;section class="seccio"&gt;&lt;h2&gt;Què hi cultivem&lt;/h2&gt;&lt;p&gt;Enciams, tomàquets, mongetes i herbes aromàtiques.&lt;/p&gt;&lt;/section&gt;
+&lt;section class="seccio"&gt;&lt;h2&gt;Calendari&lt;/h2&gt;&lt;p&gt;Reg els dilluns i dijous a l'hora del pati.&lt;/p&gt;&lt;/section&gt;
+&lt;section class="seccio"&gt;&lt;h2&gt;Qui hi participa&lt;/h2&gt;&lt;p&gt;Alumnat de primer i el club de ciències.&lt;/p&gt;&lt;/section&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Esborra la regla <code>*</code> sencera.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Amb <code>transform</code>, ja no cal <code>position: relative</code> a <code>.avis</code> (però no fa nosa).</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>translateX(-100%)</code> mou l'element el 100% de la seva pròpia amplada.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  @font-face {
+    font-family: "Lletra CodiClar";
+    src: url("exemple/lletra.woff2") format("woff2");
+    font-display: swap;
+  }
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  h1 {
+    font-family: "Lletra CodiClar", system-ui, sans-serif;
+  }
+  @keyframes entra {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+  }
+  .avis {
+    margin: 16px;
+    padding: 12px;
+    background: #fef3c7;
+    animation: entra 0.6s ease-out;
+  }
+  .seccio {
+    padding: 16px;
+    border-top: 1px solid #cbd5e1;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 400px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .avis { animation: none; }
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;L'hort de l'institut&lt;/h1&gt;
+&lt;p class="avis"&gt;Dijous plantem tomaqueres. Porta guants!&lt;/p&gt;
+&lt;section class="seccio"&gt;&lt;h2&gt;Què hi cultivem&lt;/h2&gt;&lt;p&gt;Enciams, tomàquets, mongetes i herbes aromàtiques.&lt;/p&gt;&lt;/section&gt;
+&lt;section class="seccio"&gt;&lt;h2&gt;Calendari&lt;/h2&gt;&lt;p&gt;Reg els dilluns i dijous a l'hora del pati.&lt;/p&gt;&lt;/section&gt;
+&lt;section class="seccio"&gt;&lt;h2&gt;Qui hi participa&lt;/h2&gt;&lt;p&gt;Alumnat de primer i el club de ciències.&lt;/p&gt;&lt;/section&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Sense <code>will-change</code> a tot arreu, el navegador no reserva memòria per a res. El títol es veu des del primer moment amb una font del sistema i canvia quan arriba la lletra. L'avís entra amb <code>transform</code>, que no obliga a recalcular la pàgina a cada fotograma. I les seccions que queden lluny de la pantalla no es dibuixen fins que hi arribes (en aquesta pàgina tan curta no es nota, però en una de llarga sí).</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què fa <code>media="print"</code> en un <code>&lt;link&gt;</code> de CSS?</legend>
+          <label><input type="radio" name="q1" value="a"> No el descarrega mai</label>
+          <label><input type="radio" name="q1" value="b"> El descarrega, però no bloqueja el pintat de la pantalla</label>
+          <label><input type="radio" name="q1" value="c"> El carrega primer</label>
+          <p class="explicacio">Només s'aplica en imprimir.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Per què s'aconsella evitar <code>@import</code> als fitxers CSS?</legend>
+          <label><input type="radio" name="q2" value="a"> Perquè no funciona</label>
+          <label><input type="radio" name="q2" value="b"> Perquè els fitxers es descarreguen un darrere l'altre</label>
+          <label><input type="radio" name="q2" value="c"> Perquè no accepta URL</label>
+          <p class="explicacio">Amb <code>&lt;link&gt;</code> es descarreguen alhora.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Com saps quin CSS no fa servir una pàgina?</legend>
+          <label><input type="radio" name="q3" value="a"> Amb la pestanya Coverage de les eines de Chrome</label>
+          <label><input type="radio" name="q3" value="b"> Mirant la mida del fitxer</label>
+          <label><input type="radio" name="q3" value="c"> No es pot saber</label>
+          <p class="explicacio">Marca en vermell les regles no utilitzades.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què diu MDN de <code>will-change</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Que s'ha de posar a tots els elements animats</label>
+          <label><input type="radio" name="q4" value="b"> Que és un últim recurs per a problemes de rendiment reals</label>
+          <label><input type="radio" name="q4" value="c"> Que ja no existeix</label>
+          <p class="explicacio">Consumeix memòria.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. Què fa <code>font-display: swap</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> Mostra el text amb una font del sistema i la canvia quan arriba la font web</label>
+          <label><input type="radio" name="q5" value="b"> Amaga el text fins que arriba la font</label>
+          <label><input type="radio" name="q5" value="c"> Canvia la font cada cop que es carrega la pàgina</label>
+          <p class="explicacio">El text no queda invisible.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Performance/CSS">Optimització del CSS (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/content-visibility">content-visibility</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-face/font-display">font-display</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

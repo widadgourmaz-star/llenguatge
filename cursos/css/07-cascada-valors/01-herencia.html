@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Herència · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Per què el color que poses al body arriba a tots els paràgrafs però la vora no: quines propietats s&#x27;hereten, quines no, i com controlar-ho amb inherit, initial, unset i revert.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-07-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Herència</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què vol dir que una propietat s'hereta.</li>
+          <li>Quines propietats s'hereten i quines no.</li>
+          <li>Com forçar o desfer l'herència amb les paraules clau universals.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">Què és l'herència</h2>
+      <p>Alguns valors passen automàticament de pare a fills. Si escrius:</p>
+      <pre><code>body {
+  color: #1e293b;
+  font-family: system-ui, sans-serif;
+}</code></pre>
+      <p>tots els paràgrafs, títols, llistes i enllaços de dins del <code>body</code> tenen aquesta lletra, sense haver-ho d'escriure per a cadascun. És l'<strong>herència</strong>, i és el motiu pel qual els estils generals es posen al <code>body</code> (o a <code>:root</code>).</p>
+      <p>Un fill <strong>només</strong> hereta si cap regla no li dona un valor propi. Qualsevol regla que el seleccioni directament guanya sobre el valor heretat, encara que sigui molt poc específica.</p>
+      <h2 id="quines">Quines propietats s'hereten</h2>
+      <p>La regla general: s'hereten les propietats del <strong>text</strong>; no s'hereten les de la <strong>caixa</strong>.</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>S'hereten (text)</th><th>No s'hereten (caixa)</th></tr></thead>
+  <tbody>
+    <tr><td><code>color</code></td><td><code>background-color</code>, <code>background-image</code></td></tr>
+    <tr><td><code>font-family</code>, <code>font-size</code>, <code>font-weight</code>, <code>font-style</code></td><td><code>border</code>, <code>margin</code>, <code>padding</code></td></tr>
+    <tr><td><code>line-height</code>, <code>letter-spacing</code>, <code>text-align</code>, <code>text-transform</code></td><td><code>width</code>, <code>height</code>, <code>display</code></td></tr>
+    <tr><td><code>list-style</code>, <code>cursor</code>, <code>visibility</code></td><td><code>position</code>, <code>top</code>, <code>z-index</code>, <code>overflow</code></td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Té sentit: si la vora del <code>&lt;article&gt;</code> s'heretés, cada paràgraf de dins tindria també la seva vora. A la referència de MDN, cada propietat diu «Inherited: yes» o «no».</p>
+      <div class="caixa caixa-nota"><p class="caixa-titol">I el fons?</p><p>El <code>background</code> no s'hereta, però per defecte és transparent: per això el fill «sembla» que té el mateix fons que el pare. En realitat, es veu el del pare a través.</p></div>
+      <h2 id="excepcions">Elements que no hereten</h2>
+      <p>Hi ha elements que tenen estils propis del navegador i, per tant, no reben el valor heretat:</p>
+      <ul>
+  <li>Els <strong>enllaços</strong> tenen el seu propi <code>color</code> (blau, lila). Per això el <code>color</code> del <code>body</code> no els arriba.</li>
+  <li>Els <strong>controls de formulari</strong> (<code>button</code>, <code>input</code>, <code>select</code>, <code>textarea</code>) tenen la seva pròpia <code>font</code> (ja ho has vist a les lliçons de formularis i botons).</li>
+</ul>
+      <h2 id="paraules">Les paraules clau universals</h2>
+      <p>Qualsevol propietat accepta aquests valors:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Valor</th><th>Què fa</th></tr></thead>
+  <tbody>
+    <tr><td><code>inherit</code></td><td>Agafa el valor del pare, encara que la propietat no s'hereti normalment.</td></tr>
+    <tr><td><code>initial</code></td><td>Torna al valor inicial de l'especificació CSS (per a <code>display</code>, <code>inline</code>; per a <code>color</code>, normalment negre). <strong>No</strong> és el valor del navegador per a aquell element.</td></tr>
+    <tr><td><code>unset</code></td><td>Si la propietat s'hereta, fa com <code>inherit</code>; si no, com <code>initial</code>.</td></tr>
+    <tr><td><code>revert</code></td><td>Torna a l'estil que tindria si no hi hagués el teu CSS: el del navegador (un <code>&lt;div&gt;</code> torna a <code>block</code>).</td></tr>
+  </tbody>
+</table>
+</div>
+      <pre><code>a {
+  color: inherit;        /* l'enllaç pren el color del text que l'envolta */
+}
+button {
+  font: inherit;         /* el botó pren la lletra de la pàgina */
+}</code></pre>
+      <h2 id="all">La propietat all</h2>
+      <p><code>all</code> aplica un d'aquests valors a <strong>totes</strong> les propietats de cop (excepte <code>direction</code> i <code>unicode-bidi</code>). <code>all: unset</code> deixa un element gairebé sense estils, per començar de zero:</p>
+      <pre><code>.boto-net {
+  all: unset;          /* sense vora, fons, padding ni lletra del navegador */
+  cursor: pointer;
+}</code></pre>
+      <p>Compte: també treu el focus visible del navegador. Si fas servir <code>all: unset</code> en un botó, torna a posar-li un <code>:focus-visible</code>.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>El <code>article</code> té color, lletra i vora. Mira què arriba als fills. Canvia <code>color: inherit</code> de l'enllaç per <code>initial</code>, <code>unset</code> o <code>revert</code>.</p>
+      <div class="editor" data-titol="Prova-ho: què s'hereta">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  article {
+    color: #0f766e;
+    font-family: Georgia, serif;
+    font-style: italic;
+    border: 2px solid #0f766e;
+    padding: 10px;
+  }
+  a {
+    color: inherit;
+  }
+  .amb-vora {
+    border: inherit;
+  }
+&lt;/style&gt;
+
+&lt;article&gt;
+  &lt;h2&gt;Un títol&lt;/h2&gt;
+  &lt;p&gt;Aquest paràgraf hereta el color i la lletra, però no la vora.&lt;/p&gt;
+  &lt;p&gt;Aquest &lt;a href="#"&gt;enllaç&lt;/a&gt; pren el color del text gràcies a inherit.&lt;/p&gt;
+  &lt;p class="amb-vora"&gt;Aquest paràgraf hereta també la vora, perquè ho demanem amb inherit.&lt;/p&gt;
+  &lt;button&gt;Un botó (no hereta la lletra)&lt;/button&gt;
+&lt;/article&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Repetir el color a cada element</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>h1 { color: #1e293b; }
+p { color: #1e293b; }
+li { color: #1e293b; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>body { color: #1e293b; }</code></pre>
+          <p>El color s'hereta: posa'l una vegada al <code>body</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar que la vora s'hereti</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.caixa { border: 1px solid; }  /* i esperar-la als fills */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.caixa p { border: 1px solid; }</code></pre>
+          <p>Les propietats de caixa no s'hereten.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Confondre initial amb el valor del navegador</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>div { display: initial; }  /* esperant block */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>div { display: revert; }</code></pre>
+          <p>El valor inicial de <code>display</code> és <code>inline</code>, no <code>block</code>.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>S'hereten les propietats del text (<code>color</code>, <code>font</code>, <code>line-height</code>...); no les de la caixa (<code>border</code>, <code>margin</code>, <code>background</code>...).</li>
+          <li>Un valor propi, d'una regla qualsevol, sempre guanya el valor heretat.</li>
+          <li>Els enllaços i els controls de formulari tenen estils propis i no reben el color o la lletra heretats.</li>
+          <li><code>inherit</code> (del pare), <code>initial</code> (de l'especificació), <code>unset</code> (un dels dos) i <code>revert</code> (del navegador).</li>
+          <li><code>all: unset</code> treu gairebé tots els estils d'un element.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": "body", "propietat": "color", "valor": "#1e293b", "missatge": "body amb color: #1e293b"},
+          {"css": "body", "propietat": "font-family", "conte": "system-ui", "missatge": "body amb font-family: system-ui, sans-serif"},
+          {"css": "a", "propietat": "color", "valor": "inherit", "missatge": "a amb color: inherit"},
+          {"css": "button", "propietat": "font-family", "valor": "inherit", "missatge": "button amb font: inherit"},
+          {"css": ".destacat p", "propietat": "border-top-style", "valor": "inherit", "missatge": ".destacat p amb border: inherit"},
+          {"css": ["h1", "h2", "p", "h1, h2", "h1, h2, p"], "propietat": "color", "cap": true, "missatge": "que no posis color als títols ni als paràgrafs (l’hereten del body)"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">El fullet de benvinguda del cicle</h3>
+        <p><strong>Enunciat:</strong> aprofita l'herència:
+<ol>
+  <li><code>body</code>: <code>color: #1e293b</code> i <code>font-family: system-ui, sans-serif</code> (una sola vegada, per a tota la pàgina).</li>
+  <li><code>a</code>: <code>color: inherit</code> (els enllaços prenen el color del text).</li>
+  <li><code>button</code>: <code>font: inherit</code> (el botó pren la lletra de la pàgina).</li>
+  <li><code>.destacat p</code>: <code>border: inherit</code> (els paràgrafs de la caixa destacada hereten la vora de la caixa).</li>
+</ol>
+No posis <code>color</code> als <code>h1</code>, <code>h2</code> ni <code>p</code>: han de rebre'l per herència.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  .destacat {
+    border: 2px dashed #f59e0b;
+    padding: 8px;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Benvinguts a DAW&lt;/h1&gt;
+&lt;p&gt;Consulta l'&lt;a href="#"&gt;horari del curs&lt;/a&gt; i el &lt;a href="#"&gt;calendari d'exàmens&lt;/a&gt;.&lt;/p&gt;
+&lt;div class="destacat"&gt;
+  &lt;h2&gt;Recorda&lt;/h2&gt;
+  &lt;p&gt;La tutora és Marta Vidal.&lt;/p&gt;
+  &lt;p&gt;Les classes comencen a les 8.&lt;/p&gt;
+&lt;/div&gt;
+&lt;button&gt;Descarrega el fullet&lt;/button&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>font: inherit</code> és una drecera que posa totes les propietats de la lletra a <code>inherit</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>border: inherit</code> agafa la vora del pare, encara que la vora no s'hereti normalment.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    color: #1e293b;
+    font-family: system-ui, sans-serif;
+  }
+  a {
+    color: inherit;
+  }
+  button {
+    font: inherit;
+  }
+  .destacat {
+    border: 2px dashed #f59e0b;
+    padding: 8px;
+  }
+  .destacat p {
+    border: inherit;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Benvinguts a DAW&lt;/h1&gt;
+&lt;p&gt;Consulta l'&lt;a href="#"&gt;horari del curs&lt;/a&gt; i el &lt;a href="#"&gt;calendari d'exàmens&lt;/a&gt;.&lt;/p&gt;
+&lt;div class="destacat"&gt;
+  &lt;h2&gt;Recorda&lt;/h2&gt;
+  &lt;p&gt;La tutora és Marta Vidal.&lt;/p&gt;
+  &lt;p&gt;Les classes comencen a les 8.&lt;/p&gt;
+&lt;/div&gt;
+&lt;button&gt;Descarrega el fullet&lt;/button&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Amb dues línies al <code>body</code>, tota la pàgina té el mateix color i la mateixa lletra. Els enllaços i el botó, que tenen estils propis del navegador, s'hi afegeixen amb <code>inherit</code>. I els paràgrafs de la caixa destacada tenen vora perquè l'hereten expressament, encara que <code>border</code> no s'hereti per si sola.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quina d'aquestes propietats s'hereta?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>border</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>color</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>padding</code></label>
+          <p class="explicacio">S'hereten les propietats del text.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Per què el <code>color</code> del <code>body</code> no arriba als enllaços?</legend>
+          <label><input type="radio" name="q2" value="a"> Perquè els enllaços tenen un color propi del navegador</label>
+          <label><input type="radio" name="q2" value="b"> Perquè <code>color</code> no s'hereta</label>
+          <label><input type="radio" name="q2" value="c"> Perquè cal <code>!important</code></label>
+          <p class="explicacio">Un valor propi guanya el valor heretat. <code>a { color: inherit; }</code> ho arregla.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què fa <code>display: initial</code> en un <code>&lt;div&gt;</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> El deixa <code>block</code></label>
+          <label><input type="radio" name="q3" value="b"> El fa <code>inline</code>, el valor inicial de l'especificació</label>
+          <label><input type="radio" name="q3" value="c"> L'amaga</label>
+          <p class="explicacio">Per tornar a l'estil del navegador, fes servir <code>revert</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què fa <code>unset</code> en una propietat que s'hereta, com <code>color</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Com <code>initial</code></label>
+          <label><input type="radio" name="q4" value="b"> Com <code>inherit</code></label>
+          <label><input type="radio" name="q4" value="c"> Res</label>
+          <p class="explicacio">En una propietat que no s'hereta, fa com <code>initial</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Inheritance">Herència (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Handling_conflicts">Cascada, especificitat i herència (MDN Learn)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/all">all</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

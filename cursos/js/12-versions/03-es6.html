@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ES6 (2015) · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="ES6, o ES2015, és la versió que més ha canviat JavaScript. Un repàs de totes les seves novetats (let i const, fletxes, plantilles, desestructuració, classes, mòduls, promeses, Map i Set...), comparades amb el codi ES5 que substitueixen.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-12-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>ES6 (2015)</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="60"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Conèixer totes les novetats d'ES6 i on les has fet servir al curs.</li>
+          <li>Comparar el codi ES6 amb el codi ES5 equivalent.</li>
+          <li>Modernitzar codi ES5 a ES6.</li>
+          <li>Saber què són els transpiladors com Babel.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">El gran canvi</h2>
+      <p>Després d'ES5 (2009), el comitè TC39 va treballar sis anys en una versió molt ambiciosa, amb el nom de treball <strong>ES6</strong> (o <em>ES Harmony</em>). Es va publicar el <strong>juny de 2015</strong> amb el nom oficial <strong>ECMAScript 2015</strong>.</p>
+      <p>Va ser la versió amb <strong>més novetats</strong> de la història del llenguatge: el JavaScript que has après en aquest curs és, en gran part, el d'ES6. A partir d'aquí, l'estàndard es va començar a publicar <strong>cada any</strong>, amb menys canvis cada vegada.</p>
+      <h2 id="sintaxi">Nova sintaxi</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Novetat</th><th>ES5</th><th>ES6</th></tr></thead>
+  <tbody>
+    <tr><td><code>let</code> i <code>const</code> (àmbit de bloc)</td><td><code>var x = 1;</code></td><td><code>let x = 1;</code> <code>const PI = 3.14;</code></td></tr>
+    <tr><td>Funcions fletxa</td><td><code>function (a) { return a * 2; }</code></td><td><code>(a) =&gt; a * 2</code></td></tr>
+    <tr><td>Plantilles de text</td><td><code>"Hola, " + nom + "!"</code></td><td><code>`Hola, ${nom}!`</code></td></tr>
+    <tr><td>Paràmetres per defecte</td><td><code>if (n === undefined) n = 1;</code></td><td><code>function f(n = 1) {}</code></td></tr>
+    <tr><td>Paràmetres rest</td><td><code>arguments</code></td><td><code>function f(...nums) {}</code></td></tr>
+    <tr><td>Operador spread</td><td><code>a.concat(b)</code>, <code>f.apply(null, a)</code></td><td><code>[...a, ...b]</code>, <code>f(...a)</code></td></tr>
+    <tr><td>Desestructuració</td><td><code>var nom = obj.nom;</code></td><td><code>const { nom, nota } = obj;</code> <code>const [a, b] = arr;</code></td></tr>
+    <tr><td>Objectes literals abreujats</td><td><code>{ nom: nom, saluda: function () {} }</code></td><td><code>{ nom, saluda() {}, [clau]: valor }</code></td></tr>
+    <tr><td><code>for...of</code></td><td><code>for (var i = 0; i &lt; a.length; i++)</code></td><td><code>for (const x of a)</code></td></tr>
+    <tr><td>Classes</td><td>funció constructora + <code>prototype</code></td><td><code>class</code>, <code>constructor</code>, <code>extends</code>, <code>super</code>, <code>static</code></td></tr>
+    <tr><td>Mòduls</td><td>IIFE, variables globals</td><td><code>import</code> i <code>export</code></td></tr>
+    <tr><td>Literals binaris i octals</td><td><code>parseInt("1010", 2)</code></td><td><code>0b1010</code>, <code>0o17</code></td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Recorda que les fletxes no tenen el seu propi <code>this</code>: fan servir el de fora. Per això ja no cal el truc de <code>var self = this</code>.</p>
+      <h2 id="objectes">Nous objectes i tipus</h2>
+      <ul>
+        <li><strong><code>Promise</code></strong>: per a l'asincronia, en lloc de niar callbacks (lliçó <a href="../10-asincronia-moduls/02-promeses.html">Promeses</a>).</li>
+        <li><strong><code>Map</code></strong> i <strong><code>Set</code></strong>, i les seves versions <strong><code>WeakMap</code></strong> i <strong><code>WeakSet</code></strong> (lliçons de <a href="../06-colleccions/04-sets.html">Sets</a> i <a href="../06-colleccions/05-maps.html">Maps</a>).</li>
+        <li><strong><code>Symbol</code></strong>: un tipus primitiu nou, per a claus úniques.</li>
+        <li><strong>Iteradors i generadors</strong> (<code>function*</code> i <code>yield</code>): el protocol que fa funcionar <code>for...of</code> i l'spread.</li>
+        <li><strong><code>Proxy</code></strong> i <strong><code>Reflect</code></strong>: per interceptar operacions amb objectes (lliçó <a href="../07-objectes-classes/04-meta-proxy.html">Meta i Proxy</a>).</li>
+        <li><strong>Arrays tipats</strong> (<code>Uint8Array</code>, <code>Float64Array</code>...).</li>
+      </ul>
+      <h2 id="metodes">Nous mètodes</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Objecte</th><th>Nous mètodes</th></tr></thead>
+  <tbody>
+    <tr><td><code>Array</code></td><td><code>Array.from</code>, <code>Array.of</code>, <code>find</code>, <code>findIndex</code>, <code>fill</code>, <code>copyWithin</code>, <code>keys</code>, <code>values</code>, <code>entries</code></td></tr>
+    <tr><td><code>String</code></td><td><code>includes</code>, <code>startsWith</code>, <code>endsWith</code>, <code>repeat</code></td></tr>
+    <tr><td><code>Number</code></td><td><code>Number.isInteger</code>, <code>Number.isNaN</code>, <code>Number.isFinite</code>, <code>Number.EPSILON</code>, <code>Number.MAX_SAFE_INTEGER</code></td></tr>
+    <tr><td><code>Math</code></td><td><code>Math.trunc</code>, <code>Math.sign</code>, <code>Math.cbrt</code>, <code>Math.hypot</code>, <code>Math.log10</code>...</td></tr>
+    <tr><td><code>Object</code></td><td><code>Object.assign</code>, <code>Object.is</code>, <code>Object.setPrototypeOf</code></td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Atenció: <code>Array.prototype.includes</code> no és d'ES6, sinó d'ES2016.</p>
+      <h2 id="exemple">Un mateix codi, abans i després</h2>
+      <pre><code>// ES5
+var Alumne = function (nom, notes) {
+  this.nom = nom;
+  this.notes = notes || [];
+};
+Alumne.prototype.mitjana = function () {
+  var suma = 0;
+  for (var i = 0; i &lt; this.notes.length; i++) suma += this.notes[i];
+  return suma / this.notes.length;
+};
+Alumne.prototype.resum = function () {
+  return this.nom + " té una mitjana de " + this.mitjana().toFixed(1);
+};
+
+// ES6
+class Alumne {
+  constructor(nom, notes = []) {
+    this.nom = nom;
+    this.notes = notes;
+  }
+  mitjana() {
+    let suma = 0;
+    for (const n of this.notes) suma += n;
+    return suma / this.notes.length;
+  }
+  resum() {
+    return `${this.nom} té una mitjana de ${this.mitjana().toFixed(1)}`;
+  }
+}</code></pre>
+      <h2 id="babel">Quan els navegadors no ho entenien: Babel</h2>
+      <p>Quan va sortir ES6, molts navegadors (sobretot Internet Explorer) no l'entenien. Per poder-lo fer servir igualment van aparèixer els <strong>transpiladors</strong>, com <strong>Babel</strong>: programes que converteixen el codi modern en codi ES5 equivalent. També es feien servir <strong>polyfills</strong>: codi que afegeix les funcions que falten (com <code>Array.from</code> o <code>Promise</code>) en els navegadors antics.</p>
+      <p>Avui, tots els navegadors actuals entenen ES6 sense problemes, i Internet Explorer ja no té suport de Microsoft des del 2022. Babel i els polyfills es fan servir sobretot per a novetats molt recents o per a navegadors molt antics.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Cada bloc fa servir una novetat d'ES6.</p>
+      <div class="editor" data-titol="Prova-ho: ES6 en acció" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  // let i const, plantilles
+  const nom = "Ona";
+  let nota = 8;
+  console.log(`${nom} té un ${nota}`);
+
+  // Desestructuració i valors per defecte
+  const alumne = { nom: "Nil", curs: 2 };
+  const { nom: n, curs, grup = "A" } = alumne;
+  console.log(n, curs, grup);
+
+  // Rest i spread
+  const suma = (...nums) =&gt; nums.reduce((a, b) =&gt; a + b, 0);
+  const notes = [7, 8, 9];
+  console.log(suma(...notes), [...notes, 10]);
+
+  // Objectes literals abreujats i claus calculades
+  const clau = "nota";
+  const obj = { nom, [clau]: nota, saluda() { return "Hola, " + this.nom; } };
+  console.log(obj, obj.saluda());
+
+  // Classes
+  class Persona {
+    constructor(nom) { this.nom = nom; }
+    static crea(nom) { return new Persona(nom); }
+  }
+  class Professora extends Persona {
+    constructor(nom, materia) { super(nom); this.materia = materia; }
+  }
+  console.log(new Professora("Laia", "JS"), Persona.crea("Pau"));
+
+  // Generadors i for...of
+  function* comptaEnrere(n) {
+    while (n &gt; 0) yield n--;
+  }
+  for (const x of comptaEnrere(3)) console.log(x);
+
+  // Nous mètodes
+  console.log("JavaScript".startsWith("Java"), "ab".repeat(3), Number.isInteger(5.0), Math.trunc(-4.7));
+  console.log(Array.from("hola"), [5, 12, 8].find((x) =&gt; x &gt; 6), 0b101, 0o17);
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Pensar que let i var són el mateix</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>for (var i = 0; i &lt; 3; i++) {
+  setTimeout(() =&gt; console.log(i));   // 3, 3, 3
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>for (let i = 0; i &lt; 3; i++) {
+  setTimeout(() =&gt; console.log(i));   // 0, 1, 2
+}</code></pre>
+          <p><code>let</code> crea una variable nova a cada volta del bucle.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir una fletxa com a mètode que necessita this</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const obj = {
+  nom: "Ona",
+  saluda: () =&gt; "Hola, " + this.nom   // this no és obj
+};</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const obj = {
+  nom: "Ona",
+  saluda() { return "Hola, " + this.nom; }
+};</code></pre>
+          <p>Les fletxes agafen el <code>this</code> de fora.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Atribuir a ES6 coses posteriors</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>// includes, async/await i ?. són d'ES6</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>// includes: ES2016
+// async/await: ES2017
+// ?.: ES2020</code></pre>
+          <p>Moltes coses que semblen d'ES6 van arribar després (ho veuràs a la lliçó següent).</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>ES6 = ECMAScript 2015, la versió amb més canvis; des de llavors n'hi ha una cada any.</li>
+          <li>Sintaxi: <code>let</code>/<code>const</code>, fletxes, plantilles, valors per defecte, rest/spread, desestructuració, <code>for...of</code>, classes i mòduls.</li>
+          <li>Objectes nous: <code>Promise</code>, <code>Map</code>, <code>Set</code>, <code>WeakMap</code>, <code>WeakSet</code>, <code>Symbol</code>, <code>Proxy</code>, <code>Reflect</code>, generadors.</li>
+          <li>Mètodes nous com <code>Array.from</code>, <code>find</code>, <code>includes</code> de String, <code>startsWith</code>, <code>Number.isInteger</code> i <code>Object.assign</code>.</li>
+          <li>Babel transpila codi modern a ES5, i els polyfills hi afegeixen les funcions que falten.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "typeof Alumne === &#39;function&#39; &amp;&amp; /^class\\b/.test(Function.prototype.toString.call(Alumne))", "missatge": "Alumne és una classe"},
+          {"js": "(function(){ const a = new Alumne(&#39;Ona&#39;, 6); const b = new Alumne(&#39;Nil&#39;); return a.nom === &#39;Ona&#39; &amp;&amp; a.nota === 6 &amp;&amp; b.nota === 5 &amp;&amp; a.descripcio() === &#39;Ona: 6&#39; &amp;&amp; b.descripcio() === &#39;Nil: 5&#39;; })()", "missatge": "La classe guarda nom i nota (5 per defecte) i descripcio() funciona"},
+          {"js": "(function(){ const m = millorNota([new Alumne(&#39;A&#39;, 3), new Alumne(&#39;B&#39;, 8), new Alumne(&#39;C&#39;, 6)]); return m.nom === &#39;B&#39; &amp;&amp; millorNota(alumnes).nom === &#39;Laia Puig&#39;; })()", "missatge": "millorNota torna l&#39;alumne amb la nota més alta"},
+          {"js": "noms(alumnes).join() === &#39;Marta Vidal,Pau Soler,Laia Puig&#39;", "missatge": "noms torna els noms"},
+          {"js": "typeof millorNota === &#39;function&#39; &amp;&amp; !(&#39;prototype&#39; in millorNota) &amp;&amp; typeof noms === &#39;function&#39; &amp;&amp; !(&#39;prototype&#39; in noms)", "missatge": "millorNota i noms són funcions fletxa"},
+          {"consola": ["Millor: Laia Puig: 9", "Alumnes: Marta Vidal, Pau Soler, Laia Puig"], "exacte": true, "missatge": "La consola mostra el mateix que el codi original"},
+          {"patro": "${", "missatge": "Fas servir plantilles de text"},
+          {"patro": "for (const", "missatge": "Fas servir for...of a millorNota"},
+          {"noConte": "var ", "missatge": "No queda cap var"},
+          {"noConte": "function", "missatge": "No queda cap function"},
+          {"noConte": "prototype", "missatge": "No queda cap prototype"},
+          {"noConte": "=== undefined", "missatge": "No queda cap comparació amb undefined"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Modernitza el codi</h3>
+        <p>Aquest codi funciona, però està escrit en ES5. Reescriu-lo en <strong>ES6</strong>, de manera que faci <strong>exactament el mateix</strong> (la consola ha de mostrar el mateix):</p>
+      <ul>
+        <li><code>Alumne</code> ha de ser una <strong>classe</strong>, amb <code>descripcio()</code> com a mètode, i la nota per defecte (5) com a <strong>paràmetre per defecte</strong>.</li>
+        <li><code>millorNota</code> i <code>noms</code> han de ser <strong>funcions fletxa</strong>.</li>
+        <li>Fes servir <strong><code>const</code></strong> i <strong><code>let</code></strong> (cap <code>var</code>), <strong>plantilles de text</strong> en lloc de <code>+</code> per als textos, i un <strong><code>for...of</code></strong> a <code>millorNota</code>.</li>
+      </ul>
+      <p>No pot quedar cap <code>var</code>, cap <code>function</code>, cap <code>prototype</code> ni cap <code>=== undefined</code>.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  function Alumne(nom, nota) {
+    if (nota === undefined) {
+      nota = 5;
+    }
+    this.nom = nom;
+    this.nota = nota;
+  }
+
+  Alumne.prototype.descripcio = function () {
+    return this.nom + ": " + this.nota;
+  };
+
+  function millorNota(alumnes) {
+    var millor = alumnes[0];
+    for (var i = 1; i &lt; alumnes.length; i++) {
+      if (alumnes[i].nota &gt; millor.nota) {
+        millor = alumnes[i];
+      }
+    }
+    return millor;
+  }
+
+  function noms(alumnes) {
+    return alumnes.map(function (a) {
+      return a.nom;
+    });
+  }
+
+  var alumnes = [
+    new Alumne("Marta Vidal", 7),
+    new Alumne("Pau Soler", 4.5),
+    new Alumne("Laia Puig", 9)
+  ];
+
+  var millor = millorNota(alumnes);
+  console.log("Millor: " + millor.descripcio());
+  console.log("Alumnes: " + noms(alumnes).join(", "));
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>class Alumne { constructor(nom, nota = 5) { this.nom = nom; this.nota = nota; } descripcio() { return `${this.nom}: ${this.nota}`; } }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>const millorNota = (alumnes) =&gt; { let millor = alumnes[0]; for (const a of alumnes) { if (a.nota &gt; millor.nota) millor = a; } return millor; };</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>const noms = (alumnes) =&gt; alumnes.map((a) =&gt; a.nom);</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 4</summary>
+          <div><p>Per a la consola: <code>console.log(`Millor: ${millor.descripcio()}`);</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  class Alumne {
+    constructor(nom, nota = 5) {
+      this.nom = nom;
+      this.nota = nota;
+    }
+
+    descripcio() {
+      return `${this.nom}: ${this.nota}`;
+    }
+  }
+
+  const millorNota = (alumnes) =&gt; {
+    let millor = alumnes[0];
+    for (const alumne of alumnes) {
+      if (alumne.nota &gt; millor.nota) {
+        millor = alumne;
+      }
+    }
+    return millor;
+  };
+
+  const noms = (alumnes) =&gt; alumnes.map((a) =&gt; a.nom);
+
+  const alumnes = [
+    new Alumne("Marta Vidal", 7),
+    new Alumne("Pau Soler", 4.5),
+    new Alumne("Laia Puig", 9)
+  ];
+
+  const millor = millorNota(alumnes);
+  console.log(`Millor: ${millor.descripcio()}`);
+  console.log(`Alumnes: ${noms(alumnes).join(", ")}`);
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> La classe fa el mateix que la funció constructora i el <code>prototype</code>, però tot junt i més clar. El paràmetre per defecte substitueix l'<code>if</code> amb <code>undefined</code>. Les fletxes curtes no necessiten <code>return</code> ni claus, i el <code>for...of</code> recorre els alumnes directament sense índex. El resultat és el mateix programa amb la meitat de soroll.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Com es diu oficialment ES6?</legend>
+          <label><input type="radio" name="q1" value="a"> ECMAScript 2016</label>
+          <label><input type="radio" name="q1" value="b"> ECMAScript 2015</label>
+          <label><input type="radio" name="q1" value="c"> ECMAScript 6.0</label>
+          <label><input type="radio" name="q1" value="d"> JavaScript 2</label>
+          <p class="explicacio">Es va publicar el juny de 2015.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Quina d'aquestes novetats NO és d'ES6?</legend>
+          <label><input type="radio" name="q2" value="a"> let i const</label>
+          <label><input type="radio" name="q2" value="b"> Les classes</label>
+          <label><input type="radio" name="q2" value="c"> async i await</label>
+          <label><input type="radio" name="q2" value="d"> Les promeses</label>
+          <p class="explicacio">async i await són d'ES2017.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quin és l'equivalent ES6 de <code>"Hola, " + nom</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> 'Hola, ${nom}'</label>
+          <label><input type="radio" name="q3" value="b"> <code>Hola, ${nom}</code></label>
+          <label><input type="radio" name="q3" value="c"> "Hola, " & nom</label>
+          <label><input type="radio" name="q3" value="d"> Hola(nom)</label>
+          <p class="explicacio">Amb accents greus.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què fa Babel?</legend>
+          <label><input type="radio" name="q4" value="a"> Executa JavaScript al servidor</label>
+          <label><input type="radio" name="q4" value="b"> Converteix codi modern en codi més antic que entenen tots els navegadors</label>
+          <label><input type="radio" name="q4" value="c"> És un navegador</label>
+          <label><input type="radio" name="q4" value="d"> Comprimeix imatges</label>
+          <p class="explicacio">És un transpilador.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Quin és l'equivalent ES6 de les funcions constructores amb <code>prototype</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> Els mòduls</label>
+          <label><input type="radio" name="q5" value="b"> Les classes</label>
+          <label><input type="radio" name="q5" value="c"> Els generadors</label>
+          <label><input type="radio" name="q5" value="d"> Els Map</label>
+          <p class="explicacio">Les classes creen el mateix per dins.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference">MDN: Referència de JavaScript</a></li>
+        <li><a href="https://262.ecma-international.org/6.0/">Ecma: ECMAScript 2015 (6a edició)</a></li>
+        <li><a href="https://babeljs.io/">Babel</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

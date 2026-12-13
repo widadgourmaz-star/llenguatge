@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vídeo · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="L&#x27;element video: controls, diversos formats amb source, poster, autoplay, muted, loop i preload, subtítols amb track i WebVTT, i com controlar el vídeo amb JavaScript.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/multimedia.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-09-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Vídeo</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com posar un vídeo a la pàgina amb <code>&lt;video&gt;</code> i <code>&lt;source&gt;</code>.</li>
+          <li>Què fan <code>controls</code>, <code>poster</code>, <code>autoplay</code>, <code>muted</code>, <code>loop</code> i <code>preload</code>.</li>
+          <li>Com afegir subtítols amb <code>&lt;track&gt;</code> i fitxers WebVTT.</li>
+          <li>Com reproduir i aturar un vídeo amb JavaScript.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="video">L'element video</h2>
+      <pre><code>&lt;video src="presentacio.mp4" controls width="640" height="360"&gt;
+  El teu navegador no pot reproduir aquest vídeo.
+  &lt;a href="presentacio.mp4"&gt;Descarrega'l&lt;/a&gt;.
+&lt;/video&gt;</code></pre>
+      <ul>
+  <li><code>controls</code>: mostra els botons del navegador (reproduir, volum, pantalla completa...). Sense aquest atribut, l'usuari no pot controlar el vídeo.</li>
+  <li><code>width</code> i <code>height</code>: la mida. Posa-les perquè la pàgina no «salti» quan el vídeo es carregui. Amb CSS, <code>max-width: 100%; height: auto;</code> el fa adaptable.</li>
+  <li>El contingut de dins només es mostra si el navegador no pot fer servir l'element.</li>
+</ul>
+      <h2 id="formats">Diversos formats: source</h2>
+      <p>No tots els navegadors i sistemes poden reproduir tots els formats. Amb diversos <code>&lt;source&gt;</code>, el navegador agafa <strong>el primer que pot reproduir</strong>:</p>
+      <pre><code>&lt;video controls width="640" height="360"&gt;
+  &lt;source src="presentacio.webm" type="video/webm"&gt;
+  &lt;source src="presentacio.mp4" type="video/mp4"&gt;
+  &lt;p&gt;El teu navegador no pot reproduir aquest vídeo.&lt;/p&gt;
+&lt;/video&gt;</code></pre>
+      <p>L'atribut <code>type</code> permet al navegador saltar-se els formats que no entén sense haver de descarregar el fitxer. Els formats més habituals són <strong>MP4</strong> (amb vídeo H.264), que funciona pràcticament a tot arreu, i <strong>WebM</strong>, sovint més lleuger.</p>
+      <h2 id="atributs">Atributs de reproducció</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Atribut</th><th scope="col">Què fa</th></tr></thead>
+    <tbody>
+      <tr><td><code>poster="imatge.jpg"</code></td><td>La imatge que es veu abans de reproduir el vídeo.</td></tr>
+      <tr><td><code>autoplay</code></td><td>Comença sol. Els navegadors <strong>bloquegen la reproducció automàtica amb so</strong>: normalment només funciona si el vídeo també té <code>muted</code>.</td></tr>
+      <tr><td><code>muted</code></td><td>Comença sense so.</td></tr>
+      <tr><td><code>loop</code></td><td>Torna a començar quan s'acaba.</td></tr>
+      <tr><td><code>preload</code></td><td>Què es descarrega abans de prémer «play»: <code>none</code> (res), <code>metadata</code> (només la durada i la mida) o <code>auto</code> (el navegador decideix; pot ser tot el vídeo).</td></tr>
+      <tr><td><code>playsinline</code></td><td>Als mòbils, reprodueix dins de la pàgina i no a pantalla completa.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>Evita l'<code>autoplay</code>: un vídeo que es mou sol distreu i pot molestar molt a persones amb trastorns d'atenció o vestibulars. Si l'has de fer servir (per exemple, un fons), que sigui <code>muted</code>, curt, i que tingui controls per aturar-lo.</p>
+      <h2 id="subtitols">Subtítols: track i WebVTT</h2>
+      <p>Els subtítols fan el vídeo accessible a persones sordes, a qui el mira sense so i a qui no entén l'idioma. Van en fitxers <strong>WebVTT</strong> (<code>.vtt</code>), un format de text:</p>
+      <pre><code>WEBVTT
+
+00:00:00.000 --&gt; 00:00:01.800
+Una pilota comença a botar.
+
+00:00:01.800 --&gt; 00:00:04.000
+Avança cap a la dreta fins al final.</code></pre>
+      <p>I es connecten al vídeo amb <code>&lt;track&gt;</code>, després dels <code>&lt;source&gt;</code>:</p>
+      <pre><code>&lt;video controls width="640" height="360"&gt;
+  &lt;source src="pilota.mp4" type="video/mp4"&gt;
+  &lt;track kind="subtitles" src="subtitols.vtt" srclang="ca" label="Català" default&gt;
+  &lt;track kind="subtitles" src="subtitols-en.vtt" srclang="en" label="English"&gt;
+&lt;/video&gt;</code></pre>
+      <ul>
+  <li><code>kind</code>: <code>subtitles</code> (traducció del diàleg), <code>captions</code> (transcripció per a persones sordes, amb sons: «[riures]», «[sona el timbre]»), <code>descriptions</code> (descripció del que es veu), <code>chapters</code> (capítols).</li>
+  <li><code>srclang</code>: l'idioma; <code>label</code>: el nom que veu l'usuari al menú.</li>
+  <li><code>default</code>: la pista que s'activa per defecte.</li>
+</ul>
+      <p>Els navegadors normalment no carreguen els fitxers <code>.vtt</code> si obres la pàgina directament des del disc (<code>file://</code>): prova-ho amb un servidor local, com l'extensió Live Server de l'editor. Als editors de CodiClar sí que funcionen, perquè hi hem posat fitxers d'exemple preparats.</p>
+      <h2 id="js">Controlar el vídeo amb JavaScript</h2>
+      <pre><code>const video = document.getElementById("video");
+video.play();          // reprodueix
+video.pause();         // atura
+video.currentTime = 0; // torna al principi (en segons)
+video.muted = true;    // sense so
+video.paused;          // true si està aturat
+video.addEventListener("ended", () =&gt; { /* s'ha acabat */ });</code></pre>
+      <h2 id="exemples">Fitxers d'exemple de CodiClar</h2>
+      <p>Als editors d'aquesta lliçó pots fer servir aquests fitxers, fets per a CodiClar: <code>exemple/video.mp4</code>, <code>exemple/video.webm</code> (4 segons, sense so), <code>exemple/poster.jpg</code>, <code>exemple/subtitols.vtt</code> (català) i <code>exemple/subtitols-en.vtt</code> (anglès).</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Reprodueix el vídeo i activa o canvia els subtítols des del menú dels controls. Prova els botons de sota, que fan servir JavaScript. Afegeix <code>loop</code> o <code>muted autoplay</code>.</p>
+      <div class="editor" data-titol="Prova-ho: un vídeo amb subtítols">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;video id="video" controls width="320" height="180" poster="exemple/poster.jpg"&gt;
+  &lt;source src="exemple/video.webm" type="video/webm"&gt;
+  &lt;source src="exemple/video.mp4" type="video/mp4"&gt;
+  &lt;track kind="subtitles" src="exemple/subtitols.vtt" srclang="ca" label="Català" default&gt;
+  &lt;track kind="subtitles" src="exemple/subtitols-en.vtt" srclang="en" label="English"&gt;
+  &lt;p&gt;El teu navegador no pot reproduir aquest vídeo.&lt;/p&gt;
+&lt;/video&gt;
+
+&lt;p&gt;
+  &lt;button type="button" id="play"&gt;Reprodueix&lt;/button&gt;
+  &lt;button type="button" id="pausa"&gt;Atura&lt;/button&gt;
+  &lt;button type="button" id="inici"&gt;Al principi&lt;/button&gt;
+&lt;/p&gt;
+&lt;p id="estat"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const video = document.getElementById("video");
+  document.getElementById("play").addEventListener("click", () =&gt; video.play());
+  document.getElementById("pausa").addEventListener("click", () =&gt; video.pause());
+  document.getElementById("inici").addEventListener("click", () =&gt; { video.currentTime = 0; });
+  video.addEventListener("ended", () =&gt; {
+    document.getElementById("estat").textContent = "El vídeo s'ha acabat.";
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Vídeo sense controls</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;video src="video.mp4"&gt;&lt;/video&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;video src="video.mp4" controls&gt;&lt;/video&gt;</code></pre>
+          <p>Sense <code>controls</code> (ni botons propis), l'usuari no el pot reproduir ni aturar.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Autoplay amb so</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;video src="video.mp4" autoplay&gt;&lt;/video&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;video src="video.mp4" autoplay muted loop playsinline controls&gt;&lt;/video&gt;</code></pre>
+          <p>El navegador bloqueja la reproducció automàtica amb so; amb <code>muted</code> sí que comença.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>El track abans dels source</h3>
+          <p><code>&lt;track&gt;</code> ha d'anar després de tots els <code>&lt;source&gt;</code>, dins del <code>&lt;video&gt;</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Vídeos sense subtítols</h3>
+          <p>Si el vídeo té veu, posa-hi subtítols. Si és important i té informació visual, ofereix també una transcripció en text al costat.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>&lt;video controls&gt;</code> amb un o diversos <code>&lt;source type&gt;</code>; el navegador tria el primer que pot reproduir.</li>
+          <li><code>poster</code>, <code>muted</code>, <code>loop</code>, <code>preload</code> i <code>playsinline</code>; <code>autoplay</code> només funciona normalment amb <code>muted</code>.</li>
+          <li>Subtítols amb <code>&lt;track kind srclang label default&gt;</code> i fitxers WebVTT.</li>
+          <li>Amb JavaScript: <code>play()</code>, <code>pause()</code>, <code>currentTime</code> i l'esdeveniment <code>ended</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "video[controls][width=\"320\"][height=\"180\"]", "missatge": "Un video amb controls, width=\"320\" i height=\"180\""},
+          {"selector": "video[poster=\"exemple/poster.jpg\"]", "missatge": "El pòster exemple/poster.jpg"},
+          {"selector": "video source[src=\"exemple/video.webm\"][type=\"video/webm\"]", "missatge": "Un source WebM amb type=\"video/webm\""},
+          {"selector": "video source[src=\"exemple/video.mp4\"][type=\"video/mp4\"]", "missatge": "Un source MP4 amb type=\"video/mp4\""},
+          {"selector": "video track[kind=\"subtitles\"][src=\"exemple/subtitols.vtt\"][srclang=\"ca\"][label][default]", "missatge": "Un track de subtítols en català, amb label i default"},
+          {"selector": "video source ~ track", "missatge": "El track després dels source"},
+          {"selector": "video > p", "noBuit": true, "missatge": "Un text alternatiu dins del vídeo"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">El vídeo de presentació del cicle</h3>
+        <p><strong>Enunciat:</strong> posa el vídeo de presentació a la pàgina:
+<ol>
+  <li>Un <code>&lt;video&gt;</code> amb controls, de 320 × 180, amb la imatge de pòster <code>exemple/poster.jpg</code>.</li>
+  <li>Dues fonts: <code>exemple/video.webm</code> i <code>exemple/video.mp4</code>, cadascuna amb el seu <code>type</code>.</li>
+  <li>Subtítols en català (<code>exemple/subtitols.vtt</code>) actius per defecte.</li>
+  <li>Un text alternatiu dins del vídeo per als navegadors que no el puguin reproduir.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Presentació del cicle&lt;/h1&gt;
+
+</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Cada font: <code>&lt;source src="exemple/video.mp4" type="video/mp4"&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Els subtítols: <code>&lt;track kind="subtitles" src="exemple/subtitols.vtt" srclang="ca" label="Català" default&gt;</code>, després de les fonts.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Presentació del cicle&lt;/h1&gt;
+
+&lt;video controls width="320" height="180" poster="exemple/poster.jpg"&gt;
+  &lt;source src="exemple/video.webm" type="video/webm"&gt;
+  &lt;source src="exemple/video.mp4" type="video/mp4"&gt;
+  &lt;track kind="subtitles" src="exemple/subtitols.vtt" srclang="ca" label="Català" default&gt;
+  &lt;p&gt;El teu navegador no pot reproduir aquest vídeo. &lt;a href="exemple/video.mp4"&gt;Descarrega'l&lt;/a&gt;.&lt;/p&gt;
+&lt;/video&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> el navegador prova les fonts en ordre i fa servir la primera que pot reproduir; el <code>type</code> li evita descarregar les que no entén. El pòster es veu abans de reproduir, la pista amb <code>default</code> mostra els subtítols en català d'entrada, i el paràgraf de dins només surt si el navegador no pot reproduir el vídeo.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Per què es posen diversos <code>&lt;source&gt;</code> dins d'un <code>&lt;video&gt;</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Per reproduir-los tots seguits</label>
+          <label><input type="radio" name="q1" value="b"> Perquè el navegador triï el primer format que pot reproduir</label>
+          <label><input type="radio" name="q1" value="c"> Per fer el vídeo més gran</label>
+          <p class="explicacio">No tots els navegadors reprodueixen tots els formats.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Un vídeo amb <code>autoplay</code> no comença sol. Què hi falta probablement?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>loop</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>muted</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>poster</code></label>
+          <p class="explicacio">Els navegadors bloquegen la reproducció automàtica amb so.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. En quin format van els fitxers de subtítols de <code>&lt;track&gt;</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> SRT</label>
+          <label><input type="radio" name="q3" value="b"> WebVTT (<code>.vtt</code>)</label>
+          <label><input type="radio" name="q3" value="c"> TXT</label>
+          <p class="explicacio">Comencen amb la línia <code>WEBVTT</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quin <code>kind</code> de <code>&lt;track&gt;</code> inclou també els sons per a persones sordes («[riures]»)?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>subtitles</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>captions</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>chapters</code></label>
+          <p class="explicacio"><code>subtitles</code> és sobretot la traducció del diàleg.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_video_and_audio">Vídeo i àudio en HTML (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video">L'element video</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/track">L'element track</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Audio_and_video_delivery/Adding_captions_and_subtitles_to_HTML5_video">Afegir subtítols a un vídeo</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

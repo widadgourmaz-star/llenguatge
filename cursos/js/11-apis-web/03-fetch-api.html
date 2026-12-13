@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fetch API · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="fetch demana dades a un servidor i torna una promesa amb la resposta. Llegir JSON i text, comprovar si la resposta és correcta, enviar dades amb POST, gestionar errors de xarxa, cancel·lar peticions i què és CORS.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-11-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Fetch API</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="80"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Demanar dades a un servidor amb <code>fetch</code> i <code>await</code>.</li>
+          <li>Llegir la resposta amb <code>json()</code> o <code>text()</code> i comprovar <code>ok</code> i <code>status</code>.</li>
+          <li>Distingir un error de xarxa d'una resposta d'error (com un 404).</li>
+          <li>Enviar dades amb <code>POST</code>, capçaleres i un cos en JSON.</li>
+          <li>Cancel·lar una petició o posar-hi un límit de temps, i entendre els errors de CORS.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">Què és fetch</h2>
+      <p>Les pàgines web modernes demanen dades al servidor <strong>sense recarregar la pàgina</strong>: carregar més resultats en fer scroll, buscar mentre escrius, desar un formulari... La funció <strong><code>fetch</code></strong> fa aquestes peticions HTTP des de JavaScript.</p>
+      <p><code>fetch(url)</code> torna una <strong>promesa</strong> que es compleix amb un objecte <strong><code>Response</code></strong> (la resposta del servidor). Com que és asíncrona, es fa servir amb <code>await</code> (o amb <code>then</code>):</p>
+      <pre><code>async function carregaAlumnes() {
+  const resposta = await fetch("https://exemple.cat/api/alumnes");
+  const alumnes = await resposta.json();
+  console.log(alumnes);
+}</code></pre>
+      <p>Hi ha <strong>dos <code>await</code></strong>: el primer espera que arribin les capçaleres de la resposta, i el segon, que arribi i es llegeixi tot el contingut.</p>
+      <p><code>fetch</code> substitueix l'antic <code>XMLHttpRequest</code> (el veuràs a la lliçó d'AJAX).</p>
+      <h2 id="resposta">L'objecte Response</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Propietat o mètode</th><th>Què és</th></tr></thead>
+  <tbody>
+    <tr><td><code>resposta.ok</code></td><td><code>true</code> si el codi d'estat és entre 200 i 299</td></tr>
+    <tr><td><code>resposta.status</code></td><td>el codi d'estat HTTP: <code>200</code>, <code>404</code>, <code>500</code>...</td></tr>
+    <tr><td><code>resposta.statusText</code></td><td>el text de l'estat, com <code>"OK"</code> o <code>"Not Found"</code></td></tr>
+    <tr><td><code>resposta.headers.get(nom)</code></td><td>una capçalera, per exemple <code>headers.get("content-type")</code></td></tr>
+    <tr><td><code>await resposta.json()</code></td><td>llegeix el cos com a JSON i el converteix (com <code>JSON.parse</code>)</td></tr>
+    <tr><td><code>await resposta.text()</code></td><td>llegeix el cos com a text</td></tr>
+    <tr><td><code>await resposta.blob()</code></td><td>llegeix el cos com a dades binàries (per exemple, una imatge)</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>El cos <strong>només es pot llegir una vegada</strong>: si crides <code>json()</code> dues vegades, la segona dona l'error <strong>body stream already read</strong>.</p>
+      <p>Codis d'estat habituals: <code>200</code> (correcte), <code>201</code> (creat), <code>400</code> (petició incorrecta), <code>401</code> i <code>403</code> (sense permís), <code>404</code> (no trobat), <code>500</code> (error del servidor).</p>
+      <h2 id="errors">Dos tipus d'error</h2>
+      <p>Aquí hi ha el detall més important de <code>fetch</code>:</p>
+      <ul>
+        <li>Si <strong>no es pot fer la petició</strong> (no hi ha connexió, el servidor no existeix, CORS la bloqueja...), la promesa es <strong>rebutja</strong> amb un <code>TypeError</code> (a Chrome, <strong>Failed to fetch</strong>).</li>
+        <li>Si el servidor <strong>respon amb un error</strong> (un 404, un 500...), la promesa <strong>no es rebutja</strong>: es compleix amb una resposta que té <code>ok</code> a <code>false</code>.</li>
+      </ul>
+      <p>Per això cal comprovar <code>ok</code> sempre:</p>
+      <pre><code>async function carregaJSON(url) {
+  const resposta = await fetch(url);
+  if (!resposta.ok) {
+    throw new Error("Error HTTP " + resposta.status);
+  }
+  return await resposta.json();
+}
+
+try {
+  const alumnes = await carregaJSON("https://exemple.cat/api/alumnes");
+} catch (error) {
+  // aquí arriben tant els errors de xarxa com els HTTP
+  console.log("No s'han pogut carregar:", error.message);
+}</code></pre>
+      <p>Si el cos no és JSON vàlid (per exemple, el servidor ha tornat una pàgina HTML d'error), <code>json()</code> llança un <code>SyntaxError</code>.</p>
+      <h2 id="post">Enviar dades: POST</h2>
+      <p><code>fetch</code> accepta un segon paràmetre amb opcions. Per <strong>enviar</strong> dades:</p>
+      <pre><code>const resposta = await fetch("https://exemple.cat/api/notes", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({ alumne: "Pau Soler", nota: 6 })
+});
+const desat = await resposta.json();</code></pre>
+      <ul>
+        <li><strong><code>method</code></strong>: el mètode HTTP. Per defecte és <code>"GET"</code> (demanar). Els altres habituals són <code>"POST"</code> (crear), <code>"PUT"</code> i <code>"PATCH"</code> (modificar) i <code>"DELETE"</code> (esborrar).</li>
+        <li><strong><code>headers</code></strong>: les capçaleres. <code>Content-Type: application/json</code> diu al servidor que el cos és JSON.</li>
+        <li><strong><code>body</code></strong>: el contingut. Ha de ser <strong>text</strong> (per això <code>JSON.stringify</code>), un <code>FormData</code>, un <code>Blob</code>... Una petició <code>GET</code> no pot tenir cos.</li>
+      </ul>
+      <p>Per enviar un formulari tal com està, pots passar <code>body: new FormData(formulari)</code> (sense posar <code>Content-Type</code>: el navegador el posa sol).</p>
+      <h2 id="cancel">Cancel·lar i límit de temps</h2>
+      <p>Amb l'opció <strong><code>signal</code></strong> pots aturar una petició:</p>
+      <pre><code>// Límit de temps: si triga més de 5 segons, es rebutja amb un TimeoutError
+const resposta = await fetch(url, { signal: AbortSignal.timeout(5000) });
+
+// Cancel·lar quan vulguis (per exemple, si l'usuari torna a buscar)
+const controlador = new AbortController();
+fetch(url, { signal: controlador.signal });
+controlador.abort();   // la promesa es rebutja amb un AbortError</code></pre>
+      <h2 id="cors">CORS i altres limitacions</h2>
+      <p>Per seguretat, una pàgina només pot llegir les respostes del <strong>seu propi origen</strong> (mateix protocol, domini i port). Per llegir dades d'un altre domini, aquell servidor ha de donar permís amb la capçalera <strong><code>Access-Control-Allow-Origin</code></strong>. Si no ho fa, la consola mostra un error de <strong>CORS</strong> i <code>fetch</code> es rebutja. Això ho decideix el <strong>servidor</strong>: des del JavaScript de la pàgina no es pot saltar.</p>
+      <p>Altres coses a tenir en compte:</p>
+      <ul>
+        <li>Si obres l'HTML amb doble clic (<code>file://</code>), <code>fetch</code> no pot llegir fitxers locals: fes servir un servidor local (Live Server, <code>python -m http.server</code>...).</li>
+        <li>Algunes APIs demanen una <strong>clau</strong> (<em>API key</em>). No la posis mai al codi d'una pàgina pública: qualsevol la pot veure.</li>
+        <li>Per practicar, hi ha APIs públiques de prova, com <strong>JSONPlaceholder</strong>, que torna dades inventades en JSON.</li>
+      </ul>
+      <p>En aquest editor no hi ha cap servidor de veritat, així que les activitats fan servir adreces creades amb <code>URL.createObjectURL</code>, que es comporten com si fossin d'un servidor.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Mira què té la resposta i què torna <code>json()</code>.</p>
+      <div class="editor" data-titol="Prova-ho: demanar JSON" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  // Simulem un servidor: aquestes adreces funcionen com si fossin d'una API
+  const URL_ALUMNES = URL.createObjectURL(new Blob([JSON.stringify([
+    { nom: "Marta Vidal", nota: 7 },
+    { nom: "Pau Soler", nota: 4.5 },
+    { nom: "Laia Puig", nota: 9 }
+  ])], { type: "application/json" }));
+  const URL_TRENCADA = URL.createObjectURL(new Blob(["x"]));
+  URL.revokeObjectURL(URL_TRENCADA);   // ja no existeix: simula un servidor caigut
+
+  async function prova() {
+    const resposta = await fetch(URL_ALUMNES);
+    console.log("ok:", resposta.ok, "| status:", resposta.status, resposta.statusText);
+    console.log("content-type:", resposta.headers.get("content-type"));
+
+    const alumnes = await resposta.json();
+    for (const alumne of alumnes) {
+      console.log(alumne.nom, "→", alumne.nota);
+    }
+
+    try {
+      await resposta.json();
+    } catch (error) {
+      console.log("Segona lectura:", error.message);
+    }
+  }
+
+  prova();
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Un servidor caigut, una resposta 404 (simulada amb <code>new Response</code>) i una petició cancel·lada.</p>
+      <div class="editor" data-titol="Prova-ho: errors" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  // Simulem un servidor: aquestes adreces funcionen com si fossin d'una API
+  const URL_ALUMNES = URL.createObjectURL(new Blob([JSON.stringify([
+    { nom: "Marta Vidal", nota: 7 },
+    { nom: "Pau Soler", nota: 4.5 },
+    { nom: "Laia Puig", nota: 9 }
+  ])], { type: "application/json" }));
+  const URL_TRENCADA = URL.createObjectURL(new Blob(["x"]));
+  URL.revokeObjectURL(URL_TRENCADA);   // ja no existeix: simula un servidor caigut
+
+  async function prova() {
+    try {
+      await fetch(URL_TRENCADA);
+    } catch (error) {
+      console.log("Error de xarxa:", error.name, error.message);
+    }
+
+    // Així seria la resposta d'un servidor que no troba el recurs
+    const resposta404 = new Response("No trobat", { status: 404, statusText: "Not Found" });
+    console.log("Una resposta 404 no és un error de fetch. ok:", resposta404.ok, "| status:", resposta404.status);
+
+    const controlador = new AbortController();
+    const peticio = fetch(URL_ALUMNES, { signal: controlador.signal });
+    controlador.abort();
+    try {
+      await peticio;
+    } catch (error) {
+      console.log("Cancel·lada:", error.name);
+    }
+  }
+
+  prova();
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>No comprovar resposta.ok</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const resposta = await fetch(url);
+const dades = await resposta.json();   // amb un 404, falla aquí o dona dades estranyes</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const resposta = await fetch(url);
+if (!resposta.ok) throw new Error("Error HTTP " + resposta.status);
+const dades = await resposta.json();</code></pre>
+          <p><code>fetch</code> no es rebutja amb els errors HTTP.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Oblidar el segon await</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const resposta = await fetch(url);
+const dades = resposta.json();
+console.log(dades.length);   // undefined: és una promesa</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const dades = await resposta.json();</code></pre>
+          <p><code>json()</code> també torna una promesa.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Enviar un objecte sense convertir-lo</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>fetch(url, { method: "POST", body: { nota: 6 } });
+// s'envia el text "[object Object]"</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>fetch(url, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ nota: 6 })
+});</code></pre>
+          <p>El cos ha de ser text: converteix-lo amb <code>JSON.stringify</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir les dades fora de la funció async</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>let alumnes;
+fetch(url).then((r) =&gt; r.json()).then((d) =&gt; { alumnes = d; });
+console.log(alumnes);   // undefined: encara no han arribat</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>async function inici() {
+  const alumnes = await carregaJSON(url);
+  console.log(alumnes);
+}
+inici();</code></pre>
+          <p>Treballa amb les dades quan ja han arribat.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>fetch(url)</code> torna una promesa amb un <code>Response</code>; <code>await resposta.json()</code> llegeix el cos com a JSON.</li>
+          <li><code>ok</code>, <code>status</code> i <code>statusText</code> diuen si el servidor ha respost bé.</li>
+          <li><code>fetch</code> només es rebutja amb errors de xarxa; els errors HTTP (404, 500) s'han de comprovar amb <code>ok</code>.</li>
+          <li>Per enviar dades: <code>method: "POST"</code>, la capçalera <code>Content-Type</code> i <code>body: JSON.stringify(...)</code>.</li>
+          <li><code>AbortSignal.timeout(ms)</code> posa un límit de temps i <code>AbortController</code> cancel·la.</li>
+          <li>CORS: només es poden llegir respostes d'un altre origen si aquell servidor ho permet.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "(function(){ const p = carregaJSON(URL_ALUMNES); return p instanceof Promise &amp;&amp; p.then((d) => Array.isArray(d) &amp;&amp; d.length === 3 &amp;&amp; d[0].nom === &#39;Marta Vidal&#39;); })()", "missatge": "carregaJSON(URL_ALUMNES) torna les dades del JSON"},
+          {"js": "(async () => { const original = window.fetch; window.fetch = async () => new Response(&#39;No trobat&#39;, { status: 404, statusText: &#39;Not Found&#39; }); try { await carregaJSON(&#39;https://exemple.cat/api/res&#39;); return false; } catch (e) { return e instanceof Error &amp;&amp; e.message === &#39;Error HTTP 404&#39;; } finally { window.fetch = original; } })()", "missatge": "Amb una resposta 404, carregaJSON llança «Error HTTP 404»"},
+          {"js": "(async () => { const original = window.fetch; window.fetch = async () => new Response(&#39;Error&#39;, { status: 500 }); try { await carregaJSON(&#39;https://exemple.cat/api/res&#39;); return false; } catch (e) { return e.message === &#39;Error HTTP 500&#39;; } finally { window.fetch = original; } })()", "missatge": "Amb una resposta 500, carregaJSON llança «Error HTTP 500»"},
+          {"js": "(async () => { const original = window.fetch; let rebut = null; window.fetch = async (url, opcions) => { rebut = { url: String(url), opcions: opcions || {} }; return new Response(&#39;{\"id\":7,\"desat\":true}&#39;, { status: 201, headers: { &#39;Content-Type&#39;: &#39;application/json&#39; } }); }; try { const r = await enviaNota(&#39;https://exemple.cat/api/notes&#39;, { alumne: &#39;Pau Soler&#39;, nota: 6 }); if (!rebut) return false; const o = rebut.opcions; const h = new Headers(o.headers); const cos = JSON.parse(o.body); return rebut.url === &#39;https://exemple.cat/api/notes&#39; &amp;&amp; String(o.method).toUpperCase() === &#39;POST&#39; &amp;&amp; (h.get(&#39;content-type&#39;) || &#39;&#39;).includes(&#39;application/json&#39;) &amp;&amp; cos.alumne === &#39;Pau Soler&#39; &amp;&amp; cos.nota === 6 &amp;&amp; !!r &amp;&amp; r.id === 7; } catch (e) { return false; } finally { window.fetch = original; } })()", "missatge": "enviaNota fa un POST amb Content-Type: application/json i el cos en JSON, i torna la resposta"},
+          {"consola": ["Marta Vidal: 7", "Pau Soler: 4.5", "Laia Puig: 9"], "exacte": true, "missatge": "La consola mostra els tres alumnes, en ordre"},
+          {"consola": "No s&#39;han pogut carregar les dades:", "missatge": "La consola mostra l&#39;error de URL_TRENCADA"},
+          {"patro": "fetch(", "missatge": "Fas servir fetch"},
+          {"patro": ".ok", "missatge": "Comproves la propietat ok de la resposta"},
+          {"patro": "catch", "missatge": "Captures els errors amb try...catch"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">Client d'una API de notes</h3>
+        <p>Fes un petit client per a l'API de notes de l'Institut Exemple. Les constants <code>URL_ALUMNES</code> (funciona i torna un array d'alumnes en JSON) i <code>URL_TRENCADA</code> (simula un servidor caigut) ja hi són. Escriu tres funcions <strong>async</strong>:</p>
+      <ol>
+        <li><code>carregaJSON(url)</code>: fa la petició i torna les dades del JSON. Si la resposta <strong>no és correcta</strong> (<code>ok</code> és <code>false</code>), ha de llançar un <code>Error</code> amb el missatge <strong>Error HTTP 404</strong> (amb el codi que toqui).</li>
+        <li><code>mostraAlumnes(url)</code>: fa servir <code>carregaJSON</code> i mostra a la consola una línia per alumne, com <strong>Marta Vidal: 7</strong>. Si hi ha qualsevol error, l'ha de capturar i mostrar <strong>No s'han pogut carregar les dades:</strong> seguit del missatge de l'error.</li>
+        <li><code>enviaNota(url, nota)</code>: envia l'objecte <code>nota</code> al servidor amb el mètode <strong>POST</strong>, la capçalera <strong>Content-Type: application/json</strong> i el cos en JSON, i torna les dades JSON de la resposta.</li>
+      </ol>
+      <p>Al final, crida <code>mostraAlumnes(URL_ALUMNES)</code> i <code>mostraAlumnes(URL_TRENCADA)</code>.</p>
+      <p>La funció <code>enviaNota</code> no la pots provar aquí perquè no hi ha cap servidor que rebi dades, però el botó <strong>Comprova</strong> la prova amb un servidor simulat.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  // Simulem un servidor: aquestes adreces funcionen com si fossin d'una API
+  const URL_ALUMNES = URL.createObjectURL(new Blob([JSON.stringify([
+    { nom: "Marta Vidal", nota: 7 },
+    { nom: "Pau Soler", nota: 4.5 },
+    { nom: "Laia Puig", nota: 9 }
+  ])], { type: "application/json" }));
+  const URL_TRENCADA = URL.createObjectURL(new Blob(["x"]));
+  URL.revokeObjectURL(URL_TRENCADA);   // ja no existeix: simula un servidor caigut
+
+  // 1. carregaJSON(url)
+
+
+  // 2. mostraAlumnes(url)
+
+
+  // 3. enviaNota(url, nota)
+
+
+  // Quan les tinguis, treu les barres d'aquestes dues línies:
+  // mostraAlumnes(URL_ALUMNES);
+  // mostraAlumnes(URL_TRENCADA);
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>carregaJSON</code>: <code>const resposta = await fetch(url);</code>, després <code>if (!resposta.ok) throw new Error("Error HTTP " + resposta.status);</code> i <code>return await resposta.json();</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>mostraAlumnes</code>: dins d'un <code>try</code>, <code>const alumnes = await carregaJSON(url);</code> i un <code>for...of</code> amb <code>console.log(alumne.nom + ": " + alumne.nota)</code>. Al <code>catch (error)</code>, mostra el text i <code>error.message</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>enviaNota</code>: <code>fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(nota) })</code>. Després, torna <code>await resposta.json()</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  // Simulem un servidor: aquestes adreces funcionen com si fossin d'una API
+  const URL_ALUMNES = URL.createObjectURL(new Blob([JSON.stringify([
+    { nom: "Marta Vidal", nota: 7 },
+    { nom: "Pau Soler", nota: 4.5 },
+    { nom: "Laia Puig", nota: 9 }
+  ])], { type: "application/json" }));
+  const URL_TRENCADA = URL.createObjectURL(new Blob(["x"]));
+  URL.revokeObjectURL(URL_TRENCADA);   // ja no existeix: simula un servidor caigut
+
+  async function carregaJSON(url) {
+    const resposta = await fetch(url);
+    if (!resposta.ok) {
+      throw new Error("Error HTTP " + resposta.status);
+    }
+    return await resposta.json();
+  }
+
+  async function mostraAlumnes(url) {
+    try {
+      const alumnes = await carregaJSON(url);
+      for (const alumne of alumnes) {
+        console.log(alumne.nom + ": " + alumne.nota);
+      }
+    } catch (error) {
+      console.log("No s'han pogut carregar les dades: " + error.message);
+    }
+  }
+
+  async function enviaNota(url, nota) {
+    const resposta = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(nota)
+    });
+    return await resposta.json();
+  }
+
+  mostraAlumnes(URL_ALUMNES);
+  mostraAlumnes(URL_TRENCADA);
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>carregaJSON</code> converteix les respostes d'error HTTP en excepcions, de manera que qui la crida només ha de mirar un sol lloc: el <code>catch</code> de <code>mostraAlumnes</code> recull tant l'<code>Error HTTP</code> com el <code>TypeError</code> d'un servidor caigut. A <code>enviaNota</code>, el segon paràmetre de <code>fetch</code> diu el mètode, avisa el servidor que el cos és JSON amb la capçalera i hi posa l'objecte convertit en text.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què torna <code>fetch(url)</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Les dades en JSON</label>
+          <label><input type="radio" name="q1" value="b"> Una promesa amb un objecte Response</label>
+          <label><input type="radio" name="q1" value="c"> Un text</label>
+          <label><input type="radio" name="q1" value="d"> undefined</label>
+          <p class="explicacio">Després cal llegir el cos amb json(), text()...</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Si el servidor respon amb un 404, què fa la promesa de <code>fetch</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Es rebutja</label>
+          <label><input type="radio" name="q2" value="b"> Es compleix, amb ok a false</label>
+          <label><input type="radio" name="q2" value="c"> No es resol mai</label>
+          <label><input type="radio" name="q2" value="d"> Torna null</label>
+          <p class="explicacio">Només es rebutja amb errors de xarxa.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Què val <code>resposta.ok</code> amb un codi 201?</legend>
+          <label><input type="radio" name="q3" value="a"> true</label>
+          <label><input type="radio" name="q3" value="b"> false</label>
+          <label><input type="radio" name="q3" value="c"> 201</label>
+          <label><input type="radio" name="q3" value="d"> undefined</label>
+          <p class="explicacio">ok és true entre 200 i 299.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Com s'envia un objecte en JSON amb fetch?</legend>
+          <label><input type="radio" name="q4" value="a"> body: objecte</label>
+          <label><input type="radio" name="q4" value="b"> body: JSON.stringify(objecte), amb la capçalera Content-Type: application/json</label>
+          <label><input type="radio" name="q4" value="c"> json: objecte</label>
+          <label><input type="radio" name="q4" value="d"> data: objecte</label>
+          <p class="explicacio">El cos ha de ser text.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Què és un error de CORS?</legend>
+          <label><input type="radio" name="q5" value="a"> Un error de sintaxi del JSON</label>
+          <label><input type="radio" name="q5" value="b"> El navegador no deixa llegir la resposta d'un altre origen perquè aquell servidor no ho permet</label>
+          <label><input type="radio" name="q5" value="c"> Un 404</label>
+          <label><input type="radio" name="q5" value="d"> Un error de la consola de Chrome sense importància</label>
+          <p class="explicacio">El permís l'ha de donar el servidor amb Access-Control-Allow-Origin.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch">MDN: Fer servir Fetch (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Response">MDN: Response</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS">MDN: CORS</a></li>
+        <li><a href="https://jsonplaceholder.typicode.com/">JSONPlaceholder: API de prova</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

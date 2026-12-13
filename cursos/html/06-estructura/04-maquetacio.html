@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maquetació (layout) · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Com es col·loquen les parts d&#x27;una pàgina: l&#x27;estructura HTML i les tècniques de CSS per maquetar (flexbox, grid i les antigues, com float).">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-06-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Maquetació (layout)</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="30"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com separar l'estructura (HTML) de la col·locació (CSS).</li>
+          <li>Quines tècniques de CSS hi ha per maquetar i quina fer servir avui.</li>
+          <li>Com fer la maquetació clàssica (capçalera, menú, contingut, lateral i peu) amb CSS Grid.</li>
+          <li>Com fer que una maquetació de diverses columnes passi a una sola columna en pantalles estretes.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="idea">Primer l'estructura, després la col·locació</h2>
+      <p><strong>Maquetar</strong> és decidir on va cada part de la pàgina: la capçalera a dalt, el menú al costat, el contingut al centre... A la web moderna això es fa en dos passos ben separats:</p>
+      <ol>
+  <li>Amb <strong>HTML</strong>, escrius el contingut en l'ordre lògic de lectura i amb els elements semàntics de la lliçó anterior.</li>
+  <li>Amb <strong>CSS</strong>, col·loques cada part on vols que es vegi.</li>
+</ol>
+      <p>L'ordre del codi HTML importa: és l'ordre en què el llegeix un lector de pantalla i en què es recorre amb el tabulador. Per això no es canvia l'HTML per moure coses: es mouen amb CSS.</p>
+      <h2 id="tecniques">Les tècniques de CSS</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Tècnica</th><th scope="col">Per a què</th><th scope="col">Avui</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Grid</strong> (<code>display: grid</code>)</td><td>Maquetacions en dues dimensions: files i columnes alhora. Ideal per a l'estructura general de la pàgina.</td><td>Recomanada</td></tr>
+      <tr><td><strong>Flexbox</strong> (<code>display: flex</code>)</td><td>Distribuir elements en una dimensió: una fila o una columna (menús, targetes, barres d'eines).</td><td>Recomanada</td></tr>
+      <tr><td><strong>Float</strong></td><td>Pensada per fer que el text envolti una imatge. Abans es feia servir per fer columnes.</td><td>Només per envoltar imatges</td></tr>
+      <tr><td><strong>Taules</strong></td><td>Abans s'usaven per maquetar.</td><td>No: són per a dades</td></tr>
+      <tr><td><strong>Frameworks</strong> (com Bootstrap)</td><td>Biblioteques de CSS amb classes ja fetes per maquetar ràpidament.</td><td>Útils, però cal entendre el CSS de base</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>Grid i flexbox es veuen a fons al curs de CSS. Aquí veuràs el mínim per entendre com es col·loquen les parts d'una pàgina.</p>
+      <h2 id="grid">La maquetació clàssica amb Grid</h2>
+      <p>Partim d'aquest HTML, en l'ordre lògic:</p>
+      <pre><code>&lt;body&gt;
+  &lt;header&gt;...&lt;/header&gt;
+  &lt;nav&gt;...&lt;/nav&gt;
+  &lt;main&gt;...&lt;/main&gt;
+  &lt;aside&gt;...&lt;/aside&gt;
+  &lt;footer&gt;...&lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+      <p>Amb <code>grid-template-areas</code> pots «dibuixar» la pàgina posant noms a les zones:</p>
+      <pre><code>body {
+  display: grid;
+  grid-template-columns: 200px 1fr 250px;
+  grid-template-areas:
+    "capcalera capcalera capcalera"
+    "menu      contingut lateral"
+    "peu       peu       peu";
+  gap: 16px;
+}
+header { grid-area: capcalera; }
+nav    { grid-area: menu; }
+main   { grid-area: contingut; }
+aside  { grid-area: lateral; }
+footer { grid-area: peu; }</code></pre>
+      <ul>
+  <li><code>grid-template-columns</code> defineix tres columnes: 200 píxels, la resta de l'espai (<code>1fr</code>, una «fracció» de l'espai lliure) i 250 píxels.</li>
+  <li>Cada cadena de <code>grid-template-areas</code> és una fila, i cada paraula és una cel·la. Si un nom es repeteix, aquella zona ocupa diverses cel·les.</li>
+  <li><code>grid-area</code> diu a cada element a quina zona va.</li>
+</ul>
+      <h2 id="adaptable">I en una pantalla estreta?</h2>
+      <p>Tres columnes no caben en un mòbil. Amb una <strong>consulta de mèdia</strong> (<code>@media</code>) canvies les zones quan la pantalla és estreta, i tot queda en una sola columna:</p>
+      <pre><code>@media (max-width: 700px) {
+  body {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "capcalera"
+      "menu"
+      "contingut"
+      "lateral"
+      "peu";
+  }
+}</code></pre>
+      <p>L'HTML no ha canviat gens: només el CSS. Això és el disseny adaptable, i el veuràs a la lliçó següent.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Fes la finestra del navegador estreta i mira com passa a una columna. Canvia l'ordre de les paraules a <code>grid-template-areas</code> (per exemple, posa el lateral a l'esquerra).</p>
+      <div class="editor" data-titol="Prova-ho: maquetació amb Grid">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    display: grid;
+    grid-template-columns: 120px 1fr 140px;
+    grid-template-areas:
+      "capcalera capcalera capcalera"
+      "menu      contingut lateral"
+      "peu       peu       peu";
+    gap: 8px;
+    margin: 8px;
+    font-family: sans-serif;
+  }
+  header { grid-area: capcalera; background: #c7d7fe; }
+  nav    { grid-area: menu;      background: #e8eefc; }
+  main   { grid-area: contingut; background: #e7f6ec; }
+  aside  { grid-area: lateral;   background: #fdf6e3; }
+  footer { grid-area: peu;       background: #dde1e8; }
+  header, nav, main, aside, footer { padding: 8px; }
+
+  @media (max-width: 420px) {
+    body {
+      grid-template-columns: 1fr;
+      grid-template-areas: "capcalera" "menu" "contingut" "lateral" "peu";
+    }
+  }
+&lt;/style&gt;
+
+&lt;header&gt;Capçalera&lt;/header&gt;
+&lt;nav&gt;Menú&lt;/nav&gt;
+&lt;main&gt;
+  &lt;h1&gt;Contingut principal&lt;/h1&gt;
+  &lt;p&gt;El text de la pàgina.&lt;/p&gt;
+&lt;/main&gt;
+&lt;aside&gt;Lateral&lt;/aside&gt;
+&lt;footer&gt;Peu&lt;/footer&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Canviar l'ordre de l'HTML per moure coses</h3>
+          <p>Si vols que el lateral es vegi a l'esquerra, no el posis abans del <code>&lt;main&gt;</code> al codi: canvia <code>grid-template-areas</code>. L'ordre de l'HTML ha de ser l'ordre lògic de lectura.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer columnes amb taules o float</h3>
+          <p>Són tècniques antigues i problemàtiques per a aquesta feina. Per maquetar, Grid i Flexbox.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Amplades fixes que no caben</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>body { display: grid; grid-template-columns: 300px 900px 300px; }</code></pre>
+          <p>1.500 píxels no caben en la majoria de pantalles. Fes servir <code>1fr</code> per a la columna flexible i una consulta de mèdia per a les pantalles estretes.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Noms de zones que no quadren</h3>
+          <p>A <code>grid-template-areas</code>, cada zona amb nom ha de formar un rectangle. Si una zona fa forma de L o queda partida en dos trossos, la declaració no és vàlida i el navegador la ignora sencera. Escriu les files una sota l'altra, alineades, perquè es vegi el dibuix.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>HTML en l'ordre lògic i amb elements semàntics; la col·locació, amb CSS.</li>
+          <li>Avui es maqueta amb Grid (dues dimensions) i Flexbox (una dimensió).</li>
+          <li><code>grid-template-columns</code> defineix les columnes; <code>1fr</code> és l'espai lliure.</li>
+          <li><code>grid-template-areas</code> dibuixa les zones i <code>grid-area</code> hi assigna cada element.</li>
+          <li>Amb <code>@media</code> es reorganitzen les zones per a pantalles estretes sense tocar l'HTML.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "header", "noBuit": true, "missatge": "Un header"},
+          {"selector": "main", "noBuit": true, "missatge": "Un main"},
+          {"selector": "aside", "noBuit": true, "missatge": "Un aside"},
+          {"selector": "footer", "noBuit": true, "missatge": "Un footer"},
+          {"patro": "display: grid", "missatge": "Un contenidor amb display: grid"},
+          {"patro": "grid-template-columns", "missatge": "Les columnes amb grid-template-columns"},
+          {"patro": "220px", "missatge": "Un lateral de 220px"},
+          {"patro": "1fr", "missatge": "La columna principal amb 1fr"},
+          {"patro": "grid-template-areas", "missatge": "Les zones amb grid-template-areas"},
+          {"patro": "grid-area", "missatge": "Cada element a la seva zona amb grid-area"},
+          {"patro": "@media", "missatge": "Una consulta @media per a pantalles estretes"},
+          {"patro": "600px", "missatge": "El canvi a una columna a 600px"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">La maquetació d'un blog</h3>
+        <p><strong>Enunciat:</strong> fes la maquetació d'un blog amb Grid:</p>
+      <ol>
+  <li>L'HTML amb <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;aside&gt;</code> i <code>&lt;footer&gt;</code>, en aquest ordre, cadascun amb una mica de contingut.</li>
+  <li>Dues columnes: el contingut principal (que ocupa l'espai que sobra) i un lateral de 220 píxels a la <strong>dreta</strong>. La capçalera i el peu ocupen tota l'amplada.</li>
+  <li>Fes servir <code>grid-template-areas</code> i <code>grid-area</code>.</li>
+  <li>Quan la pantalla faci 600 píxels o menys, tot en una sola columna.</li>
+</ol>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Les columnes: <code>grid-template-columns: 1fr 220px;</code>. Les zones, en dues columnes: <code>"capcalera capcalera" "contingut lateral" "peu peu"</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>A la consulta <code>@media (max-width: 600px)</code>, posa <code>grid-template-columns: 1fr;</code> i una zona per fila.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    grid-template-areas:
+      "capcalera capcalera"
+      "contingut lateral"
+      "peu       peu";
+    gap: 16px;
+  }
+  header { grid-area: capcalera; }
+  main   { grid-area: contingut; }
+  aside  { grid-area: lateral; }
+  footer { grid-area: peu; }
+
+  @media (max-width: 600px) {
+    body {
+      grid-template-columns: 1fr;
+      grid-template-areas: "capcalera" "contingut" "lateral" "peu";
+    }
+  }
+&lt;/style&gt;
+
+&lt;header&gt;&lt;h1&gt;El blog de DAW&lt;/h1&gt;&lt;/header&gt;
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;h2&gt;Com vam preparar la hackató&lt;/h2&gt;
+    &lt;p&gt;Tot va començar amb una idea...&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/main&gt;
+&lt;aside&gt;
+  &lt;h2&gt;Sobre nosaltres&lt;/h2&gt;
+  &lt;p&gt;Som alumnes de segon de DAW.&lt;/p&gt;
+&lt;/aside&gt;
+&lt;footer&gt;&lt;p&gt;&lt;small&gt;© 2026 Blog de DAW&lt;/small&gt;&lt;/p&gt;&lt;/footer&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> l'HTML està en l'ordre lògic (primer el contingut, després el lateral) i el CSS el col·loca: la columna <code>1fr</code> s'endú l'espai que sobra i el lateral fa 220 píxels a la dreta. A 600 píxels o menys, la consulta de mèdia redefineix les zones en una sola columna, sense tocar l'HTML.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quina tècnica es recomana avui per a l'estructura general d'una pàgina, amb files i columnes?</legend>
+          <label><input type="radio" name="q1" value="a"> Taules</label>
+          <label><input type="radio" name="q1" value="b"> CSS Grid</label>
+          <label><input type="radio" name="q1" value="c"> Float</label>
+          <p class="explicacio">Grid treballa en dues dimensions; flexbox, en una.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què vol dir <code>1fr</code> a <code>grid-template-columns</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Un píxel</label>
+          <label><input type="radio" name="q2" value="b"> Una fracció de l'espai lliure disponible</label>
+          <label><input type="radio" name="q2" value="c"> La primera fila</label>
+          <p class="explicacio">Una columna <code>1fr</code> s'endú l'espai que no ocupen les altres.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Vols que el lateral es vegi a l'esquerra en lloc de la dreta. Què canvies?</legend>
+          <label><input type="radio" name="q3" value="a"> L'ordre dels elements a l'HTML</label>
+          <label><input type="radio" name="q3" value="b"> <code>grid-template-areas</code> al CSS</label>
+          <label><input type="radio" name="q3" value="c"> L'element <code>&lt;aside&gt;</code> per un <code>&lt;div&gt;</code></label>
+          <p class="explicacio">L'ordre de l'HTML és l'ordre lògic de lectura: es manté.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Per a què serveix la consulta <code>@media (max-width: 600px)</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Per aplicar unes regles només quan la pantalla fa 600 píxels o menys</label>
+          <label><input type="radio" name="q4" value="b"> Per limitar l'amplada de la pàgina a 600 píxels</label>
+          <label><input type="radio" name="q4" value="c"> Per carregar un altre fitxer HTML</label>
+          <p class="explicacio">Les regles de dins només s'apliquen si es compleix la condició.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout">Mòdul de maquetació amb CSS</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids">CSS Grid (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-areas">grid-template-areas</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Què és CSS · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Què és CSS, per què se separa de l&#x27;HTML, què vol dir «en cascada», com combina el navegador l&#x27;HTML i el CSS, els estils per defecte del navegador i com inspeccionar el CSS amb les eines de desenvolupament.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-01-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Què és CSS</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="25"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què és CSS i quina feina fa al costat de l'HTML.</li>
+          <li>Per què és tan útil separar el contingut de la presentació.</li>
+          <li>Què vol dir «en cascada» i què són els estils per defecte del navegador.</li>
+          <li>Com veure i provar el CSS d'una pàgina amb les eines de desenvolupament.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">Què és CSS</h2>
+      <p><strong>CSS</strong> (<em>Cascading Style Sheets</em>, fulls d'estil en cascada) és el llenguatge que diu <strong>com es veu</strong> una pàgina web: colors, tipus de lletra, mides, espais, distribució dels elements a la pantalla, animacions... i com s'adapta a pantalles de mides diferents.</p>
+      <p>Cadascú fa la seva feina:</p>
+      <ul>
+  <li><strong>HTML</strong>: el contingut i la seva estructura (això és un títol, això és una llista).</li>
+  <li><strong>CSS</strong>: la presentació (els títols són blaus i grans, la llista va en dues columnes).</li>
+  <li><strong>JavaScript</strong>: el comportament (en clicar aquí, passa això).</li>
+</ul>
+      <p>Un primer tast. Aquesta <strong>regla</strong> diu que tots els <code>&lt;h1&gt;</code> siguin de color blau fosc i estiguin centrats:</p>
+      <pre><code>h1 {
+  color: darkblue;
+  text-align: center;
+}</code></pre>
+      <p>A la lliçó següent veuràs cada part en detall.</p>
+      <h2 id="separar">Per què separar contingut i presentació</h2>
+      <p>Als inicis de la web, l'aspecte es posava dins de l'HTML amb etiquetes com <code>&lt;font color="red"&gt;</code>. Era un desastre: per canviar el color dels títols d'una web de cent pàgines, calia editar-les totes. Amb CSS:</p>
+      <ul>
+  <li><strong>Un sol fitxer d'estils serveix per a tota la web.</strong> Canvies una línia i canvia a totes les pàgines.</li>
+  <li><strong>L'HTML queda net</strong> i se centra en el significat, cosa que ajuda l'accessibilitat i els cercadors.</li>
+  <li><strong>El mateix contingut pot tenir aspectes diferents</strong>: per a pantalla gran, per a mòbil, per imprimir, en mode fosc...</li>
+  <li><strong>Es carrega més ràpid</strong>: el navegador guarda el fitxer CSS a la memòria cau i no el torna a baixar a cada pàgina.</li>
+</ul>
+      <p>Un exemple famós és el CSS Zen Garden (csszengarden.com): una sola pàgina HTML amb centenars de dissenys completament diferents, fets només canviant el CSS.</p>
+      <h2 id="cascada">Què vol dir «en cascada»</h2>
+      <p>Sobre un mateix element poden actuar diverses fonts d'estils:</p>
+      <ol>
+  <li>Els <strong>estils per defecte del navegador</strong> (<em>user agent stylesheet</em>): per això un <code>&lt;h1&gt;</code> ja surt gran i en negreta, i els enllaços surten blaus i subratllats, encara que no hagis escrit cap CSS.</li>
+  <li>Els <strong>estils de l'autor</strong>: els que escrius tu.</li>
+  <li>Els <strong>estils de l'usuari</strong>: per exemple, si algú ha configurat el navegador amb una mida de lletra més gran.</li>
+</ol>
+      <p>La <strong>cascada</strong> és el conjunt de regles que decideix què guanya quan diverses declaracions xoquen. Per començar, quedat amb dues idees: els teus estils manen sobre els del navegador, i, si dues regles iguals diuen coses diferents, guanya <strong>l'última</strong>. Ho estudiaràs a fons al mòdul «Cascada i valors».</p>
+      <h2 id="com-funciona">Com ho fa el navegador</h2>
+      <ol>
+  <li>Llegeix l'HTML i en construeix el DOM (l'arbre d'elements).</li>
+  <li>Llegeix el CSS i en fa la seva pròpia estructura de regles.</li>
+  <li>Per a cada element del DOM, mira quines regles li toquen i en calcula l'estil final.</li>
+  <li>Calcula on va i quant ocupa cada element, i ho pinta a la pantalla.</li>
+</ol>
+      <h2 id="versions">Versions de CSS</h2>
+      <p>CSS el desenvolupa el W3C. La primera versió, CSS 1, és de 1996, i CSS 2, de 1998. Després, en lloc de fer un únic «CSS 3» gegant, CSS es va dividir en <strong>mòduls</strong> (selectors, colors, Flexbox, Grid...) que avancen cadascun al seu ritme, amb els seus nivells (<em>Selectors Level 4</em>, per exemple). Per això sentiràs a parlar de «CSS3», però en realitat no hi ha cap CSS 4: hi ha un CSS que va creixent.</p>
+      <div class="caixa caixa-nota">
+  <p class="caixa-titol">Prova-ho a qualsevol web</p>
+  <p>Obre les eines de desenvolupament (F12), tria un element a la pestanya <strong>Elements</strong> i mira el panell <strong>Styles</strong> (Estils): hi veuràs totes les regles que l'afecten, les que guanyen i les que queden ratllades perquè n'hi ha una altra que mana. Pots canviar valors i veure el resultat a l'instant (els canvis es perden en recarregar).</p>
+</div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Desmarca la casella per desactivar el CSS de la pàgina: el contingut és el mateix, però sense estils només queden els del navegador. Després canvia algun color del <code>&lt;style&gt;</code> i mira com canvia.</p>
+      <div class="editor" data-titol="Prova-ho: la mateixa pàgina, amb CSS i sense">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style id="estils"&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    background-color: #f8fafc;
+    color: #1f2937;
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 1rem;
+  }
+  h1 {
+    color: #1d4ed8;
+    text-align: center;
+  }
+  .avis {
+    background-color: #fef3c7;
+    border-left: 6px solid #d97706;
+    padding: .5rem 1rem;
+  }
+  a {
+    color: #047857;
+  }
+&lt;/style&gt;
+
+&lt;label&gt;&lt;input type="checkbox" id="actiu" checked&gt; CSS activat&lt;/label&gt;
+
+&lt;h1&gt;Institut Exemple&lt;/h1&gt;
+&lt;p&gt;Benvinguts a la web dels cicles d'informàtica.&lt;/p&gt;
+&lt;p class="avis"&gt;La preinscripció s'obre el mes de maig.&lt;/p&gt;
+&lt;p&gt;Consulta els &lt;a href="#"&gt;horaris del curs&lt;/a&gt;.&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById("actiu").addEventListener("change", (e) =&gt; {
+    document.getElementById("estils").disabled = !e.target.checked;
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Posar l'aspecte dins de l'HTML</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;h1&gt;&lt;font color="blue"&gt;Benvinguts&lt;/font&gt;&lt;/h1&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;style&gt;
+  h1 { color: blue; }
+&lt;/style&gt;
+&lt;h1&gt;Benvinguts&lt;/h1&gt;</code></pre>
+          <p>Les etiquetes i atributs de presentació de l'HTML antic estan obsolets. L'aspecte va al CSS.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Triar l'etiqueta HTML per com es veu</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;h3&gt;Text que vull en negreta i una mica gran&lt;/h3&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p class="destacat"&gt;Text que vull en negreta i una mica gran&lt;/p&gt;
+&lt;style&gt;
+  .destacat { font-weight: bold; font-size: 1.2rem; }
+&lt;/style&gt;</code></pre>
+          <p>L'HTML diu què és cada cosa; si només vols canviar l'aspecte, fes-ho amb CSS.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Pensar que la pàgina sense CSS no té estils</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>/* «Si no escric CSS, tot es veurà igual» */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/* El navegador ja aplica els seus estils per defecte:
+   títols grans, enllaços blaus i subratllats, marges als paràgrafs... */</code></pre>
+          <p>Els estils per defecte del navegador hi són sempre; el teu CSS s'hi afegeix i els pot canviar.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>CSS defineix com es veu la pàgina; HTML, què hi ha; JavaScript, com es comporta.</li>
+          <li>Separar contingut i presentació permet canviar l'aspecte de tota una web des d'un sol fitxer.</li>
+          <li>«En cascada»: diverses fonts d'estil (navegador, autor, usuari) es combinen segons unes regles; amb regles iguals, guanya l'última.</li>
+          <li>Els navegadors tenen estils per defecte. Amb F12 → Elements → Styles veus i proves el CSS de qualsevol pàgina.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "style", "missatge": "Un element style amb el teu CSS"},
+          {"css": "body", "propietat": "font-family", "valor": "sans-serif", "missatge": "body amb font-family: sans-serif"},
+          {"css": "body", "propietat": ["background-color", "background"], "missatge": "body amb un color de fons (background-color)"},
+          {"css": "h1", "propietat": "color", "valor": "darkgreen", "missatge": "h1 amb color: darkgreen"},
+          {"css": "h1", "propietat": "text-align", "valor": "center", "missatge": "h1 amb text-align: center"},
+          {"css": "p", "propietat": "font-size", "valor": "18px", "missatge": "p amb font-size: 18px"},
+          {"selector": "h1", "noBuit": true, "missatge": "El títol h1 (no l’esborris)"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">Dona estil a la pàgina del club de lectura</h3>
+        <p><strong>Enunciat:</strong> la pàgina del club de lectura de l'institut no té cap estil. Afegeix un element <code>&lt;style&gt;</code> al principi del codi amb aquestes regles:
+<ol>
+  <li>Per al <code>body</code>: una font sense serifa (<code>font-family: sans-serif</code>) i un color de fons, el que vulguis (<code>background-color</code>).</li>
+  <li>Per al <code>h1</code>: el color <code>darkgreen</code> i el text centrat (<code>text-align: center</code>).</li>
+  <li>Per als paràgrafs (<code>p</code>): una mida de lletra de <code>18px</code> (<code>font-size</code>).</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Club de lectura&lt;/h1&gt;
+&lt;p&gt;Ens trobem cada dijous a la biblioteca, a l'hora del pati.&lt;/p&gt;
+&lt;p&gt;Aquest mes llegim «Mecanoscrit del segon origen».&lt;/p&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>L'estructura és: <code>&lt;style&gt; selector { propietat: valor; } &lt;/style&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Pots posar diverses declaracions dins de les mateixes claus, separades per punt i coma: <code>h1 { color: darkgreen; text-align: center; }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>El fons: <code>body { background-color: #fefce8; }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    font-family: sans-serif;
+    background-color: #fefce8;
+  }
+  h1 {
+    color: darkgreen;
+    text-align: center;
+  }
+  p {
+    font-size: 18px;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Club de lectura&lt;/h1&gt;
+&lt;p&gt;Ens trobem cada dijous a la biblioteca, a l'hora del pati.&lt;/p&gt;
+&lt;p&gt;Aquest mes llegim «Mecanoscrit del segon origen».&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> cada regla té un selector (<code>body</code>, <code>h1</code>, <code>p</code>) que diu a quins elements s'aplica i, entre claus, les declaracions <code>propietat: valor;</code>. Una sola regla <code>p</code> afecta tots els paràgrafs: no cal repetir res a l'HTML.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quina d'aquestes coses fa el CSS?</legend>
+          <label><input type="radio" name="q1" value="a"> Dir que un text és un títol</label>
+          <label><input type="radio" name="q1" value="b"> Dir que els títols són blaus i centrats</label>
+          <label><input type="radio" name="q1" value="c"> Fer que un botó mostri un missatge en clicar-lo</label>
+          <p class="explicacio">L'estructura és cosa de l'HTML, i el comportament, del JavaScript.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quin és el principal avantatge de tenir el CSS separat de l'HTML?</legend>
+          <label><input type="radio" name="q2" value="a"> Que la pàgina ocupa menys línies</label>
+          <label><input type="radio" name="q2" value="b"> Que es pot canviar l'aspecte de tota la web des d'un sol lloc</label>
+          <label><input type="radio" name="q2" value="c"> Que l'HTML no cal validar-lo</label>
+          <p class="explicacio">A més, l'HTML queda net i el CSS es pot guardar a la memòria cau.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. No has escrit cap CSS, però els enllaços surten blaus i subratllats. Per què?</legend>
+          <label><input type="radio" name="q3" value="a"> Per l'estil per defecte del navegador</label>
+          <label><input type="radio" name="q3" value="b"> És un error</label>
+          <label><input type="radio" name="q3" value="c"> Perquè l'HTML ho diu</label>
+          <p class="explicacio">Els navegadors tenen el seu full d'estils per defecte.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Si dues regles iguals donen colors diferents al mateix element, quina guanya?</legend>
+          <label><input type="radio" name="q4" value="a"> La primera</label>
+          <label><input type="radio" name="q4" value="b"> L'última</label>
+          <label><input type="radio" name="q4" value="c"> Cap de les dues</label>
+          <p class="explicacio">És la idea més bàsica de la cascada. La veuràs en detall més endavant.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/What_is_CSS">Què és CSS? (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS">CSS (referència de MDN)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

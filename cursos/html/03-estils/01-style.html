@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L'atribut style · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="L'atribut style: com aplicar CSS directament a un element, la seva sintaxi, les propietats bàsiques i per què no s'ha d'abusar d'aquest atribut.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-03-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>L'atribut style</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="15"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com donar estil a un element amb l'atribut <code>style</code>.</li>
+          <li>La sintaxi d'una declaració CSS: propietat, dos punts, valor i punt i coma.</li>
+          <li>Les propietats més bàsiques: color, fons, font, mida i alineació.</li>
+          <li>Per què <code>style</code> és útil per provar, però no per fer una web sencera.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">HTML per al contingut, CSS per a l'aspecte</h2>
+      <p>HTML diu <strong>què és</strong> cada cosa (un títol, un paràgraf, una llista). L'aspecte (colors, mides, fonts, posició) es defineix amb <strong>CSS</strong>, un altre llenguatge que tindrà el seu propi curs a CodiClar. En aquest mòdul veuràs com es connecta CSS amb HTML.</p>
+      <p>La manera més directa és l'atribut <code>style</code>. És un <strong>atribut global</strong>: el pot portar qualsevol element.</p>
+
+      <h2 id="sintaxi">Sintaxi</h2>
+<pre><code>&lt;p style="color: darkblue; font-size: 20px;"&gt;Text blau i gran&lt;/p&gt;</code></pre>
+      <p>El valor de <code>style</code> és una llista de <strong>declaracions</strong> CSS. Cada declaració té:</p>
+      <ul>
+        <li>una <strong>propietat</strong> (<code>color</code>),</li>
+        <li>dos punts <code>:</code>,</li>
+        <li>un <strong>valor</strong> (<code>darkblue</code>),</li>
+        <li>i un punt i coma <code>;</code> que la separa de la següent.</li>
+      </ul>
+      <p>El punt i coma de l'última declaració és opcional, però és bona pràctica posar-lo: així, si afegeixes una declaració més, no t'oblides de separar-la.</p>
+
+      <h2 id="propietats">Les propietats bàsiques</h2>
+      <div class="taula-contenidor">
+        <table class="taula">
+          <thead>
+            <tr><th scope="col">Propietat</th><th scope="col">Què canvia</th><th scope="col">Exemple</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>color</code></td><td>El color del text</td><td><code>color: red;</code></td></tr>
+            <tr><td><code>background-color</code></td><td>El color de fons</td><td><code>background-color: lightyellow;</code></td></tr>
+            <tr><td><code>font-family</code></td><td>La font (tipus de lletra)</td><td><code>font-family: Arial, sans-serif;</code></td></tr>
+            <tr><td><code>font-size</code></td><td>La mida del text</td><td><code>font-size: 1.5rem;</code></td></tr>
+            <tr><td><code>text-align</code></td><td>L'alineació horitzontal del text</td><td><code>text-align: center;</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A <code>font-family</code> s'acostuma a posar una llista separada per comes: si l'ordinador no té la primera font, prova la següent. L'última hauria de ser una família genèrica, com <code>sans-serif</code>, <code>serif</code> o <code>monospace</code>. Si un nom de font té espais, va entre cometes: <code>font-family: 'Times New Roman', serif;</code> (cometes simples, perquè l'atribut ja fa servir les dobles).</p>
+      <p>Les unitats de mida (<code>px</code>, <code>rem</code>, <code>%</code>...) les veuràs a fons al curs de CSS. De moment, <code>px</code> són píxels i <code>rem</code> és relativa a la mida de lletra base de la pàgina (<code>1rem</code> sol ser 16 píxels).</p>
+
+      <h2 id="prioritat">Per què no fer tota la web amb style</h2>
+      <p>L'atribut <code>style</code> funciona, però té problemes seriosos en una web real:</p>
+      <ul>
+        <li><strong>Repetició:</strong> si vols que tots els títols siguin blaus, has de repetir l'estil a cada títol. Per canviar el blau, has de tocar-los tots.</li>
+        <li><strong>Barreja:</strong> el contingut i l'aspecte queden barrejats al mateix fitxer, i el codi es fa difícil de llegir.</li>
+        <li><strong>Prioritat molt alta:</strong> les declaracions de <code>style</code> guanyen a les regles dels fulls d'estil (llevat de les marcades amb <code>!important</code>), així que després costa canviar-les des del CSS.</li>
+      </ul>
+      <p>Per això, a la pràctica, <code>style</code> es fa servir per a proves ràpides o per a casos concrets (per exemple, quan JavaScript canvia l'estil d'un element). Per a la resta, es fa servir un full d'estils, com veuràs a la lliçó <a href="03-connectar-css.html">Com connectar CSS</a>.</p>
+
+      <div class="caixa caixa-avis">
+        <p class="caixa-titol">Atributs i etiquetes antigues</p>
+        <p>En codi antic pots trobar coses com <code>&lt;font color="red"&gt;</code>, <code>&lt;center&gt;</code> o <code>&lt;body bgcolor="..."&gt;</code>. Són <strong>obsolets</strong>: no formen part de l'HTML actual. Tot això es fa amb CSS.</p>
+      </div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia els valors i mira el resultat. Prova també d'esborrar un punt i coma per veure què passa.</p>
+      <div class="editor" data-titol="Prova-ho: l'atribut style">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false"><h1 style="color: darkblue; text-align: center;">Jornada de portes obertes</h1>
+
+<p style="background-color: lightyellow; font-size: 18px;">
+  Vine a conèixer els cicles d'informàtica.
+</p>
+
+<p style="font-family: 'Courier New', monospace;">
+  Aquest paràgraf fa servir una font d'amplada fixa.
+</p></textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fer servir = en lloc de :</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p style="color=red"&gt;Text&lt;/p&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p style="color: red;"&gt;Text&lt;/p&gt;</code></pre>
+          <p>Dins de <code>style</code> s'escriu CSS, no HTML. El navegador ignora la declaració mal escrita sense avisar.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Oblidar el punt i coma entre declaracions</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p style="color: red font-size: 20px"&gt;Text&lt;/p&gt;</code></pre>
+          <p>Sense el <code>;</code>, el navegador llegeix «red font-size: 20px» com un sol valor de <code>color</code>, que no és vàlid, i ignora tota la declaració.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Cometes dobles dins de cometes dobles</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p style="font-family: "Times New Roman", serif;"&gt;Text&lt;/p&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p style="font-family: 'Times New Roman', serif;"&gt;Text&lt;/p&gt;</code></pre>
+          <p>La segona cometa doble tanca l'atribut abans d'hora.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>style</code> és un atribut global que conté declaracions CSS: <code>propietat: valor;</code></li>
+          <li>Propietats bàsiques: <code>color</code>, <code>background-color</code>, <code>font-family</code>, <code>font-size</code>, <code>text-align</code>.</li>
+          <li>És útil per provar, però en una web real es fa servir un full d'estils.</li>
+          <li>Les declaracions de <code>style</code> tenen més prioritat que les dels fulls d'estil.</li>
+          <li><code>&lt;font&gt;</code>, <code>&lt;center&gt;</code> i <code>bgcolor</code> són obsolets.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "h1[style*=\"text-align\"]", "noBuit": true, "missatge": "Un h1 centrat amb text-align"},
+          {"selector": "h1[style*=\"color\"]", "noBuit": true, "missatge": "L’h1 amb un color de text"},
+          {"selector": "p[style*=\"background-color\"]", "noBuit": true, "missatge": "Un paràgraf amb color de fons"},
+          {"selector": "p[style*=\"font-size\"]", "noBuit": true, "missatge": "Un paràgraf amb una mida de lletra"},
+          {"selector": "[style*=\"font-family\"]", "missatge": "Un element amb una font i una família genèrica"},
+          {"noConte": "<font", "missatge": "Sense l’element obsolet font"},
+          {"noConte": "<center", "missatge": "Sense l’element obsolet center"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">El cartell d'un hackató</h3>
+        <p><strong>Enunciat:</strong> fes el cartell d'un hackató de l'institut només amb l'atribut <code>style</code>:</p>
+        <ol>
+          <li>Un <code>&lt;h1&gt;</code> centrat i d'un color que triïs.</li>
+          <li>Un paràgraf amb la data i un color de fons.</li>
+          <li>Un paràgraf amb una mida de lletra més gran que la normal.</li>
+          <li>Un element amb una font concreta i una família genèrica de reserva.</li>
+        </ol>
+        <p>No facis servir cap element obsolet com <code>&lt;font&gt;</code> o <code>&lt;center&gt;</code>.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Pots posar diverses declaracions al mateix <code>style</code>: <code>style="color: purple; text-align: center;"</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Una font amb reserva: <code>font-family: Verdana, sans-serif;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1 style="color: purple; text-align: center;"&gt;Hackató 2026&lt;/h1&gt;
+&lt;p style="background-color: lavender;"&gt;Dissabte 14 de març, de 9:00 a 21:00&lt;/p&gt;
+&lt;p style="font-size: 1.5rem;"&gt;12 hores per crear una aplicació en equip.&lt;/p&gt;
+&lt;p style="font-family: Verdana, sans-serif;"&gt;Inscripcions a la biblioteca.&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> cada estil s'escriu com a declaració CSS dins de <code>style</code>, separades amb punt i coma, i la font té una família genèrica de reserva. Fixa't, però, que si fessis deu cartells com aquest hauries de repetir tots els estils: per això a la lliçó 3 aprendràs a fer-ho amb un full d'estils.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quina és la sintaxi correcta?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>&lt;p style="color=blue"&gt;</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>&lt;p style="color: blue;"&gt;</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>&lt;p color="blue"&gt;</code></label>
+          <p class="explicacio">Dins de <code>style</code> va CSS: propietat, dos punts, valor i punt i coma.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Quina propietat canvia el color de fons?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>background-color</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>color</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>bgcolor</code></label>
+          <p class="explicacio"><code>color</code> és el color del text, i <code>bgcolor</code> és un atribut HTML obsolet.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>3. Per què no es recomana fer tota una web amb <code>style</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Perquè els navegadors moderns no l'entenen</label>
+          <label><input type="radio" name="q3" value="b"> Perquè només funciona amb <code>&lt;p&gt;</code></label>
+          <label><input type="radio" name="q3" value="c"> Perquè obliga a repetir estils i barreja contingut i aspecte</label>
+          <p class="explicacio">Funciona en qualsevol element, però és difícil de mantenir.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Per què a <code>font-family</code> es posa al final <code>sans-serif</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> És obligatori a HTML5</label>
+          <label><input type="radio" name="q4" value="b"> És una família genèrica de reserva si no hi ha les fonts anteriors</label>
+          <label><input type="radio" name="q4" value="c"> Fa el text en negreta</label>
+          <p class="explicacio">El navegador fa servir la primera font de la llista que tingui disponible.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/style">L'atribut global style</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/font-family">La propietat font-family</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Getting_started">Primers passos amb CSS</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

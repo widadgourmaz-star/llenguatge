@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mòduls · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Els mòduls permeten repartir el codi en fitxers que exporten i importen funcions i valors. export i import, l&#x27;exportació per defecte, script type=&quot;module&quot; i com es diferencia d&#x27;un script normal, import() dinàmic i await al nivell superior.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-10-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Mòduls</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="70"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Entendre per què serveixen els mòduls.</li>
+          <li>Exportar valors amb <code>export</code> i <code>export default</code>.</li>
+          <li>Importar-los amb <code>import</code> en les seves diferents formes.</li>
+          <li>Saber què canvia en un <code>&lt;script type="module"&gt;</code> respecte d'un script normal.</li>
+          <li>Carregar un mòdul quan cal amb <code>import()</code> i fer servir <code>await</code> al nivell superior.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="perque">Per què mòduls</h2>
+      <p>Quan un programa creix, tenir-ho tot en un sol fitxer és difícil de mantenir. Amb diversos <code>&lt;script&gt;</code> normals tampoc no n'hi ha prou: totes les variables de nivell superior comparteixen l'àmbit global i es poden trepitjar entre elles, i l'ordre dels <code>&lt;script&gt;</code> ha de ser exactament el correcte.</p>
+      <p>Un <strong>mòdul</strong> és un fitxer JavaScript amb <strong>el seu propi àmbit</strong>: el que s'hi declara és privat, tret del que el fitxer <strong>exporta</strong> explícitament. Un altre fitxer pot <strong>importar</strong> només el que necessita.</p>
+      <p>Els mòduls de JavaScript (<em>ES modules</em>) van arribar amb ES6 (2015) i funcionen a tots els navegadors actuals i a Node.js.</p>
+      <h2 id="export">export</h2>
+      <p>Imagina un fitxer <code>notes.js</code>. Per fer visible alguna cosa fora del fitxer, s'hi posa <strong><code>export</code></strong> davant:</p>
+      <pre><code>// notes.js
+export const APROVAT = 5;
+
+export function mitjana(notes) {
+  return notes.reduce((a, b) =&gt; a + b, 0) / notes.length;
+}
+
+function arrodoneix(n) {           // sense export: és privada
+  return Math.round(n * 100) / 100;
+}</code></pre>
+      <p>També es pot exportar una llista al final del fitxer, i fins i tot canviar el nom:</p>
+      <pre><code>export { APROVAT, mitjana, arrodoneix as arrodoneixNota };</code></pre>
+      <p>Aquestes són <strong>exportacions amb nom</strong> (<em>named exports</em>): un fitxer en pot tenir tantes com vulgui.</p>
+      <h2 id="default">export default</h2>
+      <p>A més, cada fitxer pot tenir <strong>una sola</strong> <strong>exportació per defecte</strong>, pensada per al valor principal del mòdul:</p>
+      <pre><code>// qualifica.js
+export default function qualifica(nota) {
+  return nota &gt;= 5 ? "Aprovat" : "Suspès";
+}</code></pre>
+      <h2 id="import">import</h2>
+      <p>Un altre fitxer pot importar el que s'ha exportat. La ruta va entre cometes i, al navegador, ha de començar per <code>./</code>, <code>../</code> o <code>/</code> (o ser una URL completa) i portar l'extensió <code>.js</code>:</p>
+      <pre><code>// main.js
+import { mitjana, APROVAT } from "./notes.js";          // amb nom: entre claus, amb el mateix nom
+import { mitjana as calculaMitjana } from "./notes.js"; // canviant el nom
+import * as notes from "./notes.js";                    // tot en un objecte: notes.mitjana, notes.APROVAT
+import qualifica from "./qualifica.js";                  // per defecte: sense claus, amb el nom que vulguis
+import "./analitica.js";                                // només l'executa, sense importar res
+
+console.log(mitjana([7, 4.5, 9]));</code></pre>
+      <p>Coses a saber:</p>
+      <ul>
+        <li>Els <code>import</code> estàtics van al <strong>nivell superior</strong> del fitxer (no dins d'un <code>if</code> ni d'una funció) i la ruta ha de ser un <strong>text literal</strong>, no una variable.</li>
+        <li>Els valors importats són <strong>de només lectura</strong>: si intentes assignar-hi un valor (<code>APROVAT = 4</code>), hi ha un error.</li>
+        <li>Un mòdul s'executa <strong>una sola vegada</strong>, encara que l'importin molts fitxers. Tots comparteixen la mateixa còpia.</li>
+      </ul>
+      <h2 id="script">script type="module"</h2>
+      <p>Per fer servir mòduls a una pàgina, el fitxer principal es carrega amb <strong><code>type="module"</code></strong>. Els fitxers que importa ja no cal posar-los a l'HTML:</p>
+      <pre><code>&lt;script type="module" src="main.js"&gt;&lt;/script&gt;</code></pre>
+      <p>Un mòdul es comporta diferent d'un script normal:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th></th><th>Script normal</th><th>Mòdul</th></tr></thead>
+  <tbody>
+    <tr><td>Variables de nivell superior</td><td>globals (compartides entre scripts)</td><td>privades del mòdul</td></tr>
+    <tr><td>Mode estricte</td><td>només si poses <code>"use strict"</code></td><td>sempre</td></tr>
+    <tr><td>Quan s'executa</td><td>quan el navegador hi arriba (bloqueja la lectura de l'HTML)</td><td>quan s'ha llegit tot l'HTML, com amb <code>defer</code></td></tr>
+    <tr><td><code>this</code> al nivell superior</td><td><code>window</code></td><td><code>undefined</code></td></tr>
+    <tr><td><code>import</code> i <code>export</code></td><td>no es poden fer servir</td><td>sí</td></tr>
+    <tr><td><code>await</code> al nivell superior</td><td>error de sintaxi</td><td>sí (ES2022)</td></tr>
+    <tr><td>Obrir l'HTML amb doble clic (<code>file://</code>)</td><td>funciona</td><td><strong>no funciona</strong>: cal un servidor</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>L'última fila és important: per seguretat, el navegador només carrega mòduls des d'un servidor. Si obres l'HTML directament des de la carpeta, la consola mostrarà un error de <strong>CORS</strong>. Per provar-ho, fes servir un servidor local, per exemple l'extensió <strong>Live Server</strong> de VS Code o l'ordre <code>python -m http.server</code> dins de la carpeta del projecte.</p>
+      <h2 id="dinamic">import() dinàmic</h2>
+      <p>A vegades no cal carregar un mòdul fins que l'usuari fa alguna cosa (per exemple, obrir un editor que pesa molt). <strong><code>import(ruta)</code></strong> el carrega en aquell moment i torna una <strong>promesa</strong> amb un objecte que conté totes les exportacions:</p>
+      <pre><code>boto.addEventListener("click", async () =&gt; {
+  const modul = await import("./grafics.js");
+  modul.default();          // l'exportació per defecte
+  modul.dibuixa(dades);     // una exportació amb nom
+});</code></pre>
+      <p>A diferència de l'<code>import</code> estàtic, <code>import()</code> es pot fer servir a qualsevol lloc (dins d'un <code>if</code>, d'una funció...), la ruta pot ser una variable, i també funciona des d'un script normal.</p>
+      <h2 id="await">await al nivell superior</h2>
+      <p>Dins d'un mòdul es pot fer servir <code>await</code> fora de qualsevol funció (ES2022):</p>
+      <pre><code>&lt;script type="module"&gt;
+  const { mitjana } = await import("./notes.js");
+  console.log(mitjana([6, 8]));
+&lt;/script&gt;</code></pre>
+      <h2 id="altres">Altres coses que et trobaràs</h2>
+      <ul>
+        <li><strong>Mapes d'importació</strong> (<code>&lt;script type="importmap"&gt;</code>): permeten escriure <code>import confetti from "confetti"</code> en lloc de la URL completa, definint a l'HTML a quina URL correspon cada nom.</li>
+        <li><strong>CommonJS</strong> (<code>require()</code> i <code>module.exports</code>): és el sistema de mòduls antic de Node.js, anterior als mòduls de JavaScript. El veuràs en molts projectes de Node; al navegador no funciona sense eines addicionals.</li>
+        <li>Eines com <strong>Vite</strong> o <strong>webpack</strong> (<em>bundlers</em>) ajunten tots els mòduls d'un projecte en pocs fitxers per publicar-lo.</li>
+      </ul>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Mira l'ordre dels missatges i quines variables veu cada script.</p>
+      <div class="editor" data-titol="Prova-ho: mòdul o script normal" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  var global = "sóc global";
+  console.log("1. Primer script normal");
+&lt;/script&gt;
+
+&lt;script type="module"&gt;
+  const privada = "només del mòdul";
+  console.log("3. Mòdul: s'executa al final, com amb defer");
+  console.log("this al mòdul:", this);
+  console.log("Des del mòdul veig global?", typeof global);
+&lt;/script&gt;
+
+&lt;script&gt;
+  console.log("2. Segon script normal");
+  console.log("Des de l'script veig privada?", typeof privada);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Aquí no podem crear fitxers, així que el mòdul es crea a partir d'un text amb <code>Blob</code> i <code>URL.createObjectURL</code>. Per a JavaScript és com si fos un fitxer <code>.js</code> de veritat.</p>
+      <div class="editor" data-titol="Prova-ho: import() d'un mòdul" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const codiEines = `
+    export const APROVAT = 5;
+    export function arrodoneix(n) {
+      return Math.round(n * 100) / 100;
+    }
+    export default function saluda(nom) {
+      return "Hola, " + nom;
+    }
+    console.log("S'executa el codi del mòdul");
+  `;
+  const URL_EINES = URL.createObjectURL(new Blob([codiEines], { type: "text/javascript" }));
+&lt;/script&gt;
+
+&lt;script type="module"&gt;
+  const eines = await import(URL_EINES);
+  console.log("Exportacions:", Object.keys(eines));
+  console.log(eines.default("Ona"));
+  console.log(eines.APROVAT, eines.arrodoneix(6.8333));
+
+  const { arrodoneix, default: saluda } = await import(URL_EINES);
+  console.log(saluda("Nil"), arrodoneix(2 / 3));
+  // El codi del mòdul s'ha executat una sola vegada
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar type="module"</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;script src="main.js"&gt;&lt;/script&gt;
+&lt;!-- SyntaxError: Cannot use import statement outside a module --&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;script type="module" src="main.js"&gt;&lt;/script&gt;</code></pre>
+          <p>Sense <code>type="module"</code>, <code>import</code> i <code>export</code> són errors de sintaxi.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Obrir la pàgina amb doble clic</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>file:///C:/projecte/index.html
+// Error de CORS en carregar main.js</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>http://localhost:5500/index.html
+// amb Live Server o python -m http.server</code></pre>
+          <p>Els mòduls només es carreguen des d'un servidor.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Ruta sense ./ o sense extensió</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>import { mitjana } from "notes";</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>import { mitjana } from "./notes.js";</code></pre>
+          <p>Al navegador, la ruta ha de ser relativa (<code>./</code>, <code>../</code>), absoluta o una URL, amb l'extensió.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Confondre l'exportació per defecte amb les de nom</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>// qualifica.js: export default function qualifica...
+import { qualifica } from "./qualifica.js";   // error</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>import qualifica from "./qualifica.js";</code></pre>
+          <p>L'exportació per defecte s'importa sense claus; les de nom, amb claus.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar que les variables del mòdul siguin globals</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;script type="module"&gt;const total = 10;&lt;/script&gt;
+&lt;script&gt;console.log(total);&lt;/script&gt;   // ReferenceError</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>// Exporta-la i importa-la des d'un altre mòdul
+export const total = 10;</code></pre>
+          <p>El que es declara en un mòdul és privat del mòdul.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Un mòdul és un fitxer amb el seu propi àmbit: només surt el que exporta.</li>
+          <li><code>export</code> fa servir exportacions amb nom (moltes); <code>export default</code>, una per fitxer.</li>
+          <li><code>import { a, b } from "./fitxer.js"</code> per les de nom, <code>import x from "./fitxer.js"</code> per la de defecte, <code>import * as m</code> per a totes.</li>
+          <li>Un <code>&lt;script type="module"&gt;</code> té àmbit propi, mode estricte, s'executa diferit i només funciona des d'un servidor.</li>
+          <li><code>import(ruta)</code> carrega un mòdul quan cal i torna una promesa.</li>
+          <li>Als mòduls es pot fer servir <code>await</code> al nivell superior.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "import(URL_NOTES).then((m) => m.APROVAT === 5)", "missatge": "El mòdul exporta APROVAT, amb el valor 5"},
+          {"js": "import(URL_NOTES).then((m) => typeof m.mitjana === &#39;function&#39; &amp;&amp; m.mitjana([4, 6]) === 5 &amp;&amp; Math.abs(m.mitjana([7, 4.5, 9]) - 20.5 / 3) < 1e-9)", "missatge": "El mòdul exporta mitjana(notes), que calcula la mitjana"},
+          {"js": "import(URL_NOTES).then((m) => typeof m.default === &#39;function&#39; &amp;&amp; m.default(5) === &#39;Aprovat&#39; &amp;&amp; m.default(9) === &#39;Aprovat&#39; &amp;&amp; m.default(4.9) === &#39;Suspès&#39;)", "missatge": "L&#39;exportació per defecte és qualifica(nota), que torna «Aprovat» o «Suspès»"},
+          {"consola": "Mitjana: 6.83 (Aprovat)", "exacte": true, "missatge": "La consola mostra «Mitjana: 6.83 (Aprovat)»"},
+          {"js": "typeof mitjana === &#39;undefined&#39; &amp;&amp; typeof qualifica === &#39;undefined&#39;", "missatge": "mitjana i qualifica no són globals (són dins dels mòduls)"},
+          {"patro": "export default", "missatge": "Fas servir export default"},
+          {"patro": "export function", "missatge": "Exportes la funció mitjana amb export"},
+          {"patro": "await import(URL_NOTES)", "missatge": "Importes el mòdul amb await import(URL_NOTES)"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Un mòdul de notes</h3>
+        <p>Com que aquí no podem crear fitxers, el text <code>NOTES_JS</code> farà de fitxer <strong>notes.js</strong>: el codi que ja tens el converteix en un mòdul amb una URL, <code>URL_NOTES</code>. Dins de <code>NOTES_JS</code> escriu-hi només codi JavaScript, i no hi facis servir plantilles de text (amb accents greus), perquè tallarien el text.</p>
+      <p><strong>Primer</strong>, dins de <code>NOTES_JS</code>, exporta:</p>
+      <ul>
+        <li><code>APROVAT</code>, una constant amb el valor <strong>5</strong>.</li>
+        <li><code>mitjana(notes)</code>, una funció que torna la mitjana d'un array de números.</li>
+        <li>Com a exportació <strong>per defecte</strong>, una funció <code>qualifica(nota)</code> que torna <strong>Aprovat</strong> si la nota és igual o més gran que <code>APROVAT</code>, i <strong>Suspès</strong> si no.</li>
+      </ul>
+      <p><strong>Després</strong>, al <code>&lt;script type="module"&gt;</code>, importa el mòdul amb <code>await import(URL_NOTES)</code> i mostra a la consola <strong>Mitjana: 6.83 (Aprovat)</strong>: la mitjana de les notes 7, 4.5 i 9, amb dos decimals, i la seva qualificació.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  const NOTES_JS = `
+    // Escriu aquí el codi del fitxer notes.js
+
+
+  `;
+  const URL_NOTES = URL.createObjectURL(new Blob([NOTES_JS], { type: "text/javascript" }));
+&lt;/script&gt;
+
+&lt;script type="module"&gt;
+  // Importa el mòdul i mostra la mitjana
+
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Dins de <code>NOTES_JS</code>: <code>export const APROVAT = 5;</code> i <code>export function mitjana(notes) { return notes.reduce((a, b) =&gt; a + b, 0) / notes.length; }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>La funció per defecte: <code>export default function qualifica(nota) { return nota &gt;= APROVAT ? "Aprovat" : "Suspès"; }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Al mòdul: <code>const { mitjana, default: qualifica } = await import(URL_NOTES);</code>. L'exportació per defecte es diu <code>default</code> a l'objecte que torna <code>import()</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 4</summary>
+          <div><p>Calcula <code>const m = mitjana([7, 4.5, 9]);</code> i mostra <code>"Mitjana: " + m.toFixed(2) + " (" + qualifica(m) + ")"</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  const NOTES_JS = `
+    export const APROVAT = 5;
+
+    export function mitjana(notes) {
+      return notes.reduce((a, b) =&gt; a + b, 0) / notes.length;
+    }
+
+    export default function qualifica(nota) {
+      return nota &gt;= APROVAT ? "Aprovat" : "Suspès";
+    }
+  `;
+  const URL_NOTES = URL.createObjectURL(new Blob([NOTES_JS], { type: "text/javascript" }));
+&lt;/script&gt;
+
+&lt;script type="module"&gt;
+  const { mitjana, default: qualifica } = await import(URL_NOTES);
+
+  const m = mitjana([7, 4.5, 9]);
+  console.log("Mitjana: " + m.toFixed(2) + " (" + qualifica(m) + ")");
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> El text de <code>NOTES_JS</code> es comporta com un fitxer <code>notes.js</code>: només en surten <code>APROVAT</code>, <code>mitjana</code> i la funció per defecte. <code>qualifica</code> pot fer servir <code>APROVAT</code> perquè és del mateix mòdul. Al <code>&lt;script type="module"&gt;</code>, <code>await</code> al nivell superior espera la promesa d'<code>import()</code>, que torna un objecte amb les exportacions; la de defecte s'hi diu <code>default</code>, i per això es reanomena a <code>qualifica</code>. Com que tot és dins de mòduls, cap d'aquestes funcions no queda global. En un projecte real, el mateix codi aniria a <code>notes.js</code> i s'importaria amb <code>import qualifica, { mitjana } from "./notes.js";</code>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quantes exportacions per defecte pot tenir un mòdul?</legend>
+          <label><input type="radio" name="q1" value="a"> Cap</label>
+          <label><input type="radio" name="q1" value="b"> Una com a màxim</label>
+          <label><input type="radio" name="q1" value="c"> Dues</label>
+          <label><input type="radio" name="q1" value="d"> Tantes com vulgui</label>
+          <p class="explicacio">Exportacions amb nom en pot tenir tantes com vulgui.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Com s'importa una exportació per defecte?</legend>
+          <label><input type="radio" name="q2" value="a"> import { qualifica } from "./q.js";</label>
+          <label><input type="radio" name="q2" value="b"> import qualifica from "./q.js";</label>
+          <label><input type="radio" name="q2" value="c"> import default from "./q.js";</label>
+          <label><input type="radio" name="q2" value="d"> require("./q.js").default</label>
+          <p class="explicacio">Sense claus, i amb el nom que vulguis.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què passa amb <code>const x = 1;</code> al nivell superior d'un <code>&lt;script type="module"&gt;</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> És global</label>
+          <label><input type="radio" name="q3" value="b"> Només existeix dins del mòdul</label>
+          <label><input type="radio" name="q3" value="c"> És un error</label>
+          <label><input type="radio" name="q3" value="d"> Es converteix en window.x</label>
+          <p class="explicacio">Cada mòdul té el seu propi àmbit.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Per què pot fallar una pàgina amb mòduls oberta amb doble clic?</legend>
+          <label><input type="radio" name="q4" value="a"> Perquè els mòduls només funcionen a Chrome</label>
+          <label><input type="radio" name="q4" value="b"> Perquè el navegador no carrega mòduls des de file:// (error de CORS)</label>
+          <label><input type="radio" name="q4" value="c"> Perquè cal instal·lar Node.js</label>
+          <label><input type="radio" name="q4" value="d"> Perquè els mòduls necessiten internet</label>
+          <p class="explicacio">Cal un servidor, encara que sigui local.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Què torna <code>import("./grafics.js")</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> Res</label>
+          <label><input type="radio" name="q5" value="b"> Una promesa amb l'objecte de les exportacions</label>
+          <label><input type="radio" name="q5" value="c"> La funció per defecte directament</label>
+          <label><input type="radio" name="q5" value="d"> Un text amb el codi</label>
+          <p class="explicacio">Per això s'espera amb await o then.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules">MDN: Mòduls de JavaScript (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export">MDN: export</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import">MDN: import</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import">MDN: import()</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

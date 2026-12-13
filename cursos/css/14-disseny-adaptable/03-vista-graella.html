@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vista en graella · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Pensar una pàgina en columnes: per què cal box-sizing: border-box a tot arreu, com es feien les graelles amb percentatges i float, i com es fan avui amb Grid: una columna al mòbil i tres a l&#x27;ordinador, redibuixant les àrees amb una media query.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-14-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Vista en graella</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="45"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Aplicar <code>box-sizing: border-box</code> a tots els elements i saber per què.</li>
+          <li>Entendre com es construïa una graella amb percentatges.</li>
+          <li>Fer una pàgina d'una columna al mòbil i de tres a l'ordinador amb Grid.</li>
+          <li>Canviar l'estructura només redibuixant <code>grid-template-areas</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="graella">Pensar en columnes</h2>
+      <p>Moltes pàgines es dissenyen sobre una <strong>graella</strong>: unes columnes invisibles on s'alinea tot. Al mòbil, normalment només n'hi ha una; en pantalles més grans, les parts de la pàgina es reparteixen en dues, tres o més.</p>
+      <h2 id="box-sizing">Primer de tot: box-sizing</h2>
+      <p>Ho vas veure al model de caixa: per defecte, <code>width</code> és l'amplada del <strong>contingut</strong>, i el <code>padding</code> i la <code>border</code> s'hi <strong>sumen</strong>. Una columna amb <code>width: 50%</code> i <code>padding: 16px</code> fa més del 50%, i dues no hi caben en una fila.</p>
+      <p>Per això gairebé tots els projectes comencen així:</p>
+      <pre><code>*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}</code></pre>
+      <p>Amb <code>border-box</code>, <code>width</code> inclou el <code>padding</code> i la <code>border</code>: el que escrius és el que ocupa.</p>
+      <h2 id="abans">Com es feia abans</h2>
+      <p>Abans de Flexbox i Grid, les graelles es feien amb <code>float</code> i percentatges. En una graella de 12 columnes, cada columna feia <code>100% / 12 = 8.33%</code>:</p>
+      <pre><code>.col-4 { width: 33.33%; float: left; }
+.col-8 { width: 66.66%; float: left; }
+.fila::after { content: ""; display: table; clear: both; }  /* per contenir els float */</code></pre>
+      <p>Ho trobaràs en codi antic i en algunes plantilles. Funciona, però cal netejar els <code>float</code>, els espais entre columnes s'han de fer amb <code>padding</code>, i les columnes no tenen la mateixa alçada. Avui fes-ho amb Grid o Flexbox.</p>
+      <h2 id="grid">Com es fa avui: Grid i àrees</h2>
+      <p>La manera més clara és definir les àrees per al mòbil i <strong>redibuixar-les</strong> a partir d'una amplada:</p>
+      <pre><code>.pagina {
+  display: grid;
+  gap: 16px;
+  grid-template-areas:
+    "cap"
+    "menu"
+    "contingut"
+    "lateral"
+    "peu";
+}
+
+@media (min-width: 800px) {
+  .pagina {
+    grid-template-columns: 200px 1fr 200px;
+    grid-template-areas:
+      "cap  cap       cap"
+      "menu contingut lateral"
+      "peu  peu       peu";
+  }
+}</code></pre>
+      <p>Els elements (<code>header { grid-area: cap; }</code> i els altres) no canvien: només canvia el «dibuix». I l'ordre de l'HTML continua sent l'ordre lògic de lectura.</p>
+      <div class="caixa caixa-nota">
+Quan les àrees canvien de lloc entre el mòbil i l'ordinador, comprova que l'ordre visual segueixi tenint sentit amb el de l'HTML (WCAG 1.3.2 i 2.4.3, que vas veure a Flexbox).
+</div>
+      <h2 id="quina">Quina eina per a cada cosa</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Necessitat</th><th>Eina</th></tr></thead>
+  <tbody>
+    <tr><td>Estructura de la pàgina (capçalera, menú, contingut, peu)</td><td>Grid amb àrees</td></tr>
+    <tr><td>Graella de targetes o fotos que s'adapta sola</td><td>Grid amb <code>repeat(auto-fill, minmax(...))</code></td></tr>
+    <tr><td>Blocs alineats a una graella de 12 columnes</td><td>Grid amb <code>repeat(12, 1fr)</code> i <code>span</code></td></tr>
+    <tr><td>Elements en fila que poden saltar de línia (menú, etiquetes, botons)</td><td>Flexbox amb <code>flex-wrap</code></td></tr>
+  </tbody>
+</table>
+</div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Fes la vista prèvia més ampla i més estreta: a partir de 600px, la pàgina passa a tres columnes. Canvia el dibuix de les àrees dins de la <code>@media</code>: posa el lateral a l'esquerra, o fes que el contingut ocupi també la columna del lateral.</p>
+      <div class="editor" data-titol="Prova-ho: d'una a tres columnes">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .pagina {
+    display: grid;
+    gap: 8px;
+    padding: 8px;
+    grid-template-areas:
+      "cap"
+      "menu"
+      "contingut"
+      "lateral"
+      "peu";
+  }
+  .pagina &gt; * {
+    padding: 12px;
+    border-radius: 6px;
+  }
+  header { grid-area: cap; background: #99f6e4; }
+  nav { grid-area: menu; background: #fde68a; }
+  main { grid-area: contingut; background: #e2e8f0; min-height: 100px; }
+  aside { grid-area: lateral; background: #fbcfe8; }
+  footer { grid-area: peu; background: #c7d2fe; }
+  @media (min-width: 600px) {
+    .pagina {
+      grid-template-columns: 120px 1fr 120px;
+      grid-template-areas:
+        "cap  cap       cap"
+        "menu contingut lateral"
+        "peu  peu       peu";
+    }
+  }
+&lt;/style&gt;
+
+&lt;div class="pagina"&gt;
+  &lt;header&gt;cap&lt;/header&gt;
+  &lt;nav&gt;menu&lt;/nav&gt;
+  &lt;main&gt;contingut&lt;/main&gt;
+  &lt;aside&gt;lateral&lt;/aside&gt;
+  &lt;footer&gt;peu&lt;/footer&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Columnes que no hi caben</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.col { width: 50%; padding: 16px; float: left; }   /* la segona baixa */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>*, *::before, *::after { box-sizing: border-box; }</code></pre>
+          <p>Sense <code>border-box</code>, el <code>padding</code> se suma a l'amplada.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Repetir tot dins de la media query</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>@media (min-width: 800px) {
+  header { grid-column: 1 / 4; grid-row: 1; }
+  nav { grid-column: 1; grid-row: 2; }
+  /* ... per a cada element */
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>@media (min-width: 800px) {
+  .pagina { grid-template-areas: "cap cap cap" "menu contingut lateral" "peu peu peu"; }
+}</code></pre>
+          <p>Amb àrees, n'hi ha prou amb redibuixar-les al contenidor.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Oblidar les columnes a la media query</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>@media (min-width: 800px) {
+  .pagina { grid-template-areas: "cap cap cap" "menu contingut lateral" "peu peu peu"; }
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>@media (min-width: 800px) {
+  .pagina {
+    grid-template-columns: 200px 1fr 200px;
+    grid-template-areas: ...;
+  }
+}</code></pre>
+          <p>Sense <code>grid-template-columns</code>, les tres columnes són de mida automàtica, segons el contingut.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Una graella són columnes invisibles on s'alinea la pàgina.</li>
+          <li><code>*, *::before, *::after { box-sizing: border-box; }</code> al principi de tot projecte.</li>
+          <li>Abans: <code>float</code> i percentatges (8.33% per columna en una graella de 12). Avui: Grid i Flexbox.</li>
+          <li>Al mòbil, àrees en una columna; amb <code>@media (min-width: ...)</code>, es redibuixen i s'afegeixen columnes.</li>
+          <li>Els elements mantenen el seu <code>grid-area</code>; només canvia el contenidor.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ["*", "html"], "propietat": "box-sizing", "valor": "border-box", "missatge": "box-sizing: border-box a tots els elements"},
+          {"css": ".pagina", "propietat": "display", "valor": "grid", "missatge": ".pagina amb display: grid"},
+          {"css": ".pagina", "propietat": ["row-gap", "gap"], "valor": "16px", "missatge": ".pagina amb gap: 16px"},
+          {"css": ".pagina", "propietat": "grid-template-areas", "valor": "\"cap\" \"menu\" \"contingut\" \"lateral\" \"peu\"", "missatge": ".pagina amb les àrees en una columna: \"cap\" \"menu\" \"contingut\" \"lateral\" \"peu\""},
+          {"css": ".pagina", "media": "800px", "propietat": "grid-template-columns", "valor": "200px 1fr 200px", "missatge": "@media (min-width: 800px) amb .pagina { grid-template-columns: 200px 1fr 200px }"},
+          {"css": ".pagina", "media": "800px", "propietat": "grid-template-areas", "valor": "\"cap cap cap\" \"menu contingut lateral\" \"peu peu peu\"", "missatge": "@media (min-width: 800px) amb les àrees en tres columnes"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La web de l'AFA, d'una a tres columnes</h3>
+        <p>Els elements ja tenen el seu <code>grid-area</code>. Tu has de fer el contenidor.</p>
+      <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>*, *::before, *::after</code>: <code>box-sizing: border-box</code>.</li>
+  <li><code>.pagina</code>: <code>display: grid</code>, <code>gap: 16px</code> i <code>grid-template-areas</code> amb una sola columna, en aquest ordre: <code>"cap" "menu" "contingut" "lateral" "peu"</code>.</li>
+  <li>Dins de <code>@media (min-width: 800px)</code>, <code>.pagina</code> amb:
+    <ul>
+      <li><code>grid-template-columns: 200px 1fr 200px</code></li>
+      <li><code>grid-template-areas: "cap cap cap" "menu contingut lateral" "peu peu peu"</code></li>
+    </ul>
+  </li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .pagina {
+    padding: 16px;
+  }
+  .pagina &gt; * {
+    padding: 16px;
+    border-radius: 6px;
+  }
+  header { grid-area: cap; background: #134e4a; color: white; }
+  nav { grid-area: menu; background: #f0fdfa; }
+  main { grid-area: contingut; }
+  aside { grid-area: lateral; background: #fef3c7; }
+  footer { grid-area: peu; background: #f1f5f9; }
+  nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  h1, h2 {
+    margin-top: 0;
+  }
+&lt;/style&gt;
+
+&lt;div class="pagina"&gt;
+  &lt;header&gt;AFA Institut Exemple&lt;/header&gt;
+  &lt;nav aria-label="Principal"&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Activitats&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Fes-te'n soci&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Benvingudes, famílies&lt;/h1&gt;
+    &lt;p&gt;L'AFA organitza activitats, ajuda amb els llibres i representa les famílies al consell escolar.&lt;/p&gt;
+  &lt;/main&gt;
+  &lt;aside&gt;
+    &lt;h2&gt;Propera reunió&lt;/h2&gt;
+    &lt;p&gt;Dimarts a les 18:00, a la biblioteca.&lt;/p&gt;
+  &lt;/aside&gt;
+  &lt;footer&gt;afa@exemple.cat&lt;/footer&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Pots escriure les àrees en diverses línies, una cadena per línia: és més fàcil de llegir.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>La <code>@media</code> va al final del <code>&lt;style&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Fes la vista prèvia ampla per veure les tres columnes.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .pagina {
+    display: grid;
+    gap: 16px;
+    grid-template-areas:
+      "cap"
+      "menu"
+      "contingut"
+      "lateral"
+      "peu";
+    padding: 16px;
+  }
+  .pagina &gt; * {
+    padding: 16px;
+    border-radius: 6px;
+  }
+  header { grid-area: cap; background: #134e4a; color: white; }
+  nav { grid-area: menu; background: #f0fdfa; }
+  main { grid-area: contingut; }
+  aside { grid-area: lateral; background: #fef3c7; }
+  footer { grid-area: peu; background: #f1f5f9; }
+  nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  h1, h2 {
+    margin-top: 0;
+  }
+  @media (min-width: 800px) {
+    .pagina {
+      grid-template-columns: 200px 1fr 200px;
+      grid-template-areas:
+        "cap  cap       cap"
+        "menu contingut lateral"
+        "peu  peu       peu";
+    }
+  }
+&lt;/style&gt;
+
+&lt;div class="pagina"&gt;
+  &lt;header&gt;AFA Institut Exemple&lt;/header&gt;
+  &lt;nav aria-label="Principal"&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Activitats&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Fes-te'n soci&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Benvingudes, famílies&lt;/h1&gt;
+    &lt;p&gt;L'AFA organitza activitats, ajuda amb els llibres i representa les famílies al consell escolar.&lt;/p&gt;
+  &lt;/main&gt;
+  &lt;aside&gt;
+    &lt;h2&gt;Propera reunió&lt;/h2&gt;
+    &lt;p&gt;Dimarts a les 18:00, a la biblioteca.&lt;/p&gt;
+  &lt;/aside&gt;
+  &lt;footer&gt;afa@exemple.cat&lt;/footer&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Al mòbil, les cinc parts van una sota l'altra, en el mateix ordre que a l'HTML. A partir de 800px, la <code>@media</code> afegeix tres columnes i redibuixa les àrees: el menú a l'esquerra, el contingut al mig i el lateral a la dreta. Cap element ha canviat, només el dibuix del contenidor. <code>border-box</code> fa que el <code>padding</code> de cada part no la faci més ampla que la seva columna.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>1. Per què es posa <code>box-sizing: border-box</code> a tots els elements?</legend>
+          <label><input type="radio" name="q1" value="a"> Perquè el <code>padding</code> i la <code>border</code> quedin inclosos dins del <code>width</code></label>
+          <label><input type="radio" name="q1" value="b"> Perquè les vores siguin més gruixudes</label>
+          <label><input type="radio" name="q1" value="c"> Perquè és obligatori per a Grid</label>
+          <p class="explicacio">Així el que escrius és el que ocupa.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. En una graella antiga de 12 columnes amb percentatges, quant fa una columna?</legend>
+          <label><input type="radio" name="q2" value="a"> 12%</label>
+          <label><input type="radio" name="q2" value="b"> 8.33%</label>
+          <label><input type="radio" name="q2" value="c"> 10%</label>
+          <p class="explicacio">100% / 12.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Amb <code>grid-template-areas</code>, què cal canviar a la media query per passar d'una columna a tres?</legend>
+          <label><input type="radio" name="q3" value="a"> El <code>grid-area</code> de cada element</label>
+          <label><input type="radio" name="q3" value="b"> Les àrees i les columnes del contenidor</label>
+          <label><input type="radio" name="q3" value="c"> L'ordre de l'HTML</label>
+          <p class="explicacio">Els elements mantenen el seu nom d'àrea.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-sizing">box-sizing</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Grid_template_areas">Àrees amb nom (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Common_grid_layouts">Dissenys habituals amb Grid (MDN)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sets · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Un Set és una col·lecció de valors sense repetits. Crear-ne, add, has, delete i size, recórrer-los, treure repetits d&#x27;un array, i les operacions de conjunts: unió, intersecció, diferència i comparacions.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-06-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Sets</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="45"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Crear un <code>Set</code> i fer servir <code>add</code>, <code>has</code>, <code>delete</code>, <code>clear</code> i <code>size</code>.</li>
+          <li>Treure els valors repetits d'un array amb un <code>Set</code>.</li>
+          <li>Recórrer un <code>Set</code> i convertir-lo en array.</li>
+          <li>Fer unions, interseccions i diferències de conjunts.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">Què és un Set</h2>
+      <p>Un <strong><code>Set</code></strong> ('conjunt') és una col·lecció de valors <strong>en què cap valor es pot repetir</strong>. Si hi afegeixes un valor que ja hi és, no passa res: no es duplica.</p>
+      <pre><code>const inscrits = new Set();
+
+inscrits.add("Marta");
+inscrits.add("Pau");
+inscrits.add("Marta");   // ja hi és: s'ignora
+
+inscrits.size;           // 2</code></pre>
+      <p>Es crea amb <code>new Set()</code>. Si li passes un array (o qualsevol cosa que es pugui recórrer), hi afegeix tots els valors:</p>
+      <pre><code>const notes = new Set([7, 5, 7, 9, 5]);   // Set {7, 5, 9}
+const lletres = new Set("hola");          // Set {"h", "o", "l", "a"}</code></pre>
+      <p>Els valors es guarden <strong>en l'ordre en què s'han afegit</strong>.</p>
+      <h2 id="metodes">Els mètodes bàsics</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Mètode</th><th>Què fa</th></tr></thead>
+  <tbody>
+    <tr><td><code>add(valor)</code></td><td>Afegeix el valor (si no hi és). Torna el mateix Set.</td></tr>
+    <tr><td><code>has(valor)</code></td><td><code>true</code> si el valor hi és.</td></tr>
+    <tr><td><code>delete(valor)</code></td><td>Treu el valor. Torna <code>true</code> si hi era.</td></tr>
+    <tr><td><code>clear()</code></td><td>El buida.</td></tr>
+    <tr><td><code>size</code></td><td>Quants valors té (és una propietat, sense parèntesis).</td></tr>
+  </tbody>
+</table>
+</div>
+      <pre><code>const s = new Set(["Marta", "Pau"]);
+
+s.has("Pau");       // true
+s.delete("Pau");    // true
+s.has("Pau");       // false
+s.add("Laia").add("Ona");   // add es pot encadenar</code></pre>
+      <p>Un Set <strong>no té índexs</strong>: <code>s[0]</code> no funciona. Si necessites posicions, converteix-lo en array.</p>
+      <p><code>has</code> és molt ràpid, fins i tot amb milers de valors, perquè no ha de recórrer la llista com fa <code>includes</code> en un array. Si has de preguntar moltes vegades "hi és?", un Set és millor opció.</p>
+      <h2 id="igualtat">Quan dos valors són iguals</h2>
+      <p>El Set compara com <code>===</code>, amb una diferència: considera que <code>NaN</code> és igual a <code>NaN</code>.</p>
+      <p>Amb objectes i arrays, compara la <strong>referència</strong>, no el contingut. Dos arrays amb els mateixos valors són dos valors diferents:</p>
+      <pre><code>new Set([[1, 2], [1, 2]]).size;   // 2</code></pre>
+      <h2 id="recorrer">Recórrer i convertir</h2>
+      <pre><code>const s = new Set(["Marta", "Pau", "Laia"]);
+
+for (const nom of s) {
+  console.log(nom);
+}
+
+s.forEach((nom) =&gt; console.log(nom));
+
+const llista = [...s];          // ["Marta", "Pau", "Laia"]
+const llista2 = Array.from(s);  // el mateix</code></pre>
+      <p>Un cas molt habitual: <strong>treure els repetits d'un array</strong> en una línia.</p>
+      <pre><code>const visites = ["Pau", "Laia", "Pau", "Marta", "Laia"];
+const unics = [...new Set(visites)];   // ["Pau", "Laia", "Marta"]</code></pre>
+      <p>Per fer servir <code>map</code> o <code>filter</code>, primer converteix-lo en array.</p>
+      <h2 id="operacions">Operacions de conjunts</h2>
+      <p>Des d'ES2025, els Sets tenen mètodes per combinar-se amb un altre conjunt. Tornen un <strong>Set nou</strong> (o un booleà) i no modifiquen els originals:</p>
+      <pre><code>const daw = new Set(["Marta", "Pau", "Laia"]);
+const futbol = new Set(["Pau", "Laia", "Jordi"]);
+
+daw.union(futbol);                // {Marta, Pau, Laia, Jordi}: els de qualsevol dels dos
+daw.intersection(futbol);         // {Pau, Laia}: els que són als dos
+daw.difference(futbol);           // {Marta}: els de daw que no són a futbol
+daw.symmetricDifference(futbol);  // {Marta, Jordi}: els que són només a un dels dos</code></pre>
+      <p>I per comparar conjunts:</p>
+      <pre><code>const parella = new Set(["Pau", "Laia"]);
+
+parella.isSubsetOf(daw);      // true: tots els de parella són a daw
+daw.isSupersetOf(parella);    // true: daw els conté tots
+daw.isDisjointFrom(new Set(["Nil"]));   // true: no tenen cap valor en comú</code></pre>
+      <p>Aquests mètodes funcionen a Chrome i Edge des de la versió 122, a Firefox des de la 127 i a Safari des de la 17, i des de desembre del 2026 es consideren disponibles de manera àmplia (<em>Baseline widely available</em>). L'ordre dels valors del resultat pot variar segons quin dels dos conjunts és més gran; si l'ordre t'importa, ordena el resultat.</p>
+      <p>Abans d'existir, es feien amb arrays i <code>filter</code>:</p>
+      <pre><code>const comuns = [...daw].filter((nom) =&gt; futbol.has(nom));   // ["Pau", "Laia"]</code></pre>
+      <h2 id="weakset">WeakSet</h2>
+      <p>També existeix <code>WeakSet</code>, que només guarda objectes i no impedeix que el navegador els esborri de la memòria quan ja no es fan servir. No es pot recórrer ni té <code>size</code>. És per a casos avançats, com marcar quins elements ja s'han processat.</p>
+      <h2 id="json">Compte amb JSON</h2>
+      <p><code>JSON.stringify(new Set([1, 2]))</code> dona <code>"{}"</code>: els Sets no es converteixen en JSON. Per desar-los, converteix-los abans en array: <code>JSON.stringify([...s])</code>.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Afegeix noms repetits i mira com canvia <code>size</code>.</p>
+      <div class="editor" data-titol="Prova-ho: add, has, delete i size" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const inscrits = new Set();
+
+  inscrits.add("Marta");
+  inscrits.add("Pau");
+  inscrits.add("Marta");
+
+  console.log(inscrits, "mida:", inscrits.size);
+  console.log("Hi és Pau?", inscrits.has("Pau"));
+  console.log("Treure Pau:", inscrits.delete("Pau"));
+  console.log("Treure Pau un altre cop:", inscrits.delete("Pau"));
+  console.log(inscrits);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Canvia l'array de visites.</p>
+      <div class="editor" data-titol="Prova-ho: treure repetits" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const visites = ["Pau", "Laia", "Pau", "Marta", "Laia"];
+  const unics = [...new Set(visites)];
+
+  console.log(unics);
+  console.log("Visitants diferents:", unics.length);
+  console.log("Lletres diferents de «mississippi»:", [...new Set("mississippi")].join(""));
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Afegeix noms als dos conjunts.</p>
+      <div class="editor" data-titol="Prova-ho: operacions de conjunts" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const daw = new Set(["Marta", "Pau", "Laia"]);
+  const futbol = new Set(["Pau", "Laia", "Jordi"]);
+
+  console.log("Unió:", daw.union(futbol));
+  console.log("Intersecció:", daw.intersection(futbol));
+  console.log("Diferència:", daw.difference(futbol));
+  console.log("Diferència simètrica:", daw.symmetricDifference(futbol));
+
+  const parella = new Set(["Pau", "Laia"]);
+  console.log("És subconjunt?", parella.isSubsetOf(daw));
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fer servir length o índexs</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const s = new Set([1, 2]);
+s.length;   // undefined
+s[0];       // undefined</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>s.size;     // 2
+[...s][0];  // 1</code></pre>
+          <p>Un Set té <code>size</code> i no té posicions.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Crear un Set amb diversos arguments</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>new Set("Marta", "Pau");   // Set {"M", "a", "r", "t"}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>new Set(["Marta", "Pau"]);</code></pre>
+          <p><code>new Set</code> rep un sol argument recorrible: posa els valors en un array.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar que compari el contingut d'objectes</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const s = new Set();
+s.add([1, 2]);
+s.has([1, 2]);   // false: és un altre array</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const parell = [1, 2];
+s.add(parell);
+s.has(parell);   // true</code></pre>
+          <p>Amb objectes i arrays, compara la referència.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>new Set(iterable)</code> crea un conjunt de valors sense repetits, en ordre d'inserció.</li>
+          <li><code>add</code>, <code>has</code>, <code>delete</code>, <code>clear</code> i la propietat <code>size</code>.</li>
+          <li>No té índexs: per a posicions o <code>map</code>/<code>filter</code>, <code>[...set]</code>.</li>
+          <li><code>[...new Set(array)]</code> treu els repetits d'un array.</li>
+          <li><code>union</code>, <code>intersection</code>, <code>difference</code>, <code>symmetricDifference</code>, <code>isSubsetOf</code>, <code>isSupersetOf</code> i <code>isDisjointFrom</code> (ES2025).</li>
+          <li>Els objectes es comparen per referència.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "(function(){ const r = unics([&#39;Pau&#39;, &#39;Laia&#39;, &#39;Pau&#39;, &#39;Marta&#39;, &#39;Laia&#39;]); return Array.isArray(r) &amp;&amp; r.join(&#39;,&#39;) === &#39;Pau,Laia,Marta&#39;; })()", "missatge": "unics([&#39;Pau&#39;, &#39;Laia&#39;, &#39;Pau&#39;, &#39;Marta&#39;, &#39;Laia&#39;]) torna l&#39;array [&#39;Pau&#39;, &#39;Laia&#39;, &#39;Marta&#39;]"},
+          {"js": "(function(){ const r = alsDos([&#39;Marta&#39;, &#39;Pau&#39;, &#39;Laia&#39;, &#39;Pau&#39;], [&#39;Laia&#39;, &#39;Jordi&#39;, &#39;Marta&#39;, &#39;Jordi&#39;]); return Array.isArray(r) &amp;&amp; [...(r)].sort().join(&#39;,&#39;) === &#39;Laia,Marta&#39;; })()", "missatge": "alsDos torna un array amb Marta i Laia"},
+          {"js": "(function(){ const r = alsDos([&#39;Pau&#39;, &#39;Pau&#39;], [&#39;Pau&#39;]); return Array.isArray(r) &amp;&amp; r.length === 1; })()", "missatge": "alsDos no repeteix noms"},
+          {"js": "(function(){ const r = nomesUna([&#39;Marta&#39;, &#39;Pau&#39;, &#39;Laia&#39;, &#39;Pau&#39;], [&#39;Laia&#39;, &#39;Jordi&#39;, &#39;Marta&#39;, &#39;Jordi&#39;]); return Array.isArray(r) &amp;&amp; [...(r)].sort().join(&#39;,&#39;) === &#39;Jordi,Pau&#39;; })()", "missatge": "nomesUna torna un array amb Pau i Jordi"},
+          {"js": "(function(){ const r = nomesUna([&#39;A&#39;], [&#39;B&#39;, &#39;B&#39;]); return Array.isArray(r) &amp;&amp; [...(r)].sort().join(&#39;,&#39;) === &#39;A,B&#39;; })()", "missatge": "nomesUna no repeteix noms"},
+          {"patro": "new Set(", "missatge": "Fas servir Set"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Inscripcions a les activitats</h3>
+        <p>Tens les llistes d'inscrits a dues activitats extraescolars, amb noms repetits perquè alguns alumnes s'han inscrit dues vegades. Escriu tres funcions que facin servir <code>Set</code>:</p>
+      <ol>
+        <li><code>unics(llista)</code>: torna un <strong>array</strong> amb els noms sense repetits, en l'ordre en què apareixen per primer cop.</li>
+        <li><code>alsDos(a, b)</code>: torna un <strong>array</strong> amb els noms que són a les dues llistes, sense repetits.</li>
+        <li><code>nomesUna(a, b)</code>: torna un <strong>array</strong> amb els noms que són a una sola de les dues llistes, sense repetits.</li>
+      </ol>
+      <p>L'ordre dels resultats de <code>alsDos</code> i <code>nomesUna</code> no importa.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  function unics(llista) {
+
+  }
+
+  function alsDos(a, b) {
+
+  }
+
+  function nomesUna(a, b) {
+
+  }
+
+  const robotica = ["Marta", "Pau", "Laia", "Pau"];
+  const teatre = ["Laia", "Jordi", "Marta", "Jordi"];
+  console.log(unics(robotica));
+  console.log(alsDos(robotica, teatre));
+  console.log(nomesUna(robotica, teatre));
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>unics: <code>return [...new Set(llista)];</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>alsDos: converteix les dues llistes en Sets i fes servir <code>intersection</code>. Converteix el resultat en array amb <code>[...]</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>nomesUna: el mateix amb <code>symmetricDifference</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 4</summary>
+          <div><p>Si ho prefereixes sense els mètodes nous: <code>[...new Set(a)].filter((nom) =&gt; new Set(b).has(nom))</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  function unics(llista) {
+    return [...new Set(llista)];
+  }
+
+  function alsDos(a, b) {
+    return [...new Set(a).intersection(new Set(b))];
+  }
+
+  function nomesUna(a, b) {
+    return [...new Set(a).symmetricDifference(new Set(b))];
+  }
+
+  const robotica = ["Marta", "Pau", "Laia", "Pau"];
+  const teatre = ["Laia", "Jordi", "Marta", "Jordi"];
+  console.log(unics(robotica));
+  console.log(alsDos(robotica, teatre));
+  console.log(nomesUna(robotica, teatre));
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> En crear un Set a partir d'un array, els repetits desapareixen i es manté l'ordre de la primera aparició. <code>intersection</code> es queda amb els noms comuns i <code>symmetricDifference</code> amb els que només són a un dels dos conjunts. Com que són Sets, els resultats no tenen repetits, i <code>[...]</code> els converteix en arrays.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què val <code>new Set([1, 1, 2, 2, 3]).size</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> 5</label>
+          <label><input type="radio" name="q1" value="b"> 3</label>
+          <label><input type="radio" name="q1" value="c"> 2</label>
+          <label><input type="radio" name="q1" value="d"> undefined</label>
+          <p class="explicacio">Els repetits no es guarden.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Com es comprova si un Set conté un valor?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>s.includes(x)</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>s.has(x)</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>s.contains(x)</code></label>
+          <label><input type="radio" name="q2" value="d"> <code>s[x]</code></label>
+          <p class="explicacio">includes és dels arrays.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Com es treuen els repetits d'un array <code>a</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>a.unique()</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>[...new Set(a)]</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>new Set(a).length</code></label>
+          <label><input type="radio" name="q3" value="d"> <code>a.filter(Set)</code></label>
+          <p class="explicacio">El Set elimina els repetits i ... el torna a convertir en array.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què torna <code>a.intersection(b)</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Els valors de qualsevol dels dos</label>
+          <label><input type="radio" name="q4" value="b"> Els valors que són als dos</label>
+          <label><input type="radio" name="q4" value="c"> Els valors d'a que no són a b</label>
+          <label><input type="radio" name="q4" value="d"> true o false</label>
+          <p class="explicacio">La unió seria union.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Què dona <code>JSON.stringify(new Set([1, 2]))</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> "[1,2]"</label>
+          <label><input type="radio" name="q5" value="b"> "{}"</label>
+          <label><input type="radio" name="q5" value="c"> Un error</label>
+          <label><input type="radio" name="q5" value="d"> "Set(2)"</label>
+          <p class="explicacio">Converteix-lo abans en array.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set">MDN: Set</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/intersection">MDN: Set.prototype.intersection()</a></li>
+        <li><a href="https://web.dev/blog/set-methods">web.dev: Els mètodes de Set ja són Baseline</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

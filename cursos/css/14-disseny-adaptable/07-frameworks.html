@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frameworks · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Què és un framework de CSS i quan val la pena: Bootstrap (components i graella de 12 columnes) i Tailwind CSS (classes d&#x27;utilitat), com es fan servir, els seus punts de ruptura, avantatges i inconvenients, i com funcionen per dins, reproduint-ne una part amb el teu propi CSS.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-14-07">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Frameworks</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="45"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Explicar què és un framework de CSS i què en guanyes i en perds.</li>
+          <li>Llegir codi de Bootstrap: <code>container</code>, <code>row</code>, <code>col-md-8</code>.</li>
+          <li>Llegir codi de Tailwind: classes d'utilitat i prefixos com <code>md:</code>.</li>
+          <li>Entendre com funcionen per dins reproduint-ne algunes classes.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">Què és un framework de CSS</h2>
+      <p>Un <strong>framework</strong> (o biblioteca) de CSS és un full d'estils ja fet, amb centenars de classes preparades. En lloc d'escriure el CSS, poses classes a l'HTML. N'hi ha de dos tipus principals:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Tipus</th><th>Exemple</th><th>Com es fa servir</th></tr></thead>
+  <tbody>
+    <tr><td><strong>De components</strong></td><td>Bootstrap</td><td>Classes per a peces senceres: <code>btn</code>, <code>card</code>, <code>navbar</code>, i una graella de 12 columnes.</td></tr>
+    <tr><td><strong>D'utilitats</strong></td><td>Tailwind CSS</td><td>Una classe per a cada propietat: <code>p-4</code> (padding), <code>text-center</code>, <code>flex</code>... Combines moltes classes a cada element.</td></tr>
+  </tbody>
+</table>
+</div>
+      <h2 id="bootstrap">Bootstrap</h2>
+      <p>És el més conegut. La versió actual és la 5.3. S'inclou amb un <code>&lt;link&gt;</code> al full d'estils (i un <code>&lt;script&gt;</code> si fas servir els components amb JavaScript, com els menús desplegables).</p>
+      <pre><code>&lt;div class="container"&gt;
+  &lt;div class="row"&gt;
+    &lt;div class="col-md-8"&gt;Contingut&lt;/div&gt;
+    &lt;div class="col-md-4"&gt;Lateral&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;button class="btn btn-primary"&gt;Inscriu-te&lt;/button&gt;</code></pre>
+      <ul>
+        <li><code>container</code>: centra el contingut amb una amplada màxima.</li>
+        <li><code>row</code> i <code>col-*</code>: la graella de <strong>12 columnes</strong>. <code>col-md-8</code> vol dir «8 columnes a partir de la mida <code>md</code>»; per sota, ocupa tota l'amplada. És <em>mobile first</em>.</li>
+        <li>Està feta amb <strong>Flexbox</strong>.</li>
+      </ul>
+      <p>Els punts de ruptura de Bootstrap 5.3:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Prefix</th><th>sm</th><th>md</th><th>lg</th><th>xl</th><th>xxl</th></tr></thead>
+  <tbody>
+    <tr><td>A partir de</td><td>576px</td><td>768px</td><td>992px</td><td>1200px</td><td>1400px</td></tr>
+  </tbody>
+</table>
+</div>
+      <h2 id="tailwind">Tailwind CSS</h2>
+      <p>Tailwind no té components: té <strong>classes d'utilitat</strong>. La versió actual és la 4.</p>
+      <pre><code>&lt;div class="mx-auto max-w-2xl p-4 md:flex md:gap-6"&gt;
+  &lt;img class="w-full md:w-48" src="..." alt="..."&gt;
+  &lt;p class="mt-2 text-gray-600"&gt;...&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+      <ul>
+        <li>Cada classe fa una cosa: <code>p-4</code> és un padding, <code>mx-auto</code> centra, <code>text-gray-600</code> és un color.</li>
+        <li>Els <strong>prefixos</strong> són media queries <em>mobile first</em>: <code>md:flex</code> vol dir <code>display: flex</code> a partir de <code>md</code> (768px).</li>
+        <li>Normalment s'instal·la amb npm i una eina que genera <strong>només</strong> el CSS de les classes que fas servir. Hi ha una versió per provar-ho en un <code>&lt;script&gt;</code>, però la mateixa documentació diu que només és per a desenvolupament, no per a webs publicades.</li>
+      </ul>
+      <p>Punts de ruptura de Tailwind 4: <code>sm</code> 640px, <code>md</code> 768px, <code>lg</code> 1024px, <code>xl</code> 1280px, <code>2xl</code> 1536px.</p>
+      <h2 id="pros">Avantatges i inconvenients</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>A favor</th><th>En contra</th></tr></thead>
+  <tbody>
+    <tr><td>Vas molt de pressa amb prototips i pàgines d'administració.</td><td>Totes les webs s'assemblen, si no el personalitzes.</td></tr>
+    <tr><td>Un equip escriu el CSS de la mateixa manera.</td><td>Has d'aprendre els noms de les classes, a més de CSS.</td></tr>
+    <tr><td>Els components ja estan provats en molts navegadors.</td><td>Pots acabar carregant molt de CSS que no fas servir (Bootstrap) o amb l'HTML ple de classes (Tailwind).</td></tr>
+  </tbody>
+</table>
+</div>
+      <div class="caixa caixa-nota">
+<strong>Un framework no substitueix saber CSS.</strong> Quan alguna cosa no es veu bé, l'has d'entendre per arreglar-la, i les classes de Bootstrap i Tailwind són CSS normal per dins: <code>max-width</code>, Flexbox, Grid, media queries... Tot el que has après en aquest curs. Per això a l'activitat en reproduiràs unes quantes.
+</div>
+      <p>Si un dia fas servir un framework, mira com es comporta amb el teclat i els lectors de pantalla: alguns components necessiten que hi afegeixis tu els atributs ARIA.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Aquest exemple imita quatre classes d'utilitat a l'estil de Tailwind. Combina-les a l'HTML i mira el resultat. Afegeix-ne una de nova, com <code>.rodo { border-radius: 8px; }</code>.</p>
+      <div class="editor" data-titol="Prova-ho: classes d'utilitat fetes a mà">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .p-4 { padding: 1rem; }
+  .mt-2 { margin-top: 0.5rem; }
+  .text-center { text-align: center; }
+  .fons-verd { background: #ccfbf1; }
+  .flex { display: flex; gap: 1rem; }
+  @media (min-width: 600px) {
+    .md-flex { display: flex; gap: 1rem; }
+  }
+&lt;/style&gt;
+
+&lt;div class="p-4 fons-verd text-center"&gt;Caixa amb p-4, fons-verd i text-center&lt;/div&gt;
+&lt;div class="mt-2 md-flex"&gt;
+  &lt;div class="p-4 fons-verd"&gt;Un&lt;/div&gt;
+  &lt;div class="p-4 fons-verd"&gt;Dos (en fila a partir de 600px)&lt;/div&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fer servir el framework sense entendre CSS</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;div class="col-md-8"&gt;...&lt;/div&gt;   &lt;!-- i no saber per què no s'alinea --&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/* Inspecciona l'element: és Flexbox, max-width i media queries */</code></pre>
+          <p>Amb les eines de desenvolupador veuràs el CSS que hi ha darrere de cada classe.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>La versió de proves de Tailwind en producció</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"&gt;&lt;/script&gt;   &lt;!-- a la web publicada --&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;!-- Instal·la Tailwind amb npm i genera el CSS --&gt;</code></pre>
+          <p>La documentació diu que només és per a desenvolupament.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Columnes fora d'una row</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;div class="container"&gt;
+  &lt;div class="col-md-6"&gt;...&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;div class="container"&gt;
+  &lt;div class="row"&gt;
+    &lt;div class="col-md-6"&gt;...&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          <p>A Bootstrap, les columnes han d'anar dins d'una <code>row</code>.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Un framework de CSS és un full d'estils fet, que fas servir posant classes a l'HTML.</li>
+          <li>Bootstrap: components (<code>btn</code>, <code>card</code>...) i graella de 12 columnes amb Flexbox; <code>col-md-8</code> a partir de 768px.</li>
+          <li>Tailwind: classes d'utilitat (<code>p-4</code>, <code>flex</code>) i prefixos <em>mobile first</em> (<code>md:</code>).</li>
+          <li>Acceleren la feina, però s'han de personalitzar i no substitueixen saber CSS.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".row", "propietat": "display", "valor": "grid", "missatge": ".row amb display: grid"},
+          {"css": ".row", "propietat": "grid-template-columns", "valors": ["repeat(12, 1fr)", "repeat(12, minmax(0, 1fr))"], "missatge": ".row amb grid-template-columns: repeat(12, 1fr)"},
+          {"css": ".row", "propietat": ["column-gap", "gap"], "valor": "16px", "missatge": ".row amb gap: 16px"},
+          {"css": ".row > *", "propietat": "grid-column-start", "valor": "span 12", "missatge": ".row > * amb grid-column: span 12"},
+          {"css": ".col-md-8", "media": "768px", "propietat": "grid-column-start", "valor": "span 8", "missatge": "@media (min-width: 768px) amb .col-md-8 { grid-column: span 8 }"},
+          {"css": ".col-md-4", "media": "768px", "propietat": "grid-column-start", "valor": "span 4", "missatge": "@media (min-width: 768px) amb .col-md-4 { grid-column: span 4 }"},
+          {"css": ".d-none", "propietat": "display", "valor": "none", "missatge": ".d-none amb display: none"},
+          {"css": ".d-md-block", "media": "768px", "propietat": "display", "valor": "block", "missatge": "@media (min-width: 768px) amb .d-md-block { display: block }"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">Fes la teva mini-Bootstrap</h3>
+        <p>L'HTML ja fa servir classes a l'estil de Bootstrap. Escriu-ne el CSS tu.</p>
+      <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>.row</code>: <code>display: grid</code>, <code>grid-template-columns: repeat(12, 1fr)</code> i <code>gap: 16px</code>.</li>
+  <li><code>.row &gt; *</code>: <code>grid-column: span 12</code> (al mòbil, tot a tota l'amplada).</li>
+  <li>Dins de <code>@media (min-width: 768px)</code>: <code>.col-md-8</code> amb <code>grid-column: span 8</code> i <code>.col-md-4</code> amb <code>grid-column: span 4</code>.</li>
+  <li><code>.d-none</code>: <code>display: none</code>.</li>
+  <li>Dins de la mateixa <code>@media</code>: <code>.d-md-block</code> amb <code>display: block</code> (així, l'avís de la dreta només es veu a partir de 768px).</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  .caixa {
+    padding: 16px;
+    border-radius: 6px;
+    background: #f0fdfa;
+  }
+  .avis {
+    background: #fef3c7;
+  }
+&lt;/style&gt;
+
+&lt;div class="container"&gt;
+  &lt;div class="row"&gt;
+    &lt;main class="col-md-8 caixa"&gt;
+      &lt;h1&gt;Torneig d'escacs&lt;/h1&gt;
+      &lt;p&gt;Dijous a la biblioteca. Partides de 15 minuts per jugador.&lt;/p&gt;
+    &lt;/main&gt;
+    &lt;aside class="col-md-4 caixa avis d-none d-md-block"&gt;
+      Porta el teu rellotge d'escacs si en tens.
+    &lt;/aside&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>.d-none</code> i <code>.d-md-block</code> tenen la mateixa especificitat: guanya la que va després. Per això la <code>@media</code> va al final.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Bootstrap fa la graella amb Flexbox i percentatges; tu la pots fer amb Grid, que és més curt. El resultat és el mateix.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Fes la vista prèvia ampla per veure l'avís.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 16px;
+  }
+  .row &gt; * {
+    grid-column: span 12;
+  }
+  .d-none {
+    display: none;
+  }
+  .caixa {
+    padding: 16px;
+    border-radius: 6px;
+    background: #f0fdfa;
+  }
+  .avis {
+    background: #fef3c7;
+  }
+  @media (min-width: 768px) {
+    .col-md-8 { grid-column: span 8; }
+    .col-md-4 { grid-column: span 4; }
+    .d-md-block { display: block; }
+  }
+&lt;/style&gt;
+
+&lt;div class="container"&gt;
+  &lt;div class="row"&gt;
+    &lt;main class="col-md-8 caixa"&gt;
+      &lt;h1&gt;Torneig d'escacs&lt;/h1&gt;
+      &lt;p&gt;Dijous a la biblioteca. Partides de 15 minuts per jugador.&lt;/p&gt;
+    &lt;/main&gt;
+    &lt;aside class="col-md-4 caixa avis d-none d-md-block"&gt;
+      Porta el teu rellotge d'escacs si en tens.
+    &lt;/aside&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Acabes de fer, en una vintena de línies, el mateix que fan quatre classes de Bootstrap: una graella de 12 columnes <em>mobile first</em> i dues utilitats de visualització. Al mòbil, el contingut ocupa tota l'amplada i l'avís està amagat; a partir de 768px, el contingut ocupa 8 columnes i l'avís apareix a les 4 restants. Els frameworks són això mateix, multiplicat per centenars de classes.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què vol dir la classe de Bootstrap <code>col-md-8</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> 8 columnes sempre</label>
+          <label><input type="radio" name="q1" value="b"> 8 columnes de 12 a partir de la mida md (768px); per sota, tota l'amplada</label>
+          <label><input type="radio" name="q1" value="c"> 8 píxels de marge</label>
+          <p class="explicacio">Bootstrap és <em>mobile first</em>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Quina és la diferència principal entre Bootstrap i Tailwind?</legend>
+          <label><input type="radio" name="q2" value="a"> Bootstrap té components; Tailwind, classes d'utilitat</label>
+          <label><input type="radio" name="q2" value="b"> Tailwind només funciona al mòbil</label>
+          <label><input type="radio" name="q2" value="c"> Bootstrap no té graella</label>
+          <p class="explicacio">Amb Tailwind combines moltes classes petites.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Què vol dir <code>md:flex</code> a Tailwind?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>display: flex</code> a partir de la mida md</label>
+          <label><input type="radio" name="q3" value="b"> <code>display: flex</code> només al mòbil</label>
+          <label><input type="radio" name="q3" value="c"> Un flex mitjà</label>
+          <p class="explicacio">Els prefixos són media queries amb <code>min-width</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Per què cal saber CSS encara que facis servir un framework?</legend>
+          <label><input type="radio" name="q4" value="a"> No cal</label>
+          <label><input type="radio" name="q4" value="b"> Perquè les classes són CSS normal i, per personalitzar o arreglar, l'has d'entendre</label>
+          <label><input type="radio" name="q4" value="c"> Perquè els frameworks no funcionen als mòbils</label>
+          <p class="explicacio">Les eines de desenvolupador et mostraran el CSS de cada classe.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://getbootstrap.com/docs/5.3/layout/grid/">Bootstrap: la graella</a></li>
+        <li><a href="https://tailwindcss.com/docs/responsive-design">Tailwind CSS: disseny adaptable</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

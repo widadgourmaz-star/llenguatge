@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sentències i operadors de JavaScript · Referència · CodiClar</title>
+  <meta name="description" content="Referència de les sentències (if, for, while, try...), les declaracions (let, const, function, class...) i tots els operadors de JavaScript.">
+  <link rel="stylesheet" href="../assets/css/estil.css">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/temari.js" defer></script>
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/referencia.js" defer></script>
+</head>
+<body data-arrel="../" data-pagina="referencia">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <main id="contingut" class="contenidor referencia">
+    <nav class="engrunes" aria-label="Ruta"><a href="index.html">Referència</a> › <span aria-current="page">Sentències i operadors de JavaScript</span></nav>
+    <h1>Sentències i operadors de JavaScript</h1>
+    <p class="entradeta">Les <strong>sentències</strong> són les instruccions del programa: declarar variables, decidir, repetir, capturar errors... Els <strong>operadors</strong> fan càlculs i comparacions amb valors, com <code>+</code>, <code>===</code> o <code>&amp;&amp;</code>.</p>
+
+    <div class="ref-cerca">
+      <label for="cerca">Cerca</label>
+      <input type="search" id="cerca" placeholder="Escriu una paraula clau o un operador (p. ex. for, const, ===, ??)" autocomplete="off">
+      <p class="ref-resultat" id="resultat-cerca" role="status">109 entrades</p>
+    </div>
+
+    <details class="ref-llegenda">
+      <summary>Com es llegeix aquesta taula</summary>
+      <ul>
+        <li>El nom enllaça a la pàgina de <strong>MDN</strong> (en anglès), amb tots els detalls.</li>
+        <li><strong>Disponibilitat</strong> segueix l'indicador <strong>Baseline</strong>: <span class="estat ampli">Tots els navegadors</span> vol dir que fa més de 30 mesos que funciona a Chrome, Edge, Firefox i Safari; <span class="estat recent">Recent</span>, que ja funciona a l'última versió de tots quatre; <span class="estat limitat">Limitat</span>, que encara no funciona a tots; <span class="estat obsolet">Obsolet</span>, que no l'has de fer servir.</li>
+        <li><strong>Lliçó</strong> és la lliçó de CodiClar on s'explica.</li>
+      </ul>
+      <p>Les dades de disponibilitat són de <a href="https://github.com/web-platform-dx/web-features">web-features</a> i <a href="https://github.com/mdn/browser-compat-data">MDN browser-compat-data</a> (desembre del 2026).</p>
+    </details>
+
+    <nav class="ref-index" aria-label="Seccions">
+      <ul>
+        <li><a href="#declaracions">Declaracions</a> (12)</li>
+        <li><a href="#control">Control de flux</a> (18)</li>
+        <li><a href="#funcions">Funcions i classes</a> (11)</li>
+        <li><a href="#aritmetics">Operadors aritmètics</a> (10)</li>
+        <li><a href="#assignacio">Operadors d&#x27;assignació</a> (17)</li>
+        <li><a href="#comparacio">Operadors de comparació</a> (8)</li>
+        <li><a href="#logics">Operadors lògics</a> (4)</li>
+        <li><a href="#bits">Operadors de bits</a> (7)</li>
+        <li><a href="#altres">Altres operadors i expressions</a> (22)</li>
+      </ul>
+    </nav>
+
+    <section class="ref-seccio" aria-labelledby="declaracions">
+      <h2 id="declaracions">Declaracions</h2>
+      <p>Creen variables, funcions, classes i mòduls.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Sintaxi</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let" lang="en"><code>let</code></a></th>
+          <td>Declara una variable que es pot canviar, visible només dins del bloc <code>{ }</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/02-let.html">let</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const" lang="en"><code>const</code></a></th>
+          <td>Declara una constant: no s'hi pot tornar a assignar un valor (però si és un objecte, el seu contingut sí que pot canviar).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/03-const.html">const</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/var" lang="en"><code>var</code></a></th>
+          <td>La manera antiga de declarar variables: visible a tota la funció. Millor <code>let</code> o <code>const</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/01-variables.html">Variables</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function" lang="en"><code>function</code></a></th>
+          <td>Declara una funció amb nom.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/05-funcions/01-funcions.html">Funcions</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function*" lang="en"><code>function*</code></a></th>
+          <td>Declara una funció generadora, que pot tornar diversos valors amb <code>yield</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/05-funcions/05-funcions-avancades.html">Funcions avançades</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function" lang="en"><code>async function</code></a></th>
+          <td>Declara una funció asíncrona: sempre torna una promesa i dins s'hi pot fer servir <code>await</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/10-asincronia-moduls/03-async-await.html">async i await</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function*" lang="en"><code>async function*</code></a></th>
+          <td>Declara una funció generadora asíncrona.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/10-asincronia-moduls/03-async-await.html">async i await</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/class" lang="en"><code>class</code></a></th>
+          <td>Declara una classe.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/07-objectes-classes/03-classes.html">Classes</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import" lang="en"><code>import</code></a></th>
+          <td>Importa valors d'un altre mòdul: <code>import { suma } from "./mates.js";</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/10-asincronia-moduls/04-moduls.html">Mòduls</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export" lang="en"><code>export</code></a></th>
+          <td>Fa que un valor d'un mòdul es pugui importar des d'un altre.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/10-asincronia-moduls/04-moduls.html">Mòduls</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/using" lang="en"><code>using</code></a></th>
+          <td>Declara una variable amb un recurs que s'allibera sol en sortir del bloc.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/await_using" lang="en"><code>await using</code></a></th>
+          <td>Com <code>using</code>, però el recurs s'allibera de manera asíncrona.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td><a href="../cursos/js/10-asincronia-moduls/03-async-await.html">async i await</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="control">
+      <h2 id="control">Control de flux</h2>
+      <p>Decideixen quin codi s'executa i quantes vegades.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Sintaxi</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else" lang="en"><code>if...else</code></a></th>
+          <td>Executa un bloc si una condició és certa, i un altre (opcional) si no.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/03-control-flux/01-if-else.html">if i else</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/switch" lang="en"><code>switch</code></a></th>
+          <td>Compara un valor amb diversos casos (<code>case</code>) i executa el que coincideix. No t'oblidis el <code>break</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/03-control-flux/02-switch.html">switch</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for" lang="en"><code>for</code></a></th>
+          <td>Repeteix un bloc amb un comptador: <code>for (let i = 0; i &lt; 10; i++)</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/03-control-flux/03-bucles-for.html">Bucles for</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of" lang="en"><code>for...of</code></a></th>
+          <td>Recorre els <strong>valors</strong> d'un iterable (array, string, Map, Set...).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/03-control-flux/05-iteracions.html">Iteracions</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...in" lang="en"><code>for...in</code></a></th>
+          <td>Recorre les <strong>claus</strong> d'un objecte. Per a arrays, millor <code>for...of</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/03-control-flux/05-iteracions.html">Iteracions</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for-await...of" lang="en"><code>for await...of</code></a></th>
+          <td>Recorre un iterable asíncron, esperant cada valor.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/03-control-flux/05-iteracions.html">Iteracions</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/while" lang="en"><code>while</code></a></th>
+          <td>Repeteix un bloc mentre una condició sigui certa.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/03-control-flux/04-bucles-while.html">Bucles while</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/do...while" lang="en"><code>do...while</code></a></th>
+          <td>Com <code>while</code>, però el bloc s'executa almenys una vegada.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/03-control-flux/04-bucles-while.html">Bucles while</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/break" lang="en"><code>break</code></a></th>
+          <td>Surt d'un bucle o d'un <code>switch</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/03-control-flux/03-bucles-for.html">Bucles for</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/continue" lang="en"><code>continue</code></a></th>
+          <td>Salta a la següent volta del bucle.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/03-control-flux/03-bucles-for.html">Bucles for</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/return" lang="en"><code>return</code></a></th>
+          <td>Acaba la funció i torna un valor.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/05-funcions/01-funcions.html">Funcions</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/throw" lang="en"><code>throw</code></a></th>
+          <td>Llança un error: <code>throw new Error("...")</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/08-errors-depuracio/02-try-catch.html">try i catch</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch" lang="en"><code>try...catch</code></a></th>
+          <td>Prova un codi (<code>try</code>), captura els errors (<code>catch</code>) i, opcionalment, executa codi al final (<code>finally</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/08-errors-depuracio/02-try-catch.html">try i catch</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/label" lang="en"><code>etiqueta:</code></a></th>
+          <td>Posa un nom a un bucle perquè <code>break</code> o <code>continue</code> hi puguin fer referència.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/block" lang="en"><code>{ }</code></a></th>
+          <td>Un bloc: agrupa sentències. Les variables <code>let</code> i <code>const</code> de dins no es veuen fora.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/01-introduccio/05-sentencies.html">Sentències</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/Empty" lang="en"><code>;</code></a></th>
+          <td>Sentència buida: no fa res.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/debugger" lang="en"><code>debugger</code></a></th>
+          <td>Atura l'execució en aquest punt si les eines de desenvolupament estan obertes.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/08-errors-depuracio/03-depuracio.html">Depuració</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/with" lang="en"><code>with</code></a></th>
+          <td>Fa servir les propietats d'un objecte com a variables. Prohibit en mode estricte: no el facis servir.</td>
+          <td><span class="estat obsolet" title="Obsolet: no l’has de fer servir">Obsolet</span></td>
+          <td><a href="../cursos/js/06-colleccions/02-metodes-array.html">Mètodes d&#x27;array</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="funcions">
+      <h2 id="funcions">Funcions i classes</h2>
+      <p>Altres maneres d'escriure funcions i les parts de les classes.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Sintaxi</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions" lang="en"><code>() =&gt; {}</code></a></th>
+          <td>Funció fletxa: una manera curta d'escriure funcions. No té <code>this</code> propi.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/05-funcions/02-funcions-fletxa.html">Funcions fletxa</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters" lang="en"><code>paràmetres per defecte</code></a></th>
+          <td>Valors que agafen els paràmetres si no els passes: <code>function hola(nom = "món")</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/05-funcions/01-funcions.html">Funcions</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters" lang="en"><code>...paràmetres</code></a></th>
+          <td>Paràmetres de resta: recull tots els arguments que sobren en un array.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/05-funcions/05-funcions-avancades.html">Funcions avançades</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/arguments" lang="en"><code>arguments</code></a></th>
+          <td>Dins d'una funció normal (no fletxa), un objecte amb tots els arguments.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/05-funcions/05-funcions-avancades.html">Funcions avançades</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get" lang="en"><code>get</code></a></th>
+          <td>Defineix una propietat que s'obté executant una funció.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/07-objectes-classes/02-objectes-avancats.html">Objectes avançats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/set" lang="en"><code>set</code></a></th>
+          <td>Defineix una funció que s'executa quan s'assigna una propietat.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/07-objectes-classes/02-objectes-avancats.html">Objectes avançats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/constructor" lang="en"><code>constructor</code></a></th>
+          <td>El mètode d'una classe que s'executa en crear-ne una instància amb <code>new</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/07-objectes-classes/03-classes.html">Classes</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/extends" lang="en"><code>extends</code></a></th>
+          <td>Crea una classe filla d'una altra (herència).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/07-objectes-classes/03-classes.html">Classes</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/static" lang="en"><code>static</code></a></th>
+          <td>Un mètode o una propietat de la classe mateixa, no de les instàncies.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/07-objectes-classes/03-classes.html">Classes</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_elements" lang="en"><code>#privat</code></a></th>
+          <td>Camps i mètodes privats d'una classe: només s'hi pot accedir des de dins.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/07-objectes-classes/03-classes.html">Classes</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals" lang="en"><code>`plantilla ${x}`</code></a></th>
+          <td>Plantilles literals: strings entre accents greus que poden tenir variables i diverses línies.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/04-dades-basiques/01-strings.html">Strings</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="aritmetics">
+      <h2 id="aritmetics">Operadors aritmètics</h2>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Sintaxi</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Addition" lang="en"><code>+</code></a></th>
+          <td>Suma números. Amb strings, els uneix: <code>"a" + 1</code> és <code>"a1"</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Subtraction" lang="en"><code>-</code></a></th>
+          <td>Resta.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Multiplication" lang="en"><code>*</code></a></th>
+          <td>Multiplica.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Division" lang="en"><code>/</code></a></th>
+          <td>Divideix.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Remainder" lang="en"><code>%</code></a></th>
+          <td>El residu d'una divisió: <code>7 % 3</code> és <code>1</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Exponentiation" lang="en"><code>**</code></a></th>
+          <td>Potència: <code>2 ** 3</code> és <code>8</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Increment" lang="en"><code>++</code></a></th>
+          <td>Suma 1 a una variable. <code>x++</code> torna el valor d'abans i <code>++x</code> el de després.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Decrement" lang="en"><code>--</code></a></th>
+          <td>Resta 1 a una variable.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Unary_negation" lang="en"><code>-x</code></a></th>
+          <td>Canvia el signe d'un número.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Unary_plus" lang="en"><code>+x</code></a></th>
+          <td>Converteix un valor en número: <code>+"5"</code> és <code>5</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="assignacio">
+      <h2 id="assignacio">Operadors d&#x27;assignació</h2>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Sintaxi</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Assignment" lang="en"><code>=</code></a></th>
+          <td>Assigna un valor a una variable.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Addition_assignment" lang="en"><code>+=</code></a></th>
+          <td>Suma i assigna: <code>x += 2</code> és <code>x = x + 2</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Subtraction_assignment" lang="en"><code>-=</code></a></th>
+          <td>Resta i assigna.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Multiplication_assignment" lang="en"><code>*=</code></a></th>
+          <td>Multiplica i assigna.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Division_assignment" lang="en"><code>/=</code></a></th>
+          <td>Divideix i assigna.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Remainder_assignment" lang="en"><code>%=</code></a></th>
+          <td>Calcula el residu i assigna.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Exponentiation_assignment" lang="en"><code>**=</code></a></th>
+          <td>Fa la potència i assigna.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_AND_assignment" lang="en"><code>&amp;&amp;=</code></a></th>
+          <td>Assigna només si la variable té un valor cert.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_OR_assignment" lang="en"><code>||=</code></a></th>
+          <td>Assigna només si la variable té un valor fals.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing_assignment" lang="en"><code>??=</code></a></th>
+          <td>Assigna només si la variable és <code>null</code> o <code>undefined</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Bitwise_AND_assignment" lang="en"><code>&amp;=</code></a></th>
+          <td>Fa un I de bits i assigna.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Bitwise_OR_assignment" lang="en"><code>|=</code></a></th>
+          <td>Fa un O de bits i assigna.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Bitwise_XOR_assignment" lang="en"><code>^=</code></a></th>
+          <td>Fa un O exclusiu de bits i assigna.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Left_shift_assignment" lang="en"><code>&lt;&lt;=</code></a></th>
+          <td>Desplaça bits a l'esquerra i assigna.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Right_shift_assignment" lang="en"><code>&gt;&gt;=</code></a></th>
+          <td>Desplaça bits a la dreta i assigna.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Unsigned_right_shift_assignment" lang="en"><code>&gt;&gt;&gt;=</code></a></th>
+          <td>Desplaça bits a la dreta sense signe i assigna.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring" lang="en"><code>[a, b] = ...</code></a></th>
+          <td>Desestructuració: treu valors d'arrays o objectes cap a variables: <code>const { nom } = persona;</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/12-versions/03-es6.html">ES6 (2015)</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="comparacio">
+      <h2 id="comparacio">Operadors de comparació</h2>
+      <p>Tornen <code>true</code> o <code>false</code>.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Sintaxi</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Strict_equality" lang="en"><code>===</code></a></th>
+          <td>Igualtat estricta: mateix valor i mateix tipus. És la que has de fer servir.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Strict_inequality" lang="en"><code>!==</code></a></th>
+          <td>Desigualtat estricta.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Equality" lang="en"><code>==</code></a></th>
+          <td>Igualtat amb conversió de tipus: <code>"5" == 5</code> és <code>true</code>. Millor <code>===</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Inequality" lang="en"><code>!=</code></a></th>
+          <td>Desigualtat amb conversió de tipus. Millor <code>!==</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Greater_than" lang="en"><code>&gt;</code></a></th>
+          <td>Més gran que.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Greater_than_or_equal" lang="en"><code>&gt;=</code></a></th>
+          <td>Més gran o igual que.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Less_than" lang="en"><code>&lt;</code></a></th>
+          <td>Més petit que.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Less_than_or_equal" lang="en"><code>&lt;=</code></a></th>
+          <td>Més petit o igual que.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="logics">
+      <h2 id="logics">Operadors lògics</h2>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Sintaxi</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_AND" lang="en"><code>&amp;&amp;</code></a></th>
+          <td>I: és cert si tots dos són certs. Si el primer és fals, el torna sense mirar el segon.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_OR" lang="en"><code>||</code></a></th>
+          <td>O: és cert si algun és cert. Torna el primer valor cert (útil per a valors per defecte).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_NOT" lang="en"><code>!</code></a></th>
+          <td>No: inverteix un valor lògic. <code>!!x</code> converteix <code>x</code> en booleà.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing" lang="en"><code>??</code></a></th>
+          <td>Fusió de nuls: torna el valor de la dreta només si el de l'esquerra és <code>null</code> o <code>undefined</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="bits">
+      <h2 id="bits">Operadors de bits</h2>
+      <p>Treballen amb la forma binària dels números (enters de 32 bits).</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Sintaxi</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Bitwise_AND" lang="en"><code>&amp;</code></a></th>
+          <td>I de bits.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Bitwise_OR" lang="en"><code>|</code></a></th>
+          <td>O de bits.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Bitwise_XOR" lang="en"><code>^</code></a></th>
+          <td>O exclusiu de bits.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Bitwise_NOT" lang="en"><code>~</code></a></th>
+          <td>No de bits (inverteix tots els bits).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Left_shift" lang="en"><code>&lt;&lt;</code></a></th>
+          <td>Desplaça els bits a l'esquerra.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Right_shift" lang="en"><code>&gt;&gt;</code></a></th>
+          <td>Desplaça els bits a la dreta, mantenint el signe.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Unsigned_right_shift" lang="en"><code>&gt;&gt;&gt;</code></a></th>
+          <td>Desplaça els bits a la dreta, omplint amb zeros.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="altres">
+      <h2 id="altres">Altres operadors i expressions</h2>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Sintaxi</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_operator" lang="en"><code>? :</code></a></th>
+          <td>Operador condicional (ternari): <code>edat &gt;= 18 ? "adult" : "menor"</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Optional_chaining" lang="en"><code>?.</code></a></th>
+          <td>Encadenament opcional: si el que hi ha a l'esquerra és <code>null</code> o <code>undefined</code>, torna <code>undefined</code> en lloc de donar error.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax" lang="en"><code>...</code></a></th>
+          <td>Propagació (*spread*): escampa els elements d'un array o les propietats d'un objecte: <code>[...a, ...b]</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/12-versions/03-es6.html">ES6 (2015)</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof" lang="en"><code>typeof</code></a></th>
+          <td>Torna el tipus d'un valor en un string: <code>typeof 5</code> és <code>"number"</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/04-tipus-dades.html">Tipus de dades</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/instanceof" lang="en"><code>instanceof</code></a></th>
+          <td>Diu si un objecte s'ha creat amb una classe o constructor.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/07-objectes-classes/03-classes.html">Classes</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/in" lang="en"><code>in</code></a></th>
+          <td>Diu si un objecte té una propietat: <code>"nom" in persona</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/07-objectes-classes/01-objectes.html">Objectes</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/delete" lang="en"><code>delete</code></a></th>
+          <td>Esborra una propietat d'un objecte.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/07-objectes-classes/01-objectes.html">Objectes</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/new" lang="en"><code>new</code></a></th>
+          <td>Crea un objecte a partir d'una classe o constructor.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/07-objectes-classes/03-classes.html">Classes</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/new.target" lang="en"><code>new.target</code></a></th>
+          <td>Dins d'un constructor, diu si s'ha cridat amb <code>new</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this" lang="en"><code>this</code></a></th>
+          <td>L'objecte on s'executa el codi (depèn de com es crida la funció).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/07-objectes-classes/01-objectes.html">Objectes</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/super" lang="en"><code>super</code></a></th>
+          <td>Dins d'una classe filla, accedeix a la classe pare: <code>super()</code> o <code>super.metode()</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/07-objectes-classes/03-classes.html">Classes</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await" lang="en"><code>await</code></a></th>
+          <td>Espera que una promesa acabi i en torna el valor. Només dins de funcions <code>async</code> o al nivell superior d'un mòdul.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/10-asincronia-moduls/03-async-await.html">async i await</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/yield" lang="en"><code>yield</code></a></th>
+          <td>Dins d'un generador, torna un valor i hi fa una pausa.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/yield*" lang="en"><code>yield*</code></a></th>
+          <td>Dins d'un generador, torna tots els valors d'un altre iterable.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import" lang="en"><code>import()</code></a></th>
+          <td>Carrega un mòdul quan cal i torna una promesa.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/10-asincronia-moduls/04-moduls.html">Mòduls</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import.meta" lang="en"><code>import.meta</code></a></th>
+          <td>Informació sobre el mòdul actual, com la seva URL.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/void" lang="en"><code>void</code></a></th>
+          <td>Avalua una expressió i torna <code>undefined</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Comma_operator" lang="en"><code>,</code></a></th>
+          <td>Avalua diverses expressions i torna l'última.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Grouping" lang="en"><code>( )</code></a></th>
+          <td>Agrupació: canvia l'ordre de les operacions, com a matemàtiques.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/05-operadors.html">Operadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Property_accessors" lang="en"><code>obj.prop / obj[&quot;prop&quot;]</code></a></th>
+          <td>Accedeix a una propietat amb punt o amb claudàtors.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/07-objectes-classes/01-objectes.html">Objectes</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Object_initializer" lang="en"><code>{ }</code></a></th>
+          <td>Inicialitzador d'objecte: crea un objecte amb <code>{ clau: valor }</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/07-objectes-classes/01-objectes.html">Objectes</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/null" lang="en"><code>null</code></a></th>
+          <td>Un valor que vol dir "cap valor" de manera intencionada.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/js/02-variables-tipus/04-tipus-dades.html">Tipus de dades</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <p class="ref-cap" id="cap-resultat" hidden>No hi ha cap resultat per a aquesta cerca.</p>
+
+    <h2 id="altres">Altres referències</h2>
+    <ul>
+      <li><a href="js-objectes.html">Objectes de JavaScript</a></li>
+      <li><a href="js-dom.html">DOM i navegador</a></li>
+      <li><a href="js-esdeveniments.html">Esdeveniments</a></li>
+      <li><a href="index.html">Totes les referències</a></li>
+    </ul>
+  </main>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

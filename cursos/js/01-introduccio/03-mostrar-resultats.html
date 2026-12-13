@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mostrar resultats · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Les maneres de mostrar dades amb JavaScript: textContent i innerHTML, la consola, alert, window.print i per què no s&#x27;ha de fer servir document.write.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-01-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Mostrar resultats</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Escriure resultats a la pàgina amb <code>textContent</code> i saber quan cal <code>innerHTML</code>.</li>
+          <li>Fer servir <code>console.log</code> per comprovar què fa el codi.</li>
+          <li>Conèixer <code>alert</code> i <code>window.print</code> i els seus límits.</li>
+          <li>Explicar per què <code>document.write</code> i <code>innerHTML</code> amb dades de l'usuari són perillosos.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="maneres">Quatre maneres de mostrar dades</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Manera</th><th>On es veu</th><th>Quan fer-la servir</th></tr></thead>
+  <tbody>
+    <tr><td><code>element.textContent</code></td><td>Dins d'un element de la pàgina</td><td>Gairebé sempre: és el que veu l'usuari.</td></tr>
+    <tr><td><code>element.innerHTML</code></td><td>Dins d'un element, interpretant etiquetes</td><td>Quan has de crear HTML i el contingut és teu.</td></tr>
+    <tr><td><code>console.log()</code></td><td>A la consola</td><td>Per comprovar el codi mentre programes.</td></tr>
+    <tr><td><code>alert()</code></td><td>En una finestra emergent</td><td>Proves ràpides; en una web real, poc.</td></tr>
+  </tbody>
+</table>
+</div>
+      <h2 id="textcontent">textContent</h2>
+      <p>Busques l'element i li assignes un text:</p>
+      <pre><code>&lt;p id="resultat"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const preu = 12.5;
+  const quantitat = 3;
+  document.getElementById("resultat").textContent = "Total: " + preu * quantitat + " €";
+&lt;/script&gt;</code></pre>
+      <p>El resultat és <code>Total: 37.5 €</code>. El signe <code>+</code> amb textos els enganxa (en parlarem a la lliçó d'operadors). Si el text conté etiquetes, com <code>"&lt;b&gt;Hola&lt;/b&gt;"</code>, es mostren tal qual, com a text: no es converteixen en negreta.</p>
+      <h2 id="innerhtml">innerHTML</h2>
+      <p><code>innerHTML</code> interpreta el text com a HTML:</p>
+      <pre><code>document.getElementById("resultat").innerHTML = "Total: &lt;strong&gt;37.5 €&lt;/strong&gt;";</code></pre>
+      <div class="caixa caixa-avis">
+<strong>No posis mai a <code>innerHTML</code> text que vingui de l'usuari</strong> (un camp de formulari, una adreça...). Si algú hi escriu codi HTML maliciós, s'inseriria a la pàgina: és l'atac anomenat <strong>XSS</strong> (<em>cross-site scripting</em>). Per mostrar text, fes servir <code>textContent</code>, que és segur i també més ràpid.
+</div>
+      <h2 id="consola">console.log: la teva eina principal</h2>
+      <p><code>console.log()</code> escriu a la consola. L'usuari no ho veu (si no obre les eines de desenvolupador), però tu sí: és la manera més ràpida de saber quin valor té una cosa.</p>
+      <pre><code>console.log("Hola");                  // Hola
+console.log(5 + 3);                   // 8
+console.log("Preu:", 12.5, "€");      // Preu: 12.5 €</code></pre>
+      <p>Si li passes diversos valors separats per comes, els mostra separats per espais. Altres mètodes útils:</p>
+      <ul>
+        <li><code>console.error("...")</code> i <code>console.warn("...")</code>: errors i avisos, destacats en vermell i groc.</li>
+        <li><code>console.table(dades)</code>: mostra una llista d'objectes com una taula.</li>
+      </ul>
+      <p>Als editors de CodiClar, la consola surt sota el resultat. Al navegador, l'obres amb <strong>F12</strong>. Els valors es mostren amb un format semblant al de la consola de Chrome: els textos dins d'una llista surten entre cometes, per exemple <code>['Marta', 'Pau']</code>.</p>
+      <h2 id="alert">alert</h2>
+      <p><code>alert("missatge")</code> obre una finestra del navegador amb un botó d'acceptar. <strong>Atura la pàgina</strong> fins que l'usuari la tanca, no es pot fer bonica amb CSS i molesta molt. És útil per a proves, però per avisar l'usuari és millor mostrar el missatge en un element de la pàgina.</p>
+      <p><code>alert</code> és un mètode de l'objecte <code>window</code> (la finestra). Pots escriure <code>window.alert("Hola")</code> o, més curt, <code>alert("Hola")</code>: és el mateix.</p>
+      <h2 id="print">window.print</h2>
+      <p><code>window.print()</code> obre el diàleg d'imprimir del navegador, com si l'usuari premés Ctrl+P. És l'única cosa relacionada amb la impressora que pot fer JavaScript:</p>
+      <pre><code>&lt;button id="imprimeix"&gt;Imprimeix el certificat&lt;/button&gt;
+&lt;script&gt;
+  document.getElementById("imprimeix").addEventListener("click", function () {
+    window.print();
+  });
+&lt;/script&gt;</code></pre>
+      <h2 id="write">document.write: no el facis servir</h2>
+      <p>En tutorials antics trobaràs <code>document.write("text")</code>, que escriu directament a la pàgina mentre es carrega. MDN el desaconsella fortament: té un comportament molt estrany, i si s'executa <strong>després que la pàgina s'hagi carregat</strong> (per exemple, en fer clic a un botó), <strong>esborra tota la pàgina</strong> i hi deixa només el text nou. A més, interpreta el text com a HTML, amb el mateix risc d'XSS que <code>innerHTML</code>.</p>
+      <pre><code>// No: si s'executa després de carregar la pàgina, l'esborra
+document.write("Hola");
+
+// Sí
+document.getElementById("resultat").textContent = "Hola";</code></pre>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Fixa't en la diferència: el mateix text amb etiquetes es mostra diferent. Mira també què surt a la consola.</p>
+      <div class="editor" data-titol="Prova-ho: textContent i innerHTML" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;p id="amb-text"&gt;&lt;/p&gt;
+&lt;p id="amb-html"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const missatge = "Total: &lt;strong&gt;37.5 €&lt;/strong&gt;";
+
+  document.getElementById("amb-text").textContent = missatge;
+  document.getElementById("amb-html").innerHTML = missatge;
+
+  console.log("Missatge:", missatge);
+  console.log(12.5 * 3);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Canvia els valors i torna a executar.</p>
+      <div class="editor" data-titol="Prova-ho: tipus de missatges a la consola" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;p&gt;Mira la consola a sota.&lt;/p&gt;
+
+&lt;script&gt;
+  console.log("Un missatge normal");
+  console.log("Diversos valors:", 10, true, ["Marta", "Pau"]);
+  console.warn("Això és un avís");
+  console.error("Això és un error escrit amb console.error");
+  console.table([
+    { nom: "Marta", nota: 8 },
+    { nom: "Pau", nota: 7 }
+  ]);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Fes clic al botó: tota la pàgina desapareix i només queda el text. Per això no s'ha de fer servir.</p>
+      <div class="editor" data-titol="Prova-ho: document.write esborra la pàgina" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;h1&gt;La meva pàgina&lt;/h1&gt;
+&lt;p&gt;Tot aquest contingut desapareixerà.&lt;/p&gt;
+&lt;button id="boto"&gt;Fes servir document.write&lt;/button&gt;
+
+&lt;script&gt;
+  document.getElementById("boto").addEventListener("click", function () {
+    document.write("On és la meva pàgina?");
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>innerHTML amb dades de l'usuari</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>sortida.innerHTML = "Hola, " + nomUsuari;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>sortida.textContent = "Hola, " + nomUsuari;</code></pre>
+          <p>Si <code>nomUsuari</code> conté HTML, s'inseriria a la pàgina (XSS).</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir document.write en un clic</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>boto.addEventListener("click", function () {
+  document.write("Fet");
+});</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>boto.addEventListener("click", function () {
+  resultat.textContent = "Fet";
+});</code></pre>
+          <p>Després de carregar la pàgina, <code>document.write</code> l'esborra sencera.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar que console.log es vegi a la pàgina</h3>
+          <p><code>console.log</code> només escriu a la consola. Si l'usuari ho ha de veure, posa-ho en un element amb <code>textContent</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Escriure textcontent en minúscules</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>resultat.textcontent = "Hola";</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>resultat.textContent = "Hola";</code></pre>
+          <p>No dona error, però no fa res: crea una propietat nova que el navegador no fa servir.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>textContent</code> posa text en un element; és segur i és la primera opció.</li>
+          <li><code>innerHTML</code> interpreta etiquetes: només amb contingut teu, mai amb dades de l'usuari.</li>
+          <li><code>console.log</code> escriu a la consola: serveix per comprovar el codi.</li>
+          <li><code>alert</code> obre una finestra que atura la pàgina; <code>window.print()</code> obre el diàleg d'imprimir.</li>
+          <li><code>document.write</code> està desaconsellat: després de carregar, esborra la pàgina.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "document.querySelector(&#39;#total&#39;).textContent.trim() === &#39;Total: 37.5 €&#39;", "missatge": "El paràgraf #total diu «Total: 37.5 €»"},
+          {"consola": "Total: 37.5 €", "exacte": true, "missatge": "La consola mostra «Total: 37.5 €»"},
+          {"patro": "preu * quantitat", "missatge": "El total es calcula amb preu * quantitat"},
+          {"noConte": "document.write", "missatge": "No es fa servir document.write"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">Calcula i mostra el total d'una compra</h3>
+        <p>Una botiga ven samarretes de l'institut a <strong>12.5 €</strong> i n'has comprat <strong>3</strong>. Completa el script perquè:</p>
+      <ol>
+        <li>Mostri al paràgraf <code>#total</code> exactament el text <strong>Total: 37.5 €</strong>, calculat amb les variables (no escrivis 37.5 a mà).</li>
+        <li>Escrigui a la consola el mateix text.</li>
+      </ol>
+      <p>No facis servir <code>document.write</code>.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Botiga de l'Institut Exemple&lt;/h1&gt;
+&lt;p id="total"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const preu = 12.5;
+  const quantitat = 3;
+
+  // 1. Mostra el total al paràgraf #total
+
+  // 2. Escriu el mateix text a la consola
+
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>El text és la suma de tres trossos: <code>"Total: " + preu * quantitat + " €"</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Pots guardar el text en una constant (<code>const text = ...;</code>) i fer-la servir dues vegades.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Per a la consola: <code>console.log(text);</code></p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Botiga de l'Institut Exemple&lt;/h1&gt;
+&lt;p id="total"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const preu = 12.5;
+  const quantitat = 3;
+
+  const text = "Total: " + preu * quantitat + " €";
+
+  document.getElementById("total").textContent = text;
+  console.log(text);
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> La multiplicació es fa abans que les sumes, i el resultat (37.5) s'enganxa als textos. Guardar el text en una constant evita repetir el càlcul i assegura que la pàgina i la consola mostren el mateix.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quina és la manera més segura de mostrar a la pàgina el nom que l'usuari ha escrit?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>innerHTML</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>textContent</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>document.write</code></label>
+          <label><input type="radio" name="q1" value="d"> <code>alert</code></label>
+          <p class="explicacio"><code>textContent</code> mostra el text tal qual, sense interpretar etiquetes.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què passa si <code>document.write("Hola")</code> s'executa en fer clic a un botó, quan la pàgina ja s'ha carregat?</legend>
+          <label><input type="radio" name="q2" value="a"> Afegeix «Hola» al final</label>
+          <label><input type="radio" name="q2" value="b"> Esborra la pàgina i deixa només «Hola»</label>
+          <label><input type="radio" name="q2" value="c"> No fa res</label>
+          <label><input type="radio" name="q2" value="d"> Mostra una finestra emergent</label>
+          <p class="explicacio">Sobre un document ja carregat, crida <code>document.open()</code>, que l'esborra.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>3. On apareix el text de <code>console.log("Prova")</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> A la pàgina, al final</label>
+          <label><input type="radio" name="q3" value="b"> En una finestra emergent</label>
+          <label><input type="radio" name="q3" value="c"> A la consola de les eines de desenvolupador</label>
+          <label><input type="radio" name="q3" value="d"> A la barra de títol</label>
+          <p class="explicacio">La consola és una eina per al programador; l'usuari normalment no la veu.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què mostra <code>elem.textContent = "&lt;b&gt;Hola&lt;/b&gt;"</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Hola en negreta</label>
+          <label><input type="radio" name="q4" value="b"> El text <b>Hola</b> amb les etiquetes visibles</label>
+          <label><input type="radio" name="q4" value="c"> Res</label>
+          <label><input type="radio" name="q4" value="d"> Un error</label>
+          <p class="explicacio"><code>textContent</code> no interpreta HTML.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Què fa <code>window.print()</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> Imprimeix directament sense preguntar</label>
+          <label><input type="radio" name="q5" value="b"> Obre el diàleg d'imprimir del navegador</label>
+          <label><input type="radio" name="q5" value="c"> Escriu a la consola</label>
+          <label><input type="radio" name="q5" value="d"> Guarda la pàgina en PDF automàticament</label>
+          <p class="explicacio">És com prémer Ctrl+P: l'usuari tria la impressora o desar en PDF.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent">MDN: textContent</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/console">MDN: console</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/write">MDN: document.write() (i per què evitar-lo)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sintaxi · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Com s&#x27;escriu CSS: regles, selectors, blocs de declaracions, propietats i valors. Els tipus de valor (paraules clau, números amb unitats, colors, textos, funcions), les propietats abreujades i on importen els espais i les majúscules.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-01-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Sintaxi</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="30"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Les parts d'una regla CSS: selector, bloc de declaracions, propietat i valor.</li>
+          <li>Com agrupar selectors i escriure diverses declaracions.</li>
+          <li>Quins tipus de valors hi ha (paraules clau, números amb unitats, colors, textos, funcions).</li>
+          <li>Què són les propietats abreujades.</li>
+          <li>On importen els espais i les majúscules, i on no.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="regla">L'anatomia d'una regla</h2>
+      <p>Un full d'estils és una llista de <strong>regles</strong>. Cada regla té dues parts:</p>
+      <pre><code>h1 {
+  color: darkblue;
+  font-size: 2rem;
+}</code></pre>
+      <ul>
+  <li><strong>El selector</strong> (<code>h1</code>): a quins elements s'aplica la regla.</li>
+  <li><strong>El bloc de declaracions</strong>, entre claus <code>{ }</code>. Cada <strong>declaració</strong> té una <strong>propietat</strong> (<code>color</code>), dos punts, un <strong>valor</strong> (<code>darkblue</code>) i acaba amb <strong>punt i coma</strong>.</li>
+</ul>
+      <p>El punt i coma separa les declaracions. A l'última no és obligatori, però posa'l sempre: si després n'afegeixes una altra i te l'has oblidat, totes dues deixaran de funcionar.</p>
+      <h2 id="agrupar">Agrupar selectors</h2>
+      <p>Si diversos elements han de tenir el mateix estil, separa els selectors amb comes:</p>
+      <pre><code>h1, h2, h3 {
+  font-family: Georgia, serif;
+  color: #1f2937;
+}</code></pre>
+      <p>Un mateix element pot rebre declaracions de moltes regles diferents: es combinen totes.</p>
+      <h2 id="valors">Tipus de valors</h2>
+      <p>Cada propietat accepta uns tipus de valor concrets (la referència de MDN diu quins):</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Tipus</th><th scope="col">Exemples</th></tr></thead>
+    <tbody>
+      <tr><td>Paraules clau</td><td><code>center</code>, <code>bold</code>, <code>none</code>, <code>auto</code>, <code>block</code></td></tr>
+      <tr><td>Números amb unitat (longituds)</td><td><code>16px</code>, <code>1.5rem</code>, <code>50%</code>, <code>100vw</code></td></tr>
+      <tr><td>Números sense unitat</td><td><code>line-height: 1.5</code>, <code>opacity: 0.8</code>, <code>z-index: 10</code></td></tr>
+      <tr><td>Colors</td><td><code>red</code>, <code>#1d4ed8</code>, <code>rgb(29 78 216)</code></td></tr>
+      <tr><td>Textos (entre cometes)</td><td><code>content: "→ "</code>, <code>font-family: "Open Sans"</code></td></tr>
+      <tr><td>Funcions</td><td><code>url("foto.jpg")</code>, <code>calc(100% - 2rem)</code>, <code>rgb(...)</code></td></tr>
+      <tr><td>Diversos valors</td><td><code>margin: 0 auto</code>, <code>border: 1px solid gray</code></td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>Entre el número i la unitat <strong>no hi pot haver espai</strong>: <code>16px</code>, mai <code>16 px</code>. I els números que no són zero necessiten unitat: <code>width: 100</code> no és vàlid (<code>width: 0</code> sí).</p>
+      <h2 id="abreujades">Propietats abreujades</h2>
+      <p>Algunes propietats en resumeixen unes quantes. Són les <strong>propietats abreujades</strong> (<em>shorthand</em>):</p>
+      <pre><code>/* Llarg: */
+border-width: 2px;
+border-style: solid;
+border-color: #1d4ed8;
+
+/* Abreujat (fa el mateix): */
+border: 2px solid #1d4ed8;</code></pre>
+      <p>Compte: una propietat abreujada posa <strong>totes</strong> les seves parts. Les que no escrius prenen el seu valor per defecte, i això pot anul·lar una declaració anterior: si poses <code>background-color: red;</code> i després <code>background: url("foto.jpg");</code>, el color de fons torna a ser transparent.</p>
+      <h2 id="espais">Espais, salts de línia i majúscules</h2>
+      <ul>
+  <li><strong>Els espais i salts de línia</strong> entre les parts no importen: <code>h1{color:red}</code> i el mateix en diverses línies són iguals. Escriu-ho ordenat i sagnat perquè es llegeixi bé.</li>
+  <li><strong>Les propietats i les paraules clau</strong> no distingeixen majúscules, però l'estil habitual és escriure-ho tot en <strong>minúscules</strong>.</li>
+  <li><strong>Els noms de classe i d'id sí que distingeixen majúscules</strong>: <code>.Avis</code> no selecciona <code>class="avis"</code>.</li>
+  <li><strong>Noms de propietats en anglès</strong> i amb guions: <code>background-color</code>, <code>font-size</code>, <code>text-align</code>.</li>
+</ul>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia valors, afegeix declaracions o treu un punt i coma per veure què passa. Prova també a canviar <code>border</code> per <code>border: 4px dashed crimson</code>.</p>
+      <div class="editor" data-titol="Prova-ho: regles, grups i abreujades">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  h1, h2 {
+    font-family: Georgia, serif;
+    color: #1f2937;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 2rem;
+  }
+
+  .targeta {
+    border: 2px solid #1d4ed8;
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 1rem auto;
+    max-width: 24rem;
+    line-height: 1.5;
+  }
+
+  .targeta p {
+    color: #374151;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Mòduls de primer&lt;/h1&gt;
+&lt;div class="targeta"&gt;
+  &lt;h2&gt;Llenguatges de marques&lt;/h2&gt;
+  &lt;p&gt;HTML, CSS, XML i JSON. 99 hores.&lt;/p&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar el punt i coma</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>p {
+  color: navy
+  font-size: 18px;
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>p {
+  color: navy;
+  font-size: 18px;
+}</code></pre>
+          <p>Sense el <code>;</code>, el navegador llegeix el valor de <code>color</code> com «navy font-size: 18px», que no és vàlid, i perd totes dues declaracions.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Espai entre el número i la unitat</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>h1 { font-size: 2 rem; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>h1 { font-size: 2rem; }</code></pre>
+          <p>El número i la unitat van enganxats.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Número sense unitat</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.caixa { width: 300; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.caixa { width: 300px; }</code></pre>
+          <p>Només el <code>0</code> (i les propietats que accepten números sols, com <code>line-height</code> o <code>opacity</code>) poden anar sense unitat.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Dos punts i igual barrejats</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>h1 { color = red; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>h1 { color: red; }</code></pre>
+          <p>Entre propietat i valor van dos punts.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Regla = selector + bloc <code>{ }</code> de declaracions <code>propietat: valor;</code>.</li>
+          <li>Els selectors es poden agrupar amb comes: <code>h1, h2 { ... }</code>.</li>
+          <li>Valors: paraules clau, números amb unitat (sense espai), colors, textos entre cometes, funcions.</li>
+          <li>Les propietats abreujades (<code>border</code>, <code>margin</code>, <code>font</code>...) posen totes les seves parts alhora.</li>
+          <li>Espais indiferents; tot en minúscules; les classes i els id distingeixen majúscules.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": "h1, h2", "tots": true, "propietat": "font-family", "valor": "Arial, sans-serif", "missatge": "Una regla agrupada h1, h2 amb font-family: Arial, sans-serif"},
+          {"css": "h1", "propietat": "color", "valor": "#1d4ed8", "missatge": "h1 amb color: #1d4ed8"},
+          {"css": "h1", "propietat": "text-align", "valor": "center", "missatge": "h1 amb text-align: center"},
+          {"css": ".fitxa", "propietat": "border-top-width", "valor": "2px", "missatge": ".fitxa amb border de 2px"},
+          {"css": ".fitxa", "propietat": "border-top-style", "valor": "solid", "missatge": ".fitxa amb border solid"},
+          {"css": ".fitxa", "propietat": "padding-top", "valor": "16px", "missatge": ".fitxa amb padding: 16px"},
+          {"css": ".fitxa", "propietat": "border-top-left-radius", "valor": "8px", "missatge": ".fitxa amb border-radius: 8px"},
+          {"css": ".hores", "propietat": "font-weight", "valors": ["bold", "700"], "missatge": ".hores amb font-weight: bold"},
+          {"patro": "border:", "missatge": "Fer servir la propietat abreujada border"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">La fitxa del mòdul</h3>
+        <p><strong>Enunciat:</strong> escriu el CSS de la fitxa d'un mòdul. Al codi inicial ja tens l'HTML; afegeix-hi un <code>&lt;style&gt;</code> amb:
+<ol>
+  <li>Una regla <strong>agrupada</strong> per a <code>h1</code> i <code>h2</code> amb <code>font-family: Arial, sans-serif</code>.</li>
+  <li>Per al <code>h1</code>: <code>color: #1d4ed8</code> i <code>text-align: center</code>.</li>
+  <li>Per a la classe <code>fitxa</code>: una vora feta amb la propietat abreujada <code>border</code> (<code>2px solid</code> i el color que vulguis), <code>padding: 16px</code> i <code>border-radius: 8px</code>.</li>
+  <li>Per a la classe <code>hores</code>: <code>font-weight: bold</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Fitxa de mòdul&lt;/h1&gt;
+&lt;div class="fitxa"&gt;
+  &lt;h2&gt;Programació&lt;/h2&gt;
+  &lt;p&gt;Durada: &lt;span class="hores"&gt;165 hores&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Agrupar: <code>h1, h2 { font-family: Arial, sans-serif; }</code>. Després, una altra regla només per a <code>h1</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>El selector d'una classe comença amb un punt: <code>.fitxa { ... }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>La vora abreujada: <code>border: 2px solid #1d4ed8;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  h1, h2 {
+    font-family: Arial, sans-serif;
+  }
+  h1 {
+    color: #1d4ed8;
+    text-align: center;
+  }
+  .fitxa {
+    border: 2px solid #1d4ed8;
+    padding: 16px;
+    border-radius: 8px;
+  }
+  .hores {
+    font-weight: bold;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Fitxa de mòdul&lt;/h1&gt;
+&lt;div class="fitxa"&gt;
+  &lt;h2&gt;Programació&lt;/h2&gt;
+  &lt;p&gt;Durada: &lt;span class="hores"&gt;165 hores&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> la regla agrupada evita repetir la font als dos títols, i el <code>h1</code> rep a més el color i el centrat d'una altra regla. A <code>.fitxa</code>, <code>border</code> posa d'una vegada el gruix, l'estil i el color de les quatre vores.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. A <code>p { color: navy; }</code>, què és <code>color</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> El selector</label>
+          <label><input type="radio" name="q1" value="b"> La propietat</label>
+          <label><input type="radio" name="q1" value="c"> El valor</label>
+          <p class="explicacio"><code>p</code> és el selector i <code>navy</code>, el valor.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quina declaració és correcta?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>font-size: 18 px;</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>font-size: 18px;</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>font-size = 18px;</code></label>
+          <p class="explicacio">Dos punts, i el número enganxat a la unitat.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Què fa <code>h1, h2, h3 { color: navy; }</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Pinta de blau marí els h1, els h2 i els h3</label>
+          <label><input type="radio" name="q3" value="b"> Només els h3 que són dins d'un h2 dins d'un h1</label>
+          <label><input type="radio" name="q3" value="c"> Res: no es poden posar comes</label>
+          <p class="explicacio">La coma agrupa selectors.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Has oblidat un punt i coma entre dues declaracions. Què passa?</legend>
+          <label><input type="radio" name="q4" value="a"> Només falla la segona</label>
+          <label><input type="radio" name="q4" value="b"> Fallen totes dues</label>
+          <label><input type="radio" name="q4" value="c"> Funciona igual</label>
+          <p class="explicacio">El valor de la primera s'allarga fins al següent <code>;</code> i deixa de ser vàlid.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Tens <code>class="avis"</code> a l'HTML. Quin selector el troba?</legend>
+          <label><input type="radio" name="q5" value="a"> <code>.Avis</code></label>
+          <label><input type="radio" name="q5" value="b"> <code>.avis</code></label>
+          <label><input type="radio" name="q5" value="c"> <code>.AVIS</code></label>
+          <p class="explicacio">Els noms de classe distingeixen majúscules.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Syntax/Introduction">Sintaxi de CSS (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties">Propietats abreujades</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

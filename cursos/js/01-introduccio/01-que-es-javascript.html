@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Què és JavaScript · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="JavaScript és el llenguatge de programació de la web: fa que les pàgines reaccionin. Què pot fer, on s&#x27;executa, què és ECMAScript, en què es diferencia de Java i el teu primer codi.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-01-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Què és JavaScript</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Explicar quin paper té JavaScript al costat de l'HTML i el CSS.</li>
+          <li>Saber on s'executa JavaScript i què és ECMAScript.</li>
+          <li>Canviar el text i l'estil d'un element amb unes poques línies de codi.</li>
+          <li>Llegir el missatge d'error de la consola quan alguna cosa falla.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">El llenguatge de la web</h2>
+      <p>Una pàgina web té tres capes, i cada llenguatge s'encarrega d'una:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Llenguatge</th><th>S'encarrega de</th><th>Exemple</th></tr></thead>
+  <tbody>
+    <tr><td>HTML</td><td>L'estructura i el contingut</td><td>Hi ha un títol, un paràgraf i un botó.</td></tr>
+    <tr><td>CSS</td><td>La presentació</td><td>El botó és blau i té les cantonades arrodonides.</td></tr>
+    <tr><td>JavaScript</td><td>El comportament</td><td>Quan fas clic al botó, apareix un missatge.</td></tr>
+  </tbody>
+</table>
+</div>
+      <p><strong>JavaScript</strong> (JS) és un <strong>llenguatge de programació</strong>: amb ell dones ordres que s'executen una darrere l'altra, guardes dades, prens decisions i repeteixes tasques. L'HTML i el CSS no ho poden fer.</p>
+      <h2 id="pot">Què pot fer JavaScript en una pàgina</h2>
+      <ul>
+        <li><strong>Canviar el contingut</strong>: el text d'un paràgraf, una llista sencera...</li>
+        <li><strong>Canviar els atributs</strong>: l'<code>src</code> d'una imatge, el <code>href</code> d'un enllaç...</li>
+        <li><strong>Canviar els estils</strong>: colors, mides, amagar i mostrar elements.</li>
+        <li><strong>Reaccionar a l'usuari</strong>: clics, tecles, formularis, desplaçament.</li>
+        <li><strong>Comunicar-se amb un servidor</strong> sense recarregar la pàgina (per exemple, per carregar més resultats).</li>
+        <li><strong>Guardar dades al navegador</strong>, com les preferències de l'usuari.</li>
+      </ul>
+      <p>Gairebé totes les webs ho fan servir: segons W3Techs, el 2025 el feien servir prop del 99 % dels llocs web.</p>
+      <h2 id="primer">El teu primer codi</h2>
+      <p>El codi JavaScript va dins d'un element <code>&lt;script&gt;</code>. Aquest exemple busca l'element amb <code>id="salutacio"</code> i li canvia el text:</p>
+      <pre><code>&lt;p id="salutacio"&gt;Hola&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById("salutacio").textContent = "Hola, Marta!";
+&lt;/script&gt;</code></pre>
+      <p>Llegeix-ho com una frase: <em>al document, agafa l'element que té l'id «salutacio» i posa-li com a text «Hola, Marta!»</em>.</p>
+      <ul>
+        <li><code>document</code> és la pàgina.</li>
+        <li><code>getElementById("salutacio")</code> busca l'element per l'<code>id</code>.</li>
+        <li><code>.textContent</code> és el text de l'element, i amb <code>=</code> li dones un valor nou.</li>
+        <li>El punt i coma <code>;</code> acaba l'ordre.</li>
+      </ul>
+      <p>No cal que ho entenguis tot ara: cada peça té la seva lliçó més endavant.</p>
+      <h2 id="on">On s'executa</h2>
+      <p>El navegador porta a dins un <strong>motor de JavaScript</strong> que llegeix el codi i l'executa. No cal que el compilis tu ni que instal·lis res:</p>
+      <ul>
+        <li><strong>V8</strong>: Chrome, Edge i Opera.</li>
+        <li><strong>SpiderMonkey</strong>: Firefox.</li>
+        <li><strong>JavaScriptCore</strong>: Safari.</li>
+      </ul>
+      <p>JavaScript també funciona <strong>fora del navegador</strong>. Amb <strong>Node.js</strong> (que fa servir V8) es programen servidors i eines com Sass, que vas fer servir al curs de CSS. En aquest curs treballarem sobretot al navegador.</p>
+      <h2 id="ecmascript">JavaScript i ECMAScript</h2>
+      <p>El llenguatge està definit en un estàndard que es diu <strong>ECMAScript</strong> (document ECMA-262). El manté el comitè <strong>TC39</strong> d'Ecma International, i des del 2015 en publica una edició cada any: ES2015 (també dita ES6, el gran canvi del llenguatge), ES2016... L'edició <strong>ES2026</strong> es va aprovar el 30 de juny de 2026.</p>
+      <p>Per això trobaràs noms com «ES6» o «ES2026»: són versions del llenguatge. Una funció nova no es pot fer servir fins que els navegadors l'han incorporat, i per això a cada novetat mirarem si ja funciona a tot arreu.</p>
+      <p>ECMAScript defineix el llenguatge en si (variables, funcions, objectes...). Les eines per treballar amb la pàgina, com <code>document</code>, no formen part d'ECMAScript: són <strong>APIs web</strong>, que defineixen el WHATWG i el W3C.</p>
+      <h2 id="java">JavaScript no és Java</h2>
+      <p>S'assemblen només en el nom. <strong>Java</strong> és un altre llenguatge, amb tipus estàtics, que es compila abans d'executar-se. JavaScript el va crear <strong>Brendan Eich</strong> a Netscape el 1995: primer es deia LiveScript, i el desembre de 1995 el van rebatejar com a JavaScript, aprofitant la popularitat de Java. El 1997 es va publicar la primera edició de l'estàndard ECMAScript.</p>
+      <h2 id="errors">Quan alguna cosa falla: la consola</h2>
+      <p>Si el codi té un error, el navegador no mostra res a la pàgina: l'error apareix a la <strong>consola</strong>. Als editors d'aquest curs, la consola surt sota el resultat. Als navegadors, l'obres amb <strong>F12</strong> (o Ctrl+Maj+J a Chrome i Ctrl+Maj+K a Firefox).</p>
+      <pre><code>document.getElementByID("salutacio").textContent = "Hola";</code></pre>
+      <p>La consola diu <code>Uncaught TypeError: document.getElementByID is not a function</code> i la línia. JavaScript distingeix majúscules i minúscules: el mètode és <code>getElementById</code>, amb «d» minúscula. Llegir els errors amb calma és la meitat de programar.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Fes clic al botó del resultat. Després canvia el text que hi ha entre cometes i prem ▶ Executa.</p>
+      <div class="editor" data-titol="Prova-ho: canviar el text amb un clic" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;h1 id="titol"&gt;Benvinguda a CodiClar&lt;/h1&gt;
+&lt;button id="boto"&gt;Canvia el títol&lt;/button&gt;
+
+&lt;script&gt;
+  const boto = document.getElementById("boto");
+
+  boto.addEventListener("click", function () {
+    document.getElementById("titol").textContent = "Ja programes en JavaScript!";
+  });
+&lt;/script&gt;</textarea>
+      </div>
+      <p>JavaScript també canvia el CSS d'un element amb <code>.style</code>. Prova de canviar <code>"darkblue"</code> per un altre color.</p>
+      <div class="editor" data-titol="Prova-ho: canviar estils i amagar" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;p id="text"&gt;Aquest paràgraf canviarà.&lt;/p&gt;
+&lt;button id="color"&gt;Canvia el color&lt;/button&gt;
+&lt;button id="amaga"&gt;Amaga&lt;/button&gt;
+&lt;button id="mostra"&gt;Mostra&lt;/button&gt;
+
+&lt;script&gt;
+  const text = document.getElementById("text");
+
+  document.getElementById("color").addEventListener("click", function () {
+    text.style.color = "darkblue";
+    text.style.fontSize = "1.5rem";
+  });
+  document.getElementById("amaga").addEventListener("click", function () {
+    text.hidden = true;
+  });
+  document.getElementById("mostra").addEventListener("click", function () {
+    text.hidden = false;
+  });
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Aquest codi té un error a propòsit. Mira què diu la consola i en quina línia és. Corregeix-lo i torna a executar.</p>
+      <div class="editor" data-titol="Prova-ho: un error a la consola" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;p id="salutacio"&gt;Hola&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementByID("salutacio").textContent = "Hola, Pau!";
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Confondre JavaScript amb Java</h3>
+          <p>Són llenguatges diferents, amb sintaxi i usos diferents. Si busques ajuda, escriu «JavaScript» (o «JS»), no «Java».</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Escriure el codi fora del <code>&lt;script&gt;</code></h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p id="text"&gt;Hola&lt;/p&gt;
+document.getElementById("text").textContent = "Adéu";</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p id="text"&gt;Hola&lt;/p&gt;
+&lt;script&gt;
+  document.getElementById("text").textContent = "Adéu";
+&lt;/script&gt;</code></pre>
+          <p>Fora del <code>&lt;script&gt;</code>, el navegador ho mostra com a text normal.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Majúscules equivocades</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>document.getElementByID("text")</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>document.getElementById("text")</code></pre>
+          <p>JavaScript distingeix majúscules i minúscules: <code>getElementByID</code> no existeix.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Cometes tipogràfiques</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>document.getElementById(“text”)</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>document.getElementById("text")</code></pre>
+          <p>Si copies codi d'un document de text, les cometes «“ ”» no són cometes de codi i provoquen un error de sintaxi.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>HTML és l'estructura, CSS la presentació i JavaScript el comportament.</li>
+          <li>JavaScript canvia contingut, atributs i estils, i reacciona a l'usuari.</li>
+          <li>El codi va dins de <code>&lt;script&gt;</code> i l'executa el motor del navegador (V8, SpiderMonkey, JavaScriptCore).</li>
+          <li>ECMAScript és l'estàndard del llenguatge: hi ha una edició cada any (ES2015 = ES6).</li>
+          <li>JavaScript no és Java.</li>
+          <li>Els errors apareixen a la consola (F12 al navegador), amb la línia on han passat.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors a la consola"},
+          {"js": "document.querySelector(&#39;#titol&#39;).textContent.trim() === &#39;Benvinguda&#39;", "missatge": "Abans del clic, el títol encara diu «Benvinguda» (els canvis van dins de la funció del clic)"},
+          {"js": "document.querySelector(&#39;#boto&#39;).click(); document.querySelector(&#39;#titol&#39;).textContent.trim() === &#39;Hola, JavaScript!&#39;", "missatge": "En fer clic, el títol diu «Hola, JavaScript!»"},
+          {"js": "getComputedStyle(document.querySelector(&#39;#text&#39;)).color === &#39;rgb(0, 0, 139)&#39;", "missatge": "En fer clic, el paràgraf es posa de color darkblue"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">El botó de benvinguda</h3>
+        <p>La pàgina té un títol, un paràgraf i un botó. Completa el codi de dins del <code>&lt;script&gt;</code> perquè, <strong>quan es faci clic al botó</strong>:</p>
+      <ol>
+        <li>El títol <code>#titol</code> digui exactament <strong>Hola, JavaScript!</strong></li>
+        <li>El paràgraf <code>#text</code> es posi de color <strong>darkblue</strong>.</li>
+      </ol>
+      <p>Fes servir el primer exemple de la lliçó com a model. Abans de comprovar, prova el botó al resultat.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1 id="titol"&gt;Benvinguda&lt;/h1&gt;
+&lt;p id="text"&gt;Fes clic al botó per començar.&lt;/p&gt;
+&lt;button id="boto"&gt;Comença&lt;/button&gt;
+
+&lt;script&gt;
+  const boto = document.getElementById("boto");
+
+  boto.addEventListener("click", function () {
+    // Escriu aquí les dues ordres
+
+  });
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Per canviar el text: <code>document.getElementById("titol").textContent = "...";</code></p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Per canviar el color: <code>document.getElementById("text").style.color = "darkblue";</code></p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Les dues ordres van entre les claus <code>{ }</code> de la funció, on hi ha el comentari.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1 id="titol"&gt;Benvinguda&lt;/h1&gt;
+&lt;p id="text"&gt;Fes clic al botó per començar.&lt;/p&gt;
+&lt;button id="boto"&gt;Comença&lt;/button&gt;
+
+&lt;script&gt;
+  const boto = document.getElementById("boto");
+
+  boto.addEventListener("click", function () {
+    document.getElementById("titol").textContent = "Hola, JavaScript!";
+    document.getElementById("text").style.color = "darkblue";
+  });
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Les ordres de dins de la funció no s'executen en carregar la pàgina, sinó cada cop que es fa clic al botó. <code>textContent</code> canvia el text i <code>style.color</code> canvia la propietat CSS <code>color</code> de l'element.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>1. Quina d'aquestes tasques és de JavaScript i no d'HTML ni de CSS?</legend>
+          <label><input type="radio" name="q1" value="a"> Posar un títol a la pàgina</label>
+          <label><input type="radio" name="q1" value="b"> Fer que el títol sigui blau</label>
+          <label><input type="radio" name="q1" value="c"> Mostrar un missatge quan es fa clic a un botó</label>
+          <label><input type="radio" name="q1" value="d"> Fer que un enllaç estigui subratllat</label>
+          <p class="explicacio">El comportament (reaccionar a un clic) és feina de JavaScript.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què és ECMAScript?</legend>
+          <label><input type="radio" name="q2" value="a"> Una versió antiga de Java</label>
+          <label><input type="radio" name="q2" value="b"> L'estàndard que defineix el llenguatge JavaScript</label>
+          <label><input type="radio" name="q2" value="c"> Un motor de JavaScript de Firefox</label>
+          <label><input type="radio" name="q2" value="d"> Una llibreria per fer animacions</label>
+          <p class="explicacio">ECMAScript (ECMA-262) és l'especificació del llenguatge; en surt una edició cada any.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>3. Quin motor de JavaScript fa servir Chrome?</legend>
+          <label><input type="radio" name="q3" value="a"> SpiderMonkey</label>
+          <label><input type="radio" name="q3" value="b"> JavaScriptCore</label>
+          <label><input type="radio" name="q3" value="c"> V8</label>
+          <label><input type="radio" name="q3" value="d"> Node.js</label>
+          <p class="explicacio">Chrome (i Edge i Node.js) fan servir V8. Node.js no és un motor, sinó un entorn per executar JS fora del navegador.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. El codi <code>document.getElementByID("x")</code> dona error. Per què?</legend>
+          <label><input type="radio" name="q4" value="a"> Perquè falta el punt i coma</label>
+          <label><input type="radio" name="q4" value="b"> Perquè JavaScript distingeix majúscules: el mètode és getElementById</label>
+          <label><input type="radio" name="q4" value="c"> Perquè els id no poden tenir una sola lletra</label>
+          <label><input type="radio" name="q4" value="d"> Perquè cal escriure-ho amb cometes simples</label>
+          <p class="explicacio"><code>getElementByID</code> no existeix: la «d» final és minúscula.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. On veus els errors del teu codi JavaScript al navegador?</legend>
+          <label><input type="radio" name="q5" value="a"> A la barra d'adreces</label>
+          <label><input type="radio" name="q5" value="b"> A la consola de les eines de desenvolupador (F12)</label>
+          <label><input type="radio" name="q5" value="c"> Al títol de la pestanya</label>
+          <label><input type="radio" name="q5" value="d"> En lloc: els errors no es mostren</label>
+          <p class="explicacio">Els errors no surten a la pàgina, sinó a la consola.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_is_JavaScript">MDN: Què és JavaScript? (en anglès)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction">MDN: Introducció a la guia de JavaScript</a></li>
+        <li><a href="https://tc39.es/ecma262/">ECMA-262, l'estàndard ECMAScript</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML i el DOM · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Què fa el navegador amb l&#x27;HTML: el DOM, l&#x27;arbre de nodes que en construeix (i com corregeix els errors). Com recórrer-lo, seleccionar elements, crear-ne, moure&#x27;ls i esborrar-los des de JavaScript, la diferència entre atributs i propietats, i els esdeveniments de càrrega.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-12-06">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>HTML i el DOM</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="45"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què és el DOM i en què es diferencia del codi font HTML.</li>
+          <li>Quins tipus de nodes hi ha i com es recorre l'arbre (pares, fills, germans).</li>
+          <li>Com seleccionar elements i la diferència entre una llista estàtica i una «viva».</li>
+          <li>Com crear, afegir, moure i esborrar elements.</li>
+          <li>La diferència entre atributs i propietats, i quan s'executa el codi (<code>DOMContentLoaded</code>, <code>load</code>).</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">Del codi a l'arbre</h2>
+      <p>Quan el navegador rep un fitxer HTML, el llegeix i en construeix a la memòria un <strong>arbre d'objectes</strong>: el <strong>DOM</strong> (<em>Document Object Model</em>). És aquest arbre el que el navegador pinta a la pantalla, i el que JavaScript pot llegir i modificar.</p>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+  &lt;head&gt;&lt;title&gt;Notes&lt;/title&gt;&lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Notes&lt;/h1&gt;
+    &lt;p&gt;Mòdul &lt;strong&gt;M04&lt;/strong&gt;&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <pre><code>document
+└── html
+    ├── head
+    │   └── title
+    │       └── "Notes"
+    └── body
+        ├── h1
+        │   └── "Notes"
+        └── p
+            ├── "Mòdul "
+            └── strong
+                └── "M04"</code></pre>
+      <p>El DOM no forma part del llenguatge JavaScript: és una API del navegador. I no és el mateix que el codi font. «Veure el codi font» (Ctrl+U) mostra el fitxer tal com va arribar; la pestanya <strong>Elements</strong> de les eines de desenvolupament (F12) mostra el DOM <strong>ara</strong>, amb els canvis que hi hagi fet JavaScript.</p>
+      <h2 id="nodes">Nodes</h2>
+      <p>Cada peça de l'arbre és un <strong>node</strong>. Els més habituals:</p>
+      <ul>
+  <li><strong>El document</strong> (<code>document</code>): l'arrel de tot.</li>
+  <li><strong>Nodes element</strong>: cada etiqueta (<code>&lt;p&gt;</code>, <code>&lt;strong&gt;</code>...).</li>
+  <li><strong>Nodes de text</strong>: el text de dins dels elements. També els espais i salts de línia entre etiquetes!</li>
+  <li><strong>Nodes de comentari</strong>: els <code>&lt;!-- ... --&gt;</code>.</li>
+</ul>
+      <h2 id="corregeix">El navegador corregeix l'HTML</h2>
+      <p>El DOM sempre és un arbre correcte, encara que l'HTML no ho sigui. El navegador segueix unes regles fixes per «arreglar» els errors:</p>
+      <ul>
+  <li>Si falten <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code> o <code>&lt;body&gt;</code>, els afegeix.</li>
+  <li>Si poses <code>&lt;tr&gt;</code> directament dins de <code>&lt;table&gt;</code>, hi afegeix un <code>&lt;tbody&gt;</code>.</li>
+  <li>Un <code>&lt;p&gt;</code> no pot contenir un <code>&lt;div&gt;</code>: en trobar el <code>&lt;div&gt;</code>, tanca el paràgraf.</li>
+  <li>Si oblides tancar una etiqueta, la tanca on li sembla.</li>
+</ul>
+      <p>Per això, de vegades, el CSS o el JavaScript no troben el que esperaven: l'arbre no és el que creies haver escrit. Al «Prova-ho» ho pots veure.</p>
+      <h2 id="recorrer">Recórrer l'arbre</h2>
+      <p>Des de qualsevol element pots anar als seus parents:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Propietat</th><th scope="col">Què et dona</th></tr></thead>
+    <tbody>
+      <tr><td><code>parentElement</code></td><td>L'element pare.</td></tr>
+      <tr><td><code>children</code></td><td>Els elements fills (sense nodes de text).</td></tr>
+      <tr><td><code>firstElementChild</code>, <code>lastElementChild</code></td><td>El primer i l'últim element fill.</td></tr>
+      <tr><td><code>previousElementSibling</code>, <code>nextElementSibling</code></td><td>L'element germà anterior i el següent.</td></tr>
+      <tr><td><code>childNodes</code></td><td><strong>Tots</strong> els nodes fills, inclosos els de text i els comentaris.</td></tr>
+      <tr><td><code>closest("selector")</code></td><td>L'avantpassat més proper (o ell mateix) que compleix el selector.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>Fes servir les versions amb <em>Element</em>: amb <code>childNodes</code> o <code>firstChild</code> sovint obtindràs el node de text dels espais en lloc de l'element que volies.</p>
+      <h2 id="seleccionar">Seleccionar elements</h2>
+      <pre><code>document.getElementById("menu");          // un element per id
+document.querySelector(".avis");          // el primer que compleix el selector CSS
+document.querySelectorAll("nav a");       // tots: una NodeList estàtica
+document.getElementsByClassName("avis");  // tots: una HTMLCollection «viva»</code></pre>
+      <p>La diferència entre les dues últimes: la llista de <code>querySelectorAll</code> és una <strong>foto</strong> del moment en què la demanes. La de <code>getElementsByClassName</code> és <strong>viva</strong>: si després afegeixes o treus elements amb aquella classe, la llista canvia sola. Si la modifiques mentre la recorres, pots tenir sorpreses. Per començar, fes servir <code>querySelector</code> i <code>querySelectorAll</code>.</p>
+      <h2 id="crear">Crear, afegir, moure i esborrar</h2>
+      <pre><code>const llista = document.getElementById("moduls");
+
+// Crear
+const li = document.createElement("li");
+li.textContent = "M06 Desenvolupament web en entorn client";
+li.classList.add("nou");
+
+// Afegir
+llista.append(li);       // al final, dins de la llista
+llista.prepend(li);      // al principi (si ja hi era, el MOU)
+llista.before(titol);    // abans de la llista, com a germà
+llista.after(nota);      // després
+
+// Esborrar i substituir
+li.remove();
+vell.replaceWith(nou);
+
+// Copiar (true: amb tot el que té a dins)
+const copia = li.cloneNode(true);</code></pre>
+      <p>Un element només pot ser en un lloc de l'arbre: si fas <code>append</code> d'un element que ja hi és, <strong>es mou</strong>. Per tenir-lo dues vegades, primer copia'l amb <code>cloneNode(true)</code>.</p>
+      <div class="caixa caixa-avis">
+  <p class="caixa-titol">textContent, millor que innerHTML</p>
+  <p><code>innerHTML</code> interpreta el text com a HTML. És còmode, però si hi poses dades que ha escrit l'usuari, s'hi pot colar codi (ho veuràs a la lliçó <a href="08-seguretat.html">Seguretat</a>). Per posar text, fes servir <code>textContent</code>; per posar elements, <code>createElement</code> i <code>append</code>.</p>
+</div>
+      <h2 id="atributs">Atributs i propietats</h2>
+      <p>Els <strong>atributs</strong> són el que hi ha escrit a l'HTML. Les <strong>propietats</strong> són les dades de l'objecte del DOM. Sovint coincideixen (<code>a.href</code>, <code>img.alt</code>, <code>el.id</code>), però no sempre:</p>
+      <pre><code>&lt;input id="nom" value="Marta"&gt;
+
+const camp = document.getElementById("nom");
+// L'usuari esborra el camp i escriu "Pau"
+camp.value;                  // "Pau"   ← propietat: el valor actual
+camp.getAttribute("value");  // "Marta" ← atribut: el valor inicial de l'HTML</code></pre>
+      <ul>
+  <li><code>getAttribute</code>, <code>setAttribute</code>, <code>removeAttribute</code> i <code>hasAttribute</code> treballen amb els atributs.</li>
+  <li>Els atributs <code>data-*</code> es llegeixen amb <code>dataset</code>: <code>data-hores="99"</code> és <code>el.dataset.hores</code>, i <code>data-codi-modul</code> és <code>el.dataset.codiModul</code>.</li>
+  <li>Per a les classes, <code>classList</code>: <code>add</code>, <code>remove</code>, <code>toggle</code> i <code>contains</code>.</li>
+</ul>
+      <h2 id="carrega">Quan executar el codi</h2>
+      <p>El codi que busca elements s'ha d'executar quan aquests elements ja existeixen al DOM:</p>
+      <ul>
+  <li>Amb <code>&lt;script defer&gt;</code> (o un script al final del <code>&lt;body&gt;</code>), el DOM ja està llest.</li>
+  <li>L'esdeveniment <code>DOMContentLoaded</code> es dispara quan l'HTML s'ha llegit del tot i el DOM està construït, sense esperar les imatges.</li>
+  <li>L'esdeveniment <code>load</code> de <code>window</code> espera que tot s'hagi carregat, imatges incloses.</li>
+</ul>
+      <pre><code>document.addEventListener("DOMContentLoaded", () =&gt; {
+  // aquí ja pots fer servir document.getElementById, etc.
+});</code></pre>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Escriu HTML al quadre (pot tenir errors) i mira l'arbre que en construeix el navegador. Fixa't en el <code>&lt;tbody&gt;</code> que apareix sol i en com el <code>&lt;div&gt;</code> surt del <code>&lt;p&gt;</code>. Activa «Mostra els espais» per veure els nodes de text invisibles.</p>
+      <div class="editor" data-titol="Prova-ho: el visor del DOM">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  textarea { width: 100%; font-family: monospace; }
+  #arbre ul { list-style: none; padding-left: 1.25rem; border-left: 1px dotted #9ca3af; margin: 0; }
+  #arbre &gt; ul { border-left: 0; padding-left: 0; }
+  .element { color: #1d4ed8; font-weight: bold; }
+  .text { color: #166534; }
+  .comentari { color: #6b7280; font-style: italic; }
+&lt;/style&gt;
+
+&lt;label for="font"&gt;El teu HTML:&lt;/label&gt;
+&lt;textarea id="font" rows="5"&gt;&lt;table&gt;&lt;tr&gt;&lt;td&gt;Hola&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;p&gt;Un paràgraf &lt;div&gt;amb un div a dins&lt;/div&gt;
+&lt;!-- un comentari --&gt;&lt;/textarea&gt;
+&lt;label&gt;&lt;input type="checkbox" id="espais"&gt; Mostra els espais&lt;/label&gt;
+
+&lt;div id="arbre"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+  const font = document.getElementById("font");
+  const espais = document.getElementById("espais");
+
+  function node(n) {
+    const li = document.createElement("li");
+    const etiqueta = document.createElement("span");
+    if (n.nodeType === Node.ELEMENT_NODE) {
+      etiqueta.className = "element";
+      etiqueta.textContent = n.nodeName.toLowerCase();
+    } else if (n.nodeType === Node.TEXT_NODE) {
+      if (!espais.checked &amp;&amp; n.textContent.trim() === "") return null;
+      etiqueta.className = "text";
+      etiqueta.textContent = "#text " + JSON.stringify(n.textContent);
+    } else if (n.nodeType === Node.COMMENT_NODE) {
+      etiqueta.className = "comentari";
+      etiqueta.textContent = "#comment " + JSON.stringify(n.textContent);
+    } else {
+      etiqueta.textContent = n.nodeName;
+    }
+    li.append(etiqueta);
+    const fills = [...n.childNodes].map(node).filter(Boolean);
+    if (fills.length) {
+      const ul = document.createElement("ul");
+      ul.append(...fills);
+      li.append(ul);
+    }
+    return li;
+  }
+
+  function mostra() {
+    const doc = new DOMParser().parseFromString(font.value, "text/html");
+    const arrel = document.createElement("ul");
+    arrel.append(node(doc.documentElement));
+    document.getElementById("arbre").replaceChildren(arrel);
+  }
+
+  font.addEventListener("input", mostra);
+  espais.addEventListener("change", mostra);
+  mostra();
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fer servir firstChild esperant un element</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;ul id="llista"&gt;
+  &lt;li&gt;Primer&lt;/li&gt;
+&lt;/ul&gt;
+&lt;script&gt;
+  document.getElementById("llista").firstChild.textContent = "Hola";
+  // firstChild és el text dels espais!
+&lt;/script&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>document.getElementById("llista").firstElementChild.textContent = "Hola";</code></pre>
+          <p>Els espais i salts de línia entre etiquetes són nodes de text. <code>firstElementChild</code> salta directament al primer element.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar dos elements després de fer append dues vegades</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>llista.append(li);
+llista2.append(li); // el treu de la primera llista!</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>llista.append(li);
+llista2.append(li.cloneNode(true));</code></pre>
+          <p>Un node només pot ser en un lloc: <code>append</code> el mou. Per duplicar-lo, <code>cloneNode(true)</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Llegir el valor actual amb getAttribute</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const nom = camp.getAttribute("value"); // valor inicial</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const nom = camp.value; // el que hi ha escrit ara</code></pre>
+          <p>L'atribut és el valor de l'HTML; la propietat <code>value</code> és el valor actual.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Buscar elements abans que existeixin</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;head&gt;
+  &lt;script&gt;
+    document.getElementById("menu").hidden = true; // null
+  &lt;/script&gt;
+&lt;/head&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;head&gt;
+  &lt;script&gt;
+    document.addEventListener("DOMContentLoaded", () =&gt; {
+      document.getElementById("menu").hidden = true;
+    });
+  &lt;/script&gt;
+&lt;/head&gt;</code></pre>
+          <p>Espera que el DOM estigui construït (<code>DOMContentLoaded</code>, <code>defer</code> o script al final del <code>&lt;body&gt;</code>).</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>El DOM és l'arbre d'objectes que el navegador construeix a partir de l'HTML; F12 → Elements el mostra tal com és ara.</li>
+          <li>Hi ha nodes element, de text (també els espais) i de comentari. El navegador corregeix l'HTML incorrecte (afegeix <code>tbody</code>, tanca <code>p</code>...).</li>
+          <li>Per recórrer: <code>parentElement</code>, <code>children</code>, <code>firstElementChild</code>, <code>nextElementSibling</code>, <code>closest()</code>.</li>
+          <li><code>querySelectorAll</code> dona una llista estàtica; <code>getElementsByClassName</code>, una de viva.</li>
+          <li><code>createElement</code>, <code>append</code>, <code>prepend</code>, <code>before</code>, <code>after</code>, <code>remove</code>, <code>replaceWith</code>, <code>cloneNode</code>. Text amb <code>textContent</code>.</li>
+          <li>Atributs (<code>getAttribute</code>) i propietats (<code>.value</code>) no sempre coincideixen; <code>data-*</code> amb <code>dataset</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "ul#moduls", "missatge": "Una llista ul amb id=\"moduls\""},
+          {"selector": "input#nou", "missatge": "Un camp de text amb id=\"nou\""},
+          {"selector": "label[for=\"nou\"]", "missatge": "Una etiqueta (label for=\"nou\") per al camp"},
+          {"selector": "button#afegeix[type=\"button\"]", "noBuit": true, "missatge": "Un botó de tipus button amb id=\"afegeix\""},
+          {"patro": "createElement(\"li\")", "missatge": "Crear els li amb createElement(\"li\")"},
+          {"patro": "createElement(\"button\")", "missatge": "Crear els botons «Treu» amb createElement(\"button\")"},
+          {"patro": "textContent", "missatge": "Posar el text amb textContent"},
+          {"patro": ".append(", "missatge": "Afegir els elements amb append"},
+          {"patro": ".remove()", "missatge": "Esborrar l’element amb remove()"},
+          {"patro": "forEach(", "missatge": "Recórrer l’array (per exemple, amb forEach)"},
+          {"noConte": "innerHTML", "missatge": "Sense innerHTML"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">La llista de mòduls</h3>
+        <p><strong>Enunciat:</strong> fes una llista de mòduls que es construeixi amb JavaScript i que permeti afegir-ne i treure'n.
+<ol>
+  <li>Una llista <code>&lt;ul&gt;</code> buida amb l'<code>id</code> <code>moduls</code>, un camp de text amb l'<code>id</code> <code>nou</code> (amb etiqueta) i un botó de tipus <code>button</code> amb l'<code>id</code> <code>afegeix</code>.</li>
+  <li>A l'script, un array amb almenys 3 noms de mòduls. Per a cadascun, crea un <code>&lt;li&gt;</code> amb <code>createElement</code>, posa-hi el nom amb <code>textContent</code> i afegeix-lo a la llista amb <code>append</code>.</li>
+  <li>Dins de cada <code>&lt;li&gt;</code>, un botó «Treu» que esborri aquell element amb <code>remove()</code>.</li>
+  <li>El botó <code>afegeix</code> ha d'afegir a la llista el text del camp (si no és buit), també amb el seu botó «Treu».</li>
+  <li>No facis servir <code>innerHTML</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Els meus mòduls&lt;/h1&gt;
+
+</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Fes una funció <code>afegeixModul(nom)</code> que creï el <code>&lt;li&gt;</code> i el botó, i crida-la per a cada element de l'array: <code>moduls.forEach(afegeixModul);</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>El botó «Treu»: <code>boto.addEventListener("click", () =&gt; li.remove());</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Recorda posar <code>boto.type = "button";</code> i afegir el botó dins del <code>li</code> amb <code>li.append(boto)</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Els meus mòduls&lt;/h1&gt;
+
+&lt;ul id="moduls"&gt;&lt;/ul&gt;
+
+&lt;label for="nou"&gt;Mòdul nou:&lt;/label&gt;
+&lt;input type="text" id="nou"&gt;
+&lt;button type="button" id="afegeix"&gt;Afegeix&lt;/button&gt;
+
+&lt;script&gt;
+  const llista = document.getElementById("moduls");
+  const camp = document.getElementById("nou");
+
+  function afegeixModul(nom) {
+    const li = document.createElement("li");
+    li.textContent = nom + " ";
+
+    const boto = document.createElement("button");
+    boto.type = "button";
+    boto.textContent = "Treu";
+    boto.addEventListener("click", () =&gt; li.remove());
+
+    li.append(boto);
+    llista.append(li);
+  }
+
+  const moduls = ["Llenguatges de marques", "Programació", "Bases de dades"];
+  moduls.forEach(afegeixModul);
+
+  document.getElementById("afegeix").addEventListener("click", () =&gt; {
+    const nom = camp.value.trim();
+    if (nom) {
+      afegeixModul(nom);
+      camp.value = "";
+    }
+  });
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> la funció <code>afegeixModul</code> crea el <code>&lt;li&gt;</code> i el botó amb <code>createElement</code>, hi posa el text amb <code>textContent</code> i els afegeix amb <code>append</code>. Cada botó esborra el seu <code>&lt;li&gt;</code> amb <code>remove()</code>. La mateixa funció serveix per als mòduls de l'array (<code>forEach</code>) i per als que escriu l'usuari. Com que no hi ha <code>innerHTML</code>, el que s'escriu al camp sempre es mostra com a text.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què mostra la pestanya Elements de les eines de desenvolupament?</legend>
+          <label><input type="radio" name="q1" value="a"> El fitxer HTML tal com va arribar</label>
+          <label><input type="radio" name="q1" value="b"> El DOM actual, amb els canvis fets per JavaScript</label>
+          <label><input type="radio" name="q1" value="c"> Només el CSS</label>
+          <p class="explicacio">El codi font original es veu amb Ctrl+U.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Escrius <code>&lt;table&gt;&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</code>. Què hi haurà al DOM entre <code>table</code> i <code>tr</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Res</label>
+          <label><input type="radio" name="q2" value="b"> Un <code>tbody</code> afegit pel navegador</label>
+          <label><input type="radio" name="q2" value="c"> Un <code>thead</code></label>
+          <p class="explicacio">El navegador corregeix l'HTML amb regles fixes.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Tens un element <code>li</code> a la llista A i fas <code>llistaB.append(li)</code>. Què passa?</legend>
+          <label><input type="radio" name="q3" value="a"> Queda a les dues llistes</label>
+          <label><input type="radio" name="q3" value="b"> Es mou a la llista B</label>
+          <label><input type="radio" name="q3" value="c"> Dona un error</label>
+          <p class="explicacio">Per duplicar-lo, <code>cloneNode(true)</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. L'usuari ha escrit «Pau» en un camp que a l'HTML tenia <code>value="Marta"</code>. Què torna <code>camp.getAttribute("value")</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> "Pau"</label>
+          <label><input type="radio" name="q4" value="b"> "Marta"</label>
+          <label><input type="radio" name="q4" value="c"> <code>null</code></label>
+          <p class="explicacio">L'atribut és el valor inicial; <code>camp.value</code> és el valor actual.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Quina d'aquestes llistes s'actualitza sola quan afegeixes elements nous?</legend>
+          <label><input type="radio" name="q5" value="a"> La de <code>querySelectorAll(".avis")</code></label>
+          <label><input type="radio" name="q5" value="b"> La de <code>getElementsByClassName("avis")</code></label>
+          <label><input type="radio" name="q5" value="c"> Totes dues</label>
+          <p class="explicacio"><code>getElementsByClassName</code> torna una HTMLCollection viva.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction">Introducció al DOM</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/getElementsByClassName">getElementsByClassName (col·lecció viva)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement">document.createElement()</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codificació d'URL · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Les parts d&#x27;una URL, quins caràcters hi tenen un significat especial i com es codifiquen els altres amb percent-encoding (%20, %C3%A0...). Com ho fa el navegador amb els formularis i com fer-ho des de JavaScript amb encodeURIComponent i URLSearchParams.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-12-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Codificació d'URL</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Quines parts té una URL i què separa cada part.</li>
+          <li>Per què alguns caràcters s'han de codificar i com és el <em>percent-encoding</em>.</li>
+          <li>Com es codifiquen els espais (<code>%20</code> o <code>+</code>) i els caràcters com <code>à</code> o <code>ç</code>.</li>
+          <li>Com codificar valors des de JavaScript amb <code>encodeURIComponent</code> i <code>URLSearchParams</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="parts">Les parts d'una URL</h2>
+      <p>Una <strong>URL</strong> és l'adreça d'un recurs a la web. Té parts separades per caràcters concrets:</p>
+      <pre><code>https://www.exemple.cat:443/biblioteca/cerca?q=poesia&amp;pagina=2#resultats</code></pre>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Part</th><th scope="col">A l'exemple</th><th scope="col">Què és</th></tr></thead>
+    <tbody>
+      <tr><td>Esquema (protocol)</td><td><code>https:</code></td><td>Com es demana el recurs. Acaba amb <code>:</code>.</td></tr>
+      <tr><td>Domini (host)</td><td><code>www.exemple.cat</code></td><td>El servidor. Va després de <code>//</code>.</td></tr>
+      <tr><td>Port</td><td><code>:443</code></td><td>Opcional; si no hi és, el de l'esquema (443 per a HTTPS, 80 per a HTTP).</td></tr>
+      <tr><td>Camí (path)</td><td><code>/biblioteca/cerca</code></td><td>Quin recurs dins del servidor. Les parts se separen amb <code>/</code>.</td></tr>
+      <tr><td>Consulta (query)</td><td><code>?q=poesia&amp;pagina=2</code></td><td>Paràmetres <code>nom=valor</code>. Comença amb <code>?</code> i se separen amb <code>&amp;</code>.</td></tr>
+      <tr><td>Fragment</td><td><code>#resultats</code></td><td>Una part de la pàgina. Comença amb <code>#</code> i no s'envia al servidor.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <h2 id="per-que">Per què cal codificar</h2>
+      <p>Caràcters com <code>?</code>, <code>&amp;</code>, <code>=</code>, <code>#</code> o <code>/</code> <strong>tenen un significat</strong> dins d'una URL. Si un valor els conté, la URL es trenca. Imagina que algú busca «pa & tomàquet»:</p>
+      <pre><code>/cerca?q=pa &amp; tomàquet        ✗ el &amp; talla el paràmetre: q val "pa "
+/cerca?q=pa%20%26%20tom%C3%A0quet   ✓</code></pre>
+      <p>A més, una URL només pot contenir alguns caràcters ASCII: els espais, els accents i la resta s'han de codificar.</p>
+      <h2 id="percent">El percent-encoding</h2>
+      <p>La codificació d'URL (<em>percent-encoding</em>) substitueix cada caràcter problemàtic per un <code>%</code> seguit del valor del byte en hexadecimal:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Caràcter</th><th scope="col">Codificat</th><th scope="col">Caràcter</th><th scope="col">Codificat</th></tr></thead>
+    <tbody>
+      <tr><td>espai</td><td><code>%20</code> (o <code>+</code> en formularis)</td><td><code>&amp;</code></td><td><code>%26</code></td></tr>
+      <tr><td><code>#</code></td><td><code>%23</code></td><td><code>=</code></td><td><code>%3D</code></td></tr>
+      <tr><td><code>?</code></td><td><code>%3F</code></td><td><code>/</code></td><td><code>%2F</code></td></tr>
+      <tr><td><code>+</code></td><td><code>%2B</code></td><td><code>%</code></td><td><code>%25</code></td></tr>
+      <tr><td><code>à</code></td><td><code>%C3%A0</code></td><td><code>ç</code></td><td><code>%C3%A7</code></td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>Fixa't en <code>à</code> i <code>ç</code>: es codifiquen amb <strong>els seus bytes UTF-8</strong>, un <code>%</code> per a cada byte. Són els mateixos bytes que vas veure a la lliçó <a href="01-jocs-caracters.html">Jocs de caràcters</a>.</p>
+      <h2 id="espais">Els espais: %20 o +</h2>
+      <p>Depèn del context. A les URL en general, l'espai és <code>%20</code>. Quan un formulari s'envia (format <code>application/x-www-form-urlencoded</code>, el de per defecte), l'espai es converteix en <code>+</code>. Per això, si un <code>+</code> forma part del valor (com «C++»), s'ha de codificar com <code>%2B</code>.</p>
+      <h2 id="navegador">El navegador ho fa per tu (sovint)</h2>
+      <p>Quan s'envia un formulari amb <code>method="get"</code>, el navegador codifica automàticament els valors:</p>
+      <pre><code>&lt;form action="/cerca"&gt;
+  &lt;input name="q" value="pa &amp; tomàquet"&gt;
+&lt;/form&gt;
+&lt;!-- En enviar-lo: /cerca?q=pa+%26+tom%C3%A0quet --&gt;</code></pre>
+      <p>Als teus fitxers, però, fes servir noms <strong>sense espais, accents ni majúscules</strong> (<code>horari-curs.pdf</code>, no <code>Horari curs.pdf</code>). T'estalviaràs problemes d'enllaços que funcionen en un ordinador i no en un altre.</p>
+      <h2 id="javascript">Des de JavaScript</h2>
+      <p>Quan construeixes una URL amb dades de l'usuari, codifica els valors:</p>
+      <ul>
+  <li><code>encodeURIComponent(text)</code> codifica un <strong>valor</strong>: tot excepte les lletres A–Z i a–z, les xifres i <code>- _ . ! ~ * ' ( )</code>. Per tant, també codifica <code>&amp; = ? / #</code>.</li>
+  <li><code>encodeURI(url)</code> codifica una <strong>URL sencera</strong>: respecta els caràcters que formen part de la sintaxi (<code>: / ? &amp; = #</code>...). No el facis servir per a valors.</li>
+  <li><code>decodeURIComponent(text)</code> fa el camí invers.</li>
+</ul>
+      <pre><code>const terme = "pa &amp; tomàquet";
+const url = "/cerca?q=" + encodeURIComponent(terme);
+// "/cerca?q=pa%20%26%20tom%C3%A0quet"
+
+decodeURIComponent("tom%C3%A0quet"); // "tomàquet"</code></pre>
+      <p>La manera més còmoda i moderna és <code>URLSearchParams</code>, que codifica cada valor (els espais com a <code>+</code>, igual que un formulari):</p>
+      <pre><code>const params = new URLSearchParams({ q: "pa &amp; tomàquet", pagina: 2 });
+params.toString();  // "q=pa+%26+tom%C3%A0quet&amp;pagina=2"
+
+// Llegir els paràmetres d'una adreça
+const adreca = new URL("https://www.exemple.cat/cerca?q=pa+%26+tom%C3%A0quet");
+adreca.searchParams.get("q"); // "pa &amp; tomàquet" (ja descodificat)</code></pre>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Escriu un text amb espais, accents, <code>&amp;</code> o <code>+</code>, i compara les tres codificacions. A sota, <code>new URL()</code> separa les parts d'una adreça: prova de canviar-la.</p>
+      <div class="editor" data-titol="Prova-ho: el codificador d'URL">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  output { font-family: monospace; background: #f3f4f6; padding: 0 .25rem; word-break: break-all; }
+&lt;/style&gt;
+
+&lt;p&gt;&lt;label for="text"&gt;Text a buscar:&lt;/label&gt;
+&lt;input type="text" id="text" value="pa &amp; tomàquet (C++)" size="30"&gt;&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;code&gt;encodeURIComponent&lt;/code&gt;: &lt;output id="component"&gt;&lt;/output&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;code&gt;encodeURI&lt;/code&gt;: &lt;output id="uri"&gt;&lt;/output&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;code&gt;URLSearchParams&lt;/code&gt;: &lt;output id="params"&gt;&lt;/output&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;&lt;label for="adreca"&gt;Adreça:&lt;/label&gt;
+&lt;input type="text" id="adreca" value="https://www.exemple.cat:8080/biblioteca/cerca?q=novel%C2%B7la&amp;pagina=2#resultats" size="60"&gt;&lt;/p&gt;
+&lt;ul id="parts"&gt;&lt;/ul&gt;
+
+&lt;script&gt;
+  const text = document.getElementById("text");
+  const adreca = document.getElementById("adreca");
+
+  function codifica() {
+    document.getElementById("component").textContent = encodeURIComponent(text.value);
+    document.getElementById("uri").textContent = encodeURI(text.value);
+    document.getElementById("params").textContent = new URLSearchParams({ q: text.value }).toString();
+  }
+
+  function separa() {
+    const llista = document.getElementById("parts");
+    llista.textContent = "";
+    try {
+      const u = new URL(adreca.value);
+      const parts = [
+        ["Esquema", u.protocol], ["Domini", u.hostname], ["Port", u.port || "(per defecte)"],
+        ["Camí", u.pathname], ["Consulta", u.search], ["Fragment", u.hash],
+        ["Valor de q (descodificat)", u.searchParams.get("q")]
+      ];
+      for (const [nom, valor] of parts) {
+        const li = document.createElement("li");
+        li.textContent = nom + ": " + valor;
+        llista.append(li);
+      }
+    } catch (e) {
+      llista.textContent = "No és una URL vàlida.";
+    }
+  }
+
+  text.addEventListener("input", codifica);
+  adreca.addEventListener("input", separa);
+  codifica();
+  separa();
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Enganxar el valor sense codificar</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const url = "/cerca?q=" + terme;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const url = "/cerca?q=" + encodeURIComponent(terme);</code></pre>
+          <p>Si el terme conté <code>&amp;</code>, <code>#</code> o <code>?</code>, la URL es trenca.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir encodeURI per a un valor</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>"/cerca?q=" + encodeURI("pa &amp; tomàquet")
+// "/cerca?q=pa%20&amp;%20tom%C3%A0quet"  el &amp; no es codifica</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>"/cerca?q=" + encodeURIComponent("pa &amp; tomàquet")
+// "/cerca?q=pa%20%26%20tom%C3%A0quet"</code></pre>
+          <p><code>encodeURI</code> respecta <code>&amp;</code>, <code>=</code>, <code>?</code>... perquè són part de la sintaxi d'una URL.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Noms de fitxer amb espais i accents</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;a href="Documents/Horari curs 1r.pdf"&gt;Horari&lt;/a&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;a href="documents/horari-curs-1r.pdf"&gt;Horari&lt;/a&gt;</code></pre>
+          <p>Fes servir minúscules, guions i cap espai ni accent als noms de fitxers i carpetes.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Oblidar que el + és un espai als formularis</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>/cerca?q=C++  // el servidor rep "C  "</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/cerca?q=C%2B%2B  // el servidor rep "C++"</code></pre>
+          <p>En el format dels formularis, <code>+</code> vol dir espai. Un <code>+</code> de debò s'ha de codificar com <code>%2B</code>.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Una URL té esquema, domini, port, camí, consulta (<code>?nom=valor&amp;...</code>) i fragment (<code>#</code>).</li>
+          <li>Els caràcters amb significat (<code>? &amp; = # /</code>...), els espais i els no ASCII s'han de codificar.</li>
+          <li>Percent-encoding: <code>%</code> + el byte en hexadecimal. <code>à</code> són dos bytes UTF-8: <code>%C3%A0</code>.</li>
+          <li>L'espai és <code>%20</code> a les URL i <code>+</code> als formularis; un <code>+</code> de debò és <code>%2B</code>.</li>
+          <li>A JavaScript: <code>encodeURIComponent</code> per als valors (no <code>encodeURI</code>), o millor <code>URLSearchParams</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "input#terme", "missatge": "Un camp de text amb id=\"terme\""},
+          {"selector": "label[for=\"terme\"]", "missatge": "Una etiqueta (label for=\"terme\") per al camp"},
+          {"selector": "button#genera[type=\"button\"]", "noBuit": true, "missatge": "Un botó de tipus button amb id=\"genera\""},
+          {"selector": "a#enllac", "missatge": "Un enllaç amb id=\"enllac\""},
+          {"selector": "p#original", "missatge": "Un paràgraf amb id=\"original\""},
+          {"patro": "https://www.exemple.cat/cerca?q=", "missatge": "L’adreça https://www.exemple.cat/cerca?q="},
+          {"patro": "encodeURIComponent(", "missatge": "Codificar el terme amb encodeURIComponent"},
+          {"patro": "decodeURIComponent(", "missatge": "Descodificar-lo amb decodeURIComponent"},
+          {"patro": ".href=", "missatge": "Posar l’adreça a l’href de l’enllaç (enllac.href = ...)"},
+          {"noConte": "encodeURI(", "missatge": "No facis servir encodeURI( per a un valor: fes servir encodeURIComponent"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">El generador d'enllaços de cerca</h3>
+        <p><strong>Enunciat:</strong> la biblioteca vol un petit generador d'enllaços per compartir cerques.
+<ol>
+  <li>Un camp de text amb l'<code>id</code> <code>terme</code> i la seva etiqueta, i un botó de tipus <code>button</code> amb l'<code>id</code> <code>genera</code>.</li>
+  <li>Un enllaç amb l'<code>id</code> <code>enllac</code> (pot començar sense <code>href</code>) i un paràgraf amb l'<code>id</code> <code>original</code>.</li>
+  <li>En clicar el botó, posa a l'<code>href</code> de l'enllaç l'adreça <code>https://www.exemple.cat/cerca?q=</code> seguida del terme codificat amb <code>encodeURIComponent</code>, i mostra l'adreça com a text de l'enllaç.</li>
+  <li>Per comprovar-ho, mostra al paràgraf <code>original</code> el valor tornat a descodificar amb <code>decodeURIComponent</code>.</li>
+</ol>
+Prova-ho amb «pa & tomàquet»: l'adreça ha d'acabar en <code>pa%20%26%20tom%C3%A0quet</code>.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Comparteix la teva cerca&lt;/h1&gt;
+
+</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Llegeix el text: <code>const terme = document.getElementById("terme").value;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Construeix l'adreça: <code>const url = "https://www.exemple.cat/cerca?q=" + encodeURIComponent(terme);</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Per descodificar, agafa el que hi ha després de <code>q=</code>: <code>url.split("q=")[1]</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Comparteix la teva cerca&lt;/h1&gt;
+
+&lt;label for="terme"&gt;Què busques?&lt;/label&gt;
+&lt;input type="text" id="terme"&gt;
+&lt;button type="button" id="genera"&gt;Genera l'enllaç&lt;/button&gt;
+
+&lt;p&gt;&lt;a id="enllac"&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p id="original"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById("genera").addEventListener("click", () =&gt; {
+    const terme = document.getElementById("terme").value;
+    const codificat = encodeURIComponent(terme);
+    const url = "https://www.exemple.cat/cerca?q=" + codificat;
+
+    const enllac = document.getElementById("enllac");
+    enllac.href = url;
+    enllac.textContent = url;
+
+    document.getElementById("original").textContent =
+      "Descodificat: " + decodeURIComponent(codificat);
+  });
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>encodeURIComponent</code> codifica el terme perquè <code>&amp;</code>, els espais i els accents no trenquin l'adreça (<code>pa%20%26%20tom%C3%A0quet</code>). L'adreça es posa a l'<code>href</code> i com a text de l'enllaç. <code>decodeURIComponent</code> fa el camí invers i demostra que no s'ha perdut res.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>1. A <code>https://www.exemple.cat/cerca?q=web#resultats</code>, quina part NO s'envia al servidor?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>/cerca</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>?q=web</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>#resultats</code></label>
+          <p class="explicacio">El fragment només el fa servir el navegador.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Com es codifica <code>&amp;</code> dins d'un valor?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>%26</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>&amp;amp;</code></label>
+          <label><input type="radio" name="q2" value="c"> No cal codificar-lo</label>
+          <p class="explicacio"><code>&amp;amp;</code> és una entitat HTML, no codificació d'URL.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Per què <code>à</code> es codifica com <code>%C3%A0</code> (dos <code>%</code>)?</legend>
+          <label><input type="radio" name="q3" value="a"> Perquè en UTF-8 ocupa dos bytes</label>
+          <label><input type="radio" name="q3" value="b"> Perquè té accent</label>
+          <label><input type="radio" name="q3" value="c"> És un error</label>
+          <p class="explicacio">Cada byte UTF-8 es codifica amb un <code>%</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quina funció fas servir per codificar el valor d'un paràmetre?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>encodeURI</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>encodeURIComponent</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>escape</code></label>
+          <p class="explicacio"><code>encodeURI</code> deixa sense codificar <code>&amp;</code>, <code>=</code>, <code>?</code>... (i <code>escape</code> és antiga i no s'ha de fer servir).</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. En una URL generada per un formulari, què vol dir un <code>+</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> Un signe més</label>
+          <label><input type="radio" name="q5" value="b"> Un espai</label>
+          <label><input type="radio" name="q5" value="c"> Un nou paràmetre</label>
+          <p class="explicacio">Un signe més de debò s'envia com <code>%2B</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/Percent-encoding">Percent-encoding (glossari)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent">encodeURIComponent()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams">URLSearchParams</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

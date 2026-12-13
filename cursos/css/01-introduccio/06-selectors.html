@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selectors · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Els selectors bàsics de CSS: d&#x27;element, de classe, d&#x27;id i universal, com combinar-los (p.avis, .boto.gran), agrupar-los, quan fer servir classes i quan id, i una primera idea de l&#x27;especificitat.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-01-06">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Selectors</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com seleccionar elements pel nom, per la classe, per l'id o tots alhora.</li>
+          <li>Com combinar un element amb classes i un element amb diverses classes.</li>
+          <li>Per què és millor fer servir classes que id per donar estil.</li>
+          <li>Quin selector guanya, en general, quan n'hi ha diversos (especificitat).</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-son">Què és un selector</h2>
+      <p>El <strong>selector</strong> és la part de la regla que diu <strong>a quins elements</strong> s'aplica. Hi ha molts tipus de selectors; en aquesta lliçó veuràs els bàsics, que faràs servir a totes hores, i en les següents, els combinadors i els d'atribut. Les pseudoclasses (<code>:hover</code>...) tenen el seu propi mòdul.</p>
+      <h2 id="element">Selector d'element (o de tipus)</h2>
+      <p>El nom d'una etiqueta. Selecciona <strong>tots</strong> els elements d'aquest tipus:</p>
+      <pre><code>p {
+  line-height: 1.6;
+}</code></pre>
+      <h2 id="classe">Selector de classe</h2>
+      <p>Un punt seguit del nom de la classe. Selecciona tots els elements que tenen aquella classe a l'atribut <code>class</code>, siguin del tipus que siguin:</p>
+      <pre><code>.avis {
+  background-color: #fef3c7;
+}</code></pre>
+      <pre><code>&lt;p class="avis"&gt;La biblioteca tanca dijous.&lt;/p&gt;
+&lt;div class="avis"&gt;...&lt;/div&gt;</code></pre>
+      <p>Un element pot tenir <strong>diverses classes</strong>, separades per espais: <code>class="boto gran perill"</code>. Rep els estils de totes.</p>
+      <h2 id="id">Selector d'id</h2>
+      <p>Un coixinet <code>#</code> seguit de l'id. Com que un id és únic a la pàgina, selecciona <strong>un sol element</strong>:</p>
+      <pre><code>#capcalera {
+  background-color: #1f2937;
+}</code></pre>
+      <h2 id="universal">Selector universal</h2>
+      <p>L'asterisc <code>*</code> selecciona <strong>tots</strong> els elements. Es fa servir sobretot en reinicis, com el que veuràs a la lliçó de <code>box-sizing</code>:</p>
+      <pre><code>* {
+  box-sizing: border-box;
+}</code></pre>
+      <h2 id="combinar">Combinar selectors (sense espais)</h2>
+      <p>Si escrius selectors enganxats, <strong>sense espai</strong>, l'element ha de complir-los tots alhora:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Selector</th><th scope="col">Selecciona</th></tr></thead>
+    <tbody>
+      <tr><td><code>p.avis</code></td><td>Els <code>&lt;p&gt;</code> que tenen la classe <code>avis</code> (no els <code>&lt;div class="avis"&gt;</code>).</td></tr>
+      <tr><td><code>.boto.gran</code></td><td>Els elements que tenen <strong>les dues</strong> classes, <code>boto</code> i <code>gran</code>.</td></tr>
+      <tr><td><code>.boto, .gran</code></td><td>Amb coma és diferent: els que tenen <strong>qualsevol</strong> de les dues (un grup).</td></tr>
+      <tr><td><code>.boto .gran</code></td><td>Amb espai, també diferent: els <code>.gran</code> que són <strong>dins</strong> d'un <code>.boto</code> (ho veuràs a «Combinadors»).</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>L'espai, la coma i l'absència d'espai canvien completament el significat. És un dels errors més habituals.</p>
+      <h2 id="classes-o-id">Classes o id?</h2>
+      <p>Per donar estil, fes servir <strong>classes</strong>:</p>
+      <ul>
+  <li>Es poden reaprofitar a tots els elements que vulguis, a totes les pàgines.</li>
+  <li>Un element en pot tenir diverses i combinar estils (<code>boto</code> + <code>gran</code>).</li>
+  <li>Els id tenen molta prioritat (ara ho veuràs), i això fa que després costi canviar-ne l'estil.</li>
+</ul>
+      <p>Reserva els id per al que necessita un element únic: els enllaços interns (<code>href="#contacte"</code>), el <code>for</code> de les etiquetes, <code>aria-labelledby</code> i el JavaScript.</p>
+      <p>Posa noms de classe que diguin <strong>què és</strong>, no com es veu: <code>.avis</code>, <code>.preu</code>, <code>.menu-principal</code>, millor que <code>.groc</code> o <code>.text-gran</code> (si demà l'avís passa a ser blau, el nom <code>.groc</code> ja no tindria sentit).</p>
+      <h2 id="especificitat">Quin selector guanya? Una primera idea</h2>
+      <p>Si diverses regles amb selectors <strong>diferents</strong> donen valors diferents a la mateixa propietat d'un element, guanya la més <strong>específica</strong>:</p>
+      <pre><code>p { color: gray; }          /* element: poc específic */
+.avis { color: darkorange; }  /* classe: més específic */
+#urgent { color: crimson; }   /* id: encara més */</code></pre>
+      <pre><code>&lt;p class="avis" id="urgent"&gt;Avís urgent&lt;/p&gt;   &lt;!-- surt de color carmesí --&gt;</code></pre>
+      <p>En general: <strong>id > classe > element</strong>, independentment de l'ordre. Si l'especificitat és la mateixa, guanya l'última regla. Ho estudiaràs amb detall a la lliçó «Especificitat».</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Mira quins elements rep cada regla. Prova de canviar <code>p.avis</code> per <code>.avis</code> (el <code>&lt;div&gt;</code> també es pintarà), o de treure l'espai entre <code>.boto</code> i <code>.gran</code>.</p>
+      <div class="editor" data-titol="Prova-ho: tots els selectors bàsics">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  * {
+    font-family: system-ui, sans-serif;
+  }
+  p {
+    color: #374151;
+  }
+  p.avis {
+    background-color: #fef3c7;
+    padding: 6px;
+  }
+  .boto {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 2px solid #1d4ed8;
+    border-radius: 6px;
+    color: #1d4ed8;
+  }
+  .boto.gran {
+    font-size: 1.25rem;
+  }
+  #principal {
+    background-color: #1d4ed8;
+    color: white;
+  }
+&lt;/style&gt;
+
+&lt;p&gt;Paràgraf normal.&lt;/p&gt;
+&lt;p class="avis"&gt;Paràgraf amb la classe avis.&lt;/p&gt;
+&lt;div class="avis"&gt;Div amb la classe avis (no és un p).&lt;/div&gt;
+
+&lt;p&gt;
+  &lt;span class="boto"&gt;Botó&lt;/span&gt;
+  &lt;span class="boto gran"&gt;Botó gran&lt;/span&gt;
+  &lt;span class="boto gran" id="principal"&gt;Botó principal&lt;/span&gt;
+&lt;/p&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar el punt o el coixinet</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>menu { color: white; }
+capcalera { background: navy; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.menu { color: white; }
+#capcalera { background: navy; }</code></pre>
+          <p><code>.</code> per a classes, <code>#</code> per a id. Sense res, és un selector d'element.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Espai on no toca</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>p .avis { color: orange; }  /* .avis dins d'un p */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>p.avis { color: orange; }   /* p amb la classe avis */</code></pre>
+          <p>Amb espai, busca un <code>.avis</code> a dins d'un <code>&lt;p&gt;</code>; enganxat, un <code>&lt;p&gt;</code> que és <code>.avis</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Posar el punt a l'HTML</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p class=".avis"&gt;...&lt;/p&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p class="avis"&gt;...&lt;/p&gt;</code></pre>
+          <p>El punt només va al selector de CSS, no a l'atribut <code>class</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir id per a estils que es repeteixen</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p id="avis"&gt;...&lt;/p&gt;
+&lt;p id="avis"&gt;...&lt;/p&gt;
+#avis { color: orange; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p class="avis"&gt;...&lt;/p&gt;
+&lt;p class="avis"&gt;...&lt;/p&gt;
+.avis { color: orange; }</code></pre>
+          <p>Un id no es pot repetir. Per a estils reaprofitables, classes.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Selector d'element (<code>p</code>), de classe (<code>.avis</code>), d'id (<code>#capcalera</code>) i universal (<code>*</code>).</li>
+          <li>Enganxats, s'han de complir tots: <code>p.avis</code>, <code>.boto.gran</code>. Amb coma, és un grup; amb espai, un descendent.</li>
+          <li>Per a l'estil, classes amb noms que diguin què és l'element. Els id, per a enllaços, formularis i JavaScript.</li>
+          <li>Amb selectors diferents guanya el més específic: id > classe > element. Amb la mateixa especificitat, l'últim.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": "li", "propietat": "margin-bottom", "valor": "8px", "missatge": "li amb margin-bottom: 8px"},
+          {"css": ".plat", "propietat": "font-weight", "valors": ["bold", "700"], "missatge": ".plat amb font-weight: bold"},
+          {"css": "span.preu", "propietat": "color", "valor": "darkgreen", "missatge": "span.preu amb color: darkgreen (només els span)"},
+          {"css": [".plat.nou", ".nou.plat"], "propietat": "color", "valor": "crimson", "missatge": ".plat.nou amb color: crimson"},
+          {"css": "#oferta", "propietat": "background-color", "valor": "lightyellow", "missatge": "#oferta amb background-color: lightyellow"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">La carta de la cantina</h3>
+        <p><strong>Enunciat:</strong> al codi inicial tens l'HTML de la carta. Escriu un <code>&lt;style&gt;</code> amb aquestes regles (fes servir el selector indicat):
+<ol>
+  <li>Tots els elements <code>li</code>: <code>margin-bottom: 8px</code>.</li>
+  <li>Els elements amb la classe <code>plat</code>: <code>font-weight: bold</code>.</li>
+  <li>Només els <code>span</code> que tenen la classe <code>preu</code>: <code>color: darkgreen</code>.</li>
+  <li>Els elements que tenen alhora les classes <code>plat</code> i <code>nou</code>: <code>color: crimson</code>.</li>
+  <li>L'element amb l'id <code>oferta</code>: <code>background-color: lightyellow</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Carta&lt;/h1&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;span class="plat"&gt;Entrepà de truita&lt;/span&gt; &lt;span class="preu"&gt;3 €&lt;/span&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;span class="plat nou"&gt;Wrap vegetal&lt;/span&gt; &lt;span class="preu"&gt;3,50 €&lt;/span&gt;&lt;/li&gt;
+  &lt;li id="oferta"&gt;&lt;span class="plat"&gt;Menú del dia&lt;/span&gt; &lt;span class="preu"&gt;6,50 €&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p class="preu"&gt;Els preus inclouen l'IVA.&lt;/p&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Només els span amb la classe: <code>span.preu</code>, enganxat.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Les dues classes alhora: <code>.plat.nou</code>, també enganxat.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>L'id: <code>#oferta</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  li {
+    margin-bottom: 8px;
+  }
+  .plat {
+    font-weight: bold;
+  }
+  span.preu {
+    color: darkgreen;
+  }
+  .plat.nou {
+    color: crimson;
+  }
+  #oferta {
+    background-color: lightyellow;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Carta&lt;/h1&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;span class="plat"&gt;Entrepà de truita&lt;/span&gt; &lt;span class="preu"&gt;3 €&lt;/span&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;span class="plat nou"&gt;Wrap vegetal&lt;/span&gt; &lt;span class="preu"&gt;3,50 €&lt;/span&gt;&lt;/li&gt;
+  &lt;li id="oferta"&gt;&lt;span class="plat"&gt;Menú del dia&lt;/span&gt; &lt;span class="preu"&gt;6,50 €&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p class="preu"&gt;Els preus inclouen l'IVA.&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>span.preu</code> deixa fora el paràgraf, que també té la classe <code>preu</code>. <code>.plat.nou</code> només troba el wrap, que té les dues classes. I <code>#oferta</code> selecciona l'únic element amb aquell id.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin selector troba tots els elements amb <code>class="nota"</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>nota</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>.nota</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>#nota</code></label>
+          <p class="explicacio">El punt indica classe.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Què selecciona <code>p.nota</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Els <code>&lt;p&gt;</code> que tenen la classe <code>nota</code></label>
+          <label><input type="radio" name="q2" value="b"> Els elements <code>.nota</code> que són dins d'un <code>&lt;p&gt;</code></label>
+          <label><input type="radio" name="q2" value="c"> Tots els <code>&lt;p&gt;</code> i tots els <code>.nota</code></label>
+          <p class="explicacio">Enganxat vol dir que s'han de complir les dues condicions.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què selecciona <code>.boto.gran</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Els elements amb la classe <code>boto</code> o la classe <code>gran</code></label>
+          <label><input type="radio" name="q3" value="b"> Els elements que tenen les dues classes</label>
+          <label><input type="radio" name="q3" value="c"> Els <code>.gran</code> de dins d'un <code>.boto</code></label>
+          <p class="explicacio">Amb coma seria «o»; amb espai, «dins de».</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>4. Un <code>&lt;p class="avis" id="urgent"&gt;</code> té <code>p { color: gray }</code>, <code>.avis { color: orange }</code> i <code>#urgent { color: red }</code>. De quin color surt?</legend>
+          <label><input type="radio" name="q4" value="a"> Gris</label>
+          <label><input type="radio" name="q4" value="b"> Taronja</label>
+          <label><input type="radio" name="q4" value="c"> Vermell</label>
+          <p class="explicacio">L'id és el selector més específic.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Per què es recomanen classes en lloc d'id per donar estil?</legend>
+          <label><input type="radio" name="q5" value="a"> Perquè els id no funcionen en CSS</label>
+          <label><input type="radio" name="q5" value="b"> Perquè les classes es reaprofiten i no tenen tanta prioritat</label>
+          <label><input type="radio" name="q5" value="c"> Perquè són més curtes</label>
+          <p class="explicacio">Els id són únics i molt específics.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Basic_selectors">Selectors de CSS (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Class_selectors">Selectors de classe</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity">Especificitat</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

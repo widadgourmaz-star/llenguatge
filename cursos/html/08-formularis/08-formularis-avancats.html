@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formularis avançats · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Formularis accessibles i ben fets: camps obligatoris, textos d&#x27;ajuda, ordre i agrupació; estil dels controls amb CSS (font, accent-color, :focus-visible, :checked), i gestió de l&#x27;enviament amb JavaScript i FormData.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-08-08">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Formularis avançats</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com fer un formulari accessible i fàcil d'omplir.</li>
+          <li>Com donar estil als controls de formulari amb CSS.</li>
+          <li>Com interceptar l'enviament amb JavaScript i llegir les dades amb <code>FormData</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="accessible">Un formulari accessible</h2>
+      <p>Ja coneixes tots els elements. Ara es tracta de combinar-los bé. Una llista de comprovació:</p>
+      <ol>
+  <li><strong>Cada camp té un <code>&lt;label&gt;</code> visible i associat.</strong> El <code>placeholder</code> no compta.</li>
+  <li><strong>Els grups de <code>radio</code> i <code>checkbox</code> van dins d'un <code>&lt;fieldset&gt;</code> amb <code>&lt;legend&gt;</code>.</strong></li>
+  <li><strong>Els camps obligatoris es marquen amb <code>required</code> i també amb text.</strong> Si fas servir un asterisc, explica què vol dir al principi del formulari.</li>
+  <li><strong>Les instruccions van abans del camp, i connectades amb <code>aria-describedby</code>.</strong> Si l'usuari ha de saber un format, que el sàpiga abans d'escriure.</li>
+  <li><strong>Els errors diuen com arreglar-ho</strong>, es veuen al costat del camp i no depenen només del color.</li>
+  <li><strong>L'ordre del codi és l'ordre lògic.</strong> Amb <kbd>Tab</kbd>, el focus va de camp en camp segons l'HTML.</li>
+  <li><strong>Demana només el que necessites</strong> i fes servir <code>autocomplete</code> perquè el navegador ompli les dades conegudes.</li>
+</ol>
+      <pre><code>&lt;p&gt;Els camps marcats amb * són obligatoris.&lt;/p&gt;
+
+&lt;label for="nom"&gt;Nom *&lt;/label&gt;
+&lt;input type="text" id="nom" name="nom" required autocomplete="name"&gt;
+
+&lt;label for="telefon"&gt;Telèfon&lt;/label&gt;
+&lt;p id="ajuda-telefon"&gt;Només el farem servir si hi ha un canvi d'horari.&lt;/p&gt;
+&lt;input type="tel" id="telefon" name="telefon" autocomplete="tel" aria-describedby="ajuda-telefon"&gt;</code></pre>
+      <h2 id="estil">Estil dels controls</h2>
+      <h3>La lletra</h3>
+      <p>Els camps i els botons <strong>no hereten la lletra</strong> de la pàgina: el navegador els en posa una de pròpia, sovint més petita. Una regla que es posa a gairebé tots els projectes:</p>
+      <pre><code>input, select, textarea, button {
+  font: inherit;
+}</code></pre>
+      <h3>El color dels controls: accent-color</h3>
+      <p>Les caselles, els botons d'opció, els <code>range</code> i els <code>progress</code> es pinten amb el color del sistema. Amb <code>accent-color</code> els poses el color de la teva web amb una sola línia:</p>
+      <pre><code>form {
+  accent-color: #1d4ed8;
+}</code></pre>
+      <h3>Pseudoclasses útils</h3>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Pseudoclasse</th><th scope="col">Selecciona</th></tr></thead>
+    <tbody>
+      <tr><td><code>:focus</code> / <code>:focus-visible</code></td><td>El camp amb el focus / amb el focus quan cal mostrar-lo (sobretot amb el teclat).</td></tr>
+      <tr><td><code>:checked</code></td><td>Caselles i botons d'opció marcats, i <code>&lt;option&gt;</code> triades.</td></tr>
+      <tr><td><code>:disabled</code> / <code>:enabled</code></td><td>Camps desactivats / actius.</td></tr>
+      <tr><td><code>:read-only</code></td><td>Camps que no es poden modificar.</td></tr>
+      <tr><td><code>:placeholder-shown</code></td><td>Camps que mostren el text d'exemple (és a dir, buits).</td></tr>
+      <tr><td><code>:required</code>, <code>:user-invalid</code>...</td><td>Els de la lliçó de validació.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <pre><code>input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid #b45309;
+  outline-offset: 2px;
+}
+input:checked + label {
+  font-weight: bold;
+}</code></pre>
+      <p>Hi ha la propietat <code>appearance: none</code>, que treu l'aspecte del sistema per dibuixar el control de zero. Fes-la servir amb molt de compte: has de tornar a dibuixar tots els estats (marcat, focus, desactivat), o el control deixarà de ser usable.</p>
+      <h2 id="js">Enviar amb JavaScript</h2>
+      <p>De vegades no vols que la pàgina es recarregui en enviar: per exemple, en un xat o en un formulari que mostra el resultat a la mateixa pàgina. Llavors escoltes l'esdeveniment <code>submit</code> del formulari:</p>
+      <pre><code>const formulari = document.getElementById("contacte");
+
+formulari.addEventListener("submit", (e) =&gt; {
+  e.preventDefault();                       // no enviïs ni recarreguis
+  const dades = new FormData(formulari);    // totes les parelles nom=valor
+  const nom = dades.get("nom");             // el valor del camp name="nom"
+  document.getElementById("resposta").textContent = "Gràcies, " + nom + "!";
+  formulari.reset();                        // buida el formulari
+});</code></pre>
+      <ul>
+  <li>L'esdeveniment <code>submit</code> només arriba si la validació del navegador ha passat: no cal tornar a comprovar els <code>required</code>.</li>
+  <li><code>e.preventDefault()</code> atura l'enviament normal.</li>
+  <li><code>new FormData(formulari)</code> recull les dades igual que les enviaria el navegador (només els camps amb <code>name</code>). <code>dades.get("nom")</code> en llegeix una; <code>dades.getAll("llenguatges")</code>, totes les d'un grup de caselles.</li>
+  <li>Per enviar-les al servidor sense recarregar es fa servir <code>fetch()</code>, que veuràs al curs de JavaScript.</li>
+</ul>
+      <p>Escolta sempre <code>submit</code> al formulari, no <code>click</code> al botó: així també funciona quan l'usuari prem <kbd>Retorn</kbd> en un camp.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Omple'l i envia'l: la resposta surt a la pàgina, sense recarregar. Fes servir <kbd>Tab</kbd> per veure el focus. Canvia l'<code>accent-color</code>.</p>
+      <div class="editor" data-titol="Prova-ho: un formulari complet">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body { font-family: sans-serif; }
+  form { accent-color: #1d4ed8; max-width: 26rem; }
+  input, select, textarea, button { font: inherit; }
+  label { display: block; margin-top: 0.8rem; font-weight: bold; }
+  fieldset label { display: inline; font-weight: normal; }
+  input[type="text"], input[type="email"], select, textarea { width: 100%; box-sizing: border-box; padding: 0.4rem; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+  input:checked + label { font-weight: bold; }
+  input:user-invalid { border: 2px solid #b91c1c; }
+  .ajuda { margin: 0.2rem 0; font-size: 0.9em; color: #555; }
+  button { margin-top: 1rem; padding: 0.5rem 1rem; }
+&lt;/style&gt;
+
+&lt;form id="contacte" action="/contacte" method="post"&gt;
+  &lt;p&gt;Els camps marcats amb * són obligatoris.&lt;/p&gt;
+
+  &lt;label for="nom"&gt;Nom *&lt;/label&gt;
+  &lt;input type="text" id="nom" name="nom" required autocomplete="name"&gt;
+
+  &lt;label for="correu"&gt;Correu *&lt;/label&gt;
+  &lt;p class="ajuda" id="ajuda-correu"&gt;Et respondrem en aquesta adreça.&lt;/p&gt;
+  &lt;input type="email" id="correu" name="correu" required autocomplete="email" aria-describedby="ajuda-correu"&gt;
+
+  &lt;fieldset&gt;
+    &lt;legend&gt;Sobre què ens escrius?&lt;/legend&gt;
+    &lt;input type="radio" id="tema-info" name="tema" value="info" checked&gt; &lt;label for="tema-info"&gt;Informació&lt;/label&gt;
+    &lt;input type="radio" id="tema-matricula" name="tema" value="matricula"&gt; &lt;label for="tema-matricula"&gt;Matrícula&lt;/label&gt;
+  &lt;/fieldset&gt;
+
+  &lt;label for="missatge"&gt;Missatge *&lt;/label&gt;
+  &lt;textarea id="missatge" name="missatge" rows="3" required&gt;&lt;/textarea&gt;
+
+  &lt;button type="submit"&gt;Envia&lt;/button&gt;
+&lt;/form&gt;
+&lt;p id="resposta" aria-live="polite"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const formulari = document.getElementById("contacte");
+  formulari.addEventListener("submit", (e) =&gt; {
+    e.preventDefault();
+    const dades = new FormData(formulari);
+    document.getElementById("resposta").textContent =
+      "Gràcies, " + dades.get("nom") + "! Hem rebut el teu missatge sobre «" + dades.get("tema") + "».";
+    formulari.reset();
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Escoltar el clic del botó en lloc del submit</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>boto.addEventListener("click", envia);</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>formulari.addEventListener("submit", envia);</code></pre>
+          <p>Amb <code>click</code>, no es valida el formulari i no funciona amb <kbd>Retorn</kbd>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Oblidar preventDefault</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>formulari.addEventListener("submit", () =&gt; {
+  mostraResposta();
+});</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>formulari.addEventListener("submit", (e) =&gt; {
+  e.preventDefault();
+  mostraResposta();
+});</code></pre>
+          <p>Sense <code>preventDefault()</code>, el formulari s'envia igualment i la pàgina es recarrega.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Controls amb una lletra diferent</h3>
+          <p>Si no poses <code>font: inherit</code> als camps i botons, tenen la lletra del sistema, sovint més petita que la de la pàgina.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Treure el contorn del focus</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>input:focus { outline: none; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>input:focus-visible { outline: 3px solid #b45309; }</code></pre>
+          <p>Qui fa servir el teclat ha de veure on és.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Etiquetes visibles, grups amb <code>&lt;fieldset&gt;</code>, obligatoris marcats amb text, ajudes amb <code>aria-describedby</code> i ordre lògic.</li>
+          <li><code>font: inherit</code> als controls; <code>accent-color</code> per pintar-los amb el color de la web.</li>
+          <li><code>:focus-visible</code>, <code>:checked</code>, <code>:disabled</code>, <code>:placeholder-shown</code>... per donar estil a cada estat.</li>
+          <li>Per gestionar l'enviament: escolta <code>submit</code> al formulari, <code>e.preventDefault()</code> i <code>new FormData(formulari)</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "form#reserva", "missatge": "Un form amb id=\"reserva\""},
+          {"selector": "form#reserva input[name=\"nom\"][required][autocomplete=\"name\"]", "missatge": "Un camp nom obligatori amb autocomplete=\"name\""},
+          {"selector": "form#reserva input[type=\"date\"][name=\"dia\"][required]", "missatge": "Una data obligatòria amb name=\"dia\""},
+          {"selector": "form#reserva fieldset > legend:first-child", "noBuit": true, "missatge": "Un fieldset amb legend"},
+          {"selector": "form#reserva fieldset input[type=\"radio\"][name=\"franja\"]", "minim": 2, "missatge": "Dos radio name=\"franja\" dins del fieldset"},
+          {"selector": "label[for]", "minim": 4, "noBuit": true, "missatge": "Etiquetes associades a tots els camps"},
+          {"patro": "obligatori", "missatge": "Un text que expliqui els camps obligatoris"},
+          {"patro": "font: inherit", "missatge": "font: inherit per als controls"},
+          {"patro": "accent-color", "missatge": "Un accent-color"},
+          {"patro": "addEventListener(\"submit\"", "missatge": "Escoltar l’esdeveniment submit del formulari"},
+          {"patro": "preventDefault()", "missatge": "Aturar l’enviament amb preventDefault()"},
+          {"patro": "new FormData(", "missatge": "Llegir les dades amb new FormData(...)"},
+          {"selector": "#resposta", "missatge": "Un element amb id=\"resposta\""}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">La reserva de la sala d'estudi</h3>
+        <p><strong>Enunciat:</strong> fes el formulari de reserva de la sala d'estudi (<code>id="reserva"</code>):
+<ol>
+  <li>Un camp obligatori <code>nom</code> amb <code>autocomplete="name"</code> i una data obligatòria <code>dia</code>.</li>
+  <li>Un grup de botons d'opció <code>franja</code> (matí i tarda) dins d'un <code>&lt;fieldset&gt;</code> amb <code>&lt;legend&gt;</code>.</li>
+  <li>Un paràgraf al principi que expliqui que els camps amb * són obligatoris.</li>
+  <li>CSS amb <code>font: inherit</code> per als controls i un <code>accent-color</code>.</li>
+  <li>Un script que escolti el <code>submit</code>, aturi l'enviament amb <code>preventDefault()</code>, llegeixi les dades amb <code>FormData</code> i mostri «Reserva feta per a NOM» en un paràgraf amb <code>id="resposta"</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Reserva de la sala d'estudi&lt;/h1&gt;
+
+</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Comença pel formulari amb les etiquetes i el <code>&lt;fieldset&gt;</code>; després el CSS; i al final l'script.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>L'script: <code>formulari.addEventListener("submit", (e) =&gt; { e.preventDefault(); const dades = new FormData(formulari); ... });</code></p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>El text: <code>document.getElementById("resposta").textContent = "Reserva feta per a " + dades.get("nom");</code></p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  input, select, textarea, button { font: inherit; }
+  form { accent-color: #15803d; }
+&lt;/style&gt;
+
+&lt;h1&gt;Reserva de la sala d'estudi&lt;/h1&gt;
+
+&lt;form id="reserva" action="/reserva" method="post"&gt;
+  &lt;p&gt;Els camps marcats amb * són obligatoris.&lt;/p&gt;
+  &lt;p&gt;
+    &lt;label for="nom"&gt;Nom *&lt;/label&gt;
+    &lt;input type="text" id="nom" name="nom" required autocomplete="name"&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;label for="dia"&gt;Dia *&lt;/label&gt;
+    &lt;input type="date" id="dia" name="dia" required&gt;
+  &lt;/p&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Franja *&lt;/legend&gt;
+    &lt;input type="radio" id="mati" name="franja" value="mati" required&gt;
+    &lt;label for="mati"&gt;Matí&lt;/label&gt;
+    &lt;input type="radio" id="tarda" name="franja" value="tarda"&gt;
+    &lt;label for="tarda"&gt;Tarda&lt;/label&gt;
+  &lt;/fieldset&gt;
+  &lt;button type="submit"&gt;Reserva&lt;/button&gt;
+&lt;/form&gt;
+&lt;p id="resposta" aria-live="polite"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const formulari = document.getElementById("reserva");
+  formulari.addEventListener("submit", (e) =&gt; {
+    e.preventDefault();
+    const dades = new FormData(formulari);
+    document.getElementById("resposta").textContent =
+      "Reserva feta per a " + dades.get("nom") + " (" + dades.get("dia") + ", " + dades.get("franja") + ").";
+    formulari.reset();
+  });
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> el formulari és accessible (etiquetes associades, un grup amb <code>&lt;fieldset&gt;</code> i una explicació dels obligatoris) i el navegador el valida abans d'arribar al <code>submit</code>. L'script atura l'enviament amb <code>preventDefault()</code>, llegeix totes les dades amb <code>FormData</code> i escriu la resposta a la pàgina; l'<code>aria-live</code> fa que el lector de pantalla l'anunciï. Amb un <code>required</code> a un dels <code>radio</code>, el grup sencer és obligatori.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Per què cal <code>font: inherit</code> als camps i botons?</legend>
+          <label><input type="radio" name="q1" value="a"> Perquè sense no es poden escriure</label>
+          <label><input type="radio" name="q1" value="b"> Perquè per defecte no hereten la lletra de la pàgina</label>
+          <label><input type="radio" name="q1" value="c"> Perquè ho exigeix la validació</label>
+          <p class="explicacio">El navegador els posa una lletra pròpia.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quin esdeveniment cal escoltar per gestionar l'enviament amb JavaScript?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>click</code> al botó</label>
+          <label><input type="radio" name="q2" value="b"> <code>submit</code> al formulari</label>
+          <label><input type="radio" name="q2" value="c"> <code>change</code> al formulari</label>
+          <p class="explicacio">Així també funciona amb <kbd>Retorn</kbd> i després de la validació.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què fa <code>new FormData(formulari)</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Envia el formulari</label>
+          <label><input type="radio" name="q3" value="b"> Recull les parelles nom=valor dels camps</label>
+          <label><input type="radio" name="q3" value="c"> Esborra el formulari</label>
+          <p class="explicacio">Després les llegeixes amb <code>get()</code> o <code>getAll()</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Com connectes un text d'ajuda amb un camp perquè el lector de pantalla el llegeixi?</legend>
+          <label><input type="radio" name="q4" value="a"> Posant-lo just a sota</label>
+          <label><input type="radio" name="q4" value="b"> Amb <code>aria-describedby</code> al camp i l'<code>id</code> del text</label>
+          <label><input type="radio" name="q4" value="c"> Amb <code>placeholder</code></label>
+          <p class="explicacio">El lector de pantalla el llegeix en arribar al camp.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/How_to_structure_a_web_form">Com estructurar un formulari (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Styling_web_forms">Donar estil als formularis (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/FormData">FormData</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/accent-color">accent-color</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

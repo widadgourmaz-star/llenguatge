@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atributs · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Com s'escriuen els atributs HTML, les cometes, els atributs booleans i els atributs més habituals: href, src, alt, width i height.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-01-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Atributs</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="20"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què és un atribut i com s'escriu correctament.</li>
+          <li>Per què els valors sempre han d'anar entre cometes.</li>
+          <li>Com funcionen els atributs booleans, com <code>disabled</code>.</li>
+          <li>Els primers atributs que faràs servir: <code>href</code>, <code>src</code>, <code>alt</code>, <code>width</code> i <code>height</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-son">Què és un atribut</h2>
+      <p>Un <strong>atribut</strong> aporta informació extra sobre un element que no forma part del seu contingut. Per exemple, un enllaç necessita saber <em>cap a on</em> porta, i això no és el text de l'enllaç: és un atribut.</p>
+<pre><code>&lt;a href="https://developer.mozilla.org"&gt;Documentació de MDN&lt;/a&gt;</code></pre>
+      <p>Aquí, <code>href</code> és el <strong>nom</strong> de l'atribut i <code>https://developer.mozilla.org</code> n'és el <strong>valor</strong>. El text <em>Documentació de MDN</em> és el contingut de l'element, que és el que es veu a la pàgina.</p>
+
+      <h3 id="sintaxi">Com s'escriu</h3>
+      <p>Els atributs sempre van a l'<strong>etiqueta d'obertura</strong>, mai a la de tancament, i segueixen aquestes regles:</p>
+      <ol>
+        <li>Un <strong>espai</strong> entre el nom de l'element i l'atribut. Si n'hi ha diversos, també van separats per espais.</li>
+        <li>El <strong>nom</strong> de l'atribut, seguit d'un signe <strong>igual</strong> (<code>=</code>).</li>
+        <li>El <strong>valor</strong>, entre cometes.</li>
+      </ol>
+<pre><code>&lt;img src="logo.png" alt="Logotip de l'institut" width="200" height="80"&gt;</code></pre>
+      <p>L'ordre dels atributs no importa. Els noms d'atributs no distingeixen majúscules i minúscules, però, igual que amb les etiquetes, s'escriuen en minúscules.</p>
+
+      <h2 id="cometes">Les cometes</h2>
+      <p>Pots fer servir cometes dobles (<code>"</code>) o simples (<code>'</code>): és qüestió d'estil. El que no pots fer és barrejar-les en un mateix valor. A CodiClar fem servir sempre cometes dobles, que és el més habitual.</p>
+      <p>Si el valor ha de contenir unes cometes, fes servir l'altre tipus per envoltar-lo:</p>
+<pre><code>&lt;p title="Pàgina d'exemple"&gt;...&lt;/p&gt;
+&lt;p title='Diu "hola"'&gt;...&lt;/p&gt;</code></pre>
+      <p>En alguns casos el navegador accepta valors sense cometes, però és perillós. Fixa't què passa si el valor té espais:</p>
+<pre><code>&lt;a href=https://example.com title=Pàgina d'exemple&gt;Enllaç&lt;/a&gt;</code></pre>
+      <p>El navegador entén que <code>title</code> val només <code>Pàgina</code>, i que <code>d'exemple</code> és un altre atribut. Per evitar aquests errors, <strong>posa sempre les cometes</strong>.</p>
+
+      <h2 id="booleans">Atributs booleans</h2>
+      <p>Alguns atributs no necessiten valor: n'hi ha prou que hi siguin. S'anomenen <strong>atributs booleans</strong>. Si l'atribut és present, val "cert"; si no hi és, val "fals". Per exemple, <code>disabled</code> desactiva un botó:</p>
+<pre><code>&lt;button&gt;Envia&lt;/button&gt;
+&lt;button disabled&gt;Envia&lt;/button&gt;</code></pre>
+      <p>El segon botó està desactivat. Compte: <strong>el valor no importa</strong>. <code>disabled="false"</code> també desactiva el botó, perquè l'atribut hi és. Per activar-lo, cal treure l'atribut.</p>
+
+      <h2 id="habituals">Els primers atributs que faràs servir</h2>
+      <p>Cada element té els seus propis atributs. Aquests són els que necessitaràs des del principi (els veuràs a fons en els mòduls següents):</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Atribut</th><th scope="col">Element</th><th scope="col">Per a què serveix</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>href</code></td><td><code>&lt;a&gt;</code></td><td>L'adreça (URL) on porta l'enllaç.</td></tr>
+          <tr><td><code>src</code></td><td><code>&lt;img&gt;</code></td><td>L'adreça de la imatge que s'ha de mostrar.</td></tr>
+          <tr><td><code>alt</code></td><td><code>&lt;img&gt;</code></td><td>Text alternatiu que descriu la imatge. El llegeixen els lectors de pantalla i es mostra si la imatge no es pot carregar. És obligatori.</td></tr>
+          <tr><td><code>width</code> i <code>height</code></td><td><code>&lt;img&gt;</code></td><td>L'amplada i l'alçada de la imatge en píxels, amb un número sense unitats. Permeten al navegador reservar l'espai abans que la imatge es carregui, i així la pàgina no "salta".</td></tr>
+          <tr><td><code>target</code></td><td><code>&lt;a&gt;</code></td><td>On s'obre l'enllaç. Amb <code>_blank</code>, normalment en una pestanya nova.</td></tr>
+        </tbody>
+      </table>
+      <div class="caixa caixa-nota">
+        <p class="caixa-titol">Com escriure un bon text alternatiu</p>
+        <p>Descriu el que mostra la imatge i que és important per entendre la pàgina: <code>alt="Alumnes treballant a l'aula d'informàtica"</code>. No escriguis <code>alt="imatge"</code>, que no aporta res. Si la imatge és només decorativa, posa <code>alt=""</code> (buit) perquè els lectors de pantalla la saltin.</p>
+      </div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>La imatge d'aquest exemple no existeix, i per això el navegador mostra el text de l'<code>alt</code>. Prova també de canviar <code>disabled</code> per <code>disabled="false"</code>: el botó continuarà desactivat.</p>
+      <div class="editor" data-titol="Prova-ho: atributs">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false"><p>
+  <a href="https://developer.mozilla.org" target="_blank">Obre MDN en una pestanya nova</a>
+</p>
+
+<img src="no-existeix.png" alt="Gràfic de les notes del primer trimestre" width="300" height="150">
+
+<p>
+  <button>Botó actiu</button>
+  <button disabled>Botó desactivat</button>
+</p></textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar les cometes en un valor amb espais</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;img src="aula.jpg" alt=Aula d'informàtica&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;img src="aula.jpg" alt="Aula d'informàtica"&gt;</code></pre>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Posar l'atribut a l'etiqueta de tancament</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;a&gt;Inici&lt;/a href="index.html"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;a href="index.html"&gt;Inici&lt;/a&gt;</code></pre>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Escriure <code>disabled="false"</code> per activar un element</h3>
+          <p>Un atribut booleà s'activa només per estar present. Per desactivar-lo, cal treure'l.</p>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;button disabled="false"&gt;Envia&lt;/button&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;button&gt;Envia&lt;/button&gt;</code></pre>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Unir atributs sense espai</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;img src="logo.png"alt="Logotip"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;img src="logo.png" alt="Logotip"&gt;</code></pre>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Els atributs donen informació extra sobre un element i van a l'etiqueta d'obertura: <code>nom="valor"</code>.</li>
+          <li>Posa sempre els valors entre cometes (a CodiClar, dobles) i separa els atributs amb espais.</li>
+          <li>Els atributs booleans, com <code>disabled</code>, funcionen per presència: el valor no importa.</li>
+          <li><code>href</code> indica on porta un enllaç; <code>src</code>, <code>alt</code>, <code>width</code> i <code>height</code> descriuen una imatge.</li>
+          <li>Totes les imatges necessiten un <code>alt</code> que les descrigui (o buit si són decoratives).</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "a[href^=\"https://\"]", "noBuit": true, "missatge": "Un enllaç a amb href que comenci per https:// i amb text"},
+          {"selector": "a[target=_blank]", "missatge": "Que l’enllaç s’obri en una pestanya nova (target)"},
+          {"selector": "img[src]", "missatge": "Una imatge img amb l’atribut src"},
+          {"selector": "img[alt]:not([alt=\"\"])", "missatge": "Un text alternatiu alt que descrigui la imatge"},
+          {"selector": "img[width][height]", "missatge": "L’amplada i l’alçada de la imatge (width i height)"},
+          {"selector": "button[disabled]", "noBuit": true, "missatge": "Un botó desactivat amb text"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La targeta d'un projecte</h3>
+        <p><strong>Enunciat:</strong> fes la targeta d'un projecte de classe amb:</p>
+        <ol>
+          <li>Una imatge de captura de pantalla (pots inventar-te el nom del fitxer, per exemple <code>captura.png</code>), amb un text alternatiu descriptiu, 400 píxels d'amplada i 250 d'alçada.</li>
+          <li>Un paràgraf amb un enllaç a una web real (que comenci per <code>https://</code>) i que s'obri en una pestanya nova.</li>
+          <li>Un botó desactivat amb el text <em>Descarrega (properament)</em>.</li>
+        </ol>
+        <p><strong>Resultat esperat:</strong> com que la imatge no existeix, veuràs el text alternatiu en un requadre de 400 × 250, un enllaç i un botó gris que no es pot prémer.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Una imatge amb tots els atributs té aquesta forma: <code>&lt;img src="..." alt="..." width="..." height="..."&gt;</code>. Recorda que <code>&lt;img&gt;</code> és un element buit.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Per obrir un enllaç en una pestanya nova, afegeix <code>target="_blank"</code> a l'element <code>&lt;a&gt;</code>. El botó es desactiva amb l'atribut booleà <code>disabled</code>, sense valor.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;img src="captura.png" alt="Pantalla principal de l'aplicació de reserves de l'aula" width="400" height="250"&gt;
+
+&lt;p&gt;
+  Inspirat en la &lt;a href="https://developer.mozilla.org" target="_blank"&gt;documentació de MDN&lt;/a&gt;.
+&lt;/p&gt;
+
+&lt;button disabled&gt;Descarrega (properament)&lt;/button&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> tots els valors van entre cometes dobles i els atributs estan separats per espais. L'<code>alt</code> descriu què mostra la captura, no diu simplement "imatge". <code>width</code> i <code>height</code> són números sense unitats. <code>disabled</code> és booleà, així que no necessita valor.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>1. On s'escriuen els atributs?</legend>
+          <label><input type="radio" name="q1" value="a"> A l'etiqueta d'obertura</label>
+          <label><input type="radio" name="q1" value="b"> A l'etiqueta de tancament</label>
+          <label><input type="radio" name="q1" value="c"> Dins del contingut de l'element</label>
+          <p class="explicacio">Els atributs sempre van a l'etiqueta d'obertura, separats per espais.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Què fa <code>&lt;input disabled="false"&gt;</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Crea un camp actiu</label>
+          <label><input type="radio" name="q2" value="b"> Dona un error i no es mostra</label>
+          <label><input type="radio" name="q2" value="c"> Crea un camp desactivat, perquè l'atribut és present</label>
+          <p class="explicacio">En un atribut booleà només compta si hi és o no hi és. El valor s'ignora.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quin és el millor <code>alt</code> per a la foto d'un gos jugant amb una pilota?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>alt="imatge"</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>alt="Un gos jugant amb una pilota vermella al parc"</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>alt="gos.jpg"</code></label>
+          <p class="explicacio">El text alternatiu ha de descriure el que mostra la imatge, per a qui no la pot veure.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Com s'escriu correctament l'amplada d'una imatge?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>width="300px"</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>width="300"</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>width=300 px</code></label>
+          <p class="explicacio">L'atribut <code>width</code> d'una imatge és un número enter de píxels, sense unitats.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. Què passa amb <code>&lt;p title=Hola a tothom&gt;</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> <code>title</code> val només "Hola", i "a" i "tothom" s'interpreten com a atributs nous</label>
+          <label><input type="radio" name="q5" value="b"> <code>title</code> val "Hola a tothom"</label>
+          <label><input type="radio" name="q5" value="c"> El navegador no mostra el paràgraf</label>
+          <p class="explicacio">Sense cometes, el valor acaba al primer espai. Per això sempre cal posar-les.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax">Basic HTML syntax: attributes</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a">L'element a</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img">L'element img</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

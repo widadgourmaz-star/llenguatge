@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Àmbit (scope) · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="L&#x27;àmbit decideix des d&#x27;on es pot fer servir una variable. Àmbit global, de funció i de bloc, var comparat amb let i const, l&#x27;ombrejat, l&#x27;àmbit lèxic i les clausures (closures).">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-05-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Àmbit (scope)</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="55"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Saber on es pot fer servir una variable segons on s'ha declarat.</li>
+          <li>Entendre per què <code>let</code> i <code>const</code> (àmbit de bloc) són més segurs que <code>var</code>.</li>
+          <li>Entendre l'àmbit lèxic i l'ombrejat de variables.</li>
+          <li>Crear una clausura (closure) que recorda dades entre crides.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">Què és l'àmbit</h2>
+      <p>L'<strong>àmbit</strong> (<em>scope</em>) d'una variable és la part del codi on aquesta variable existeix i es pot fer servir. Fora del seu àmbit, el nom no es troba i es produeix un <code>ReferenceError</code>.</p>
+      <p>A JavaScript hi ha tres àmbits principals:</p>
+      <ol>
+        <li><strong>Global:</strong> fora de tota funció i bloc.</li>
+        <li><strong>De funció:</strong> dins d'una funció.</li>
+        <li><strong>De bloc:</strong> dins d'unes claus <code>{ }</code> (un <code>if</code>, un <code>for</code>, o unes claus soltes), per a <code>let</code> i <code>const</code>.</li>
+      </ol>
+      <p>(Els mòduls, que veuràs més endavant, tenen també el seu propi àmbit.)</p>
+      <h2 id="global">Àmbit global</h2>
+      <p>Una variable declarada fora de tot es pot fer servir des de qualsevol lloc del programa, també dins de les funcions:</p>
+      <pre><code>const escola = "Institut Exemple";
+
+function mostra() {
+  console.log(escola);   // Institut Exemple
+}</code></pre>
+      <p>És còmode, però perillós: qualsevol part del codi (i qualsevol altre script de la pàgina) la pot llegir o, si és <code>let</code> o <code>var</code>, canviar. Com menys variables globals, millor.</p>
+      <h2 id="funcio">Àmbit de funció</h2>
+      <p>El que es declara dins d'una funció (també els paràmetres) només existeix dins d'aquella funció, i es crea de nou a cada crida:</p>
+      <pre><code>function calcula() {
+  const resultat = 42;
+  console.log(resultat);   // 42
+}
+
+calcula();
+console.log(resultat);     // ReferenceError: resultat is not defined</code></pre>
+      <p>Així dues funcions poden tenir variables amb el mateix nom sense interferir.</p>
+      <h2 id="bloc">Àmbit de bloc: let i const</h2>
+      <p><code>let</code> i <code>const</code> només existeixen dins del <strong>bloc</strong> <code>{ }</code> on es declaren:</p>
+      <pre><code>if (true) {
+  const missatge = "Dins del bloc";
+  let comptador = 1;
+}
+console.log(missatge);   // ReferenceError</code></pre>
+      <p>Un cas molt útil és el <code>for</code>: amb <code>let</code>, cada volta té la seva pròpia <code>i</code>, i fora del bucle no existeix.</p>
+      <h2 id="var">I var?</h2>
+      <p><code>var</code> no té àmbit de bloc: té <strong>àmbit de funció</strong> (o global, si és fora de qualsevol funció). Per això "s'escapa" dels blocs:</p>
+      <pre><code>if (true) {
+  var x = 5;
+}
+console.log(x);   // 5: x existeix fora de l'if
+
+for (var i = 0; i &lt; 3; i++) { }
+console.log(i);   // 3</code></pre>
+      <p>A més, <code>var</code> permet tornar a declarar la mateixa variable i, si s'usa abans de la línia on es declara, val <code>undefined</code> en lloc de donar error. Totes aquestes coses amaguen errors, i per això avui es fan servir <code>let</code> i <code>const</code> (ho vas veure a la lliçó de variables).</p>
+      <h2 id="tdz">Abans de la declaració</h2>
+      <p><code>let</code> i <code>const</code> també es "preparen" abans d'executar el bloc, però no es poden fer servir fins a la línia on es declaren. Aquest tros s'anomena <strong>zona morta temporal</strong> (<em>temporal dead zone</em>):</p>
+      <pre><code>console.log(nom);   // ReferenceError: Cannot access 'nom' before initialization
+let nom = "Marta";</code></pre>
+      <p>És millor un error clar que un <code>undefined</code> silenciós com el de <code>var</code>.</p>
+      <h2 id="lexic">Àmbit lèxic i cadena d'àmbits</h2>
+      <p>Els àmbits estan <strong>niats</strong>: una funció dins d'una altra veu les seves pròpies variables, les de la funció de fora, i les globals. Quan fas servir un nom, JavaScript el busca primer a l'àmbit actual, després al de fora, i així fins al global. Si no el troba enlloc, <code>ReferenceError</code>.</p>
+      <p>Aquest niament depèn de <strong>on està escrit el codi</strong>, no d'on es crida la funció. Per això es diu <strong>àmbit lèxic</strong> (de <em>lèxic</em>, el text del programa):</p>
+      <pre><code>const nivell = "global";
+
+function exterior() {
+  const nivell2 = "exterior";
+
+  function interior() {
+    console.log(nivell, nivell2);   // global exterior
+  }
+
+  interior();
+}
+
+exterior();</code></pre>
+      <h2 id="ombrejat">Ombrejat (shadowing)</h2>
+      <p>Si declares una variable amb el mateix nom que una de fora, la de dins <strong>amaga</strong> la de fora dins del seu àmbit. La de fora no canvia:</p>
+      <pre><code>const nom = "Marta";
+
+function saluda() {
+  const nom = "Pau";
+  console.log(nom);   // Pau
+}
+
+saluda();
+console.log(nom);     // Marta</code></pre>
+      <p>És correcte, però pot confondre: millor noms diferents.</p>
+      <h2 id="closures">Clausures (closures)</h2>
+      <p>Una funció <strong>recorda</strong> les variables de l'àmbit on es va crear, encara que aquell àmbit ja hagi acabat. La combinació de la funció i aquestes variables que recorda s'anomena <strong>clausura</strong> (<em>closure</em>):</p>
+      <pre><code>function crearSalutacio(salutacio) {
+  return function (nom) {
+    return salutacio + ", " + nom + "!";
+  };
+}
+
+const hola = crearSalutacio("Hola");
+const bonDia = crearSalutacio("Bon dia");
+
+hola("Laia");     // "Hola, Laia!"
+bonDia("Pau");    // "Bon dia, Pau!"</code></pre>
+      <p><code>crearSalutacio</code> ja ha acabat quan cridem <code>hola</code>, però la funció que va tornar encara recorda el seu <code>salutacio</code>. Cada crida a <code>crearSalutacio</code> crea una clausura nova amb la seva pròpia còpia.</p>
+      <p>L'ús més habitual és guardar un <strong>estat privat</strong>: dades que només pot tocar la funció que les recorda.</p>
+      <pre><code>function crearComptador() {
+  let compte = 0;
+  return () =&gt; {
+    compte++;
+    return compte;
+  };
+}
+
+const comptador = crearComptador();
+comptador();   // 1
+comptador();   // 2
+// compte no es pot tocar des de fora</code></pre>
+      <p>Ja les fas servir sense adonar-te'n: cada vegada que un <code>addEventListener</code> fa servir una variable de fora, la funció la recorda gràcies a una clausura.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Treu les dues barres del <code>console.log</code> del final i executa-ho: quin error surt?</p>
+      <div class="editor" data-titol="Prova-ho: àmbits" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const escola = "Institut Exemple";
+
+  function mostra() {
+    const curs = "DAW";
+    console.log(escola, curs);
+  }
+
+  mostra();
+
+  if (true) {
+    let dinsBloc = "només aquí";
+    var escapa = "var s'escapa";
+    console.log(dinsBloc);
+  }
+
+  console.log(escapa);
+  // console.log(dinsBloc);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>La variable de dins amaga la de fora, però no la canvia.</p>
+      <div class="editor" data-titol="Prova-ho: ombrejat" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const nom = "Marta";
+
+  function saluda() {
+    const nom = "Pau";
+    console.log("Dins:", nom);
+  }
+
+  saluda();
+  console.log("Fora:", nom);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Cada comptador té el seu propi <code>compte</code>. Fes clic als dos botons.</p>
+      <div class="editor" data-titol="Prova-ho: dos comptadors" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;button id="a"&gt;Equip A&lt;/button&gt;
+&lt;button id="b"&gt;Equip B&lt;/button&gt;
+&lt;p id="sortida"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  function crearComptador() {
+    let compte = 0;
+    return () =&gt; {
+      compte++;
+      return compte;
+    };
+  }
+
+  const punts = { a: crearComptador(), b: crearComptador() };
+
+  document.getElementById("a").addEventListener("click", () =&gt; {
+    document.getElementById("sortida").textContent = "Equip A: " + punts.a();
+  });
+  document.getElementById("b").addEventListener("click", () =&gt; {
+    document.getElementById("sortida").textContent = "Equip B: " + punts.b();
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fer servir una variable fora del seu bloc</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>if (nota &gt;= 5) {
+  const missatge = "Aprovat";
+}
+console.log(missatge);   // ReferenceError</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>let missatge = "Suspès";
+if (nota &gt;= 5) {
+  missatge = "Aprovat";
+}
+console.log(missatge);</code></pre>
+          <p>Declara la variable a l'àmbit on la necessites.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Oblidar la declaració</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>function calcula() {
+  total = 10;   // crea una global sense voler
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>function calcula() {
+  const total = 10;
+}</code></pre>
+          <p>Sense <code>let</code>/<code>const</code>, una assignació a un nom nou crea una variable global (en mode estricte i en mòduls dona error).</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Posar l'estat dins de la funció tornada</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>function crearComptador() {
+  return () =&gt; {
+    let compte = 0;
+    compte++;
+    return compte;   // sempre 1
+  };
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>function crearComptador() {
+  let compte = 0;
+  return () =&gt; {
+    compte++;
+    return compte;
+  };
+}</code></pre>
+          <p>L'estat ha de ser a la funció de fora perquè es conservi entre crides.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>L'àmbit és la part del codi on existeix una variable.</li>
+          <li>Global: a tot arreu. De funció: dins de la funció. De bloc: dins de <code>{ }</code>, amb <code>let</code> i <code>const</code>.</li>
+          <li><code>var</code> té àmbit de funció i s'escapa dels blocs: millor <code>let</code> i <code>const</code>.</li>
+          <li>Els noms es busquen de dins cap a fora segons on està escrit el codi (àmbit lèxic).</li>
+          <li>Una variable de dins amb el mateix nom amaga la de fora (ombrejat).</li>
+          <li>Una clausura és una funció que recorda les variables de l'àmbit on es va crear.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "typeof crearTorns === &#39;function&#39; &amp;&amp; typeof crearTorns(&#39;X&#39;) === &#39;function&#39;", "missatge": "crearTorns torna una funció"},
+          {"js": "(function(){ const t = crearTorns(&#39;C&#39;); return t() === &#39;C1&#39; &amp;&amp; t() === &#39;C2&#39; &amp;&amp; t() === &#39;C3&#39;; })()", "missatge": "Les crides successives tornen C1, C2, C3"},
+          {"js": "(function(){ const t = crearTorns(&#39;D&#39;); t(); t(); const u = crearTorns(&#39;E&#39;); return u() === &#39;E1&#39; &amp;&amp; t() === &#39;D3&#39; &amp;&amp; u() === &#39;E2&#39;; })()", "missatge": "Cada comptador és independent"},
+          {"js": "(function(){ const noms = Object.keys(window); const t = crearTorns(&#39;F&#39;); t(); t(); return Object.keys(window).length === noms.length; })()", "missatge": "Les crides no creen cap variable global"},
+          {"consola": ["A1", "A2"], "exacte": true, "missatge": "La consola mostra A1 i A2"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Un comptador de torns</h3>
+        <p>Escriu una funció <code>crearTorns(prefix)</code> que <strong>torni una funció</strong>. Cada vegada que es crida la funció tornada, ha de tornar el número de torn següent amb el prefix davant:</p>
+      <pre><code>const torns = crearTorns("A");
+torns();   // "A1"
+torns();   // "A2"
+torns();   // "A3"</code></pre>
+      <p>Cada crida a <code>crearTorns</code> ha de tenir el <strong>seu propi</strong> comptador: si fas <code>const altres = crearTorns("B");</code>, <code>altres()</code> torna <code>"B1"</code> encara que <code>torns</code> ja vagi pel 3.</p>
+      <p>El comptador ha de ser <strong>privat</strong>: no pot ser una variable global.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  // Escriu aquí crearTorns
+
+
+  // Quan l'hagis escrita, treu les dues barres d'aquestes tres línies:
+  // const torns = crearTorns("A");
+  // console.log(torns());
+  // console.log(torns());
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Dins de <code>crearTorns</code>, declara <code>let numero = 0;</code> i després <code>return () =&gt; { ... };</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>La funció de dins suma 1 a <code>numero</code> i torna <code>prefix + numero</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>No t'oblidis de treure les <code>//</code> de les tres últimes línies perquè la consola mostri A1 i A2.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 4</summary>
+          <div><p>El <code>let numero</code> ha d'anar dins de <code>crearTorns</code> però fora de la funció tornada: si el poses dins, es tornaria a posar a 0 cada vegada.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  function crearTorns(prefix) {
+    let numero = 0;
+    return () =&gt; {
+      numero++;
+      return prefix + numero;
+    };
+  }
+
+  const torns = crearTorns("A");
+  console.log(torns());
+  console.log(torns());
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Cada crida a <code>crearTorns</code> crea un àmbit nou amb el seu <code>numero</code> i el seu <code>prefix</code>. La funció fletxa tornada els recorda (és una clausura), així que el comptador es conserva entre crides i ningú de fora el pot canviar. Dues crides a <code>crearTorns</code> creen dues clausures diferents, cadascuna amb el seu comptador.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>1. Què mostra <code>if (true) { let a = 1; } console.log(a);</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> 1</label>
+          <label><input type="radio" name="q1" value="b"> undefined</label>
+          <label><input type="radio" name="q1" value="c"> Un ReferenceError</label>
+          <label><input type="radio" name="q1" value="d"> null</label>
+          <p class="explicacio"><code>let</code> té àmbit de bloc: fora de l'if, a no existeix.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. I amb <code>var</code> en lloc de <code>let</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> 1</label>
+          <label><input type="radio" name="q2" value="b"> undefined</label>
+          <label><input type="radio" name="q2" value="c"> Un ReferenceError</label>
+          <label><input type="radio" name="q2" value="d"> null</label>
+          <p class="explicacio"><code>var</code> té àmbit de funció i s'escapa del bloc.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què és una clausura?</legend>
+          <label><input type="radio" name="q3" value="a"> Una funció sense nom</label>
+          <label><input type="radio" name="q3" value="b"> Una funció que recorda les variables de l'àmbit on es va crear</label>
+          <label><input type="radio" name="q3" value="c"> Una funció que s'executa sola</label>
+          <label><input type="radio" name="q3" value="d"> Un bloc que tanca el programa</label>
+          <p class="explicacio">Per això pot fer servir aquestes variables quan l'àmbit original ja ha acabat.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Amb <code>const x = 1; function f() { const x = 2; } f();</code>, quant val x fora?</legend>
+          <label><input type="radio" name="q4" value="a"> 1</label>
+          <label><input type="radio" name="q4" value="b"> 2</label>
+          <label><input type="radio" name="q4" value="c"> undefined</label>
+          <label><input type="radio" name="q4" value="d"> Error</label>
+          <p class="explicacio">La x de dins amaga la de fora només dins de f (ombrejat).</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. De què depèn quines variables veu una funció?</legend>
+          <label><input type="radio" name="q5" value="a"> De on es crida</label>
+          <label><input type="radio" name="q5" value="b"> De on està escrita</label>
+          <label><input type="radio" name="q5" value="c"> De l'ordre alfabètic</label>
+          <label><input type="radio" name="q5" value="d"> Del navegador</label>
+          <p class="explicacio">JavaScript fa servir àmbit lèxic.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures">MDN: Clausures (closures)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/Scope">MDN: Scope (glossari)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let">MDN: let</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/var">MDN: var</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

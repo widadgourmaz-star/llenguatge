@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Com afegir CSS · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Les tres maneres d&#x27;afegir CSS a una pàgina (full d&#x27;estils extern amb link, element style i atribut style), quan fer servir cadascuna, l&#x27;ordre en què s&#x27;apliquen, els fulls per a impressió amb media i per què evitar @import.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/multimedia.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-01-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Com afegir CSS</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="30"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com enllaçar un full d'estils extern amb <code>&lt;link rel="stylesheet"&gt;</code>.</li>
+          <li>Com fer servir l'element <code>&lt;style&gt;</code> i l'atribut <code>style</code>, i quan no fer-ho.</li>
+          <li>Quin estil guanya quan n'hi ha diversos, segons l'ordre.</li>
+          <li>Com carregar un full d'estils només per imprimir.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="extern">1. Full d'estils extern (la manera recomanada)</h2>
+      <p>El CSS va en un fitxer a part, amb extensió <code>.css</code>, i cada pàgina l'enllaça des del <code>&lt;head&gt;</code> amb un element <code>&lt;link&gt;</code>:</p>
+      <pre><code>&lt;!-- index.html --&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Institut Exemple&lt;/title&gt;
+  &lt;link rel="stylesheet" href="css/estils.css"&gt;
+&lt;/head&gt;</code></pre>
+      <pre><code>/* css/estils.css (només CSS: sense &lt;style&gt; ni HTML) */
+body {
+  font-family: system-ui, sans-serif;
+}
+h1 {
+  color: #1d4ed8;
+}</code></pre>
+      <ul>
+  <li><code>rel="stylesheet"</code> diu que és un full d'estils; <code>href</code>, on és (la ruta funciona igual que en un enllaç).</li>
+  <li><strong>Una sola línia a cada pàgina</strong> i tota la web comparteix els estils. Per canviar l'aspecte de cent pàgines, canvies un fitxer.</li>
+  <li>El navegador el guarda a la memòria cau: en passar a una altra pàgina, no el torna a baixar.</li>
+</ul>
+      <div class="caixa caixa-nota">
+  <p class="caixa-titol">Als editors de CodiClar</p>
+  <p>Als editors només hi ha un fitxer, però pots provar un full extern: <code>exemple/estils.css</code> és un petit fitxer d'exemple que posa la lletra sense serifa, un fons blau molt clar i els <code>&lt;h1&gt;</code> en blau.</p>
+</div>
+      <h2 id="intern">2. L'element style</h2>
+      <p>El CSS va dins d'un element <code>&lt;style&gt;</code>, normalment al <code>&lt;head&gt;</code>:</p>
+      <pre><code>&lt;head&gt;
+  &lt;style&gt;
+    h1 { color: #1d4ed8; }
+  &lt;/style&gt;
+&lt;/head&gt;</code></pre>
+      <p>Només afecta aquella pàgina. És útil per a una pàgina única, per a proves o per a exemples (com els de CodiClar), però en una web amb diverses pàgines t'obligaria a repetir el CSS a totes.</p>
+      <h2 id="en-linia">3. L'atribut style</h2>
+      <p>El CSS va dins de l'atribut <code>style</code> d'un element, sense selector ni claus:</p>
+      <pre><code>&lt;p style="color: crimson; font-weight: bold;"&gt;Atenció!&lt;/p&gt;</code></pre>
+      <p>Només afecta aquell element. <strong>Evita-ho</strong>: barreja contingut i presentació, no es pot reaprofitar, i com que té més prioritat que les regles dels fulls d'estils, després costa sobreescriure'l. Te'l trobaràs en codi generat per JavaScript o en correus HTML.</p>
+      <h2 id="ordre">Quin guanya?</h2>
+      <p>Una pàgina pot tenir diversos <code>&lt;link&gt;</code> i <code>&lt;style&gt;</code>. Quan dues regles amb el mateix selector diuen coses diferents, <strong>guanya la que el navegador llegeix l'última</strong>:</p>
+      <pre><code>&lt;link rel="stylesheet" href="estils.css"&gt;  &lt;!-- h1 { color: blue; } --&gt;
+&lt;style&gt;
+  h1 { color: green; }   /* aquest guanya: va després */
+&lt;/style&gt;</code></pre>
+      <p>Per això l'ordre dels <code>&lt;link&gt;</code> importa: posa primer els estils generals (o els d'una llibreria) i després els teus, que els poden ajustar. I l'atribut <code>style</code> passa per davant de totes dues.</p>
+      <p>(Quan els selectors són diferents, la cosa canvia: hi entra l'<strong>especificitat</strong>, que veuràs més endavant.)</p>
+      <h2 id="media">Estils per imprimir</h2>
+      <p>L'atribut <code>media</code> fa que un full d'estils només s'apliqui en un mitjà o una condició. El cas típic, imprimir:</p>
+      <pre><code>&lt;link rel="stylesheet" href="estils.css"&gt;
+&lt;link rel="stylesheet" href="impressio.css" media="print"&gt;</code></pre>
+      <p>A <code>impressio.css</code> pots amagar el menú, posar el text en negre sobre blanc, etc.</p>
+      <h2 id="import">I @import?</h2>
+      <p>Des d'un fitxer CSS se'n pot carregar un altre amb <code>@import</code>, que ha d'anar al principi del fitxer:</p>
+      <pre><code>@import url("tipografia.css");</code></pre>
+      <p>Si hi ha alguna altra regla abans, l'<code>@import</code> s'ignora. A més, el navegador no descobreix el segon fitxer fins que ha baixat i llegit el primer, cosa que pot alentir la càrrega. En una web normal és millor posar diversos <code>&lt;link&gt;</code> a l'HTML.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>El <code>&lt;link&gt;</code> carrega el full d'exemple, que posa els <code>&lt;h1&gt;</code> en blau. Després, el <code>&lt;style&gt;</code> els posa en verd: com que va després, guanya. Canvia l'ordre (posa el <code>&lt;style&gt;</code> abans del <code>&lt;link&gt;</code>) i mira quin color surt. Fixa't també en el paràgraf amb <code>style</code>.</p>
+      <div class="editor" data-titol="Prova-ho: les tres maneres i l'ordre">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Com afegir CSS&lt;/title&gt;
+  &lt;link rel="stylesheet" href="exemple/estils.css"&gt;
+  &lt;style&gt;
+    h1 { color: darkgreen; }
+    p { color: #374151; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Institut Exemple&lt;/h1&gt;
+  &lt;p&gt;Aquest paràgraf fa servir el color del &amp;lt;style&amp;gt;.&lt;/p&gt;
+  &lt;p style="color: crimson;"&gt;Aquest té un atribut style: guanya per davant dels fulls d'estils.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Posar &lt;style&gt; dins del fitxer .css</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>/* estils.css */
+&lt;style&gt;
+  h1 { color: blue; }
+&lt;/style&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/* estils.css */
+h1 { color: blue; }</code></pre>
+          <p>Un fitxer <code>.css</code> només conté CSS. Les etiquetes HTML el fan invàlid.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Oblidar rel="stylesheet"</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;link href="estils.css"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;link rel="stylesheet" href="estils.css"&gt;</code></pre>
+          <p>Sense <code>rel</code>, el navegador no sap que és un full d'estils i no l'aplica.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Ruta incorrecta</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;!-- La pàgina és a pagines/contacte.html i el CSS a css/estils.css --&gt;
+&lt;link rel="stylesheet" href="css/estils.css"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;link rel="stylesheet" href="../css/estils.css"&gt;</code></pre>
+          <p>La ruta és relativa a la pàgina HTML. Si el CSS no s'aplica, mira la pestanya Xarxa (Network) de F12: hi veuràs un error 404.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Omplir l'HTML d'atributs style</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p style="color: gray; font-size: 14px;"&gt;...&lt;/p&gt;
+&lt;p style="color: gray; font-size: 14px;"&gt;...&lt;/p&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p class="nota"&gt;...&lt;/p&gt;
+&lt;p class="nota"&gt;...&lt;/p&gt;
+&lt;style&gt;
+  .nota { color: gray; font-size: 14px; }
+&lt;/style&gt;</code></pre>
+          <p>Una classe es defineix una vegada i serveix per a tots els elements.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Full extern amb <code>&lt;link rel="stylesheet" href="..."&gt;</code> al <code>&lt;head&gt;</code>: la manera recomanada per a una web.</li>
+          <li><code>&lt;style&gt;</code>: per a una sola pàgina o per a proves.</li>
+          <li>Atribut <code>style</code>: només per a casos excepcionals; té més prioritat que els fulls d'estils.</li>
+          <li>Amb el mateix selector, guanya la regla que es llegeix l'última: l'ordre dels <code>&lt;link&gt;</code> i <code>&lt;style&gt;</code> importa.</li>
+          <li><code>media="print"</code> per als estils d'impressió. Millor diversos <code>&lt;link&gt;</code> que <code>@import</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "head link[rel=\"stylesheet\"][href=\"exemple/estils.css\"]", "missatge": "Un link rel=\"stylesheet\" a exemple/estils.css al head"},
+          {"selector": "head link[rel=\"stylesheet\"] ~ style", "missatge": "Un style al head, després del link"},
+          {"selector": "[style]", "minim": 0, "maxim": 0, "missatge": "Cap atribut style a l’HTML"},
+          {"css": ".data", "propietat": "color", "valor": "gray", "missatge": ".data amb color: gray"},
+          {"css": ".data", "propietat": "font-size", "valor": "14px", "missatge": ".data amb font-size: 14px"},
+          {"css": ".avis", "propietat": ["background-color"], "valor": "lightyellow", "missatge": ".avis amb background-color: lightyellow"},
+          {"css": ".avis", "propietat": "padding-top", "valor": "8px", "missatge": ".avis amb padding: 8px"},
+          {"selector": "p.data", "minim": 2, "missatge": "Els dos paràgrafs amb la classe data (no els esborris)"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">Neteja la pàgina de notícies</h3>
+        <p><strong>Enunciat:</strong> la pàgina de notícies té tot l'estil en atributs <code>style</code>. Endreça-la:
+<ol>
+  <li>Al <code>&lt;head&gt;</code>, enllaça el full d'estils extern <code>exemple/estils.css</code> amb un <code>&lt;link&gt;</code>.</li>
+  <li>Al <code>&lt;head&gt;</code>, <strong>després</strong> del <code>&lt;link&gt;</code>, afegeix un <code>&lt;style&gt;</code>.</li>
+  <li>Treu tots els atributs <code>style</code> de l'HTML i fes-ne regles de CSS: els paràgrafs amb la classe <code>data</code> han de tenir <code>color: gray</code> i <code>font-size: 14px</code>, i el de la classe <code>avis</code>, <code>background-color: lightyellow</code> i <code>padding: 8px</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Notícies&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Notícies&lt;/h1&gt;
+  &lt;p class="data" style="color: gray; font-size: 14px;"&gt;12 de març&lt;/p&gt;
+  &lt;p&gt;Comença el concurs de programació.&lt;/p&gt;
+  &lt;p class="data" style="color: gray; font-size: 14px;"&gt;20 de març&lt;/p&gt;
+  &lt;p&gt;Xerrada sobre ciberseguretat.&lt;/p&gt;
+  &lt;p class="avis" style="background-color: lightyellow; padding: 8px;"&gt;Les inscripcions tanquen divendres.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>&lt;link rel="stylesheet" href="exemple/estils.css"&gt;</code> va dins del <code>&lt;head&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Copia el que hi ha dins de cada <code>style="..."</code> a una regla: <code>.data { color: gray; font-size: 14px; }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Després esborra els atributs <code>style</code> de l'HTML (les classes es queden).</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Notícies&lt;/title&gt;
+  &lt;link rel="stylesheet" href="exemple/estils.css"&gt;
+  &lt;style&gt;
+    .data {
+      color: gray;
+      font-size: 14px;
+    }
+    .avis {
+      background-color: lightyellow;
+      padding: 8px;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Notícies&lt;/h1&gt;
+  &lt;p class="data"&gt;12 de març&lt;/p&gt;
+  &lt;p&gt;Comença el concurs de programació.&lt;/p&gt;
+  &lt;p class="data"&gt;20 de març&lt;/p&gt;
+  &lt;p&gt;Xerrada sobre ciberseguretat.&lt;/p&gt;
+  &lt;p class="avis"&gt;Les inscripcions tanquen divendres.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> el full extern dona l'estil general i el <code>&lt;style&gt;</code>, que va després, hi afegeix les regles d'aquesta pàgina. Cada estil que es repetia ara és una regla d'una classe: si demà vols les dates en blau, ho canvies en un sol lloc.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quina és la manera recomanada d'afegir CSS a una web de moltes pàgines?</legend>
+          <label><input type="radio" name="q1" value="a"> Un <code>&lt;style&gt;</code> a cada pàgina</label>
+          <label><input type="radio" name="q1" value="b"> Un full extern enllaçat amb <code>&lt;link&gt;</code></label>
+          <label><input type="radio" name="q1" value="c"> Atributs <code>style</code></label>
+          <p class="explicacio">Un sol fitxer per a tota la web, i el navegador el guarda a la memòria cau.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quin <code>&lt;link&gt;</code> és correcte?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>&lt;link href="estils.css"&gt;</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>&lt;link rel="stylesheet" href="estils.css"&gt;</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>&lt;style src="estils.css"&gt;</code></label>
+          <p class="explicacio">Cal <code>rel="stylesheet"</code>; <code>&lt;style&gt;</code> no té <code>src</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. <code>estils.css</code> diu <code>h1 { color: blue; }</code> i, després del <code>&lt;link&gt;</code>, un <code>&lt;style&gt;</code> diu <code>h1 { color: green; }</code>. De quin color surt?</legend>
+          <label><input type="radio" name="q3" value="a"> Blau</label>
+          <label><input type="radio" name="q3" value="b"> Verd</label>
+          <label><input type="radio" name="q3" value="c"> Depèn del navegador</label>
+          <p class="explicacio">Amb el mateix selector, guanya l'última regla.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Per què s'ha d'evitar l'atribut <code>style</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Perquè no funciona en tots els navegadors</label>
+          <label><input type="radio" name="q4" value="b"> Perquè barreja contingut i estil, no es reaprofita i costa de sobreescriure</label>
+          <label><input type="radio" name="q4" value="c"> Perquè és més lent</label>
+          <p class="explicacio">Té més prioritat que les regles dels fulls d'estils.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. Com fas que un full d'estils només s'apliqui en imprimir?</legend>
+          <label><input type="radio" name="q5" value="a"> <code>&lt;link rel="stylesheet" href="imp.css" media="print"&gt;</code></label>
+          <label><input type="radio" name="q5" value="b"> <code>&lt;link rel="print" href="imp.css"&gt;</code></label>
+          <label><input type="radio" name="q5" value="c"> Posant-lo al final del <code>&lt;body&gt;</code></label>
+          <p class="explicacio">L'atribut <code>media</code> limita on s'aplica.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Getting_started">Com afegir CSS (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/link">L'element link</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/style">L'element style</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iframes · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="L&#x27;element iframe per incrustar una pàgina dins d&#x27;una altra: src, srcdoc, title, mides, enllaços amb target, càrrega diferida i seguretat amb sandbox.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-07-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Iframes</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="30"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com incrustar una pàgina dins d'una altra amb <code>&lt;iframe&gt;</code>.</li>
+          <li>Per què tot iframe necessita un <code>title</code>.</li>
+          <li>Com fer que un enllaç s'obri dins d'un iframe amb <code>name</code> i <code>target</code>.</li>
+          <li>Què fan <code>loading="lazy"</code>, <code>sandbox</code> i <code>allow</code>, i per què molts webs no es deixen incrustar.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">Què és un iframe</h2>
+      <p>Un <strong>iframe</strong> (<i lang="en">inline frame</i>) és una finestra dins de la teva pàgina que mostra <strong>un altre document HTML</strong> sencer: un mapa, un vídeo, un formulari d'un altre servei o una altra pàgina teva.</p>
+      <pre><code>&lt;iframe src="https://www.exemple.cat/mapa.html"
+        title="Mapa de l'Institut Exemple"
+        width="600" height="400"&gt;&lt;/iframe&gt;</code></pre>
+      <ul>
+  <li><code>src</code>: l'adreça de la pàgina que s'incrusta.</li>
+  <li><code>title</code>: una descripció breu del contingut. Els lectors de pantalla l'anuncien en arribar a l'iframe; sense ella, l'usuari ha d'entrar-hi per saber què és. Posa-la sempre.</li>
+  <li><code>width</code> i <code>height</code>: la mida en píxels. Si no les poses, l'iframe fa 300 × 150 píxels.</li>
+</ul>
+      <p>L'iframe és un element en línia, amb una vora per defecte. La mida i la vora es canvien millor amb CSS:</p>
+      <pre><code>iframe {
+  width: 100%;
+  height: 400px;
+  border: 1px solid #ccc;   /* o border: none; per treure-la */
+}</code></pre>
+      <p>Els atributs antics <code>frameborder</code> i <code>scrolling</code> estan obsolets: fes servir CSS.</p>
+      <h2 id="srcdoc">srcdoc: HTML escrit directament</h2>
+      <p>Amb <code>srcdoc</code> escrius el contingut de l'iframe dins del mateix atribut, sense un fitxer a part. Si hi ha <code>src</code> i <code>srcdoc</code>, mana <code>srcdoc</code>. Recorda que dins d'un atribut entre cometes dobles no pots fer servir <code>"</code>: fes servir cometes simples o <code>&amp;quot;</code>.</p>
+      <pre><code>&lt;iframe title="Avís" srcdoc="&lt;p style='color: red'&gt;Hola des de dins de l'iframe!&lt;/p&gt;"&gt;&lt;/iframe&gt;</code></pre>
+      <p>Els editors de CodiClar funcionen precisament així: el teu codi es mostra dins d'un iframe.</p>
+      <h2 id="target">Enllaços que s'obren dins de l'iframe</h2>
+      <p>Si dones un nom a l'iframe amb <code>name</code>, pots fer que un enllaç s'hi obri posant aquest nom al <code>target</code> de l'enllaç:</p>
+      <pre><code>&lt;iframe src="dilluns.html" name="horari" title="Horari del dia"&gt;&lt;/iframe&gt;
+
+&lt;p&gt;
+  &lt;a href="dilluns.html" target="horari"&gt;Dilluns&lt;/a&gt;
+  &lt;a href="dimarts.html" target="horari"&gt;Dimarts&lt;/a&gt;
+&lt;/p&gt;</code></pre>
+      <p>En clicar «Dimarts», només canvia el contingut de l'iframe; la resta de la pàgina es queda igual.</p>
+      <h2 id="lazy">Càrrega diferida</h2>
+      <p>Un iframe carrega una pàgina sencera, i això pesa. Si és cap al final de la pàgina, amb <code>loading="lazy"</code> el navegador no el carrega fins que l'usuari s'hi acosta en fer desplaçament:</p>
+      <pre><code>&lt;iframe src="mapa.html" title="Mapa" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+      <h2 id="seguretat">Seguretat</h2>
+      <ul>
+  <li><strong>Molts webs no es deixen incrustar.</strong> Un servidor pot enviar una capçalera (<code>X-Frame-Options</code> o la directiva <code>frame-ancestors</code> de CSP) que prohibeix mostrar les seves pàgines dins d'iframes d'altres webs. El navegador deixa l'iframe en blanc o amb un error. Per això els serveis que sí que ho permeten (mapes, vídeos) et donen una adreça especial per «incrustar» (<i lang="en">embed</i>).</li>
+  <li><strong>Per què ho prohibeixen?</strong> Per evitar el <i lang="en">clickjacking</i>: una web maliciosa posa la teva pàgina en un iframe invisible a sobre de la seva, i l'usuari clica coses de la teva pàgina sense saber-ho.</li>
+  <li><strong><code>sandbox</code></strong> fa el contrari: protegeix la teva pàgina del contingut de l'iframe. Sense valor, ho restringeix tot (scripts, formularis, finestres emergents...). Després pots tornar a permetre coses concretes:</li>
+</ul>
+      <pre><code>&lt;!-- Tot restringit --&gt;
+&lt;iframe src="https://www.exemple.cat/widget.html" title="Widget" sandbox&gt;&lt;/iframe&gt;
+
+&lt;!-- Només es permeten els scripts i els formularis --&gt;
+&lt;iframe src="https://www.exemple.cat/widget.html" title="Widget" sandbox="allow-scripts allow-forms"&gt;&lt;/iframe&gt;</code></pre>
+      <p>Si el contingut de l'iframe és del mateix origen que la teva pàgina, <strong>no</strong> combinis <code>allow-scripts</code> amb <code>allow-same-origin</code>: el document de dins podria treure's ell mateix el <code>sandbox</code>.</p>
+      <ul>
+  <li><strong><code>allow</code></strong> diu quines funcions del navegador pot fer servir l'iframe: pantalla completa, càmera, micròfon... Per exemple, <code>allow="fullscreen"</code>. Veuràs com s'incrusta un vídeo de YouTube al mòdul de multimèdia.</li>
+</ul>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Aquí els iframes fan servir <code>srcdoc</code> perquè l'editor no pot carregar altres webs. Canvia el text, la mida o la vora.</p>
+      <div class="editor" data-titol="Prova-ho: iframes amb srcdoc">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  iframe { border: 2px solid #1d4ed8; border-radius: 6px; }
+  .sense-vora { border: none; background: #f2f4f8; }
+&lt;/style&gt;
+
+&lt;h1&gt;Dos iframes&lt;/h1&gt;
+
+&lt;iframe title="Avís del dia" width="300" height="100"
+        srcdoc="&lt;h2 style='font-family: sans-serif'&gt;Avís&lt;/h2&gt;&lt;p&gt;Demà no hi ha classe a la tarda.&lt;/p&gt;"&gt;&lt;/iframe&gt;
+
+&lt;iframe class="sense-vora" title="Exemple sense vora"
+        srcdoc="&lt;p&gt;Aquest iframe no té atributs de mida: fa 300 × 150 píxels.&lt;/p&gt;"&gt;&lt;/iframe&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar el title</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;iframe src="mapa.html"&gt;&lt;/iframe&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;iframe src="mapa.html" title="Mapa de l'institut"&gt;&lt;/iframe&gt;</code></pre>
+          <p>Sense <code>title</code>, un lector de pantalla no pot dir què hi ha a l'iframe.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Incrustar l'adreça normal d'un web</h3>
+          <p>Si copies l'adreça d'una pàgina de Google o de molts diaris dins de <code>src</code>, l'iframe surt en blanc: aquests webs prohibeixen que els incrustin. Fes servir l'adreça d'incrustació que ofereix el servei (normalment, al botó «Comparteix» → «Insereix» o «Embed»).</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir atributs obsolets</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;iframe src="mapa.html" frameborder="0" scrolling="no"&gt;&lt;/iframe&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;iframe src="mapa.html" title="Mapa" style="border: none;"&gt;&lt;/iframe&gt;</code></pre>
+          <p>La vora i el desplaçament es controlen amb CSS.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer la pàgina sencera amb iframes</h3>
+          <p>Fa anys es construïen webs amb el menú en un marc i el contingut en un altre. Avui no: l'adreça no canvia, no es poden enllaçar pàgines concretes i és un problema per a l'accessibilitat i els cercadors. Fes servir iframes només per incrustar contingut extern.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>&lt;iframe src="..."&gt;</code> mostra un altre document dins de la pàgina.</li>
+          <li>Posa sempre un <code>title</code> que descrigui el contingut.</li>
+          <li>Mida per defecte: 300 × 150 píxels. La mida i la vora, millor amb CSS.</li>
+          <li><code>name</code> a l'iframe + <code>target</code> a l'enllaç = l'enllaç s'obre dins de l'iframe.</li>
+          <li><code>loading="lazy"</code> difereix la càrrega; <code>sandbox</code> restringeix el que pot fer el contingut; molts webs prohibeixen ser incrustats.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "iframe[name=\"tauler\"]", "missatge": "Un iframe amb name=\"tauler\""},
+          {"selector": "iframe[title]:not([title=\"\"])", "missatge": "L’iframe amb un title"},
+          {"selector": "iframe[srcdoc*=\"Tria un avís\" i]", "missatge": "Un srcdoc amb el text «Tria un avís»"},
+          {"selector": "iframe[sandbox=\"\"]", "missatge": "L’atribut sandbox sense valor"},
+          {"selector": "iframe[width], iframe[height]", "minim": 0, "maxim": 0, "missatge": "La mida amb CSS, no amb els atributs width i height"},
+          {"patro": "width: 100%", "missatge": "Amplada del 100 % amb CSS"},
+          {"patro": "height: 200px", "missatge": "Alçada de 200px amb CSS"},
+          {"selector": "a[href=\"avis-1.html\"][target=\"tauler\"]", "noBuit": true, "missatge": "Un enllaç a avis-1.html amb target=\"tauler\""},
+          {"selector": "a[href=\"avis-2.html\"][target=\"tauler\"]", "noBuit": true, "missatge": "Un enllaç a avis-2.html amb target=\"tauler\""}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">El tauler d'avisos</h3>
+        <p><strong>Enunciat:</strong> fes un tauler d'avisos amb un iframe:
+<ol>
+  <li>Un <code>&lt;iframe&gt;</code> amb un <code>title</code> descriptiu i el nom (<code>name</code>) <code>tauler</code>.</li>
+  <li>El contingut inicial, amb <code>srcdoc</code>: un paràgraf que digui «Tria un avís».</li>
+  <li>Una amplada del 100 % i una alçada de 200 píxels <strong>amb CSS</strong> (no amb atributs).</li>
+  <li>L'atribut <code>sandbox</code> sense valor, per restringir-ho tot.</li>
+  <li>Dos enllaços, a <code>avis-1.html</code> i <code>avis-2.html</code>, que s'obrin dins de l'iframe.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Tauler d'avisos&lt;/h1&gt;
+
+</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>L'iframe: <code>&lt;iframe name="tauler" title="..." srcdoc="&lt;p&gt;Tria un avís&lt;/p&gt;" sandbox&gt;&lt;/iframe&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>El CSS: <code>iframe { width: 100%; height: 200px; }</code>. Els enllaços: <code>&lt;a href="avis-1.html" target="tauler"&gt;Avís 1&lt;/a&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  iframe { width: 100%; height: 200px; border: 1px solid #ccc; }
+&lt;/style&gt;
+
+&lt;h1&gt;Tauler d'avisos&lt;/h1&gt;
+
+&lt;iframe name="tauler" title="Contingut de l'avís seleccionat"
+        srcdoc="&lt;p&gt;Tria un avís&lt;/p&gt;" sandbox&gt;&lt;/iframe&gt;
+
+&lt;p&gt;
+  &lt;a href="avis-1.html" target="tauler"&gt;Avís 1: horaris de tutoria&lt;/a&gt; ·
+  &lt;a href="avis-2.html" target="tauler"&gt;Avís 2: sortida a la fira&lt;/a&gt;
+&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> el <code>name</code> de l'iframe i el <code>target</code> dels enllaços coincideixen, i per això els avisos s'obririen dins de l'iframe. Mentre no se'n tria cap, es mostra el <code>srcdoc</code>. El <code>sandbox</code> buit hi aplica totes les restriccions, i la mida va al CSS. (Els fitxers <code>avis-1.html</code> i <code>avis-2.html</code> no existeixen en aquest editor: en una web real, serien dues pàgines al costat d'aquesta.)</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Per a què serveix l'atribut <code>title</code> d'un iframe?</legend>
+          <label><input type="radio" name="q1" value="a"> Per posar un títol visible a sobre</label>
+          <label><input type="radio" name="q1" value="b"> Per descriure el contingut als lectors de pantalla</label>
+          <label><input type="radio" name="q1" value="c"> Per canviar el títol de la pestanya</label>
+          <p class="explicacio">No es veu a la pàgina, però és imprescindible per a l'accessibilitat.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Com fas que un enllaç s'obri dins d'un iframe?</legend>
+          <label><input type="radio" name="q2" value="a"> Amb <code>name</code> a l'iframe i el mateix valor al <code>target</code> de l'enllaç</label>
+          <label><input type="radio" name="q2" value="b"> Posant l'enllaç dins de l'iframe</label>
+          <label><input type="radio" name="q2" value="c"> Amb <code>src</code> a l'enllaç</label>
+          <p class="explicacio">El <code>target</code> de l'enllaç apunta al nom de l'iframe.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Has posat l'adreça d'un diari a <code>src</code> i l'iframe surt en blanc. Quina és la causa més probable?</legend>
+          <label><input type="radio" name="q3" value="a"> Falta el <code>title</code></label>
+          <label><input type="radio" name="q3" value="b"> El web prohibeix que l'incrustin en altres pàgines</label>
+          <label><input type="radio" name="q3" value="c"> Els iframes no poden carregar pàgines d'altres webs</label>
+          <p class="explicacio">Amb <code>X-Frame-Options</code> o <code>frame-ancestors</code>, el servidor ho pot impedir.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què fa <code>sandbox</code> sense cap valor?</legend>
+          <label><input type="radio" name="q4" value="a"> Res</label>
+          <label><input type="radio" name="q4" value="b"> Aplica totes les restriccions al contingut de l'iframe</label>
+          <label><input type="radio" name="q4" value="c"> Permet-ho tot</label>
+          <p class="explicacio">Després pots afegir valors com <code>allow-scripts</code> per permetre coses concretes.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe">L'element iframe</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/General_embedding_technologies">De object a iframe: tècniques d'incrustació (guia)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strings · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Treballar amb textos: cometes i plantilles amb ${}, caràcters d&#x27;escapament, length i índexs, i els mètodes per tallar, canviar majúscules, netejar espais, buscar, substituir, dividir i omplir textos.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-04-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Strings</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="65"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Crear strings amb cometes i amb plantilles (template literals).</li>
+          <li>Accedir a caràcters i tallar trossos amb <code>at</code>, <code>slice</code> i <code>substring</code>.</li>
+          <li>Transformar textos: majúscules, espais, substitucions, repeticions i farciment.</li>
+          <li>Buscar dins d'un text amb <code>includes</code>, <code>indexOf</code>, <code>startsWith</code> i <code>endsWith</code>, i dividir-lo amb <code>split</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="crear">Crear strings</h2>
+      <p>Un <strong>string</strong> és un text. Es pot escriure amb cometes dobles, simples o accents greus:</p>
+      <pre><code>const a = "Hola";
+const b = 'Hola';
+const c = `Hola`;</code></pre>
+      <p>Les cometes dobles i simples funcionen igual. Les <strong>plantilles</strong> (<em>template literals</em>, amb accents greus) tenen dos avantatges:</p>
+      <ul>
+        <li>Hi pots posar <strong>valors</strong> amb <code>${...}</code>: s'hi escriu qualsevol expressió.</li>
+        <li>Poden ocupar <strong>diverses línies</strong>.</li>
+      </ul>
+      <pre><code>const nom = "Marta";
+const nota = 8;
+
+const frase = `${nom} ha tret un ${nota}. Mitjana: ${(nota + 6) / 2}`;
+// "Marta ha tret un 8. Mitjana: 7"
+
+const html = `
+  &lt;li&gt;
+    ${nom}
+  &lt;/li&gt;`;</code></pre>
+      <p>Les plantilles fan el codi molt més llegible que enganxar trossos amb <code>+</code>.</p>
+      <h2 id="escapament">Caràcters especials</h2>
+      <p>Dins d'un text, la barra inversa <code>\</code> introdueix un caràcter especial (s'anomena <strong>escapar</strong>):</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Codi</th><th>Resultat</th></tr></thead>
+  <tbody>
+    <tr><td><code>\"</code> i <code>\'</code></td><td>Unes cometes dins de cometes del mateix tipus</td></tr>
+    <tr><td><code>\\</code></td><td>Una barra inversa</td></tr>
+    <tr><td><code>\n</code></td><td>Un salt de línia</td></tr>
+    <tr><td><code>\t</code></td><td>Un tabulador</td></tr>
+  </tbody>
+</table>
+</div>
+      <pre><code>const frase = 'L\'alumna va dir: "Ja ho tinc!"';
+const ruta = "C:\\Usuaris\\marta";</code></pre>
+      <p>Sovint és més fàcil triar unes cometes diferents de les que hi ha dins del text: <code>"L'alumna"</code>.</p>
+      <h2 id="length">Llargada i caràcters</h2>
+      <p><code>length</code> és el nombre de caràcters. Cada caràcter té una posició (un <strong>índex</strong>) que comença a <strong>0</strong>:</p>
+      <pre><code>const paraula = "CodiClar";
+
+paraula.length     // 8
+paraula[0]         // "C"
+paraula.at(0)      // "C"
+paraula.at(-1)     // "r": amb at(), els negatius compten des del final
+paraula[20]        // undefined</code></pre>
+      <p>Els strings <strong>no es poden modificar</strong>: <code>paraula[0] = "X"</code> no fa res. Tots els mètodes que veuràs <strong>tornen un text nou</strong> i deixen l'original igual; si vols conservar el resultat, guarda'l.</p>
+      <pre><code>let nom = "marta";
+nom.toUpperCase();          // torna "MARTA", però nom continua sent "marta"
+nom = nom.toUpperCase();    // ara sí</code></pre>
+      <p>Una curiositat: alguns emojis compten com 2 a <code>length</code>, perquè internament ocupen dues unitats.</p>
+      <h2 id="tallar">Tallar trossos</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Mètode</th><th>Exemple amb <code>"JavaScript"</code></th><th>Resultat</th></tr></thead>
+  <tbody>
+    <tr><td><code>slice(inici, fi)</code></td><td><code>slice(0, 4)</code></td><td><code>"Java"</code> (la posició final no s'inclou)</td></tr>
+    <tr><td><code>slice(inici)</code></td><td><code>slice(4)</code></td><td><code>"Script"</code> (fins al final)</td></tr>
+    <tr><td><code>slice(-n)</code></td><td><code>slice(-6)</code></td><td><code>"Script"</code> (els últims 6)</td></tr>
+    <tr><td><code>substring(inici, fi)</code></td><td><code>substring(0, 4)</code></td><td><code>"Java"</code> (com <code>slice</code>, però no accepta negatius)</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Fes servir <code>slice</code>. També existeix <code>substr</code>, però està obsolet.</p>
+      <h2 id="transformar">Transformar</h2>
+      <pre><code>"Hola".toUpperCase()           // "HOLA"
+"Hola".toLowerCase()           // "hola"
+"  Hola  ".trim()              // "Hola" (treu espais del principi i del final)
+"  Hola  ".trimStart()         // "Hola  "
+"  Hola  ".trimEnd()           // "  Hola"
+"ha".repeat(3)                 // "hahaha"
+"7".padStart(3, "0")           // "007"
+"7".padEnd(3, "-")             // "7--"
+"Hola".concat(", ", "món")     // "Hola, món" (igual que fer servir +)</code></pre>
+      <p><code>trim()</code> és imprescindible amb dades de formularis: l'usuari sovint deixa espais sense voler.</p>
+      <h2 id="buscar">Buscar</h2>
+      <pre><code>const correu = "marta.vidal@exemple.cat";
+
+correu.includes("@")            // true
+correu.startsWith("marta")      // true
+correu.endsWith(".cat")         // true
+correu.indexOf("@")             // 11: la primera posició on apareix
+correu.indexOf("#")             // -1: no hi és
+correu.lastIndexOf(".")         // 19: l'última posició</code></pre>
+      <p>Tots distingeixen majúscules. Per buscar sense distingir-les, passa els dos textos a minúscules abans: <code>text.toLowerCase().includes(paraula.toLowerCase())</code>.</p>
+      <p>Combinant-los pots extreure parts d'un text:</p>
+      <pre><code>const usuari = correu.slice(0, correu.indexOf("@"));   // "marta.vidal"</code></pre>
+      <h2 id="substituir">Substituir</h2>
+      <pre><code>"Bon dia, Pau".replace("Pau", "Laia")          // "Bon dia, Laia"
+"a-b-c".replace("-", "+")                      // "a+b-c": només el primer!
+"a-b-c".replaceAll("-", "+")                   // "a+b+c"</code></pre>
+      <p><code>replace</code> i <code>replaceAll</code> també accepten expressions regulars, que veuràs a la seva lliçó.</p>
+      <h2 id="split">Dividir i unir</h2>
+      <p><code>split</code> divideix un text en un <strong>array</strong> de trossos, segons un separador. <code>join</code> (un mètode dels arrays) fa el contrari:</p>
+      <pre><code>"Marta,Pau,Laia".split(",")         // ["Marta", "Pau", "Laia"]
+"Hola món".split(" ")               // ["Hola", "món"]
+"Hola".split("")                    // ["H", "o", "l", "a"]
+
+["Marta", "Pau"].join(" i ")        // "Marta i Pau"</code></pre>
+      <h2 id="comparar">Comparar textos</h2>
+      <p><code>===</code> compara textos exactament (majúscules i accents inclosos). Per ordenar alfabèticament en català, <code>localeCompare</code> té en compte els accents i la ela geminada:</p>
+      <pre><code>"àvia".localeCompare("avió", "ca")   // un número negatiu: "àvia" va abans</code></pre>
+      <h2 id="convertir">Convertir en text</h2>
+      <p><code>String(valor)</code> converteix qualsevol valor en text: <code>String(42)</code> és <code>"42"</code>. Els números també tenen <code>toString()</code>. Dins d'una plantilla, la conversió es fa sola.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia les variables i mira com canvia la frase.</p>
+      <div class="editor" data-titol="Prova-ho: plantilles i caràcters" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const nom = "Marta";
+  const nota = 8;
+
+  console.log(`${nom} ha tret un ${nota}.`);
+  console.log(`El doble és ${nota * 2}.`);
+  console.log('L\'alumna va dir: "Fet!"');
+  console.log("Línia 1\nLínia 2");
+
+  const paraula = "CodiClar";
+  console.log(paraula.length, paraula[0], paraula.at(-1));
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Prova cada mètode amb altres textos.</p>
+      <div class="editor" data-titol="Prova-ho: mètodes de text" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const correu = "  Marta.Vidal@Exemple.cat ";
+
+  const net = correu.trim().toLowerCase();
+  console.log(net);
+  console.log(net.includes("@"), net.endsWith(".cat"));
+
+  const usuari = net.slice(0, net.indexOf("@"));
+  console.log("Usuari:", usuari);
+
+  console.log("a-b-c".replace("-", "+"), "a-b-c".replaceAll("-", "+"));
+  console.log("Marta,Pau,Laia".split(","));
+  console.log("7".padStart(3, "0"), "ha".repeat(3));
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Escriu un text i mira quantes paraules i caràcters té.</p>
+      <div class="editor" data-titol="Prova-ho: comptar paraules" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;textarea id="text" rows="3" cols="40"&gt;Aprendre JavaScript és divertit&lt;/textarea&gt;
+&lt;p id="resultat"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const area = document.getElementById("text");
+
+  function compta() {
+    const text = area.value.trim();
+    const paraules = text === "" ? 0 : text.split(" ").filter((p) =&gt; p !== "").length;
+    document.getElementById("resultat").textContent =
+      `${paraules} paraules i ${text.length} caràcters`;
+  }
+
+  area.addEventListener("input", compta);
+  compta();
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Esperar que un mètode canviï el text original</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>let nom = " pau ";
+nom.trim();
+console.log(nom);   // " pau "</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>let nom = " pau ";
+nom = nom.trim();</code></pre>
+          <p>Els strings no es modifiquen: els mètodes en tornen un de nou.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Plantilla amb cometes normals</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const frase = "Hola, ${nom}";   // es mostra ${nom} tal qual</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const frase = `Hola, ${nom}`;</code></pre>
+          <p><code>${}</code> només funciona amb accents greus.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Pensar que replace les substitueix totes</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>"1.234.567".replace(".", "")   // "1234.567"</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>"1.234.567".replaceAll(".", "")   // "1234567"</code></pre>
+          <p><code>replace</code> amb un text només canvia la primera aparició.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Comprovar si conté un text amb indexOf</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>if (text.indexOf("hola")) { ... }   // fals si és a la posició 0!</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>if (text.includes("hola")) { ... }</code></pre>
+          <p><code>indexOf</code> torna 0 si és al principi (falsy) i -1 si no hi és (truthy).</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Oblidar els espais d'un camp</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>if (input.value === "Marta") { ... }   // falla amb "Marta "</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>if (input.value.trim() === "Marta") { ... }</code></pre>
+          <p>Neteja sempre els textos que escriu l'usuari.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Plantilles amb accents greus: <code>`Hola, ${nom}`</code>, també en diverses línies.</li>
+          <li><code>\n</code>, <code>\t</code>, <code>\"</code> i <code>\\</code> són caràcters especials.</li>
+          <li><code>length</code> i índexs des de 0; <code>at(-1)</code> és l'últim caràcter.</li>
+          <li><code>slice</code>, <code>toUpperCase</code>, <code>toLowerCase</code>, <code>trim</code>, <code>padStart</code>, <code>repeat</code> tornen un text nou.</li>
+          <li><code>includes</code>, <code>startsWith</code>, <code>endsWith</code>, <code>indexOf</code> per buscar; <code>replace</code> i <code>replaceAll</code> per substituir.</li>
+          <li><code>split</code> converteix un text en array; <code>join</code> fa el contrari.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "(function(v){document.querySelector(&#39;#nom&#39;).value=v;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#formal&#39;).textContent === &#39;Vidal, Marta&#39; &amp;&amp; document.querySelector(&#39;#usuari&#39;).textContent === &#39;mvidal&#39;;})(&#39;  marta VIDAL &#39;)", "missatge": "Amb «  marta VIDAL » surt «Vidal, Marta» i l&#39;usuari «mvidal»"},
+          {"js": "(function(v){document.querySelector(&#39;#nom&#39;).value=v;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#formal&#39;).textContent === &#39;Soler, Pau&#39; &amp;&amp; document.querySelector(&#39;#usuari&#39;).textContent === &#39;psoler&#39;;})(&#39;PAU soler&#39;)", "missatge": "Amb «PAU soler» surt «Soler, Pau» i l&#39;usuari «psoler»"},
+          {"js": "(function(v){document.querySelector(&#39;#nom&#39;).value=v;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#formal&#39;).textContent === &#39;Puig, Laia&#39; &amp;&amp; document.querySelector(&#39;#usuari&#39;).textContent === &#39;lpuig&#39;;})(&#39;laia Puig&#39;)", "missatge": "Amb «laia Puig» surt «Puig, Laia» i l&#39;usuari «lpuig»"},
+          {"patro": ".trim()", "missatge": "Treus els espais amb trim()"},
+          {"patro": ".split(", "missatge": "Separes les paraules amb split()"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Format formal i nom d'usuari</h3>
+        <p>L'usuari escriu el seu <strong>nom i cognom</strong> (dues paraules) al camp, sovint amb espais de més i majúscules barrejades. En prémer el botó:</p>
+      <ol>
+        <li>A <code>#formal</code> mostra <strong>Cognom, Nom</strong> amb la primera lletra de cada paraula en majúscula i la resta en minúscula. Per exemple, <code>"  marta VIDAL "</code> dona <strong>Vidal, Marta</strong>.</li>
+        <li>A <code>#usuari</code> mostra el nom d'usuari: la <strong>inicial del nom</strong> i el <strong>cognom</strong>, tot en minúscules. Per a l'exemple: <strong>mvidal</strong>.</li>
+      </ol>
+      <p>Pots suposar que entre el nom i el cognom hi ha un sol espai.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;label for="nom"&gt;Nom i cognom:&lt;/label&gt;
+&lt;input type="text" id="nom" value="  marta VIDAL "&gt;
+&lt;button id="boto"&gt;Genera&lt;/button&gt;
+&lt;p&gt;Format formal: &lt;strong id="formal"&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Usuari: &lt;strong id="usuari"&gt;&lt;/strong&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById("boto").addEventListener("click", function () {
+    const text = document.getElementById("nom").value;
+
+    // 1. Neteja el text i separa'l en dues paraules
+
+
+    // 2. Posa la primera lletra en majúscula i la resta en minúscula
+
+
+    // 3. Mostra els resultats
+    document.getElementById("formal").textContent = "";
+    document.getElementById("usuari").textContent = "";
+  });
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>const parts = text.trim().split(" ");</code> dona un array: <code>parts[0]</code> és el nom i <code>parts[1]</code>, el cognom.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Per posar la majúscula inicial: <code>paraula[0].toUpperCase() + paraula.slice(1).toLowerCase()</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>L'usuari és <code>(nom[0] + cognom).toLowerCase()</code>, i el format formal, <code>`${cognom}, ${nom}`</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;label for="nom"&gt;Nom i cognom:&lt;/label&gt;
+&lt;input type="text" id="nom" value="  marta VIDAL "&gt;
+&lt;button id="boto"&gt;Genera&lt;/button&gt;
+&lt;p&gt;Format formal: &lt;strong id="formal"&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Usuari: &lt;strong id="usuari"&gt;&lt;/strong&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById("boto").addEventListener("click", function () {
+    const text = document.getElementById("nom").value;
+
+    const parts = text.trim().split(" ");
+    const nomBrut = parts[0];
+    const cognomBrut = parts[1];
+
+    const nom = nomBrut[0].toUpperCase() + nomBrut.slice(1).toLowerCase();
+    const cognom = cognomBrut[0].toUpperCase() + cognomBrut.slice(1).toLowerCase();
+
+    document.getElementById("formal").textContent = `${cognom}, ${nom}`;
+    document.getElementById("usuari").textContent = (nom[0] + cognom).toLowerCase();
+  });
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>trim</code> treu els espais dels extrems, i així <code>split(" ")</code> dona exactament dues paraules. Cada paraula es reconstrueix amb la primera lletra en majúscula i la resta en minúscula. Com que els strings no es modifiquen, cada resultat es guarda en una constant nova.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què dona <code>`Total: ${2 + 3}`</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> "Total: ${2 + 3}"</label>
+          <label><input type="radio" name="q1" value="b"> "Total: 5"</label>
+          <label><input type="radio" name="q1" value="c"> "Total: 23"</label>
+          <label><input type="radio" name="q1" value="d"> Un error</label>
+          <p class="explicacio">Dins de <code>${}</code> s'avalua l'expressió.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què dona <code>"JavaScript".slice(4)</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> "Java"</label>
+          <label><input type="radio" name="q2" value="b"> "Script"</label>
+          <label><input type="radio" name="q2" value="c"> "aScript"</label>
+          <label><input type="radio" name="q2" value="d"> "S"</label>
+          <p class="explicacio">Des de la posició 4 fins al final.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Després de <code>let t = "hola"; t.toUpperCase();</code>, quant val <code>t</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> "HOLA"</label>
+          <label><input type="radio" name="q3" value="b"> "hola"</label>
+          <label><input type="radio" name="q3" value="c"> "Hola"</label>
+          <label><input type="radio" name="q3" value="d"> undefined</label>
+          <p class="explicacio">El mètode torna un text nou; <code>t</code> no canvia.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>4. Què torna <code>"hola".indexOf("x")</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> 0</label>
+          <label><input type="radio" name="q4" value="b"> false</label>
+          <label><input type="radio" name="q4" value="c"> -1</label>
+          <label><input type="radio" name="q4" value="d"> undefined</label>
+          <p class="explicacio">-1 vol dir que no hi és.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Què dona <code>"a,b,c".split(",")</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> "abc"</label>
+          <label><input type="radio" name="q5" value="b"> ["a", "b", "c"]</label>
+          <label><input type="radio" name="q5" value="c"> ["a,b,c"]</label>
+          <label><input type="radio" name="q5" value="d"> 3</label>
+          <p class="explicacio"><code>split</code> torna un array.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>6. Quin mètode substitueix totes les aparicions?</legend>
+          <label><input type="radio" name="q6" value="a"> <code>replace</code></label>
+          <label><input type="radio" name="q6" value="b"> <code>replaceAll</code></label>
+          <label><input type="radio" name="q6" value="c"> <code>substitute</code></label>
+          <label><input type="radio" name="q6" value="d"> <code>repeat</code></label>
+          <p class="explicacio"><code>replace</code> amb un text només canvia la primera.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String">MDN: String (referència)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals">MDN: Template literals</a></li>
+        <li><a href="https://javascript.info/string">javascript.info: Strings</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

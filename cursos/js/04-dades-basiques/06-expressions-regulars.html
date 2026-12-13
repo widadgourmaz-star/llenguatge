@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expressions regulars · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Les expressions regulars descriuen patrons de text per buscar, validar i substituir. Sintaxi /patró/flags, classes de caràcters, quantificadors, àncores, grups, els mètodes test, match, matchAll i replace, i l&#x27;atribut pattern dels formularis.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-04-06">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Expressions regulars</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="60"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Llegir i escriure patrons senzills amb classes, quantificadors i àncores.</li>
+          <li>Validar textos amb <code>test()</code> i extreure'n parts amb <code>match()</code> i grups.</li>
+          <li>Substituir amb <code>replace()</code> i <code>replaceAll()</code> fent servir patrons.</li>
+          <li>Conèixer les flags <code>g</code>, <code>i</code>, <code>m</code>, <code>s</code>, <code>u</code> i <code>v</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">Què és una expressió regular</h2>
+      <p>Una <strong>expressió regular</strong> (<em>regex</em>) és un patró que descriu una forma de text: «cinc xifres», «una paraula que comença per majúscula», «una adreça de correu». Serveix per:</p>
+      <ul>
+        <li><strong>Validar</strong>: el codi postal té cinc xifres?</li>
+        <li><strong>Buscar i extreure</strong>: quins números hi ha en aquest text?</li>
+        <li><strong>Substituir</strong>: canvia totes les dates de format.</li>
+      </ul>
+      <p>S'escriu entre barres, amb flags opcionals al final:</p>
+      <pre><code>const patro = /hola/i;            // literal: el més habitual
+const altre = new RegExp("hola", "i");   // amb el constructor, si el patró és variable
+
+patro.test("Hola, món");          // true: el text conté «hola» (la i ignora majúscules)</code></pre>
+      <h2 id="classes">Caràcters i classes</h2>
+      <p>La majoria de caràcters es representen a si mateixos (<code>/cat/</code> busca «cat»). Alguns tenen un significat especial:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Patró</th><th>Coincideix amb</th></tr></thead>
+  <tbody>
+    <tr><td><code>\d</code></td><td>Una xifra (0-9)</td></tr>
+    <tr><td><code>\w</code></td><td>Una lletra anglesa, xifra o <code>_</code> (sense accents!)</td></tr>
+    <tr><td><code>\s</code></td><td>Un espai, tabulador o salt de línia</td></tr>
+    <tr><td><code>\D</code>, <code>\W</code>, <code>\S</code></td><td>El contrari de l'anterior</td></tr>
+    <tr><td><code>.</code></td><td>Qualsevol caràcter excepte el salt de línia</td></tr>
+    <tr><td><code>[abc]</code></td><td>Un d'aquests caràcters: a, b o c</td></tr>
+    <tr><td><code>[a-z]</code>, <code>[0-9]</code>, <code>[A-Z]</code></td><td>Un caràcter d'aquest interval</td></tr>
+    <tr><td><code>[^abc]</code></td><td>Qualsevol caràcter excepte a, b i c</td></tr>
+    <tr><td><code>\.</code>, <code>\/</code>, <code>\(</code>...</td><td>El caràcter literal (escapat amb <code>\</code>)</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Els caràcters amb significat especial (<code>. * + ? ^ $ ( ) [ ] { } | \ /</code>) s'han d'escapar amb <code>\</code> si els vols literalment: <code>/\d+\.\d+/</code> busca un número amb punt decimal.</p>
+      <h2 id="quantificadors">Quantificadors</h2>
+      <p>Indiquen quantes vegades es repeteix el que tenen just al davant:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Quantificador</th><th>Vegades</th><th>Exemple</th></tr></thead>
+  <tbody>
+    <tr><td><code>+</code></td><td>Una o més</td><td><code>/\d+/</code>: un o més dígits</td></tr>
+    <tr><td><code>*</code></td><td>Zero o més</td><td><code>/a*/</code></td></tr>
+    <tr><td><code>?</code></td><td>Zero o una (opcional)</td><td><code>/colou?r/</code>: color o colour</td></tr>
+    <tr><td><code>{n}</code></td><td>Exactament n</td><td><code>/\d{5}/</code>: cinc xifres</td></tr>
+    <tr><td><code>{n,m}</code></td><td>Entre n i m</td><td><code>/\d{2,4}/</code></td></tr>
+    <tr><td><code>{n,}</code></td><td>n o més</td><td><code>/\w{8,}/</code></td></tr>
+  </tbody>
+</table>
+</div>
+      <h2 id="ancores">Àncores: principi i final</h2>
+      <p><code>^</code> marca el <strong>principi</strong> del text i <code>$</code>, el <strong>final</strong>. Per <strong>validar</strong> un text sencer, posa-les sempre: si no, n'hi ha prou que el patró aparegui en algun lloc.</p>
+      <pre><code>/\d{5}/.test("080011")       // true: conté cinc xifres seguides
+/^\d{5}$/.test("080011")     // false: el text sencer ha de ser cinc xifres
+/^\d{5}$/.test("08001")      // true</code></pre>
+      <p><code>\b</code> marca el límit d'una paraula: <code>/\bcat\b/</code> troba «cat» però no «català».</p>
+      <h2 id="grups">Grups i alternatives</h2>
+      <ul>
+        <li><code>(...)</code> agrupa una part del patró (per aplicar-hi un quantificador o per extreure-la).</li>
+        <li><code>|</code> vol dir «o»: <code>/^(dilluns|dimarts)$/</code>.</li>
+        <li><code>(?&lt;nom&gt;...)</code> és un grup amb nom (ES2018).</li>
+      </ul>
+      <pre><code>const data = "13/12/2026";
+const resultat = data.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+console.log(resultat[1], resultat[2], resultat[3]);   // "13" "12" "2026"
+
+const ambNoms = data.match(/^(?&lt;dia&gt;\d{2})\/(?&lt;mes&gt;\d{2})\/(?&lt;any&gt;\d{4})$/);
+console.log(ambNoms.groups.any);                      // "2026"</code></pre>
+      <h2 id="flags">Flags</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Flag</th><th>Efecte</th></tr></thead>
+  <tbody>
+    <tr><td><code>i</code></td><td>No distingeix majúscules i minúscules</td></tr>
+    <tr><td><code>g</code></td><td>Global: totes les coincidències, no només la primera</td></tr>
+    <tr><td><code>m</code></td><td>Multilínia: <code>^</code> i <code>$</code> marquen el principi i el final de cada línia</td></tr>
+    <tr><td><code>s</code></td><td>El punt <code>.</code> també coincideix amb el salt de línia</td></tr>
+    <tr><td><code>u</code></td><td>Mode Unicode: tracta bé els emojis i permet <code>\p{L}</code> (qualsevol lletra, amb accents)</td></tr>
+    <tr><td><code>v</code></td><td>Versió millorada d'<code>u</code> (ES2024), amb operacions entre classes</td></tr>
+    <tr><td><code>y</code>, <code>d</code></td><td>Cerca a partir d'una posició exacta; posicions dels grups (ús avançat)</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Per acceptar lletres amb accents (<code>\w</code> no ho fa), fes servir <code>/^\p{L}+$/u</code>.</p>
+      <h2 id="metodes">Mètodes</h2>
+      <pre><code>const text = "Aula 12, aula 7 i aula 104";
+
+/\d+/.test(text)                   // true: hi ha algun número?
+text.match(/\d+/)                  // ["12", ...]: la primera coincidència, amb detalls
+text.match(/\d+/g)                 // ["12", "7", "104"]: totes (amb g)
+text.search(/\d+/)                 // 5: la posició de la primera
+text.replace(/aula/gi, "sala")     // "sala 12, sala 7 i sala 104"
+"a, b;c  d".split(/[,;\s]+/)       // ["a", "b", "c", "d"]
+
+for (const m of text.matchAll(/aula (\d+)/gi)) {
+  console.log(m[1]);               // "12", "7", "104"
+}</code></pre>
+      <p>A <code>replace</code>, <code>$1</code>, <code>$2</code>... representen els grups:</p>
+      <pre><code>"13/12/2026".replace(/(\d{2})\/(\d{2})\/(\d{4})/, "$3-$2-$1")   // "2026-12-13"</code></pre>
+      <div class="caixa caixa-avis">
+Una regex amb la flag <code>g</code> recorda on s'ha quedat (<code>lastIndex</code>): si fas servir <code>test()</code> diverses vegades amb la mateixa regex <code>g</code>, els resultats van alternant. Per validar, <strong>no posis <code>g</code></strong>.
+</div>
+      <h2 id="pattern">Als formularis: pattern</h2>
+      <p>L'atribut <code>pattern</code> d'un <code>&lt;input&gt;</code> fa servir la mateixa sintaxi (sense barres; el navegador hi afegeix les àncores i la flag <code>v</code>). Al curs d'HTML ja l'has fet servir:</p>
+      <pre><code>&lt;input name="cp" pattern="\d{5}" title="Cinc xifres"&gt;</code></pre>
+      <p>Valida sempre també al servidor: la validació del navegador es pot saltar.</p>
+      <h2 id="consell">Un consell</h2>
+      <p>Les expressions regulars complexes són difícils de llegir. Per a coses com el correu electrònic, un patró senzill (<code>/^[^\s@]+@[^\s@]+\.[^\s@]+$/</code>) és més útil que un de perfecte i il·legible. Eines com regex101.com t'expliquen pas a pas què fa un patró i et deixen provar-lo.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia els textos de prova i mira quins compleixen cada patró.</p>
+      <div class="editor" data-titol="Prova-ho: validar" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const codiPostal = /^\d{5}$/;
+  const correu = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  for (const t of ["08001", "8001", "080011", "08a01"]) {
+    console.log(t, codiPostal.test(t));
+  }
+  for (const t of ["marta@exemple.cat", "marta@exemple", "marta exemple.cat"]) {
+    console.log(t, correu.test(t));
+  }
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Prova altres textos i patrons.</p>
+      <div class="editor" data-titol="Prova-ho: buscar, extreure i substituir" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const text = "Aula 12, aula 7 i aula 104";
+
+  console.log(text.match(/\d+/g));
+  console.log(text.replace(/aula/gi, "sala"));
+
+  for (const m of text.matchAll(/aula (\d+)/gi)) {
+    console.log("Número d'aula:", m[1]);
+  }
+
+  const data = "13/12/2026";
+  console.log(data.replace(/(\d{2})\/(\d{2})\/(\d{4})/, "$3-$2-$1"));
+
+  const parts = data.match(/^(?&lt;dia&gt;\d{2})\/(?&lt;mes&gt;\d{2})\/(?&lt;any&gt;\d{4})$/);
+  console.log(parts.groups);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Escriu al camp i mira com canvia el missatge.</p>
+      <div class="editor" data-titol="Prova-ho: validar mentre escrius" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;label for="cp"&gt;Codi postal:&lt;/label&gt;
+&lt;input id="cp" value="080"&gt;
+&lt;p id="estat"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const input = document.getElementById("cp");
+  const estat = document.getElementById("estat");
+
+  function valida() {
+    estat.textContent = /^\d{5}$/.test(input.value) ? "✓ Vàlid" : "✗ Han de ser cinc xifres";
+  }
+
+  input.addEventListener("input", valida);
+  valida();
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Validar sense àncores</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>/\d{5}/.test("123456789")   // true</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/^\d{5}$/.test("123456789")   // false</code></pre>
+          <p>Sense <code>^</code> i <code>$</code>, n'hi ha prou que el patró hi aparegui.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir la flag g per validar</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const re = /^\d{5}$/g;
+re.test("08001");   // true
+re.test("08001");   // false!</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const re = /^\d{5}$/;</code></pre>
+          <p>Amb <code>g</code>, la regex recorda la posició (<code>lastIndex</code>).</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Oblidar escapar el punt</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>/^\d+.\d+$/.test("12a5")   // true</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/^\d+\.\d+$/.test("12a5")   // false</code></pre>
+          <p>Sense escapar, el <code>.</code> és qualsevol caràcter.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar que \w accepti accents</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>/^\w+$/.test("Núria")   // false</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/^\p{L}+$/u.test("Núria")   // true</code></pre>
+          <p><code>\w</code> només inclou lletres angleses.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>replaceAll amb una regex sense g</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>"a-b-c".replaceAll(/-/, "+")   // TypeError</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>"a-b-c".replaceAll(/-/g, "+")</code></pre>
+          <p><code>replaceAll</code> amb una regex exigeix la flag <code>g</code>.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Una regex és un patró: <code>/patró/flags</code>.</li>
+          <li>Classes: <code>\d</code>, <code>\w</code>, <code>\s</code>, <code>.</code>, <code>[a-z]</code>, <code>[^...]</code>; escapa els caràcters especials amb <code>\</code>.</li>
+          <li>Quantificadors: <code>+</code>, <code>*</code>, <code>?</code>, <code>{n}</code>, <code>{n,m}</code>.</li>
+          <li>Per validar un text sencer: <code>^...$</code>, i sense la flag <code>g</code>.</li>
+          <li><code>test</code> valida; <code>match</code>, <code>matchAll</code> i els grups <code>( )</code> extreuen; <code>replace</code> substitueix (<code>$1</code>, <code>$2</code>...).</li>
+          <li>Flags: <code>i</code>, <code>g</code>, <code>m</code>, <code>s</code>, <code>u</code> (i <code>\p{L}</code> per a lletres amb accents).</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "(function(r){r=new RegExp(r.source,r.flags.replace(&#39;g&#39;,&#39;&#39;).replace(&#39;y&#39;,&#39;&#39;));return [&#39;08001&#39;,&#39;17003&#39;,&#39;25001&#39;].every(function(t){return r.test(t);})&amp;&amp;[&#39;8001&#39;,&#39;080011&#39;,&#39;08a01&#39;,&#39; 08001&#39;,&#39;&#39;].every(function(t){return !r.test(t);});})(reCodiPostal)", "missatge": "Codi postal: accepta 08001, 17003, 25001 i rebutja «8001», «080011», «08a01», « 08001», «»"},
+          {"js": "(function(r){r=new RegExp(r.source,r.flags.replace(&#39;g&#39;,&#39;&#39;).replace(&#39;y&#39;,&#39;&#39;));return [&#39;612345678&#39;,&#39;931234567&#39;,&#39;722000111&#39;,&#39;812345678&#39;].every(function(t){return r.test(t);})&amp;&amp;[&#39;512345678&#39;,&#39;61234567&#39;,&#39;6123456789&#39;,&#39;612 345 678&#39;,&#39;+34612345678&#39;].every(function(t){return !r.test(t);});})(reTelefon)", "missatge": "Telèfon: accepta 612345678, 931234567, 722000111, 812345678 i rebutja «512345678», «61234567», «6123456789», «612 345 678», «+34612345678»"},
+          {"js": "(function(r){r=new RegExp(r.source,r.flags.replace(&#39;g&#39;,&#39;&#39;).replace(&#39;y&#39;,&#39;&#39;));return [&#39;12345678Z&#39;,&#39;00000000T&#39;].every(function(t){return r.test(t);})&amp;&amp;[&#39;1234567Z&#39;,&#39;12345678z&#39;,&#39;12345678&#39;,&#39;123456789Z&#39;,&#39;12345678ZZ&#39;,&#39;A2345678Z&#39;].every(function(t){return !r.test(t);});})(reDni)", "missatge": "DNI: accepta 12345678Z, 00000000T i rebutja «1234567Z», «12345678z», «12345678», «123456789Z», «12345678ZZ», «A2345678Z»"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">Valida les dades d'una matrícula</h3>
+        <p>Escriu tres expressions regulars per validar dades d'un formulari de matrícula. Han de validar el <strong>text sencer</strong>:</p>
+      <ol>
+        <li><code>reCodiPostal</code>: exactament <strong>5 xifres</strong>. Exemple vàlid: <code>08001</code>.</li>
+        <li><code>reTelefon</code>: <strong>9 xifres</strong> i la primera ha de ser <strong>6, 7, 8 o 9</strong>. Exemples vàlids: <code>612345678</code>, <code>931234567</code>.</li>
+        <li><code>reDni</code>: <strong>8 xifres</strong> seguides d'<strong>una lletra majúscula</strong>. Exemple vàlid: <code>12345678Z</code>.</li>
+      </ol>
+      <p>El codi de sota ja les prova amb uns quants exemples i mostra el resultat a la consola. El comprovador en farà servir d'altres.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  const reCodiPostal = /x/;
+  const reTelefon = /x/;
+  const reDni = /x/;
+
+  console.log("08001", reCodiPostal.test("08001"));
+  console.log("612345678", reTelefon.test("612345678"));
+  console.log("12345678Z", reDni.test("12345678Z"));
+  console.log("1234567Z (ha de ser false)", reDni.test("1234567Z"));
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Totes comencen amb <code>^</code> i acaben amb <code>$</code>, perquè el text sencer ha de complir el patró.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Codi postal: <code>/^\d{5}$/</code>. Telèfon: la primera xifra és una de <code>[6-9]</code> i després en venen 8 més.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>DNI: 8 xifres (<code>\d{8}</code>) i una lletra de l'interval <code>[A-Z]</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  const reCodiPostal = /^\d{5}$/;
+  const reTelefon = /^[6-9]\d{8}$/;
+  const reDni = /^\d{8}[A-Z]$/;
+
+  console.log("08001", reCodiPostal.test("08001"));
+  console.log("612345678", reTelefon.test("612345678"));
+  console.log("12345678Z", reDni.test("12345678Z"));
+  console.log("1234567Z (ha de ser false)", reDni.test("1234567Z"));
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Les àncores <code>^</code> i <code>$</code> obliguen que el text sencer tingui la forma indicada, ni un caràcter més ni un de menys. <code>\d{5}</code> són exactament cinc xifres; <code>[6-9]</code> és una sola xifra entre 6 i 9; <code>[A-Z]</code> és una lletra majúscula (sense accents, com les del DNI). Aquest patró només comprova el format: per saber si un DNI és real cal calcular-ne la lletra.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què valida <code>/^\d{3}$/</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Textos que contenen tres xifres</label>
+          <label><input type="radio" name="q1" value="b"> Textos que són exactament tres xifres</label>
+          <label><input type="radio" name="q1" value="c"> Tres lletres</label>
+          <label><input type="radio" name="q1" value="d"> Qualsevol número</label>
+          <p class="explicacio">Les àncores obliguen que sigui el text sencer.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què fa la flag <code>i</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Busca totes les coincidències</label>
+          <label><input type="radio" name="q2" value="b"> Ignora majúscules i minúscules</label>
+          <label><input type="radio" name="q2" value="c"> Mode multilínia</label>
+          <label><input type="radio" name="q2" value="d"> Ignora els espais</label>
+          <p class="explicacio"><code>g</code> és la de totes les coincidències.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què dona <code>"a1b22c333".match(/\d+/g)</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> ["1"]</label>
+          <label><input type="radio" name="q3" value="b"> ["1", "22", "333"]</label>
+          <label><input type="radio" name="q3" value="c"> "122333"</label>
+          <label><input type="radio" name="q3" value="d"> 6</label>
+          <p class="explicacio">Amb <code>g</code>, <code>match</code> dona totes les coincidències.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>4. Com escrius un punt literal en una regex?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>.</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>\.</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>[.]</code> o <code>\.</code></label>
+          <label><input type="radio" name="q4" value="d"> No es pot</label>
+          <p class="explicacio">Dins de <code>[ ]</code> el punt ja és literal; fora, s'ha d'escapar.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. Què dona <code>"2026-12-13".replace(/(\d+)-(\d+)-(\d+)/, "$3/$2/$1")</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> "13/12/2026"</label>
+          <label><input type="radio" name="q5" value="b"> "2026/12/13"</label>
+          <label><input type="radio" name="q5" value="c"> "$3/$2/$1"</label>
+          <label><input type="radio" name="q5" value="d"> Un error</label>
+          <p class="explicacio"><code>$1</code>, <code>$2</code> i <code>$3</code> són els grups.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions">MDN: Expressions regulars (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp">MDN: RegExp</a></li>
+        <li><a href="https://regex101.com/">regex101: provar i entendre patrons</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

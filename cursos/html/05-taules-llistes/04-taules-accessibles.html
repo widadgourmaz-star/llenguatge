@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taules accessibles · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Com fer taules que s&#x27;entenguin amb un lector de pantalla: caption, th amb scope, l&#x27;atribut headers i bones pràctiques.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-05-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Taules accessibles</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="25"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com llegeix una taula una persona que fa servir un lector de pantalla.</li>
+          <li>Com posar un títol a la taula amb <code>&lt;caption&gt;</code>.</li>
+          <li>Com indicar si una capçalera és de columna o de fila amb <code>scope</code>.</li>
+          <li>Com relacionar dades i capçaleres en taules complexes amb <code>headers</code> i <code>id</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="problema">Com «es veu» una taula sense veure-la</h2>
+      <p>Una persona que veu la taula relaciona cada dada amb la seva capçalera d'un cop d'ull. Una persona cega la recorre cel·la a cel·la amb el lector de pantalla, i aquest, per cada dada, li diu a quina fila i columna pertany fent servir les <strong>capçaleres</strong>. Si la taula no té <code>&lt;th&gt;</code>, o les té mal posades, només sentirà una llista de números sense context: «8,5... 7... 9...».</p>
+      <p>Per això les taules ben fetes tenen tres coses: un títol, capçaleres marcades amb <code>&lt;th&gt;</code> i, quan cal, la relació explícita entre capçaleres i dades.</p>
+      <h2 id="caption">El títol de la taula: caption</h2>
+      <p><code>&lt;caption&gt;</code> és el títol visible de la taula. Ha de ser el <strong>primer fill</strong> de <code>&lt;table&gt;</code>:</p>
+      <pre><code>&lt;table&gt;
+  &lt;caption&gt;Notes de la primera avaluació&lt;/caption&gt;
+  &lt;tr&gt;...&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+      <p>Els lectors de pantalla l'anuncien en arribar a la taula, i així l'usuari decideix si l'ha de llegir o la pot saltar. Si vols que la taula tingui un títol, fes servir <code>&lt;caption&gt;</code> en lloc d'un paràgraf o un títol a sobre: queda unit a la taula.</p>
+      <p>L'antic atribut <code>summary</code> de <code>&lt;table&gt;</code> és obsolet: si la taula necessita una explicació, escriu-la al <code>&lt;caption&gt;</code> o en un paràgraf al costat.</p>
+      <h2 id="scope">scope: de qui és aquesta capçalera?</h2>
+      <p>L'atribut <code>scope</code> de <code>&lt;th&gt;</code> diu a quines cel·les s'aplica la capçalera:</p>
+      <ul>
+  <li><code>scope="col"</code>: a totes les cel·les de la seva <strong>columna</strong>.</li>
+  <li><code>scope="row"</code>: a totes les cel·les de la seva <strong>fila</strong>.</li>
+  <li><code>scope="colgroup"</code> i <code>scope="rowgroup"</code>: a un grup de columnes o de files (per exemple, una capçalera amb <code>colspan</code>).</li>
+</ul>
+      <pre><code>&lt;table&gt;
+  &lt;caption&gt;Notes de la primera avaluació&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope="col"&gt;Alumne&lt;/th&gt;
+      &lt;th scope="col"&gt;Programació&lt;/th&gt;
+      &lt;th scope="col"&gt;Bases de dades&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;Marta Vidal&lt;/th&gt;
+      &lt;td&gt;8,5&lt;/td&gt;
+      &lt;td&gt;7&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+      <p>Ara, en arribar al 7, el lector de pantalla pot dir «Marta Vidal, Bases de dades, 7». Si no poses <code>scope</code>, el navegador intenta deduir-ho; en taules senzilles normalment ho encerta, però escriure'l elimina el dubte.</p>
+      <h2 id="headers">Taules complexes: headers i id</h2>
+      <p>Quan una dada depèn de capçaleres que no són a la mateixa fila o columna (per exemple, en taules amb diversos nivells de capçalera), es pot fer la relació explícita: es dona un <code>id</code> a cada <code>&lt;th&gt;</code> i, a cada <code>&lt;td&gt;</code>, l'atribut <code>headers</code> amb la llista d'<code>id</code> de les seves capçaleres, separats per espais.</p>
+      <pre><code>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;td&gt;&lt;/td&gt;
+    &lt;th id="t1" scope="col"&gt;1r trimestre&lt;/th&gt;
+    &lt;th id="t2" scope="col"&gt;2n trimestre&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;th id="ingressos" scope="row"&gt;Ingressos&lt;/th&gt;
+    &lt;td headers="ingressos t1"&gt;12.000 €&lt;/td&gt;
+    &lt;td headers="ingressos t2"&gt;15.500 €&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+      <p>És molta feina i és fàcil equivocar-se. Abans de fer-ho, pregunta't si podries dividir la taula complexa en dues o tres taules senzilles: gairebé sempre és més clar per a tothom.</p>
+      <h2 id="pautes">Altres pautes</h2>
+      <ul>
+  <li><strong>No facis taules per maquetar.</strong> I si n'heretes una en un codi antic, el lector de pantalla l'anunciarà com a taula de dades; mentre no la puguis refer amb CSS, se li pot afegir <code>role="presentation"</code> perquè no ho faci.</li>
+  <li><strong>No deixis cel·les de dades buides</strong> si signifiquen alguna cosa: escriu «—», «0» o «Sense dades» segons el cas.</li>
+  <li><strong>Capçaleres curtes.</strong> Es repeteixen molt quan es llegeix cel·la a cel·la. Si una capçalera ha de ser llarga, l'atribut <code>abbr</code> de <code>&lt;th&gt;</code> en permet donar una versió curta que alguns lectors de pantalla fan servir.</li>
+  <li><strong>No posis taules dins de taules.</strong></li>
+</ul>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Aquesta taula té <code>caption</code>, <code>scope</code> a totes les capçaleres i una cel·la sense dades escrita amb text. Afegeix-hi un alumne més.</p>
+      <div class="editor" data-titol="Prova-ho: una taula accessible">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  table { border-collapse: collapse; }
+  caption { font-weight: bold; padding: 6px; }
+  th, td { border: 1px solid #999; padding: 6px 10px; }
+  td { text-align: right; }
+&lt;/style&gt;
+
+&lt;table&gt;
+  &lt;caption&gt;Notes de la primera avaluació (DAW1)&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope="col"&gt;Alumne&lt;/th&gt;
+      &lt;th scope="col"&gt;Programació&lt;/th&gt;
+      &lt;th scope="col"&gt;Bases de dades&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;Marta Vidal&lt;/th&gt;
+      &lt;td&gt;8,5&lt;/td&gt;
+      &lt;td&gt;7&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;Pau Soler&lt;/th&gt;
+      &lt;td&gt;6&lt;/td&gt;
+      &lt;td&gt;No presentat&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Títol fora de la taula</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;h3&gt;Notes de la primera avaluació&lt;/h3&gt;
+&lt;table&gt;...&lt;/table&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;table&gt;
+  &lt;caption&gt;Notes de la primera avaluació&lt;/caption&gt;
+  ...
+&lt;/table&gt;</code></pre>
+          <p>El títol de fora no queda associat a la taula.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Capçaleres fetes amb td i negreta</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;tr&gt;
+  &lt;td&gt;&lt;b&gt;Alumne&lt;/b&gt;&lt;/td&gt;
+  &lt;td&gt;&lt;b&gt;Nota&lt;/b&gt;&lt;/td&gt;
+&lt;/tr&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;tr&gt;
+  &lt;th scope="col"&gt;Alumne&lt;/th&gt;
+  &lt;th scope="col"&gt;Nota&lt;/th&gt;
+&lt;/tr&gt;</code></pre>
+          <p>Visualment és igual, però el lector de pantalla no sap que són capçaleres.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>caption que no és el primer fill</h3>
+          <p>Si poses el <code>&lt;caption&gt;</code> després de les files, no és vàlid. Ha d'anar just després de <code>&lt;table&gt;</code>.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Els lectors de pantalla llegeixen cada dada amb les seves capçaleres: marca-les sempre amb <code>&lt;th&gt;</code>.</li>
+          <li><code>&lt;caption&gt;</code>, primer fill de <code>&lt;table&gt;</code>, és el títol de la taula.</li>
+          <li><code>scope="col"</code> o <code>scope="row"</code> diu si la capçalera és de columna o de fila.</li>
+          <li>En taules complexes, <code>id</code> a les capçaleres i <code>headers</code> a les dades; millor, divideix la taula.</li>
+          <li>Res de taules per maquetar, ni cel·les buides amb significat, ni taules dins de taules.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "table > caption:first-child", "noBuit": true, "missatge": "Un caption com a primer fill de la taula"},
+          {"selector": "thead th[scope=\"col\"]", "minim": 3, "missatge": "Tres capçaleres de columna amb scope=\"col\" dins del thead"},
+          {"selector": "tbody th[scope=\"row\"]", "minim": 3, "noBuit": true, "missatge": "El nom de cada tarifa com a th amb scope=\"row\""},
+          {"selector": "tbody td", "minim": 6, "maxim": 6, "noBuit": true, "missatge": "Sis cel·les de dades (velocitat i preu de cada tarifa)"},
+          {"selector": "b", "minim": 0, "maxim": 0, "missatge": "Cap etiqueta b"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Fes accessible la taula de preus</h3>
+        <p><strong>Enunciat:</strong> aquesta taula de preus de tarifes de fibra funciona visualment, però no és accessible. Arregla-la:</p>
+      <ol>
+  <li>Afegeix un <code>&lt;caption&gt;</code> amb un títol.</li>
+  <li>Converteix les capçaleres de columna en <code>&lt;th&gt;</code> amb <code>scope="col"</code>.</li>
+  <li>Converteix el nom de cada tarifa (la primera cel·la de cada fila) en <code>&lt;th&gt;</code> amb <code>scope="row"</code>.</li>
+  <li>Separa la fila de capçalera en un <code>&lt;thead&gt;</code> i la resta en un <code>&lt;tbody&gt;</code>.</li>
+  <li>Treu les etiquetes <code>&lt;b&gt;</code>, que ja no fan falta.</li>
+</ol>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;table&gt;
+  &lt;tr&gt;
+    &lt;td&gt;&lt;b&gt;Tarifa&lt;/b&gt;&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Velocitat&lt;/b&gt;&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Preu al mes&lt;/b&gt;&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Bàsica&lt;/td&gt;
+    &lt;td&gt;300 Mb&lt;/td&gt;
+    &lt;td&gt;25 €&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Plus&lt;/td&gt;
+    &lt;td&gt;600 Mb&lt;/td&gt;
+    &lt;td&gt;32 €&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Màxima&lt;/td&gt;
+    &lt;td&gt;1 Gb&lt;/td&gt;
+    &lt;td&gt;40 €&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>El <code>&lt;caption&gt;</code> va just després de <code>&lt;table&gt;</code>, abans del <code>&lt;thead&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Cada fila del cos queda així: <code>&lt;th scope="row"&gt;Bàsica&lt;/th&gt;</code> i dos <code>&lt;td&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;table&gt;
+  &lt;caption&gt;Tarifes de fibra&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope="col"&gt;Tarifa&lt;/th&gt;
+      &lt;th scope="col"&gt;Velocitat&lt;/th&gt;
+      &lt;th scope="col"&gt;Preu al mes&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;Bàsica&lt;/th&gt;
+      &lt;td&gt;300 Mb&lt;/td&gt;
+      &lt;td&gt;25 €&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;Plus&lt;/th&gt;
+      &lt;td&gt;600 Mb&lt;/td&gt;
+      &lt;td&gt;32 €&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;Màxima&lt;/th&gt;
+      &lt;td&gt;1 Gb&lt;/td&gt;
+      &lt;td&gt;40 €&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> ara el lector de pantalla anuncia «Tarifes de fibra» en arribar a la taula, i quan l'usuari és a «32 €» pot dir «Plus, Preu al mes, 32 €». La negreta ja la posa el navegador a les <code>&lt;th&gt;</code>, i qualsevol altre estil es farà amb CSS.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. On ha d'anar el <code>&lt;caption&gt;</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Just abans de <code>&lt;table&gt;</code></label>
+          <label><input type="radio" name="q1" value="b"> Com a primer fill de <code>&lt;table&gt;</code></label>
+          <label><input type="radio" name="q1" value="c"> Dins del primer <code>&lt;th&gt;</code></label>
+          <p class="explicacio">Ha de ser el primer element dins de la taula.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Què indica <code>scope="row"</code> en un <code>&lt;th&gt;</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Que és la capçalera de totes les cel·les de la seva fila</label>
+          <label><input type="radio" name="q2" value="b"> Que la cel·la ocupa tota la fila</label>
+          <label><input type="radio" name="q2" value="c"> Que la fila es pot ordenar</label>
+          <p class="explicacio">Per ocupar la fila sencera es fa servir <code>colspan</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. En una taula complexa, com relaciones una dada amb les seves capçaleres de manera explícita?</legend>
+          <label><input type="radio" name="q3" value="a"> Amb <code>scope</code> a la dada</label>
+          <label><input type="radio" name="q3" value="b"> Amb <code>headers</code> a la dada, que llista els <code>id</code> de les capçaleres</label>
+          <label><input type="radio" name="q3" value="c"> Amb <code>for</code> a la dada</label>
+          <p class="explicacio">Cada <code>&lt;th&gt;</code> té un <code>id</code>, i el <code>&lt;td&gt;</code> els llista a <code>headers</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què és millor fer amb una taula molt complexa, amb capçaleres de diversos nivells?</legend>
+          <label><input type="radio" name="q4" value="a"> Convertir-la en una imatge</label>
+          <label><input type="radio" name="q4" value="b"> Dividir-la, si es pot, en diverses taules senzilles</label>
+          <label><input type="radio" name="q4" value="c"> Treure totes les capçaleres</label>
+          <p class="explicacio">Les taules senzilles s'entenen millor, amb lector de pantalla i sense.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Table_accessibility">Taules HTML i accessibilitat (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/th">L'element th</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/caption">L'element caption</a></li>
+        <li><a href="https://www.w3.org/WAI/tutorials/tables/">Tutorial de taules accessibles (W3C WAI)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

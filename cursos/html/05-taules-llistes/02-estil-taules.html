@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estil de les taules · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Com donar estil a una taula amb CSS: vores, border-collapse, padding, espaiat, mides, alineació, files de colors alterns i columnes amb colgroup.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-05-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Estil de les taules</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="25"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com posar vores a una taula i unir-les amb <code>border-collapse</code>.</li>
+          <li>Com controlar l'espai de dins (<code>padding</code>) i d'entre les cel·les (<code>border-spacing</code>).</li>
+          <li>Com donar amplada i alçada a taules, columnes i files.</li>
+          <li>Com fer files de colors alterns i ressaltar la fila on és el ratolí.</li>
+          <li>Com donar estil a columnes senceres amb <code>&lt;colgroup&gt;</code> i <code>&lt;col&gt;</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <p>Tot l'aspecte d'una taula es controla amb CSS. Els antics atributs de <code>&lt;table&gt;</code> com <code>border</code>, <code>cellpadding</code>, <code>cellspacing</code>, <code>bgcolor</code> o <code>width</code> són obsolets.</p>
+      <h2 id="vores">Vores</h2>
+      <p>La propietat <code>border</code> es posa a la taula i a les cel·les:</p>
+      <pre><code>table, th, td {
+  border: 1px solid #999;
+}</code></pre>
+      <p>Per defecte, cada cel·la té la seva pròpia vora, separada de la del costat: es veuen <strong>línies dobles</strong>. Per unir-les en una de sola, fes servir <code>border-collapse</code> a la taula:</p>
+      <pre><code>table {
+  border-collapse: collapse;
+}</code></pre>
+      <p>Si vols només línies horitzontals, posa la vora només a sota de cada cel·la: <code>border-bottom: 1px solid #ccc;</code>.</p>
+      <h2 id="espais">Espai dins i entre les cel·les</h2>
+      <ul>
+  <li><code>padding</code> a <code>th</code> i <code>td</code>: l'espai entre el text i la vora de la cel·la. Sense padding, el text queda enganxat a la vora i la taula costa de llegir.</li>
+  <li><code>border-spacing</code> a <code>table</code>: l'espai <strong>entre</strong> cel·les. Només funciona quan les vores estan separades (sense <code>border-collapse: collapse</code>).</li>
+</ul>
+      <pre><code>th, td { padding: 8px 12px; }
+table { border-spacing: 4px; }</code></pre>
+      <h2 id="mides">Mides i alineació</h2>
+      <pre><code>table { width: 100%; }          /* la taula ocupa tota l'amplada disponible */
+th { width: 30%; }              /* amplada d'una columna */
+tr { height: 40px; }            /* alçada de les files */
+td { text-align: right; }       /* alineació horitzontal */
+td { vertical-align: top; }     /* alineació vertical */</code></pre>
+      <p>Per defecte, el text de <code>&lt;th&gt;</code> va centrat i en negreta, i el de <code>&lt;td&gt;</code>, a l'esquerra. Una bona pràctica: alinea els <strong>números a la dreta</strong>, perquè les xifres quedin una sota l'altra i es puguin comparar.</p>
+      <h2 id="zebra">Files de colors alterns</h2>
+      <p>En taules llargues, alternar el color de les files ajuda a seguir una fila amb la vista. Es fa amb el selector <code>:nth-child()</code>:</p>
+      <pre><code>tbody tr:nth-child(even) {
+  background-color: #f2f4f8;   /* les files parelles */
+}
+tbody tr:hover {
+  background-color: #e8eefc;   /* la fila on és el ratolí */
+}</code></pre>
+      <p><code>even</code> selecciona les parelles i <code>odd</code>, les senars. Els selectors com aquest els veuràs a fons al curs de CSS.</p>
+      <h2 id="colgroup">Estil per columnes: colgroup i col</h2>
+      <p>Com que no hi ha elements de columna, per donar estil a una columna sencera s'afegeix un <code>&lt;colgroup&gt;</code> just després de l'obertura de <code>&lt;table&gt;</code> (i després del <code>&lt;caption&gt;</code>, si n'hi ha). Dins, un <code>&lt;col&gt;</code> per cada columna, en ordre:</p>
+      <pre><code>&lt;table&gt;
+  &lt;colgroup&gt;
+    &lt;col&gt;
+    &lt;col style="background-color: #fdf6e3;"&gt;
+    &lt;col span="2" style="width: 20%;"&gt;
+  &lt;/colgroup&gt;
+  &lt;tr&gt;...&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+      <ul>
+  <li><code>&lt;col&gt;</code> és un element buit.</li>
+  <li>L'atribut <code>span</code> fa que un <code>&lt;col&gt;</code> representi diverses columnes seguides.</li>
+  <li>Un <code>&lt;col&gt;</code> sense estil serveix per «saltar» una columna.</li>
+</ul>
+      <div class="caixa caixa-avis">
+  <p class="caixa-titol">Només unes quantes propietats</p>
+  <p>Un <code>&lt;col&gt;</code> només admet algunes propietats CSS: <code>background</code>, <code>border</code>, <code>width</code> i <code>visibility</code>. Per canviar, per exemple, el color del text o l'alineació d'una columna, has de seleccionar les cel·les d'aquella columna, per exemple amb <code>td:nth-child(3)</code>.</p>
+</div>
+      <h2 id="mobil">Taules en pantalles petites</h2>
+      <p>Una taula amb moltes columnes no cap en un mòbil. La solució més senzilla és posar-la dins d'un contenidor que es pugui desplaçar en horitzontal:</p>
+      <pre><code>&lt;div style="overflow-x: auto;"&gt;
+  &lt;table&gt;...&lt;/table&gt;
+&lt;/div&gt;</code></pre>
+      <p>És el que fa CodiClar amb les taules de les lliçons: prova-ho fent la finestra estreta.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Treu la línia <code>border-collapse: collapse;</code> per veure les vores dobles. Canvia <code>even</code> per <code>odd</code>.</p>
+      <div class="editor" data-titol="Prova-ho: estil de taules">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #bbb; padding: 8px 12px; }
+  thead th { background-color: #1d4ed8; color: white; }
+  td:nth-child(3) { text-align: right; }
+  tbody tr:nth-child(even) { background-color: #f2f4f8; }
+  tbody tr:hover { background-color: #fff4cc; }
+&lt;/style&gt;
+
+&lt;table&gt;
+  &lt;colgroup&gt;
+    &lt;col style="width: 40%;"&gt;
+    &lt;col&gt;
+    &lt;col style="background-color: #e7f6ec;"&gt;
+  &lt;/colgroup&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;Producte&lt;/th&gt;&lt;th&gt;Categoria&lt;/th&gt;&lt;th&gt;Preu&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;Ratolí sense fil&lt;/td&gt;&lt;td&gt;Perifèrics&lt;/td&gt;&lt;td&gt;15,90 €&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Disc SSD 1 TB&lt;/td&gt;&lt;td&gt;Emmagatzematge&lt;/td&gt;&lt;td&gt;79,00 €&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Commutador 8 ports&lt;/td&gt;&lt;td&gt;Xarxes&lt;/td&gt;&lt;td&gt;24,50 €&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Cable de xarxa 5 m&lt;/td&gt;&lt;td&gt;Xarxes&lt;/td&gt;&lt;td&gt;6,99 €&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fer servir l'atribut border de table</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;table border="1" cellpadding="5"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;style&gt;
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid #999; padding: 5px; }
+&lt;/style&gt;</code></pre>
+          <p>Aquests atributs són obsolets: l'estil va al CSS.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar que border-spacing funcioni amb collapse</h3>
+          <p>Amb <code>border-collapse: collapse</code> les cel·les comparteixen vora i no hi ha espai entre elles, així que <code>border-spacing</code> no fa res.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Canviar el color del text amb col</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;col style="color: red;"&gt;</code></pre>
+          <p><code>color</code> no és una de les propietats que admet <code>&lt;col&gt;</code>. Fes servir un selector de cel·les, com <code>td:nth-child(2) { color: red; }</code>.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Vores: <code>border</code> a <code>table</code>, <code>th</code> i <code>td</code>; <code>border-collapse: collapse</code> per evitar vores dobles.</li>
+          <li><code>padding</code> a les cel·les; <code>border-spacing</code> entre cel·les (només amb vores separades).</li>
+          <li>Mides amb <code>width</code> i <code>height</code>; números alineats a la dreta.</li>
+          <li>Files alternes amb <code>tr:nth-child(even)</code> i ressaltat amb <code>tr:hover</code>.</li>
+          <li><code>&lt;colgroup&gt;</code> i <code>&lt;col&gt;</code> per a fons, vores i amplades de columnes senceres.</li>
+          <li>Taules amples dins d'un contenidor amb <code>overflow-x: auto</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"patro": "border-collapse", "missatge": "Vores simples amb border-collapse: collapse"},
+          {"patro": "padding", "missatge": "Un padding a les cel·les"},
+          {"patro": "nth-child", "missatge": "Files alternes amb nth-child"},
+          {"patro": "text-align", "missatge": "La columna dels punts alineada amb text-align"},
+          {"selector": "table > colgroup", "missatge": "Un colgroup dins de la taula"},
+          {"selector": "colgroup > col[span=\"2\"]", "missatge": "Un col amb span=\"2\" per a les dues primeres columnes"},
+          {"selector": "colgroup > col", "minim": 2, "missatge": "Dos col dins del colgroup"},
+          {"selector": "tbody tr", "minim": 4, "missatge": "Les quatre files del cos"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La classificació de la lliga d'esports electrònics</h3>
+        <p><strong>Enunciat:</strong> dona estil a aquesta taula (ja té l'HTML). Afegeix un <code>&lt;style&gt;</code> i un <code>&lt;colgroup&gt;</code> per aconseguir:</p>
+      <ol>
+  <li>Vores simples (no dobles) a totes les cel·les, i un <code>padding</code> a les cel·les.</li>
+  <li>La capçalera amb un color de fons i el text en un color que hi contrasti.</li>
+  <li>Les files parelles del cos amb un fons diferent.</li>
+  <li>La columna dels punts (l'última) alineada a la dreta.</li>
+  <li>Un <code>&lt;colgroup&gt;</code> amb un <code>&lt;col&gt;</code> per a les dues primeres columnes (amb <code>span</code>) i un altre per als punts amb un color de fons.</li>
+</ol>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;Posició&lt;/th&gt;&lt;th&gt;Equip&lt;/th&gt;&lt;th&gt;Punts&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;Institut Exemple&lt;/td&gt;&lt;td&gt;27&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;Escola del Port&lt;/td&gt;&lt;td&gt;24&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;Centre Tecnològic&lt;/td&gt;&lt;td&gt;19&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;4&lt;/td&gt;&lt;td&gt;Institut de la Vall&lt;/td&gt;&lt;td&gt;12&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Per seleccionar l'última columna: <code>td:nth-child(3)</code> o <code>td:last-child</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>El <code>&lt;colgroup&gt;</code> va just després de <code>&lt;table&gt;</code>, abans del <code>&lt;thead&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid #bbb; padding: 6px 12px; }
+  thead th { background-color: #1c2230; color: white; }
+  tbody tr:nth-child(even) { background-color: #f2f4f8; }
+  td:last-child { text-align: right; }
+&lt;/style&gt;
+
+&lt;table&gt;
+  &lt;colgroup&gt;
+    &lt;col span="2"&gt;
+    &lt;col style="background-color: #fdf6e3;"&gt;
+  &lt;/colgroup&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;Posició&lt;/th&gt;&lt;th&gt;Equip&lt;/th&gt;&lt;th&gt;Punts&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;Institut Exemple&lt;/td&gt;&lt;td&gt;27&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;Escola del Port&lt;/td&gt;&lt;td&gt;24&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;Centre Tecnològic&lt;/td&gt;&lt;td&gt;19&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;4&lt;/td&gt;&lt;td&gt;Institut de la Vall&lt;/td&gt;&lt;td&gt;12&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>border-collapse</code> uneix les vores, el <code>padding</code> dona aire al text, <code>nth-child(even)</code> pinta les files parelles i <code>td:last-child</code> alinea els punts a la dreta. El <code>&lt;colgroup&gt;</code> salta les dues primeres columnes amb un sol <code>&lt;col span="2"&gt;</code> i dona fons a la tercera. Fixa't que el fons de les files parelles es veu per sobre del de la columna: el fons de les files es pinta damunt del de les columnes.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què fa <code>border-collapse: collapse</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Amaga les vores</label>
+          <label><input type="radio" name="q1" value="b"> Uneix les vores de les cel·les en una sola línia</label>
+          <label><input type="radio" name="q1" value="c"> Fa la taula més estreta</label>
+          <p class="explicacio">Sense aquesta propietat, cada cel·la té la seva vora i es veuen línies dobles.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Quina propietat posa espai entre el text d'una cel·la i la seva vora?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>padding</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>border-spacing</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>margin</code></label>
+          <p class="explicacio"><code>border-spacing</code> és l'espai entre cel·les.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quin selector pinta les files parelles del cos de la taula?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>tbody tr:even</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>tbody tr:nth-child(even)</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>tbody tr.parell</code></label>
+          <p class="explicacio"><code>:nth-child(even)</code> selecciona els elements en posició parella.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>4. Quina d'aquestes propietats <strong>no</strong> funciona en un <code>&lt;col&gt;</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>background-color</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>width</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>color</code></label>
+          <p class="explicacio"><code>&lt;col&gt;</code> només admet <code>background</code>, <code>border</code>, <code>width</code> i <code>visibility</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Tables">Donar estil a taules (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/border-collapse">La propietat border-collapse</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/col">L'element col</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

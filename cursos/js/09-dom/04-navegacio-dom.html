@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navegació pel DOM · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Moure&#x27;s per l&#x27;arbre del DOM a partir d&#x27;un element: pare, fills i germans, la diferència entre nodes i elements, closest i contains, i les propietats dels nodes (nodeType, nodeName).">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-09-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Navegació pel DOM</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="50"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Arribar al pare, als fills i als germans d'un element.</li>
+          <li>Distingir les propietats que inclouen nodes de text de les que només donen elements.</li>
+          <li>Fer servir <code>closest</code> per trobar el contenidor d'un element.</li>
+          <li>Reconèixer el tipus d'un node amb <code>nodeType</code> i <code>nodeName</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="perque">Per què navegar</h2>
+      <p>Seleccionar amb <code>querySelector</code> va bé quan saps què busques. Però sovint tens un element i necessites <strong>els que té al voltant</strong>: la fila on hi ha el botó que s'ha clicat, l'element següent d'una llista, el pare per afegir-hi un germà... Per a això, cada node té propietats que apunten als seus "familiars" de l'arbre.</p>
+      <h2 id="elements">Navegar per elements</h2>
+      <p>Aquestes propietats només tenen en compte els <strong>elements</strong> (ignoren els textos i comentaris), i són les que faràs servir gairebé sempre:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Propietat</th><th>Què torna</th></tr></thead>
+  <tbody>
+    <tr><td><code>element.parentElement</code></td><td>L'element pare</td></tr>
+    <tr><td><code>element.children</code></td><td>Els elements fills (<code>HTMLCollection</code> viva)</td></tr>
+    <tr><td><code>element.firstElementChild</code></td><td>El primer element fill</td></tr>
+    <tr><td><code>element.lastElementChild</code></td><td>L'últim element fill</td></tr>
+    <tr><td><code>element.nextElementSibling</code></td><td>El germà següent</td></tr>
+    <tr><td><code>element.previousElementSibling</code></td><td>El germà anterior</td></tr>
+    <tr><td><code>element.childElementCount</code></td><td>Quants elements fills té</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Si no n'hi ha cap (el primer no té germà anterior, per exemple), tornen <code>null</code>.</p>
+      <pre><code>&lt;ul id="dies"&gt;
+  &lt;li&gt;Dilluns&lt;/li&gt;
+  &lt;li id="dt"&gt;Dimarts&lt;/li&gt;
+  &lt;li&gt;Dimecres&lt;/li&gt;
+&lt;/ul&gt;
+
+const dt = document.getElementById("dt");
+dt.parentElement.id;                    // "dies"
+dt.previousElementSibling.textContent;  // "Dilluns"
+dt.nextElementSibling.textContent;      // "Dimecres"
+dt.nextElementSibling.nextElementSibling;   // null
+
+const llista = dt.parentElement;
+llista.children.length;                 // 3
+llista.firstElementChild.textContent;   // "Dilluns"</code></pre>
+      <h2 id="nodes">Navegar per nodes</h2>
+      <p>Hi ha una altra família de propietats, més antiga, que inclou <strong>tots els nodes</strong>, també els de text:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Per nodes</th><th>Per elements</th></tr></thead>
+  <tbody>
+    <tr><td><code>parentNode</code></td><td><code>parentElement</code></td></tr>
+    <tr><td><code>childNodes</code></td><td><code>children</code></td></tr>
+    <tr><td><code>firstChild</code> / <code>lastChild</code></td><td><code>firstElementChild</code> / <code>lastElementChild</code></td></tr>
+    <tr><td><code>nextSibling</code> / <code>previousSibling</code></td><td><code>nextElementSibling</code> / <code>previousElementSibling</code></td></tr>
+  </tbody>
+</table>
+</div>
+      <p>El parany: els <strong>espais i salts de línia</strong> entre etiquetes són nodes de text. A l'exemple anterior, <code>llista.firstChild</code> no és el primer <code>li</code>, sinó el salt de línia que hi ha just després de <code>&lt;ul id="dies"&gt;</code>, i <code>llista.childNodes.length</code> no és 3, sinó 7. Per això, normalment, fes servir les propietats d'<strong>elements</strong>.</p>
+      <h2 id="tipus">De quin tipus és un node</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Propietat</th><th>Exemple</th></tr></thead>
+  <tbody>
+    <tr><td><code>node.nodeType</code></td><td><code>1</code> = element, <code>3</code> = text, <code>8</code> = comentari, <code>9</code> = document</td></tr>
+    <tr><td><code>node.nodeName</code></td><td><code>"LI"</code>, <code>"#text"</code>, <code>"#comment"</code> (els elements, en majúscules)</td></tr>
+    <tr><td><code>element.tagName</code></td><td><code>"LI"</code> (només elements)</td></tr>
+    <tr><td><code>node.nodeValue</code></td><td>El text d'un node de text o comentari; <code>null</code> en un element</td></tr>
+  </tbody>
+</table>
+</div>
+      <pre><code>for (const node of llista.childNodes) {
+  console.log(node.nodeType, node.nodeName);
+}
+// 3 "#text", 1 "LI", 3 "#text", 1 "LI", ...</code></pre>
+      <h2 id="closest">Cap amunt: closest</h2>
+      <p>Com vas veure a la lliçó de seleccionar, <code>closest(selector)</code> puja pels avantpassats fins que en troba un que coincideix (començant pel mateix element). És més robust que encadenar <code>parentElement</code>: si canvies una mica l'HTML (afegeixes un <code>&lt;span&gt;</code> al voltant del botó, per exemple), <code>boto.parentElement.parentElement</code> deixa de funcionar, però <code>boto.closest("tr")</code> continua trobant la fila.</p>
+      <pre><code>boto.addEventListener("click", () =&gt; {
+  const fila = boto.closest("tr");
+  fila.remove();
+});</code></pre>
+      <h2 id="contains">contains</h2>
+      <p><code>a.contains(b)</code> diu si <code>b</code> és dins d'<code>a</code> (o és el mateix <code>a</code>). Serveix, per exemple, per saber si un clic ha estat dins d'un menú:</p>
+      <pre><code>document.querySelector(".menu").contains(element);   // true o false</code></pre>
+      <h2 id="moure">Moure elements amb la navegació</h2>
+      <p>Combinant la navegació amb els mètodes d'inserir de la lliçó anterior es poden reordenar elements. Recorda que inserir un element que ja és a la pàgina <strong>el mou</strong>:</p>
+      <pre><code>// Pujar un element una posició
+const anterior = item.previousElementSibling;
+if (anterior) {
+  anterior.before(item);
+}
+
+// Baixar-lo
+const seguent = item.nextElementSibling;
+if (seguent) {
+  seguent.after(item);
+}</code></pre>
+      <h2 id="colleccions">Col·leccions vives</h2>
+      <p><code>children</code> és una <code>HTMLCollection</code> <strong>viva</strong>: si esborres un fill mentre la recorres amb un índex, els índexs es desplacen i et saltes elements. Si has de modificar mentre recorres, converteix-la abans en array (<code>[...pare.children]</code>).</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia l'element de partida per un altre dia.</p>
+      <div class="editor" data-titol="Prova-ho: pare, fills i germans" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;ul id="dies"&gt;
+  &lt;li&gt;Dilluns&lt;/li&gt;
+  &lt;li id="dt"&gt;Dimarts&lt;/li&gt;
+  &lt;li&gt;Dimecres&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;script&gt;
+  const dt = document.getElementById("dt");
+  console.log("Pare:", dt.parentElement.id);
+  console.log("Anterior:", dt.previousElementSibling.textContent);
+  console.log("Següent:", dt.nextElementSibling.textContent);
+  console.log("Següent del següent:", dt.nextElementSibling.nextElementSibling);
+
+  const llista = dt.parentElement;
+  console.log("children:", llista.children.length, "| childNodes:", llista.childNodes.length);
+  for (const node of llista.childNodes) {
+    console.log(node.nodeType, node.nodeName);
+  }
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Fes clic als botons per moure els elements.</p>
+      <div class="editor" data-titol="Prova-ho: reordenar" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;ol id="ordre"&gt;
+  &lt;li&gt;Marta &lt;button class="amunt"&gt;↑&lt;/button&gt; &lt;button class="avall"&gt;↓&lt;/button&gt;&lt;/li&gt;
+  &lt;li&gt;Pau &lt;button class="amunt"&gt;↑&lt;/button&gt; &lt;button class="avall"&gt;↓&lt;/button&gt;&lt;/li&gt;
+  &lt;li&gt;Laia &lt;button class="amunt"&gt;↑&lt;/button&gt; &lt;button class="avall"&gt;↓&lt;/button&gt;&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;script&gt;
+  document.querySelectorAll(".amunt").forEach((boto) =&gt; {
+    boto.addEventListener("click", () =&gt; {
+      const item = boto.closest("li");
+      const anterior = item.previousElementSibling;
+      if (anterior) {
+        anterior.before(item);
+      }
+    });
+  });
+
+  document.querySelectorAll(".avall").forEach((boto) =&gt; {
+    boto.addEventListener("click", () =&gt; {
+      const item = boto.closest("li");
+      const seguent = item.nextElementSibling;
+      if (seguent) {
+        seguent.after(item);
+      }
+    });
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>firstChild en lloc de firstElementChild</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>llista.firstChild.textContent;   // "\n  " (un salt de línia)</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>llista.firstElementChild.textContent;   // "Dilluns"</code></pre>
+          <p>Els espais entre etiquetes són nodes de text.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Encadenar parentElement</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>boto.parentElement.parentElement.remove();   // es trenca si canvia l'HTML</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>boto.closest("tr").remove();</code></pre>
+          <p><code>closest</code> busca pel selector, no per la distància.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>No comprovar null</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>item.previousElementSibling.before(item);   // TypeError si és el primer</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const anterior = item.previousElementSibling;
+if (anterior) {
+  anterior.before(item);
+}</code></pre>
+          <p>El primer element no té germà anterior.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>parentElement</code>, <code>children</code>, <code>firstElementChild</code>, <code>lastElementChild</code>, <code>nextElementSibling</code> i <code>previousElementSibling</code> naveguen per elements.</li>
+          <li><code>parentNode</code>, <code>childNodes</code>, <code>firstChild</code>, <code>nextSibling</code>... inclouen nodes de text (espais i salts de línia).</li>
+          <li>Si no hi ha l'element buscat, tornen <code>null</code>: comprova-ho.</li>
+          <li><code>nodeType</code> (1 element, 3 text) i <code>nodeName</code> diuen de quin tipus és un node.</li>
+          <li><code>closest</code> busca el contenidor per selector; <code>contains</code> diu si un element és dins d'un altre.</li>
+          <li>Inserir un element existent (<code>before</code>, <code>after</code>) el mou.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "document.getElementById(&#39;total&#39;).textContent.trim() === &#39;4 alumnes&#39;", "missatge": "Al principi, #total mostra «4 alumnes»"},
+          {"js": "document.querySelectorAll(&#39;#classe tr&#39;)[2].querySelector(&#39;.puja&#39;).click(); [...document.querySelectorAll(&#39;#classe tr&#39;)].map((tr) => tr.firstElementChild.textContent).join(&#39;,&#39;) === &#39;Marta,Laia,Pau,Jordi&#39;", "missatge": "↑ a la fila de Laia la puja per sobre de Pau"},
+          {"js": "document.querySelectorAll(&#39;#classe tr&#39;)[0].querySelector(&#39;.puja&#39;).click(); [...document.querySelectorAll(&#39;#classe tr&#39;)].map((tr) => tr.firstElementChild.textContent).join(&#39;,&#39;) === &#39;Marta,Laia,Pau,Jordi&#39;", "missatge": "↑ a la primera fila no fa res"},
+          {"js": "document.querySelectorAll(&#39;#classe tr&#39;)[3].querySelector(&#39;.puja&#39;).click(); document.querySelectorAll(&#39;#classe tr&#39;)[2].querySelector(&#39;.puja&#39;).click(); [...document.querySelectorAll(&#39;#classe tr&#39;)].map((tr) => tr.firstElementChild.textContent).join(&#39;,&#39;) === &#39;Marta,Jordi,Laia,Pau&#39;", "missatge": "Es pot pujar una fila diverses posicions"},
+          {"js": "document.querySelectorAll(&#39;#classe tr&#39;)[1].querySelector(&#39;.elimina&#39;).click(); [...document.querySelectorAll(&#39;#classe tr&#39;)].map((tr) => tr.firstElementChild.textContent).join(&#39;,&#39;) === &#39;Marta,Laia,Pau&#39; &amp;&amp; document.getElementById(&#39;total&#39;).textContent.trim() === &#39;3 alumnes&#39;", "missatge": "Elimina esborra la fila i #total mostra «3 alumnes»"},
+          {"js": "document.querySelectorAll(&#39;#classe tr&#39;)[0].querySelector(&#39;.elimina&#39;).click(); [...document.querySelectorAll(&#39;#classe tr&#39;)].map((tr) => tr.firstElementChild.textContent).join(&#39;,&#39;) === &#39;Laia,Pau&#39; &amp;&amp; document.getElementById(&#39;total&#39;).textContent.trim() === &#39;2 alumnes&#39;", "missatge": "Es poden eliminar més files i el total s&#39;actualitza («2 alumnes»)"},
+          {"patro": "closest(", "missatge": "Fas servir closest"},
+          {"patro": "previousElementSibling", "missatge": "Fas servir previousElementSibling"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Ordenar la classe</h3>
+        <p>A la taula, cada fila té dos botons:</p>
+      <ol>
+        <li><strong>↑</strong> (<code>.puja</code>): puja la fila una posició (la posa abans de la fila anterior). Si ja és la primera, no fa res.</li>
+        <li><strong>Elimina</strong> (<code>.elimina</code>): esborra la fila.</li>
+      </ol>
+      <p>A més, <code>#total</code> ha de mostrar sempre quants alumnes hi ha a la taula (<strong>4 alumnes</strong> al principi) i actualitzar-se després d'eliminar-ne. Fes servir <code>closest</code> per trobar la fila de cada botó, <code>previousElementSibling</code> per a l'anterior i <code>children</code> per comptar.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;Nom&lt;/th&gt;&lt;th&gt;Nota&lt;/th&gt;&lt;th&gt;Accions&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody id="classe"&gt;
+    &lt;tr&gt;&lt;td&gt;Marta&lt;/td&gt;&lt;td&gt;7&lt;/td&gt;&lt;td&gt;&lt;button class="puja"&gt;↑&lt;/button&gt; &lt;button class="elimina"&gt;Elimina&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Pau&lt;/td&gt;&lt;td&gt;4.5&lt;/td&gt;&lt;td&gt;&lt;button class="puja"&gt;↑&lt;/button&gt; &lt;button class="elimina"&gt;Elimina&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Laia&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;td&gt;&lt;button class="puja"&gt;↑&lt;/button&gt; &lt;button class="elimina"&gt;Elimina&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Jordi&lt;/td&gt;&lt;td&gt;6&lt;/td&gt;&lt;td&gt;&lt;button class="puja"&gt;↑&lt;/button&gt; &lt;button class="elimina"&gt;Elimina&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p id="total"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const cos = document.getElementById("classe");
+
+  function actualitzaTotal() {
+    // mostra a #total quants alumnes hi ha
+
+  }
+
+  // botons .puja
+
+  // botons .elimina
+
+  actualitzaTotal();
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>actualitzaTotal: <code>document.getElementById("total").textContent = cos.children.length + " alumnes";</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>document.querySelectorAll(".puja").forEach((boto) =&gt; { boto.addEventListener("click", () =&gt; { ... }); });</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Dins del clic de puja: <code>const fila = boto.closest("tr");</code>, <code>const anterior = fila.previousElementSibling;</code> i, si existeix, <code>anterior.before(fila);</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 4</summary>
+          <div><p>Dins del clic d'elimina: <code>boto.closest("tr").remove();</code> i després <code>actualitzaTotal();</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;Nom&lt;/th&gt;&lt;th&gt;Nota&lt;/th&gt;&lt;th&gt;Accions&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody id="classe"&gt;
+    &lt;tr&gt;&lt;td&gt;Marta&lt;/td&gt;&lt;td&gt;7&lt;/td&gt;&lt;td&gt;&lt;button class="puja"&gt;↑&lt;/button&gt; &lt;button class="elimina"&gt;Elimina&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Pau&lt;/td&gt;&lt;td&gt;4.5&lt;/td&gt;&lt;td&gt;&lt;button class="puja"&gt;↑&lt;/button&gt; &lt;button class="elimina"&gt;Elimina&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Laia&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;td&gt;&lt;button class="puja"&gt;↑&lt;/button&gt; &lt;button class="elimina"&gt;Elimina&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Jordi&lt;/td&gt;&lt;td&gt;6&lt;/td&gt;&lt;td&gt;&lt;button class="puja"&gt;↑&lt;/button&gt; &lt;button class="elimina"&gt;Elimina&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p id="total"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const cos = document.getElementById("classe");
+
+  function actualitzaTotal() {
+    document.getElementById("total").textContent = cos.children.length + " alumnes";
+  }
+
+  document.querySelectorAll(".puja").forEach((boto) =&gt; {
+    boto.addEventListener("click", () =&gt; {
+      const fila = boto.closest("tr");
+      const anterior = fila.previousElementSibling;
+      if (anterior) {
+        anterior.before(fila);
+      }
+    });
+  });
+
+  document.querySelectorAll(".elimina").forEach((boto) =&gt; {
+    boto.addEventListener("click", () =&gt; {
+      boto.closest("tr").remove();
+      actualitzaTotal();
+    });
+  });
+
+  actualitzaTotal();
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Cada botó troba la seva fila amb <code>closest("tr")</code>, sigui on sigui dins de la fila. Per pujar-la, es busca el germà anterior i s'hi insereix la fila al davant: com que la fila ja és a la pàgina, <code>before</code> la mou. La primera fila no té germà anterior (<code>null</code>), i per això cal comprovar-ho. <code>cos.children</code> és una col·lecció viva, així que <code>length</code> sempre dona el nombre de files actual.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quina propietat dona el germà següent ignorant els nodes de text?</legend>
+          <label><input type="radio" name="q1" value="a"> nextSibling</label>
+          <label><input type="radio" name="q1" value="b"> nextElementSibling</label>
+          <label><input type="radio" name="q1" value="c"> nextChild</label>
+          <label><input type="radio" name="q1" value="d"> siblings[1]</label>
+          <p class="explicacio">nextSibling podria ser un salt de línia.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Què torna <code>previousElementSibling</code> del primer fill?</legend>
+          <label><input type="radio" name="q2" value="a"> L'últim fill</label>
+          <label><input type="radio" name="q2" value="b"> El pare</label>
+          <label><input type="radio" name="q2" value="c"> null</label>
+          <label><input type="radio" name="q2" value="d"> undefined</label>
+          <p class="explicacio">No hi ha cap germà anterior.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Per què <code>ul.childNodes.length</code> pot ser més gran que el nombre de <code>li</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Compta també els nodes de text (espais i salts de línia)</label>
+          <label><input type="radio" name="q3" value="b"> Compta els li dues vegades</label>
+          <label><input type="radio" name="q3" value="c"> Compta els atributs</label>
+          <label><input type="radio" name="q3" value="d"> És un error del navegador</label>
+          <p class="explicacio">children només compta elements.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quin <code>nodeType</code> té un element?</legend>
+          <label><input type="radio" name="q4" value="a"> 0</label>
+          <label><input type="radio" name="q4" value="b"> 1</label>
+          <label><input type="radio" name="q4" value="c"> 3</label>
+          <label><input type="radio" name="q4" value="d"> 9</label>
+          <p class="explicacio">3 és text i 9 és el document.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Per què és millor <code>boto.closest("tr")</code> que <code>boto.parentElement.parentElement</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> És més curt d'escriure</label>
+          <label><input type="radio" name="q5" value="b"> Continua funcionant encara que canviï l'estructura de dins de la fila</label>
+          <label><input type="radio" name="q5" value="c"> És més nou</label>
+          <label><input type="radio" name="q5" value="d"> No hi ha cap diferència</label>
+          <p class="explicacio">closest busca pel selector.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/children">MDN: Element.children</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/nextElementSibling">MDN: Element.nextElementSibling</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/nodeType">MDN: Node.nodeType</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/contains">MDN: Node.contains()</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

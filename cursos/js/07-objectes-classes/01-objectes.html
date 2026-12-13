@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Objectes · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Un objecte agrupa dades relacionades en propietats amb nom. Crear objectes, llegir i canviar propietats amb punt i claudàtors, mètodes i this, comprovar si existeix una propietat, l&#x27;encadenament opcional ?., recórrer objectes, desestructurar-los i copiar-los.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-07-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Objectes</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="65"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Crear objectes literals i llegir, canviar, afegir i esborrar propietats.</li>
+          <li>Escriure mètodes i fer servir <code>this</code> per accedir a l'objecte.</li>
+          <li>Comprovar si una propietat existeix i llegir dades niades amb <code>?.</code>.</li>
+          <li>Recórrer un objecte amb <code>Object.keys</code>, <code>Object.values</code> i <code>Object.entries</code>.</li>
+          <li>Desestructurar, copiar i combinar objectes amb <code>...</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">Què és un objecte</h2>
+      <p>Un array guarda valors <strong>per posició</strong>. Un <strong>objecte</strong> guarda valors <strong>per nom</strong>. Cada parella nom-valor és una <strong>propietat</strong>:</p>
+      <pre><code>const alumne = {
+  nom: "Laia Puig",
+  edat: 17,
+  curs: "DAW",
+  repetidor: false
+};</code></pre>
+      <ul>
+        <li>S'escriu entre <strong>claus</strong> <code>{ }</code>, amb les propietats separades per comes.</li>
+        <li>Cada propietat té una <strong>clau</strong> (el nom, sense cometes si és un nom vàlid de variable) i un <strong>valor</strong> de qualsevol tipus: números, textos, arrays, altres objectes, funcions...</li>
+        <li>La coma després de l'última propietat és opcional; moltes guies la posen perquè facilita afegir-ne més.</li>
+      </ul>
+      <p>Els objectes són a tot arreu a JavaScript: <code>console</code>, <code>Math</code>, <code>document</code>, els arrays i les funcions són objectes.</p>
+      <h2 id="accedir">Llegir i canviar propietats</h2>
+      <p>Hi ha dues maneres d'accedir a una propietat:</p>
+      <pre><code>alumne.nom;          // "Laia Puig"  (notació de punt)
+alumne["curs"];      // "DAW"        (notació de claudàtors)
+alumne.telefon;      // undefined (no existeix)</code></pre>
+      <p>La notació de <strong>punt</strong> és la normal. Els <strong>claudàtors</strong> són necessaris quan el nom de la propietat és en una variable o no és un nom vàlid:</p>
+      <pre><code>const camp = "edat";
+alumne[camp];             // 17
+const dades = { "nom complet": "Pau Soler" };
+dades["nom complet"];     // amb un espai, només amb claudàtors</code></pre>
+      <p>Per canviar, afegir o esborrar:</p>
+      <pre><code>alumne.edat = 18;            // canviar
+alumne.email = "laia@exemple.cat";   // afegir (no existia)
+delete alumne.repetidor;     // esborrar</code></pre>
+      <p>Igual que amb els arrays, un objecte declarat amb <code>const</code> es pot modificar; el que no es pot és assignar-hi un objecte nou.</p>
+      <h2 id="curta">Escriptura curta i noms calculats</h2>
+      <p>Si una propietat es diu igual que la variable que conté el valor, n'hi ha prou d'escriure el nom una vegada:</p>
+      <pre><code>const nom = "Pau";
+const curs = "ASIX";
+const alumne = { nom, curs };   // { nom: "Pau", curs: "ASIX" }</code></pre>
+      <p>I amb claudàtors dins del literal, el nom de la propietat es pot calcular:</p>
+      <pre><code>const camp = "nota";
+const resultat = { [camp]: 8 };   // { nota: 8 }</code></pre>
+      <h2 id="metodes">Mètodes i this</h2>
+      <p>Una propietat que conté una funció és un <strong>mètode</strong>. Dins d'un mètode, <strong><code>this</code></strong> és l'objecte amb què s'ha cridat:</p>
+      <pre><code>const alumne = {
+  nom: "Laia",
+  notes: [7, 8.5, 6],
+  mitjana() {
+    let suma = 0;
+    for (const n of this.notes) {
+      suma += n;
+    }
+    return suma / this.notes.length;
+  },
+  saluda() {
+    return "Hola, soc " + this.nom;
+  }
+};
+
+alumne.saluda();   // "Hola, soc Laia"
+alumne.mitjana();  // 7.166...</code></pre>
+      <p><code>mitjana() { ... }</code> és la forma curta de <code>mitjana: function () { ... }</code>.</p>
+      <p><code>this</code> depèn de <strong>com es crida</strong> la funció, no d'on està escrita: a <code>alumne.saluda()</code>, el que hi ha abans del punt és <code>this</code>. Si treus el mètode de l'objecte i el crides sol, es perd:</p>
+      <pre><code>const f = alumne.saluda;
+f();   // this ja no és alumne: "Hola, soc undefined" o un error</code></pre>
+      <p>Per això, els mètodes que fan servir <code>this</code> no s'han d'escriure amb funcions fletxa: les fletxes no tenen <code>this</code> propi.</p>
+      <h2 id="existeix">Existeix aquesta propietat?</h2>
+      <p>Llegir una propietat que no existeix dona <code>undefined</code>, però una propietat pot existir i valer <code>undefined</code>. Per saber-ho del cert:</p>
+      <pre><code>"nom" in alumne;               // true (també mira les heretades)
+Object.hasOwn(alumne, "nom");  // true (només les pròpies)
+"toString" in alumne;          // true: tots els objectes l'hereten
+Object.hasOwn(alumne, "toString");   // false</code></pre>
+      <h2 id="opcional">Encadenament opcional: ?.</h2>
+      <p>Els objectes poden contenir altres objectes. Si una part intermèdia no existeix, llegir-ne una propietat dona un <code>TypeError</code>:</p>
+      <pre><code>const persona = { nom: "Marta", adreca: { ciutat: "Girona" } };
+
+persona.adreca.ciutat;     // "Girona"
+persona.feina.empresa;     // TypeError: Cannot read properties of undefined</code></pre>
+      <p>L'operador <strong><code>?.</code></strong> s'atura i torna <code>undefined</code> si el que té a l'esquerra és <code>null</code> o <code>undefined</code>:</p>
+      <pre><code>persona.feina?.empresa;            // undefined, sense error
+persona.feina?.empresa ?? "Sense feina";   // amb un valor per defecte
+persona.saluda?.();                // crida el mètode només si existeix</code></pre>
+      <p>No el posis a tot arreu: si una dada <strong>hauria</strong> d'existir, és millor que l'error t'avisi.</p>
+      <h2 id="recorrer">Recórrer un objecte</h2>
+      <pre><code>const notes = { Marta: 7, Pau: 5, Laia: 9 };
+
+Object.keys(notes);     // ["Marta", "Pau", "Laia"]
+Object.values(notes);   // [7, 5, 9]
+Object.entries(notes);  // [["Marta", 7], ["Pau", 5], ["Laia", 9]]
+
+for (const [nom, nota] of Object.entries(notes)) {
+  console.log(nom + ": " + nota);
+}</code></pre>
+      <p>Hi ha també el bucle <code>for...in</code>, que recorre les claus, però inclou les propietats heretades: es prefereixen els mètodes d'<code>Object</code>. L'ordre de les claus és el d'inserció, excepte les claus que són números enters, que van primer i ordenades.</p>
+      <h2 id="desestructurar">Desestructuració</h2>
+      <p>Com amb els arrays, però per <strong>nom</strong> en lloc de per posició:</p>
+      <pre><code>const alumne = { nom: "Pau", curs: "ASIX", edat: 17 };
+
+const { nom, curs } = alumne;              // nom = "Pau", curs = "ASIX"
+const { edat: anys } = alumne;             // amb un altre nom: anys = 17
+const { email = "sense email" } = alumne;  // valor per defecte
+const { nom: n, ...resta } = alumne;       // resta = { curs: "ASIX", edat: 17 }</code></pre>
+      <p>És molt habitual als paràmetres de les funcions:</p>
+      <pre><code>function presenta({ nom, curs }) {
+  return nom + " fa " + curs;
+}
+presenta(alumne);   // "Pau fa ASIX"</code></pre>
+      <h2 id="copiar">Copiar i combinar</h2>
+      <p>Com els arrays, els objectes es guarden <strong>per referència</strong>: <code>const b = a;</code> no en fa una còpia, i <code>{ x: 1 } === { x: 1 }</code> és <code>false</code>. Per copiar o combinar, l'operador <code>...</code>:</p>
+      <pre><code>const base = { curs: "DAW", torn: "matí" };
+const copia = { ...base };
+const alumne = { ...base, nom: "Marta", torn: "tarda" };
+// { curs: "DAW", torn: "tarda", nom: "Marta" }: l'última té prioritat</code></pre>
+      <p>La còpia és superficial: els arrays i objectes de dins es comparteixen. Per a una còpia completa, <code>structuredClone(objecte)</code> (lliçó següent).</p>
+      <h2 id="mostrar">Mostrar un objecte</h2>
+      <ul>
+        <li><code>console.log(objecte)</code> el mostra a la consola i el pots desplegar.</li>
+        <li><code>console.table(llistaDObjectes)</code> mostra una llista d'objectes com una taula.</li>
+        <li>A la pàgina, <code>"" + objecte</code> dona <code>"[object Object]"</code>. Per veure'n el contingut com a text, <code>JSON.stringify(objecte)</code> (ho veuràs a la lliçó de JSON).</li>
+      </ul>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Afegeix i esborra propietats, i prova la notació de claudàtors amb una variable.</p>
+      <div class="editor" data-titol="Prova-ho: propietats" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const alumne = {
+    nom: "Laia Puig",
+    edat: 17,
+    curs: "DAW"
+  };
+
+  console.log(alumne.nom, alumne["curs"]);
+
+  alumne.edat = 18;
+  alumne.email = "laia@exemple.cat";
+  console.log(alumne);
+
+  const camp = "edat";
+  console.log(camp + ":", alumne[camp]);
+  console.log("Té telèfon?", "telefon" in alumne, alumne.telefon);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Afegeix una nota amb <code>alumne.notes.push(10)</code> abans de calcular la mitjana.</p>
+      <div class="editor" data-titol="Prova-ho: mètodes i this" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const alumne = {
+    nom: "Laia",
+    notes: [7, 8.5, 6],
+    mitjana() {
+      let suma = 0;
+      for (const n of this.notes) {
+        suma += n;
+      }
+      return suma / this.notes.length;
+    },
+    saluda() {
+      return "Hola, soc " + this.nom;
+    }
+  };
+
+  console.log(alumne.saluda());
+  console.log("Mitjana:", alumne.mitjana().toFixed(2));
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Canvia les dades de <code>persona</code>.</p>
+      <div class="editor" data-titol="Prova-ho: recórrer, desestructurar i ?." data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const notes = { Marta: 7, Pau: 5, Laia: 9 };
+  for (const [nom, nota] of Object.entries(notes)) {
+    console.log(nom + ": " + nota);
+  }
+
+  const persona = { nom: "Marta", adreca: { ciutat: "Girona" } };
+  const { nom, adreca: { ciutat } } = persona;
+  console.log(nom, ciutat);
+  console.log("Empresa:", persona.feina?.empresa ?? "Sense feina");
+
+  console.table([
+    { nom: "Marta", nota: 7 },
+    { nom: "Pau", nota: 5 }
+  ]);
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Punt amb una variable</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const camp = "edat";
+alumne.camp;   // undefined: busca una propietat que es diu "camp"</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>alumne[camp];   // 17</code></pre>
+          <p>Si el nom és en una variable, cal fer servir claudàtors.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Oblidar this dins d'un mètode</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>saluda() {
+  return "Hola, soc " + nom;   // ReferenceError
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>saluda() {
+  return "Hola, soc " + this.nom;
+}</code></pre>
+          <p>Dins del mètode, les propietats de l'objecte es llegeixen amb <code>this.</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Mètode amb funció fletxa</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const a = {
+  nom: "Pau",
+  saluda: () =&gt; "Hola, " + this.nom   // this no és a
+};</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const a = {
+  nom: "Pau",
+  saluda() { return "Hola, " + this.nom; }
+};</code></pre>
+          <p>Les fletxes no tenen <code>this</code> propi.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Igual en lloc de dos punts</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const a = { nom = "Pau" };   // SyntaxError</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const a = { nom: "Pau" };</code></pre>
+          <p>Dins del literal, clau i valor se separen amb <code>:</code>.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>{ clau: valor, ... }</code> crea un objecte. Es llegeix amb <code>obj.clau</code> o <code>obj["clau"]</code>.</li>
+          <li>Assignar crea o canvia una propietat; <code>delete obj.clau</code> l'esborra.</li>
+          <li>Un mètode és una funció dins de l'objecte; <code>this</code> és l'objecte amb què es crida.</li>
+          <li><code>in</code> i <code>Object.hasOwn</code> diuen si una propietat existeix; <code>?.</code> evita errors amb dades que poden faltar.</li>
+          <li><code>Object.keys</code>, <code>Object.values</code> i <code>Object.entries</code> per recórrer-los.</li>
+          <li><code>const { a, b } = obj</code> desestructura; <code>{ ...obj }</code> copia i combina (còpia superficial).</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "alumne.nom === &#39;Laia Puig&#39; &amp;&amp; alumne.curs === &#39;DAW&#39;", "missatge": "alumne té nom «Laia Puig» i curs «DAW»"},
+          {"js": "typeof alumne.mitjana === &#39;function&#39; &amp;&amp; Math.abs(alumne.mitjana() - 21.5 / 3) < 1e-9", "missatge": "mitjana() torna la mitjana de [7, 8.5, 6]"},
+          {"js": "alumne.resum() === &#39;Laia Puig (DAW): 7.17&#39;", "missatge": "resum() torna «Laia Puig (DAW): 7.17»"},
+          {"js": "alumne.afegeixNota(10); alumne.notes.length === 4 &amp;&amp; alumne.mitjana() === 7.875 &amp;&amp; alumne.resum() === &#39;Laia Puig (DAW): 7.88&#39;", "missatge": "Després d&#39;afegeixNota(10), la mitjana és 7.875 i el resum mostra 7.88"},
+          {"js": "alumne.nom = &#39;Pau Soler&#39;; alumne.curs = &#39;ASIX&#39;; alumne.notes = [5, 6]; alumne.resum() === &#39;Pau Soler (ASIX): 5.50&#39;", "missatge": "Si es canvien les dades, resum() fa servir les noves (fas servir this)"},
+          {"js": "alumne.notes = []; alumne.mitjana() === 0", "missatge": "Amb cap nota, mitjana() torna 0"},
+          {"consola": "Laia Puig (DAW): 7.17", "exacte": true, "missatge": "La consola mostra el resum"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La fitxa de l'alumne</h3>
+        <p>Crea un objecte <code>alumne</code> amb:</p>
+      <ul>
+        <li><code>nom</code>: <code>"Laia Puig"</code>, <code>curs</code>: <code>"DAW"</code> i <code>notes</code>: <code>[7, 8.5, 6]</code>.</li>
+        <li>Un mètode <code>afegeixNota(nota)</code> que afegeixi la nota a l'array <code>notes</code>.</li>
+        <li>Un mètode <code>mitjana()</code> que torni la mitjana de les notes (amb un array buit, <code>0</code>).</li>
+        <li>Un mètode <code>resum()</code> que torni un text com <strong>Laia Puig (DAW): 7.17</strong>, amb la mitjana amb dos decimals (<code>toFixed(2)</code>).</li>
+      </ul>
+      <p>Els mètodes han de fer servir <code>this</code>, perquè funcionin encara que es canviïn les dades. Al final, mostra <code>alumne.resum()</code> a la consola.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  const alumne = {
+    // propietats i mètodes aquí
+
+  };
+
+  // console.log(alumne.resum());
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Les propietats: <code>nom: "Laia Puig",</code> <code>curs: "DAW",</code> <code>notes: [7, 8.5, 6],</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>afegeixNota(nota) { this.notes.push(nota); },</code></p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>mitjana: si <code>this.notes.length === 0</code>, torna 0; si no, suma les notes (amb un bucle o <code>reduce</code>) i divideix per <code>this.notes.length</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 4</summary>
+          <div><p><code>resum() { return `${this.nom} (${this.curs}): ${this.mitjana().toFixed(2)}`; }</code> (és una plantilla de text, amb accents greus).</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 5</summary>
+          <div><p>Treu les <code>//</code> de l'últim <code>console.log</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  const alumne = {
+    nom: "Laia Puig",
+    curs: "DAW",
+    notes: [7, 8.5, 6],
+    afegeixNota(nota) {
+      this.notes.push(nota);
+    },
+    mitjana() {
+      if (this.notes.length === 0) {
+        return 0;
+      }
+      const suma = this.notes.reduce((total, n) =&gt; total + n, 0);
+      return suma / this.notes.length;
+    },
+    resum() {
+      return `${this.nom} (${this.curs}): ${this.mitjana().toFixed(2)}`;
+    }
+  };
+
+  console.log(alumne.resum());
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Els mètodes no fan servir els valors escrits a mà, sinó <code>this.nom</code>, <code>this.curs</code> i <code>this.notes</code>: quan es crida <code>alumne.resum()</code>, <code>this</code> és <code>alumne</code> i llegeixen les dades actuals. Per això, si s'afegeix una nota o es canvia el nom, el resum s'actualitza sol. <code>resum</code> fa servir <code>mitjana</code>, també a través de <code>this</code>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Amb <code>const a = { x: 1 };</code>, com es llegeix x si el nom és a la variable <code>k = "x"</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>a.k</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>a[k]</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>a."x"</code></label>
+          <label><input type="radio" name="q1" value="d"> <code>a(k)</code></label>
+          <p class="explicacio">a.k buscaria una propietat que es diu k.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què és <code>this</code> dins de <code>alumne.saluda()</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> La funció saluda</label>
+          <label><input type="radio" name="q2" value="b"> L'objecte alumne</label>
+          <label><input type="radio" name="q2" value="c"> window sempre</label>
+          <label><input type="radio" name="q2" value="d"> undefined</label>
+          <p class="explicacio">El que hi ha abans del punt en la crida.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què dona <code>persona.feina?.empresa</code> si <code>persona</code> no té <code>feina</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Un TypeError</label>
+          <label><input type="radio" name="q3" value="b"> undefined</label>
+          <label><input type="radio" name="q3" value="c"> null</label>
+          <label><input type="radio" name="q3" value="d"> ""</label>
+          <p class="explicacio">?. s'atura i torna undefined.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què torna <code>Object.keys({ a: 1, b: 2 })</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> [1, 2]</label>
+          <label><input type="radio" name="q4" value="b"> ["a", "b"]</label>
+          <label><input type="radio" name="q4" value="c"> 2</label>
+          <label><input type="radio" name="q4" value="d"> { a, b }</label>
+          <p class="explicacio">Object.values tornaria [1, 2].</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Què val <code>c.torn</code> amb <code>const c = { ...{ torn: "matí" }, torn: "tarda" };</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> "matí"</label>
+          <label><input type="radio" name="q5" value="b"> "tarda"</label>
+          <label><input type="radio" name="q5" value="c"> undefined</label>
+          <label><input type="radio" name="q5" value="d"> Error</label>
+          <p class="explicacio">L'última propietat amb el mateix nom guanya.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>6. Amb <code>const { edat: anys } = { edat: 17 };</code>, quina variable es crea?</legend>
+          <label><input type="radio" name="q6" value="a"> edat</label>
+          <label><input type="radio" name="q6" value="b"> anys</label>
+          <label><input type="radio" name="q6" value="c"> totes dues</label>
+          <label><input type="radio" name="q6" value="d"> cap</label>
+          <p class="explicacio">edat: anys vol dir: la propietat edat, a la variable anys.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects">MDN: Treballar amb objectes (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this">MDN: this</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Optional_chaining">MDN: Encadenament opcional (?.)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries">MDN: Object.entries()</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

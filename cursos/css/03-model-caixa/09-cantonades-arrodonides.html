@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cantonades arrodonides · Curs de CSS · CodiClar</title>
+  <meta name="description" content="La propietat border-radius: arrodonir totes les cantonades o cada una per separat, els valors d&#x27;un a quatre, els percentatges per fer cercles i el·lipses, les formes de càpsula, les cantonades el·líptiques amb barra, i com retallar el contingut amb overflow.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-03-09">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Cantonades arrodonides</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="30"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com arrodonir les cantonades amb <code>border-radius</code>.</li>
+          <li>Com donar un radi diferent a cada cantonada.</li>
+          <li>Com fer cercles, el·lipses i formes de càpsula.</li>
+          <li>Com fer que el contingut de dins també quedi arrodonit.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="basic">border-radius</h2>
+      <p><code>border-radius</code> arrodoneix les cantonades d'un element. El valor és el <strong>radi</strong> de la corba: com més gran, més rodona.</p>
+      <pre><code>.targeta {
+  border-radius: 12px;
+}</code></pre>
+      <p>Arrodoneix el fons, la vora i l'ombra. No cal que l'element tingui vora: amb un color de fons, ja es veu.</p>
+      <h2 id="cantonades">Cada cantonada</h2>
+      <p>Igual que el marge i el padding, accepta d'un a quatre valors. Però aquí parlem de <strong>cantonades</strong>, no de costats, i l'ordre comença per la de <strong>dalt a l'esquerra</strong> i gira en el sentit de les agulles del rellotge:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Valors</th><th scope="col">Exemple</th><th scope="col">Significat</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><code>border-radius: 12px</code></td><td>Les quatre cantonades.</td></tr>
+      <tr><td>2</td><td><code>border-radius: 12px 0</code></td><td>Dalt-esquerra i baix-dreta 12px; dalt-dreta i baix-esquerra 0.</td></tr>
+      <tr><td>3</td><td><code>border-radius: 12px 0 4px</code></td><td>Dalt-esquerra 12px; dalt-dreta i baix-esquerra 0; baix-dreta 4px.</td></tr>
+      <tr><td>4</td><td><code>border-radius: 12px 12px 0 0</code></td><td>Dalt-esquerra, dalt-dreta, baix-dreta, baix-esquerra.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>També hi ha una propietat per a cada cantonada: <code>border-top-left-radius</code>, <code>border-top-right-radius</code>, <code>border-bottom-right-radius</code> i <code>border-bottom-left-radius</code>.</p>
+      <pre><code>/* una bombolla de xat: totes rodones menys la de baix a l'esquerra */
+.bombolla {
+  border-radius: 16px 16px 16px 0;
+}</code></pre>
+      <h2 id="cercles">Cercles i el·lipses</h2>
+      <p>Amb <strong>percentatges</strong>, el radi es calcula sobre la mida de l'element (l'horitzontal sobre l'amplada i el vertical sobre l'alçada). Amb <code>50%</code>:</p>
+      <ul>
+  <li>Si l'element és <strong>quadrat</strong>, surt un <strong>cercle</strong>.</li>
+  <li>Si és un <strong>rectangle</strong>, surt una <strong>el·lipse</strong>.</li>
+</ul>
+      <pre><code>.avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;   /* cercle */
+}</code></pre>
+      <p>És la manera habitual de fer fotos de perfil rodones. Si la imatge no és quadrada, combina-ho amb <code>object-fit: cover</code> (ho veuràs al mòdul «Imatges») perquè no es deformi.</p>
+      <h2 id="capsula">Forma de càpsula</h2>
+      <p>Si el radi és més gran del que hi cap, el navegador el <strong>redueix</strong> fins al màxim possible. Per això, un valor molt gran en píxels fa que els extrems siguin semicercles perfectes, sigui quina sigui l'alçada:</p>
+      <pre><code>.etiqueta {
+  border-radius: 999px;   /* forma de càpsula (pill) */
+}</code></pre>
+      <p>Fixa't que no és el mateix que <code>50%</code>: en un rectangle, <code>50%</code> fa una el·lipse, i <code>999px</code> fa una càpsula amb els costats rectes.</p>
+      <h2 id="eliptiques">Cantonades el·líptiques</h2>
+      <p>Amb una <strong>barra</strong>, pots donar un radi horitzontal i un de vertical diferents. Els valors d'abans de la barra són els horitzontals, i els de després, els verticals:</p>
+      <pre><code>.forma {
+  border-radius: 40px / 20px;   /* corbes més amples que altes */
+}</code></pre>
+      <h2 id="retallar">Retallar el contingut</h2>
+      <p><code>border-radius</code> arrodoneix el fons i la vora de l'element, però el <strong>contingut</strong> de dins (una imatge, un fill amb fons) pot sortir per les cantonades. Per retallar-lo, afegeix <code>overflow: hidden</code> al contenidor:</p>
+      <pre><code>.targeta {
+  border-radius: 12px;
+  overflow: hidden;   /* la imatge de dalt també queda arrodonida */
+}</code></pre>
+      <p><code>overflow</code> també amaga tot el que surt de la caixa, així que fes-lo servir quan sàpigues que no tallarà res important. El veuràs a fons a la seva lliçó.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia els valors de cada forma. Prova <code>50%</code> a l'etiqueta (sortirà una el·lipse) i treu l'<code>overflow: hidden</code> de la targeta per veure com la imatge surt per les cantonades.</p>
+      <div class="editor" data-titol="Prova-ho: cantonades i formes">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .formes div {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 6px;
+    background-color: #1d4ed8;
+    color: white;
+    padding: 10px 14px;
+  }
+  .rodona {
+    border-radius: 12px;
+  }
+  .bombolla {
+    border-radius: 16px 16px 16px 0;
+  }
+  .formes .cercle {
+    width: 70px;
+    height: 70px;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .eliptica {
+    border-radius: 40px / 16px;
+  }
+  .etiqueta {
+    border-radius: 999px;
+  }
+  .targeta {
+    width: 240px;
+    border: 2px solid #1d4ed8;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 12px;
+  }
+  .targeta img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .targeta p {
+    margin: 10px;
+  }
+&lt;/style&gt;
+
+&lt;div class="formes"&gt;
+  &lt;div class="rodona"&gt;12px&lt;/div&gt;
+  &lt;div class="bombolla"&gt;Bombolla&lt;/div&gt;
+  &lt;div class="cercle"&gt;&lt;/div&gt;
+  &lt;div class="eliptica"&gt;40px / 16px&lt;/div&gt;
+  &lt;div class="etiqueta"&gt;Càpsula&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="targeta"&gt;
+  &lt;img src="exemple/paisatge.svg" alt="Paisatge de muntanya amb un llac" width="800" height="400"&gt;
+  &lt;p&gt;Targeta amb overflow: hidden.&lt;/p&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Confondre l'ordre amb el dels costats</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>/* volia arrodonir només les de dalt */
+border-radius: 12px 0 12px 0;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>border-radius: 12px 12px 0 0;   /* dalt-esq., dalt-dreta, baix-dreta, baix-esq. */</code></pre>
+          <p>Les cantonades comencen per dalt a l'esquerra i giren com el rellotge.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Cercle amb un element no quadrat</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.avatar { width: 120px; height: 80px; border-radius: 50%; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.avatar { width: 96px; height: 96px; border-radius: 50%; }</code></pre>
+          <p>Amb un rectangle, <code>50%</code> fa una el·lipse.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Càpsula amb 50%</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.etiqueta { border-radius: 50%; }  /* surt un ou */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.etiqueta { border-radius: 999px; }</code></pre>
+          <p>Un valor gran en píxels es redueix al màxim i fa extrems semicirculars.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>La imatge surt per les cantonades</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.targeta { border-radius: 16px; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.targeta { border-radius: 16px; overflow: hidden; }</code></pre>
+          <p>El contingut de dins no es retalla sol.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>border-radius</code> arrodoneix les cantonades; funciona amb fons, vora o totes dues.</li>
+          <li>D'un a quatre valors, començant per dalt a l'esquerra; o propietats com <code>border-top-left-radius</code>.</li>
+          <li><code>50%</code> fa un cercle en un quadrat i una el·lipse en un rectangle.</li>
+          <li>Un valor molt gran (<code>999px</code>) fa una càpsula; amb una barra (<code>40px / 20px</code>) les corbes són el·líptiques.</li>
+          <li>Per arrodonir també el contingut de dins, <code>overflow: hidden</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".avatar", "propietat": "border-top-left-radius", "valor": "50%", "missatge": ".avatar amb border-radius: 50%"},
+          {"css": ".avatar", "propietat": "border-bottom-right-radius", "valor": "50%", "missatge": ".avatar amb les quatre cantonades al 50 %"},
+          {"css": ".perfil", "propietat": "border-top-left-radius", "valor": "12px", "missatge": ".perfil amb border-radius: 12px"},
+          {"css": ".perfil", "propietat": "overflow", "valor": "hidden", "missatge": ".perfil amb overflow: hidden"},
+          {"css": ".etiqueta", "propietat": "border-top-left-radius", "valor": "999px", "missatge": ".etiqueta amb border-radius: 999px"},
+          {"css": ".missatge", "propietat": "border-top-left-radius", "valor": "16px", "missatge": ".missatge amb 16px a dalt a l’esquerra"},
+          {"css": ".missatge", "propietat": "border-top-right-radius", "valor": "16px", "missatge": ".missatge amb 16px a dalt a la dreta"},
+          {"css": ".missatge", "propietat": "border-bottom-right-radius", "valor": "16px", "missatge": ".missatge amb 16px a baix a la dreta"},
+          {"css": ".missatge", "propietat": "border-bottom-left-radius", "valor": "0", "missatge": ".missatge amb 0 a baix a l’esquerra"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">El perfil del fòrum</h3>
+        <p><strong>Enunciat:</strong> dona forma als elements del perfil del fòrum de l'institut:
+<ol>
+  <li><code>.avatar</code> (és quadrat): un <strong>cercle</strong> amb <code>border-radius: 50%</code>.</li>
+  <li><code>.perfil</code>: cantonades de <code>12px</code> i <code>overflow: hidden</code>.</li>
+  <li><code>.etiqueta</code>: forma de càpsula amb <code>border-radius: 999px</code>.</li>
+  <li><code>.missatge</code>: totes les cantonades de <code>16px</code> menys la de <strong>baix a l'esquerra</strong>, que ha de ser <code>0</code>. Fes-ho amb una sola declaració <code>border-radius</code> de quatre valors.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  .perfil {
+    width: 280px;
+    border: 2px solid #0f766e;
+    padding: 12px;
+  }
+  .avatar {
+    width: 80px;
+    height: 80px;
+  }
+  .etiqueta {
+    background-color: #0f766e;
+    color: white;
+    padding: 2px 10px;
+  }
+  .missatge {
+    background-color: #ccfbf1;
+    padding: 10px;
+  }
+&lt;/style&gt;
+
+&lt;div class="perfil"&gt;
+  &lt;img class="avatar" src="exemple/paisatge-quadrat.svg" alt="Foto de perfil de Marta Vidal"&gt;
+  &lt;p&gt;Marta Vidal &lt;span class="etiqueta"&gt;Moderadora&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="missatge"&gt;Recordeu que el fòrum és per a dubtes de classe.&lt;/p&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>El cercle: <code>border-radius: 50%;</code> (l'avatar és quadrat).</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>L'ordre de les cantonades: dalt-esquerra, dalt-dreta, baix-dreta, baix-esquerra.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Per tant: <code>border-radius: 16px 16px 16px 0;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  .perfil {
+    width: 280px;
+    border: 2px solid #0f766e;
+    padding: 12px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+  }
+  .etiqueta {
+    background-color: #0f766e;
+    color: white;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+  .missatge {
+    background-color: #ccfbf1;
+    padding: 10px;
+    border-radius: 16px 16px 16px 0;
+  }
+&lt;/style&gt;
+
+&lt;div class="perfil"&gt;
+  &lt;img class="avatar" src="exemple/paisatge-quadrat.svg" alt="Foto de perfil de Marta Vidal"&gt;
+  &lt;p&gt;Marta Vidal &lt;span class="etiqueta"&gt;Moderadora&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="missatge"&gt;Recordeu que el fòrum és per a dubtes de classe.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> L'avatar és quadrat (80 × 80), i per això el 50 % fa un cercle perfecte. La càpsula manté els extrems semicirculars sigui quina sigui l'alçada del text, i la quarta cantonada a 0 fa que el missatge sembli una bombolla de xat.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quina cantonada és el primer valor de <code>border-radius</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Dalt a la dreta</label>
+          <label><input type="radio" name="q1" value="b"> Dalt a l'esquerra</label>
+          <label><input type="radio" name="q1" value="c"> Baix a l'esquerra</label>
+          <p class="explicacio">Comença a dalt a l'esquerra i gira com el rellotge.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què surt amb <code>border-radius: 50%</code> en un element de 200 × 100 px?</legend>
+          <label><input type="radio" name="q2" value="a"> Un cercle</label>
+          <label><input type="radio" name="q2" value="b"> Una el·lipse</label>
+          <label><input type="radio" name="q2" value="c"> Una càpsula</label>
+          <p class="explicacio">El percentatge horitzontal es calcula sobre l'amplada i el vertical sobre l'alçada.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quin valor fa una forma de càpsula en un botó de qualsevol alçada?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>border-radius: 50%</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>border-radius: 999px</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>border-radius: 1px</code></label>
+          <p class="explicacio">El radi massa gran es redueix fins al màxim: extrems semicirculars.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. La imatge de dins d'una targeta arrodonida surt per les cantonades. Què hi falta?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>overflow: hidden</code> a la targeta</label>
+          <label><input type="radio" name="q4" value="b"> <code>border-radius</code> a la imatge amb 100%</label>
+          <label><input type="radio" name="q4" value="c"> Una vora</label>
+          <p class="explicacio"><code>overflow: hidden</code> retalla el contingut a la forma de la targeta.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-radius">border-radius</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Backgrounds_and_borders">Fons i vores (guia)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

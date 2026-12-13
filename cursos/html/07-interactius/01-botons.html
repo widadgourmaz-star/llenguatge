@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Botons · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="L&#x27;element button: els tipus submit, reset i button, l&#x27;atribut disabled, botons amb icona accessibles, la diferència entre un botó i un enllaç, i com donar-los estil.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-07-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Botons</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="25"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com es fa un botó amb <code>&lt;button&gt;</code> i quins tipus hi ha (<code>submit</code>, <code>reset</code>, <code>button</code>).</li>
+          <li>Per què cal posar <code>type="button"</code> als botons que no envien formularis.</li>
+          <li>Quan fer servir un botó i quan un enllaç.</li>
+          <li>Com fer accessible un botó que només té una icona.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="button">L'element button</h2>
+      <p>Un <strong>botó</strong> fa una <strong>acció</strong>: enviar un formulari, obrir una finestra, afegir un producte al carretó, reproduir un vídeo. Es fa amb l'element <code>&lt;button&gt;</code>:</p>
+      <pre><code>&lt;button type="button"&gt;Afegeix al carretó&lt;/button&gt;</code></pre>
+      <p>Dins del botó hi pot anar text, i també imatges o icones. El navegador ja li dona tot el que necessita: es pot fer servir amb el ratolí, amb el teclat (<kbd>Tab</kbd> per arribar-hi, <kbd>Retorn</kbd> o <kbd>Espai</kbd> per prémer-lo) i els lectors de pantalla l'anuncien com a «botó».</p>
+      <h2 id="tipus">Els tres tipus</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Tipus</th><th scope="col">Què fa</th></tr></thead>
+    <tbody>
+      <tr><td><code>type="submit"</code></td><td>Envia el formulari on és. <strong>És el valor per defecte</strong> dels botons que pertanyen a un formulari.</td></tr>
+      <tr><td><code>type="reset"</code></td><td>Torna tots els camps del formulari al valor inicial. Es fa servir poc: és fàcil prémer-lo sense voler i perdre-ho tot.</td></tr>
+      <tr><td><code>type="button"</code></td><td>No fa res per si sol. L'acció la poses tu amb JavaScript.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <div class="caixa caixa-avis">
+  <p class="caixa-titol">Posa sempre el type</p>
+  <p>Un <code>&lt;button&gt;</code> sense <code>type</code> dins d'un formulari és de tipus <code>submit</code>. Si l'havies pensat per obrir una ajuda o mostrar una contrasenya, en prémer-lo enviarà el formulari i la pàgina es recarregarà. Escriu sempre <code>type="button"</code> als botons que no envien res.</p>
+</div>
+      <h2 id="atributs">Atributs útils</h2>
+      <ul>
+  <li><code>disabled</code>: desactiva el botó. No es pot prémer ni s'hi pot arribar amb el teclat. És booleà: només cal escriure'l.</li>
+  <li><code>name</code> i <code>value</code>: si el botó envia un formulari, s'envia aquesta parella de dades. Serveix per saber quin botó s'ha premut (per exemple, «Desa» o «Esborra»).</li>
+  <li><code>form</code>: associa el botó a un formulari pel seu <code>id</code>, encara que el botó sigui fora del formulari.</li>
+  <li><code>formaction</code>, <code>formmethod</code>, <code>formtarget</code>, <code>formnovalidate</code>: canvien, només per a aquest botó, on i com s'envia el formulari. Els veuràs al mòdul de formularis.</li>
+</ul>
+      <pre><code>&lt;button type="submit"&gt;Desa&lt;/button&gt;
+&lt;button type="button" disabled&gt;Esborra&lt;/button&gt;</code></pre>
+      <h2 id="boto-enllac">Botó o enllaç?</h2>
+      <p>Visualment es poden fer iguals amb CSS, però <strong>no són el mateix</strong>:</p>
+      <ul>
+  <li><strong>Enllaç <code>&lt;a href&gt;</code>:</strong> porta a una altra adreça (una pàgina, un fitxer, una secció). Pregunta't: «Té una URL?».</li>
+  <li><strong>Botó <code>&lt;button&gt;</code>:</strong> fa una acció a la mateixa pàgina o envia un formulari.</li>
+</ul>
+      <p>I mai facis un botó amb un <code>&lt;div&gt;</code> o un <code>&lt;span&gt;</code> amb un clic de JavaScript: no rep el focus amb el teclat, no es prem amb <kbd>Retorn</kbd> i el lector de pantalla no diu que és un botó. L'element <code>&lt;button&gt;</code> ja ho fa tot.</p>
+      <h2 id="icones">Botons amb icona</h2>
+      <p>Un botó que només té una icona (✕, 🔍, ☰) no té <strong>nom accessible</strong>: un lector de pantalla no sap què dir. Dona-li un text que expliqui l'acció. Hi ha dues maneres:</p>
+      <pre><code>&lt;!-- Amb aria-label: el text no es veu, però el lector de pantalla el diu --&gt;
+&lt;button type="button" aria-label="Tanca"&gt;✕&lt;/button&gt;
+
+&lt;!-- Amb un text amagat visualment (amb una classe CSS) --&gt;
+&lt;button type="button"&gt;🔍 &lt;span class="visualment-amagat"&gt;Cerca&lt;/span&gt;&lt;/button&gt;</code></pre>
+      <p>Si hi ha espai, el millor és posar la icona <strong>i</strong> el text visible: ajuda a tothom.</p>
+      <h2 id="input-button">I input type="button"?</h2>
+      <p>També existeix <code>&lt;input type="button" value="Text"&gt;</code>. Fa el mateix, però només pot contenir text (el del <code>value</code>). <code>&lt;button&gt;</code> és més flexible i més fàcil de formatar: avui es fa servir <code>&lt;button&gt;</code>.</p>
+      <h2 id="estil">Donar estil als botons</h2>
+      <pre><code>.boto {
+  background-color: #1d4ed8;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.boto:hover { background-color: #1e40af; }        /* ratolí a sobre */
+.boto:focus-visible { outline: 3px solid #b45309; } /* focus amb el teclat */
+.boto:disabled { opacity: 0.5; cursor: not-allowed; }</code></pre>
+      <p>No treguis mai el contorn del focus (<code>outline: none</code>) sense posar-ne un altre: qui navega amb teclat no sabria on és.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Prem «Suma» i «Reinicia». Fes servir <kbd>Tab</kbd> per moure't pels botons: el desactivat es salta. Prova de treure el <code>disabled</code> o de canviar l'estil.</p>
+      <div class="editor" data-titol="Prova-ho: botons">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  .boto { background: #1d4ed8; color: white; border: none; border-radius: 6px; padding: 0.5rem 1rem; font-size: 1rem; cursor: pointer; }
+  .boto:hover { background: #1e40af; }
+  .boto:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+  .boto:disabled { opacity: 0.5; cursor: not-allowed; }
+&lt;/style&gt;
+
+&lt;p&gt;Comptador: &lt;strong id="comptador"&gt;0&lt;/strong&gt;&lt;/p&gt;
+
+&lt;button type="button" class="boto" id="suma"&gt;Suma 1&lt;/button&gt;
+&lt;button type="button" class="boto" id="reinicia"&gt;Reinicia&lt;/button&gt;
+&lt;button type="button" class="boto" disabled&gt;Desactivat&lt;/button&gt;
+&lt;button type="button" class="boto" aria-label="Tanca"&gt;✕&lt;/button&gt;
+
+&lt;script&gt;
+  let valor = 0;
+  const comptador = document.getElementById("comptador");
+  document.getElementById("suma").addEventListener("click", () =&gt; {
+    valor++;
+    comptador.textContent = valor;
+  });
+  document.getElementById("reinicia").addEventListener("click", () =&gt; {
+    valor = 0;
+    comptador.textContent = valor;
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar el type dins d'un formulari</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;form&gt;
+  &lt;input name="contrasenya" type="password"&gt;
+  &lt;button&gt;Mostra la contrasenya&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;button type="button"&gt;Mostra la contrasenya&lt;/button&gt;</code></pre>
+          <p>Sense <code>type</code>, el botó envia el formulari.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer un botó amb un div</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;div class="boto" onclick="obre()"&gt;Obre&lt;/div&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;button type="button" class="boto"&gt;Obre&lt;/button&gt;</code></pre>
+          <p>El <code>&lt;div&gt;</code> no funciona amb el teclat ni s'anuncia com a botó.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir un enllaç per a una acció</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;a href="#" onclick="afegeix()"&gt;Afegeix al carretó&lt;/a&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;button type="button"&gt;Afegeix al carretó&lt;/button&gt;</code></pre>
+          <p>Si no porta a cap adreça, no és un enllaç.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Botó amb icona i sense nom</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;button type="button"&gt;✕&lt;/button&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;button type="button" aria-label="Tanca"&gt;✕&lt;/button&gt;</code></pre>
+          <p>El lector de pantalla diria només «botó», o el nom del símbol.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>&lt;button&gt;</code> fa una acció; <code>&lt;a href&gt;</code> porta a una adreça.</li>
+          <li>Tipus: <code>submit</code> (per defecte dins d'un formulari), <code>reset</code> i <code>button</code>.</li>
+          <li>Posa sempre <code>type="button"</code> als botons que no envien formularis.</li>
+          <li><code>disabled</code> desactiva el botó; <code>name</code> i <code>value</code> s'envien amb el formulari.</li>
+          <li>Els botons amb només una icona necessiten un nom accessible (<code>aria-label</code> o text amagat).</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "button[type=\"button\"]", "minim": 4, "missatge": "Quatre botons amb type=\"button\""},
+          {"selector": "button[type=\"button\"][disabled]", "noBuit": true, "missatge": "Un botó desactivat (disabled) amb text"},
+          {"selector": "button[aria-label=\"Reprodueix\" i]", "missatge": "El botó ▶ amb aria-label=\"Reprodueix\""},
+          {"patro": "Anterior", "missatge": "El botó «Anterior»"},
+          {"patro": "Següent", "missatge": "El botó «Següent»"},
+          {"selector": "div[onclick], span[onclick], a[onclick]", "maxim": 0, "minim": 0, "missatge": "Cap div, span o enllaç fent de botó"},
+          {"selector": "a", "maxim": 0, "minim": 0, "missatge": "Cap enllaç (aquí no n’hi ha cap que porti a una altra adreça)"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">La barra d'eines del reproductor</h3>
+        <p><strong>Enunciat:</strong> fes la barra d'eines d'un reproductor de música amb quatre botons:
+<ol>
+  <li>«Anterior», «Reprodueix» i «Següent», tots de tipus <code>button</code>.</li>
+  <li>Un botó «Esborra la llista» de tipus <code>button</code> que estigui <strong>desactivat</strong>.</li>
+  <li>Fes que «Reprodueix» només tingui la icona ▶, però amb el nom accessible «Reprodueix» (amb <code>aria-label</code>).</li>
+</ol>
+No facis servir cap <code>&lt;div&gt;</code> ni cap enllaç com a botó.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Reproductor&lt;/h1&gt;
+&lt;div class="barra"&gt;
+
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Cada botó és <code>&lt;button type="button"&gt;Text&lt;/button&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>El desactivat porta l'atribut <code>disabled</code>; el d'icona, <code>aria-label="Reprodueix"</code> i el caràcter ▶ com a contingut.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Reproductor&lt;/h1&gt;
+&lt;div class="barra"&gt;
+  &lt;button type="button"&gt;Anterior&lt;/button&gt;
+  &lt;button type="button" aria-label="Reprodueix"&gt;▶&lt;/button&gt;
+  &lt;button type="button"&gt;Següent&lt;/button&gt;
+  &lt;button type="button" disabled&gt;Esborra la llista&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> són accions de la mateixa pàgina, per això són <code>&lt;button&gt;</code> i no enllaços; el <code>type="button"</code> deixa clar que no envien cap formulari. L'atribut <code>disabled</code> desactiva el botó, i l'<code>aria-label</code> dona un nom al botó que només té la icona, perquè el lector de pantalla digui «Reprodueix, botó».</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin tipus té un <code>&lt;button&gt;</code> sense atribut <code>type</code> que és dins d'un formulari?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>button</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>submit</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>reset</code></label>
+          <p class="explicacio">Per això cal escriure <code>type="button"</code> als que no han d'enviar el formulari.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Tens un element que porta a la pàgina de contacte. Què fas servir?</legend>
+          <label><input type="radio" name="q2" value="a"> Un <code>&lt;button&gt;</code></label>
+          <label><input type="radio" name="q2" value="b"> Un <code>&lt;a href="contacte.html"&gt;</code></label>
+          <label><input type="radio" name="q2" value="c"> Un <code>&lt;div&gt;</code> amb un clic</label>
+          <p class="explicacio">Si porta a una adreça, és un enllaç.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Què passa amb un botó que té l'atribut <code>disabled</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> No es pot prémer ni s'hi arriba amb el teclat</label>
+          <label><input type="radio" name="q3" value="b"> Només canvia de color</label>
+          <label><input type="radio" name="q3" value="c"> S'amaga</label>
+          <p class="explicacio">El navegador el desactiva del tot.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Com fas accessible un botó que només mostra «☰»?</legend>
+          <label><input type="radio" name="q4" value="a"> No cal fer res</label>
+          <label><input type="radio" name="q4" value="b"> Amb <code>aria-label="Menú"</code> o un text amagat visualment</label>
+          <label><input type="radio" name="q4" value="c"> Amb <code>title</code> a la icona</label>
+          <p class="explicacio">Així el lector de pantalla diu «Menú, botó».</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button">L'element button</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

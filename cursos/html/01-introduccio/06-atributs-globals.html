@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atributs globals · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Els atributs que pot tenir qualsevol element HTML: id, class, style, title, lang, hidden, data-*, tabindex, contenteditable i altres.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-01-06">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Atributs globals</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="25"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què són els atributs globals i en què es diferencien dels específics.</li>
+          <li>La diferència entre <code>id</code> i <code>class</code>, que faràs servir constantment amb CSS i JavaScript.</li>
+          <li>Com marcar idiomes, amagar elements i guardar dades pròpies amb <code>data-*</code>.</li>
+          <li>Quins atributs globals cal fer servir amb compte per accessibilitat: <code>title</code> i <code>tabindex</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-son">Atributs específics i atributs globals</h2>
+      <p>A la lliçó anterior has vist atributs <strong>específics</strong>: <code>href</code> només té sentit en un enllaç i <code>src</code>, en una imatge. Els atributs <strong>globals</strong>, en canvi, els poden tenir <strong>tots</strong> els elements HTML, encara que en alguns no tinguin cap efecte.</p>
+
+      <h2 id="id-class">id i class</h2>
+      <p>Són els dos atributs globals més importants, perquè permeten seleccionar elements des de CSS i JavaScript.</p>
+      <table>
+        <thead>
+          <tr><th scope="col"></th><th scope="col"><code>id</code></th><th scope="col"><code>class</code></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Què és</td><td>Un identificador <strong>únic</strong></td><td>Un o més noms de grup</td></tr>
+          <tr><td>Quants elements el poden tenir</td><td>Només un element per document</td><td>Tots els que vulguis</td></tr>
+          <tr><td>Quants valors</td><td>Un, sense espais</td><td>Diversos, separats per espais</td></tr>
+          <tr><td>Exemple</td><td><code>id="horari"</code></td><td><code>class="avis important"</code></td></tr>
+        </tbody>
+      </table>
+<pre><code>&lt;section id="horari"&gt;
+  &lt;p class="avis"&gt;Dilluns no hi ha classe.&lt;/p&gt;
+  &lt;p class="avis important"&gt;Divendres hi ha examen.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+      <p>El segon paràgraf té dues classes: <code>avis</code> i <code>important</code>. L'<code>id</code> també serveix per fer enllaços a una part concreta de la pàgina: un enllaç amb <code>href="#horari"</code> porta directament a aquesta secció.</p>
+      <p>Per als noms, fes servir paraules que descriguin <em>què és</em> l'element (no com es veu), en minúscules i amb guions: <code>class="menu-principal"</code>, no <code>class="caixaBlava"</code>. Evita que un <code>id</code> comenci per un número, perquè després caldria escapar-lo per fer-lo servir a CSS.</p>
+
+      <h2 id="style">style</h2>
+      <p>Permet escriure CSS directament a l'element. És útil per fer proves ràpides, però en una web real el CSS va en un fitxer a part, com veuràs al mòdul 3.</p>
+<pre><code>&lt;p style="color: darkred;"&gt;Text de color vermell fosc&lt;/p&gt;</code></pre>
+
+      <h2 id="lang">lang</h2>
+      <p>Ja l'has fet servir a <code>&lt;html&gt;</code> per indicar l'idioma de la pàgina. Si una part del text està en un altre idioma, la pots marcar perquè els lectors de pantalla la pronunciïn bé:</p>
+<pre><code>&lt;p&gt;El lema de l'empresa és &lt;span lang="en"&gt;Think different&lt;/span&gt;.&lt;/p&gt;</code></pre>
+
+      <h2 id="hidden">hidden</h2>
+      <p>Atribut booleà que indica que l'element encara no és rellevant o ja no ho és. El navegador no el mostra. Sovint es fa servir amb JavaScript per mostrar i amagar parts de la pàgina.</p>
+<pre><code>&lt;p hidden&gt;Aquest missatge apareixerà quan enviïs el formulari.&lt;/p&gt;</code></pre>
+
+      <h2 id="data">data-*: dades pròpies</h2>
+      <p>Els atributs que comencen per <code>data-</code> serveixen per guardar dades pròpies en un element, per fer-les servir després amb JavaScript. La part després del guió la tries tu:</p>
+<pre><code>&lt;li data-curs="2" data-modul="M06"&gt;Desenvolupament web en entorn client&lt;/li&gt;</code></pre>
+      <p>A JavaScript, aquests valors es llegeixen amb la propietat <code>dataset</code> de l'element. Ho veuràs al curs de JavaScript.</p>
+
+      <h2 id="altres">Altres atributs globals</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">Atribut</th><th scope="col">Què fa</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>title</code></td><td>Informació extra que molts navegadors mostren com un rètol en passar el ratolí per sobre.</td></tr>
+          <tr><td><code>tabindex</code></td><td>Controla si un element pot rebre el focus amb la tecla Tab. <code>0</code>: es pot enfocar en l'ordre normal del document. <code>-1</code>: no s'hi arriba amb Tab, però es pot enfocar amb JavaScript.</td></tr>
+          <tr><td><code>contenteditable</code></td><td>Fa que l'usuari pugui editar el contingut de l'element.</td></tr>
+          <tr><td><code>spellcheck</code></td><td>Indica si s'ha de revisar l'ortografia del text editable (<code>true</code> o <code>false</code>).</td></tr>
+          <tr><td><code>dir</code></td><td>Direcció del text: <code>ltr</code> (d'esquerra a dreta), <code>rtl</code> (de dreta a esquerra, per a idiomes com l'àrab) o <code>auto</code>.</td></tr>
+          <tr><td><code>translate</code></td><td>Indica si el contingut s'ha de traduir (<code>yes</code>) o no (<code>no</code>) quan es tradueix la pàgina.</td></tr>
+          <tr><td><code>draggable</code></td><td>Indica si l'element es pot arrossegar (<code>true</code> o <code>false</code>). Ho veuràs al mòdul 11.</td></tr>
+          <tr><td><code>popover</code></td><td>Converteix l'element en una finestra emergent. Ho veuràs al mòdul 7.</td></tr>
+        </tbody>
+      </table>
+      <div class="caixa caixa-avis">
+        <p class="caixa-titol">Compte amb title i tabindex</p>
+        <p><strong><code>title</code></strong>: el rètol no apareix en pantalles tàctils ni amb el teclat, i els lectors de pantalla no el tracten de manera uniforme. No hi posis mai informació important que no sigui també al text.</p>
+        <p><strong><code>tabindex</code></strong>: fes servir només <code>0</code> i <code>-1</code>. Els valors positius canvien l'ordre de navegació amb el teclat i fan la pàgina molt difícil de fer servir per a qui no fa servir ratolí. Si l'ordre no és bo, canvia l'ordre dels elements al codi.</p>
+      </div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Passa el ratolí per sobre del primer paràgraf, fes clic al segon i escriu-hi. Després treu l'atribut <code>hidden</code> de l'últim paràgraf.</p>
+      <div class="editor" data-titol="Prova-ho: atributs globals">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false"><p title="Informació extra" id="primer">Passa el ratolí per sobre d'aquest text.</p>
+
+<p contenteditable="true" style="border: 1px dashed gray; padding: 8px;">
+  Fes clic aquí i escriu: aquest paràgraf és editable.
+</p>
+
+<p class="avis important" data-prioritat="alta">
+  El lema de la classe és <span lang="en">Keep calm and code</span>.
+</p>
+
+<p hidden>Sorpresa! Has tret l'atribut hidden.</p></textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Repetir el mateix id</h3>
+          <p>Un <code>id</code> ha de ser únic a tot el document. Si vols marcar diversos elements iguals, fes servir una classe.</p>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p id="avis"&gt;Primer avís&lt;/p&gt;
+&lt;p id="avis"&gt;Segon avís&lt;/p&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p class="avis"&gt;Primer avís&lt;/p&gt;
+&lt;p class="avis"&gt;Segon avís&lt;/p&gt;</code></pre>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Posar dos atributs class</h3>
+          <p>Un element només pot tenir un atribut <code>class</code>. Les diverses classes van totes dins del mateix valor, separades per espais.</p>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p class="avis" class="important"&gt;...&lt;/p&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p class="avis important"&gt;...&lt;/p&gt;</code></pre>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Posar espais en un id</h3>
+          <p>El valor d'un <code>id</code> no pot tenir espais. Separa les paraules amb guions.</p>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;section id="horari de classes"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;section id="horari-classes"&gt;</code></pre>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Els atributs globals es poden fer servir en qualsevol element.</li>
+          <li><code>id</code> identifica un sol element i és únic; <code>class</code> agrupa elements i pot tenir diversos valors separats per espais.</li>
+          <li><code>lang</code> marca l'idioma, <code>hidden</code> amaga un element i <code>data-*</code> guarda dades pròpies per a JavaScript.</li>
+          <li>Fes servir <code>title</code> només per a informació complementària, i <code>tabindex</code> només amb els valors <code>0</code> i <code>-1</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "#avisos", "missatge": "Un element amb l’id avisos"},
+          {"selector": "#avisos p.avis", "minim": 3, "noBuit": true, "missatge": "Tres paràgrafs amb la classe avis dins de l’element avisos"},
+          {"selector": "p.avis.urgent", "minim": 1, "maxim": 1, "missatge": "Exactament un paràgraf amb les classes avis i urgent alhora"},
+          {"selector": "p[data-data]", "minim": 3, "missatge": "L’atribut data-data als tres avisos"},
+          {"selector": "[lang=en]", "noBuit": true, "missatge": "Un fragment de text en anglès marcat amb lang"},
+          {"selector": "p[hidden]", "noBuit": true, "missatge": "Un paràgraf amagat amb hidden"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">El tauler d'avisos</h3>
+        <p><strong>Enunciat:</strong> crea el tauler d'avisos d'una classe:</p>
+        <ol>
+          <li>Un <code>&lt;section&gt;</code> amb l'<code>id</code> <code>avisos</code>.</li>
+          <li>A dins, tres paràgrafs amb la classe <code>avis</code>. Cadascun ha de tenir un atribut <code>data-data</code> amb la data de l'avís (per exemple <code>data-data="2026-12-15"</code>).</li>
+          <li>Només un dels tres ha de tenir, a més, la classe <code>urgent</code>.</li>
+          <li>En un dels avisos, marca una paraula o expressió en anglès amb un <code>&lt;span lang="en"&gt;</code>.</li>
+          <li>Afegeix un quart paràgraf amagat amb <code>hidden</code> que digui "No hi ha més avisos".</li>
+        </ol>
+        <p><strong>Resultat esperat:</strong> només es veuen els tres avisos. El quart paràgraf no apareix.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Un element amb dues classes: <code>class="avis urgent"</code>. No escriguis dos atributs <code>class</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>El quart paràgraf pot anar dins o fora de la secció, però ha de portar l'atribut booleà <code>hidden</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;section id="avisos"&gt;
+  &lt;p class="avis" data-data="2026-12-15"&gt;Dilluns comencen les pràctiques.&lt;/p&gt;
+  &lt;p class="avis urgent" data-data="2026-12-16"&gt;Dimarts s'entrega el projecte.&lt;/p&gt;
+  &lt;p class="avis" data-data="2026-12-18"&gt;Dijous hi ha xerrada sobre &lt;span lang="en"&gt;cloud computing&lt;/span&gt;.&lt;/p&gt;
+  &lt;p hidden&gt;No hi ha més avisos.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> l'<code>id</code> és únic i identifica el tauler. La classe <code>avis</code> agrupa els tres avisos i la classe <code>urgent</code> només la té un. <code>data-data</code> guarda una dada pròpia que més endavant podràs llegir amb JavaScript. El text en anglès porta <code>lang="en"</code> i l'últim paràgraf no es mostra perquè té <code>hidden</code>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Tens deu targetes de producte que han de tenir el mateix estil. Què fas servir?</legend>
+          <label><input type="radio" name="q1" value="a"> El mateix <code>id</code> a totes</label>
+          <label><input type="radio" name="q1" value="b"> La mateixa <code>class</code> a totes</label>
+          <label><input type="radio" name="q1" value="c"> Un atribut <code>title</code></label>
+          <p class="explicacio">Les classes serveixen per agrupar elements. L'<code>id</code> ha de ser únic.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Com s'assignen les classes <code>boto</code> i <code>gran</code> a un element?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>class="boto gran"</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>class="boto" class="gran"</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>class="boto, gran"</code></label>
+          <p class="explicacio">Un sol atribut <code>class</code> amb els noms separats per espais.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>3. Quin valor de <code>tabindex</code> hauries d'evitar?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>0</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>-1</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>3</code></label>
+          <p class="explicacio">Els valors positius alteren l'ordre natural de navegació amb el teclat i perjudiquen l'accessibilitat.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Per a què serveix <code>data-preu="25"</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Per mostrar el preu a la pàgina</label>
+          <label><input type="radio" name="q4" value="b"> Per guardar una dada pròpia a l'element i llegir-la amb JavaScript</label>
+          <label><input type="radio" name="q4" value="c"> Per donar format de moneda al text</label>
+          <p class="explicacio">Els atributs <code>data-*</code> no es mostren: guarden dades per als scripts.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. Per què no s'ha de posar informació important només a l'atribut <code>title</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> Perquè no es veu en pantalles tàctils ni amb el teclat, i els lectors de pantalla no el tracten igual</label>
+          <label><input type="radio" name="q5" value="b"> Perquè <code>title</code> només funciona en imatges</label>
+          <label><input type="radio" name="q5" value="c"> Perquè els cercadors l'ignoren</label>
+          <p class="explicacio">El rètol de <code>title</code> depèn del ratolí i té un suport irregular a les tecnologies d'assistència.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes">Global attributes</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/id">id</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/title">title (vegeu "Accessibility concerns")</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/tabindex">tabindex</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

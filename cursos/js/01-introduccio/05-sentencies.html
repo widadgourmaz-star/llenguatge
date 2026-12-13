@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sentències · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Un programa és una llista de sentències que s&#x27;executen en ordre. El punt i coma, la inserció automàtica i els seus paranys, els blocs entre claus i les paraules clau principals.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-01-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Sentències</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Entendre que les sentències s'executen una darrere l'altra, de dalt a baix.</li>
+          <li>Acabar cada sentència amb punt i coma i saber què passa si no ho fas.</li>
+          <li>Agrupar sentències en blocs amb claus <code>{ }</code>.</li>
+          <li>Reconèixer les paraules clau principals del llenguatge.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">Què és una sentència</h2>
+      <p>Una <strong>sentència</strong> (<em>statement</em>) és una ordre completa, com una frase. Un programa és una llista de sentències, i el navegador les executa <strong>en ordre, de dalt a baix</strong>:</p>
+      <pre><code>let amplada = 8;                       // 1. crea una variable
+let alcada = 5;                        // 2. en crea una altra
+let area = amplada * alcada;           // 3. calcula i guarda
+console.log("Àrea: " + area);          // 4. mostra el resultat</code></pre>
+      <p>Si canvies l'ordre, canvia el resultat. Per exemple, no pots fer servir <code>area</code> abans de la línia que la calcula.</p>
+      <h2 id="puntcoma">El punt i coma</h2>
+      <p>Cada sentència s'acaba amb un <strong>punt i coma</strong> <code>;</code>. Normalment se n'escriu una per línia. Si en vols posar dues a la mateixa línia, el punt i coma és obligatori:</p>
+      <pre><code>let a = 5; let b = 6; let c = a + b;   // vàlid, però costa de llegir</code></pre>
+      <h2 id="asi">Què passa si no poses el punt i coma</h2>
+      <p>Si falta un punt i coma al final d'una línia, JavaScript sovint l'afegeix sol: és la <strong>inserció automàtica de punt i coma</strong> (<em>ASI</em>). Per això aquest codi funciona:</p>
+      <pre><code>let nom = "Pau"
+console.log(nom)</code></pre>
+      <p>Però l'ASI té paranys. El més conegut és el de <code>return</code> (el veuràs a la lliçó de funcions): si el valor va a la línia següent, JavaScript posa el punt i coma just després de <code>return</code>, i la funció no torna res.</p>
+      <pre><code>function salutacio() {
+  return            // aquí JavaScript hi posa ;
+    "Hola";         // aquesta línia no s'arriba a executar
+}
+console.log(salutacio());   // undefined</code></pre>
+      <p>L'altre parany passa quan una línia comença amb <code>(</code>, <code>[</code> o <code>&#96;</code>: JavaScript la pot enganxar a la línia anterior. Hi ha programadors que no escriuen mai punts i comes i coneixen aquestes excepcions, però <strong>en aquest curs els escriurem sempre</strong>, com recomanen moltes guies d'estil.</p>
+      <h2 id="espais">Espais i línies llargues</h2>
+      <p>JavaScript ignora els espais i els salts de línia extra. Aprofita-ho per fer el codi llegible: espais al voltant dels operadors i, si una línia és massa llarga (més de 80 o 100 caràcters), parteix-la després d'un operador o d'una coma:</p>
+      <pre><code>document.getElementById("resultat").textContent =
+  "La teva nota final és " + notaFinal;</code></pre>
+      <p>No pots partir un text entre cometes en dues línies.</p>
+      <h2 id="blocs">Blocs de codi</h2>
+      <p>Les sentències es poden agrupar en un <strong>bloc</strong> entre claus <code>{ }</code>. Els blocs indiquen quines sentències van juntes: les d'una funció, les que s'executen si es compleix una condició, les que es repeteixen en un bucle...</p>
+      <pre><code>boto.addEventListener("click", function () {
+  comptador = comptador + 1;                       // aquestes dues sentències
+  resultat.textContent = "Clics: " + comptador;    // s'executen a cada clic
+});</code></pre>
+      <p>Les sentències de dins d'un bloc s'escriuen <strong>sagnades</strong> (amb 2 espais més), perquè es vegi on comença i on acaba. Després de la clau de tancament <code>}</code> d'un bloc no cal punt i coma (aquí n'hi ha perquè acaba la crida a <code>addEventListener</code>).</p>
+      <h2 id="clau">Les paraules clau principals</h2>
+      <p>Moltes sentències comencen amb una paraula clau que diu què fan:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Paraula clau</th><th>Què fa</th><th>Lliçó</th></tr></thead>
+  <tbody>
+    <tr><td><code>let</code>, <code>const</code></td><td>Crea una variable</td><td>Variables</td></tr>
+    <tr><td><code>var</code></td><td>Crea una variable (manera antiga)</td><td>Variables</td></tr>
+    <tr><td><code>if</code>, <code>else</code></td><td>Executa un bloc si es compleix una condició</td><td>if i else</td></tr>
+    <tr><td><code>switch</code></td><td>Tria entre diversos casos</td><td>switch</td></tr>
+    <tr><td><code>for</code>, <code>while</code></td><td>Repeteix un bloc</td><td>Bucles</td></tr>
+    <tr><td><code>function</code>, <code>return</code></td><td>Crea una funció i en torna un valor</td><td>Funcions</td></tr>
+    <tr><td><code>try</code>, <code>catch</code></td><td>Gestiona errors</td><td>try i catch</td></tr>
+    <tr><td><code>class</code></td><td>Crea una classe</td><td>Classes</td></tr>
+  </tbody>
+</table>
+</div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Mou la línia del <code>console.log</code> a dalt de tot i executa: veuràs un error, perquè <code>area</code> encara no existeix.</p>
+      <div class="editor" data-titol="Prova-ho: l'ordre de les sentències" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  let amplada = 8;
+  let alcada = 5;
+  let area = amplada * alcada;
+  console.log("Àrea: " + area);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>La funció hauria de tornar «Hola», però torna <code>undefined</code>. Posa <code>"Hola";</code> a la mateixa línia que <code>return</code> i torna a executar.</p>
+      <div class="editor" data-titol="Prova-ho: el parany del return" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  function salutacio() {
+    return
+      "Hola";
+  }
+
+  console.log(salutacio());
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Les dues sentències del bloc s'executen cada cop que fas clic.</p>
+      <div class="editor" data-titol="Prova-ho: un bloc que s'executa a cada clic" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;button id="boto"&gt;Fes clic&lt;/button&gt;
+&lt;p id="resultat"&gt;Clics: 0&lt;/p&gt;
+
+&lt;script&gt;
+  let comptador = 0;
+  const resultat = document.getElementById("resultat");
+
+  document.getElementById("boto").addEventListener("click", function () {
+    comptador = comptador + 1;
+    resultat.textContent = "Clics: " + comptador;
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Dues sentències a la mateixa línia sense punt i coma</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>let a = 5 let b = 6</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>let a = 5;
+let b = 6;</code></pre>
+          <p>SyntaxError: sense salt de línia, JavaScript no pot afegir el punt i coma.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Partir un text entre cometes</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>let frase = "Aquesta frase
+és llarga";</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>let frase = "Aquesta frase " +
+  "és llarga";</code></pre>
+          <p>Un text entre cometes simples o dobles ha d'acabar a la mateixa línia.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir una variable abans de crear-la</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>console.log(total);
+let total = 10;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>let total = 10;
+console.log(total);</code></pre>
+          <p>Les sentències s'executen en ordre: dona un ReferenceError.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>El valor del return a la línia següent</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>return
+  resultat;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>return resultat;</code></pre>
+          <p>JavaScript posa un punt i coma després de <code>return</code> i la funció torna <code>undefined</code>.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Un programa és una llista de sentències que s'executen en ordre.</li>
+          <li>Cada sentència acaba amb <code>;</code>, i normalment n'hi ha una per línia.</li>
+          <li>La inserció automàtica de punt i coma té paranys (<code>return</code> i línies que comencen amb <code>(</code> o <code>[</code>): escriu-los sempre.</li>
+          <li>Els blocs <code>{ }</code> agrupen sentències; el seu contingut va sagnat.</li>
+          <li>Moltes sentències comencen amb una paraula clau: <code>let</code>, <code>if</code>, <code>for</code>, <code>function</code>...</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"consola": ["Amplada: 8", "Alçada: 5", "Àrea: 40"], "exacte": true, "missatge": "La consola mostra les tres línies en ordre"},
+          {"js": "amplada === 8 &amp;&amp; alcada === 5 &amp;&amp; area === 40", "missatge": "Les variables amplada, alcada i area tenen els valors correctes"},
+          {"patro": "amplada * alcada", "missatge": "L&#39;àrea es calcula amb amplada * alcada"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">Calcula l'àrea, pas a pas</h3>
+        <p>El codi de partida té totes les sentències en una sola línia i no funciona. Reescriu-lo amb <strong>una sentència per línia</strong>, cadascuna acabada amb <code>;</code>, perquè la consola mostri exactament aquestes tres línies, en aquest ordre:</p>
+      <pre><code>Amplada: 8
+Alçada: 5
+Àrea: 40</code></pre>
+      <p>Fes servir les variables <code>amplada</code>, <code>alcada</code> i <code>area</code>, i calcula l'àrea multiplicant-les.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  let amplada = 8 let alcada = 5 let area = amplada * alcada console.log("Amplada: " + amplada)
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Separa cada <code>let</code> i cada <code>console.log</code> en una línia pròpia, amb <code>;</code> al final.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Falten dos <code>console.log</code>: un per a l'alçada i un per a l'àrea.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>El <code>console.log</code> de l'àrea ha d'anar després de la línia que la calcula.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  let amplada = 8;
+  let alcada = 5;
+  let area = amplada * alcada;
+
+  console.log("Amplada: " + amplada);
+  console.log("Alçada: " + alcada);
+  console.log("Àrea: " + area);
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Cada sentència és en una línia i acaba amb <code>;</code>, i l'ordre és el correcte: primer es creen les variables, després es calcula l'àrea i al final es mostren els resultats.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. En quin ordre s'executen les sentències d'un script?</legend>
+          <label><input type="radio" name="q1" value="a"> En ordre alfabètic</label>
+          <label><input type="radio" name="q1" value="b"> De dalt a baix, una darrere l'altra</label>
+          <label><input type="radio" name="q1" value="c"> Totes alhora</label>
+          <label><input type="radio" name="q1" value="d"> De baix a dalt</label>
+          <p class="explicacio">Les sentències s'executen en l'ordre en què estan escrites.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què torna aquesta funció? <code>function f() { return</code> (salt de línia) <code>5; }</code></legend>
+          <label><input type="radio" name="q2" value="a"> 5</label>
+          <label><input type="radio" name="q2" value="b"> undefined</label>
+          <label><input type="radio" name="q2" value="c"> Un error de sintaxi</label>
+          <label><input type="radio" name="q2" value="d"> null</label>
+          <p class="explicacio">JavaScript posa un punt i coma després de <code>return</code>, i la funció acaba sense valor.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Per a què serveixen les claus <code>{ }</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Per escriure comentaris</label>
+          <label><input type="radio" name="q3" value="b"> Per agrupar sentències en un bloc</label>
+          <label><input type="radio" name="q3" value="c"> Per crear textos</label>
+          <label><input type="radio" name="q3" value="d"> Per acabar una sentència</label>
+          <p class="explicacio">Un bloc agrupa les sentències d'una funció, d'una condició o d'un bucle.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quin d'aquests codis és correcte?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>let a = 1 let b = 2</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>let a = 1; let b = 2;</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>let a = 1, let b = 2</code></label>
+          <label><input type="radio" name="q4" value="d"> <code>let a = 1 : let b = 2</code></label>
+          <p class="explicacio">Per posar dues sentències a la mateixa línia cal separar-les amb <code>;</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements">MDN: Sentències i declaracions (en anglès)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Lexical_grammar#automatic_semicolon_insertion">MDN: Inserció automàtica de punt i coma</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

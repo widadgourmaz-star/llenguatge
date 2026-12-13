@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Llistes · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Com donar estil a les llistes: el tipus de marcador, la posició, una imatge com a marcador, el pseudoelement ::marker, com treure les vinyetes per fer menús, i què passa amb l&#x27;accessibilitat quan les treus.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-05-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Llistes</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="30"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com canviar el tipus de marcador amb <code>list-style-type</code>.</li>
+          <li>Què canvia entre <code>list-style-position: outside</code> i <code>inside</code>.</li>
+          <li>Com donar estil al marcador amb <code>::marker</code>.</li>
+          <li>Com treure les vinyetes i el sagnat d'una llista per fer un menú.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="type">list-style-type</h2>
+      <p>Canvia el <strong>marcador</strong> de cada element de la llista:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Llistes <code>&lt;ul&gt;</code></th><th scope="col">Llistes <code>&lt;ol&gt;</code></th></tr></thead>
+    <tbody>
+      <tr><td><code>disc</code> (inicial) ●, <code>circle</code> ○, <code>square</code> ■, <code>none</code></td><td><code>decimal</code> (inicial) 1, 2, 3; <code>decimal-leading-zero</code> 01, 02; <code>lower-alpha</code> a, b, c; <code>upper-alpha</code> A, B, C; <code>lower-roman</code> i, ii, iii; <code>upper-roman</code> I, II, III</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>També pots posar un <strong>text</strong> entre cometes com a marcador:</p>
+      <pre><code>ul.passos {
+  list-style-type: "→ ";
+}
+ol.capitols {
+  list-style-type: upper-roman;
+}</code></pre>
+      <p>Si l'ordre té <strong>significat</strong> (passos, un rànquing), fes servir <code>&lt;ol&gt;</code> a l'HTML, encara que després en canviïs el marcador amb CSS. El significat el dona l'HTML; l'aspecte, el CSS.</p>
+      <h2 id="position">list-style-position</h2>
+      <ul>
+  <li><code>outside</code> (inicial): el marcador queda <strong>fora</strong> de la caixa del text. Si una línia es parteix, la segona comença alineada amb el text, no amb el marcador.</li>
+  <li><code>inside</code>: el marcador és <strong>dins</strong>, com si fos la primera lletra. La segona línia comença a sota del marcador.</li>
+</ul>
+      <h2 id="image">list-style-image</h2>
+      <p>Fa servir una imatge com a marcador: <code>list-style-image: url("img/estrella.svg");</code>. Però no en pots controlar ni la mida ni la posició. Per això, sovint és millor un text, una icona amb <code>::marker</code> o un <code>::before</code> (mòdul 8).</p>
+      <h2 id="abreujada">La propietat abreujada list-style</h2>
+      <pre><code>ul {
+  list-style: square inside;
+}</code></pre>
+      <h2 id="marker">El pseudoelement ::marker</h2>
+      <p><code>li::marker</code> selecciona <strong>el marcador</strong> de cada element. Hi pots canviar el color, la mida i la lletra, i també el contingut amb <code>content</code>:</p>
+      <pre><code>li::marker {
+  color: #1d4ed8;
+  font-weight: bold;
+}</code></pre>
+      <p>A <code>::marker</code> només s'hi poden fer servir unes quantes propietats: les de fonts, <code>color</code>, <code>content</code>, <code>white-space</code> i poques més (no s'hi poden posar marges ni fons, per exemple).</p>
+      <h2 id="sagnat">El sagnat de les llistes</h2>
+      <p>El sagnat de les llistes és un <code>padding-left</code> (de 40px en els navegadors) que posa el navegador a <code>&lt;ul&gt;</code> i <code>&lt;ol&gt;</code>, a més dels marges de dalt i de baix. Per fer un <strong>menú de navegació</strong> amb una llista, el normal és treure-ho tot:</p>
+      <pre><code>nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}</code></pre>
+      <div class="caixa caixa-avis"><p class="caixa-titol">Llistes sense vinyetes i lectors de pantalla</p><p>Safari, amb el lector de pantalla VoiceOver, deixa d'anunciar com a llista una <code>&lt;ul&gt;</code> amb <code>list-style: none</code>. Si és important que es llegeixi com a llista, pots afegir <code>role="list"</code> a la <code>&lt;ul&gt;</code>. En un menú de navegació dins de <code>&lt;nav&gt;</code>, normalment no cal.</p></div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia els tipus de marcador, prova <code>inside</code> a la primera llista (fixa't en la segona línia de l'element llarg) i canvia el color de <code>::marker</code>.</p>
+      <div class="editor" data-titol="Prova-ho: marcadors i posició">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    max-width: 28rem;
+  }
+  .ingredients {
+    list-style-type: square;
+    list-style-position: outside;
+  }
+  .passos {
+    list-style-type: upper-roman;
+  }
+  .passos li::marker {
+    color: #1d4ed8;
+    font-weight: bold;
+  }
+  .fletxes {
+    list-style-type: "→ ";
+  }
+  nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  nav li {
+    display: inline-block;
+    margin-right: 12px;
+  }
+&lt;/style&gt;
+
+&lt;ul class="ingredients"&gt;
+  &lt;li&gt;Farina&lt;/li&gt;
+  &lt;li&gt;Un element molt llarg que ocupa dues línies perquè vegis com s'alinea la segona línia&lt;/li&gt;
+&lt;/ul&gt;
+&lt;ol class="passos"&gt;
+  &lt;li&gt;Barreja els ingredients&lt;/li&gt;
+  &lt;li&gt;Pasta la massa&lt;/li&gt;
+  &lt;li&gt;Cou-ho al forn&lt;/li&gt;
+&lt;/ol&gt;
+&lt;ul class="fletxes"&gt;
+  &lt;li&gt;Següent activitat&lt;/li&gt;
+&lt;/ul&gt;
+&lt;nav&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Cursos&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Contacte&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Treure les vinyetes però no el sagnat</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>nav ul { list-style: none; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>nav ul { list-style: none; margin: 0; padding: 0; }</code></pre>
+          <p>El sagnat és un <code>padding-left</code> del navegador; continua allà.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer una llista numerada amb ul i CSS</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;ul class="passos"&gt;...&lt;/ul&gt;
+.passos { list-style-type: decimal; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;ol class="passos"&gt;...&lt;/ol&gt;</code></pre>
+          <p>Si l'ordre importa, ha de ser una <code>&lt;ol&gt;</code>: el significat va a l'HTML.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Marges o fons a ::marker</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>li::marker { margin-right: 10px; background: yellow; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>li::marker { color: #1d4ed8; }</code></pre>
+          <p><code>::marker</code> només accepta unes quantes propietats: fonts, color, content...</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Text de marcador sense espai</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>list-style-type: "→";</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>list-style-type: "→ ";</code></pre>
+          <p>Sense l'espai, el marcador queda enganxat al text.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>list-style-type</code> canvia el marcador: <code>disc</code>, <code>square</code>, <code>decimal</code>, <code>upper-roman</code>, <code>none</code> o un text entre cometes.</li>
+          <li><code>list-style-position</code>: <code>outside</code> (inicial) o <code>inside</code>.</li>
+          <li><code>li::marker</code> dona color i lletra al marcador.</li>
+          <li>Per a un menú: <code>list-style: none; margin: 0; padding: 0;</code>.</li>
+          <li>L'ordre amb significat va a l'HTML amb <code>&lt;ol&gt;</code>; l'aspecte, al CSS.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".ingredients", "propietat": "list-style-type", "valor": "square", "missatge": ".ingredients amb list-style-type: square"},
+          {"css": ".passos", "propietat": "list-style-type", "valor": "upper-roman", "missatge": ".passos amb list-style-type: upper-roman"},
+          {"css": ".passos", "propietat": "list-style-position", "valor": "inside", "missatge": ".passos amb list-style-position: inside"},
+          {"css": ".passos li::marker", "propietat": "color", "valor": "crimson", "missatge": ".passos li::marker amb color: crimson"},
+          {"css": "nav ul", "propietat": "list-style-type", "valor": "none", "missatge": "nav ul sense marcadors (list-style: none)"},
+          {"css": "nav ul", "propietat": "margin-top", "valor": "0", "missatge": "nav ul amb margin: 0"},
+          {"css": "nav ul", "propietat": "padding-left", "valor": "0", "missatge": "nav ul amb padding: 0"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">La recepta de la jornada gastronòmica</h3>
+        <p><strong>Enunciat:</strong> dona estil a les llistes de la recepta:
+<ol>
+  <li><code>.ingredients</code>: marcador <code>square</code>.</li>
+  <li><code>.passos</code>: marcador <code>upper-roman</code> i posició <code>inside</code>.</li>
+  <li>Els marcadors dels passos (<code>.passos li::marker</code>): <code>color: crimson</code>.</li>
+  <li>El menú <code>nav ul</code>: sense marcadors, amb <code>margin: 0</code> i <code>padding: 0</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;nav&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Receptes&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Jornada gastronòmica&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+&lt;h1&gt;Pa amb tomàquet&lt;/h1&gt;
+&lt;ul class="ingredients"&gt;
+  &lt;li&gt;Pa de pagès&lt;/li&gt;
+  &lt;li&gt;Tomàquets madurs&lt;/li&gt;
+  &lt;li&gt;Oli d'oliva i sal&lt;/li&gt;
+&lt;/ul&gt;
+&lt;ol class="passos"&gt;
+  &lt;li&gt;Torra el pa.&lt;/li&gt;
+  &lt;li&gt;Unta'l amb el tomàquet.&lt;/li&gt;
+  &lt;li&gt;Hi poses oli i sal.&lt;/li&gt;
+&lt;/ol&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>list-style: upper-roman inside;</code> ho fa tot en una línia.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>El marcador té el seu propi selector: <code>.passos li::marker</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Per treure-ho tot al menú: <code>list-style: none; margin: 0; padding: 0;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  .ingredients {
+    list-style-type: square;
+  }
+  .passos {
+    list-style: upper-roman inside;
+  }
+  .passos li::marker {
+    color: crimson;
+  }
+  nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+&lt;/style&gt;
+
+&lt;nav&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Receptes&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Jornada gastronòmica&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+&lt;h1&gt;Pa amb tomàquet&lt;/h1&gt;
+&lt;ul class="ingredients"&gt;
+  &lt;li&gt;Pa de pagès&lt;/li&gt;
+  &lt;li&gt;Tomàquets madurs&lt;/li&gt;
+  &lt;li&gt;Oli d'oliva i sal&lt;/li&gt;
+&lt;/ul&gt;
+&lt;ol class="passos"&gt;
+  &lt;li&gt;Torra el pa.&lt;/li&gt;
+  &lt;li&gt;Unta'l amb el tomàquet.&lt;/li&gt;
+  &lt;li&gt;Hi poses oli i sal.&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Els passos continuen sent una <code>&lt;ol&gt;</code>, perquè l'ordre importa; només el marcador és diferent. Al menú, a més de treure les vinyetes, cal treure el padding i els marges que el navegador posa a totes les llistes.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin valor de <code>list-style-type</code> dona I, II, III?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>lower-roman</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>upper-roman</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>upper-alpha</code></label>
+          <p class="explicacio"><code>lower-roman</code> dona i, ii, iii.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Has posat <code>list-style: none</code> a un menú però continua desplaçat a la dreta. Per què?</legend>
+          <label><input type="radio" name="q2" value="a"> Perquè la llista té un <code>padding-left</code> del navegador</label>
+          <label><input type="radio" name="q2" value="b"> Perquè falta <code>text-align: left</code></label>
+          <label><input type="radio" name="q2" value="c"> Perquè cal <code>list-style-position: inside</code></label>
+          <p class="explicacio">Cal <code>padding: 0</code> (i normalment <code>margin: 0</code>).</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quin selector dona estil al número d'una llista ordenada?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>li::before</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>li::marker</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>ol::number</code></label>
+          <p class="explicacio"><code>::marker</code> és el marcador de cada element.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Uns passos que s'han de fer en ordre, quin element HTML han de ser?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>&lt;ul&gt;</code> amb <code>list-style-type: decimal</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>&lt;ol&gt;</code></label>
+          <label><input type="radio" name="q4" value="c"> Qualsevol dels dos</label>
+          <p class="explicacio">El significat (l'ordre) el dona l'HTML.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling/Styling_lists">Donar estil a les llistes</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/list-style-type">list-style-type</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::marker">::marker</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

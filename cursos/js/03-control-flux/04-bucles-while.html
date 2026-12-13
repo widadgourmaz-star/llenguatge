@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bucles while · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="while repeteix mentre una condició és certa, sense saber per endavant quantes voltes farà. do...while, que fa almenys una volta, com evitar bucles infinits i quan triar while o for.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-03-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Bucles while</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Escriure bucles <code>while</code> i <code>do...while</code>.</li>
+          <li>Assegurar que la condició arriba a ser falsa.</li>
+          <li>Triar entre <code>for</code> i <code>while</code> segons el problema.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="while">while</h2>
+      <p><code>while</code> repeteix un bloc <strong>mentre una condició sigui certa</strong>. La condició es mira abans de cada volta:</p>
+      <pre><code>let i = 1;
+while (i &lt;= 5) {
+  console.log(i);
+  i++;
+}</code></pre>
+      <p>Fa el mateix que <code>for (let i = 1; i &lt;= 5; i++)</code>, però amb les tres parts separades: l'inici abans del bucle, la condició als parèntesis i l'actualització dins del bloc.</p>
+      <p>Si la condició és falsa des del principi, el bloc no s'executa cap vegada.</p>
+      <h2 id="quan">Quan fer servir while</h2>
+      <p><code>for</code> és ideal quan saps quantes voltes faràs (de l'1 al 10, una per cada element d'un array). <code>while</code> és millor quan <strong>no saps quantes voltes caldran</strong>: repeteixes fins que passa alguna cosa.</p>
+      <pre><code>// Quants anys calen perquè 1000 € es dupliquin al 5 % anual?
+let diners = 1000;
+let anys = 0;
+
+while (diners &lt; 2000) {
+  diners = diners * 1.05;
+  anys++;
+}
+
+console.log(anys + " anys");   // 15 anys</code></pre>
+      <p>Abans d'executar no saps que seran 15: el bucle ho descobreix.</p>
+      <h2 id="infinit">Evitar bucles infinits</h2>
+      <p>Dins del bloc hi ha d'haver alguna cosa que <strong>acabi fent falsa la condició</strong>. Si oblides <code>i++</code> o <code>anys++</code>, la condició no canvia mai i la pàgina es queda bloquejada:</p>
+      <pre><code>let i = 1;
+while (i &lt;= 5) {
+  console.log(i);
+  // falta i++: bucle infinit
+}</code></pre>
+      <p>Abans d'executar un <code>while</code>, pregunta't: <em>què canvia a cada volta, i segur que arribarà a fer falsa la condició?</em></p>
+      <p>Un recurs habitual és posar un límit de seguretat:</p>
+      <pre><code>let intents = 0;
+while (!trobat &amp;&amp; intents &lt; 1000) {
+  // ...
+  intents++;
+}</code></pre>
+      <h2 id="dowhile">do...while</h2>
+      <p><code>do...while</code> mira la condició <strong>al final</strong> de cada volta. Per tant, el bloc s'executa <strong>almenys una vegada</strong>:</p>
+      <pre><code>let numero;
+do {
+  numero = Math.floor(Math.random() * 6) + 1;   // tira un dau
+  console.log("Ha sortit un", numero);
+} while (numero !== 6);</code></pre>
+      <p>Aquí té sentit: has de tirar el dau almenys una vegada abans de saber si ha sortit un 6. Fixa't en el punt i coma després del <code>while (...)</code> final.</p>
+      <h2 id="break">break i continue</h2>
+      <p>Funcionen igual que al <code>for</code>. Un patró que veuràs és <code>while (true)</code> amb un <code>break</code> a dins, quan la condició de sortida és al mig del bloc:</p>
+      <pre><code>while (true) {
+  const resposta = prompt("Escriu «sortir» per acabar");
+  if (resposta === "sortir" || resposta === null) {
+    break;
+  }
+  console.log("Has escrit:", resposta);
+}</code></pre>
+      <p>Fes-lo servir amb compte: si el <code>break</code> no arriba mai, és un bucle infinit.</p>
+      <h2 id="comparacio">for o while?</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Situació</th><th>Bucle</th></tr></thead>
+  <tbody>
+    <tr><td>Un nombre conegut de voltes, o recórrer un array</td><td><code>for</code> (o <code>for...of</code>)</td></tr>
+    <tr><td>Fins que es compleixi una condició</td><td><code>while</code></td></tr>
+    <tr><td>Almenys una vegada, i després mentre calgui</td><td><code>do...while</code></td></tr>
+  </tbody>
+</table>
+</div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia l'interès (<code>1.05</code>) per <code>1.10</code> o <code>1.02</code> i mira quants anys calen.</p>
+      <div class="editor" data-titol="Prova-ho: diners que es dupliquen" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  let diners = 1000;
+  let anys = 0;
+
+  while (diners &lt; 2000) {
+    diners = diners * 1.05;
+    anys++;
+    console.log("Any " + anys + ": " + diners.toFixed(2) + " €");
+  }
+
+  console.log("Calen " + anys + " anys");
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Cada execució és diferent. <code>Math.random()</code> dona un número a l'atzar; el veuràs a la lliçó de Math.</p>
+      <div class="editor" data-titol="Prova-ho: tirar un dau fins que surti un 6" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  let tirades = 0;
+  let numero;
+
+  do {
+    numero = Math.floor(Math.random() * 6) + 1;
+    tirades++;
+    console.log("Tirada " + tirades + ": " + numero);
+  } while (numero !== 6);
+
+  console.log("Ha calgut " + tirades + " tirades");
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar actualitzar la variable</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>let i = 0;
+while (i &lt; 3) {
+  console.log(i);
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>let i = 0;
+while (i &lt; 3) {
+  console.log(i);
+  i++;
+}</code></pre>
+          <p>Sense <code>i++</code>, és un bucle infinit.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Punt i coma després del while</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>while (i &lt; 3); {
+  i++;
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>while (i &lt; 3) {
+  i++;
+}</code></pre>
+          <p>El <code>;</code> fa un bucle buit infinit: el bloc no forma part del <code>while</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar que while s'executi almenys un cop</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>let n = 10;
+while (n &lt; 5) {
+  console.log(n);   // no s'executa mai
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>let n = 10;
+do {
+  console.log(n);
+} while (n &lt; 5);</code></pre>
+          <p>Si ha de fer almenys una volta, fes servir <code>do...while</code>.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>while (condició) { ... }</code> repeteix mentre la condició és certa; la mira abans de cada volta.</li>
+          <li>Fes servir <code>while</code> quan no saps quantes voltes caldran.</li>
+          <li>Dins del bloc, alguna cosa ha de fer falsa la condició: si no, és un bucle infinit.</li>
+          <li><code>do { ... } while (condició);</code> fa almenys una volta.</li>
+          <li><code>break</code> i <code>continue</code> funcionen igual que al <code>for</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors i acaba"},
+          {"consola": "Anys: 8", "exacte": true, "missatge": "La consola mostra «Anys: 8»"},
+          {"js": "anys === 8 &amp;&amp; saldo >= 200 &amp;&amp; saldo < 220", "missatge": "Després del bucle, anys val 8 i el saldo és d&#39;almenys 200 €"},
+          {"patro": "while (", "missatge": "Fas servir un bucle while"},
+          {"patro": "anys++", "missatge": "Comptes els anys amb anys++"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Quants anys per duplicar els estalvis?</h3>
+        <p>Tens <strong>100 €</strong> en una guardiola digital que cada any augmenta un <strong>10 %</strong>. Fes un bucle <code>while</code> que calculi quants anys calen per arribar a <strong>200 € o més</strong>.</p>
+      <ul>
+        <li>La variable <code>saldo</code> comença a 100 i a cada volta es multiplica per <code>1.1</code>.</li>
+        <li>La variable <code>anys</code> compta les voltes.</li>
+        <li>Al final, mostra <strong>Anys: 8</strong> a la consola.</li>
+      </ul>
+      <p>No escriguis el 8 a mà: ha de sortir del bucle.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  let saldo = 100;
+  let anys = 0;
+
+  // Escriu el bucle while aquí
+
+
+  console.log("Anys: " + anys);
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>La condició és la de continuar, no la d'acabar: <code>while (saldo &lt; 200)</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Dins del bucle hi ha dues coses: <code>saldo = saldo * 1.1;</code> (o <code>saldo *= 1.1;</code>) i <code>anys++;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Si el bucle no s'acaba mai, revisa que el saldo creixi a cada volta.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  let saldo = 100;
+  let anys = 0;
+
+  while (saldo &lt; 200) {
+    saldo = saldo * 1.1;
+    anys++;
+  }
+
+  console.log("Anys: " + anys);
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> El bucle continua mentre el saldo no arriba a 200. Cada volta és un any: el saldo creix un 10 % i el comptador augmenta. Després de 7 anys el saldo és d'uns 194,87 €, encara menys de 200, i al vuitè passa a 214,36 €: la condició es fa falsa i el bucle s'acaba.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quan es comprova la condició d'un <code>while</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Després de cada volta</label>
+          <label><input type="radio" name="q1" value="b"> Abans de cada volta</label>
+          <label><input type="radio" name="q1" value="c"> Només al principi</label>
+          <label><input type="radio" name="q1" value="d"> Mai</label>
+          <p class="explicacio">Si és falsa d'entrada, no fa cap volta.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quina diferència té <code>do...while</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> És més ràpid</label>
+          <label><input type="radio" name="q2" value="b"> Fa almenys una volta</label>
+          <label><input type="radio" name="q2" value="c"> No pot fer servir break</label>
+          <label><input type="radio" name="q2" value="d"> No necessita condició</label>
+          <p class="explicacio">Mira la condició al final.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què li falta a aquest codi? <code>let i = 0; while (i &lt; 3) { console.log(i); }</code></legend>
+          <label><input type="radio" name="q3" value="a"> Res</label>
+          <label><input type="radio" name="q3" value="b"> <code>i++</code> dins del bloc</label>
+          <label><input type="radio" name="q3" value="c"> Un punt i coma després del while</label>
+          <label><input type="radio" name="q3" value="d"> Un <code>else</code></label>
+          <p class="explicacio">Sense actualitzar <code>i</code>, el bucle no s'acaba.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Per repetir fins que l'usuari encerti un número, quin bucle és més natural?</legend>
+          <label><input type="radio" name="q4" value="a"> for amb 10 voltes</label>
+          <label><input type="radio" name="q4" value="b"> while o do...while</label>
+          <label><input type="radio" name="q4" value="c"> switch</label>
+          <label><input type="radio" name="q4" value="d"> Cap</label>
+          <p class="explicacio">No saps quantes voltes caldran.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/while">MDN: while</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/do...while">MDN: do...while</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

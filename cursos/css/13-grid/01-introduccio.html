@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Introducció a Grid · Curs de CSS · CodiClar</title>
+  <meta name="description" content="CSS Grid col·loca elements en files i columnes alhora. El vocabulari de Grid (pistes, línies, cel·les i àrees), display: grid, les columnes amb grid-template-columns, la unitat fr, repeat(), gap, i quan triar Grid o Flexbox.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-13-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Introducció a Grid</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Saber què és un contenidor grid i el vocabulari bàsic: pistes, línies, cel·les i àrees.</li>
+          <li>Definir columnes amb <code>grid-template-columns</code>, la unitat <code>fr</code> i <code>repeat()</code>.</li>
+          <li>Separar files i columnes amb <code>gap</code>.</li>
+          <li>Triar entre Grid i Flexbox.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">Què és Grid</h2>
+      <p><strong>CSS Grid</strong> és el model de CSS per col·locar elements en <strong>dues dimensions</strong>: files i columnes alhora. Defineixes la graella al pare i els fills s'hi col·loquen sols, una cel·la cadascun, o on tu diguis.</p>
+      <pre><code>.tallers {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;   /* tres columnes iguals */
+  gap: 16px;
+}</code></pre>
+      <p>Igual que amb Flexbox, l'element amb <code>display: grid</code> és el <strong>contenidor grid</strong> i els seus <strong>fills directes</strong> són els <strong>elements grid</strong>. (També hi ha <code>display: inline-grid</code>, que fa que el contenidor es comporti com un element en línia.)</p>
+      <h2 id="vocabulari">El vocabulari</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Terme</th><th>Què és</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Pista</strong> (<em>track</em>)</td><td>Una fila o una columna.</td></tr>
+    <tr><td><strong>Línia</strong></td><td>Les ratlles que separen les pistes. Es numeren des d'1: una graella de 3 columnes té 4 línies verticals.</td></tr>
+    <tr><td><strong>Cel·la</strong></td><td>L'espai on es creuen una fila i una columna.</td></tr>
+    <tr><td><strong>Àrea</strong></td><td>Un rectangle de diverses cel·les.</td></tr>
+    <tr><td><strong>Espai</strong> (<em>gap</em>)</td><td>La separació entre pistes.</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Les eines de desenvolupador de Chrome, Firefox i Edge tenen un inspector de Grid que dibuixa les línies i els seus números: obre-les (F12) i busca l'etiqueta «grid» al costat de l'element.</p>
+      <h2 id="columnes">Les columnes: grid-template-columns</h2>
+      <p>Cada valor és una columna:</p>
+      <pre><code>grid-template-columns: 200px 200px;        /* dues de 200px */
+grid-template-columns: 200px 1fr;          /* 200px, i la resta per a la segona */
+grid-template-columns: 1fr 2fr;            /* la segona, el doble que la primera */
+grid-template-columns: repeat(4, 1fr);     /* quatre columnes iguals */</code></pre>
+      <h3>La unitat fr</h3>
+      <p><code>fr</code> (de <em>fraction</em>) vol dir «una part de l'espai que queda». Primer es resten les mides fixes i els <code>gap</code>; el que sobra es reparteix entre les <code>fr</code>. Amb <code>1fr 2fr</code>, la segona columna rep dues parts i la primera, una.</p>
+      <h3>repeat()</h3>
+      <p><code>repeat(4, 1fr)</code> és el mateix que <code>1fr 1fr 1fr 1fr</code>. Es pot combinar: <code>200px repeat(2, 1fr)</code> fa tres columnes.</p>
+      <h2 id="files">I les files?</h2>
+      <p>No cal definir-les: si hi ha més elements que cel·les, Grid crea <strong>files noves</strong> automàticament, tan altes com el contingut. Si vols controlar-ne l'alçada, hi ha <code>grid-template-rows</code> i <code>grid-auto-rows</code> (lliçó següent).</p>
+      <h2 id="gap">gap</h2>
+      <p>Com a Flexbox: <code>gap: 16px</code> separa files i columnes; <code>gap: 24px 16px</code> posa 24px entre files i 16px entre columnes. També hi ha <code>row-gap</code> i <code>column-gap</code>.</p>
+      <h2 id="grid-flex">Grid o Flexbox?</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Flexbox</th><th>Grid</th></tr></thead>
+  <tbody>
+    <tr><td>Una dimensió: una fila <strong>o</strong> una columna.</td><td>Dues dimensions: files <strong>i</strong> columnes.</td></tr>
+    <tr><td>Parteix del <strong>contingut</strong>: cada element ocupa el que necessita i es reparteix l'espai.</td><td>Parteix de la <strong>graella</strong>: defineixes les pistes i els elements s'hi col·loquen.</td></tr>
+    <tr><td>Menús, barres d'eines, grups de botons, centrar una cosa.</td><td>L'estructura de la pàgina, galeries, targetes que han de quedar alineades en files i columnes.</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>No són rivals: és normal fer l'estructura de la pàgina amb Grid i, a dins, una barra de navegació amb Flexbox.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia el valor de <code>grid-template-columns</code>: prova <code>200px 1fr</code>, <code>1fr 2fr 1fr</code>, <code>repeat(4, 1fr)</code>. Afegeix més caixes i mira com Grid crea files noves.</p>
+      <div class="editor" data-titol="Prova-ho: columnes i fr">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .graella {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    padding: 12px;
+    border: 2px dashed #94a3b8;
+  }
+  .graella div {
+    padding: 16px;
+    border-radius: 6px;
+    background: #ccfbf1;
+    text-align: center;
+  }
+&lt;/style&gt;
+
+&lt;div class="graella"&gt;
+  &lt;div&gt;1&lt;/div&gt;
+  &lt;div&gt;2&lt;/div&gt;
+  &lt;div&gt;3&lt;/div&gt;
+  &lt;div&gt;4&lt;/div&gt;
+  &lt;div&gt;5&lt;/div&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Les columnes separades per comes</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>grid-template-columns: 1fr, 1fr, 1fr;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>grid-template-columns: 1fr 1fr 1fr;</code></pre>
+          <p>Els valors van separats per espais. Les comes només van dins de <code>repeat()</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Percentatges i gap</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>grid-template-columns: 33.33% 33.33% 33.33%;
+gap: 16px;   /* sobresurt */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>grid-template-columns: repeat(3, 1fr);
+gap: 16px;</code></pre>
+          <p>Els percentatges no descompten el <code>gap</code>; <code>fr</code> sí.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>display: grid als fills</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.tallers article { display: grid; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.tallers { display: grid; }</code></pre>
+          <p>La graella es defineix al pare.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Grid col·loca elements en files i columnes alhora; el pare té <code>display: grid</code>.</li>
+          <li>Pista = fila o columna; línia = separació (numerades des d'1); cel·la; àrea.</li>
+          <li><code>grid-template-columns</code> defineix les columnes; cada valor és una columna.</li>
+          <li><code>fr</code> reparteix l'espai que queda; <code>repeat(3, 1fr)</code> = tres columnes iguals.</li>
+          <li>Les files es creen soles si hi ha més elements que cel·les.</li>
+          <li>Flexbox per a una dimensió; Grid per a dues. Es combinen.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".patrocinadors", "propietat": "display", "valor": "grid", "missatge": ".patrocinadors amb display: grid"},
+          {"css": ".patrocinadors", "propietat": "grid-template-columns", "valors": ["repeat(3, 1fr)", "1fr 1fr 1fr"], "missatge": ".patrocinadors amb grid-template-columns: repeat(3, 1fr)"},
+          {"css": ".patrocinadors", "propietat": ["column-gap", "gap"], "valor": "16px", "missatge": ".patrocinadors amb gap: 16px"},
+          {"css": ".contacte", "propietat": "display", "valor": "grid", "missatge": ".contacte amb display: grid"},
+          {"css": ".contacte", "propietat": "grid-template-columns", "valor": "1fr 2fr", "missatge": ".contacte amb grid-template-columns: 1fr 2fr"},
+          {"css": ".contacte", "propietat": ["column-gap", "gap"], "valor": "24px", "missatge": ".contacte amb gap: 24px"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">La graella de patrocinadors i la pàgina de contacte</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>.patrocinadors</code>: <code>display: grid</code>, <code>grid-template-columns: repeat(3, 1fr)</code> i <code>gap: 16px</code>.</li>
+  <li><code>.contacte</code>: <code>display: grid</code>, <code>grid-template-columns: 1fr 2fr</code> (les dades en una columna; el mapa, en una el doble d'ampla) i <code>gap: 24px</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    padding: 16px;
+  }
+  .patrocinadors div {
+    padding: 16px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    text-align: center;
+  }
+  .contacte img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+&lt;/style&gt;
+
+&lt;h2&gt;Patrocinadors&lt;/h2&gt;
+&lt;div class="patrocinadors"&gt;
+  &lt;div&gt;Ajuntament&lt;/div&gt;
+  &lt;div&gt;Llibreria Exemple&lt;/div&gt;
+  &lt;div&gt;Informàtica Soler&lt;/div&gt;
+  &lt;div&gt;Associació de famílies&lt;/div&gt;
+  &lt;div&gt;Club de Robòtica&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;h2&gt;On som&lt;/h2&gt;
+&lt;div class="contacte"&gt;
+  &lt;address&gt;
+    Institut Exemple&lt;br&gt;
+    Carrer de l'Exemple, 1&lt;br&gt;
+    info@exemple.cat
+  &lt;/address&gt;
+  &lt;img src="exemple/planta.svg" alt="Plànol: Aula 1, Aula 2 i Biblioteca, d'esquerra a dreta"&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Hi ha cinc patrocinadors i tres columnes: Grid crea una segona fila sola.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>1fr 2fr</code> són dues columnes: la segona rep el doble de l'espai.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    padding: 16px;
+  }
+  .patrocinadors {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .patrocinadors div {
+    padding: 16px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    text-align: center;
+  }
+  .contacte {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 24px;
+  }
+  .contacte img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+&lt;/style&gt;
+
+&lt;h2&gt;Patrocinadors&lt;/h2&gt;
+&lt;div class="patrocinadors"&gt;
+  &lt;div&gt;Ajuntament&lt;/div&gt;
+  &lt;div&gt;Llibreria Exemple&lt;/div&gt;
+  &lt;div&gt;Informàtica Soler&lt;/div&gt;
+  &lt;div&gt;Associació de famílies&lt;/div&gt;
+  &lt;div&gt;Club de Robòtica&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;h2&gt;On som&lt;/h2&gt;
+&lt;div class="contacte"&gt;
+  &lt;address&gt;
+    Institut Exemple&lt;br&gt;
+    Carrer de l'Exemple, 1&lt;br&gt;
+    info@exemple.cat
+  &lt;/address&gt;
+  &lt;img src="exemple/planta.svg" alt="Plànol: Aula 1, Aula 2 i Biblioteca, d'esquerra a dreta"&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Els cinc patrocinadors ocupen tres columnes iguals i Grid crea una segona fila per als dos que sobren, alineats amb les columnes de dalt (amb Flexbox i <code>wrap</code>, els dos últims creixerien per omplir la fila). A la pàgina de contacte, l'espai que queda després del <code>gap</code> es reparteix en tres parts: una per a l'adreça i dues per al plànol. A la lliçó «Disseny adaptable» faràs que en un mòbil passin a una sola columna.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quantes línies verticals té una graella de 3 columnes?</legend>
+          <label><input type="radio" name="q1" value="a"> 3</label>
+          <label><input type="radio" name="q1" value="b"> 4</label>
+          <label><input type="radio" name="q1" value="c"> 2</label>
+          <p class="explicacio">Una a cada costat de cada columna: 1, 2, 3 i 4.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Què vol dir <code>grid-template-columns: 200px 1fr</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Una columna de 200px i una altra amb tot l'espai que queda</label>
+          <label><input type="radio" name="q2" value="b"> Dues columnes de 200px</label>
+          <label><input type="radio" name="q2" value="c"> Una columna de 201px</label>
+          <p class="explicacio"><code>fr</code> reparteix l'espai que sobra després de les mides fixes i del <code>gap</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Hi ha 7 elements i <code>grid-template-columns: repeat(3, 1fr)</code>. Què passa?</legend>
+          <label><input type="radio" name="q3" value="a"> Els 4 últims no es veuen</label>
+          <label><input type="radio" name="q3" value="b"> Grid crea les files que calen: 3 files</label>
+          <label><input type="radio" name="q3" value="c"> Grid afegeix columnes</label>
+          <p class="explicacio">Les files es creen automàticament.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Per a una barra de navegació amb cinc enllaços en fila, què és més natural?</legend>
+          <label><input type="radio" name="q4" value="a"> Grid</label>
+          <label><input type="radio" name="q4" value="b"> Flexbox</label>
+          <label><input type="radio" name="q4" value="c"> Taules</label>
+          <p class="explicacio">És una sola dimensió i parteix del contingut.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts">Conceptes bàsics de Grid (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/grid-template-columns">grid-template-columns</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/repeat">repeat()</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

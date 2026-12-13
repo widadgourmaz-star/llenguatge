@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Àudio · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="L&#x27;element audio: controls, diversos formats amb source, autoplay, muted, loop i preload, transcripcions per a l&#x27;accessibilitat, i com reproduir sons amb JavaScript.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/multimedia.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-09-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Àudio</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="25"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com posar un àudio a la pàgina amb <code>&lt;audio&gt;</code> i <code>&lt;source&gt;</code>.</li>
+          <li>Quins formats d'àudio es fan servir i quins atributs té.</li>
+          <li>Per què cal una transcripció.</li>
+          <li>Com reproduir sons amb JavaScript.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="audio">L'element audio</h2>
+      <p><code>&lt;audio&gt;</code> funciona com <code>&lt;video&gt;</code>, però sense imatge:</p>
+      <pre><code>&lt;audio controls&gt;
+  &lt;source src="podcast.ogg" type="audio/ogg"&gt;
+  &lt;source src="podcast.mp3" type="audio/mpeg"&gt;
+  &lt;p&gt;El teu navegador no pot reproduir aquest àudio. &lt;a href="podcast.mp3"&gt;Descarrega'l&lt;/a&gt;.&lt;/p&gt;
+&lt;/audio&gt;</code></pre>
+      <ul>
+  <li><code>controls</code>: <strong>imprescindible</strong>. Sense controls, l'element no es veu i l'usuari no pot fer res.</li>
+  <li><code>&lt;source&gt;</code>: igual que al vídeo, el navegador agafa el primer format que pot reproduir.</li>
+  <li>No té <code>width</code>, <code>height</code> ni <code>poster</code>. L'amplada dels controls es pot canviar amb CSS.</li>
+</ul>
+      <h2 id="formats">Formats</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Format</th><th scope="col"><code>type</code></th><th scope="col">Notes</th></tr></thead>
+    <tbody>
+      <tr><td>MP3</td><td><code>audio/mpeg</code></td><td>El més compatible.</td></tr>
+      <tr><td>AAC (<code>.m4a</code>)</td><td><code>audio/mp4</code></td><td>Molt compatible; el que fan servir molts mòbils.</td></tr>
+      <tr><td>Ogg (Vorbis o Opus)</td><td><code>audio/ogg</code></td><td>Format obert; fitxers petits.</td></tr>
+      <tr><td>WAV</td><td><code>audio/wav</code></td><td>Sense comprimir: fitxers molt grans.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <h2 id="atributs">Atributs</h2>
+      <p>Els mateixos que al vídeo: <code>autoplay</code>, <code>muted</code>, <code>loop</code> i <code>preload</code> (<code>none</code>, <code>metadata</code>, <code>auto</code>).</p>
+      <p>Un àudio que sona sol quan entres a una pàgina és una de les coses que més molesten (i als usuaris de lector de pantalla els tapa la veu del lector). Els navegadors bloquegen l'<code>autoplay</code> amb so. No el facis servir: deixa que l'usuari decideixi quan escoltar.</p>
+      <h2 id="transcripcio">Accessibilitat: transcripció</h2>
+      <p>Les persones sordes no poden accedir a un àudio. Si l'àudio té informació (un pòdcast, una entrevista, una explicació), ofereix una <strong>transcripció</strong> en text a la mateixa pàgina, per exemple dins d'un <code>&lt;details&gt;</code>:</p>
+      <pre><code>&lt;figure&gt;
+  &lt;figcaption&gt;Entrevista amb la tutora de DAW (5 min)&lt;/figcaption&gt;
+  &lt;audio controls src="entrevista.mp3"&gt;&lt;/audio&gt;
+  &lt;details&gt;
+    &lt;summary&gt;Transcripció&lt;/summary&gt;
+    &lt;p&gt;&lt;strong&gt;Entrevistador:&lt;/strong&gt; Què és el que més costa a primer?&lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;Tutora:&lt;/strong&gt; Organitzar-se. Al principi...&lt;/p&gt;
+  &lt;/details&gt;
+&lt;/figure&gt;</code></pre>
+      <p>La transcripció també ajuda els cercadors i qui no pot posar el so en aquell moment.</p>
+      <h2 id="js">Sons amb JavaScript</h2>
+      <p>Per a efectes de so curts (un avís, un so d'un joc) no cal posar l'element a la pàgina: pots crear-lo des de JavaScript.</p>
+      <pre><code>const so = new Audio("avis.mp3");
+
+boto.addEventListener("click", () =&gt; {
+  so.currentTime = 0;  // torna al principi, per si ja sonava
+  so.play();
+});
+
+so.volume = 0.5;       // de 0 (silenci) a 1 (màxim)
+so.pause();</code></pre>
+      <p><code>play()</code> només funciona sense problemes si respon a una acció de l'usuari (un clic, una tecla): és la mateixa regla que bloqueja l'<code>autoplay</code>.</p>
+      <h2 id="exemples">Fitxers d'exemple de CodiClar</h2>
+      <p>Als editors d'aquesta lliçó pots fer servir <code>exemple/melodia.mp3</code> i <code>exemple/melodia.ogg</code>: una melodia de quatre notes (do, mi, sol, do) de 2 segons, feta per a CodiClar.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Reprodueix la melodia amb els controls i amb el botó, que fa servir JavaScript. Canvia el volum del botó (de 0 a 1) o afegeix <code>loop</code>.</p>
+      <div class="editor" data-titol="Prova-ho: àudio">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;figure&gt;
+  &lt;figcaption&gt;Melodia d'exemple (2 segons)&lt;/figcaption&gt;
+  &lt;audio controls&gt;
+    &lt;source src="exemple/melodia.ogg" type="audio/ogg"&gt;
+    &lt;source src="exemple/melodia.mp3" type="audio/mpeg"&gt;
+    &lt;p&gt;El teu navegador no pot reproduir aquest àudio.&lt;/p&gt;
+  &lt;/audio&gt;
+  &lt;details&gt;
+    &lt;summary&gt;Transcripció&lt;/summary&gt;
+    &lt;p&gt;Quatre notes que pugen: do, mi, sol i do.&lt;/p&gt;
+  &lt;/details&gt;
+&lt;/figure&gt;
+
+&lt;button type="button" id="so"&gt;Fes sonar l'avís&lt;/button&gt;
+
+&lt;script&gt;
+  const so = new Audio("exemple/melodia.mp3");
+  so.volume = 0.5;
+  document.getElementById("so").addEventListener("click", () =&gt; {
+    so.currentTime = 0;
+    so.play();
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Àudio sense controls</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;audio src="podcast.mp3"&gt;&lt;/audio&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;audio src="podcast.mp3" controls&gt;&lt;/audio&gt;</code></pre>
+          <p>Sense <code>controls</code>, l'element ni es veu.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Música automàtica en entrar</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;audio src="musica.mp3" autoplay loop&gt;&lt;/audio&gt;</code></pre>
+          <p>Els navegadors el bloquegen, i quan funciona, molesta i tapa els lectors de pantalla.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Un type equivocat</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;source src="podcast.mp3" type="audio/mp3"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;source src="podcast.mp3" type="audio/mpeg"&gt;</code></pre>
+          <p>El tipus MIME de l'MP3 és <code>audio/mpeg</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Pòdcast sense transcripció</h3>
+          <p>Si l'àudio té contingut, posa'n la transcripció a la pàgina.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>&lt;audio controls&gt;</code> amb un o diversos <code>&lt;source type&gt;</code>.</li>
+          <li>MP3 (<code>audio/mpeg</code>) és el format més compatible; també AAC, Ogg i WAV.</li>
+          <li><code>autoplay</code>, <code>muted</code>, <code>loop</code> i <code>preload</code>, com al vídeo. Evita l'<code>autoplay</code>.</li>
+          <li>Ofereix una transcripció en text.</li>
+          <li>Amb JavaScript: <code>new Audio("fitxer.mp3")</code>, <code>play()</code>, <code>pause()</code>, <code>volume</code> i <code>currentTime</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "figure > figcaption", "noBuit": true, "missatge": "Una figure amb figcaption"},
+          {"selector": "figure audio[controls]", "missatge": "Un audio amb controls dins de la figure"},
+          {"selector": "audio source[src=\"exemple/melodia.ogg\"][type=\"audio/ogg\"]", "missatge": "La font Ogg amb type=\"audio/ogg\""},
+          {"selector": "audio source[src=\"exemple/melodia.mp3\"][type=\"audio/mpeg\"]", "missatge": "La font MP3 amb type=\"audio/mpeg\""},
+          {"selector": "audio > p", "noBuit": true, "missatge": "Un text alternatiu dins de l’àudio"},
+          {"selector": "details > summary", "noBuit": true, "missatge": "Un details amb summary"},
+          {"selector": "details > p", "noBuit": true, "missatge": "El text de la transcripció dins del details"},
+          {"patro": "Transcripció", "missatge": "El summary «Transcripció»"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">El pòdcast de l'institut</h3>
+        <p><strong>Enunciat:</strong> publica el primer episodi del pòdcast:
+<ol>
+  <li>Una <code>&lt;figure&gt;</code> amb un <code>&lt;figcaption&gt;</code> amb el títol de l'episodi.</li>
+  <li>Un <code>&lt;audio&gt;</code> amb controls i dues fonts: <code>exemple/melodia.ogg</code> i <code>exemple/melodia.mp3</code>, cadascuna amb el <code>type</code> correcte.</li>
+  <li>Un text alternatiu dins de l'àudio.</li>
+  <li>Un <code>&lt;details&gt;</code> amb el <code>&lt;summary&gt;</code> «Transcripció» i el text de l'episodi.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Ràdio Institut&lt;/h1&gt;
+
+</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>L'MP3 té el <code>type</code> <code>audio/mpeg</code>, no <code>audio/mp3</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Estructura: <code>&lt;figure&gt;</code> → <code>&lt;figcaption&gt;</code>, <code>&lt;audio controls&gt;</code> (amb els <code>&lt;source&gt;</code> i el <code>&lt;p&gt;</code>) i <code>&lt;details&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Ràdio Institut&lt;/h1&gt;
+
+&lt;figure&gt;
+  &lt;figcaption&gt;Episodi 1: la sintonia (2 segons)&lt;/figcaption&gt;
+  &lt;audio controls&gt;
+    &lt;source src="exemple/melodia.ogg" type="audio/ogg"&gt;
+    &lt;source src="exemple/melodia.mp3" type="audio/mpeg"&gt;
+    &lt;p&gt;El teu navegador no pot reproduir aquest àudio. &lt;a href="exemple/melodia.mp3"&gt;Descarrega'l&lt;/a&gt;.&lt;/p&gt;
+  &lt;/audio&gt;
+  &lt;details&gt;
+    &lt;summary&gt;Transcripció&lt;/summary&gt;
+    &lt;p&gt;Sintonia de Ràdio Institut: quatre notes que pugen (do, mi, sol, do).&lt;/p&gt;
+  &lt;/details&gt;
+&lt;/figure&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> la <code>&lt;figure&gt;</code> agrupa l'àudio amb el seu títol i la transcripció. El navegador fa servir la primera font que pot reproduir, gràcies als <code>type</code> correctes, i la transcripció dins del <code>&lt;details&gt;</code> fa accessible el contingut sense ocupar espai.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin és el <code>type</code> correcte d'un fitxer MP3?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>audio/mp3</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>audio/mpeg</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>audio/ogg</code></label>
+          <p class="explicacio">És un error molt habitual.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què passa amb un <code>&lt;audio&gt;</code> sense <code>controls</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Es mostren uns controls per defecte</label>
+          <label><input type="radio" name="q2" value="b"> No es veu res i l'usuari no el pot controlar</label>
+          <label><input type="radio" name="q2" value="c"> Sona automàticament</label>
+          <p class="explicacio">Si no hi ha controls ni JavaScript, l'àudio queda inaccessible.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Com fas accessible un pòdcast a les persones sordes?</legend>
+          <label><input type="radio" name="q3" value="a"> Amb <code>loop</code></label>
+          <label><input type="radio" name="q3" value="b"> Amb una transcripció en text</label>
+          <label><input type="radio" name="q3" value="c"> Amb <code>autoplay</code></label>
+          <p class="explicacio">Per exemple, dins d'un <code>&lt;details&gt;</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quan funciona sense problemes <code>so.play()</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Sempre, en carregar la pàgina</label>
+          <label><input type="radio" name="q4" value="b"> Quan respon a una acció de l'usuari, com un clic</label>
+          <label><input type="radio" name="q4" value="c"> Només amb <code>loop</code></label>
+          <p class="explicacio">Els navegadors bloquegen el so que comença sol.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_video_and_audio">Vídeo i àudio en HTML (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/audio">L'element audio</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Combinar cel·les · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Com fer que una cel·la ocupi diverses columnes o files amb colspan i rowspan, i com comptar les cel·les de cada fila.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-05-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Combinar cel·les</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="20"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com fer que una cel·la ocupi diverses columnes amb <code>colspan</code>.</li>
+          <li>Com fer que una cel·la ocupi diverses files amb <code>rowspan</code>.</li>
+          <li>Quines cel·les has de treure de les altres files perquè la taula quadri.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="colspan">colspan: ocupar diverses columnes</h2>
+      <p>L'atribut <code>colspan</code> fa que una cel·la (<code>&lt;td&gt;</code> o <code>&lt;th&gt;</code>) s'estengui cap a la dreta i ocupi diverses columnes:</p>
+      <pre><code>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th colspan="2"&gt;Alumne&lt;/th&gt;
+    &lt;th&gt;Nota&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Marta&lt;/td&gt;
+    &lt;td&gt;Vidal&lt;/td&gt;
+    &lt;td&gt;8,5&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+      <p>La primera fila només té <strong>dues</strong> cel·les, però ocupa <strong>tres</strong> columnes, perquè la primera en val dues. És la clau de tot: quan una cel·la ocupa més d'una columna, en aquella fila hi has d'escriure menys cel·les.</p>
+      <h2 id="rowspan">rowspan: ocupar diverses files</h2>
+      <p><code>rowspan</code> fa que una cel·la s'estengui cap avall. En aquest cas, les cel·les que «desapareixen» són a les <strong>files de sota</strong>:</p>
+      <pre><code>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th rowspan="2"&gt;Dilluns&lt;/th&gt;
+    &lt;td&gt;8:00&lt;/td&gt;
+    &lt;td&gt;Programació&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;!-- aquí no hi ha cel·la de dia: la de dalt la cobreix --&gt;
+    &lt;td&gt;9:00&lt;/td&gt;
+    &lt;td&gt;Bases de dades&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+      <p>La segona fila només té dues cel·les escrites, perquè la primera columna ja està ocupada pel «Dilluns» de la fila de dalt.</p>
+      <h2 id="comptar">Com no perdre't</h2>
+      <p>Quan combines cel·les, la manera més segura de no equivocar-te és dibuixar la taula en un paper, amb una graella, abans d'escriure el codi. Després, per a cada fila:</p>
+      <ol>
+  <li>Compta quantes columnes té la taula (per exemple, 4).</li>
+  <li>Resta les columnes que ja ocupen cel·les de files anteriors amb <code>rowspan</code>.</li>
+  <li>Les cel·les que escriguis (comptant el valor de cada <code>colspan</code>) han de sumar el que queda.</li>
+</ol>
+      <p>Si una fila té cel·les de més, sobresurten per la dreta; si en té de menys, queda un forat. Totes dues coses són senyal que el compte no quadra.</p>
+      <div class="caixa caixa-nota">
+  <p class="caixa-titol">Accessibilitat</p>
+  <p>Les cel·les combinades fan més difícil la lectura amb un lector de pantalla. Fes-les servir quan aportin claredat (com un dia que agrupa diverses hores) i no només per decorar. A la lliçó següent veuràs com relacionar bé capçaleres i dades.</p>
+</div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia <code>rowspan="2"</code> per <code>rowspan="3"</code> i mira com es descompensa la taula. Després arregla-ho traient una cel·la de la fila de sota.</p>
+      <div class="editor" data-titol="Prova-ho: colspan i rowspan">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid #999; padding: 6px 10px; text-align: center; }
+&lt;/style&gt;
+
+&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;&lt;/th&gt;
+    &lt;th&gt;Dilluns&lt;/th&gt;
+    &lt;th&gt;Dimarts&lt;/th&gt;
+    &lt;th&gt;Dimecres&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;th&gt;8:00&lt;/th&gt;
+    &lt;td rowspan="2"&gt;Programació&lt;/td&gt;
+    &lt;td&gt;Xarxes&lt;/td&gt;
+    &lt;td&gt;Bases de dades&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;th&gt;9:00&lt;/th&gt;
+    &lt;td&gt;Xarxes&lt;/td&gt;
+    &lt;td&gt;Sistemes&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;th&gt;10:00&lt;/th&gt;
+    &lt;td colspan="3"&gt;Pati&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar treure la cel·la coberta</h3>
+          <p>Amb <code>rowspan="2"</code> a la primera fila, la fila següent ha de tenir una cel·la menys en aquella columna.</p>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;tr&gt;&lt;td rowspan="2"&gt;A&lt;/td&gt;&lt;td&gt;B&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;C&lt;/td&gt;&lt;td&gt;D&lt;/td&gt;&lt;/tr&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;tr&gt;&lt;td rowspan="2"&gt;A&lt;/td&gt;&lt;td&gt;B&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;D&lt;/td&gt;&lt;/tr&gt;</code></pre>
+          <p>Al primer cas, la cel·la C ocupa la segona columna i la D sobresurt per la dreta.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Posar colspan al tr</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;tr colspan="2"&gt;...&lt;/tr&gt;</code></pre>
+          <p><code>colspan</code> i <code>rowspan</code> són atributs de les cel·les (<code>&lt;td&gt;</code> i <code>&lt;th&gt;</code>), no de les files.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Escriure el valor amb unitats o paraules</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;td colspan="dues"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;td colspan="2"&gt;</code></pre>
+          <p>El valor és un nombre enter positiu.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>colspan="n"</code>: la cel·la ocupa n columnes; a aquella fila escriu menys cel·les.</li>
+          <li><code>rowspan="n"</code>: la cel·la ocupa n files; a les files de sota, treu la cel·la d'aquella columna.</li>
+          <li>Cada fila ha de sumar el mateix nombre de columnes, comptant les que vénen de dalt.</li>
+          <li>Dibuixa la graella abans d'escriure el codi.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "td[rowspan=\"2\"]", "noBuit": true, "missatge": "Una cel·la amb rowspan=\"2\" per a la pràctica de dues hores"},
+          {"selector": "td[colspan=\"3\"]", "noBuit": true, "missatge": "Una cel·la amb colspan=\"3\" per al pati"},
+          {"selector": "tr", "minim": 5, "maxim": 5, "missatge": "Cinc files: la de capçalera i quatre d’hores"},
+          {"selector": "th", "minim": 7, "missatge": "Almenys set capçaleres th (dies i hores)"},
+          {"selector": "tr:nth-of-type(3) > td", "minim": 2, "maxim": 2, "missatge": "La fila de les 9:00 amb només dues cel·les td (la de dilluns ve de dalt)"},
+          {"selector": "tr:nth-of-type(4) > td", "minim": 1, "maxim": 1, "missatge": "La fila de les 10:00 amb una sola cel·la td (el pati)"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">L'horari amb una pràctica de dues hores</h3>
+        <p><strong>Enunciat:</strong> fes l'horari d'un matí amb 4 columnes (una per a l'hora i tres dies: dilluns, dimarts i dimecres) i 4 files de dades (8:00, 9:00, 10:00 i 10:30):</p>
+      <ol>
+  <li>Dilluns de 8:00 a 10:00 hi ha una pràctica de xarxes de dues hores: ha de ser <strong>una sola cel·la</strong> que ocupi dues files.</li>
+  <li>A les 10:00, l'esbarjo és igual els tres dies: una sola cel·la «Pati» que ocupi les tres columnes dels dies.</li>
+  <li>La resta de cel·les, amb el mòdul que vulguis.</li>
+  <li>Les hores i els dies han de ser capçaleres (<code>&lt;th&gt;</code>).</li>
+</ol>
+      <p>Per a aquesta activitat, escriu les files directament dins de <code>&lt;table&gt;</code>, sense <code>&lt;thead&gt;</code> ni <code>&lt;tbody&gt;</code>.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Dibuixa la graella: la fila de les 9:00 té la columna de dilluns ocupada per la cel·la de dalt.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Fila de les 10:00: <code>&lt;th&gt;10:00&lt;/th&gt;</code> i després només <code>&lt;td colspan="3"&gt;Pati&lt;/td&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;&lt;/th&gt;&lt;th&gt;Dilluns&lt;/th&gt;&lt;th&gt;Dimarts&lt;/th&gt;&lt;th&gt;Dimecres&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;th&gt;8:00&lt;/th&gt;
+    &lt;td rowspan="2"&gt;Pràctica de xarxes&lt;/td&gt;
+    &lt;td&gt;Programació&lt;/td&gt;
+    &lt;td&gt;Bases de dades&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;th&gt;9:00&lt;/th&gt;
+    &lt;td&gt;Programació&lt;/td&gt;
+    &lt;td&gt;Sistemes&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;th&gt;10:00&lt;/th&gt;
+    &lt;td colspan="3"&gt;Pati&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;th&gt;10:30&lt;/th&gt;
+    &lt;td&gt;Llenguatges de marques&lt;/td&gt;
+    &lt;td&gt;Entorns&lt;/td&gt;
+    &lt;td&gt;Anglès tècnic&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> cada fila suma quatre columnes: a les 8:00, l'hora més tres cel·les; a les 9:00, l'hora més dues (dilluns ve de dalt); a les 10:00, l'hora més una cel·la que en val tres; i a les 10:30, l'hora més tres.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Una cel·la té <code>colspan="3"</code> en una taula de 4 columnes. Quantes cel·les més hi ha d'haver en aquella fila?</legend>
+          <label><input type="radio" name="q1" value="a"> Cap</label>
+          <label><input type="radio" name="q1" value="b"> Una</label>
+          <label><input type="radio" name="q1" value="c"> Tres</label>
+          <p class="explicacio">3 + 1 = 4 columnes.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Una cel·la de la primera fila té <code>rowspan="2"</code>. Què passa amb la segona fila?</legend>
+          <label><input type="radio" name="q2" value="a"> Ha de tenir una cel·la menys en aquella columna</label>
+          <label><input type="radio" name="q2" value="b"> Ha de tenir una cel·la més</label>
+          <label><input type="radio" name="q2" value="c"> No canvia res</label>
+          <p class="explicacio">La cel·la de dalt ja ocupa aquell lloc.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>3. On es posa l'atribut <code>rowspan</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> A <code>&lt;tr&gt;</code></label>
+          <label><input type="radio" name="q3" value="b"> A <code>&lt;table&gt;</code></label>
+          <label><input type="radio" name="q3" value="c"> A <code>&lt;td&gt;</code> o <code>&lt;th&gt;</code></label>
+          <p class="explicacio">És un atribut de les cel·les.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/td">L'element td (colspan, rowspan)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics">Fonaments de les taules HTML (guia)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

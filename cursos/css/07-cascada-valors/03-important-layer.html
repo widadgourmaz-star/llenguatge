@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>!important i @layer · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Les dues eines que passen per davant de l&#x27;especificitat: !important, que cal fer servir molt poc, i les capes de cascada (@layer), que permeten ordenar el CSS per blocs i decidir quin bloc guanya sense pujar l&#x27;especificitat.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-07-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>!important i @layer</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què fa <code>!important</code> i per què s'ha d'evitar.</li>
+          <li>Els pocs casos en què <code>!important</code> té sentit.</li>
+          <li>Com ordenar el CSS en capes amb <code>@layer</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="important">!important</h2>
+      <p>Si afegeixes <code>!important</code> al final d'una declaració, aquesta passa per davant de totes les declaracions normals, <strong>sigui quina sigui l'especificitat</strong>, i també de l'atribut <code>style</code>:</p>
+      <pre><code>.avis {
+  color: crimson !important;
+}</code></pre>
+      <p>Una declaració <code>!important</code> només la pot guanyar <strong>una altra</strong> declaració <code>!important</code> de més especificitat (o igual i posterior).</p>
+      <div class="caixa caixa-avis"><p class="caixa-titol">Per què evitar-lo</p><p>Fer servir <code>!important</code> per «guanyar» és trencar la cascada: la propera persona que vulgui canviar aquell estil haurà de fer servir un altre <code>!important</code>, i després un altre. MDN recomana no fer-lo servir mai si no és absolutament necessari. Si una regla no s'aplica, primer mira'n l'especificitat (lliçó anterior) amb les eines del desenvolupador.</p></div>
+      <h2 id="quan">Quan té sentit</h2>
+      <ul>
+  <li><strong>Classes d'utilitat</strong> que han de fer sempre el mateix, com una classe per amagar elements: <code>.amagat { display: none !important; }</code>. Si la poses a un element, vols que s'amagui, tingui els estils que tingui.</li>
+  <li><strong>Sobreescriure codi que no controles</strong>: estils escrits amb l'atribut <code>style</code> per una biblioteca o un programa extern.</li>
+  <li><strong>Fulls d'estil de l'usuari</strong>: una persona amb baixa visió pot configurar el navegador amb els seus estils <code>!important</code> (lletra més gran, més contrast). Per això els estils <code>!important</code> de l'usuari guanyen els de la web.</li>
+</ul>
+      <h2 id="layer">Capes de cascada: @layer</h2>
+      <p>Les <strong>capes</strong> permeten agrupar el CSS en blocs (per exemple: un reinici, els estils base, els components i les utilitats) i dir quin bloc guanya, <strong>abans de mirar l'especificitat</strong>.</p>
+      <pre><code>/* 1. Declara l'ordre: l'última capa és la que guanya */
+@layer base, components;
+
+/* 2. Posa cada regla a la seva capa */
+@layer base {
+  #contingut a {        /* (1, 0, 1): molt específic... */
+    color: #0f766e;
+  }
+}
+@layer components {
+  .boto {               /* (0, 1, 0): menys específic... */
+    color: white;       /* ...però guanya, perquè la capa va després */
+  }
+}</code></pre>
+      <p>Les regles bàsiques:</p>
+      <ol>
+  <li>Entre capes, guanya la capa declarada <strong>més tard</strong>, encara que l'altra tingui selectors més específics.</li>
+  <li>Dins d'una mateixa capa, es torna a mirar l'especificitat i l'ordre com sempre.</li>
+  <li>El CSS que <strong>no és dins de cap capa</strong> guanya totes les capes.</li>
+  <li>Amb <code>!important</code> l'ordre s'inverteix: una declaració <code>!important</code> d'una capa anterior guanya la d'una capa posterior.</li>
+</ol>
+      <p>Les capes són molt útils per posar el CSS d'una biblioteca externa en una capa (<code>@import "biblioteca.css" layer(biblioteca);</code>) i que els teus estils sempre hi passin per davant sense haver de competir en especificitat. Funcionen a tots els navegadors actuals des del 2022.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia l'ordre de la declaració <code>@layer components, base;</code> i mira el color del botó. Treu el <code>!important</code> de <code>.amagat</code>.</p>
+      <div class="editor" data-titol="Prova-ho: capes i !important">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  @layer base, components;
+
+  @layer base {
+    #contingut a {
+      color: #0f766e;
+    }
+  }
+  @layer components {
+    .boto {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 6px;
+      background: #0f766e;
+      color: white;
+      text-decoration: none;
+    }
+  }
+
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  #contingut p {
+    display: block;
+  }
+  .amagat {
+    display: none !important;
+  }
+&lt;/style&gt;
+
+&lt;main id="contingut"&gt;
+  &lt;p&gt;Un &lt;a href="#"&gt;enllaç normal&lt;/a&gt; i un &lt;a class="boto" href="#"&gt;botó&lt;/a&gt;.&lt;/p&gt;
+  &lt;p class="amagat"&gt;Aquest paràgraf hauria d'estar amagat.&lt;/p&gt;
+&lt;/main&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>!important per guanyar</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.titol { color: navy !important; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/* Revisa l'especificitat del selector que guanya i ajusta el teu */</code></pre>
+          <p>Cada <code>!important</code> en demana un altre per poder-lo canviar.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Ordre de capes al revés</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>@layer components, base;  /* base guanyarà components */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>@layer base, components;</code></pre>
+          <p>L'última capa de la llista és la que guanya.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar que una capa guanyi el CSS sense capa</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>@layer components { .boto { color: white; } }
+a { color: navy; }  /* fora de capa: guanya */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>@layer base { a { color: navy; } }
+@layer components { .boto { color: white; } }</code></pre>
+          <p>El CSS sense capa passa per davant de totes les capes.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>!important</code> passa per davant de l'especificitat i de l'atribut <code>style</code>. Fes-lo servir molt poc.</li>
+          <li>Té sentit en classes d'utilitat, per sobreescriure codi extern i en els estils de l'usuari.</li>
+          <li><code>@layer a, b;</code> declara l'ordre: l'última capa guanya, sigui quina sigui l'especificitat.</li>
+          <li>El CSS sense capa guanya totes les capes. Amb <code>!important</code>, l'ordre de les capes s'inverteix.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"patro": "@layer base, components;", "missatge": "la declaració @layer base, components;"},
+          {"css": "#web a", "capa": "base", "propietat": "color", "valor": "#4338ca", "missatge": "#web a amb color: #4338ca dins de @layer base"},
+          {"css": ".boto", "capa": "components", "propietat": "color", "valor": "white", "missatge": ".boto amb color: white dins de @layer components"},
+          {"css": ".boto", "capa": "components", "propietat": "background-color", "valor": "#4338ca", "missatge": ".boto amb background-color: #4338ca dins de @layer components"},
+          {"css": ".amagat", "propietat": "display", "valor": "none", "important": true, "missatge": ".amagat amb display: none !important"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">El CSS ordenat de la web del concurs de robòtica</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li>Declara l'ordre de les capes a dalt de tot del <code>&lt;style&gt;</code>: <code>@layer base, components;</code>.</li>
+  <li>Dins d'<code>@layer base { ... }</code>: <code>#web a</code> amb <code>color: #4338ca</code>.</li>
+  <li>Dins d'<code>@layer components { ... }</code>: <code>.boto</code> amb <code>color: white</code> i <code>background-color: #4338ca</code>.</li>
+  <li>Fora de les capes: <code>.amagat</code> amb <code>display: none !important</code> (classe d'utilitat).</li>
+</ol>
+Comprova a la vista prèvia que el text del botó és blanc, encara que <code>#web a</code> sigui més específic.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .boto {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+  }
+  #web .avis {
+    display: block;
+  }
+&lt;/style&gt;
+
+&lt;main id="web"&gt;
+  &lt;h1&gt;Concurs de robòtica&lt;/h1&gt;
+  &lt;p&gt;Llegeix les &lt;a href="#"&gt;bases del concurs&lt;/a&gt;.&lt;/p&gt;
+  &lt;a class="boto" href="#"&gt;Inscriu el teu equip&lt;/a&gt;
+  &lt;p class="avis amagat"&gt;Inscripcions tancades.&lt;/p&gt;
+&lt;/main&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Una capa s'escriu com una media query: <code>@layer base { regles }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>La declaració <code>@layer base, components;</code> acaba en punt i coma i no té claus.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>#web .avis</code> és més específic que <code>.amagat</code>: per això cal <code>!important</code> a la classe d'utilitat.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  @layer base, components;
+
+  @layer base {
+    #web a {
+      color: #4338ca;
+    }
+  }
+  @layer components {
+    .boto {
+      color: white;
+      background-color: #4338ca;
+    }
+  }
+
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .boto {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+  }
+  #web .avis {
+    display: block;
+  }
+  .amagat {
+    display: none !important;
+  }
+&lt;/style&gt;
+
+&lt;main id="web"&gt;
+  &lt;h1&gt;Concurs de robòtica&lt;/h1&gt;
+  &lt;p&gt;Llegeix les &lt;a href="#"&gt;bases del concurs&lt;/a&gt;.&lt;/p&gt;
+  &lt;a class="boto" href="#"&gt;Inscriu el teu equip&lt;/a&gt;
+  &lt;p class="avis amagat"&gt;Inscripcions tancades.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>#web a</code> (1, 0, 1) és més específic que <code>.boto</code> (0, 1, 0), però és a la capa <code>base</code>, declarada abans: la capa <code>components</code> guanya i el text del botó és blanc. L'avís s'amaga perquè <code>.amagat</code> té <code>!important</code>, que passa per davant de <code>#web .avis</code>, més específic. Les regles sense capa (<code>padding</code>, <code>border-radius</code>...) s'apliquen igualment, perquè no tenen conflicte.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Amb <code>@layer base, components;</code>, quina capa guanya si hi ha conflicte?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>base</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>components</code></label>
+          <label><input type="radio" name="q1" value="c"> La que tingui el selector més específic</label>
+          <p class="explicacio">L'última capa declarada guanya, sigui quina sigui l'especificitat.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Una regla fora de qualsevol capa i una dins d'una capa es contradiuen. Quina guanya?</legend>
+          <label><input type="radio" name="q2" value="a"> La de fora de capa</label>
+          <label><input type="radio" name="q2" value="b"> La de dins de la capa</label>
+          <label><input type="radio" name="q2" value="c"> La més específica</label>
+          <p class="explicacio">El CSS sense capa passa per davant de totes les capes.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quin és un ús raonable de <code>!important</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Fer que el títol sigui blau perquè no funcionava</label>
+          <label><input type="radio" name="q3" value="b"> Una classe d'utilitat <code>.amagat</code> que sempre ha d'amagar</label>
+          <label><input type="radio" name="q3" value="c"> Totes les regles importants del web</label>
+          <p class="explicacio">Per als conflictes normals, revisa l'especificitat.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Pot l'atribut <code>style</code> guanyar una declaració <code>!important</code> del CSS?</legend>
+          <label><input type="radio" name="q4" value="a"> Sí, sempre</label>
+          <label><input type="radio" name="q4" value="b"> No, tret que l'atribut <code>style</code> també tingui <code>!important</code></label>
+          <label><input type="radio" name="q4" value="c"> Depèn de l'ordre</label>
+          <p class="explicacio"><code>!important</code> passa per davant de les declaracions normals, també de les de l'atribut <code>style</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/important">!important (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Cascade_layers">Capes de cascada (MDN Learn)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@layer">@layer</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

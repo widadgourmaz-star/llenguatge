@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Temporal · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Temporal és la nova API de dates i hores de JavaScript: tipus diferents per a cada cas (PlainDate, PlainTime, ZonedDateTime, Instant, Duration), mesos que comencen a 1, objectes que no canvien i càlculs de calendari fàcils. Estat i compatibilitat.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-04-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Temporal</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="50"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Saber per què s'ha creat Temporal i en quins navegadors funciona.</li>
+          <li>Triar el tipus adequat: <code>PlainDate</code>, <code>PlainTime</code>, <code>PlainDateTime</code>, <code>ZonedDateTime</code>, <code>Instant</code> o <code>Duration</code>.</li>
+          <li>Sumar, restar i comparar dates, i calcular diferències amb <code>until</code> i <code>since</code>.</li>
+          <li>Comprovar si el navegador té Temporal abans de fer-lo servir.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="perque">Per què una API nova</h2>
+      <p><code>Date</code> és de 1995 i té problemes coneguts: els mesos comencen a 0, les dates es modifiquen amb els <code>set</code> (i un canvi pot afectar altres parts del programa), no es pot representar un dia sense hora, només entén l'hora local i l'UTC, i llegir textos és poc fiable.</p>
+      <p><strong>Temporal</strong> és la solució. És un objecte global, com <code>Math</code>, amb un tipus per a cada necessitat:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Tipus</th><th>Representa</th><th>Exemple</th></tr></thead>
+  <tbody>
+    <tr><td><code>Temporal.PlainDate</code></td><td>Un dia del calendari, sense hora</td><td>Un aniversari: <code>2026-12-13</code></td></tr>
+    <tr><td><code>Temporal.PlainTime</code></td><td>Una hora del rellotge, sense dia</td><td>L'inici de classe: <code>08:00</code></td></tr>
+    <tr><td><code>Temporal.PlainDateTime</code></td><td>Dia i hora, sense zona horària</td><td><code>2026-12-13T09:30</code></td></tr>
+    <tr><td><code>Temporal.ZonedDateTime</code></td><td>Dia i hora en una zona horària</td><td>Una reunió a les 9:30 de Barcelona</td></tr>
+    <tr><td><code>Temporal.Instant</code></td><td>Un moment exacte, universal</td><td>Quan s'ha enviat un missatge</td></tr>
+    <tr><td><code>Temporal.Duration</code></td><td>Una durada</td><td>2 hores i 30 minuts</td></tr>
+  </tbody>
+</table>
+</div>
+      <h2 id="compatibilitat">Estat i compatibilitat</h2>
+      <p>Temporal va arribar a l'<strong>etapa 4</strong> del TC39 el març del 2026, i per tant formarà part de l'estàndard <strong>ES2027</strong>. Funciona a <strong>Chrome i Edge des de la versió 144</strong> (gener del 2026) i a <strong>Firefox des de la 139</strong> (maig del 2025). <strong>Safari encara no el porta</strong> en la versió estable (desembre del 2026).</p>
+      <p>Per tant, en una web real cal comprovar si existeix i, si no, fer servir <code>Date</code> o carregar un <em>polyfill</em> (una biblioteca que l'implementa, com <code>@js-temporal/polyfill</code>):</p>
+      <pre><code>if (typeof Temporal !== "undefined") {
+  // fes servir Temporal
+} else {
+  // alternativa amb Date
+}</code></pre>
+      <p>Per fer els exemples i l'activitat d'aquesta lliçó, fes servir Chrome, Edge o Firefox actualitzats.</p>
+      <h2 id="crear">Crear dates i hores</h2>
+      <pre><code>const data = Temporal.PlainDate.from("2026-12-13");
+const altra = Temporal.PlainDate.from({ year: 2027, month: 6, day: 22 });
+const hora = Temporal.PlainTime.from("09:30");
+const avui = Temporal.Now.plainDateISO();          // la data d'avui
+const ara = Temporal.Now.zonedDateTimeISO();       // ara, amb la zona de l'ordinador
+
+data.year      // 2026
+data.month     // 12: els mesos van d'1 a 12!
+data.day       // 13
+data.dayOfWeek // 7: d'1 (dilluns) a 7 (diumenge), com al calendari europeu
+data.daysInMonth   // 31</code></pre>
+      <p>Fixa't que <code>month</code> comença a <strong>1</strong> i que <code>dayOfWeek</code> comença en <strong>dilluns</strong>: com ho comptem les persones.</p>
+      <h2 id="immutables">Els objectes no canvien</h2>
+      <p>Els objectes de Temporal són <strong>immutables</strong>: els mètodes no els modifiquen, sinó que en tornen un de nou. Així no hi ha sorpreses:</p>
+      <pre><code>const data = Temporal.PlainDate.from("2026-12-13");
+
+const mesQueVe = data.add({ months: 1, days: 3 });   // 2027-01-16
+const fa2Setmanes = data.subtract({ weeks: 2 });     // 2026-11-29
+const primerDia = data.with({ day: 1 });             // 2026-12-01
+
+console.log(data.toString());   // continua sent 2026-12-13</code></pre>
+      <p><code>add</code> suma com al calendari: <code>2027-01-31</code> més un mes dona <code>2027-02-28</code> (l'últim dia de febrer).</p>
+      <h2 id="diferencies">Diferències i comparacions</h2>
+      <p><code>until</code> (fins a) i <code>since</code> (des de) donen la diferència com una <code>Duration</code>. Amb <code>largestUnit</code> tries la unitat més gran:</p>
+      <pre><code>const inici = Temporal.PlainDate.from("2026-12-13");
+const fi = Temporal.PlainDate.from("2027-06-22");
+
+inici.until(fi).days                                  // 191
+inici.until(fi, { largestUnit: "months" }).toString() // "P6M9D": 6 mesos i 9 dies
+
+const naixement = Temporal.PlainDate.from("2009-07-10");
+const edat = naixement.until(inici, { largestUnit: "years" });
+console.log(edat.years, edat.months, edat.days);      // 17 5 3</code></pre>
+      <p>Per comparar: <code>a.equals(b)</code> dona <code>true</code> si són iguals, i <code>Temporal.PlainDate.compare(a, b)</code> dona <code>-1</code>, <code>0</code> o <code>1</code> (útil per ordenar).</p>
+      <h2 id="durades">Durades</h2>
+      <pre><code>const durada = Temporal.Duration.from({ hours: 2, minutes: 30 });
+durada.toString()                   // "PT2H30M" (format ISO 8601)
+durada.total({ unit: "minutes" })   // 150
+
+const hora = Temporal.PlainTime.from("09:30");
+hora.add({ minutes: 45 }).toString();   // "10:15:00"</code></pre>
+      <h2 id="mostrar">Mostrar en català</h2>
+      <p>Com <code>Date</code>, els objectes de Temporal tenen <code>toLocaleString</code>:</p>
+      <pre><code>data.toLocaleString("ca-ES", { dateStyle: "full" })   // "diumenge, 13 de desembre del 2026"
+hora.toLocaleString("ca-ES", { timeStyle: "short" })  // "9:30"</code></pre>
+      <h2 id="zones">Zones horàries</h2>
+      <p>Quan l'hora depèn del lloc (una videotrucada entre Barcelona i Nova York, un vol), fes servir <code>ZonedDateTime</code>, que té en compte els canvis d'hora d'estiu:</p>
+      <pre><code>const reunio = Temporal.ZonedDateTime.from("2026-12-13T09:30[Europe/Madrid]");
+reunio.withTimeZone("America/New_York").toString();
+// "2026-12-13T03:30:00-05:00[America/New_York]"</code></pre>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Si el teu navegador no té Temporal, la consola t'ho dirà. Canvia les dates.</p>
+      <div class="editor" data-titol="Prova-ho: dates amb Temporal" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  if (typeof Temporal === "undefined") {
+    console.warn("Aquest navegador encara no té Temporal. Prova-ho amb Chrome, Edge o Firefox.");
+  } else {
+    const data = Temporal.PlainDate.from("2026-12-13");
+
+    console.log("Mes:", data.month, "Dia de la setmana:", data.dayOfWeek);
+    console.log("+1 mes i 3 dies:", data.add({ months: 1, days: 3 }).toString());
+    console.log("Primer dia del mes:", data.with({ day: 1 }).toString());
+    console.log("Original:", data.toString());
+    console.log(data.toLocaleString("ca-ES", { dateStyle: "full" }));
+  }
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Calcula quant falta per a una data que t'interessi.</p>
+      <div class="editor" data-titol="Prova-ho: diferències i durades" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  if (typeof Temporal !== "undefined") {
+    const avui = Temporal.Now.plainDateISO();
+    const estiu = Temporal.PlainDate.from("2027-06-22");
+
+    console.log("Avui:", avui.toString());
+    console.log("Dies fins al 22 de juny:", avui.until(estiu).days);
+    console.log("En mesos:", avui.until(estiu, { largestUnit: "months" }).toString());
+
+    const durada = Temporal.Duration.from({ hours: 2, minutes: 30 });
+    console.log(durada.toString(), "=", durada.total({ unit: "minutes" }), "minuts");
+  }
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fer servir Temporal sense comprovar si existeix</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const avui = Temporal.Now.plainDateISO();   // ReferenceError a Safari</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>if (typeof Temporal !== "undefined") {
+  const avui = Temporal.Now.plainDateISO();
+}</code></pre>
+          <p>Encara no funciona a tots els navegadors.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar que add modifiqui la data</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>data.add({ days: 7 });
+console.log(data);   // igual que abans</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const setmanaVinent = data.add({ days: 7 });</code></pre>
+          <p>Els objectes de Temporal són immutables.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Mesos des de 0, com a Date</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>Temporal.PlainDate.from({ year: 2026, month: 11, day: 13 })   // novembre!</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>Temporal.PlainDate.from({ year: 2026, month: 12, day: 13 })</code></pre>
+          <p>A Temporal, els mesos van d'1 a 12.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Llegir days sense largestUnit</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>naixement.until(avui).years   // 0: per defecte, només dies</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>naixement.until(avui, { largestUnit: "years" }).years</code></pre>
+          <p>Sense <code>largestUnit</code>, una <code>PlainDate</code> dona la diferència en dies.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Temporal substitueix <code>Date</code>: un tipus per a cada cas (<code>PlainDate</code>, <code>PlainTime</code>, <code>ZonedDateTime</code>, <code>Instant</code>, <code>Duration</code>...).</li>
+          <li>Mesos d'1 a 12 i <code>dayOfWeek</code> d'1 (dilluns) a 7 (diumenge).</li>
+          <li>Objectes immutables: <code>add</code>, <code>subtract</code> i <code>with</code> en tornen un de nou.</li>
+          <li><code>until</code> i <code>since</code> donen una <code>Duration</code>; <code>largestUnit</code> tria la unitat més gran.</li>
+          <li>ES2027; Chrome i Edge 144+, Firefox 139+; Safari encara no: comprova <code>typeof Temporal</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"js": "typeof Temporal !== &#39;undefined&#39;", "missatge": "El navegador té Temporal (si no, fes l&#39;activitat amb Chrome, Edge o Firefox)"},
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "(function(){document.querySelector(&#39;#naixement&#39;).value=&#39;2009-07-10&#39;;document.querySelector(&#39;#referencia&#39;).value=&#39;2026-12-13&#39;;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#edat&#39;).textContent.trim();})() === &#39;17 anys, 5 mesos i 3 dies&#39;", "missatge": "Nascut el 2009-07-10, el 2026-12-13 té «17 anys, 5 mesos i 3 dies»"},
+          {"js": "(function(){document.querySelector(&#39;#naixement&#39;).value=&#39;2010-02-28&#39;;document.querySelector(&#39;#referencia&#39;).value=&#39;2026-12-13&#39;;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#edat&#39;).textContent.trim();})() === &#39;16 anys, 9 mesos i 15 dies&#39;", "missatge": "Nascut el 2010-02-28, el 2026-12-13 té «16 anys, 9 mesos i 15 dies»"},
+          {"js": "(function(){document.querySelector(&#39;#naixement&#39;).value=&#39;2008-12-13&#39;;document.querySelector(&#39;#referencia&#39;).value=&#39;2026-12-13&#39;;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#edat&#39;).textContent.trim();})() === &#39;18 anys, 0 mesos i 0 dies&#39;", "missatge": "Nascut el 2008-12-13, el 2026-12-13 té «18 anys, 0 mesos i 0 dies»"},
+          {"patro": "Temporal.PlainDate.from(", "missatge": "Crees les dates amb Temporal.PlainDate.from"},
+          {"patro": "largestUnit", "missatge": "Fas servir largestUnit per obtenir anys i mesos"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Calculadora d'edat exacta</h3>
+        <p>Fes servir <strong>Temporal</strong> per calcular l'edat exacta d'una persona en una data de referència. En prémer el botó, <code>#edat</code> ha de mostrar el text amb aquest format:</p>
+      <p><strong>17 anys, 5 mesos i 3 dies</strong></p>
+      <p>(per a algú nascut el 10 de juliol de 2009, el 13 de desembre de 2026). Necessites un navegador amb Temporal (Chrome, Edge o Firefox actualitzats).</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;label for="naixement"&gt;Data de naixement:&lt;/label&gt;
+&lt;input type="date" id="naixement" value="2009-07-10"&gt;
+&lt;label for="referencia"&gt;Data de referència:&lt;/label&gt;
+&lt;input type="date" id="referencia" value="2026-12-13"&gt;
+&lt;button id="boto"&gt;Calcula&lt;/button&gt;
+&lt;p&gt;Edat: &lt;strong id="edat"&gt;&lt;/strong&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById("boto").addEventListener("click", function () {
+    const textNaixement = document.getElementById("naixement").value;
+    const textReferencia = document.getElementById("referencia").value;
+
+    // Crea les dues PlainDate, calcula la diferència en anys, mesos i dies i mostra-la
+
+  });
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>const naixement = Temporal.PlainDate.from(textNaixement);</code> (els camps de data ja donen el format ISO).</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>const edat = naixement.until(referencia, { largestUnit: "years" });</code></p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>El text: <code>`${edat.years} anys, ${edat.months} mesos i ${edat.days} dies`</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;label for="naixement"&gt;Data de naixement:&lt;/label&gt;
+&lt;input type="date" id="naixement" value="2009-07-10"&gt;
+&lt;label for="referencia"&gt;Data de referència:&lt;/label&gt;
+&lt;input type="date" id="referencia" value="2026-12-13"&gt;
+&lt;button id="boto"&gt;Calcula&lt;/button&gt;
+&lt;p&gt;Edat: &lt;strong id="edat"&gt;&lt;/strong&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById("boto").addEventListener("click", function () {
+    const textNaixement = document.getElementById("naixement").value;
+    const textReferencia = document.getElementById("referencia").value;
+
+    const naixement = Temporal.PlainDate.from(textNaixement);
+    const referencia = Temporal.PlainDate.from(textReferencia);
+    const edat = naixement.until(referencia, { largestUnit: "years" });
+
+    document.getElementById("edat").textContent =
+      `${edat.years} anys, ${edat.months} mesos i ${edat.days} dies`;
+  });
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>PlainDate</code> representa un dia sense hora, que és exactament el que és una data de naixement: no hi ha zones horàries ni canvis d'hora que afectin el càlcul. <code>until</code> amb <code>largestUnit: "years"</code> compta com ho faria una persona amb el calendari: primer els anys sencers, després els mesos i al final els dies.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin tipus de Temporal fas servir per a una data d'aniversari?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>Instant</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>PlainDate</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>ZonedDateTime</code></label>
+          <label><input type="radio" name="q1" value="d"> <code>Duration</code></label>
+          <p class="explicacio">Un dia del calendari, sense hora.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quin valor té <code>month</code> per al desembre a Temporal?</legend>
+          <label><input type="radio" name="q2" value="a"> 11</label>
+          <label><input type="radio" name="q2" value="b"> 12</label>
+          <label><input type="radio" name="q2" value="c"> 0</label>
+          <label><input type="radio" name="q2" value="d"> "desembre"</label>
+          <p class="explicacio">A Temporal, els mesos van d'1 a 12.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què passa amb <code>data.add({ days: 7 })</code> si no guardes el resultat?</legend>
+          <label><input type="radio" name="q3" value="a"> data avança 7 dies</label>
+          <label><input type="radio" name="q3" value="b"> data no canvia</label>
+          <label><input type="radio" name="q3" value="c"> Dona error</label>
+          <label><input type="radio" name="q3" value="d"> Es perd la data</label>
+          <p class="explicacio">Els objectes són immutables: el resultat és un objecte nou.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Com comproves si el navegador té Temporal?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>if (Temporal)</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>if (typeof Temporal !== "undefined")</code></label>
+          <label><input type="radio" name="q4" value="c"> No cal: funciona a tots</label>
+          <label><input type="radio" name="q4" value="d"> <code>if (Date.Temporal)</code></label>
+          <p class="explicacio"><code>if (Temporal)</code> donaria un ReferenceError si no existeix.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>5. Quin navegador encara no porta Temporal en la versió estable (desembre del 2026)?</legend>
+          <label><input type="radio" name="q5" value="a"> Chrome</label>
+          <label><input type="radio" name="q5" value="b"> Firefox</label>
+          <label><input type="radio" name="q5" value="c"> Safari</label>
+          <label><input type="radio" name="q5" value="d"> Edge</label>
+          <p class="explicacio">Chrome i Edge des de la 144 i Firefox des de la 139.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal">MDN: Temporal</a></li>
+        <li><a href="https://tc39.es/proposal-temporal/docs/">Documentació de la proposta Temporal (TC39)</a></li>
+        <li><a href="https://caniuse.com/temporal">Can I use: Temporal</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

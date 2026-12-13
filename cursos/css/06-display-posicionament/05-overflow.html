@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>overflow · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Què passa quan el contingut no hi cap: la propietat overflow i els seus valors (visible, hidden, clip, scroll i auto), overflow-x i overflow-y, i quan fer servir cadascun.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-06-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>overflow</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="30"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Quan es produeix un desbordament.</li>
+          <li>Què fan els valors de <code>overflow</code>.</li>
+          <li>Com fer una zona amb barra de desplaçament només quan cal.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="desbordament">Quan el contingut no hi cap</h2>
+      <p>Si una caixa té una alçada fixa (<code>height</code>, <code>max-height</code>) o una amplada fixa i el contingut és més gran, el contingut <strong>desborda</strong>: per defecte, surt de la caixa i es dibuixa a sobre del que hi ha a sota.</p>
+      <p><code>overflow</code> decideix què fer amb aquest contingut:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Valor</th><th>Què fa</th></tr></thead>
+  <tbody>
+    <tr><td><code>visible</code></td><td>El contingut surt de la caixa. És el valor per defecte.</td></tr>
+    <tr><td><code>hidden</code></td><td>Talla el que sobresurt. L'usuari no pot fer-hi desplaçament, però el JavaScript sí.</td></tr>
+    <tr><td><code>clip</code></td><td>Talla el que sobresurt i no permet cap desplaçament, ni amb JavaScript.</td></tr>
+    <tr><td><code>scroll</code></td><td>Talla i mostra <strong>sempre</strong> barres de desplaçament, encara que no calguin.</td></tr>
+    <tr><td><code>auto</code></td><td>Talla i mostra la barra de desplaçament <strong>només si cal</strong>. Normalment és el que vols.</td></tr>
+  </tbody>
+</table>
+</div>
+      <div class="caixa caixa-nota"><p class="caixa-titol">Cal una mida</p><p>Si la caixa no té una alçada limitada, creix amb el contingut i no hi ha res a tallar: <code>overflow</code> no fa res en vertical. Per a una zona amb desplaçament, posa <code>height</code> o <code>max-height</code>.</p></div>
+      <h2 id="x-y">overflow-x i overflow-y</h2>
+      <p>Pots controlar cada direcció per separat:</p>
+      <pre><code>.xat {
+  max-height: 300px;
+  overflow-y: auto;     /* barra vertical si cal */
+}
+.taula-mobil {
+  overflow-x: auto;     /* desplaçament horitzontal per a taules amples */
+}</code></pre>
+      <p><code>overflow: auto hidden</code> és la drecera de les dues (primer <code>x</code>, després <code>y</code>).</p>
+      <p>Si poses només una direcció a <code>hidden</code>, <code>scroll</code> o <code>auto</code>, l'altra no pot quedar <code>visible</code>: el navegador la converteix en <code>auto</code>.</p>
+      <h2 id="usos">Usos habituals</h2>
+      <ul>
+  <li><strong>Zones amb desplaçament</strong>: un xat, una llista llarga, un bloc de codi. → <code>overflow: auto</code> amb una alçada màxima.</li>
+  <li><strong>Taules amples en mòbil</strong>: un contenidor amb <code>overflow-x: auto</code> (lliçó de taules).</li>
+  <li><strong>Retallar el contingut a la forma del pare</strong>: una targeta amb cantonades arrodonides i una imatge a dalt. → <code>overflow: hidden</code> al pare, perquè la imatge no surti per les cantonades.</li>
+  <li><strong>Text tallat amb punts suspensius</strong>: <code>overflow: hidden</code> amb <code>text-overflow: ellipsis</code> (lliçó d'efectes de text).</li>
+</ul>
+      <div class="caixa caixa-avis"><p class="caixa-titol">No amaguis contingut sense voler</p><p><code>overflow: hidden</code> en un contenidor pot tallar text quan l'usuari amplia la lletra o fa servir una pantalla petita. Si el contingut és important, millor <code>auto</code>.</p></div>
+      <p><code>overflow</code> diferent de <code>visible</code> també afecta altres coses que ja has vist o veuràs: és imprescindible per a <code>resize</code>, i un avantpassat amb <code>hidden</code> o <code>auto</code> fa que un element <code>sticky</code> s'hi enganxi a ell.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia el valor de <code>overflow</code> de <code>.caixa</code>: <code>visible</code>, <code>hidden</code>, <code>scroll</code>, <code>auto</code>. Després treu-ne el <code>height</code>.</p>
+      <div class="editor" data-titol="Prova-ho: valors d'overflow">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .caixa {
+    width: 260px;
+    height: 100px;
+    padding: 8px;
+    border: 2px solid #0f766e;
+    overflow: auto;
+  }
+  .targeta {
+    width: 200px;
+    margin-top: 24px;
+    border: 1px solid #94a3b8;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .targeta img {
+    display: block;
+    width: 100%;
+  }
+  .targeta p {
+    margin: 8px;
+  }
+&lt;/style&gt;
+
+&lt;div class="caixa"&gt;
+  &lt;p&gt;Normes de l'aula d'informàtica:&lt;/p&gt;
+  &lt;p&gt;1. No es pot menjar ni beure al costat dels ordinadors.&lt;/p&gt;
+  &lt;p&gt;2. Tanca la sessió en acabar.&lt;/p&gt;
+  &lt;p&gt;3. Desa els fitxers a la teva carpeta del núvol.&lt;/p&gt;
+  &lt;p&gt;4. Avisa el professorat si un equip no funciona.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="targeta"&gt;
+  &lt;img src="exemple/paisatge.svg" alt="Paisatge de muntanya"&gt;
+  &lt;p&gt;La imatge no surt per les cantonades.&lt;/p&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>overflow sense alçada</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.xat { overflow-y: auto; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.xat { max-height: 300px; overflow-y: auto; }</code></pre>
+          <p>Sense alçada limitada, la caixa creix i no hi ha res a desplaçar.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>scroll quan no cal</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.llista { overflow: scroll; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.llista { overflow: auto; }</code></pre>
+          <p><code>scroll</code> mostra barres encara que el contingut hi càpiga.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>hidden per amagar un problema</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>body { overflow-x: hidden; }  /* per amagar alguna cosa que surt */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/* Troba l'element massa ample i arregla'l */</code></pre>
+          <p>Tapes el símptoma: el contingut tallat pot ser necessari.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>El contingut desborda quan no hi cap; per defecte (<code>visible</code>), surt de la caixa.</li>
+          <li><code>hidden</code> i <code>clip</code> el tallen; <code>scroll</code> posa barres sempre; <code>auto</code>, només si cal.</li>
+          <li>Cal limitar l'alçada (<code>height</code>, <code>max-height</code>) per tenir desplaçament vertical.</li>
+          <li><code>overflow-x</code> i <code>overflow-y</code> controlen cada direcció.</li>
+          <li><code>overflow: hidden</code> en una targeta arrodonida retalla la imatge a les cantonades.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".missatges", "propietat": ["max-height", "height"], "valor": "160px", "missatge": ".missatges amb max-height: 160px"},
+          {"css": ".missatges", "propietat": "overflow-y", "valors": ["auto", "scroll"], "missatge": ".missatges amb overflow-y: auto"},
+          {"css": ".horari", "propietat": "overflow-x", "valors": ["auto", "scroll"], "missatge": ".horari amb overflow-x: auto"},
+          {"css": ".perfil", "propietat": "overflow-x", "valors": ["hidden", "clip"], "missatge": ".perfil amb overflow: hidden"},
+          {"css": ".perfil", "propietat": "overflow-y", "valors": ["hidden", "clip"], "missatge": ".perfil amb overflow: hidden (les dues direccions)"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">El panell de missatges de la classe</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>.missatges</code>: <code>max-height: 160px</code> i <code>overflow-y: auto</code> (barra de desplaçament només si hi ha molts missatges).</li>
+  <li><code>.horari</code>: <code>overflow-x: auto</code> (la taula ampla es desplaça en horitzontal).</li>
+  <li><code>.perfil</code>: <code>overflow: hidden</code> (la imatge no ha de sortir de les cantonades arrodonides).</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .missatges {
+    border: 1px solid #94a3b8;
+    padding: 0 8px;
+  }
+  .horari table {
+    min-width: 600px;
+    border-collapse: collapse;
+  }
+  .horari td {
+    border: 1px solid #cbd5e1;
+    padding: 6px;
+  }
+  .perfil {
+    width: 160px;
+    margin-top: 16px;
+    border-radius: 16px;
+    border: 1px solid #94a3b8;
+  }
+  .perfil img {
+    display: block;
+    width: 100%;
+  }
+&lt;/style&gt;
+
+&lt;div class="missatges"&gt;
+  &lt;p&gt;&lt;strong&gt;Marta Vidal:&lt;/strong&gt; Algú té els apunts de bases de dades?&lt;/p&gt;
+  &lt;p&gt;&lt;strong&gt;Pau Soler:&lt;/strong&gt; Jo! Els penjo a la carpeta compartida.&lt;/p&gt;
+  &lt;p&gt;&lt;strong&gt;Marta Vidal:&lt;/strong&gt; Gràcies!&lt;/p&gt;
+  &lt;p&gt;&lt;strong&gt;Tutoria:&lt;/strong&gt; Recordeu que dijous hi ha sortida.&lt;/p&gt;
+  &lt;p&gt;&lt;strong&gt;Pau Soler:&lt;/strong&gt; A quina hora sortim?&lt;/p&gt;
+  &lt;p&gt;&lt;strong&gt;Tutoria:&lt;/strong&gt; A les 8.30 a la porta de l'institut.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="horari"&gt;
+  &lt;table&gt;
+    &lt;tr&gt;&lt;td&gt;Dilluns: Programació&lt;/td&gt;&lt;td&gt;Dimarts: Bases de dades&lt;/td&gt;&lt;td&gt;Dimecres: Sistemes&lt;/td&gt;&lt;td&gt;Dijous: Xarxes&lt;/td&gt;&lt;td&gt;Divendres: Projecte&lt;/td&gt;&lt;/tr&gt;
+  &lt;/table&gt;
+&lt;/div&gt;
+
+&lt;div class="perfil"&gt;
+  &lt;img src="exemple/paisatge.svg" alt="Foto de perfil: un paisatge"&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Sense <code>max-height</code>, la caixa creix i no surt la barra.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>overflow: hidden</code> posa <code>overflow-x</code> i <code>overflow-y</code> a <code>hidden</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .missatges {
+    max-height: 160px;
+    overflow-y: auto;
+    border: 1px solid #94a3b8;
+    padding: 0 8px;
+  }
+  .horari {
+    overflow-x: auto;
+  }
+  .horari table {
+    min-width: 600px;
+    border-collapse: collapse;
+  }
+  .horari td {
+    border: 1px solid #cbd5e1;
+    padding: 6px;
+  }
+  .perfil {
+    width: 160px;
+    margin-top: 16px;
+    border-radius: 16px;
+    border: 1px solid #94a3b8;
+    overflow: hidden;
+  }
+  .perfil img {
+    display: block;
+    width: 100%;
+  }
+&lt;/style&gt;
+
+&lt;div class="missatges"&gt;
+  &lt;p&gt;&lt;strong&gt;Marta Vidal:&lt;/strong&gt; Algú té els apunts de bases de dades?&lt;/p&gt;
+  &lt;p&gt;&lt;strong&gt;Pau Soler:&lt;/strong&gt; Jo! Els penjo a la carpeta compartida.&lt;/p&gt;
+  &lt;p&gt;&lt;strong&gt;Marta Vidal:&lt;/strong&gt; Gràcies!&lt;/p&gt;
+  &lt;p&gt;&lt;strong&gt;Tutoria:&lt;/strong&gt; Recordeu que dijous hi ha sortida.&lt;/p&gt;
+  &lt;p&gt;&lt;strong&gt;Pau Soler:&lt;/strong&gt; A quina hora sortim?&lt;/p&gt;
+  &lt;p&gt;&lt;strong&gt;Tutoria:&lt;/strong&gt; A les 8.30 a la porta de l'institut.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="horari"&gt;
+  &lt;table&gt;
+    &lt;tr&gt;&lt;td&gt;Dilluns: Programació&lt;/td&gt;&lt;td&gt;Dimarts: Bases de dades&lt;/td&gt;&lt;td&gt;Dimecres: Sistemes&lt;/td&gt;&lt;td&gt;Dijous: Xarxes&lt;/td&gt;&lt;td&gt;Divendres: Projecte&lt;/td&gt;&lt;/tr&gt;
+  &lt;/table&gt;
+&lt;/div&gt;
+
+&lt;div class="perfil"&gt;
+  &lt;img src="exemple/paisatge.svg" alt="Foto de perfil: un paisatge"&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Els missatges ocupen com a màxim 160 píxels i, com que n'hi ha més, apareix una barra vertical. L'horari es desplaça en horitzontal sense fer més ampla la pàgina. I la imatge del perfil queda retallada per les cantonades arrodonides del seu contenidor.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin valor mostra la barra de desplaçament només quan cal?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>scroll</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>auto</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>visible</code></label>
+          <p class="explicacio"><code>scroll</code> la mostra sempre.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Quin és el valor per defecte de <code>overflow</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>hidden</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>auto</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>visible</code></label>
+          <p class="explicacio">El contingut que no hi cap surt de la caixa.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Per què <code>overflow-y: auto</code> no mostra cap barra en una caixa sense alçada?</legend>
+          <label><input type="radio" name="q3" value="a"> Perquè la caixa creix amb el contingut i no desborda</label>
+          <label><input type="radio" name="q3" value="b"> Perquè cal <code>scroll</code></label>
+          <label><input type="radio" name="q3" value="c"> Perquè cal <code>overflow-x</code></label>
+          <p class="explicacio">Cal <code>height</code> o <code>max-height</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quina diferència hi ha entre <code>hidden</code> i <code>clip</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Cap</label>
+          <label><input type="radio" name="q4" value="b"> Amb <code>hidden</code>, el JavaScript encara pot fer desplaçament; amb <code>clip</code>, no</label>
+          <label><input type="radio" name="q4" value="c"> <code>clip</code> mostra barres</label>
+          <p class="explicacio">Tots dos tallen el que sobresurt.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow">overflow</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Overflow">Desbordament (MDN Learn)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

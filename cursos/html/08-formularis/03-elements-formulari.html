@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elements de formulari · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Els elements de formulari a més d&#x27;input: select amb option i optgroup, textarea, fieldset i legend, datalist i output.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-08-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Elements de formulari</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com fer llistes desplegables amb <code>&lt;select&gt;</code>, <code>&lt;option&gt;</code> i <code>&lt;optgroup&gt;</code>.</li>
+          <li>Com fer camps de text de diverses línies amb <code>&lt;textarea&gt;</code>.</li>
+          <li>Com agrupar camps relacionats amb <code>&lt;fieldset&gt;</code> i <code>&lt;legend&gt;</code>.</li>
+          <li>Com oferir suggeriments amb <code>&lt;datalist&gt;</code> i mostrar resultats amb <code>&lt;output&gt;</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="select">Llistes desplegables: select</h2>
+      <p><code>&lt;select&gt;</code> fa una llista desplegable. Cada opció és un <code>&lt;option&gt;</code>; el seu <code>value</code> és el que s'envia, i el text de dins és el que veu l'usuari:</p>
+      <pre><code>&lt;label for="cicle"&gt;Cicle&lt;/label&gt;
+&lt;select id="cicle" name="cicle"&gt;
+  &lt;option value=""&gt;Tria un cicle&lt;/option&gt;
+  &lt;option value="daw"&gt;Desenvolupament d'aplicacions web&lt;/option&gt;
+  &lt;option value="dam" selected&gt;Desenvolupament d'aplicacions multiplataforma&lt;/option&gt;
+  &lt;option value="asix"&gt;Administració de sistemes informàtics en xarxa&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+      <ul>
+  <li><code>selected</code> fa que una opció surti triada d'entrada. Si no n'hi ha cap, surt la primera.</li>
+  <li>Si no poses <code>value</code>, s'envia el text de l'opció.</li>
+  <li><code>&lt;optgroup label="..."&gt;</code> agrupa opcions amb un títol que no es pot triar.</li>
+  <li><code>multiple</code> deixa triar diverses opcions (amb <kbd>Ctrl</kbd> o <kbd>Maj</kbd>), i <code>size="4"</code> mostra quatre opcions alhora en lloc d'un desplegable. Amb <code>multiple</code>, s'envia una parella nom=valor per cada opció triada.</li>
+</ul>
+      <pre><code>&lt;label for="moduls"&gt;Mòduls que t'interessen&lt;/label&gt;
+&lt;select id="moduls" name="moduls" multiple size="5"&gt;
+  &lt;optgroup label="Primer curs"&gt;
+    &lt;option value="prog"&gt;Programació&lt;/option&gt;
+    &lt;option value="bd"&gt;Bases de dades&lt;/option&gt;
+  &lt;/optgroup&gt;
+  &lt;optgroup label="Segon curs"&gt;
+    &lt;option value="client"&gt;Entorn client&lt;/option&gt;
+    &lt;option value="servidor"&gt;Entorn servidor&lt;/option&gt;
+  &lt;/optgroup&gt;
+&lt;/select&gt;</code></pre>
+      <p>Les llistes <code>multiple</code> costen d'utilitzar (cal saber que s'ha de prémer <kbd>Ctrl</kbd>). Si les opcions són poques, sovint és millor fer un grup de caselles (<code>checkbox</code>).</p>
+      <h2 id="textarea">Text llarg: textarea</h2>
+      <p><code>&lt;textarea&gt;</code> és un camp de <strong>diverses línies</strong>, per a comentaris o missatges. A diferència d'<code>&lt;input&gt;</code>, <strong>té etiqueta de tancament</strong>, i el text que hi posis a dins és el valor inicial:</p>
+      <pre><code>&lt;label for="missatge"&gt;Missatge&lt;/label&gt;
+&lt;textarea id="missatge" name="missatge" rows="5" cols="40" maxlength="500"&gt;&lt;/textarea&gt;</code></pre>
+      <ul>
+  <li><code>rows</code> i <code>cols</code>: les línies i les columnes visibles. També es pot fer amb CSS (<code>width</code>, <code>height</code>).</li>
+  <li><code>maxlength</code>: el màxim de caràcters.</li>
+  <li>L'usuari pot canviar-ne la mida arrossegant la cantonada; amb CSS, <code>resize: vertical</code> o <code>resize: none</code> ho limita.</li>
+</ul>
+      <p>Compte: tot el que hi ha entre <code>&lt;textarea&gt;</code> i <code>&lt;/textarea&gt;</code> és el valor, <strong>també els espais i els salts de línia</strong> (només s'ignora un salt de línia just després de l'etiqueta d'obertura). Escriu <code>&lt;textarea&gt;&lt;/textarea&gt;</code> tot seguit si l'has de deixar buit.</p>
+      <h2 id="fieldset">Agrupar camps: fieldset i legend</h2>
+      <p><code>&lt;fieldset&gt;</code> agrupa camps relacionats, i <code>&lt;legend&gt;</code> (el primer fill) en dona el títol. El navegador hi dibuixa un marc, i el lector de pantalla diu la llegenda en entrar al grup. És <strong>imprescindible per als grups de <code>radio</code> i <code>checkbox</code></strong>: sense, l'usuari sent «Matí, botó d'opció», però no sap de quina pregunta és.</p>
+      <pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;Torn&lt;/legend&gt;
+  &lt;input type="radio" id="mati" name="torn" value="mati"&gt;
+  &lt;label for="mati"&gt;Matí&lt;/label&gt;
+  &lt;input type="radio" id="tarda" name="torn" value="tarda"&gt;
+  &lt;label for="tarda"&gt;Tarda&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+      <p>Si poses <code>disabled</code> al <code>&lt;fieldset&gt;</code>, es desactiven tots els camps de dins.</p>
+      <h2 id="datalist">Suggeriments: datalist</h2>
+      <p><code>&lt;datalist&gt;</code> dona una llista de <strong>suggeriments</strong> per a un <code>&lt;input&gt;</code>. L'usuari pot triar-ne un o escriure el que vulgui. Es connecta amb l'atribut <code>list</code> de l'input, que té el mateix valor que l'<code>id</code> del <code>&lt;datalist&gt;</code>:</p>
+      <pre><code>&lt;label for="ciutat"&gt;Ciutat&lt;/label&gt;
+&lt;input id="ciutat" name="ciutat" list="ciutats"&gt;
+&lt;datalist id="ciutats"&gt;
+  &lt;option value="Barcelona"&gt;
+  &lt;option value="Girona"&gt;
+  &lt;option value="Lleida"&gt;
+  &lt;option value="Tarragona"&gt;
+&lt;/datalist&gt;</code></pre>
+      <p>La diferència amb <code>&lt;select&gt;</code>: el <code>&lt;select&gt;</code> obliga a triar una opció de la llista; el <code>&lt;datalist&gt;</code> només suggereix.</p>
+      <h2 id="output">Resultats: output</h2>
+      <p><code>&lt;output&gt;</code> mostra el <strong>resultat d'un càlcul</strong> o d'una acció de l'usuari. Amb l'atribut <code>for</code> s'indica de quins camps depèn (els seus <code>id</code>, separats per espais). El valor es posa amb JavaScript:</p>
+      <pre><code>&lt;label for="hores"&gt;Hores&lt;/label&gt;
+&lt;input type="number" id="hores" value="2"&gt; × 12 € =
+&lt;output id="total" for="hores"&gt;24&lt;/output&gt; €
+
+&lt;script&gt;
+  const hores = document.getElementById("hores");
+  hores.addEventListener("input", () =&gt; {
+    document.getElementById("total").value = hores.value * 12;
+  });
+&lt;/script&gt;</code></pre>
+      <p>Molts navegadors tracten <code>&lt;output&gt;</code> com una regió que s'anuncia sola: quan canvia, el lector de pantalla llegeix el nou resultat.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Fes servir cada element i envia el formulari per veure què s'envia. Fixa't en què passa amb el <code>select</code> <code>multiple</code> i amb les caselles del <code>fieldset</code>.</p>
+      <div class="editor" data-titol="Prova-ho: tots els elements">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;form action="/preferencies" method="post"&gt;
+  &lt;p&gt;
+    &lt;label for="cicle"&gt;Cicle&lt;/label&gt;
+    &lt;select id="cicle" name="cicle"&gt;
+      &lt;option value="daw"&gt;DAW&lt;/option&gt;
+      &lt;option value="dam" selected&gt;DAM&lt;/option&gt;
+      &lt;option value="asix"&gt;ASIX&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/p&gt;
+
+  &lt;fieldset&gt;
+    &lt;legend&gt;Llenguatges que coneixes&lt;/legend&gt;
+    &lt;input type="checkbox" id="html" name="llenguatges" value="html"&gt;
+    &lt;label for="html"&gt;HTML&lt;/label&gt;
+    &lt;input type="checkbox" id="css" name="llenguatges" value="css"&gt;
+    &lt;label for="css"&gt;CSS&lt;/label&gt;
+    &lt;input type="checkbox" id="js" name="llenguatges" value="js"&gt;
+    &lt;label for="js"&gt;JavaScript&lt;/label&gt;
+  &lt;/fieldset&gt;
+
+  &lt;p&gt;
+    &lt;label for="ciutat"&gt;Ciutat&lt;/label&gt;
+    &lt;input id="ciutat" name="ciutat" list="ciutats"&gt;
+    &lt;datalist id="ciutats"&gt;
+      &lt;option value="Barcelona"&gt;
+      &lt;option value="Girona"&gt;
+      &lt;option value="Lleida"&gt;
+      &lt;option value="Tarragona"&gt;
+    &lt;/datalist&gt;
+  &lt;/p&gt;
+
+  &lt;p&gt;
+    &lt;label for="comentaris"&gt;Comentaris&lt;/label&gt;&lt;br&gt;
+    &lt;textarea id="comentaris" name="comentaris" rows="3" cols="30"&gt;&lt;/textarea&gt;
+  &lt;/p&gt;
+
+  &lt;p&gt;
+    &lt;label for="hores"&gt;Hores de tutoria&lt;/label&gt;
+    &lt;input type="number" id="hores" name="hores" value="2" min="0"&gt; × 12 € =
+    &lt;output id="total" for="hores"&gt;24&lt;/output&gt; €
+  &lt;/p&gt;
+
+  &lt;button type="submit"&gt;Envia&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+  const hores = document.getElementById("hores");
+  hores.addEventListener("input", () =&gt; {
+    document.getElementById("total").value = hores.value * 12;
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Escriure textarea com un input</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;textarea name="missatge" value="Hola"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;textarea name="missatge"&gt;Hola&lt;/textarea&gt;</code></pre>
+          <p><code>&lt;textarea&gt;</code> no té atribut <code>value</code>: el valor va entre les etiquetes, i cal tancar-la.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Espais dins d'un textarea buit</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;textarea name="missatge"&gt;
+    &lt;/textarea&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;textarea name="missatge"&gt;&lt;/textarea&gt;</code></pre>
+          <p>Els espais del sagnat ja són contingut: el camp no començaria buit i el cursor quedaria desplaçat.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Grups de radio sense fieldset</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p&gt;Torn:&lt;/p&gt;
+&lt;input type="radio" id="mati" name="torn" value="mati"&gt; &lt;label for="mati"&gt;Matí&lt;/label&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;Torn&lt;/legend&gt;
+  &lt;input type="radio" id="mati" name="torn" value="mati"&gt; &lt;label for="mati"&gt;Matí&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+          <p>El paràgraf «Torn:» no està connectat amb els botons; la <code>&lt;legend&gt;</code>, sí.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>El list no coincideix amb l'id del datalist</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;input list="ciutat"&gt;
+&lt;datalist id="ciutats"&gt;...&lt;/datalist&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;input list="ciutats"&gt;
+&lt;datalist id="ciutats"&gt;...&lt;/datalist&gt;</code></pre>
+          <p>Han de ser exactament iguals.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>&lt;select&gt;</code> amb <code>&lt;option value&gt;</code>: triar d'una llista. <code>selected</code>, <code>&lt;optgroup&gt;</code>, <code>multiple</code> i <code>size</code>.</li>
+          <li><code>&lt;textarea&gt;</code>: text de diverses línies; el valor va entre les etiquetes.</li>
+          <li><code>&lt;fieldset&gt;</code> + <code>&lt;legend&gt;</code>: agrupen camps; imprescindibles per a grups de <code>radio</code> i <code>checkbox</code>.</li>
+          <li><code>&lt;datalist&gt;</code> + l'atribut <code>list</code>: suggeriments que l'usuari pot ignorar.</li>
+          <li><code>&lt;output&gt;</code>: el resultat d'un càlcul, que s'actualitza amb JavaScript.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "form[action=\"/tutoria\"][method=\"post\" i]", "missatge": "Un form amb action=\"/tutoria\" i method=\"post\""},
+          {"selector": "form select[name=\"modul\"] optgroup[label]", "minim": 2, "missatge": "Un select name=\"modul\" amb dos optgroup amb label"},
+          {"selector": "form select[name=\"modul\"] option", "minim": 3, "noBuit": true, "missatge": "Almenys tres option amb text"},
+          {"selector": "form fieldset > legend:first-child", "noBuit": true, "missatge": "Un fieldset amb una legend com a primer fill"},
+          {"selector": "form fieldset input[type=\"radio\"][name=\"modalitat\"]", "minim": 2, "missatge": "Dos radio name=\"modalitat\" dins del fieldset"},
+          {"selector": "form input[name=\"aula\"][list]", "missatge": "Un camp name=\"aula\" amb l’atribut list"},
+          {"selector": "datalist[id] option[value]", "minim": 3, "missatge": "Un datalist amb almenys tres option value"},
+          {"selector": "form textarea[name=\"dubte\"][rows=\"4\"]", "missatge": "Un textarea name=\"dubte\" amb rows=\"4\""},
+          {"selector": "form label[for]", "minim": 5, "noBuit": true, "missatge": "Etiquetes associades (almenys cinc)"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La sol·licitud de tutoria</h3>
+        <p><strong>Enunciat:</strong> fes un formulari de sol·licitud de tutoria (<code>action="/tutoria"</code>, <code>method="post"</code>) amb:
+<ol>
+  <li>Un <code>&lt;select&gt;</code> <code>name="modul"</code> amb almenys tres mòduls, agrupats en dos <code>&lt;optgroup&gt;</code> (primer i segon curs).</li>
+  <li>Un <code>&lt;fieldset&gt;</code> amb la <code>&lt;legend&gt;</code> «Modalitat» i dos botons d'opció (<code>name="modalitat"</code>): presencial i en línia.</li>
+  <li>Un camp de text <code>name="aula"</code> amb un <code>&lt;datalist&gt;</code> de suggeriments (almenys tres aules).</li>
+  <li>Un <code>&lt;textarea&gt;</code> <code>name="dubte"</code> de 4 línies (<code>rows</code>).</li>
+  <li>Totes les etiquetes associades, i un botó per enviar.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Sol·licitud de tutoria&lt;/h1&gt;
+
+</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>L'<code>&lt;optgroup label="Primer curs"&gt;</code> va dins del <code>&lt;select&gt;</code> i conté les <code>&lt;option&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>El <code>list</code> de l'input i l'<code>id</code> del <code>&lt;datalist&gt;</code> han de tenir el mateix valor, per exemple <code>aules</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>La <code>&lt;legend&gt;</code> ha de ser el primer element dins del <code>&lt;fieldset&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Sol·licitud de tutoria&lt;/h1&gt;
+
+&lt;form action="/tutoria" method="post"&gt;
+  &lt;p&gt;
+    &lt;label for="modul"&gt;Mòdul&lt;/label&gt;
+    &lt;select id="modul" name="modul"&gt;
+      &lt;optgroup label="Primer curs"&gt;
+        &lt;option value="prog"&gt;Programació&lt;/option&gt;
+        &lt;option value="bd"&gt;Bases de dades&lt;/option&gt;
+      &lt;/optgroup&gt;
+      &lt;optgroup label="Segon curs"&gt;
+        &lt;option value="client"&gt;Desenvolupament web en entorn client&lt;/option&gt;
+        &lt;option value="servidor"&gt;Desenvolupament web en entorn servidor&lt;/option&gt;
+      &lt;/optgroup&gt;
+    &lt;/select&gt;
+  &lt;/p&gt;
+
+  &lt;fieldset&gt;
+    &lt;legend&gt;Modalitat&lt;/legend&gt;
+    &lt;input type="radio" id="presencial" name="modalitat" value="presencial" checked&gt;
+    &lt;label for="presencial"&gt;Presencial&lt;/label&gt;
+    &lt;input type="radio" id="en-linia" name="modalitat" value="en-linia"&gt;
+    &lt;label for="en-linia"&gt;En línia&lt;/label&gt;
+  &lt;/fieldset&gt;
+
+  &lt;p&gt;
+    &lt;label for="aula"&gt;Aula&lt;/label&gt;
+    &lt;input id="aula" name="aula" list="aules"&gt;
+    &lt;datalist id="aules"&gt;
+      &lt;option value="Aula 1"&gt;
+      &lt;option value="Aula 2"&gt;
+      &lt;option value="Biblioteca"&gt;
+    &lt;/datalist&gt;
+  &lt;/p&gt;
+
+  &lt;p&gt;
+    &lt;label for="dubte"&gt;Explica el teu dubte&lt;/label&gt;&lt;br&gt;
+    &lt;textarea id="dubte" name="dubte" rows="4" cols="40"&gt;&lt;/textarea&gt;
+  &lt;/p&gt;
+
+  &lt;button type="submit"&gt;Demana la tutoria&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> cada element fa la feina que li toca: el <code>&lt;select&gt;</code> obliga a triar un mòdul i els <code>&lt;optgroup&gt;</code> els ordenen per curs; el <code>&lt;fieldset&gt;</code> amb <code>&lt;legend&gt;</code> dona context als botons d'opció; el <code>&lt;datalist&gt;</code> suggereix aules sense impedir-ne escriure una altra, i el <code>&lt;textarea&gt;</code> deixa escriure un text llarg.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què s'envia d'un <code>&lt;option value="dam"&gt;Desenvolupament d'aplicacions multiplataforma&lt;/option&gt;</code> triat?</legend>
+          <label><input type="radio" name="q1" value="a"> El text de l'opció</label>
+          <label><input type="radio" name="q1" value="b"> <code>dam</code></label>
+          <label><input type="radio" name="q1" value="c"> Res</label>
+          <p class="explicacio">S'envia el <code>value</code>; el text és per a l'usuari.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. On va el valor inicial d'un <code>&lt;textarea&gt;</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> A l'atribut <code>value</code></label>
+          <label><input type="radio" name="q2" value="b"> Entre <code>&lt;textarea&gt;</code> i <code>&lt;/textarea&gt;</code></label>
+          <label><input type="radio" name="q2" value="c"> A l'atribut <code>placeholder</code></label>
+          <p class="explicacio"><code>&lt;textarea&gt;</code> no té atribut <code>value</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Per què és important <code>&lt;fieldset&gt;</code> amb <code>&lt;legend&gt;</code> en un grup de botons d'opció?</legend>
+          <label><input type="radio" name="q3" value="a"> Perquè sense no funcionen</label>
+          <label><input type="radio" name="q3" value="b"> Perquè el lector de pantalla diu la pregunta en entrar al grup</label>
+          <label><input type="radio" name="q3" value="c"> Perquè només deixa triar-ne un</label>
+          <p class="explicacio">Sense la llegenda, cada opció se sent sense saber de quina pregunta és.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quina diferència hi ha entre <code>&lt;select&gt;</code> i un input amb <code>&lt;datalist&gt;</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Cap</label>
+          <label><input type="radio" name="q4" value="b"> El <code>&lt;select&gt;</code> obliga a triar de la llista; el <code>&lt;datalist&gt;</code> només suggereix</label>
+          <label><input type="radio" name="q4" value="c"> El <code>&lt;datalist&gt;</code> no es pot enviar</label>
+          <p class="explicacio">Amb <code>&lt;datalist&gt;</code>, l'usuari pot escriure un valor que no és a la llista.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select">L'element select</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/textarea">L'element textarea</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/fieldset">L'element fieldset</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/datalist">L'element datalist</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/output">L'element output</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

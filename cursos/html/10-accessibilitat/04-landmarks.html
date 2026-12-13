@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Landmarks · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Els punts de referència (landmarks) d&#x27;una pàgina: banner, navigation, main, complementary, contentinfo, search, form i region; quins elements HTML els creen, com posar-los nom i com els fan servir els lectors de pantalla.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-10-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Landmarks</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="30"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què són els punts de referència (landmarks) i per a què serveixen.</li>
+          <li>Quins elements HTML creen cada punt de referència.</li>
+          <li>Com distingir dos punts del mateix tipus posant-los nom.</li>
+          <li>Com fer servir l'element <code>&lt;search&gt;</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-son">Què són els landmarks</h2>
+      <p>Els <strong>punts de referència</strong> (<i lang="en">landmarks</i>) són les grans zones d'una pàgina: la capçalera, el menú, el contingut principal, el peu... Els lectors de pantalla en fan una llista i deixen <strong>saltar directament</strong> a cadascuna (amb NVDA, per exemple, la tecla <kbd>D</kbd> va al següent; a VoiceOver, es fa des del «rotor»). És com l'índex d'un llibre: en lloc d'escoltar tota la pàgina, l'usuari va directament al contingut principal o al menú.</p>
+      <p>La bona notícia: ja els fas amb els elements semàntics del mòdul 6.</p>
+      <h2 id="elements">Elements i punts de referència</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Element</th><th scope="col">Punt de referència</th><th scope="col">Condició</th></tr></thead>
+    <tbody>
+      <tr><td><code>&lt;header&gt;</code></td><td><code>banner</code></td><td>Només el de la pàgina (no si és dins d'un <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;nav&gt;</code> o <code>&lt;section&gt;</code>).</td></tr>
+      <tr><td><code>&lt;nav&gt;</code></td><td><code>navigation</code></td><td>Sempre.</td></tr>
+      <tr><td><code>&lt;main&gt;</code></td><td><code>main</code></td><td>Sempre. Un per pàgina (que es vegi).</td></tr>
+      <tr><td><code>&lt;aside&gt;</code></td><td><code>complementary</code></td><td>El de la pàgina, sempre. Si és dins d'un <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;nav&gt;</code> o un altre <code>&lt;aside&gt;</code>, només si té nom.</td></tr>
+      <tr><td><code>&lt;footer&gt;</code></td><td><code>contentinfo</code></td><td>Només el de la pàgina, amb la mateixa condició que <code>&lt;header&gt;</code>.</td></tr>
+      <tr><td><code>&lt;search&gt;</code></td><td><code>search</code></td><td>Sempre.</td></tr>
+      <tr><td><code>&lt;form&gt;</code></td><td><code>form</code></td><td>Només si té un nom accessible (<code>aria-label</code> o <code>aria-labelledby</code>).</td></tr>
+      <tr><td><code>&lt;section&gt;</code></td><td><code>region</code></td><td>Només si té un nom accessible.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>Un <code>&lt;header&gt;</code> dins d'un <code>&lt;article&gt;</code> és la capçalera de l'article, no la de la pàgina: per això no és un punt de referència.</p>
+      <h2 id="noms">Posar nom als punts de referència</h2>
+      <p>Si hi ha dos punts del mateix tipus (per exemple, el menú principal i un menú al peu), el lector de pantalla diria dues vegades «navegació» i l'usuari no sabria quin és quin. Posa'ls nom:</p>
+      <pre><code>&lt;nav aria-label="Menú principal"&gt;...&lt;/nav&gt;
+
+&lt;footer&gt;
+  &lt;nav aria-label="Enllaços legals"&gt;...&lt;/nav&gt;
+&lt;/footer&gt;</code></pre>
+      <p>O, si ja hi ha un títol visible, fes-lo servir amb <code>aria-labelledby</code>:</p>
+      <pre><code>&lt;section aria-labelledby="titol-noticies"&gt;
+  &lt;h2 id="titol-noticies"&gt;Notícies&lt;/h2&gt;
+  ...
+&lt;/section&gt;</code></pre>
+      <p>No posis la paraula «navegació» al nom: el lector de pantalla ja diu el tipus. Amb <code>aria-label="Menú principal"</code> dirà «Menú principal, navegació».</p>
+      <h2 id="search">L'element search</h2>
+      <p><code>&lt;search&gt;</code> (disponible a tots els navegadors principals des del 2023) agrupa un formulari de cerca o de filtres:</p>
+      <pre><code>&lt;header&gt;
+  &lt;a href="index.html"&gt;Institut Exemple&lt;/a&gt;
+  &lt;search&gt;
+    &lt;form action="/cerca"&gt;
+      &lt;label for="q"&gt;Cerca al web&lt;/label&gt;
+      &lt;input type="search" id="q" name="q"&gt;
+      &lt;button type="submit"&gt;Cerca&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/search&gt;
+&lt;/header&gt;</code></pre>
+      <p>Els <strong>resultats</strong> de la cerca no hi van: van al <code>&lt;main&gt;</code>.</p>
+      <h2 id="bones-practiques">Bones pràctiques</h2>
+      <ul>
+  <li>Que <strong>tot el contingut</strong> sigui dins d'algun punt de referència. Un text que queda fora és fàcil que l'usuari no el trobi.</li>
+  <li>No en facis massa: si tot són regions, la llista deixa de ser útil.</li>
+  <li>No cal <code>role="navigation"</code> a un <code>&lt;nav&gt;</code> ni <code>role="main"</code> a un <code>&lt;main&gt;</code>: ja el tenen.</li>
+  <li>Combina'ls amb una bona jerarquia de títols: és l'altra manera principal de navegar amb lector de pantalla.</li>
+</ul>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Les vores mostren cada punt de referència. Amb un lector de pantalla podries saltar d'un a l'altre. Prova de treure els <code>aria-label</code> dels dos <code>nav</code>.</p>
+      <div class="editor" data-titol="Prova-ho: una pàgina amb punts de referència">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body { font-family: sans-serif; }
+  header, nav, main, aside, footer, search, section[aria-labelledby] { display: block; border: 2px dashed #94a3b8; padding: 0.5rem; margin: 0.4rem 0; }
+  header::before, nav::before, main::before, aside::before, footer::before, search::before { font-size: 0.75em; color: #475569; display: block; }
+  header::before { content: "banner"; } nav::before { content: "navigation"; } main::before { content: "main"; }
+  aside::before { content: "complementary"; } footer::before { content: "contentinfo"; } search::before { content: "search"; }
+&lt;/style&gt;
+
+&lt;header&gt;
+  &lt;strong&gt;Institut Exemple&lt;/strong&gt;
+  &lt;nav aria-label="Menú principal"&gt;&lt;a href="#"&gt;Inici&lt;/a&gt; · &lt;a href="#"&gt;Cicles&lt;/a&gt;&lt;/nav&gt;
+  &lt;search&gt;
+    &lt;form action="/cerca"&gt;
+      &lt;label for="q"&gt;Cerca&lt;/label&gt; &lt;input type="search" id="q" name="q"&gt;
+    &lt;/form&gt;
+  &lt;/search&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;h1&gt;Benvinguts&lt;/h1&gt;
+  &lt;section aria-labelledby="t-noticies"&gt;
+    &lt;h2 id="t-noticies"&gt;Notícies&lt;/h2&gt;
+    &lt;p&gt;Comença el curs.&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;aside&gt;&lt;h2&gt;Agenda&lt;/h2&gt;&lt;p&gt;Dilluns: reunió de tutoria.&lt;/p&gt;&lt;/aside&gt;
+
+&lt;footer&gt;
+  &lt;nav aria-label="Enllaços legals"&gt;&lt;a href="#"&gt;Avís legal&lt;/a&gt; · &lt;a href="#"&gt;Privacitat&lt;/a&gt;&lt;/nav&gt;
+&lt;/footer&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Dos nav sense nom</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;nav&gt;...&lt;/nav&gt;
+&lt;nav&gt;...&lt;/nav&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;nav aria-label="Menú principal"&gt;...&lt;/nav&gt;
+&lt;nav aria-label="Enllaços legals"&gt;...&lt;/nav&gt;</code></pre>
+          <p>Sense nom, el lector de pantalla diu «navegació» dues vegades.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Contingut fora de tots els punts</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;body&gt;
+  &lt;header&gt;...&lt;/header&gt;
+  &lt;h1&gt;Benvinguts&lt;/h1&gt;
+  &lt;p&gt;...&lt;/p&gt;
+&lt;/body&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;body&gt;
+  &lt;header&gt;...&lt;/header&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Benvinguts&lt;/h1&gt;
+    &lt;p&gt;...&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/body&gt;</code></pre>
+          <p>El contingut principal ha d'anar dins del <code>&lt;main&gt;</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>La paraula del rol dins del nom</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;nav aria-label="Navegació principal"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;nav aria-label="Principal"&gt;</code></pre>
+          <p>Es llegiria «Navegació principal, navegació».</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Rols repetits</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;main role="main"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;main&gt;</code></pre>
+          <p>L'element ja té aquest rol.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Els punts de referència són les grans zones de la pàgina; els lectors de pantalla hi deixen saltar.</li>
+          <li><code>&lt;header&gt;</code> i <code>&lt;footer&gt;</code> de pàgina, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;aside&gt;</code> i <code>&lt;search&gt;</code> en creen; <code>&lt;form&gt;</code> i <code>&lt;section&gt;</code>, només amb nom.</li>
+          <li>Si n'hi ha dos del mateix tipus, posa'ls nom amb <code>aria-label</code> o <code>aria-labelledby</code>.</li>
+          <li>Tot el contingut, dins d'algun punt de referència; els resultats de cerca, al <code>&lt;main&gt;</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "body > header nav[aria-label=\"Principal\"]", "missatge": "Un header amb un nav aria-label=\"Principal\""},
+          {"selector": "search form", "missatge": "El formulari de cerca dins de search"},
+          {"selector": "main h1", "noBuit": true, "missatge": "Un main amb l’h1"},
+          {"selector": "main section[aria-labelledby=\"t-noticies\"] #t-noticies", "missatge": "Una section amb aria-labelledby=\"t-noticies\" que contingui el títol"},
+          {"selector": "body > footer nav[aria-label=\"Legal\"]", "missatge": "Un footer amb un nav aria-label=\"Legal\""},
+          {"selector": "div.capcalera, div.menu, div.contingut, div.peu", "minim": 0, "maxim": 0, "missatge": "Cap div de maquetació (capcalera, menu, contingut, peu)"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Els punts de referència de la web de l'institut</h3>
+        <p><strong>Enunciat:</strong> reorganitza aquesta pàgina feta amb <code>div</code> perquè tingui punts de referència:
+<ol>
+  <li>La capçalera amb <code>&lt;header&gt;</code>, i a dins el menú amb un <code>&lt;nav&gt;</code> anomenat «Principal».</li>
+  <li>El formulari de cerca dins d'un <code>&lt;search&gt;</code>.</li>
+  <li>El contingut dins de <code>&lt;main&gt;</code>, amb la secció de notícies com a <code>&lt;section&gt;</code> amb nom (<code>aria-labelledby</code> cap al seu títol).</li>
+  <li>El peu amb <code>&lt;footer&gt;</code>, i a dins un <code>&lt;nav&gt;</code> anomenat «Legal».</li>
+  <li>Cap <code>div</code> amb les classes <code>capcalera</code>, <code>menu</code>, <code>contingut</code> o <code>peu</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;div class="capcalera"&gt;
+  &lt;strong&gt;Institut Exemple&lt;/strong&gt;
+  &lt;div class="menu"&gt;&lt;a href="index.html"&gt;Inici&lt;/a&gt; &lt;a href="cicles.html"&gt;Cicles&lt;/a&gt;&lt;/div&gt;
+  &lt;form action="/cerca"&gt;
+    &lt;label for="q"&gt;Cerca&lt;/label&gt; &lt;input type="search" id="q" name="q"&gt;
+  &lt;/form&gt;
+&lt;/div&gt;
+&lt;div class="contingut"&gt;
+  &lt;h1&gt;Benvinguts&lt;/h1&gt;
+  &lt;h2 id="t-noticies"&gt;Notícies&lt;/h2&gt;
+  &lt;p&gt;Comença el curs el 12 de setembre.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="peu"&gt;
+  &lt;div class="menu"&gt;&lt;a href="legal.html"&gt;Avís legal&lt;/a&gt; &lt;a href="privacitat.html"&gt;Privacitat&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Canvia cada <code>div</code> per l'element semàntic que li correspon i treu-ne la classe.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>La secció: <code>&lt;section aria-labelledby="t-noticies"&gt;</code> amb el <code>&lt;h2 id="t-noticies"&gt;</code> a dins.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;header&gt;
+  &lt;strong&gt;Institut Exemple&lt;/strong&gt;
+  &lt;nav aria-label="Principal"&gt;&lt;a href="index.html"&gt;Inici&lt;/a&gt; &lt;a href="cicles.html"&gt;Cicles&lt;/a&gt;&lt;/nav&gt;
+  &lt;search&gt;
+    &lt;form action="/cerca"&gt;
+      &lt;label for="q"&gt;Cerca&lt;/label&gt; &lt;input type="search" id="q" name="q"&gt;
+    &lt;/form&gt;
+  &lt;/search&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;h1&gt;Benvinguts&lt;/h1&gt;
+  &lt;section aria-labelledby="t-noticies"&gt;
+    &lt;h2 id="t-noticies"&gt;Notícies&lt;/h2&gt;
+    &lt;p&gt;Comença el curs el 12 de setembre.&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+&lt;footer&gt;
+  &lt;nav aria-label="Legal"&gt;&lt;a href="legal.html"&gt;Avís legal&lt;/a&gt; &lt;a href="privacitat.html"&gt;Privacitat&lt;/a&gt;&lt;/nav&gt;
+&lt;/footer&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> ara la pàgina té sis punts de referència: el <code>banner</code> (header), dues <code>navigation</code> amb noms diferents, la <code>search</code>, el <code>main</code> amb una <code>region</code> anomenada «Notícies» i el <code>contentinfo</code> (footer). Un usuari de lector de pantalla pot anar directament a qualsevol d'aquestes zones.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Per a què serveixen els punts de referència?</legend>
+          <label><input type="radio" name="q1" value="a"> Per donar estil a la pàgina</label>
+          <label><input type="radio" name="q1" value="b"> Perquè els usuaris de lector de pantalla puguin saltar directament a cada zona</label>
+          <label><input type="radio" name="q1" value="c"> Per millorar la velocitat</label>
+          <p class="explicacio">Són com un índex de la pàgina.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Un <code>&lt;header&gt;</code> dins d'un <code>&lt;article&gt;</code> és el punt de referència <code>banner</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Sí, sempre</label>
+          <label><input type="radio" name="q2" value="b"> No, només ho és el de la pàgina</label>
+          <label><input type="radio" name="q2" value="c"> Només si té <code>aria-label</code></label>
+          <p class="explicacio">El de l'article és la capçalera de l'article.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Una <code>&lt;section&gt;</code> és un punt de referència?</legend>
+          <label><input type="radio" name="q3" value="a"> Sempre</label>
+          <label><input type="radio" name="q3" value="b"> Només si té un nom accessible</label>
+          <label><input type="radio" name="q3" value="c"> Mai</label>
+          <p class="explicacio">Amb <code>aria-label</code> o <code>aria-labelledby</code> es converteix en una <code>region</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Hi ha dos <code>&lt;nav&gt;</code> a la pàgina. Què hi has de fer?</legend>
+          <label><input type="radio" name="q4" value="a"> Res</label>
+          <label><input type="radio" name="q4" value="b"> Donar-los noms diferents amb <code>aria-label</code></label>
+          <label><input type="radio" name="q4" value="c"> Posar-los <code>role="navigation"</code></label>
+          <p class="explicacio">Així l'usuari sap quin és quin.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/landmark_role">Punts de referència: roles ARIA de landmark</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/search">L'element search</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

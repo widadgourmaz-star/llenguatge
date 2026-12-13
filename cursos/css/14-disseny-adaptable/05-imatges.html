@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Imatges adaptables · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Imatges que s&#x27;adapten a qualsevol pantalla: max-width i height: auto, els atributs width i height per reservar l&#x27;espai, aspect-ratio i object-fit per a miniatures iguals, srcset i picture per servir la mida adequada, imatges de fons amb background-size i image-set(), i la càrrega diferida amb loading=&quot;lazy&quot;.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-14-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Imatges adaptables</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="45"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Fer que una imatge mai sigui més ampla que el seu contenidor sense deformar-se.</li>
+          <li>Reservar l'espai de les imatges perquè la pàgina no salti en carregar.</li>
+          <li>Saber quan fer servir <code>srcset</code>, <code>&lt;picture&gt;</code> o <code>image-set()</code>.</li>
+          <li>Fer fons adaptables i miniatures amb la mateixa proporció.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="fluides">La regla bàsica</h2>
+      <pre><code>img {
+  max-width: 100%;
+  height: auto;
+}</code></pre>
+      <ul>
+        <li><code>max-width: 100%</code>: com a molt, l'amplada del contenidor. Si la imatge és més petita, es queda amb la seva mida (amb <code>width: 100%</code> s'estiraria i es veuria pixelada).</li>
+        <li><code>height: auto</code>: l'alçada s'ajusta a la nova amplada mantenint la proporció. Sense això, l'atribut <code>height</code> de l'HTML la deformaria.</li>
+      </ul>
+      <p>Molts projectes la posen al principi del CSS, amb <code>video</code> i altres elements multimèdia.</p>
+      <h2 id="espai">Reservar l'espai: width i height a l'HTML</h2>
+      <p>Si l'<code>&lt;img&gt;</code> no té <code>width</code> i <code>height</code>, el navegador no sap quant ocuparà fins que no l'ha descarregada: primer dibuixa el text, i quan arriba la imatge, <strong>tot salta</strong> cap avall. És molest i fa clicar on no volies.</p>
+      <pre><code>&lt;img src="cartell.jpg" width="800" height="400" alt="..."&gt;</code></pre>
+      <p>Amb els dos atributs, el navegador calcula la <strong>proporció</strong> (2:1) abans de descarregar-la i reserva l'espai, encara que el CSS la faci més petita amb <code>max-width: 100%</code> i <code>height: auto</code>.</p>
+      <h2 id="aspect">aspect-ratio i object-fit</h2>
+      <p>Per a una galeria de miniatures on totes han de tenir la mateixa forma, encara que les fotos originals siguin diferents:</p>
+      <pre><code>.galeria img {
+  width: 100%;
+  aspect-ratio: 1 / 1;      /* quadrades */
+  object-fit: cover;        /* omple el quadrat retallant el que sobri, sense deformar */
+}</code></pre>
+      <p><code>object-fit</code> i <code>object-position</code> els vas veure al mòdul d'imatges.</p>
+      <h2 id="srcset">La mida adequada per a cada pantalla</h2>
+      <p>Una foto de 2000 píxels és massa per a un mòbil de 400: pesa molt i triga a carregar. L'HTML permet oferir-ne diverses versions i que el navegador triï (ho vas veure a la lliçó <a href="../../html/04-enllacos-imatges/06-picture.html">L'element picture</a> del curs d'HTML):</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Eina</th><th>Per a què</th><th>Qui tria</th></tr></thead>
+  <tbody>
+    <tr><td><code>srcset</code> + <code>sizes</code></td><td>La <strong>mateixa</strong> imatge en diverses mides.</td><td>El navegador, segons la pantalla i la connexió.</td></tr>
+    <tr><td><code>&lt;picture&gt;</code> + <code>&lt;source media&gt;</code></td><td>Imatges <strong>diferents</strong> segons la pantalla (per exemple, una foto retallada per al mòbil).</td><td>Tu, amb media queries.</td></tr>
+    <tr><td><code>&lt;picture&gt;</code> + <code>&lt;source type&gt;</code></td><td>Formats moderns (AVIF, WebP) amb una alternativa.</td><td>El navegador, segons el que entén.</td></tr>
+  </tbody>
+</table>
+</div>
+      <pre><code>&lt;img src="pati-800.jpg"
+     srcset="pati-400.jpg 400w, pati-800.jpg 800w, pati-1600.jpg 1600w"
+     sizes="(width &gt;= 900px) 50vw, 100vw"
+     width="800" height="533" alt="El pati de l'institut durant la jornada"&gt;</code></pre>
+      <h2 id="fons">Imatges de fons</h2>
+      <p>Una imatge de fons no és contingut (no té <code>alt</code>), així que només per a decoració. Per fer-la adaptable:</p>
+      <pre><code>.portada {
+  min-height: 300px;
+  background-image: url("pati.jpg");
+  background-size: cover;        /* omple la caixa sense deformar */
+  background-position: center;
+}
+
+/* Una altra imatge per a pantalles grans */
+@media (width &gt;= 900px) {
+  .portada {
+    background-image: url("pati-gran.jpg");
+  }
+}</code></pre>
+      <p>Per a pantalles d'alta densitat, <code>image-set()</code> és l'equivalent de <code>srcset</code> a CSS, i funciona a tots els navegadors principals des del setembre del 2023:</p>
+      <pre><code>background-image: image-set(url("pati.jpg") 1x, url("pati@2x.jpg") 2x);</code></pre>
+      <h2 id="lazy">Càrrega diferida</h2>
+      <p>L'atribut <code>loading="lazy"</code> diu al navegador que no descarregui la imatge fins que no s'acosti a la zona visible. Estalvia dades en pàgines llargues. <strong>No</strong> el posis a les imatges que es veuen de seguida (la capçalera, la primera foto): les faria arribar més tard.</p>
+      <pre><code>&lt;img src="foto-5.jpg" loading="lazy" width="400" height="300" alt="..."&gt;</code></pre>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Fes la vista prèvia estreta. La primera imatge té <code>max-width: 100%</code>; la segona no té límit i sobresurt. Les miniatures fan servir <code>aspect-ratio</code> i <code>object-fit</code>: canvia <code>cover</code> per <code>contain</code> o <code>fill</code>.</p>
+      <div class="editor" data-titol="Prova-ho: max-width, width i object-fit">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .fluida {
+    max-width: 100%;
+    height: auto;
+  }
+  .galeria {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .galeria img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+&lt;/style&gt;
+
+&lt;p&gt;Amb max-width: 100%:&lt;/p&gt;
+&lt;img class="fluida" src="exemple/paisatge.svg" width="800" height="400" alt="Il·lustració de muntanyes amb el sol"&gt;
+&lt;p&gt;Sense límit:&lt;/p&gt;
+&lt;img src="exemple/paisatge.svg" width="800" height="400" alt="Il·lustració de muntanyes amb el sol"&gt;
+&lt;div class="galeria"&gt;
+  &lt;img src="exemple/paisatge.svg" alt="Muntanyes"&gt;
+  &lt;img src="exemple/portatil.svg" alt="Portàtil"&gt;
+  &lt;img src="exemple/servidor.svg" alt="Servidor"&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>width: 100% en lloc de max-width</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>img { width: 100%; }   /* les imatges petites s'estiren i es pixelen */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>img { max-width: 100%; height: auto; }</code></pre>
+          <p><code>max-width</code> només redueix; no amplia.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Oblidar height: auto</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>img { max-width: 100%; }
+&lt;img src="..." width="800" height="400"&gt;   /* es deforma */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>img { max-width: 100%; height: auto; }</code></pre>
+          <p>L'atribut <code>height</code> fixaria l'alçada.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Imatges sense width i height</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;img src="cartell.jpg" alt="..."&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;img src="cartell.jpg" width="800" height="400" alt="..."&gt;</code></pre>
+          <p>Sense ells, la pàgina salta quan arriba la imatge.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>loading="lazy" a la primera imatge</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;img class="portada" src="..." loading="lazy"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;img class="portada" src="..."&gt;   &lt;!-- les de més avall, lazy --&gt;</code></pre>
+          <p>Les imatges que es veuen en carregar la pàgina han d'arribar com més aviat millor.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Informació important en una imatge de fons</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.cartell { background-image: url("horari.png"); }   /* l'horari és una imatge */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;img src="horari.png" alt="Horari: ..."&gt;   &lt;!-- o, millor, una taula --&gt;</code></pre>
+          <p>Les imatges de fons no tenen text alternatiu.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>img { max-width: 100%; height: auto; }</code>: mai més ample que el contenidor, sense deformar-se.</li>
+          <li>Atributs <code>width</code> i <code>height</code> a l'HTML perquè el navegador reservi l'espai.</li>
+          <li>Miniatures iguals: <code>aspect-ratio</code> i <code>object-fit: cover</code>.</li>
+          <li><code>srcset</code> + <code>sizes</code>: la mateixa imatge en diverses mides. <code>&lt;picture&gt;</code>: imatges o formats diferents.</li>
+          <li>Fons: <code>background-size: cover</code>, media queries o <code>image-set()</code>; només per a decoració.</li>
+          <li><code>loading="lazy"</code> a les imatges de més avall, no a les primeres.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": "img", "propietat": "max-width", "valor": "100%", "missatge": "img amb max-width: 100%"},
+          {"css": "img", "propietat": "height", "valor": "auto", "missatge": "img amb height: auto"},
+          {"css": ".portada", "propietat": ["background-image", "background"], "conte": "paisatge.svg", "missatge": ".portada amb background-image: url(\"exemple/paisatge.svg\")"},
+          {"css": ".portada", "propietat": "background-size", "valor": "cover", "missatge": ".portada amb background-size: cover"},
+          {"css": ".portada", "propietat": "background-position", "valors": ["center", "center center", "50% 50%"], "missatge": ".portada amb background-position: center"},
+          {"selector": "img.cartell[width=\"800\"][height=\"400\"]", "missatge": "El cartell amb width=\"800\" i height=\"400\""},
+          {"css": ".galeria img", "propietat": "aspect-ratio", "valors": ["1 / 1", "1"], "missatge": ".galeria img amb aspect-ratio: 1 / 1"},
+          {"css": ".galeria img", "propietat": "object-fit", "valor": "cover", "missatge": ".galeria img amb object-fit: cover"},
+          {"selector": ".galeria img[loading=\"lazy\"]", "minim": 3, "missatge": "Les tres imatges de la galeria amb loading=\"lazy\""},
+          {"selector": "img.cartell[loading=\"lazy\"]", "minim": 0, "maxim": 0, "missatge": "El cartell sense loading=\"lazy\" (es veu de seguida)"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La pàgina de l'exposició de fotografia</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>img</code>: <code>max-width: 100%</code> i <code>height: auto</code>.</li>
+  <li><code>.portada</code>: <code>background-image: url("exemple/paisatge.svg")</code>, <code>background-size: cover</code> i <code>background-position: center</code>.</li>
+  <li>Al cartell (<code>.cartell</code>), afegeix a l'HTML els atributs <code>width="800"</code> i <code>height="400"</code>.</li>
+  <li><code>.galeria img</code>: <code>aspect-ratio: 1 / 1</code> i <code>object-fit: cover</code>.</li>
+  <li>A les tres imatges de la galeria, afegeix <code>loading="lazy"</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .portada {
+    display: grid;
+    place-items: center;
+    min-height: 180px;
+    background-color: #134e4a;
+    color: white;
+    text-shadow: 0 1px 4px rgb(0 0 0 / 0.6);
+  }
+  main {
+    padding: 16px;
+  }
+  .galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 8px;
+  }
+  .galeria img {
+    width: 100%;
+    border-radius: 6px;
+  }
+&lt;/style&gt;
+
+&lt;header class="portada"&gt;
+  &lt;h1&gt;Exposició de fotografia&lt;/h1&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;img class="cartell" src="exemple/paisatge.svg" alt="Cartell de l'exposició: muntanyes amb el sol"&gt;
+  &lt;h2&gt;Algunes obres&lt;/h2&gt;
+  &lt;div class="galeria"&gt;
+    &lt;img src="exemple/portatil.svg" alt="Un portàtil obert"&gt;
+    &lt;img src="exemple/servidor.svg" alt="Un servidor"&gt;
+    &lt;img src="exemple/paisatge-quadrat.svg" alt="Una muntanya amb el sol"&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>A <code>url()</code>, el camí és el mateix que a l'HTML: <code>exemple/paisatge.svg</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Els atributs <code>width</code> i <code>height</code> van sense unitats: <code>width="800"</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>El cartell es veu en carregar la pàgina: no li posis <code>loading="lazy"</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+  .portada {
+    display: grid;
+    place-items: center;
+    min-height: 180px;
+    background-color: #134e4a;
+    background-image: url("exemple/paisatge.svg");
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-shadow: 0 1px 4px rgb(0 0 0 / 0.6);
+  }
+  main {
+    padding: 16px;
+  }
+  .galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 8px;
+  }
+  .galeria img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+&lt;/style&gt;
+
+&lt;header class="portada"&gt;
+  &lt;h1&gt;Exposició de fotografia&lt;/h1&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;img class="cartell" src="exemple/paisatge.svg" width="800" height="400" alt="Cartell de l'exposició: muntanyes amb el sol"&gt;
+  &lt;h2&gt;Algunes obres&lt;/h2&gt;
+  &lt;div class="galeria"&gt;
+    &lt;img src="exemple/portatil.svg" loading="lazy" alt="Un portàtil obert"&gt;
+    &lt;img src="exemple/servidor.svg" loading="lazy" alt="Un servidor"&gt;
+    &lt;img src="exemple/paisatge-quadrat.svg" loading="lazy" alt="Una muntanya amb el sol"&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> El cartell s'adapta a l'amplada sense deformar-se, i com que té <code>width</code> i <code>height</code>, el navegador li reserva l'espai abans de descarregar-lo. La portada té la il·lustració de fons cobrint tota la caixa (amb el color de fons de reserva, i una ombra al text perquè es llegeixi). Les miniatures són quadrades encara que les imatges no ho siguin, i només es descarreguen quan t'hi acostes.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>1. Per què <code>max-width: 100%</code> i no <code>width: 100%</code> per a les imatges?</legend>
+          <label><input type="radio" name="q1" value="a"> Perquè <code>max-width</code> no amplia les imatges petites</label>
+          <label><input type="radio" name="q1" value="b"> Perquè <code>width</code> no funciona en imatges</label>
+          <label><input type="radio" name="q1" value="c"> Són iguals</label>
+          <p class="explicacio">Una imatge estirada es veu pixelada.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Per a què serveixen els atributs <code>width</code> i <code>height</code> d'una imatge, si el CSS ja la redimensiona?</legend>
+          <label><input type="radio" name="q2" value="a"> Per a res</label>
+          <label><input type="radio" name="q2" value="b"> Perquè el navegador sàpiga la proporció i reservi l'espai abans de descarregar-la</label>
+          <label><input type="radio" name="q2" value="c"> Per fixar-ne la mida definitiva</label>
+          <p class="explicacio">Així la pàgina no salta.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Vols una foto retallada diferent per al mòbil. Què fas servir?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>srcset</code> amb descriptors <code>w</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>&lt;picture&gt;</code> amb <code>&lt;source media&gt;</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>loading="lazy"</code></label>
+          <p class="explicacio"><code>srcset</code> és per a la mateixa imatge en diverses mides.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. A quines imatges NO s'ha de posar <code>loading="lazy"</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> A les que es veuen en carregar la pàgina</label>
+          <label><input type="radio" name="q4" value="b"> A les de la galeria</label>
+          <label><input type="radio" name="q4" value="c"> A les del peu</label>
+          <p class="explicacio">Arribarien més tard.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images">Imatges adaptables (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/image/image-set">image-set()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/aspect-ratio">aspect-ratio</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

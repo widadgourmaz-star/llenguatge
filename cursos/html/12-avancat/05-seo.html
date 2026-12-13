@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SEO · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Què pot fer l&#x27;HTML perquè els cercadors entenguin i mostrin bé una pàgina: el title, la meta description, els títols, el text dels enllaços, l&#x27;alt de les imatges, la URL canònica, la meta robots, les dades estructurades (JSON-LD) i Open Graph. I què no serveix de res.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-12-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>SEO</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què és el SEO i com un cercador troba i entén les pàgines.</li>
+          <li>Com escriure un bon <code>&lt;title&gt;</code> i una bona <code>meta description</code>.</li>
+          <li>Per què l'HTML semàntic, el text dels enllaços i l'<code>alt</code> també compten.</li>
+          <li>Què fan <code>rel="canonical"</code>, <code>meta robots</code> i les dades estructurades JSON-LD.</li>
+          <li>Quins «trucs» no serveixen (o perjudiquen).</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">Què és el SEO</h2>
+      <p><strong>SEO</strong> (<em>Search Engine Optimization</em>, optimització per a cercadors) és fer que una pàgina sigui fàcil de trobar, entendre i mostrar per als cercadors com Google o Bing. Un cercador funciona en tres passos:</p>
+      <ol>
+  <li><strong>Rastreja</strong> (<em>crawling</em>): un programa, el robot, segueix els enllaços i descarrega les pàgines.</li>
+  <li><strong>Indexa</strong>: analitza el contingut i el guarda al seu índex.</li>
+  <li><strong>Mostra</strong>: quan algú busca, tria les pàgines que millor responen i en mostra el títol, la URL i un fragment de text.</li>
+</ol>
+      <p>El millor SEO és tenir <strong>contingut útil i escrit per a persones</strong>. L'HTML ajuda el cercador a entendre'l. Aquí veuràs la part que depèn de l'HTML; la part del contingut i dels enllaços d'altres webs queda fora d'aquesta lliçó.</p>
+      <h2 id="title">El title</h2>
+      <p>El <code>&lt;title&gt;</code> és sovint el text de l'enllaç blau als resultats. Ha de ser:</p>
+      <ul>
+  <li><strong>Únic</strong> per a cada pàgina.</li>
+  <li><strong>Clar i concís</strong>: què hi ha a la pàgina, i després, si de cas, el nom de la web.</li>
+</ul>
+      <pre><code>&lt;!-- ✗ Poc útil --&gt;
+&lt;title&gt;Inici&lt;/title&gt;
+
+&lt;!-- ✓ Descriptiu --&gt;
+&lt;title&gt;Cicle de Desenvolupament d'Aplicacions Web (DAW) · Institut Exemple&lt;/title&gt;</code></pre>
+      <h2 id="description">La meta description</h2>
+      <p>És un resum de la pàgina. El cercador <strong>a vegades</strong> la fa servir com a fragment de text als resultats (normalment el treu del contingut de la pàgina, segons el que s'ha buscat). Escriu-ne una de diferent per a cada pàgina, que expliqui què hi trobarà l'usuari:</p>
+      <pre><code>&lt;meta name="description" content="Horaris, mòduls i sortides professionals del cicle de grau superior DAW de l'Institut Exemple. Preinscripció al maig."&gt;</code></pre>
+      <h2 id="contingut">L'HTML del contingut</h2>
+      <ul>
+  <li><strong>Títols:</strong> un <code>&lt;h1&gt;</code> que digui de què va la pàgina i <code>&lt;h2&gt;</code>, <code>&lt;h3&gt;</code>... per a les seccions. Ajuden les persones i el cercador a entendre l'estructura. Google diu que no li importa si l'ordre dels nivells no és perfecte, però per accessibilitat sí que importa: fes-los en ordre.</li>
+  <li><strong>Text dels enllaços:</strong> que digui on porta. «Consulta els horaris de DAW» és millor que «clica aquí».</li>
+  <li><strong>Imatges:</strong> un <code>alt</code> que expliqui la imatge en relació amb el contingut. També, noms de fitxer descriptius (<code>laboratori-informatica.jpg</code>, no <code>IMG_2045.jpg</code>).</li>
+  <li><strong>URL descriptives:</strong> <code>/cicles/daw/horaris</code> millor que <code>/pagina.php?id=7342</code>.</li>
+  <li><strong>Elements semàntics</strong> (<code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;nav&gt;</code>...) i un document vàlid.</li>
+</ul>
+      <h2 id="canonical">Contingut duplicat: la URL canònica</h2>
+      <p>A vegades, la mateixa pàgina es pot obrir des de diverses adreces (<code>/daw</code>, <code>/daw?origen=correu</code>, <code>/daw/index.html</code>). Tenir contingut duplicat no està penalitzat, però el cercador n'ha de triar una. Amb <code>rel="canonical"</code> li dius quina és la principal (millor amb l'adreça completa):</p>
+      <pre><code>&lt;link rel="canonical" href="https://www.exemple.cat/cicles/daw"&gt;</code></pre>
+      <h2 id="robots">Que no aparegui: meta robots</h2>
+      <p>Si una pàgina no ha d'aparèixer als resultats (una pàgina de proves, una de «gràcies per inscriure't»), fes servir <code>meta robots</code>:</p>
+      <pre><code>&lt;meta name="robots" content="noindex"&gt;
+
+&lt;!-- No indexis la pàgina i no segueixis els seus enllaços --&gt;
+&lt;meta name="robots" content="noindex, nofollow"&gt;</code></pre>
+      <div class="caixa caixa-avis">
+  <p class="caixa-titol">noindex no és seguretat</p>
+  <p>La pàgina continua sent pública: qualsevol persona amb l'enllaç la pot obrir. El que sigui privat s'ha de protegir amb contrasenya. A més, si bloqueges la pàgina al fitxer <code>robots.txt</code>, el robot no la llegeix i no veu el <code>noindex</code>.</p>
+</div>
+      <h2 id="dades-estructurades">Dades estructurades (JSON-LD)</h2>
+      <p>Les dades estructurades descriuen el contingut d'una manera que les màquines entenen: que és una recepta, un esdeveniment, una organització, un curs... Fan servir el vocabulari de <strong>schema.org</strong>, i Google recomana el format <strong>JSON-LD</strong>, dins d'un <code>&lt;script type="application/ld+json"&gt;</code>:</p>
+      <pre><code>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "Jornada de portes obertes",
+  "startDate": "2027-03-13T10:00",
+  "location": {
+    "@type": "Place",
+    "name": "Institut Exemple",
+    "address": "Carrer de l'Exemple, 1, Barcelona"
+  }
+}
+&lt;/script&gt;</code></pre>
+      <p>Poden fer que la pàgina aparegui amb un format enriquit (estrelles, dates, carrusels), però no ho garanteixen. Pots validar-les amb la <strong>Prova de resultats enriquits</strong> (<em>Rich Results Test</em>) de Google.</p>
+      <h2 id="open-graph">Per compartir a les xarxes: Open Graph</h2>
+      <p>Quan algú comparteix un enllaç en una xarxa social o en una app de missatgeria, sovint surt una targeta amb títol, imatge i descripció. Aquesta informació es treu de les etiquetes del protocol <strong>Open Graph</strong>. No és SEO en sentit estricte, però va al mateix <code>&lt;head&gt;</code>:</p>
+      <pre><code>&lt;meta property="og:title" content="Jornada de portes obertes"&gt;
+&lt;meta property="og:type" content="website"&gt;
+&lt;meta property="og:url" content="https://www.exemple.cat/portes-obertes"&gt;
+&lt;meta property="og:image" content="https://www.exemple.cat/img/portes-obertes.jpg"&gt;</code></pre>
+      <h2 id="no-serveix">Què no serveix</h2>
+      <ul>
+  <li><strong><code>&lt;meta name="keywords"&gt;</code></strong>: Google no la fa servir.</li>
+  <li><strong>Repetir paraules clau</strong> pertot arreu (<em>keyword stuffing</em>): va contra les normes de Google contra el correu brossa i pot fer baixar la pàgina.</li>
+  <li><strong>Amagar text</strong> només per al cercador (text del mateix color que el fons...): també es considera brossa.</li>
+  <li><strong>Escriure més per escriure</strong>: la llargada del text, per si sola, no compta.</li>
+</ul>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>L'script del final llegeix la pàgina com ho faria un cercador: mostra una vista prèvia del resultat i revisa els títols, els enllaços i les imatges. Millora l'HTML (title, description, alt, text dels enllaços) i mira com canvia.</p>
+      <div class="editor" data-titol="Prova-ho: com et veu el cercador">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Inici&lt;/title&gt;
+  &lt;link rel="canonical" href="https://www.exemple.cat/cicles/daw"&gt;
+  &lt;style&gt;
+    .resultat { font-family: Arial, sans-serif; max-width: 600px; padding: .5rem; border: 1px solid #d1d5db; }
+    .resultat .url { color: #166534; font-size: .875rem; }
+    .resultat .titol { color: #1a0dab; font-size: 1.25rem; }
+    .resultat .text { color: #374151; font-size: .875rem; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Cicle de Desenvolupament d'Aplicacions Web&lt;/h1&gt;
+    &lt;p&gt;Dos cursos per aprendre a crear webs i aplicacions.&lt;/p&gt;
+    &lt;img src="exemple/portatil.svg" width="400" height="260"&gt;
+    &lt;p&gt;Per veure els horaris, &lt;a href="horaris.html"&gt;clica aquí&lt;/a&gt;.&lt;/p&gt;
+  &lt;/main&gt;
+
+  &lt;hr&gt;
+  &lt;h2&gt;Vista prèvia al cercador&lt;/h2&gt;
+  &lt;div class="resultat"&gt;
+    &lt;div class="url" id="vp-url"&gt;&lt;/div&gt;
+    &lt;div class="titol" id="vp-titol"&gt;&lt;/div&gt;
+    &lt;div class="text" id="vp-text"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;ul id="avisos"&gt;&lt;/ul&gt;
+
+  &lt;script&gt;
+    const descripcio = document.querySelector('meta[name="description"]');
+    const canonica = document.querySelector('link[rel="canonical"]');
+    document.getElementById("vp-url").textContent = canonica ? canonica.href : "(sense URL canònica)";
+    document.getElementById("vp-titol").textContent = document.title;
+    document.getElementById("vp-text").textContent = descripcio
+      ? descripcio.content
+      : "(Sense meta description: el cercador triarà un tros del text de la pàgina.)";
+
+    const avisos = [];
+    if (document.title.trim().length &lt; 15) avisos.push("El title és massa genèric: digues de què va la pàgina.");
+    if (!descripcio) avisos.push("Falta la meta description.");
+    if (document.querySelectorAll("main h1").length !== 1) avisos.push("Hi hauria d'haver un sol h1 al main.");
+    document.querySelectorAll("main img:not([alt])").forEach(() =&gt; avisos.push("Hi ha una imatge sense alt."));
+    document.querySelectorAll("main a").forEach((a) =&gt; {
+      if (/^(clica |fes clic |)aquí$|^més$|^enllaç$/i.test(a.textContent.trim())) {
+        avisos.push("L'enllaç «" + a.textContent.trim() + "» no diu on porta.");
+      }
+    });
+    if (avisos.length === 0) avisos.push("Cap avís. Bona feina!");
+    avisos.forEach((t) =&gt; {
+      const li = document.createElement("li");
+      li.textContent = t;
+      document.getElementById("avisos").append(li);
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>El mateix title a totes les pàgines</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;title&gt;Institut Exemple&lt;/title&gt;  &lt;!-- a totes les pàgines --&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;title&gt;Horaris de DAW · Institut Exemple&lt;/title&gt;</code></pre>
+          <p>Cada pàgina ha de tenir un title únic que digui què hi ha.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Enllaços «clica aquí»</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p&gt;Per veure els horaris, &lt;a href="horaris.html"&gt;clica aquí&lt;/a&gt;.&lt;/p&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p&gt;Consulta els &lt;a href="horaris.html"&gt;horaris de DAW&lt;/a&gt;.&lt;/p&gt;</code></pre>
+          <p>El text de l'enllaç ha de dir on porta, per al cercador i per a les persones que fan servir lectors de pantalla.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Omplir la pàgina de paraules clau</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;meta name="keywords" content="daw, web, programació, institut, fp, cicle"&gt;
+&lt;p&gt;DAW DAW DAW: el millor cicle DAW per estudiar DAW.&lt;/p&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p&gt;El cicle de DAW t'ensenya a crear aplicacions web, del disseny de la base de dades a la interfície.&lt;/p&gt;</code></pre>
+          <p>Google no fa servir <code>meta keywords</code>, i repetir paraules va contra les seves normes.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir noindex per amagar dades privades</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;meta name="robots" content="noindex"&gt;
+&lt;!-- llista de notes dels alumnes --&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;!-- Les dades privades van darrere d'un inici de sessió --&gt;</code></pre>
+          <p><code>noindex</code> només demana que no surti als resultats; la pàgina continua sent accessible.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>SEO: que els cercadors puguin rastrejar, entendre i mostrar la pàgina. El més important és un contingut útil.</li>
+          <li><code>&lt;title&gt;</code> únic i descriptiu, i <code>meta description</code> pròpia per a cada pàgina (a vegades surt als resultats).</li>
+          <li>HTML semàntic, títols en ordre, enllaços que diuen on porten, <code>alt</code> a les imatges i URL descriptives.</li>
+          <li><code>rel="canonical"</code> per a contingut duplicat, <code>meta robots</code> amb <code>noindex</code> per no sortir als resultats (no és seguretat).</li>
+          <li>Dades estructurades amb JSON-LD i schema.org; Open Graph per a les xarxes. <code>meta keywords</code> i repetir paraules no serveixen.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "html[lang=\"ca\"]", "missatge": "L’element html amb lang=\"ca\""},
+          {"selector": "head meta[charset]", "missatge": "Un meta charset"},
+          {"selector": "head title", "noBuit": true, "missatge": "Un title amb text"},
+          {"patro": "<title>Portes obertes", "missatge": "Un title que comenci per «Portes obertes»"},
+          {"selector": "head meta[name=\"description\"][content]:not([content=\"\"])", "missatge": "Una meta description amb contingut"},
+          {"selector": "head link[rel=\"canonical\"][href^=\"https://\"]", "missatge": "Un link rel=\"canonical\" amb una adreça que comenci per https://"},
+          {"selector": "script[type=\"application/ld+json\"]", "noBuit": true, "missatge": "Un script type=\"application/ld+json\""},
+          {"patro": "\"@context\":\"https://schema.org\"", "missatge": "\"@context\": \"https://schema.org\" a les dades estructurades"},
+          {"patro": "\"@type\":\"Event\"", "missatge": "\"@type\": \"Event\" a les dades estructurades"},
+          {"patro": "\"startDate\":", "missatge": "La data d’inici (startDate)"},
+          {"selector": "main h1", "minim": 1, "maxim": 1, "noBuit": true, "missatge": "Un sol h1 dins del main"},
+          {"selector": "main img[alt]:not([alt=\"\"])", "missatge": "Una imatge amb alt dins del main"},
+          {"selector": "main a[href=\"inscripcio.html\"]", "noBuit": true, "missatge": "Un enllaç a inscripcio.html"},
+          {"noConte": "aquí</a>", "missatge": "Que cap enllaç digui «aquí»: el text ha de dir on porta"},
+          {"selector": "meta[name=\"keywords\"]", "minim": 0, "maxim": 0, "missatge": "Sense meta keywords (Google no la fa servir)"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La pàgina de la jornada de portes obertes</h3>
+        <p><strong>Enunciat:</strong> prepara la pàgina de la jornada de portes obertes de l'Institut Exemple perquè els cercadors l'entenguin bé:
+<ol>
+  <li>Document complet amb <code>lang="ca"</code> i <code>meta charset</code>.</li>
+  <li>Un <code>&lt;title&gt;</code> descriptiu que comenci per «Portes obertes» i acabi amb el nom del centre.</li>
+  <li>Una <code>meta description</code> amb contingut.</li>
+  <li>Un <code>&lt;link rel="canonical"&gt;</code> amb una adreça completa que comenci per <code>https://</code>.</li>
+  <li>Dades estructurades JSON-LD (<code>&lt;script type="application/ld+json"&gt;</code>) amb <code>"@context": "https://schema.org"</code> i <code>"@type": "Event"</code>, el nom i la data d'inici (<code>startDate</code>).</li>
+  <li>Dins d'un <code>&lt;main&gt;</code>, un sol <code>&lt;h1&gt;</code>, una imatge amb <code>alt</code> i un enllaç a <code>inscripcio.html</code> amb un text que digui on porta (res de «clica aquí»).</li>
+  <li>Sense <code>meta name="keywords"</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;!DOCTYPE html&gt;
+</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Mira l'exemple de JSON-LD de l'explicació: és gairebé el mateix.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Al title, per exemple: <code>&lt;title&gt;Portes obertes · Institut Exemple&lt;/title&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Per a l'enllaç: <code>&lt;a href="inscripcio.html"&gt;Inscriu-te a la jornada de portes obertes&lt;/a&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Portes obertes · Institut Exemple&lt;/title&gt;
+  &lt;meta name="description" content="Vine a conèixer l'Institut Exemple el 13 de març: visita les aules, parla amb el professorat i resol els teus dubtes sobre els cicles."&gt;
+  &lt;link rel="canonical" href="https://www.exemple.cat/portes-obertes"&gt;
+  &lt;script type="application/ld+json"&gt;
+  {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "Jornada de portes obertes",
+    "startDate": "2027-03-13T10:00",
+    "location": {
+      "@type": "Place",
+      "name": "Institut Exemple",
+      "address": "Carrer de l'Exemple, 1, Barcelona"
+    }
+  }
+  &lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Jornada de portes obertes&lt;/h1&gt;
+    &lt;img src="exemple/portatil.svg" alt="Alumnes programant al laboratori d'informàtica" width="400" height="260"&gt;
+    &lt;p&gt;Dissabte 13 de març, de 10 a 14 h.&lt;/p&gt;
+    &lt;p&gt;&lt;a href="inscripcio.html"&gt;Inscriu-te a la jornada de portes obertes&lt;/a&gt;&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> el <code>&lt;title&gt;</code> i la <code>meta description</code> són únics i descriptius, la URL canònica indica l'adreça principal, i el JSON-LD diu al cercador que la pàgina és un esdeveniment, amb el nom i la data. Al contingut, un sol <code>&lt;h1&gt;</code>, una imatge amb <code>alt</code> i un enllaç que diu on porta. No hi ha <code>meta keywords</code>, que no serveix.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin d'aquests títols és millor per a la pàgina d'horaris de DAW?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>&lt;title&gt;Inici&lt;/title&gt;</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>&lt;title&gt;Horaris de DAW · Institut Exemple&lt;/title&gt;</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>&lt;title&gt;DAW DAW horaris DAW&lt;/title&gt;</code></label>
+          <p class="explicacio">Únic, clar i concís.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Google fa servir <code>&lt;meta name="keywords"&gt;</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Sí, és el més important</label>
+          <label><input type="radio" name="q2" value="b"> No, no la fa servir</label>
+          <label><input type="radio" name="q2" value="c"> Només si hi ha més de 10 paraules</label>
+          <p class="explicacio">Ho diu la mateixa guia de Google.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. La mateixa pàgina s'obre des de tres adreces. Com indiques quina és la principal?</legend>
+          <label><input type="radio" name="q3" value="a"> Amb <code>&lt;link rel="canonical" href="..."&gt;</code></label>
+          <label><input type="radio" name="q3" value="b"> Amb <code>meta robots noindex</code> a totes</label>
+          <label><input type="radio" name="q3" value="c"> No cal fer res mai</label>
+          <p class="explicacio">Si no ho indiques, el cercador en tria una.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Una pàgina té <code>&lt;meta name="robots" content="noindex"&gt;</code>. Què passa?</legend>
+          <label><input type="radio" name="q4" value="a"> Ningú no la pot obrir</label>
+          <label><input type="radio" name="q4" value="b"> Els cercadors no l'han de mostrar als resultats, però continua sent pública</label>
+          <label><input type="radio" name="q4" value="c"> S'esborra del servidor</label>
+          <p class="explicacio">Per a dades privades, cal un inici de sessió.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. En quin format recomana Google les dades estructurades?</legend>
+          <label><input type="radio" name="q5" value="a"> JSON-LD dins de <code>&lt;script type="application/ld+json"&gt;</code></label>
+          <label><input type="radio" name="q5" value="b"> Comentaris HTML</label>
+          <label><input type="radio" name="q5" value="c"> Atributs <code>data-*</code></label>
+          <p class="explicacio">Amb el vocabulari de schema.org.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de Google Search Central (en anglès):</p>
+      <ul>
+        <li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">Guia d'iniciació al SEO (Google)</a></li>
+        <li><a href="https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag">La meta robots (Google)</a></li>
+        <li><a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data">Introducció a les dades estructurades (Google)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

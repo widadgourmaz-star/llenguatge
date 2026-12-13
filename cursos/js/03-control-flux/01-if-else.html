@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>if i else · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Prendre decisions amb if, else i else if. Condicions, valors truthy i falsy, l&#x27;operador condicional ? :, l&#x27;operador ?? i com escriure condicions clares.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-03-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>if i else</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="55"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Executar codi només si es compleix una condició, amb <code>if</code>, <code>else</code> i <code>else if</code>.</li>
+          <li>Escriure condicions amb operadors de comparació i lògics.</li>
+          <li>Saber quins valors compten com a falsos (falsy) en una condició.</li>
+          <li>Fer servir l'operador condicional <code>? :</code> i <code>??</code> per a decisions curtes.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="if">if</h2>
+      <p><code>if</code> executa un bloc de codi <strong>només si una condició és certa</strong>:</p>
+      <pre><code>const nota = 7;
+
+if (nota &gt;= 5) {
+  console.log("Aprovat");
+}</code></pre>
+      <p>La condició va entre parèntesis i el codi entre claus. Si la condició és falsa, el bloc se salta i el programa continua després de la clau de tancament.</p>
+      <h2 id="else">else</h2>
+      <p><code>else</code> afegeix el bloc que s'executa <strong>quan la condició és falsa</strong>. Sempre s'executa un dels dos, mai tots dos:</p>
+      <pre><code>if (nota &gt;= 5) {
+  console.log("Aprovat");
+} else {
+  console.log("Suspès");
+}</code></pre>
+      <h2 id="elseif">else if</h2>
+      <p>Per triar entre més de dues opcions, encadena condicions amb <code>else if</code>. JavaScript les mira <strong>en ordre</strong> i executa el bloc de la <strong>primera</strong> que sigui certa; les altres ja no es miren:</p>
+      <pre><code>if (nota &lt; 5) {
+  console.log("Insuficient");
+} else if (nota &lt; 6) {
+  console.log("Suficient");
+} else if (nota &lt; 7) {
+  console.log("Bé");
+} else if (nota &lt; 9) {
+  console.log("Notable");
+} else {
+  console.log("Excel·lent");
+}</code></pre>
+      <p>Com que l'ordre importa, a la segona condició no cal escriure <code>nota &gt;= 5 &amp;&amp; nota &lt; 6</code>: si arribem fins allà, ja sabem que la nota no és menor que 5.</p>
+      <h2 id="condicions">Condicions compostes</h2>
+      <p>Combina condicions amb <code>&amp;&amp;</code> (i), <code>||</code> (o) i <code>!</code> (no):</p>
+      <pre><code>if (nota &gt;= 5 &amp;&amp; assistencia &gt;= 80) {
+  console.log("Aprova el mòdul");
+}
+
+if (dia === "dissabte" || dia === "diumenge") {
+  console.log("No hi ha classe");
+}
+
+if (!formulariEnviat) {
+  console.log("Encara has d'enviar el formulari");
+}</code></pre>
+      <h2 id="truthy">Truthy i falsy</h2>
+      <p>La condició d'un <code>if</code> no ha de ser per força <code>true</code> o <code>false</code>: JavaScript converteix qualsevol valor en booleà. Hi ha pocs valors que compten com a <strong>falsos</strong> (<em>falsy</em>):</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Valors falsy</th></tr></thead>
+  <tbody>
+    <tr><td><code>false</code>, <code>0</code>, <code>-0</code>, <code>0n</code>, <code>""</code> (text buit), <code>null</code>, <code>undefined</code>, <code>NaN</code></td></tr>
+  </tbody>
+</table>
+</div>
+      <p><strong>Tota la resta compta com a cert</strong> (<em>truthy</em>), inclosos <code>"0"</code>, <code>"false"</code>, <code>[]</code> (un array buit) i <code>{}</code>. És útil per comprovar si un camp té text:</p>
+      <pre><code>const nom = document.getElementById("nom").value;
+
+if (nom) {
+  console.log("Hola, " + nom);
+} else {
+  console.log("Escriu el teu nom");
+}</code></pre>
+      <p>Compte: amb números, <code>if (quantitat)</code> també és fals quan la quantitat és <code>0</code>, que potser és un valor vàlid. En aquests casos, compara explícitament: <code>if (quantitat !== undefined)</code>.</p>
+      <h2 id="ternari">L'operador condicional ? :</h2>
+      <p>Per triar entre dos <strong>valors</strong> segons una condició hi ha una forma curta, l'operador condicional (o ternari):</p>
+      <pre><code>const resultat = nota &gt;= 5 ? "Aprovat" : "Suspès";</code></pre>
+      <p>Es llegeix: <em>si <code>nota &gt;= 5</code>, «Aprovat»; si no, «Suspès»</em>. Fes-lo servir per a decisions senzilles d'un sol valor. Si n'encadenes diversos, el codi es torna difícil de llegir: aleshores és millor un <code>if</code>.</p>
+      <h2 id="nullish">Valors per defecte: ?? i ||</h2>
+      <p>L'operador <code>??</code> (<em>nullish coalescing</em>, ES2020) dona el valor de la dreta <strong>només si el de l'esquerra és <code>null</code> o <code>undefined</code></strong>:</p>
+      <pre><code>const nomMostrat = nomUsuari ?? "Anònim";</code></pre>
+      <p>Abans es feia amb <code>||</code>, que dona el de la dreta si el de l'esquerra és <strong>qualsevol valor falsy</strong>. La diferència es nota amb <code>0</code> i <code>""</code>:</p>
+      <pre><code>const volum = 0;
+console.log(volum || 50);   // 50: el 0 es perd
+console.log(volum ?? 50);   // 0: el 0 és un valor vàlid</code></pre>
+      <h2 id="estil">Bones pràctiques</h2>
+      <ul>
+        <li>Posa sempre les claus, encara que el bloc tingui una sola línia. Sense claus, només la primera sentència forma part de l'<code>if</code>, i és fàcil equivocar-se en afegir-ne una altra.</li>
+        <li>Compara amb <code>===</code>. Un sol <code>=</code> dins de la condició assigna, i és un error molt típic.</li>
+        <li>Si una condició és llarga, guarda-la en una constant amb un nom clar: <code>const potMatricular = edat &gt;= 16 &amp;&amp; teTitol;</code>.</li>
+      </ul>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia el valor de <code>nota</code> (prova 4, 5, 6.5, 8, 10) i torna a executar.</p>
+      <div class="editor" data-titol="Prova-ho: else if amb una nota" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const nota = 6.5;
+
+  if (nota &lt; 5) {
+    console.log("Insuficient");
+  } else if (nota &lt; 6) {
+    console.log("Suficient");
+  } else if (nota &lt; 7) {
+    console.log("Bé");
+  } else if (nota &lt; 9) {
+    console.log("Notable");
+  } else {
+    console.log("Excel·lent");
+  }
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Cada línia mostra si el valor compta com a cert. <code>Boolean(valor)</code> fa la mateixa conversió que un <code>if</code>.</p>
+      <div class="editor" data-titol="Prova-ho: truthy i falsy" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  console.log("0:", Boolean(0));
+  console.log("\"\":", Boolean(""));
+  console.log("\"0\":", Boolean("0"));
+  console.log("null:", Boolean(null));
+  console.log("[]:", Boolean([]));
+  console.log("NaN:", Boolean(NaN));
+
+  const volum = 0;
+  console.log(volum || 50, volum ?? 50);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Escriu la teva edat i prem el botó. El valor d'un camp sempre és text: <code>Number()</code> el converteix en número.</p>
+      <div class="editor" data-titol="Prova-ho: una decisió amb un formulari" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;label for="edat"&gt;Edat:&lt;/label&gt;
+&lt;input type="number" id="edat" value="17"&gt;
+&lt;button id="boto"&gt;Comprova&lt;/button&gt;
+&lt;p id="resultat"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById("boto").addEventListener("click", function () {
+    const edat = Number(document.getElementById("edat").value);
+    const resultat = document.getElementById("resultat");
+
+    if (edat &gt;= 18) {
+      resultat.textContent = "Ets major d'edat.";
+    } else {
+      resultat.textContent = "Et falten " + (18 - edat) + " anys per ser major d'edat.";
+    }
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Assignar en lloc de comparar</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>if (nota = 10) {
+  console.log("Perfecte");
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>if (nota === 10) {
+  console.log("Perfecte");
+}</code></pre>
+          <p><code>nota = 10</code> assigna 10 i dona 10, que és truthy: sempre s'executa.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Ordre equivocat de les condicions</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>if (nota &gt;= 5) {
+  text = "Suficient";
+} else if (nota &gt;= 9) {
+  text = "Excel·lent";   // mai hi arriba
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>if (nota &gt;= 9) {
+  text = "Excel·lent";
+} else if (nota &gt;= 5) {
+  text = "Suficient";
+}</code></pre>
+          <p>S'executa la primera condició certa: posa primer la més restrictiva.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Punt i coma després de la condició</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>if (nota &gt;= 5); {
+  console.log("Aprovat");   // sempre s'executa
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>if (nota &gt;= 5) {
+  console.log("Aprovat");
+}</code></pre>
+          <p>El <code>;</code> acaba l'<code>if</code> amb una sentència buida.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Comparar dos valors amb una sola condició</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>if (dia === "dissabte" || "diumenge") { ... }   // sempre cert</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>if (dia === "dissabte" || dia === "diumenge") { ... }</code></pre>
+          <p><code>"diumenge"</code> sol és un text no buit, i per tant truthy.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Comparar el valor d'un camp sense convertir-lo</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const edat = document.getElementById("edat").value;
+if (edat === 18) { ... }   // mai: és "18"</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const edat = Number(document.getElementById("edat").value);
+if (edat === 18) { ... }</code></pre>
+          <p>El valor d'un camp és sempre un string.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>if (condició) { ... }</code> executa el bloc només si la condició és certa.</li>
+          <li><code>else</code> per al cas contrari; <code>else if</code> per a més opcions: s'executa la primera certa.</li>
+          <li>Falsy: <code>false</code>, <code>0</code>, <code>-0</code>, <code>0n</code>, <code>""</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code>; la resta és truthy.</li>
+          <li><code>condició ? valorSiCert : valorSiFals</code> tria entre dos valors.</li>
+          <li><code>a ?? b</code> dona <code>b</code> només si <code>a</code> és <code>null</code> o <code>undefined</code>; <code>a || b</code>, si <code>a</code> és falsy.</li>
+          <li>Claus sempre, <code>===</code> sempre, i <code>Number()</code> per als camps de formulari.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "(function(v){document.querySelector(&#39;#nota&#39;).value=v;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#resultat&#39;).textContent.trim();})(&#39;3&#39;) === &#39;Insuficient&#39;", "missatge": "Amb la nota 3, el resultat és «Insuficient»"},
+          {"js": "(function(v){document.querySelector(&#39;#nota&#39;).value=v;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#resultat&#39;).textContent.trim();})(&#39;4.9&#39;) === &#39;Insuficient&#39;", "missatge": "Amb la nota 4.9, el resultat és «Insuficient»"},
+          {"js": "(function(v){document.querySelector(&#39;#nota&#39;).value=v;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#resultat&#39;).textContent.trim();})(&#39;5&#39;) === &#39;Suficient&#39;", "missatge": "Amb la nota 5, el resultat és «Suficient»"},
+          {"js": "(function(v){document.querySelector(&#39;#nota&#39;).value=v;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#resultat&#39;).textContent.trim();})(&#39;6&#39;) === &#39;Bé&#39;", "missatge": "Amb la nota 6, el resultat és «Bé»"},
+          {"js": "(function(v){document.querySelector(&#39;#nota&#39;).value=v;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#resultat&#39;).textContent.trim();})(&#39;7.5&#39;) === &#39;Notable&#39;", "missatge": "Amb la nota 7.5, el resultat és «Notable»"},
+          {"js": "(function(v){document.querySelector(&#39;#nota&#39;).value=v;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#resultat&#39;).textContent.trim();})(&#39;9&#39;) === &#39;Excel·lent&#39;", "missatge": "Amb la nota 9, el resultat és «Excel·lent»"},
+          {"js": "(function(v){document.querySelector(&#39;#nota&#39;).value=v;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#resultat&#39;).textContent.trim();})(&#39;10&#39;) === &#39;Excel·lent&#39;", "missatge": "Amb la nota 10, el resultat és «Excel·lent»"},
+          {"js": "(function(v){document.querySelector(&#39;#nota&#39;).value=v;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#resultat&#39;).textContent.trim();})(&#39;11&#39;) === &#39;Nota no vàlida&#39;", "missatge": "Amb la nota 11, el resultat és «Nota no vàlida»"},
+          {"js": "(function(v){document.querySelector(&#39;#nota&#39;).value=v;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#resultat&#39;).textContent.trim();})(&#39;-1&#39;) === &#39;Nota no vàlida&#39;", "missatge": "Amb la nota -1, el resultat és «Nota no vàlida»"},
+          {"js": "(function(v){document.querySelector(&#39;#nota&#39;).value=v;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#resultat&#39;).textContent.trim();})(&#39;&#39;) === &#39;Nota no vàlida&#39;", "missatge": "Amb la nota (buida), el resultat és «Nota no vàlida»"},
+          {"patro": "else if", "missatge": "Fas servir else if"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Qualificació d'una nota</h3>
+        <p>Completa el codi perquè, en prémer el botó, el paràgraf <code>#resultat</code> mostri la qualificació de la nota escrita:</p>
+      <ul>
+        <li>Menys de 5: <strong>Insuficient</strong></li>
+        <li>De 5 a menys de 6: <strong>Suficient</strong></li>
+        <li>De 6 a menys de 7: <strong>Bé</strong></li>
+        <li>De 7 a menys de 9: <strong>Notable</strong></li>
+        <li>De 9 a 10: <strong>Excel·lent</strong></li>
+      </ul>
+      <p>Si el camp és buit, la nota és menor que 0 o més gran que 10, mostra <strong>Nota no vàlida</strong>. La línia que llegeix la nota ja hi és.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;label for="nota"&gt;Nota:&lt;/label&gt;
+&lt;input type="number" id="nota" min="0" max="10" step="0.1"&gt;
+&lt;button id="boto"&gt;Qualifica&lt;/button&gt;
+&lt;p id="resultat"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById("boto").addEventListener("click", function () {
+    const text = document.getElementById("nota").value;
+    const nota = Number(text);
+    let qualificacio;
+
+    // Decideix la qualificació aquí
+
+
+    document.getElementById("resultat").textContent = qualificacio;
+  });
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Comprova primer el cas no vàlid: <code>if (text === "" || nota &lt; 0 || nota &gt; 10) { ... }</code>. Fixa't que <code>Number("")</code> és 0, i per això cal mirar si el text és buit.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Després, encadena <code>else if (nota &lt; 5)</code>, <code>else if (nota &lt; 6)</code>... en ordre creixent.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>L'últim cas (de 9 a 10) pot ser un <code>else</code> sol.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;label for="nota"&gt;Nota:&lt;/label&gt;
+&lt;input type="number" id="nota" min="0" max="10" step="0.1"&gt;
+&lt;button id="boto"&gt;Qualifica&lt;/button&gt;
+&lt;p id="resultat"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById("boto").addEventListener("click", function () {
+    const text = document.getElementById("nota").value;
+    const nota = Number(text);
+    let qualificacio;
+
+    if (text === "" || nota &lt; 0 || nota &gt; 10) {
+      qualificacio = "Nota no vàlida";
+    } else if (nota &lt; 5) {
+      qualificacio = "Insuficient";
+    } else if (nota &lt; 6) {
+      qualificacio = "Suficient";
+    } else if (nota &lt; 7) {
+      qualificacio = "Bé";
+    } else if (nota &lt; 9) {
+      qualificacio = "Notable";
+    } else {
+      qualificacio = "Excel·lent";
+    }
+
+    document.getElementById("resultat").textContent = qualificacio;
+  });
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> El primer <code>if</code> descarta els valors no vàlids, i a partir d'aquí cada <code>else if</code> només s'arriba a mirar si les condicions anteriors eren falses. Per això n'hi ha prou amb el límit superior de cada tram. El text buit es comprova a part perquè <code>Number("")</code> dona 0, que semblaria un Insuficient.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quants blocs d'un <code>if ... else if ... else</code> s'executen com a màxim?</legend>
+          <label><input type="radio" name="q1" value="a"> Tots els que tinguin condició certa</label>
+          <label><input type="radio" name="q1" value="b"> Només un</label>
+          <label><input type="radio" name="q1" value="c"> Cap</label>
+          <label><input type="radio" name="q1" value="d"> Dos</label>
+          <p class="explicacio">S'executa el primer cert (o l'else) i la resta se salta.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Quin d'aquests valors és truthy?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>0</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>""</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>"0"</code></label>
+          <label><input type="radio" name="q2" value="d"> <code>null</code></label>
+          <p class="explicacio"><code>"0"</code> és un text no buit, i per tant truthy.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què val <code>edat &gt;= 18 ? "adult" : "menor"</code> si edat és 16?</legend>
+          <label><input type="radio" name="q3" value="a"> "adult"</label>
+          <label><input type="radio" name="q3" value="b"> "menor"</label>
+          <label><input type="radio" name="q3" value="c"> true</label>
+          <label><input type="radio" name="q3" value="d"> 16</label>
+          <p class="explicacio">La condició és falsa: dona el valor de després dels dos punts.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quant val <code>0 ?? 10</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> 10</label>
+          <label><input type="radio" name="q4" value="b"> 0</label>
+          <label><input type="radio" name="q4" value="c"> null</label>
+          <label><input type="radio" name="q4" value="d"> undefined</label>
+          <p class="explicacio"><code>??</code> només fa servir el valor per defecte amb null o undefined.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Què passa amb <code>if (dia === "dissabte" || "diumenge")</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> Funciona bé</label>
+          <label><input type="radio" name="q5" value="b"> Sempre és cert</label>
+          <label><input type="radio" name="q5" value="c"> Sempre és fals</label>
+          <label><input type="radio" name="q5" value="d"> Dona error</label>
+          <p class="explicacio"><code>"diumenge"</code> és truthy: cal escriure <code>dia === "diumenge"</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else">MDN: if...else</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/Falsy">MDN: Falsy (glossari)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_operator">MDN: Operador condicional (ternari)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing">MDN: Nullish coalescing (??)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

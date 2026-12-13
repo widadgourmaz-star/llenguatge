@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Text · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Les propietats que donen forma al text: alineació, decoració i subratllat, majúscules, sagnat, espaiat entre lletres i paraules, interlineat i com es tracten els espais i els salts de línia, amb les pautes d&#x27;accessibilitat sobre l&#x27;espaiat.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-04-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Text</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com alinear el text i quan no convé justificar-lo.</li>
+          <li>Com controlar el subratllat i les altres decoracions.</li>
+          <li>Com canviar majúscules i minúscules, el sagnat i l'espaiat.</li>
+          <li>Per què <code>line-height</code> sense unitat és la millor opció.</li>
+          <li>Com es tracten els espais i els salts de línia amb <code>white-space</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="align">Alineació: text-align</h2>
+      <p><code>text-align</code> alinea el contingut de línia (text, imatges, botons de línia) <strong>dins</strong> del seu bloc:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Valor</th><th scope="col">Resultat</th></tr></thead>
+    <tbody>
+      <tr><td><code>start</code> / <code>end</code></td><td>Al començament / al final de la línia, segons la direcció del text. <code>start</code> és el valor inicial.</td></tr>
+      <tr><td><code>left</code> / <code>right</code></td><td>A l'esquerra / a la dreta, sempre.</td></tr>
+      <tr><td><code>center</code></td><td>Centrat.</td></tr>
+      <tr><td><code>justify</code></td><td>Estira els espais perquè cada línia arribi als dos costats (menys l'última).</td></tr>
+    </tbody>
+  </table>
+</div>
+      <pre><code>h1 {
+  text-align: center;
+}</code></pre>
+      <p><code>text-align</code> no centra la <strong>caixa</strong>, sinó el que hi ha a dins. Per centrar un bloc, ja saps que cal <code>margin: 0 auto</code>.</p>
+      <div class="caixa caixa-avis"><p class="caixa-titol">Compte amb justify</p><p>El text justificat crea espais desiguals entre paraules («rius» blancs) que dificulten la lectura, sobretot a persones amb dislèxia i en columnes estretes com les del mòbil. Les WCAG (criteri 1.4.8, nivell AAA) recomanen no justificar el text. Al web, el més llegible sol ser alinear-lo a l'esquerra.</p></div>
+      <h2 id="decoration">Decoració: text-decoration</h2>
+      <p><code>text-decoration</code> dibuixa línies al text. És una abreujada de tres propietats:</p>
+      <ul>
+  <li><code>text-decoration-line</code>: <code>none</code>, <code>underline</code> (a sota), <code>overline</code> (a sobre) o <code>line-through</code> (ratllat).</li>
+  <li><code>text-decoration-style</code>: <code>solid</code>, <code>double</code>, <code>dotted</code>, <code>dashed</code> o <code>wavy</code> (ondulada).</li>
+  <li><code>text-decoration-color</code>: el color de la línia.</li>
+</ul>
+      <p>I dues més per afinar el subratllat: <code>text-decoration-thickness</code> (el gruix) i <code>text-underline-offset</code> (la distància al text).</p>
+      <pre><code>a {
+  text-decoration: underline wavy #f59e0b;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.preu-antic {
+  text-decoration: line-through;
+}</code></pre>
+      <div class="caixa caixa-nota"><p class="caixa-titol">No treguis el subratllat als enllaços del text</p><p>Dins d'un paràgraf, el subratllat és la pista que indica que una paraula és un enllaç. Si el treus amb <code>text-decoration: none</code> i l'enllaç només es distingeix pel color, qui no distingeix bé els colors no el veurà. En menús i botons, on és evident que són enllaços, sí que es pot treure.</p></div>
+      <h2 id="transform">Majúscules i minúscules: text-transform</h2>
+      <pre><code>.etiqueta { text-transform: uppercase; }   /* TOT EN MAJÚSCULES */
+.nom      { text-transform: capitalize; }  /* La Primera Lletra De Cada Paraula */
+.discret  { text-transform: lowercase; }   /* tot en minúscules */</code></pre>
+      <p>Fes servir <code>text-transform</code> en lloc d'escriure el text en majúscules a l'HTML: el contingut queda normal (els lectors de pantalla no el lletregen com una sigla) i, si canvies el disseny, no cal reescriure'l.</p>
+      <h2 id="indent">Sagnat: text-indent</h2>
+      <p><code>text-indent</code> desplaça la <strong>primera línia</strong> d'un bloc. És el sagnat dels llibres:</p>
+      <pre><code>article p {
+  text-indent: 1.5em;
+}</code></pre>
+      <h2 id="espaiat">Espaiat entre lletres i paraules</h2>
+      <ul>
+  <li><code>letter-spacing</code>: espai <strong>entre lletres</strong>. Va bé en títols curts en majúscules (<code>0.05em</code>, <code>0.1em</code>). Pot ser negatiu.</li>
+  <li><code>word-spacing</code>: espai <strong>entre paraules</strong>.</li>
+</ul>
+      <p>Fes servir <code>em</code>: així l'espaiat és proporcional a la mida de la lletra.</p>
+      <h2 id="line-height">Interlineat: line-height</h2>
+      <p><code>line-height</code> és l'alçada de cada línia. Accepta mides (<code>24px</code>), percentatges i <strong>números sense unitat</strong>, que multipliquen la mida de la lletra de l'element:</p>
+      <pre><code>body {
+  line-height: 1.5;   /* 1,5 vegades la mida de la lletra */
+}</code></pre>
+      <p>El número sense unitat és la millor opció: cada element el calcula amb la seva pròpia mida de lletra. En canvi, amb <code>1.5em</code> o <code>150%</code>, el valor es calcula al pare i els fills <strong>hereten el resultat en píxels</strong>, i un títol gran pot quedar amb les línies enganxades.</p>
+      <p>Per al text de lectura, un valor entre <strong>1,5 i 1,7</strong> sol anar bé.</p>
+      <h2 id="wcag">Les pautes WCAG sobre l'espaiat</h2>
+      <p>El criteri 1.4.12 (nivell AA) diu que, si l'usuari augmenta l'espaiat amb les seves pròpies eines, la pàgina <strong>no ha de perdre contingut</strong>. Les mides que es posen com a referència són: interlineat d'1,5 vegades la lletra, 2 vegades entre paràgrafs, 0,12 entre lletres i 0,16 entre paraules. Per complir-ho, evita les alçades fixes als contenidors de text.</p>
+      <h2 id="white-space">Espais i salts de línia: white-space</h2>
+      <p>Recorda que l'HTML ajunta els espais seguits i ignora els salts de línia. <code>white-space</code> canvia aquest comportament:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Valor</th><th scope="col">Espais seguits</th><th scope="col">Salts de línia del codi</th><th scope="col">Talla les línies llargues</th></tr></thead>
+    <tbody>
+      <tr><td><code>normal</code></td><td>S'ajunten</td><td>S'ignoren</td><td>Sí</td></tr>
+      <tr><td><code>nowrap</code></td><td>S'ajunten</td><td>S'ignoren</td><td><strong>No</strong>: tot en una línia</td></tr>
+      <tr><td><code>pre</code></td><td>Es mantenen</td><td>Es mantenen</td><td>No</td></tr>
+      <tr><td><code>pre-wrap</code></td><td>Es mantenen</td><td>Es mantenen</td><td>Sí</td></tr>
+      <tr><td><code>pre-line</code></td><td>S'ajunten</td><td>Es mantenen</td><td>Sí</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p><code>nowrap</code> va bé per evitar que un botó o un preu («12,50 €») es parteixi en dues línies.</p>
+      <h2 id="vertical-align">vertical-align</h2>
+      <p><code>vertical-align</code> alinea verticalment un element <strong>de línia</strong> (una icona, una imatge petita) respecte al text del costat: <code>baseline</code> (inicial), <code>middle</code>, <code>top</code>, <code>bottom</code>, <code>text-top</code>, <code>sub</code>, <code>super</code>... També funciona a les cel·les de les taules. <strong>No</strong> serveix per centrar un bloc en vertical dins d'un altre: per a això hi ha Flexbox i Grid.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia els valors: prova <code>justify</code> al paràgraf en una amplada estreta, posa <code>line-height: 1</code> per veure les línies enganxades, o canvia <code>wavy</code> per <code>dotted</code> a l'enllaç.</p>
+      <div class="editor" data-titol="Prova-ho: les propietats de text">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+    max-width: 36rem;
+  }
+  h1 {
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .entradeta {
+    text-indent: 1.5em;
+  }
+  a {
+    color: #1d4ed8;
+    text-decoration: underline wavy #f59e0b;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .antic {
+    text-decoration: line-through;
+    color: #6b7280;
+  }
+  .preu {
+    white-space: nowrap;
+  }
+  pre.poema {
+    font-family: Georgia, serif;
+    white-space: pre-line;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Diari de l'institut&lt;/h1&gt;
+&lt;p class="entradeta"&gt;La biblioteca obre una secció de còmics. Podeu consultar el &lt;a href="#"&gt;catàleg complet&lt;/a&gt; a la intranet.&lt;/p&gt;
+&lt;p&gt;Preu de la samarreta: &lt;span class="antic"&gt;15 €&lt;/span&gt; &lt;span class="preu"&gt;12,50 €&lt;/span&gt;&lt;/p&gt;
+&lt;pre class="poema"&gt;Aquest poema
+    manté els salts de línia
+        però ajunta els espais.&lt;/pre&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>line-height amb unitats que s'hereten</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>body { font-size: 16px; line-height: 1.5em; }
+h1 { font-size: 40px; }  /* hereta 24px: línies enganxades */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>body { line-height: 1.5; }</code></pre>
+          <p>Sense unitat, cada element multiplica la seva pròpia mida de lletra.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Treure el subratllat dels enllaços del text</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>p a { text-decoration: none; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>p a { text-decoration-color: #93c5fd; text-underline-offset: 3px; }</code></pre>
+          <p>Dins d'un paràgraf, el subratllat indica que és un enllaç. Millor fer-lo discret que treure'l.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Majúscules escrites a l'HTML</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;h2&gt;ACTIVITATS DEL TRIMESTRE&lt;/h2&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;h2 class="titol"&gt;Activitats del trimestre&lt;/h2&gt;
+.titol { text-transform: uppercase; }</code></pre>
+          <p>La forma visual és cosa del CSS.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir text-align per centrar una caixa</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.targeta { width: 300px; text-align: center; }  /* la caixa no es mou */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.targeta { width: 300px; margin: 0 auto; }</code></pre>
+          <p><code>text-align</code> centra el contingut de línia, no el bloc.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>text-align</code> alinea el contingut de línia; evita <code>justify</code> en el text de lectura.</li>
+          <li><code>text-decoration</code> (línia, estil, color), amb <code>text-decoration-thickness</code> i <code>text-underline-offset</code>. Mantén el subratllat als enllaços del text.</li>
+          <li><code>text-transform</code>, <code>text-indent</code>, <code>letter-spacing</code> i <code>word-spacing</code> canvien la forma del text sense tocar l'HTML.</li>
+          <li><code>line-height</code> sense unitat (1,5–1,7 per llegir) i sense alçades fixes que impedeixin augmentar l'espaiat (WCAG 1.4.12).</li>
+          <li><code>white-space</code> decideix què passa amb els espais, els salts de línia i les línies llargues.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": "article", "propietat": "line-height", "valor": "1.6", "missatge": "article amb line-height: 1.6 (sense unitat)"},
+          {"css": ".seccio", "propietat": "text-transform", "valor": "uppercase", "missatge": ".seccio amb text-transform: uppercase"},
+          {"css": ".seccio", "propietat": "letter-spacing", "valor": "0.1em", "missatge": ".seccio amb letter-spacing: 0.1em"},
+          {"css": "h1", "propietat": "text-align", "valor": "center", "missatge": "h1 amb text-align: center"},
+          {"css": "article p", "propietat": "text-indent", "valor": "1.5em", "missatge": "article p amb text-indent: 1.5em"},
+          {"css": "article a", "propietat": "text-decoration-color", "valor": "#f59e0b", "missatge": "article a amb el subratllat de color #f59e0b"},
+          {"css": "article a", "propietat": "text-underline-offset", "valor": "3px", "missatge": "article a amb text-underline-offset: 3px"},
+          {"css": ["a", "article a"], "propietat": "text-decoration-line", "valor": "none", "cap": true, "missatge": "que els enllaços continuïn subratllats (sense text-decoration: none)"},
+          {"css": ".data", "propietat": "white-space", "valors": ["nowrap"], "missatge": ".data amb white-space: nowrap"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La notícia del diari de l'institut</h3>
+        <p><strong>Enunciat:</strong> dona format a la notícia:
+<ol>
+  <li><code>article</code>: <code>line-height: 1.6</code> (sense unitat).</li>
+  <li><code>.seccio</code>: en majúscules amb <code>text-transform</code>, i <code>letter-spacing: 0.1em</code>.</li>
+  <li><code>h1</code>: centrat.</li>
+  <li><code>article p</code>: sagnat de la primera línia de <code>1.5em</code>.</li>
+  <li><code>article a</code>: subratllat de color <code>#f59e0b</code> (<code>text-decoration-color</code>) i <code>text-underline-offset: 3px</code>. <strong>No</strong> li treguis el subratllat.</li>
+  <li><code>.data</code>: que no es parteixi mai en dues línies (<code>white-space</code>).</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;article&gt;
+  &lt;p class="seccio"&gt;Esports&lt;/p&gt;
+  &lt;h1&gt;L'equip de bàsquet guanya la lliga comarcal&lt;/h1&gt;
+  &lt;p class="data"&gt;Dijous, 12 de desembre de 2026&lt;/p&gt;
+  &lt;p&gt;L'equip de l'institut va guanyar la final per 54 a 49. Podeu veure les fotos a la &lt;a href="#"&gt;galeria del partit&lt;/a&gt;.&lt;/p&gt;
+  &lt;p&gt;La propera temporada començarà amb una jornada de portes obertes per a qui s'hi vulgui apuntar.&lt;/p&gt;
+&lt;/article&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>line-height: 1.6;</code> sense <code>px</code> ni <code>em</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Per al color del subratllat: <code>text-decoration-color: #f59e0b;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Perquè no es parteixi: <code>white-space: nowrap;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  article {
+    line-height: 1.6;
+  }
+  .seccio {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  h1 {
+    text-align: center;
+  }
+  article p {
+    text-indent: 1.5em;
+  }
+  article a {
+    text-decoration-color: #f59e0b;
+    text-underline-offset: 3px;
+  }
+  .data {
+    white-space: nowrap;
+  }
+&lt;/style&gt;
+
+&lt;article&gt;
+  &lt;p class="seccio"&gt;Esports&lt;/p&gt;
+  &lt;h1&gt;L'equip de bàsquet guanya la lliga comarcal&lt;/h1&gt;
+  &lt;p class="data"&gt;Dijous, 12 de desembre de 2026&lt;/p&gt;
+  &lt;p&gt;L'equip de l'institut va guanyar la final per 54 a 49. Podeu veure les fotos a la &lt;a href="#"&gt;galeria del partit&lt;/a&gt;.&lt;/p&gt;
+  &lt;p&gt;La propera temporada començarà amb una jornada de portes obertes per a qui s'hi vulgui apuntar.&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> El text de la secció continua escrit normal a l'HTML («Esports») i el CSS el mostra en majúscules. L'enllaç conserva el subratllat, però ara és d'un color que combina amb el disseny i està una mica separat del text.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin valor de <code>line-height</code> és el més recomanable?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>line-height: 24px</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>line-height: 1.5</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>line-height: 1.5em</code></label>
+          <p class="explicacio">Sense unitat, cada element el calcula amb la seva mida de lletra.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Per què no és bona idea <code>text-align: justify</code> en el text de lectura?</legend>
+          <label><input type="radio" name="q2" value="a"> Perquè no funciona en tots els navegadors</label>
+          <label><input type="radio" name="q2" value="b"> Perquè crea espais desiguals que dificulten la lectura</label>
+          <label><input type="radio" name="q2" value="c"> Perquè només funciona amb <code>text-indent</code></label>
+          <p class="explicacio">Les WCAG (1.4.8) recomanen no justificar el text.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quina propietat posa el text en majúscules sense canviar l'HTML?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>font-variant</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>text-transform: uppercase</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>text-case: upper</code></label>
+          <p class="explicacio"><code>text-case</code> no existeix.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què fa <code>white-space: nowrap</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Manté els salts de línia del codi</label>
+          <label><input type="radio" name="q4" value="b"> Impedeix que el text es parteixi en diverses línies</label>
+          <label><input type="radio" name="q4" value="c"> Treu els espais</label>
+          <p class="explicacio">Tot queda en una sola línia.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. Quina propietat separa el subratllat del text?</legend>
+          <label><input type="radio" name="q5" value="a"> <code>text-underline-offset</code></label>
+          <label><input type="radio" name="q5" value="b"> <code>text-decoration-thickness</code></label>
+          <label><input type="radio" name="q5" value="c"> <code>text-indent</code></label>
+          <p class="explicacio">El gruix és <code>text-decoration-thickness</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs i del W3C (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling/Fundamentals">Fonaments de l'estil de text</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-decoration">text-decoration</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html">WCAG 2.2: espaiat del text (1.4.12)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

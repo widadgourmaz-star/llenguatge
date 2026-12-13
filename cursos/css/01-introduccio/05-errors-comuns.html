@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Errors comuns · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Què fa el navegador quan el CSS té errors (ignora el que no entén i continua), els errors més habituals (punt i coma, claus, unitats, noms de propietats, selectors) i com trobar-los amb les eines de desenvolupament i el validador del W3C.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-01-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Errors comuns</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="30"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com reacciona el navegador davant d'un error de CSS.</li>
+          <li>Quins són els errors més habituals i com es veuen.</li>
+          <li>Per què un selector incorrecte en un grup anul·la tota la regla.</li>
+          <li>Com trobar errors amb les eines de desenvolupament i el validador.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="navegador">El navegador no s'atura: ignora</h2>
+      <p>Quan el navegador troba CSS que no entén, <strong>no mostra cap error a la pàgina</strong>: llença aquell tros i continua llegint. Això fa que la web no es trenqui del tot, però també que els errors passin desapercebuts. Què es perd depèn d'on és l'error:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Error a...</th><th scope="col">Què s'ignora</th></tr></thead>
+    <tbody>
+      <tr><td>Una propietat o un valor</td><td>Només aquella declaració.</td></tr>
+      <tr><td>Un selector</td><td>Tota la regla (també si és un dels selectors d'un grup separat amb comes).</td></tr>
+      <tr><td>Una regla amb @ (<code>@media</code>, <code>@import</code>...)</td><td>Aquella regla amb @.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <h2 id="habituals">Els errors més habituals</h2>
+      <p><strong>1. Falta un punt i coma.</strong> El valor continua fins al següent <code>;</code>, i es perden les dues declaracions:</p>
+      <pre><code>p {
+  color: navy          /* ✗ falta ; */
+  font-size: 18px;     /* també es perd */
+}</code></pre>
+      <p><strong>2. Falta una clau <code>}</code>.</strong> La regla següent queda «dins» de l'anterior i no s'aplica com esperaves. Sagna bé el codi i veuràs de seguida on falta.</p>
+      <p><strong>3. Nom de propietat mal escrit</strong>, o en català o en anglès britànic:</p>
+      <pre><code>h1 { colour: navy; }        /* ✗ és color */
+h1 { color-fons: yellow; }  /* ✗ és background-color */
+p { text-aling: center; }   /* ✗ és text-align */</code></pre>
+      <p><strong>4. Valor que la propietat no accepta:</strong></p>
+      <pre><code>p { text-align: middle; }   /* ✗ middle no existeix: és center */
+p { font-weight: negreta; } /* ✗ és bold */</code></pre>
+      <p><strong>5. Unitats:</strong> un número sense unitat (<code>width: 300</code>), o amb un espai abans de la unitat (<code>300 px</code>). Només el <code>0</code> pot anar sense unitat (i les propietats que accepten números sols, com <code>line-height</code>).</p>
+      <p><strong>6. El selector no és el que toca:</strong></p>
+      <pre><code>avis { color: red; }     /* ✗ busca elements &lt;avis&gt;: falta el punt de la classe */
+.menu-principal { }      /* ✗ si a l'HTML posa class="menuPrincipal" */
+#Capcalera { }           /* ✗ si a l'HTML posa id="capcalera" */</code></pre>
+      <p><strong>7. Un selector incorrecte dins d'un grup</strong> anul·la tota la regla, també per als selectors correctes:</p>
+      <pre><code>h1, h2, .titol:hoverr {    /* ✗ :hoverr no existeix */
+  color: navy;             /* ni el h1 ni el h2 es pinten */
+}</code></pre>
+      <p><strong>8. Cometes tipogràfiques</strong> copiades d'un document de text (<code>“Open Sans”</code> en lloc de <code>"Open Sans"</code>).</p>
+      <h2 id="trobar">Com trobar els errors</h2>
+      <ul>
+  <li><strong>Eines de desenvolupament (F12)</strong>: tria l'element i mira el panell <strong>Styles</strong>. Les declaracions que el navegador no entén surten ratllades (a Chrome, amb una icona d'avís); les que no s'apliquen perquè una altra regla guanya, també surten ratllades, però sense avís. Si la regla ni tan sols hi surt, el problema és el selector (o el fitxer no s'ha carregat).</li>
+  <li><strong>L'editor</strong>: el ressaltat de colors ajuda molt. Si a partir d'una línia els colors canvien estranyament, hi ha una clau o un comentari sense tancar.</li>
+  <li><strong>El validador de CSS del W3C</strong> (jigsaw.w3.org/css-validator): li dones un fitxer o una URL i et llista els errors amb el número de línia.</li>
+</ul>
+      <div class="caixa caixa-nota">
+  <p class="caixa-titol">Un mètode per quan «no funciona»</p>
+  <p>1) Comprova que el CSS es carrega (F12 → Xarxa, o posa temporalment <code>body { background: red; }</code>). 2) Comprova que el selector troba l'element (F12 → Elements: hi surt la regla?). 3) Comprova que la declaració no està ratllada. 4) Si està ratllada sense avís, una altra regla guanya: hi entra la cascada.</p>
+</div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Aquest CSS té cinc errors i per això gairebé res no s'aplica. Arregla'ls un a un i mira com canvia el resultat. Si t'encalles, mira la secció «Errors més habituals».</p>
+      <div class="editor" data-titol="Prova-ho: troba els cinc errors">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  h1, h2, .subtitol:hoverr {
+    color: #1d4ed8;
+  }
+
+  p {
+    color: #374151
+    font-size: 18px;
+  }
+
+  avis {
+    background-color: #fef3c7;
+  }
+
+  .caixa {
+    border: 2px solid #1d4ed8;
+    padding: 16 px;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Errors de CSS&lt;/h1&gt;
+&lt;div class="caixa"&gt;
+  &lt;h2&gt;Avisos&lt;/h2&gt;
+  &lt;p class="avis"&gt;El text d'aquest paràgraf hauria de tenir fons groc.&lt;/p&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Propietat inventada o traduïda</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>h1 { color-de-fons: yellow; text-aling: center; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>h1 { background-color: yellow; text-align: center; }</code></pre>
+          <p>Els noms de les propietats són en anglès i exactes. Si dubtes, consulta MDN.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Valor que no existeix</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>p { text-align: middle; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>p { text-align: center; }</code></pre>
+          <p>Cada propietat accepta uns valors concrets.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Selector de classe sense punt</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>avis { color: red; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.avis { color: red; }</code></pre>
+          <p>Sense el punt, el selector busca elements <code>&lt;avis&gt;</code>, que no existeixen.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Un selector dolent en un grup</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>h1, h2, h3:primer { color: navy; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>h1, h2, h3:first-child { color: navy; }</code></pre>
+          <p>Si un dels selectors del grup no és vàlid, es perd tota la regla.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>El navegador ignora el CSS que no entén i continua, sense mostrar cap error.</li>
+          <li>Un error en una declaració la fa perdre; un error en un selector fa perdre tota la regla, també en un grup.</li>
+          <li>Errors típics: <code>;</code> o <code>}</code> que falten, propietats o valors mal escrits, unitats, selectors sense <code>.</code> o <code>#</code> i majúscules.</li>
+          <li>Per trobar-los: F12 → Elements → Styles, el ressaltat de l'editor i el validador del W3C.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ["h1", "h2"], "tots": true, "propietat": "color", "valor": "#b45309", "missatge": "h1 i h2 de color #b45309 (a la regla agrupada)"},
+          {"css": "p", "propietat": "color", "valor": "#1f2937", "missatge": "p amb color: #1f2937"},
+          {"css": "p", "propietat": "line-height", "valor": "1.6", "missatge": "p amb line-height: 1.6"},
+          {"css": ".preu", "propietat": "font-weight", "valors": ["bold", "700"], "missatge": ".preu amb font-weight: bold"},
+          {"css": ".menu-dia", "propietat": "padding-top", "valor": "12px", "missatge": ".menu-dia amb padding: 12px"},
+          {"css": ".menu-dia", "propietat": "border-top-style", "valor": "solid", "missatge": ".menu-dia amb la vora de 2px"},
+          {"selector": "div.menu-dia span.preu", "missatge": "L’HTML sense canvis (div.menu-dia i span.preu)"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Repara el CSS de la cantina</h3>
+        <p><strong>Enunciat:</strong> el CSS de la pàgina de la cantina no funciona. Troba i arregla els errors perquè:
+<ol>
+  <li>El <code>h1</code> i el <code>h2</code> siguin de color <code>#b45309</code> (la regla agrupada ha de funcionar).</li>
+  <li>Els paràgrafs tinguin <code>color: #1f2937</code> i <code>line-height: 1.6</code>.</li>
+  <li>Els elements amb la classe <code>preu</code> tinguin <code>font-weight: bold</code>.</li>
+  <li>La classe <code>menu-dia</code> tingui <code>padding: 12px</code> i <code>border: 2px solid #b45309</code>.</li>
+</ol>
+No canviïs l'HTML: només el CSS.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  h1, h2, .plat:primer {
+    colour: #b45309;
+  }
+
+  p {
+    color: #1f2937
+    line-height: 1.6;
+  }
+
+  preu {
+    font-weight: negreta;
+  }
+
+  .menuDia {
+    padding: 12 px;
+    border: 2px solid #b45309;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Cantina de l'institut&lt;/h1&gt;
+&lt;div class="menu-dia"&gt;
+  &lt;h2&gt;Menú del dia&lt;/h2&gt;
+  &lt;p&gt;Macarrons i pollastre amb patates. &lt;span class="preu"&gt;6,50 €&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Hi ha un error a cada regla. Comença per la primera i comprova el resultat a cada canvi.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Mira bé el nom de la classe a l'HTML (<code>menu-dia</code>) i al CSS, i el selector de <code>preu</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>:primer</code> no és cap pseudoclasse: treu aquest selector del grup.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  h1, h2 {
+    color: #b45309;
+  }
+
+  p {
+    color: #1f2937;
+    line-height: 1.6;
+  }
+
+  .preu {
+    font-weight: bold;
+  }
+
+  .menu-dia {
+    padding: 12px;
+    border: 2px solid #b45309;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Cantina de l'institut&lt;/h1&gt;
+&lt;div class="menu-dia"&gt;
+  &lt;h2&gt;Menú del dia&lt;/h2&gt;
+  &lt;p&gt;Macarrons i pollastre amb patates. &lt;span class="preu"&gt;6,50 €&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> el grup tenia un selector inventat (<code>:primer</code>) que anul·lava tota la regla, i la propietat era <code>colour</code>. Als paràgrafs faltava un <code>;</code>. <code>preu</code> no tenia el punt de classe i <code>negreta</code> no és un valor. El nom de la classe no coincidia amb l'HTML (<code>menuDia</code> / <code>menu-dia</code>) i <code>12 px</code> tenia un espai.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què fa el navegador si troba <code>colour: red;</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Mostra un error a la pàgina</label>
+          <label><input type="radio" name="q1" value="b"> Ignora aquella declaració i continua</label>
+          <label><input type="radio" name="q1" value="c"> Deixa de llegir tot el CSS</label>
+          <p class="explicacio">Els errors de CSS no es veuen a la pàgina: cal buscar-los a F12.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. <code>h1, h2, .titol:hoverr { color: navy; }</code>. Què passa?</legend>
+          <label><input type="radio" name="q2" value="a"> Només falla <code>.titol:hoverr</code></label>
+          <label><input type="radio" name="q2" value="b"> No s'aplica a cap dels tres</label>
+          <label><input type="radio" name="q2" value="c"> S'aplica a tots tres</label>
+          <p class="explicacio">Un selector no vàlid en un grup anul·la tota la regla.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>3. Quina declaració és vàlida?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>padding: 12 px;</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>padding: 12;</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>padding: 0;</code></label>
+          <p class="explicacio">El zero pot anar sense unitat; els altres números, no.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. A F12, una declaració surt ratllada i amb una icona d'avís. Què vol dir?</legend>
+          <label><input type="radio" name="q4" value="a"> Que una altra regla guanya</label>
+          <label><input type="radio" name="q4" value="b"> Que el navegador no l'entén (propietat o valor incorrectes)</label>
+          <label><input type="radio" name="q4" value="c"> Que és una propietat nova</label>
+          <p class="explicacio">Si surt ratllada sense avís, és que una altra regla té prioritat.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. Tens <code>avis { color: red; }</code> i <code>&lt;p class="avis"&gt;</code>. Per què no s'aplica?</legend>
+          <label><input type="radio" name="q5" value="a"> Falta el punt: el selector ha de ser <code>.avis</code></label>
+          <label><input type="radio" name="q5" value="b"> <code>color</code> no s'aplica als paràgrafs</label>
+          <label><input type="radio" name="q5" value="c"> Cal posar-ho a l'atribut style</label>
+          <p class="explicacio">Sense punt, busca elements <code>&lt;avis&gt;</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació de MDN Web Docs i eina del W3C (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Syntax/Error_handling">Gestió d'errors de CSS</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Debugging_CSS">Depurar CSS (guia)</a></li>
+        <li><a href="https://jigsaw.w3.org/css-validator/">Validador de CSS del W3C</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

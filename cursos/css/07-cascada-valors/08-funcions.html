@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funcions CSS · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Un mapa de totes les funcions de CSS, agrupades per a què serveixen, i tres de molt útils que encara no has vist: color-mix() per barrejar colors, light-dark() per al mode fosc i attr() per mostrar el valor d&#x27;un atribut.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-07-08">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Funcions CSS</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què és una funció CSS i com es reconeix.</li>
+          <li>Quines famílies de funcions hi ha i on s'expliquen al curs.</li>
+          <li>Com fer servir <code>color-mix()</code>, <code>light-dark()</code> i <code>attr()</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">Què és una funció CSS</h2>
+      <p>Una <strong>funció</strong> és un valor amb un nom seguit de parèntesis, que rep uns arguments separats per comes (o per espais, en les sintaxis noves): <code>rgb(15 118 110)</code>, <code>url("foto.jpg")</code>, <code>calc(100% - 2rem)</code>. <strong>No pot haver-hi espai</strong> entre el nom i el parèntesi.</p>
+      <p>Ja n'has fet servir moltes. Aquest és el mapa:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Família</th><th>Funcions</th><th>On</th></tr></thead>
+  <tbody>
+    <tr><td>Colors</td><td><code>rgb()</code>, <code>hsl()</code>, <code>hwb()</code>, <code>lab()</code>, <code>lch()</code>, <code>oklab()</code>, <code>oklch()</code>, <code>color()</code>, <code>color-mix()</code>, <code>light-dark()</code></td><td>Valors de color; aquesta lliçó</td></tr>
+    <tr><td>Imatges i degradats</td><td><code>url()</code>, <code>linear-gradient()</code>, <code>radial-gradient()</code>, <code>conic-gradient()</code>, <code>repeating-*-gradient()</code>, <code>image-set()</code></td><td>Fons, degradats</td></tr>
+    <tr><td>Matemàtiques</td><td><code>calc()</code>, <code>min()</code>, <code>max()</code>, <code>clamp()</code>, <code>round()</code>, <code>mod()</code>, <code>abs()</code>...</td><td>Funcions matemàtiques</td></tr>
+    <tr><td>Variables</td><td><code>var()</code>, <code>env()</code></td><td>Variables</td></tr>
+    <tr><td>Contingut</td><td><code>attr()</code>, <code>counter()</code>, <code>counters()</code></td><td>Aquesta lliçó; pseudoelements</td></tr>
+    <tr><td>Transformacions</td><td><code>translate()</code>, <code>rotate()</code>, <code>scale()</code>, <code>skew()</code>, <code>matrix()</code>...</td><td>Efectes i moviment</td></tr>
+    <tr><td>Filtres</td><td><code>blur()</code>, <code>brightness()</code>, <code>contrast()</code>, <code>grayscale()</code>, <code>drop-shadow()</code>...</td><td>Imatges</td></tr>
+    <tr><td>Formes</td><td><code>circle()</code>, <code>ellipse()</code>, <code>inset()</code>, <code>polygon()</code>, <code>path()</code></td><td>Imatges (<code>clip-path</code>)</td></tr>
+    <tr><td>Animació</td><td><code>cubic-bezier()</code>, <code>steps()</code>, <code>linear()</code></td><td>Efectes i moviment</td></tr>
+    <tr><td>Graella</td><td><code>repeat()</code>, <code>minmax()</code>, <code>fit-content()</code></td><td>Grid</td></tr>
+    <tr><td>Selectors</td><td><code>:is()</code>, <code>:where()</code>, <code>:not()</code>, <code>:has()</code>, <code>:nth-child()</code></td><td>Pseudoclasses</td></tr>
+  </tbody>
+</table>
+</div>
+      <h2 id="color-mix">color-mix(): barrejar colors</h2>
+      <p><code>color-mix()</code> barreja dos colors en un espai de color i en una proporció:</p>
+      <pre><code>.boto:hover {
+  /* 80 % del color principal i 20 % de negre: una mica més fosc */
+  background-color: color-mix(in srgb, #0f766e 80%, black);
+}
+.fons-suau {
+  /* el principal amb un 85 % de blanc: un fons molt clar */
+  background-color: color-mix(in srgb, #0f766e 15%, white);
+}</code></pre>
+      <p>Amb variables és molt útil: a partir d'un sol <code>--principal</code> obtens la versió fosca per al <code>:hover</code> i la clara per als fons. L'espai <code>in oklab</code> o <code>in oklch</code> dona barreges més naturals que <code>in srgb</code>. Funciona a tots els navegadors actuals des del 2023.</p>
+      <h2 id="light-dark">light-dark(): un color per a cada mode</h2>
+      <p><code>light-dark(CLAR, FOSC)</code> tria el primer color si la pàgina es mostra en mode clar i el segon si es mostra en mode fosc. Necessita <code>color-scheme</code> (lliçó d'interfície d'usuari):</p>
+      <pre><code>:root {
+  color-scheme: light dark;
+}
+body {
+  background-color: light-dark(#ffffff, #0f172a);
+  color: light-dark(#1e293b, #e2e8f0);
+}</code></pre>
+      <p>És una alternativa més curta a la media query <code>prefers-color-scheme</code> per a colors. Funciona a tots els navegadors actuals des del maig del 2024.</p>
+      <h2 id="attr">attr(): el valor d'un atribut</h2>
+      <p><code>attr(nom)</code> llegeix un atribut de l'element. A tots els navegadors funciona dins de la propietat <code>content</code> dels pseudoelements <code>::before</code> i <code>::after</code>:</p>
+      <pre><code>.enllac-extern::after {
+  content: " (" attr(data-lloc) ")";
+}</code></pre>
+      <p>Amb <code>&lt;a class="enllac-extern" data-lloc="MDN" href="..."&gt;</code>, després de l'enllaç apareix «(MDN)». El text de <code>content</code> no és contingut real de la pàgina: no hi posis informació imprescindible.</p>
+      <div class="caixa caixa-nota"><p class="caixa-titol">attr() en altres propietats</p><p>L'especificació permet fer servir <code>attr()</code> a qualsevol propietat i amb un tipus (<code>attr(data-mida type(&lt;length&gt;))</code>), però de moment només alguns navegadors ho admeten. Al curs el farem servir només a <code>content</code>.</p></div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia el percentatge de <code>color-mix()</code>. Canvia <code>color-scheme</code> per <code>dark</code> i mira els colors de <code>light-dark()</code>.</p>
+      <div class="editor" data-titol="Prova-ho: color-mix, light-dark i attr">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  :root {
+    --principal: #0f766e;
+    color-scheme: light;
+  }
+  body {
+    font-family: system-ui, sans-serif;
+    background-color: light-dark(#ffffff, #0f172a);
+    color: light-dark(#1e293b, #e2e8f0);
+  }
+  .mostres {
+    display: flex;
+    gap: 8px;
+  }
+  .mostres div {
+    width: 80px;
+    height: 60px;
+    border-radius: 8px;
+  }
+  .fosc {
+    background: color-mix(in srgb, var(--principal) 70%, black);
+  }
+  .normal {
+    background: var(--principal);
+  }
+  .clar {
+    background: color-mix(in srgb, var(--principal) 20%, white);
+  }
+  .extern::after {
+    content: " (" attr(data-lloc) ")";
+    color: #64748b;
+  }
+&lt;/style&gt;
+
+&lt;div class="mostres"&gt;
+  &lt;div class="fosc"&gt;&lt;/div&gt;
+  &lt;div class="normal"&gt;&lt;/div&gt;
+  &lt;div class="clar"&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;Font: &lt;a class="extern" data-lloc="MDN" href="https://developer.mozilla.org/"&gt;documentació de CSS&lt;/a&gt;&lt;/p&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Espai abans del parèntesi</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>color: rgb (15 118 110);</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>color: rgb(15 118 110);</code></pre>
+          <p>Amb espai, el navegador no reconeix la funció.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>light-dark sense color-scheme</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>body { color: light-dark(black, white); }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>:root { color-scheme: light dark; }
+body { color: light-dark(black, white); }</code></pre>
+          <p>Sense <code>color-scheme</code>, la pàgina és sempre clara i sempre es fa servir el primer color.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Informació important a attr()</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.preu::after { content: attr(data-preu); }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p class="preu"&gt;25 €&lt;/p&gt;</code></pre>
+          <p>El contingut generat amb CSS no es pot seleccionar i alguns lectors de pantalla no el llegeixen bé.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Una funció: nom + parèntesis, sense espai entremig.</li>
+          <li>Famílies: colors, imatges, matemàtiques, variables, contingut, transformacions, filtres, formes, animació, graella i selectors.</li>
+          <li><code>color-mix(in srgb, color1 X%, color2)</code> barreja colors.</li>
+          <li><code>light-dark(clar, fosc)</code> tria segons el mode; cal <code>color-scheme: light dark</code>.</li>
+          <li><code>attr(nom)</code> mostra el valor d'un atribut dins de <code>content</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": [":root", "html"], "propietat": "color-scheme", "valor": "light dark", "missatge": ":root amb color-scheme: light dark"},
+          {"css": "body", "propietat": "background-color", "valor": "light-dark(#ffffff, #1e293b)", "missatge": "body amb background-color: light-dark(#ffffff, #1e293b)"},
+          {"css": "body", "propietat": "color", "valor": "light-dark(#1e293b, #f1f5f9)", "missatge": "body amb color: light-dark(#1e293b, #f1f5f9)"},
+          {"css": ".boto:hover", "propietat": "background-color", "valor": "color-mix(in srgb, #4338ca 80%, black)", "missatge": ".boto:hover amb background-color: color-mix(in srgb, #4338ca 80%, black)"},
+          {"css": ".recurs::after", "propietat": "content", "conte": "attr(data-idioma)", "missatge": ".recurs::after amb content que fa servir attr(data-idioma)"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La llista d'enllaços recomanats del cicle</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>:root</code>: <code>color-scheme: light dark</code>.</li>
+  <li><code>body</code>: <code>background-color: light-dark(#ffffff, #1e293b)</code> i <code>color: light-dark(#1e293b, #f1f5f9)</code>.</li>
+  <li><code>.boto:hover</code>: <code>background-color: color-mix(in srgb, #4338ca 80%, black)</code>.</li>
+  <li><code>.recurs::after</code>: <code>content: " (" attr(data-idioma) ")"</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .boto {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    background-color: #4338ca;
+    color: white;
+    font: inherit;
+  }
+  .recurs {
+    color: inherit;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Enllaços recomanats&lt;/h1&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;a class="recurs" data-idioma="anglès" href="https://developer.mozilla.org/"&gt;MDN Web Docs&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a class="recurs" data-idioma="català" href="#"&gt;Apunts del cicle&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;button class="boto"&gt;Proposa un enllaç&lt;/button&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>light-dark()</code> només canvia si hi ha <code>color-scheme: light dark</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>A <code>content</code> pots posar diversos textos i funcions seguits, separats per espais: <code>" (" attr(data-idioma) ")"</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  :root {
+    color-scheme: light dark;
+  }
+  body {
+    font-family: system-ui, sans-serif;
+    background-color: light-dark(#ffffff, #1e293b);
+    color: light-dark(#1e293b, #f1f5f9);
+  }
+  .boto {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    background-color: #4338ca;
+    color: white;
+    font: inherit;
+  }
+  .boto:hover {
+    background-color: color-mix(in srgb, #4338ca 80%, black);
+  }
+  .recurs {
+    color: inherit;
+  }
+  .recurs::after {
+    content: " (" attr(data-idioma) ")";
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Enllaços recomanats&lt;/h1&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;a class="recurs" data-idioma="anglès" href="https://developer.mozilla.org/"&gt;MDN Web Docs&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a class="recurs" data-idioma="català" href="#"&gt;Apunts del cicle&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;button class="boto"&gt;Proposa un enllaç&lt;/button&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> La pàgina segueix el mode clar o fosc del sistema amb només dues línies de <code>light-dark()</code>. El botó s'enfosqueix en passar-hi el ratolí sense haver de buscar un altre color: <code>color-mix()</code> el calcula. I cada enllaç mostra l'idioma, llegit del seu atribut <code>data-idioma</code>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>1. Què fa <code>color-mix(in srgb, blue 50%, white)</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Un blau clar, meitat blau i meitat blanc</label>
+          <label><input type="radio" name="q1" value="b"> Blau</label>
+          <label><input type="radio" name="q1" value="c"> Un error</label>
+          <p class="explicacio">Barreja els dos colors en la proporció indicada.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què necessita <code>light-dark()</code> per funcionar?</legend>
+          <label><input type="radio" name="q2" value="a"> JavaScript</label>
+          <label><input type="radio" name="q2" value="b"> <code>color-scheme: light dark</code></label>
+          <label><input type="radio" name="q2" value="c"> Una media query</label>
+          <p class="explicacio">Sense <code>color-scheme</code>, sempre es fa servir el primer color.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. On funciona <code>attr()</code> a tots els navegadors?</legend>
+          <label><input type="radio" name="q3" value="a"> A qualsevol propietat</label>
+          <label><input type="radio" name="q3" value="b"> A <code>content</code> dels pseudoelements</label>
+          <label><input type="radio" name="q3" value="c"> Només a l'HTML</label>
+          <p class="explicacio">A les altres propietats, de moment només alguns navegadors.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quina d'aquestes està ben escrita?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>url (foto.jpg)</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>url("foto.jpg")</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>url[foto.jpg]</code></label>
+          <p class="explicacio">Sense espai entre el nom i el parèntesi.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/Functions">Funcions CSS (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/color-mix">color-mix()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark">light-dark()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/attr">attr()</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

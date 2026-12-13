@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Popover · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="L&#x27;atribut popover per mostrar contingut flotant (menús, ajudes, avisos) sense JavaScript: popovertarget, popovertargetaction, els tipus auto i manual, i els mètodes de JavaScript.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-07-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Popover</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="25"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què és un popover i en què es diferencia d'un diàleg modal.</li>
+          <li>Com mostrar-lo i amagar-lo amb un botó i l'atribut <code>popovertarget</code>, sense JavaScript.</li>
+          <li>La diferència entre <code>popover="auto"</code> i <code>popover="manual"</code>.</li>
+          <li>Com controlar-lo amb JavaScript i donar-li estil.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">Què és un popover</h2>
+      <p>Un <strong>popover</strong> és un contingut que apareix <strong>flotant a sobre de la pàgina</strong>: un menú desplegable, una ajuda, un avís, un selector. Qualsevol element es converteix en popover amb l'atribut <code>popover</code>, i un botó amb <code>popovertarget</code> l'obre i el tanca. <strong>Sense JavaScript:</strong></p>
+      <pre><code>&lt;button type="button" popovertarget="ajuda"&gt;Ajuda&lt;/button&gt;
+
+&lt;div id="ajuda" popover&gt;
+  &lt;p&gt;La contrasenya ha de tenir almenys 12 caràcters.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+      <ul>
+  <li>Mentre és tancat, el popover no es veu (té <code>display: none</code>).</li>
+  <li>L'<code>id</code> del popover i el valor de <code>popovertarget</code> han de coincidir.</li>
+  <li>Quan s'obre, es posa a la <strong>capa superior</strong> (<i lang="en">top layer</i>): queda a sobre de tot, encara que el seu pare tingui <code>overflow: hidden</code> o un <code>z-index</code> baix.</li>
+</ul>
+      <p>L'atribut <code>popover</code> funciona en tots els navegadors principals des de l'abril del 2024.</p>
+      <h2 id="tipus">auto i manual</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Valor</th><th scope="col">Com es comporta</th></tr></thead>
+    <tbody>
+      <tr><td><code>popover</code> o <code>popover="auto"</code></td><td>Es tanca sol (<i lang="en">light dismiss</i>) si cliques fora o prems <kbd>Esc</kbd>. En obrir-ne un d'<code>auto</code>, es tanquen els altres d'<code>auto</code> que estiguessin oberts (excepte si un és dins de l'altre).</td></tr>
+      <tr><td><code>popover="manual"</code></td><td>No es tanca sol: només amb un botó o amb JavaScript. Se'n poden tenir diversos d'oberts alhora. Útil per a notificacions.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <h2 id="accio">Botons per mostrar i per amagar</h2>
+      <p>Per defecte, el botó <strong>alterna</strong> (obre si és tancat i tanca si és obert). Amb <code>popovertargetaction</code> pots fer botons que només obrin o només tanquin:</p>
+      <pre><code>&lt;button type="button" popovertarget="avis" popovertargetaction="show"&gt;Mostra l'avís&lt;/button&gt;
+
+&lt;div id="avis" popover="manual"&gt;
+  &lt;p&gt;S'ha desat el document.&lt;/p&gt;
+  &lt;button type="button" popovertarget="avis" popovertargetaction="hide"&gt;Tanca&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+      <p>Valors: <code>toggle</code> (per defecte), <code>show</code> i <code>hide</code>.</p>
+      <h2 id="dialog">Popover o dialog?</h2>
+      <ul>
+  <li><strong><code>&lt;dialog&gt;</code> amb <code>showModal()</code>:</strong> quan l'usuari <em>ha de</em> respondre abans de continuar. La resta de la pàgina queda bloquejada.</li>
+  <li><strong>Popover:</strong> contingut de pas, que no bloqueja res: menús, ajudes, avisos. L'usuari pot continuar fent servir la pàgina.</li>
+</ul>
+      <h2 id="estil">Estil</h2>
+      <p>Per defecte, el navegador el posa <strong>centrat</strong> a la finestra, amb una vora i un petit marge interior. Pots canviar-ho tot amb CSS. La pseudoclasse <code>:popover-open</code> selecciona els popovers oberts, i <code>::backdrop</code> el fons que hi ha al darrere:</p>
+      <pre><code>[popover] {
+  border: none;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.25);
+}
+[popover]::backdrop {
+  background-color: rgb(0 0 0 / 0.15);
+}</code></pre>
+      <h2 id="js">Amb JavaScript</h2>
+      <p>Tot element amb <code>popover</code> té tres mètodes:</p>
+      <pre><code>const avis = document.getElementById("avis");
+avis.showPopover();    // el mostra
+avis.hidePopover();    // l'amaga
+avis.togglePopover();  // l'alterna</code></pre>
+      <p>Mostrar un popover que ja és obert (o amagar-ne un de tancat) dona error. Si no estàs segur de l'estat, comprova-ho abans amb <code>avis.matches(":popover-open")</code>, o fes servir <code>togglePopover()</code>.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Obre el menú i clica fora: es tanca sol. Obre la notificació i clica fora: es queda, perquè és <code>manual</code>. Canvia <code>manual</code> per <code>auto</code>.</p>
+      <div class="editor" data-titol="Prova-ho: auto i manual">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  [popover] { border: none; border-radius: 8px; padding: 1rem; box-shadow: 0 4px 16px rgb(0 0 0 / 0.25); }
+  #menu ul { margin: 0; padding-left: 1.2rem; }
+  #notificacio { inset: auto 1rem 1rem auto; margin: 0; background: #e7f6ec; }
+&lt;/style&gt;
+
+&lt;button type="button" popovertarget="menu"&gt;Menú&lt;/button&gt;
+&lt;button type="button" popovertarget="notificacio" popovertargetaction="show"&gt;Desa&lt;/button&gt;
+
+&lt;div id="menu" popover&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Cursos&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Contacte&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+
+&lt;div id="notificacio" popover="manual"&gt;
+  &lt;p&gt;S'ha desat el document.&lt;/p&gt;
+  &lt;button type="button" popovertarget="notificacio" popovertargetaction="hide"&gt;Tanca&lt;/button&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>L'id i el popovertarget no coincideixen</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;button type="button" popovertarget="ajuda"&gt;Ajuda&lt;/button&gt;
+&lt;div id="Ajuda" popover&gt;...&lt;/div&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;button type="button" popovertarget="ajuda"&gt;Ajuda&lt;/button&gt;
+&lt;div id="ajuda" popover&gt;...&lt;/div&gt;</code></pre>
+          <p>Els <code>id</code> distingeixen majúscules i minúscules.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Posar popovertarget a un element que no és un botó</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;a href="#" popovertarget="menu"&gt;Menú&lt;/a&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;button type="button" popovertarget="menu"&gt;Menú&lt;/button&gt;</code></pre>
+          <p><code>popovertarget</code> només funciona a <code>&lt;button&gt;</code> i a <code>&lt;input&gt;</code> de tipus <code>button</code>, <code>submit</code>, <code>reset</code> o <code>image</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Un popover manual sense botó per tancar</h3>
+          <p>Un <code>popover="manual"</code> no es tanca clicant fora ni amb <kbd>Esc</kbd>: si no hi poses un botó per tancar-lo, es quedarà obert.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir un popover quan cal un modal</h3>
+          <p>Si l'usuari ha de confirmar alguna cosa abans de continuar (per exemple, esborrar), fes servir <code>&lt;dialog&gt;</code> amb <code>showModal()</code>: el popover no bloqueja la pàgina.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>L'atribut <code>popover</code> converteix un element en contingut flotant, tancat per defecte.</li>
+          <li>Un <code>&lt;button popovertarget="id"&gt;</code> l'obre i el tanca sense JavaScript.</li>
+          <li><code>auto</code> (per defecte) es tanca clicant fora o amb <kbd>Esc</kbd>; <code>manual</code>, només amb un botó o JavaScript.</li>
+          <li><code>popovertargetaction</code>: <code>toggle</code> (per defecte), <code>show</code> o <code>hide</code>.</li>
+          <li>JavaScript: <code>showPopover()</code>, <code>hidePopover()</code> i <code>togglePopover()</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "#ajuda-contrasenya[popover]:not([popover=\"manual\"])", "noBuit": true, "missatge": "Un popover auto amb id=\"ajuda-contrasenya\" i text"},
+          {"selector": "button[type=\"button\"][popovertarget=\"ajuda-contrasenya\"][aria-label]", "missatge": "Un botó de tipus button que obri l’ajuda, amb aria-label"},
+          {"selector": "#avis[popover=\"manual\"]", "noBuit": true, "missatge": "Un popover manual amb id=\"avis\""},
+          {"selector": "button[type=\"button\"][popovertarget=\"avis\"][popovertargetaction=\"show\"]", "noBuit": true, "missatge": "El botó «Crea el compte» amb popovertargetaction=\"show\""},
+          {"selector": "#avis button[popovertarget=\"avis\"][popovertargetaction=\"hide\"]", "noBuit": true, "missatge": "Un botó dins de l’avís amb popovertargetaction=\"hide\""}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Ajuda i avís al formulari de registre</h3>
+        <p><strong>Enunciat:</strong> en aquesta pàgina de registre, afegeix:
+<ol>
+  <li>Un botó «?» (de tipus <code>button</code>, amb el nom accessible «Ajuda de la contrasenya» amb <code>aria-label</code>) que obri i tanqui un popover <code>auto</code> amb l'<code>id</code> <code>ajuda-contrasenya</code>.</li>
+  <li>Un popover <code>manual</code> amb l'<code>id</code> <code>avis</code> que digui que el compte s'ha creat.</li>
+  <li>El botó «Crea el compte» (de tipus <code>button</code>) ha de <strong>mostrar</strong> l'avís (amb <code>popovertargetaction="show"</code>).</li>
+  <li>Dins de l'avís, un botó «Tanca» que l'<strong>amagui</strong>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Registre&lt;/h1&gt;
+&lt;p&gt;
+  &lt;label for="contrasenya"&gt;Contrasenya&lt;/label&gt;
+  &lt;input type="password" id="contrasenya"&gt;
+
+&lt;/p&gt;
+
+</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>L'ajuda: <code>&lt;button type="button" popovertarget="ajuda-contrasenya" aria-label="Ajuda de la contrasenya"&gt;?&lt;/button&gt;</code> i un <code>&lt;div id="ajuda-contrasenya" popover&gt;...&lt;/div&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>L'avís és un <code>&lt;div id="avis" popover="manual"&gt;</code> amb un <code>&lt;button type="button" popovertarget="avis" popovertargetaction="hide"&gt;</code> a dins.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Registre&lt;/h1&gt;
+&lt;p&gt;
+  &lt;label for="contrasenya"&gt;Contrasenya&lt;/label&gt;
+  &lt;input type="password" id="contrasenya"&gt;
+  &lt;button type="button" popovertarget="ajuda-contrasenya" aria-label="Ajuda de la contrasenya"&gt;?&lt;/button&gt;
+&lt;/p&gt;
+
+&lt;div id="ajuda-contrasenya" popover&gt;
+  &lt;p&gt;Almenys 12 caràcters. Pots fer servir una frase.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;button type="button" popovertarget="avis" popovertargetaction="show"&gt;Crea el compte&lt;/button&gt;
+
+&lt;div id="avis" popover="manual"&gt;
+  &lt;p&gt;S'ha creat el compte.&lt;/p&gt;
+  &lt;button type="button" popovertarget="avis" popovertargetaction="hide"&gt;Tanca&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> l'ajuda és un popover <code>auto</code>, que es tanca sol en clicar fora, i el botó «?» l'alterna. L'avís és <code>manual</code>: no desapareix fins que l'usuari prem «Tanca», que té <code>popovertargetaction="hide"</code>. El botó «Crea el compte» només el mostra, amb <code>show</code>. L'<code>aria-label</code> dona nom al botó que només té el signe «?».</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què fa un <code>&lt;button popovertarget="menu"&gt;</code> sense <code>popovertargetaction</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Només obre el popover</label>
+          <label><input type="radio" name="q1" value="b"> Obre el popover si és tancat i el tanca si és obert</label>
+          <label><input type="radio" name="q1" value="c"> Res sense JavaScript</label>
+          <p class="explicacio">El valor per defecte és <code>toggle</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Com es tanca un popover <code>auto</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Només amb JavaScript</label>
+          <label><input type="radio" name="q2" value="b"> Clicant fora, amb <kbd>Esc</kbd> o amb el botó que el controla</label>
+          <label><input type="radio" name="q2" value="c"> No es pot tancar</label>
+          <p class="explicacio">És el que s'anomena «light dismiss».</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Vols mostrar diverses notificacions alhora que no desapareguin en clicar fora. Quin valor fas servir?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>popover="auto"</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>popover="manual"</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>popover="show"</code></label>
+          <p class="explicacio">Els <code>manual</code> no es tanquen sols ni tanquen els altres.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. L'usuari ha de confirmar si vol esborrar un fitxer abans de continuar. Què és millor?</legend>
+          <label><input type="radio" name="q4" value="a"> Un popover</label>
+          <label><input type="radio" name="q4" value="b"> Un <code>&lt;dialog&gt;</code> obert amb <code>showModal()</code></label>
+          <label><input type="radio" name="q4" value="c"> Un <code>&lt;details&gt;</code></label>
+          <p class="explicacio">El diàleg modal bloqueja la pàgina fins que respon.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/popover">L'atribut popover</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using">Fer servir l'API Popover (guia)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

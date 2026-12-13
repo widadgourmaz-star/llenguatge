@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iteracions · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Recórrer col·leccions sense índexs: for...of per a arrays, textos i altres iterables, for...in per a les propietats d&#x27;un objecte, què és un iterable i un iterador, i break i continue amb etiquetes.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-03-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Iteracions</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="50"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Recórrer arrays i textos amb <code>for...of</code>.</li>
+          <li>Recórrer les propietats d'un objecte amb <code>for...in</code>, i saber per què no s'ha de fer servir amb arrays.</li>
+          <li>Explicar què és un iterable i què fa un iterador.</li>
+          <li>Fer servir <code>break</code> i <code>continue</code> dins de <code>for...of</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="forof">for...of</h2>
+      <p>Quan vols passar per tots els elements d'un array i no necessites l'índex, <code>for...of</code> és més curt i més clar que un <code>for</code> clàssic:</p>
+      <pre><code>const alumnes = ["Marta", "Pau", "Laia"];
+
+for (const alumne of alumnes) {
+  console.log(alumne);
+}
+// Marta   Pau   Laia</code></pre>
+      <p>Es llegeix: <em>per a cada <code>alumne</code> de <code>alumnes</code></em>. A cada volta, la variable rep l'element següent. Pots declarar-la amb <code>const</code> perquè cada volta en crea una de nova (amb <code>let</code> també funciona, si l'has de modificar dins del bloc).</p>
+      <p>També funciona amb textos, lletra a lletra:</p>
+      <pre><code>let vocals = 0;
+for (const lletra of "programació") {
+  if ("aeiouàèéíòóú".includes(lletra)) {
+    vocals++;
+  }
+}
+console.log(vocals);   // 5</code></pre>
+      <p>Si a més de l'element necessites la posició, pots fer servir <code>entries()</code>:</p>
+      <pre><code>for (const [index, alumne] of alumnes.entries()) {
+  console.log(index + 1, alumne);
+}</code></pre>
+      <h2 id="iterables">Iterables</h2>
+      <p><code>for...of</code> funciona amb qualsevol <strong>iterable</strong>: un objecte que sap donar els seus elements un per un. Són iterables:</p>
+      <ul>
+        <li>Els arrays i els arrays tipats.</li>
+        <li>Els textos (strings).</li>
+        <li>Els <code>Map</code> i els <code>Set</code> (els veuràs al mòdul de col·leccions).</li>
+        <li>Les llistes d'elements de la pàgina, com el resultat de <code>document.querySelectorAll()</code>.</li>
+      </ul>
+      <p>Els objectes normals (<code>{ nom: "Pau" }</code>) <strong>no són iterables</strong>: <code>for...of</code> amb un objecte dona <code>TypeError: ... is not iterable</code>.</p>
+      <h2 id="iteradors">Iteradors</h2>
+      <p>Per dins, <code>for...of</code> demana a l'iterable un <strong>iterador</strong>: un objecte amb un mètode <code>next()</code> que, cada vegada que el crides, torna el valor següent dins d'un objecte <code>{ value, done }</code>. Quan no en queden, <code>done</code> és <code>true</code>:</p>
+      <pre><code>const iterador = ["a", "b"][Symbol.iterator]();
+
+console.log(iterador.next());   // {value: 'a', done: false}
+console.log(iterador.next());   // {value: 'b', done: false}
+console.log(iterador.next());   // {value: undefined, done: true}</code></pre>
+      <p>No cal que facis servir iteradors directament per programar el dia a dia, però és el mecanisme que fa funcionar <code>for...of</code>, l'operador d'expansió <code>...</code> i molts mètodes que veuràs. A la lliçó de funcions avançades veuràs els <strong>generadors</strong>, la manera fàcil de crear-ne.</p>
+      <h2 id="forin">for...in</h2>
+      <p><code>for...in</code> recorre les <strong>claus (els noms de les propietats) d'un objecte</strong>:</p>
+      <pre><code>const horari = { dilluns: 6, dimarts: 5, dimecres: 6 };
+
+for (const dia in horari) {
+  console.log(dia + ": " + horari[dia] + " hores");
+}
+// dilluns: 6 hores   dimarts: 5 hores   dimecres: 6 hores</code></pre>
+      <p>La variable rep el <strong>nom</strong> de la propietat, i el valor s'obté amb <code>horari[dia]</code> (veuràs aquesta notació a la lliçó d'objectes).</p>
+      <div class="caixa caixa-avis">
+<strong>No facis servir <code>for...in</code> amb arrays.</strong> Dona els índexs com a textos (<code>"0"</code>, <code>"1"</code>...), també recorre propietats afegides a l'array i no garanteix sempre l'ordre que esperes. Per als arrays, <code>for...of</code> o <code>for</code>.
+</div>
+      <h2 id="resum">Quin bucle per a cada cas</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Vols...</th><th>Fes servir</th></tr></thead>
+  <tbody>
+    <tr><td>Cada element d'un array, text, Map, Set...</td><td><code>for...of</code></td></tr>
+    <tr><td>Cada propietat d'un objecte</td><td><code>for...in</code> (o <code>Object.keys()</code>, que veuràs amb els objectes)</td></tr>
+    <tr><td>Comptar, o necessites l'índex per fer càlculs</td><td><code>for</code> clàssic</td></tr>
+    <tr><td>Repetir fins que passi una cosa</td><td><code>while</code></td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Al mòdul d'arrays veuràs també mètodes com <code>forEach</code>, <code>map</code> i <code>filter</code>, que sovint substitueixen els bucles.</p>
+      <h2 id="etiquetes">break i continue, i les etiquetes</h2>
+      <p><code>break</code> i <code>continue</code> funcionen igual amb <code>for...of</code> i <code>for...in</code>. En bucles niats, només afecten el bucle on són. Si necessites sortir del de fora, pots posar-li una <strong>etiqueta</strong>:</p>
+      <pre><code>exterior: for (const fila of taula) {
+  for (const valor of fila) {
+    if (valor === 0) {
+      break exterior;   // surt dels dos bucles
+    }
+  }
+}</code></pre>
+      <p>Les etiquetes són poc habituals: sovint és més clar posar els bucles dins d'una funció i fer <code>return</code>.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Afegeix-hi un alumne o canvia la paraula.</p>
+      <div class="editor" data-titol="Prova-ho: for...of amb arrays i textos" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const alumnes = ["Marta", "Pau", "Laia"];
+
+  for (const alumne of alumnes) {
+    console.log("Hola, " + alumne);
+  }
+
+  for (const [index, alumne] of alumnes.entries()) {
+    console.log(index, alumne);
+  }
+
+  let vocals = 0;
+  for (const lletra of "programació") {
+    if ("aeiouàèéíòóú".includes(lletra)) {
+      vocals++;
+    }
+  }
+  console.log("Vocals:", vocals);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Afegeix el dijous a l'horari. Després treu les <code>//</code> de l'última línia per veure l'error de <code>for...of</code> amb un objecte.</p>
+      <div class="editor" data-titol="Prova-ho: for...in amb un objecte" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const horari = { dilluns: 6, dimarts: 5, dimecres: 6 };
+
+  for (const dia in horari) {
+    console.log(dia + ": " + horari[dia] + " hores");
+  }
+
+  for (const i in ["a", "b"]) {
+    console.log("Índex:", i, typeof i);
+  }
+
+  // for (const x of horari) { }
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Cada <code>next()</code> dona el valor següent.</p>
+      <div class="editor" data-titol="Prova-ho: un iterador per dins" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const iterador = ["a", "b"][Symbol.iterator]();
+
+  console.log(iterador.next());
+  console.log(iterador.next());
+  console.log(iterador.next());
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>for...in amb un array</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>for (const nota in notes) {
+  suma += nota;   // "0", "1"... són textos!
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>for (const nota of notes) {
+  suma += nota;
+}</code></pre>
+          <p><code>for...in</code> dona els índexs com a text; <code>for...of</code> dona els valors.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>for...of amb un objecte</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>for (const x of { a: 1 }) { }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>for (const clau in { a: 1 }) { }</code></pre>
+          <p>TypeError: un objecte normal no és iterable.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar l'índex amb for...of</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>for (const i of alumnes) {
+  console.log(alumnes[i]);   // undefined
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>for (const [i, alumne] of alumnes.entries()) {
+  console.log(i, alumne);
+}</code></pre>
+          <p>La variable de <code>for...of</code> és l'element, no la posició.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Modificar una variable const del bucle</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>for (const n of [1, 2]) {
+  n = n * 2;   // TypeError
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>for (const n of [1, 2]) {
+  const doble = n * 2;
+}</code></pre>
+          <p>Si has de reassignar-la, declara-la amb <code>let</code>, o fes servir una variable nova.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>for (const x of iterable)</code> recorre els valors: arrays, textos, Map, Set, llistes del DOM.</li>
+          <li>Per tenir també l'índex: <code>for (const [i, x] of array.entries())</code>.</li>
+          <li><code>for (const clau in objecte)</code> recorre els noms de les propietats d'un objecte.</li>
+          <li>No facis servir <code>for...in</code> amb arrays.</li>
+          <li>Un iterador té <code>next()</code>, que dona <code>{ value, done }</code>.</li>
+          <li><code>break</code> i <code>continue</code> funcionen igual; les etiquetes permeten sortir de bucles niats.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"consola": ["No presentats: 1", "Aprovats: 3", "Mitjana: 5.9", "Nota màxima: 9"], "exacte": true, "missatge": "La consola mostra els quatre resultats correctes"},
+          {"js": "noPresentats === 1 &amp;&amp; aprovats === 3 &amp;&amp; presentats === 5 &amp;&amp; suma === 29.5 &amp;&amp; maxima === 9", "missatge": "Les variables tenen els valors correctes"},
+          {"patro": "of notes", "missatge": "Recorres l&#39;array amb for...of"},
+          {"patro": "continue", "missatge": "Saltes els no presentats amb continue"},
+          {"noConte": "notes[", "missatge": "No fas servir índexs (notes[i])"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Estadística de les notes</h3>
+        <p>L'array <code>notes</code> té les notes d'un examen. El valor <strong>-1</strong> vol dir que l'alumne no s'hi ha presentat. Amb un bucle <code>for...of</code>:</p>
+      <ol>
+        <li>Compta els no presentats a <code>noPresentats</code> i salta'ls amb <code>continue</code>.</li>
+        <li>Compta els aprovats (5 o més) a <code>aprovats</code>.</li>
+        <li>Calcula la suma de les notes presentades a <code>suma</code> i quantes n'hi ha a <code>presentats</code>.</li>
+        <li>Guarda la nota més alta a <code>maxima</code>.</li>
+      </ol>
+      <p>El codi del final ja mostra els resultats: <strong>No presentats: 1</strong>, <strong>Aprovats: 3</strong>, <strong>Mitjana: 5.9</strong> i <strong>Nota màxima: 9</strong>.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  const notes = [7, 4.5, -1, 9, 3, 6];
+
+  let noPresentats = 0;
+  let aprovats = 0;
+  let suma = 0;
+  let presentats = 0;
+  let maxima = 0;
+
+  // Escriu el bucle for...of aquí
+
+
+  console.log("No presentats: " + noPresentats);
+  console.log("Aprovats: " + aprovats);
+  console.log("Mitjana: " + suma / presentats);
+  console.log("Nota màxima: " + maxima);
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Estructura: <code>for (const nota of notes) { ... }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Al principi del bloc: <code>if (nota === -1) { noPresentats++; continue; }</code>. La resta del bloc només s'executa amb notes presentades.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Per a la màxima: <code>if (nota &gt; maxima) { maxima = nota; }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  const notes = [7, 4.5, -1, 9, 3, 6];
+
+  let noPresentats = 0;
+  let aprovats = 0;
+  let suma = 0;
+  let presentats = 0;
+  let maxima = 0;
+
+  for (const nota of notes) {
+    if (nota === -1) {
+      noPresentats++;
+      continue;
+    }
+
+    presentats++;
+    suma += nota;
+
+    if (nota &gt;= 5) {
+      aprovats++;
+    }
+    if (nota &gt; maxima) {
+      maxima = nota;
+    }
+  }
+
+  console.log("No presentats: " + noPresentats);
+  console.log("Aprovats: " + aprovats);
+  console.log("Mitjana: " + suma / presentats);
+  console.log("Nota màxima: " + maxima);
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>for...of</code> dona cada nota sense necessitat d'índexs. El <code>continue</code> del principi fa que el -1 no compti a la suma, ni als aprovats, ni a la màxima. Les altres cinc notes sumen 29,5, i 29,5 / 5 = 5,9.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què dona la variable de <code>for (const x of ["a", "b"])</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Els índexs 0 i 1</label>
+          <label><input type="radio" name="q1" value="b"> Els valors "a" i "b"</label>
+          <label><input type="radio" name="q1" value="c"> Els índexs com a text</label>
+          <label><input type="radio" name="q1" value="d"> Res</label>
+          <p class="explicacio"><code>for...of</code> dona els valors.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què dona la variable de <code>for (const k in { nom: "Pau", edat: 18 })</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> "Pau" i 18</label>
+          <label><input type="radio" name="q2" value="b"> "nom" i "edat"</label>
+          <label><input type="radio" name="q2" value="c"> 0 i 1</label>
+          <label><input type="radio" name="q2" value="d"> Un error</label>
+          <p class="explicacio"><code>for...in</code> dona els noms de les propietats.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>3. Quin d'aquests NO és iterable?</legend>
+          <label><input type="radio" name="q3" value="a"> Un array</label>
+          <label><input type="radio" name="q3" value="b"> Un string</label>
+          <label><input type="radio" name="q3" value="c"> Un objecte normal <code>{ a: 1 }</code></label>
+          <label><input type="radio" name="q3" value="d"> Un Set</label>
+          <p class="explicacio">Els objectes normals es recorren amb <code>for...in</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>4. Què torna <code>next()</code> d'un iterador quan ja no hi ha més valors?</legend>
+          <label><input type="radio" name="q4" value="a"> null</label>
+          <label><input type="radio" name="q4" value="b"> Un error</label>
+          <label><input type="radio" name="q4" value="c"> <code>{ value: undefined, done: true }</code></label>
+          <label><input type="radio" name="q4" value="d"> El primer valor un altre cop</label>
+          <p class="explicacio"><code>done: true</code> indica que s'ha acabat.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Per què no és bona idea <code>for...in</code> amb arrays?</legend>
+          <label><input type="radio" name="q5" value="a"> Perquè no funciona</label>
+          <label><input type="radio" name="q5" value="b"> Perquè dona els índexs com a text i pot incloure propietats extra</label>
+          <label><input type="radio" name="q5" value="c"> Perquè és massa ràpid</label>
+          <label><input type="radio" name="q5" value="d"> Perquè només dona el primer element</label>
+          <p class="explicacio">Per als arrays, <code>for...of</code> o <code>for</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of">MDN: for...of</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...in">MDN: for...in</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols">MDN: Protocols d'iteració</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

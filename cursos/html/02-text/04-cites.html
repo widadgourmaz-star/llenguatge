@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cites, abreviatures i adreces · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Cites i referències en HTML: blockquote, q, cite, abbr, address i bdo, amb exemples i activitat.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-02-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Cites, abreviatures i adreces</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="20"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com marcar cites llargues amb <code>&lt;blockquote&gt;</code> i cites curtes amb <code>&lt;q&gt;</code>.</li>
+          <li>Com indicar el títol d'una obra amb <code>&lt;cite&gt;</code>.</li>
+          <li>Com explicar una abreviatura amb <code>&lt;abbr&gt;</code>.</li>
+          <li>Com marcar les dades de contacte amb <code>&lt;address&gt;</code>.</li>
+          <li>Com forçar la direcció del text amb <code>&lt;bdo&gt;</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="blockquote">Cites llargues: blockquote</h2>
+      <p><code>&lt;blockquote&gt;</code> marca un text <strong>llarg</strong> que es cita d'una altra font. És un element de bloc: el navegador el mostra separat i, per defecte, amb un marge a l'esquerra.</p>
+      <p>Té un atribut opcional, <code>cite</code>, amb la <strong>URL</strong> de la font original. Compte: el navegador <strong>no mostra</strong> aquesta URL. Si vols que el lector vegi d'on surt la cita, escriu-ho a fora del <code>&lt;blockquote&gt;</code>.</p>
+<pre><code>&lt;blockquote cite="https://www.exemple.cat/entrevista"&gt;
+  &lt;p&gt;Aprendre a programar és aprendre a dividir un problema gran
+  en problemes petits.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;— Entrevista a una professora de DAM&lt;/p&gt;</code></pre>
+
+      <h2 id="q">Cites curtes: q</h2>
+      <p><code>&lt;q&gt;</code> és per a cites <strong>curtes</strong> que van dins d'una frase. El navegador hi afegeix les cometes automàticament, així que <strong>no les escriguis tu</strong>. Si la cita és llarga o té diversos paràgrafs, fes servir <code>&lt;blockquote&gt;</code>.</p>
+<pre><code>&lt;p&gt;El tutor sempre diu &lt;q&gt;primer fes que funcioni, després fes-ho bonic&lt;/q&gt;.&lt;/p&gt;</code></pre>
+      <p>Com <code>&lt;blockquote&gt;</code>, també accepta l'atribut <code>cite</code> amb la URL de la font.</p>
+
+      <h2 id="cite">Títols d'obres: cite</h2>
+      <p>L'element <code>&lt;cite&gt;</code> marca el <strong>títol d'una obra</strong>: un llibre, un article, una pel·lícula, una cançó, un programa, un videojoc... Per defecte es mostra en cursiva.</p>
+<pre><code>&lt;p&gt;Hem fet servir exemples del llibre &lt;cite&gt;Aprèn HTML pas a pas&lt;/cite&gt;.&lt;/p&gt;</code></pre>
+      <div class="caixa caixa-avis">
+        <p class="caixa-titol">No confonguis l'element amb l'atribut</p>
+        <p>L'<strong>element</strong> <code>&lt;cite&gt;</code> conté el títol de l'obra, i es veu a la pàgina. L'<strong>atribut</strong> <code>cite</code> de <code>&lt;blockquote&gt;</code> i <code>&lt;q&gt;</code> conté una URL, i no es veu.</p>
+      </div>
+
+      <h2 id="abbr">Abreviatures: abbr</h2>
+      <p><code>&lt;abbr&gt;</code> marca una <strong>abreviatura o sigla</strong>. Amb l'atribut <code>title</code> pots escriure'n la forma completa, i molts navegadors la mostren com a informació emergent en passar-hi el ratolí.</p>
+<pre><code>&lt;p&gt;Estudio &lt;abbr title="Desenvolupament d'Aplicacions Web"&gt;DAW&lt;/abbr&gt;.&lt;/p&gt;</code></pre>
+      <p>El <code>title</code> no el veuen els usuaris de pantalles tàctils ni de teclat, ni sempre el llegeixen els lectors de pantalla. Per això, la millor pràctica és escriure la forma completa al text la primera vegada que apareix la sigla, i fer servir <code>&lt;abbr&gt;</code> a partir d'aleshores:</p>
+<pre><code>&lt;p&gt;El llenguatge de marcatge d'hipertext (&lt;abbr&gt;HTML&lt;/abbr&gt;) defineix
+l'estructura de les pàgines web.&lt;/p&gt;</code></pre>
+
+      <h2 id="address">Dades de contacte: address</h2>
+      <p><code>&lt;address&gt;</code> conté la <strong>informació de contacte</strong> d'una persona o organització: adreça postal, correu, telèfon, web... Si és dins d'un <code>&lt;article&gt;</code>, és el contacte de l'autor d'aquell article; si no, el de tota la pàgina. Per defecte es mostra en cursiva.</p>
+<pre><code>&lt;address&gt;
+  Institut Exemple&lt;br&gt;
+  Carrer Major, 1, 08000 Barcelona&lt;br&gt;
+  Telèfon: 930 000 000
+&lt;/address&gt;</code></pre>
+      <p>No el facis servir per a qualsevol adreça que surti al text (per exemple, «la reunió serà al carrer Major, 1»): només per a dades de <strong>contacte</strong>.</p>
+
+      <h2 id="bdo">Direcció del text: bdo</h2>
+      <p>Hi ha idiomes, com l'àrab o l'hebreu, que s'escriuen de dreta a esquerra. Normalment el navegador ho gestiona sol. L'element <code>&lt;bdo&gt;</code> serveix per <strong>forçar</strong> una direcció concreta, i necessita l'atribut <code>dir</code> amb el valor <code>ltr</code> (d'esquerra a dreta) o <code>rtl</code> (de dreta a esquerra).</p>
+<pre><code>&lt;p&gt;&lt;bdo dir="rtl"&gt;Aquest text es mostra al revés.&lt;/bdo&gt;&lt;/p&gt;</code></pre>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Passa el ratolí per sobre de «DAW» per veure el <code>title</code>, i fixa't en les cometes que posa el navegador a la cita curta.</p>
+      <div class="editor" data-titol="Prova-ho: cites i abreviatures">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false"><blockquote cite="https://www.exemple.cat/entrevista">
+  <p>Aprendre a programar és aprendre a dividir un problema gran en problemes petits.</p>
+</blockquote>
+<p>— Entrevista a una professora de DAM</p>
+
+<p>El tutor diu <q>primer fes que funcioni, després fes-ho bonic</q>.</p>
+
+<p>Llibre recomanat: <cite>Aprèn HTML pas a pas</cite>.</p>
+
+<p>Estudio <abbr title="Desenvolupament d'Aplicacions Web">DAW</abbr>.</p>
+
+<address>
+  Institut Exemple<br>
+  Carrer Major, 1, 08000 Barcelona
+</address>
+
+<p><bdo dir="rtl">Text al revés</bdo></p></textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Escriure les cometes dins de q</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p&gt;Va dir &lt;q&gt;"ho tinc"&lt;/q&gt;.&lt;/p&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p&gt;Va dir &lt;q&gt;ho tinc&lt;/q&gt;.&lt;/p&gt;</code></pre>
+          <p>Si les escrius tu, sortiran dobles.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Fer servir blockquote per fer un marge</h3>
+          <p><code>&lt;blockquote&gt;</code> és només per a cites. Si vols desplaçar un bloc a la dreta, fes-ho amb la propietat CSS <code>margin</code>.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Esperar que es vegi l'atribut cite</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;blockquote cite="https://www.exemple.cat"&gt;...&lt;/blockquote&gt;
+&lt;!-- i ja està: el lector no sap d'on surt --&gt;</code></pre>
+          <p>Si la font és important, escriu-la també com a text visible.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Posar a abbr un title que no és la forma completa</h3>
+          <p>El <code>title</code> d'un <code>&lt;abbr&gt;</code> ha de contenir només la forma completa de l'abreviatura, no una explicació o un comentari.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>&lt;blockquote&gt;</code>: cita llarga en bloc. <code>&lt;q&gt;</code>: cita curta dins d'una frase, amb cometes automàtiques.</li>
+          <li>L'atribut <code>cite</code> guarda la URL de la font, però no es mostra.</li>
+          <li>L'element <code>&lt;cite&gt;</code> marca el títol d'una obra.</li>
+          <li><code>&lt;abbr title="..."&gt;</code> marca una sigla; millor si la primera vegada l'escrius sencera al text.</li>
+          <li><code>&lt;address&gt;</code> és per a dades de contacte, no per a qualsevol adreça.</li>
+          <li><code>&lt;bdo dir="rtl"&gt;</code> força la direcció del text.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "blockquote[cite]", "noBuit": true, "missatge": "Una cita llarga amb blockquote i l’atribut cite"},
+          {"selector": "q", "noBuit": true, "missatge": "Una cita curta amb q"},
+          {"selector": "cite", "noBuit": true, "missatge": "El títol d’una obra amb cite"},
+          {"selector": "abbr[title]", "noBuit": true, "missatge": "Una sigla amb abbr i l’atribut title"},
+          {"selector": "address", "noBuit": true, "missatge": "Les dades de contacte dins d’address"},
+          {"noConte": "<q>\"", "missatge": "No escriguis les cometes dins de q: les posa el navegador"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La crònica d'una xerrada</h3>
+        <p><strong>Enunciat:</strong> escriu una crònica breu d'una xerrada (inventada) sobre ciberseguretat feta a l'institut. Ha d'incloure:</p>
+        <ol>
+          <li>Un títol <code>&lt;h1&gt;</code>.</li>
+          <li>Un paràgraf on surti la sigla <abbr title="Centre de Processament de Dades">CPD</abbr> o una altra, marcada amb <code>&lt;abbr&gt;</code> i la forma completa al <code>title</code>.</li>
+          <li>Una frase amb una cita curta de la persona que va fer la xerrada.</li>
+          <li>Una cita llarga (un paràgraf sencer) amb l'atribut <code>cite</code> apuntant a una URL inventada.</li>
+          <li>Una recomanació d'un llibre o una pel·lícula, amb el títol marcat correctament.</li>
+          <li>Al final, les dades de contacte del departament d'informàtica.</li>
+        </ol>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>La cita curta va dins d'un paràgraf: <code>&lt;p&gt;Va dir &lt;q&gt;...&lt;/q&gt;.&lt;/p&gt;</code>. La llarga va en un bloc propi: <code>&lt;blockquote cite="..."&gt;&lt;p&gt;...&lt;/p&gt;&lt;/blockquote&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>El títol del llibre o de la pel·lícula va amb l'<strong>element</strong> <code>&lt;cite&gt;</code>, no amb l'atribut.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Xerrada sobre ciberseguretat&lt;/h1&gt;
+&lt;p&gt;Dijous vam visitar el centre de processament de dades
+(&lt;abbr title="Centre de Processament de Dades"&gt;CPD&lt;/abbr&gt;)
+d'una empresa de la ciutat.&lt;/p&gt;
+&lt;p&gt;La ponent va començar dient &lt;q&gt;la contrasenya més segura és la que no reutilitzes&lt;/q&gt;.&lt;/p&gt;
+
+&lt;blockquote cite="https://www.exemple.cat/xerrada-ciberseguretat"&gt;
+  &lt;p&gt;La majoria d'atacs no comencen amb un virus sofisticat,
+  sinó amb un correu que algú obre sense pensar.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;p&gt;Ens va recomanar el llibre &lt;cite&gt;Seguretat per a tothom&lt;/cite&gt;.&lt;/p&gt;
+
+&lt;address&gt;
+  Departament d'Informàtica&lt;br&gt;
+  Institut Exemple&lt;br&gt;
+  informatica@exemple.cat
+&lt;/address&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> la sigla s'explica al text i al <code>title</code>; la cita curta és dins de la frase sense cometes escrites a mà; la llarga és en un <code>&lt;blockquote&gt;</code> amb la font a <code>cite</code>; el títol del llibre és un element <code>&lt;cite&gt;</code>; i el contacte és en un <code>&lt;address&gt;</code>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>1. Quina diferència hi ha entre <code>&lt;blockquote&gt;</code> i <code>&lt;q&gt;</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>&lt;blockquote&gt;</code> és per a cites llargues en bloc; <code>&lt;q&gt;</code> per a cites curtes dins d'una frase</label>
+          <label><input type="radio" name="q1" value="b"> <code>&lt;q&gt;</code> és la versió antiga de <code>&lt;blockquote&gt;</code></label>
+          <label><input type="radio" name="q1" value="c"> Cap: tots dos posen cometes</label>
+          <p class="explicacio"><code>&lt;blockquote&gt;</code> és un bloc; <code>&lt;q&gt;</code> és en línia i el navegador hi afegeix cometes.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Què passa amb l'atribut <code>cite</code> d'un <code>&lt;blockquote&gt;</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> El navegador el mostra a sota de la cita</label>
+          <label><input type="radio" name="q2" value="b"> Converteix la cita en un enllaç</label>
+          <label><input type="radio" name="q2" value="c"> Guarda la URL de la font, però el navegador no la mostra</label>
+          <p class="explicacio">Si vols que es vegi la font, escriu-la com a text a fora de la cita.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quin d'aquests és un ús correcte de l'element <code>&lt;cite&gt;</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Envoltar el text d'una cita curta</label>
+          <label><input type="radio" name="q3" value="b"> Marcar el títol d'una pel·lícula</label>
+          <label><input type="radio" name="q3" value="c"> Guardar la URL d'on surt una cita</label>
+          <p class="explicacio">L'element <code>&lt;cite&gt;</code> és per al títol d'una obra.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Per què és bo escriure la forma completa d'una sigla al text, i no només al <code>title</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Perquè <code>title</code> està obsolet</label>
+          <label><input type="radio" name="q4" value="b"> Perquè molts usuaris (pantalla tàctil, teclat, lector de pantalla) no veuen el <code>title</code></label>
+          <label><input type="radio" name="q4" value="c"> Perquè <code>&lt;abbr&gt;</code> no admet atributs</label>
+          <p class="explicacio">El <code>title</code> sovint només es veu amb el ratolí.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. Quan és correcte fer servir <code>&lt;address&gt;</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> Per a les dades de contacte de l'autor o de l'organització</label>
+          <label><input type="radio" name="q5" value="b"> Per a qualsevol adreça postal que surti al text</label>
+          <label><input type="radio" name="q5" value="c"> Per a l'adreça web de la pàgina</label>
+          <p class="explicacio"><code>&lt;address&gt;</code> és per a informació de contacte.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/blockquote">L'element blockquote</a> i <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/q">l'element q</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/cite">L'element cite</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/abbr">L'element abbr</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/address">L'element address</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/bdo">L'element bdo</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

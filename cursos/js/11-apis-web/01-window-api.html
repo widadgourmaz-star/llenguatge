@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Window API · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="L&#x27;objecte window i el que el navegador posa a l&#x27;abast de JavaScript (el BOM): la mida de la finestra i la pantalla, location i les URL, l&#x27;historial, navigator, les finestres de diàleg, obrir finestres i les galetes (cookies).">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-11-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Window API</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="75"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Saber què és l'objecte <code>window</code> i què és el BOM.</li>
+          <li>Consultar la mida de la finestra i de la pantalla.</li>
+          <li>Llegir i construir adreces amb <code>location</code>, <code>URL</code> i <code>URLSearchParams</code>.</li>
+          <li>Fer servir <code>history</code>, <code>navigator</code> i les finestres de diàleg (<code>alert</code>, <code>confirm</code>, <code>prompt</code>).</li>
+          <li>Llegir i escriure galetes amb <code>document.cookie</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="window">L'objecte window</h2>
+      <p>Al navegador, <strong><code>window</code></strong> representa la finestra (o la pestanya) on és la pàgina. És l'<strong>objecte global</strong>: tot el que fas servir sense posar-hi res davant n'és una propietat. <code>alert("Hola")</code> és el mateix que <code>window.alert("Hola")</code>, i <code>document</code> és <code>window.document</code>.</p>
+      <p>El conjunt d'objectes que el navegador ofereix per treballar amb la finestra (<code>location</code>, <code>history</code>, <code>navigator</code>, <code>screen</code>...) es coneix com a <strong>BOM</strong> (<em>Browser Object Model</em>). No és un estàndard separat: cada part està definida a l'estàndard HTML o en altres especificacions.</p>
+      <p>Les variables globals declarades amb <code>var</code> i les funcions de nivell superior es converteixen en propietats de <code>window</code>; les declarades amb <code>let</code>, <code>const</code> o <code>class</code>, <strong>no</strong>:</p>
+      <pre><code>var a = 1;
+let b = 2;
+console.log(window.a);   // 1
+console.log(window.b);   // undefined</code></pre>
+      <p><strong><code>globalThis</code></strong> és el nom estàndard per a l'objecte global en qualsevol entorn: al navegador és <code>window</code>, i a Node.js és <code>global</code>.</p>
+      <h2 id="mida">Mida de la finestra i de la pantalla</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Propietat</th><th>Què és</th></tr></thead>
+  <tbody>
+    <tr><td><code>window.innerWidth</code>, <code>window.innerHeight</code></td><td>amplada i alçada de l'àrea on es veu la pàgina (el <em>viewport</em>), en píxels CSS</td></tr>
+    <tr><td><code>window.outerWidth</code>, <code>window.outerHeight</code></td><td>mida de tota la finestra del navegador, amb barres i vores</td></tr>
+    <tr><td><code>screen.width</code>, <code>screen.height</code></td><td>mida de la pantalla</td></tr>
+    <tr><td><code>screen.availWidth</code>, <code>screen.availHeight</code></td><td>mida de la pantalla sense les barres del sistema (com la barra de tasques)</td></tr>
+    <tr><td><code>window.devicePixelRatio</code></td><td>píxels físics per cada píxel CSS (2 en moltes pantalles d'alta densitat)</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Quan canvia la mida de la finestra es dispara l'esdeveniment <strong><code>resize</code></strong> a <code>window</code>.</p>
+      <p>Per adaptar el disseny a la mida de la pantalla, fes servir les <strong>media queries</strong> de CSS. Si ho necessites des de JavaScript, <code>window.matchMedia("(max-width: 600px)").matches</code> et diu si es compleix una media query.</p>
+      <h2 id="location">location: l'adreça actual</h2>
+      <p><strong><code>location</code></strong> (o <code>window.location</code>) conté l'adreça de la pàgina, separada en parts. Per a <code>https://exemple.cat:8080/cursos/js.html?tema=dom#activitat</code>:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Propietat</th><th>Valor</th></tr></thead>
+  <tbody>
+    <tr><td><code>href</code></td><td>l'adreça completa</td></tr>
+    <tr><td><code>protocol</code></td><td><code>"https:"</code></td></tr>
+    <tr><td><code>host</code></td><td><code>"exemple.cat:8080"</code> (amb el port)</td></tr>
+    <tr><td><code>hostname</code></td><td><code>"exemple.cat"</code></td></tr>
+    <tr><td><code>port</code></td><td><code>"8080"</code></td></tr>
+    <tr><td><code>pathname</code></td><td><code>"/cursos/js.html"</code></td></tr>
+    <tr><td><code>search</code></td><td><code>"?tema=dom"</code></td></tr>
+    <tr><td><code>hash</code></td><td><code>"#activitat"</code></td></tr>
+    <tr><td><code>origin</code></td><td><code>"https://exemple.cat:8080"</code></td></tr>
+  </tbody>
+</table>
+</div>
+      <p>I aquests mètodes:</p>
+      <ul>
+        <li><code>location.assign(url)</code> (o <code>location.href = url</code>): va a una altra pàgina.</li>
+        <li><code>location.replace(url)</code>: hi va <strong>sense</strong> afegir una entrada a l'historial (el botó Enrere no hi torna).</li>
+        <li><code>location.reload()</code>: torna a carregar la pàgina.</li>
+      </ul>
+      <h2 id="url">URL i URLSearchParams</h2>
+      <p>Per treballar amb adreces, en lloc de tallar textos a mà, fes servir <strong><code>URL</code></strong>. Té les mateixes propietats que <code>location</code>, i a més <strong><code>searchParams</code></strong>, un objecte <strong><code>URLSearchParams</code></strong> per llegir i canviar els paràmetres de després del <code>?</code>:</p>
+      <pre><code>const url = new URL("https://exemple.cat/notes?alumne=Marta+Vidal&amp;curs=2");
+
+url.hostname;                    // "exemple.cat"
+url.searchParams.get("alumne");  // "Marta Vidal" (ja descodificat)
+url.searchParams.get("curs");    // "2" (sempre text)
+url.searchParams.get("pagina");  // null (no hi és)
+url.searchParams.has("curs");    // true
+
+url.searchParams.set("pagina", 3);
+url.searchParams.delete("curs");
+url.href;   // "https://exemple.cat/notes?alumne=Marta+Vidal&amp;pagina=3"</code></pre>
+      <ul>
+        <li><code>get</code> torna el <strong>primer</strong> valor (o <code>null</code>); <code>getAll</code> els torna tots en un array.</li>
+        <li><code>set</code> substitueix el valor; <code>append</code> n'afegeix un altre amb el mateix nom.</li>
+        <li><strong>Codifica</strong> sols els caràcters especials: els espais com a <code>+</code>, <code>&amp;</code> com a <code>%26</code>, <code>ú</code> com a <code>%C3%BA</code>...</li>
+        <li>Si l'adreça no és vàlida, <code>new URL</code> llança un <code>TypeError</code>. Per comprovar-ho abans: <code>URL.canParse(text)</code>.</li>
+        <li><code>new URL("../img/logo.png", "https://exemple.cat/cursos/js.html")</code> resol una ruta relativa respecte d'una base.</li>
+      </ul>
+      <p><code>URLSearchParams</code> també es pot fer servir sol: <code>new URLSearchParams(location.search)</code> o <code>new URLSearchParams({ curs: 2, tema: "dom" }).toString()</code>, que dona <code>"curs=2&amp;tema=dom"</code>.</p>
+      <p>Si has de codificar només un tros de text, hi ha <code>encodeURIComponent("Núria &amp; Ona")</code> (<code>"N%C3%BAria%20%26%20Ona"</code>) i <code>decodeURIComponent</code>.</p>
+      <h2 id="history">history: l'historial</h2>
+      <ul>
+        <li><code>history.back()</code> i <code>history.forward()</code>: com els botons Enrere i Endavant.</li>
+        <li><code>history.go(-2)</code>: dues pàgines enrere (<code>go(1)</code> és una endavant).</li>
+        <li><code>history.length</code>: quantes entrades té l'historial d'aquesta pestanya.</li>
+      </ul>
+      <p>Per seguretat, <strong>no</strong> es pot llegir quines adreces hi ha a l'historial.</p>
+      <p>Les aplicacions d'una sola pàgina (SPA) fan servir <code>history.pushState(estat, "", url)</code> per canviar l'adreça <strong>sense</strong> recarregar la pàgina, i l'esdeveniment <code>popstate</code> per saber quan l'usuari prem Enrere. L'adreça nova ha de ser del mateix origen.</p>
+      <h2 id="navigator">navigator: el navegador</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Propietat</th><th>Què és</th></tr></thead>
+  <tbody>
+    <tr><td><code>navigator.language</code></td><td>l'idioma preferit de l'usuari, per exemple <code>"ca"</code> o <code>"es-ES"</code></td></tr>
+    <tr><td><code>navigator.languages</code></td><td>tots els idiomes preferits, per ordre</td></tr>
+    <tr><td><code>navigator.onLine</code></td><td><code>false</code> si el navegador sap segur que no té connexió (amb <code>true</code> no es garanteix que n'hi hagi). Hi ha els esdeveniments <code>online</code> i <code>offline</code></td></tr>
+    <tr><td><code>navigator.cookieEnabled</code></td><td>si les galetes estan activades</td></tr>
+    <tr><td><code>navigator.userAgent</code></td><td>un text que identifica el navegador</td></tr>
+    <tr><td><code>navigator.clipboard</code></td><td>el porta-retalls: <code>navigator.clipboard.writeText("text")</code> torna una promesa</td></tr>
+    <tr><td><code>navigator.geolocation</code></td><td>la ubicació (la veuràs a la lliçó Altres Web APIs)</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>No facis servir <code>userAgent</code> per decidir què fa el codi: és poc fiable. Comprova si existeix la funcionalitat que necessites (<strong>detecció de funcionalitats</strong>):</p>
+      <pre><code>if ("geolocation" in navigator) {
+  // es pot fer servir
+}</code></pre>
+      <h2 id="dialegs">Finestres de diàleg</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Funció</th><th>Mostra</th><th>Torna</th></tr></thead>
+  <tbody>
+    <tr><td><code>alert(missatge)</code></td><td>un missatge i el botó Accepta</td><td><code>undefined</code></td></tr>
+    <tr><td><code>confirm(missatge)</code></td><td>un missatge, Accepta i Cancel·la</td><td><code>true</code> o <code>false</code></td></tr>
+    <tr><td><code>prompt(missatge, valorInicial)</code></td><td>un missatge i un camp de text</td><td>el text escrit, o <code>null</code> si es cancel·la</td></tr>
+  </tbody>
+</table>
+</div>
+      <pre><code>if (confirm("Vols esborrar la nota?")) {
+  esborra();
+}</code></pre>
+      <p>Aquestes finestres <strong>aturen tota la pàgina</strong> fins que l'usuari respon, i no es poden personalitzar. Són útils per provar coses, però en una pàgina de veritat és millor un element <code>&lt;dialog&gt;</code> o un missatge dins de la pàgina.</p>
+      <h2 id="open">Obrir i tancar finestres</h2>
+      <p><code>window.open(url, "_blank")</code> obre una adreça en una pestanya o finestra nova i torna una referència a aquesta finestra. Si el navegador bloqueja la finestra emergent, torna <code>null</code>. Els navegadors només ho permeten com a resposta a una acció de l'usuari, com un clic.</p>
+      <p><code>finestra.close()</code> la tanca. Un script només pot tancar les finestres que ha obert ell mateix.</p>
+      <p>Si només vols un enllaç que s'obri en una pestanya nova, fes servir HTML: <code>&lt;a href="..." target="_blank"&gt;</code>.</p>
+      <h2 id="temps">Temporitzadors</h2>
+      <p><code>setTimeout</code>, <code>setInterval</code> i les funcions per aturar-los també són mètodes de <code>window</code>. Els tens explicats a la lliçó de <a href="../05-funcions/04-temporitzadors.html">temporitzadors</a>.</p>
+      <h2 id="cookies">Galetes (cookies)</h2>
+      <p>Una <strong>galeta</strong> és una petita dada (com a molt uns 4 KB) que el navegador guarda per a un lloc web i que <strong>envia al servidor amb cada petició</strong>. Serveixen, per exemple, per mantenir la sessió iniciada. Des de JavaScript es fan servir amb <strong><code>document.cookie</code></strong>, que funciona d'una manera peculiar:</p>
+      <pre><code>// Escriure: cada assignació crea o canvia UNA galeta
+document.cookie = "tema=fosc; max-age=31536000; path=/; SameSite=Lax";
+document.cookie = "curs=" + encodeURIComponent("2n DAW") + "; path=/";
+
+// Llegir: un sol text amb TOTES les galetes, separades per "; "
+console.log(document.cookie);   // "tema=fosc; curs=2n%20DAW"
+
+// Esborrar: amb max-age=0 (i el mateix path)
+document.cookie = "tema=; max-age=0; path=/";</code></pre>
+      <ul>
+        <li><code>max-age</code> (en segons) o <code>expires</code> (una data) diuen quan caduca. Sense cap dels dos, s'esborra quan es tanca el navegador.</li>
+        <li><code>path</code> limita a quines pàgines s'aplica; <code>SameSite</code> i <code>Secure</code> milloren la seguretat.</li>
+        <li>Els valors amb espais, <code>;</code> o <code>=</code> s'han de codificar amb <code>encodeURIComponent</code>.</li>
+        <li>Les galetes marcades com a <code>HttpOnly</code> pel servidor no es veuen des de JavaScript.</li>
+      </ul>
+      <p>Per guardar dades que només fa servir la pàgina (preferències, un esborrany...), és més pràctic <strong><code>localStorage</code></strong>, que veuràs a la lliçó Altres Web APIs.</p>
+      <p>En aquest editor, <code>document.cookie</code>, <code>history.pushState</code> i <code>window.open</code> no funcionen perquè el codi s'executa en una zona aïllada (<em>sandbox</em>). Prova'ls en un fitxer teu obert des d'un servidor local.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>La mida és la del quadre de resultat, no la de la teva pantalla.</p>
+      <div class="editor" data-titol="Prova-ho: window, mida i navigator" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;p&gt;Mira la consola.&lt;/p&gt;
+&lt;script&gt;
+  var a = 1;
+  let b = 2;
+  console.log("window.a:", window.a, "| window.b:", window.b);
+  console.log("globalThis === window:", globalThis === window);
+
+  console.log("Viewport:", window.innerWidth + " x " + window.innerHeight);
+  console.log("Pantalla:", screen.width + " x " + screen.height);
+  console.log("devicePixelRatio:", window.devicePixelRatio);
+  console.log("Amplada màxima 600px?", window.matchMedia("(max-width: 600px)").matches);
+
+  console.log("Idioma:", navigator.language, navigator.languages);
+  console.log("En línia:", navigator.onLine);
+  console.log("Té geolocalització?", "geolocation" in navigator);
+
+  window.addEventListener("resize", () =&gt; {
+    console.log("Nova mida:", window.innerWidth + " x " + window.innerHeight);
+  });
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Canvia l'adreça i els paràmetres.</p>
+      <div class="editor" data-titol="Prova-ho: URL i URLSearchParams" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const url = new URL("https://exemple.cat:8080/notes/llista.html?alumne=Marta+Vidal&amp;curs=2#final");
+
+  console.log("protocol:", url.protocol);
+  console.log("host:", url.host, "| hostname:", url.hostname, "| port:", url.port);
+  console.log("pathname:", url.pathname);
+  console.log("search:", url.search, "| hash:", url.hash);
+  console.log("origin:", url.origin);
+
+  console.log("alumne:", url.searchParams.get("alumne"));
+  console.log("curs:", url.searchParams.get("curs"), typeof url.searchParams.get("curs"));
+  console.log("pagina:", url.searchParams.get("pagina"));
+
+  url.searchParams.set("pagina", 3);
+  url.searchParams.set("alumne", "Núria &amp; Ona");
+  url.searchParams.delete("curs");
+  url.hash = "";
+  console.log(url.href);
+
+  for (const [nom, valor] of url.searchParams) {
+    console.log(nom, "=", valor);
+  }
+
+  console.log(URL.canParse("exemple.cat"), URL.canParse("https://exemple.cat"));
+  console.log(new URL("../img/logo.png", "https://exemple.cat/cursos/js.html").href);
+
+  console.log("location d'aquest quadre:", location.href);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Prem el botó i respon de maneres diferents (també cancel·lant).</p>
+      <div class="editor" data-titol="Prova-ho: finestres de diàleg" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;button id="boto"&gt;Pregunta&lt;/button&gt;
+&lt;p id="resultat"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById("boto").addEventListener("click", () =&gt; {
+    const nom = prompt("Com et dius?", "Ona");
+    if (nom === null) {
+      document.getElementById("resultat").textContent = "Has cancel·lat.";
+      return;
+    }
+    const segur = confirm("Et dius " + nom + "?");
+    document.getElementById("resultat").textContent = segur ? "Hola, " + nom + "!" : "Doncs torna-hi.";
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Tractar els paràmetres com a números</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const curs = url.searchParams.get("curs");
+if (curs === 2) { ... }   // mai: és "2"</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const curs = Number(url.searchParams.get("curs"));
+if (curs === 2) { ... }</code></pre>
+          <p><code>searchParams.get</code> sempre torna text (o <code>null</code>).</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Construir adreces enganxant textos</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const adreca = base + "?alumne=" + nom;   // "Núria &amp; Ona" la trenca</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const url = new URL(base);
+url.searchParams.set("alumne", nom);
+const adreca = url.href;</code></pre>
+          <p><code>URL</code> i <code>URLSearchParams</code> codifiquen bé els caràcters especials.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Pensar que document.cookie és una sola galeta</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>document.cookie = "tema=fosc; curs=2";   // només desa tema</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>document.cookie = "tema=fosc";
+document.cookie = "curs=2";</code></pre>
+          <p>Cada assignació desa una galeta; el que va després del <code>;</code> són opcions.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Decidir segons userAgent</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>if (navigator.userAgent.includes("Chrome")) { ... }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>if ("clipboard" in navigator) { ... }</code></pre>
+          <p>Comprova la funcionalitat, no el navegador.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>window</code> és l'objecte global del navegador; el BOM són els objectes com <code>location</code>, <code>history</code>, <code>navigator</code> i <code>screen</code>.</li>
+          <li><code>innerWidth</code>/<code>innerHeight</code> són la mida del viewport; <code>screen</code> és la de la pantalla.</li>
+          <li><code>location</code> és l'adreça actual (<code>href</code>, <code>pathname</code>, <code>search</code>, <code>hash</code>...); <code>assign</code>, <code>replace</code> i <code>reload</code> hi naveguen.</li>
+          <li><code>new URL(text)</code> i <code>url.searchParams</code> (<code>get</code>, <code>set</code>, <code>has</code>, <code>delete</code>) llegeixen i construeixen adreces codificant bé.</li>
+          <li><code>history.back()</code>, <code>forward()</code> i <code>go(n)</code> mouen per l'historial.</li>
+          <li><code>alert</code>, <code>confirm</code> (true/false) i <code>prompt</code> (text o null) aturen la pàgina.</li>
+          <li><code>document.cookie</code> llegeix totes les galetes en un text i n'escriu una per assignació.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "(function(){ const f = llegeixFiltre(&#39;https://exemple.cat/notes?alumne=Marta+Vidal&amp;curs=2&amp;pagina=3&#39;); return !!f &amp;&amp; f.alumne === &#39;Marta Vidal&#39; &amp;&amp; f.curs === 2 &amp;&amp; f.pagina === 3; })()", "missatge": "llegeixFiltre llegeix alumne, curs i pàgina (curs i pàgina com a números)"},
+          {"js": "(function(){ const f = llegeixFiltre(&#39;https://exemple.cat/notes?curs=1&amp;alumne=N%C3%BAria%20%26%20Ona&#39;); return !!f &amp;&amp; f.alumne === &#39;Núria &amp; Ona&#39; &amp;&amp; f.curs === 1 &amp;&amp; f.pagina === 1; })()", "missatge": "Sense pagina, llegeixFiltre posa pagina 1 (i descodifica bé l&#39;alumne)"},
+          {"js": "creaEnllac(&#39;https://exemple.cat/notes&#39;, { alumne: &#39;Pau Soler&#39;, curs: 1 }) === &#39;https://exemple.cat/notes?alumne=Pau+Soler&amp;curs=1&#39;", "missatge": "creaEnllac crea l&#39;adreça amb els paràmetres"},
+          {"js": "creaEnllac(&#39;https://exemple.cat/notes&#39;, { alumne: &#39;Núria &amp; Ona&#39; }) === &#39;https://exemple.cat/notes?alumne=N%C3%BAria+%26+Ona&#39;", "missatge": "creaEnllac codifica bé els caràcters especials"},
+          {"js": "creaEnllac(&#39;https://exemple.cat/notes?pagina=2&#39;, { curs: 3 }) === &#39;https://exemple.cat/notes?pagina=2&amp;curs=3&#39;", "missatge": "creaEnllac manté els paràmetres que ja tenia la base"},
+          {"consola": "https://exemple.cat/notes?alumne=Laia+Puig&amp;curs=2", "exacte": true, "missatge": "La consola mostra l&#39;enllaç de Laia Puig"},
+          {"patro": "new URL(", "missatge": "Fas servir new URL"},
+          {"patro": "searchParams", "missatge": "Fas servir searchParams"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Enllaços amb filtres</h3>
+        <p>La pàgina de notes de l'Institut Exemple fa servir adreces com aquesta:</p>
+      <p><code>https://exemple.cat/notes?alumne=Marta+Vidal&amp;curs=2&amp;pagina=3</code></p>
+      <p>Escriu dues funcions fent servir <code>URL</code> i <code>searchParams</code>:</p>
+      <ol>
+        <li><code>llegeixFiltre(adreca)</code>: rep l'adreça com a text i torna un objecte amb <code>alumne</code> (text), <code>curs</code> (<strong>número</strong>) i <code>pagina</code> (<strong>número</strong>). Si l'adreça no porta <code>pagina</code>, ha de ser <strong>1</strong>. Per a l'adreça de dalt, torna <code>{ alumne: "Marta Vidal", curs: 2, pagina: 3 }</code>.</li>
+        <li><code>creaEnllac(base, filtre)</code>: rep una adreça i un objecte, i torna l'adreça (text) amb un paràmetre per cada propietat de l'objecte. Si la base ja tenia paràmetres, s'han de mantenir. Per exemple, <code>creaEnllac("https://exemple.cat/notes", { alumne: "Pau Soler", curs: 1 })</code> torna <code>"https://exemple.cat/notes?alumne=Pau+Soler&amp;curs=1"</code>.</li>
+      </ol>
+      <p>Al final, mostra a la consola l'enllaç per a l'alumne <strong>Laia Puig</strong> del curs <strong>2</strong>, amb la base <code>https://exemple.cat/notes</code>.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  function llegeixFiltre(adreca) {
+
+  }
+
+  function creaEnllac(base, filtre) {
+
+  }
+
+  // Mostra l'enllaç de Laia Puig, curs 2
+
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>A <code>llegeixFiltre</code>: <code>const url = new URL(adreca);</code> i després <code>url.searchParams.get("alumne")</code>. Per al curs, <code>Number(...)</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Per a la pàgina: <code>url.searchParams.has("pagina") ? Number(url.searchParams.get("pagina")) : 1</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>A <code>creaEnllac</code>: <code>const url = new URL(base);</code> i recorre l'objecte amb <code>for (const [nom, valor] of Object.entries(filtre))</code>, fent <code>url.searchParams.set(nom, valor)</code>. Torna <code>url.href</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  function llegeixFiltre(adreca) {
+    const url = new URL(adreca);
+    const params = url.searchParams;
+    return {
+      alumne: params.get("alumne"),
+      curs: Number(params.get("curs")),
+      pagina: params.has("pagina") ? Number(params.get("pagina")) : 1
+    };
+  }
+
+  function creaEnllac(base, filtre) {
+    const url = new URL(base);
+    for (const [nom, valor] of Object.entries(filtre)) {
+      url.searchParams.set(nom, valor);
+    }
+    return url.href;
+  }
+
+  console.log(creaEnllac("https://exemple.cat/notes", { alumne: "Laia Puig", curs: 2 }));
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>new URL</code> separa l'adreça en parts i <code>searchParams</code> dona els paràmetres ja descodificats (<code>+</code> i <code>%20</code> tornen a ser espais), però sempre com a text, per això cal <code>Number</code>. <code>has</code> permet posar un valor per defecte. A <code>creaEnllac</code>, <code>set</code> afegeix cada paràmetre i el codifica, sense perdre els que ja hi havia; <code>href</code> torna l'adreça completa com a text.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>1. Quina d'aquestes variables globals es converteix en una propietat de <code>window</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> let x = 1;</label>
+          <label><input type="radio" name="q1" value="b"> const x = 1;</label>
+          <label><input type="radio" name="q1" value="c"> var x = 1;</label>
+          <label><input type="radio" name="q1" value="d"> class X {}</label>
+          <p class="explicacio">let, const i class no creen propietats de window.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Per a <code>https://exemple.cat/notes?curs=2#final</code>, què val <code>location.search</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> "curs=2"</label>
+          <label><input type="radio" name="q2" value="b"> "?curs=2"</label>
+          <label><input type="radio" name="q2" value="c"> "#final"</label>
+          <label><input type="radio" name="q2" value="d"> "/notes"</label>
+          <p class="explicacio">search inclou el signe ?.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què torna <code>new URL("https://exemple.cat/?n=7").searchParams.get("n")</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> 7 (número)</label>
+          <label><input type="radio" name="q3" value="b"> "7" (text)</label>
+          <label><input type="radio" name="q3" value="c"> null</label>
+          <label><input type="radio" name="q3" value="d"> ["7"]</label>
+          <p class="explicacio">Els paràmetres sempre són text.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què torna <code>confirm("Segur?")</code> si l'usuari prem Cancel·la?</legend>
+          <label><input type="radio" name="q4" value="a"> null</label>
+          <label><input type="radio" name="q4" value="b"> false</label>
+          <label><input type="radio" name="q4" value="c"> ""</label>
+          <label><input type="radio" name="q4" value="d"> undefined</label>
+          <p class="explicacio">prompt sí que torna null quan es cancel·la.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Què fa <code>document.cookie = "tema=fosc";</code> si ja hi havia altres galetes?</legend>
+          <label><input type="radio" name="q5" value="a"> Les esborra totes i deixa només tema</label>
+          <label><input type="radio" name="q5" value="b"> Crea o canvia la galeta tema i manté les altres</label>
+          <label><input type="radio" name="q5" value="c"> Dona un error</label>
+          <label><input type="radio" name="q5" value="d"> No fa res</label>
+          <p class="explicacio">Cada assignació afecta una sola galeta.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window">MDN: Window</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/URL">MDN: URL</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams">MDN: URLSearchParams</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/cookie">MDN: Document.cookie</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

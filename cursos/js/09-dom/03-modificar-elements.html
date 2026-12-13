@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modificar elements · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Canviar la pàgina des de JavaScript: el text (textContent, innerHTML i els riscos de seguretat), els atributs i data-*, les classes amb classList, els estils, i crear, inserir, moure i esborrar elements.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-09-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Modificar elements</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="70"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Canviar el text d'un element amb <code>textContent</code> i saber quan (no) fer servir <code>innerHTML</code>.</li>
+          <li>Llegir i canviar atributs, i fer servir els atributs <code>data-*</code> amb <code>dataset</code>.</li>
+          <li>Afegir, treure i alternar classes amb <code>classList</code>.</li>
+          <li>Canviar estils amb <code>style</code> i llegir l'estil final amb <code>getComputedStyle</code>.</li>
+          <li>Crear elements amb <code>createElement</code>, inserir-los, moure'ls i esborrar-los.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="text">El text: textContent</h2>
+      <p><strong><code>textContent</code></strong> llegeix o canvia <strong>tot el text</strong> d'un element. En assignar-hi un valor, substitueix tot el contingut de l'element per aquest text:</p>
+      <pre><code>const titol = document.querySelector("h1");
+titol.textContent;                   // llegeix el text
+titol.textContent = "Nou títol";     // el canvia</code></pre>
+      <p>El text s'insereix <strong>tal qual</strong>: si conté <code>&lt;b&gt;</code>, es veu literalment <code>&lt;b&gt;</code> a la pàgina, no es converteix en negreta. Això és exactament el que vols quan el text ve de l'usuari o d'una font externa.</p>
+      <p>També hi ha <code>innerText</code>, que torna el text <strong>tal com es veu</strong> (sense el text ocult per CSS i respectant els salts de línia visuals). És més lent perquè ha de calcular l'estil; en general, fes servir <code>textContent</code>.</p>
+      <h2 id="innerhtml">innerHTML i la seguretat</h2>
+      <p><strong><code>innerHTML</code></strong> llegeix o canvia el contingut com a <strong>codi HTML</strong>: les etiquetes s'interpreten.</p>
+      <pre><code>caixa.innerHTML = "&lt;strong&gt;Atenció:&lt;/strong&gt; canvi d'horari";</code></pre>
+      <p>És còmode, però té dos problemes:</p>
+      <ol>
+        <li><strong>Seguretat.</strong> Si el text ve de l'usuari (un formulari, la URL, una base de dades...), algú pot posar-hi HTML maliciós que s'executarà a la pàgina d'altres persones. És l'atac <strong>XSS</strong> (<em>Cross-Site Scripting</em>), un dels més habituals a la web. Per exemple, un nom com <code>&lt;img src=x onerror="..."&gt;</code> executaria codi.</li>
+        <li><strong>Rendiment i efectes secundaris.</strong> Assignar <code>innerHTML</code> destrueix i torna a crear tots els elements de dins, que perden els seus esdeveniments i l'estat (el text escrit en un <code>input</code>, per exemple).</li>
+      </ol>
+      <p>La norma: per a <strong>text</strong>, sempre <code>textContent</code>. Fes servir <code>innerHTML</code> només amb HTML <strong>escrit per tu</strong>, mai amb dades de fora. Per construir estructures, millor <code>createElement</code> (més avall).</p>
+      <h2 id="atributs">Atributs</h2>
+      <pre><code>const enllac = document.querySelector("a");
+
+enllac.getAttribute("href");                       // llegir
+enllac.setAttribute("href", "https://exemple.cat"); // canviar o afegir
+enllac.hasAttribute("target");                     // true o false
+enllac.removeAttribute("target");                  // treure</code></pre>
+      <p>Els atributs habituals també són <strong>propietats</strong> de l'objecte, que és més curt:</p>
+      <pre><code>enllac.href = "https://exemple.cat";
+imatge.src = "logo.png";
+imatge.alt = "Logotip de l'institut";
+input.value = "Marta";
+boto.disabled = true;         // atributs booleans: true o false
+casella.checked = false;</code></pre>
+      <p>Compte amb un parell de diferències: la propietat <code>href</code> torna l'adreça <strong>completa</strong> (<code>https://...</code>), mentre que <code>getAttribute("href")</code> torna el text escrit a l'HTML; i l'atribut <code>class</code> és la propietat <code>className</code> (millor, <code>classList</code>).</p>
+      <h2 id="dataset">Atributs data-*</h2>
+      <p>Els atributs que comencen per <strong><code>data-</code></strong> serveixen per guardar dades pròpies a l'HTML. Es llegeixen i s'escriuen amb <strong><code>dataset</code></strong>, sense el <code>data-</code> i amb el nom en camelCase:</p>
+      <pre><code>&lt;li data-id="7" data-preu-final="12.5"&gt;Samarreta&lt;/li&gt;
+
+item.dataset.id;          // "7" (sempre és text)
+item.dataset.preuFinal;   // "12.5": data-preu-final → preuFinal
+item.dataset.estoc = "3"; // crea data-estoc="3"</code></pre>
+      <h2 id="classlist">Classes: classList</h2>
+      <p>La manera recomanada de canviar l'aspecte d'un element és <strong>canviar-li les classes</strong> i deixar l'estil al CSS:</p>
+      <pre><code>const caixa = document.querySelector(".avis");
+
+caixa.classList.add("visible");          // afegeix
+caixa.classList.remove("error");         // treu
+caixa.classList.toggle("obert");         // si hi és la treu, si no hi és l'afegeix
+caixa.classList.toggle("fosc", true);    // la força (true: afegir; false: treure)
+caixa.classList.contains("visible");     // true o false
+caixa.classList.replace("vell", "nou");  // substitueix</code></pre>
+      <p>Així el JavaScript només diu <strong>quin estat</strong> té l'element, i el CSS decideix com es veu cada estat (amb transicions i animacions, si vols).</p>
+      <h2 id="style">Estils: style</h2>
+      <p>La propietat <strong><code>style</code></strong> canvia l'estil <strong>en línia</strong> d'un element (com l'atribut <code>style</code> de l'HTML). Els noms de propietat CSS amb guió s'escriuen en <strong>camelCase</strong>, i els valors són textos amb unitats:</p>
+      <pre><code>caixa.style.backgroundColor = "lightyellow";   // background-color
+caixa.style.marginTop = "2rem";                // margin-top
+caixa.style.display = "none";                  // amagar
+caixa.style.display = "";                      // treure l'estil en línia
+caixa.style.setProperty("--color-principal", "teal");   // variables CSS</code></pre>
+      <p><code>element.style</code> només llegeix l'estil <strong>en línia</strong>, no el del full d'estils. Per saber l'estil que s'aplica de veritat, fes servir <strong><code>getComputedStyle</code></strong>:</p>
+      <pre><code>getComputedStyle(caixa).fontSize;   // "16px", encara que vingui del CSS</code></pre>
+      <p>Per amagar o mostrar, també pots fer servir l'atribut <code>hidden</code>: <code>caixa.hidden = true</code>.</p>
+      <h2 id="crear">Crear i inserir elements</h2>
+      <p>Per afegir contingut nou a la pàgina, crea l'element, configura'l i insereix-lo:</p>
+      <pre><code>const item = document.createElement("li");   // 1. crear (encara no és a la pàgina)
+item.textContent = "Nova tasca";              // 2. configurar
+item.classList.add("pendent");
+document.querySelector("#tasques").append(item);   // 3. inserir</code></pre>
+      <p>Els mètodes per inserir, relatius a un element de referència:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Mètode</th><th>On l'insereix</th></tr></thead>
+  <tbody>
+    <tr><td><code>pare.append(...)</code></td><td>Al final de dins</td></tr>
+    <tr><td><code>pare.prepend(...)</code></td><td>Al principi de dins</td></tr>
+    <tr><td><code>element.before(...)</code></td><td>Just abans de l'element (fora)</td></tr>
+    <tr><td><code>element.after(...)</code></td><td>Just després de l'element (fora)</td></tr>
+    <tr><td><code>element.replaceWith(...)</code></td><td>En lloc de l'element</td></tr>
+    <tr><td><code>pare.replaceChildren(...)</code></td><td>Substitueix tot el contingut (sense arguments, el buida)</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Tots accepten diversos elements i també textos: <code>p.append("Hola, ", negreta, "!")</code>. En codi antic veuràs <code>appendChild</code> i <code>insertBefore</code>, que fan el mateix amb un sol node.</p>
+      <p>Si insereixes un element que <strong>ja és a la pàgina</strong>, no es copia: es <strong>mou</strong> al lloc nou. Per copiar-lo, <code>element.cloneNode(true)</code> (el <code>true</code> copia també el contingut).</p>
+      <p>Per a HTML escrit per tu hi ha <code>insertAdjacentHTML(posicio, html)</code>, amb les posicions <code>"beforebegin"</code>, <code>"afterbegin"</code>, <code>"beforeend"</code> i <code>"afterend"</code>. Té els mateixos riscos que <code>innerHTML</code>.</p>
+      <h2 id="esborrar">Esborrar</h2>
+      <pre><code>element.remove();              // l'esborra de la pàgina
+llista.replaceChildren();      // buida la llista</code></pre>
+      <h2 id="moltes">Moltes insercions</h2>
+      <p>Cada canvi del DOM pot obligar el navegador a tornar a calcular la pàgina. Si has d'afegir molts elements, prepara'ls tots i insereix-los d'una vegada: <code>llista.append(...elements)</code>, o fes servir un <code>DocumentFragment</code> (<code>document.createDocumentFragment()</code>), un contenidor temporal que no és a la pàgina.</p>
+      <p>L'element HTML <code>&lt;template&gt;</code> també ajuda: conté un tros d'HTML que no es mostra i que pots clonar (<code>plantilla.content.cloneNode(true)</code>) tantes vegades com calgui.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>El mateix text, inserit de dues maneres. Quina és segura amb dades de l'usuari?</p>
+      <div class="editor" data-titol="Prova-ho: textContent o innerHTML" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;p id="a"&gt;&lt;/p&gt;
+&lt;p id="b"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const nom = "&lt;em&gt;Marta&lt;/em&gt;";
+  document.getElementById("a").textContent = "Hola, " + nom;
+  document.getElementById("b").innerHTML = "Hola, " + nom;
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Fes clic al botó diverses vegades.</p>
+      <div class="editor" data-titol="Prova-ho: classes, atributs i estils" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;style&gt;
+  .avis { padding: 1rem; border: 2px solid gray; }
+  .avis.important { border-color: crimson; background: #fde8e8; }
+&lt;/style&gt;
+
+&lt;div class="avis" data-nivell="1"&gt;Recorda portar el portàtil.&lt;/div&gt;
+&lt;button id="boto"&gt;Canvia&lt;/button&gt;
+
+&lt;script&gt;
+  const avis = document.querySelector(".avis");
+
+  document.getElementById("boto").addEventListener("click", () =&gt; {
+    const important = avis.classList.toggle("important");
+    avis.dataset.nivell = important ? "2" : "1";
+    avis.style.fontWeight = important ? "bold" : "";
+    console.log("Classes:", avis.className, "| data-nivell:", avis.getAttribute("data-nivell"));
+    console.log("Mida de lletra:", getComputedStyle(avis).fontSize);
+  });
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Afegeix més noms a l'array. Prova <code>prepend</code> en lloc d'<code>append</code>.</p>
+      <div class="editor" data-titol="Prova-ho: crear elements" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;ul id="llista"&gt;&lt;/ul&gt;
+&lt;button id="buida"&gt;Buida&lt;/button&gt;
+
+&lt;script&gt;
+  const llista = document.getElementById("llista");
+  const noms = ["Marta Vidal", "Pau Soler", "Laia Puig"];
+
+  for (const nom of noms) {
+    const li = document.createElement("li");
+    li.textContent = nom;
+    llista.append(li);
+  }
+
+  const primer = llista.firstElementChild;
+  primer.after(primer.cloneNode(true));
+  llista.lastElementChild.remove();
+
+  document.getElementById("buida").addEventListener("click", () =&gt; {
+    llista.replaceChildren();
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>innerHTML amb dades de l'usuari</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>salutacio.innerHTML = "Hola, " + input.value;   // risc d'XSS</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>salutacio.textContent = "Hola, " + input.value;</code></pre>
+          <p>Amb <code>textContent</code>, el que escrigui l'usuari mai s'interpreta com a HTML.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Noms CSS amb guió a style</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>caixa.style.background-color = "red";   // SyntaxError</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>caixa.style.backgroundColor = "red";</code></pre>
+          <p>Al JavaScript, en camelCase.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Valors sense unitats</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>caixa.style.width = 200;   // no fa res</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>caixa.style.width = "200px";</code></pre>
+          <p>Els valors són textos de CSS, amb unitats.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Crear l'element i no inserir-lo</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const p = document.createElement("p");
+p.textContent = "Hola";   // no surt enlloc</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const p = document.createElement("p");
+p.textContent = "Hola";
+document.body.append(p);</code></pre>
+          <p><code>createElement</code> només el crea: cal posar-lo a la pàgina.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>textContent</code> canvia el text de manera segura; <code>innerHTML</code> interpreta HTML (risc d'XSS amb dades de fora).</li>
+          <li><code>getAttribute</code>, <code>setAttribute</code>, <code>removeAttribute</code> o les propietats (<code>href</code>, <code>src</code>, <code>value</code>, <code>disabled</code>...).</li>
+          <li><code>dataset</code> llegeix i escriu els atributs <code>data-*</code> (en camelCase).</li>
+          <li><code>classList.add</code>, <code>remove</code>, <code>toggle</code>, <code>contains</code>: canvia classes i deixa l'estil al CSS.</li>
+          <li><code>style.propietatEnCamelCase = "valor"</code> per a l'estil en línia; <code>getComputedStyle</code> per a l'estil final.</li>
+          <li><code>createElement</code> + <code>append</code>/<code>prepend</code>/<code>before</code>/<code>after</code>; <code>remove</code> esborra; inserir un element existent el mou.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "document.querySelectorAll(&#39;#tasques > li&#39;).length === 4", "missatge": "#tasques té 4 elements li"},
+          {"js": "[...document.querySelectorAll(&#39;#tasques > li&#39;)].map((li) => li.dataset.id).join(&#39;,&#39;) === &#39;1,2,3,4&#39;", "missatge": "Cada li té el data-id de la seva tasca, en ordre"},
+          {"js": "[...document.querySelectorAll(&#39;#tasques > li&#39;)].map((li) => li.classList.contains(&#39;feta&#39;)).join(&#39;,&#39;) === &#39;true,false,true,false&#39;", "missatge": "Les tasques fetes (i només aquestes) tenen la classe feta"},
+          {"js": "document.querySelectorAll(&#39;#tasques li&#39;)[1].textContent === \"Fer l&#39;activitat de <b>formularis</b>\" &amp;&amp; document.querySelector(&#39;#tasques b&#39;) === null", "missatge": "El text s&#39;insereix com a text (el <b> es veu, no fa negreta)"},
+          {"js": "document.querySelectorAll(&#39;#tasques li&#39;)[0].textContent === &#39;Repassar el DOM&#39;", "missatge": "Cada li té el text de la tasca"},
+          {"js": "document.getElementById(&#39;comptador&#39;).textContent.trim() === &#39;2 de 4 fetes&#39;", "missatge": "#comptador mostra «2 de 4 fetes»"},
+          {"noConte": "innerHTML", "missatge": "No fas servir innerHTML"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La llista de tasques</h3>
+        <p>Fes que el programa mostri les tasques de l'array dins de <code>#tasques</code>:</p>
+      <ol>
+        <li>Per a cada tasca, crea un <code>li</code> amb el <strong>text</strong> de la tasca (amb <code>textContent</code>: el <code>&lt;b&gt;</code> de la segona tasca s'ha de veure com a text, no com a negreta).</li>
+        <li>Posa-li l'atribut <strong><code>data-id</code></strong> amb l'<code>id</code> de la tasca.</li>
+        <li>Si la tasca està feta, afegeix-li la classe <strong><code>feta</code></strong>.</li>
+        <li>A <code>#comptador</code>, mostra quantes n'hi ha de fetes: <strong>2 de 4 fetes</strong>.</li>
+      </ol>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  .feta { text-decoration: line-through; color: gray; }
+&lt;/style&gt;
+
+&lt;ul id="tasques"&gt;&lt;/ul&gt;
+&lt;p id="comptador"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const tasques = [
+    { id: 1, text: "Repassar el DOM", feta: true },
+    { id: 2, text: "Fer l'activitat de &lt;b&gt;formularis&lt;/b&gt;", feta: false },
+    { id: 3, text: "Llegir sobre esdeveniments", feta: true },
+    { id: 4, text: "Preparar l'examen", feta: false }
+  ];
+
+  // Escriu aquí el teu codi
+
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Guarda la llista: <code>const llista = document.getElementById("tasques");</code> i recorre les tasques amb <code>for (const tasca of tasques) { ... }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Dins del bucle: <code>const li = document.createElement("li");</code>, <code>li.textContent = tasca.text;</code>, <code>li.dataset.id = tasca.id;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>if (tasca.feta) li.classList.add("feta");</code> i, al final, <code>llista.append(li);</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 4</summary>
+          <div><p>Per al comptador: <code>tasques.filter((t) =&gt; t.feta).length</code> i una plantilla de text.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  .feta { text-decoration: line-through; color: gray; }
+&lt;/style&gt;
+
+&lt;ul id="tasques"&gt;&lt;/ul&gt;
+&lt;p id="comptador"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const tasques = [
+    { id: 1, text: "Repassar el DOM", feta: true },
+    { id: 2, text: "Fer l'activitat de &lt;b&gt;formularis&lt;/b&gt;", feta: false },
+    { id: 3, text: "Llegir sobre esdeveniments", feta: true },
+    { id: 4, text: "Preparar l'examen", feta: false }
+  ];
+
+  const llista = document.getElementById("tasques");
+
+  for (const tasca of tasques) {
+    const li = document.createElement("li");
+    li.textContent = tasca.text;
+    li.dataset.id = tasca.id;
+    if (tasca.feta) {
+      li.classList.add("feta");
+    }
+    llista.append(li);
+  }
+
+  const fetes = tasques.filter((t) =&gt; t.feta).length;
+  document.getElementById("comptador").textContent = `${fetes} de ${tasques.length} fetes`;
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Per a cada tasca es crea un element nou, es configura (text, atribut i classe) i s'insereix a la llista. <code>textContent</code> garanteix que el text es mostri tal qual, encara que contingui etiquetes, i <code>dataset.id</code> crea l'atribut <code>data-id</code>. L'estil de les tasques fetes el decideix el CSS a partir de la classe <code>feta</code>. El comptador es calcula a partir de les dades, no comptant a mà.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quina propietat és segura per mostrar un text escrit per l'usuari?</legend>
+          <label><input type="radio" name="q1" value="a"> innerHTML</label>
+          <label><input type="radio" name="q1" value="b"> textContent</label>
+          <label><input type="radio" name="q1" value="c"> outerHTML</label>
+          <label><input type="radio" name="q1" value="d"> insertAdjacentHTML</label>
+          <p class="explicacio">No interpreta HTML: evita l'XSS.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Com es llegeix l'atribut <code>data-preu-final</code> amb dataset?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>dataset.preu-final</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>dataset["data-preu-final"]</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>dataset.preuFinal</code></label>
+          <label><input type="radio" name="q2" value="d"> <code>dataset.PreuFinal</code></label>
+          <p class="explicacio">Sense data- i en camelCase.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>3. Què fa <code>classList.toggle("obert")</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Sempre afegeix la classe</label>
+          <label><input type="radio" name="q3" value="b"> Sempre la treu</label>
+          <label><input type="radio" name="q3" value="c"> L'afegeix si no hi és i la treu si hi és</label>
+          <label><input type="radio" name="q3" value="d"> Comprova si hi és</label>
+          <p class="explicacio">I torna true si l'ha afegit.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Com s'escriu <code>font-size</code> amb style?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>style.font-size</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>style.fontSize</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>style.FontSize</code></label>
+          <label><input type="radio" name="q4" value="d"> <code>style[font-size]</code></label>
+          <p class="explicacio">Les propietats amb guió, en camelCase.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Què passa si fas <code>append</code> d'un element que ja és a la pàgina?</legend>
+          <label><input type="radio" name="q5" value="a"> Es duplica</label>
+          <label><input type="radio" name="q5" value="b"> Es mou al lloc nou</label>
+          <label><input type="radio" name="q5" value="c"> Dona un error</label>
+          <label><input type="radio" name="q5" value="d"> No passa res</label>
+          <p class="explicacio">Per copiar-lo, cloneNode(true).</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>6. Què cal fer després de <code>createElement</code> perquè l'element es vegi?</legend>
+          <label><input type="radio" name="q6" value="a"> Res</label>
+          <label><input type="radio" name="q6" value="b"> Inserir-lo a la pàgina (append, before...)</label>
+          <label><input type="radio" name="q6" value="c"> Cridar show()</label>
+          <label><input type="radio" name="q6" value="d"> Posar-li un id</label>
+          <p class="explicacio">createElement només el crea en memòria.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent">MDN: Node.textContent</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML">MDN: Element.innerHTML (consideracions de seguretat)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/classList">MDN: Element.classList</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dataset">MDN: HTMLElement.dataset</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement">MDN: Document.createElement()</a></li>
+        <li><a href="https://owasp.org/www-community/attacks/xss/">OWASP: Cross Site Scripting (XSS)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

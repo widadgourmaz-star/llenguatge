@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formularis · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Com donar estil als formularis: camps d&#x27;amplada completa, padding, vores i font heretada, el focus, el text d&#x27;ajuda (placeholder), les caselles amb accent-color, l&#x27;àrea de text redimensionable i els camps no vàlids amb :invalid i :user-invalid.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-05-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Formularis</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com fer camps de text còmodes i coherents amb la resta de la pàgina.</li>
+          <li>Per què els controls no hereten la font i com arreglar-ho.</li>
+          <li>Com marcar el camp amb focus i els camps no vàlids.</li>
+          <li>Com canviar el color de caselles, botons d'opció i controls lliscants.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="camps">Camps còmodes</h2>
+      <p>Els camps del navegador són petits i senzills. Una base habitual:</p>
+      <pre><code>label {
+  display: block;          /* l'etiqueta a sobre del camp */
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+input,
+select,
+textarea {
+  box-sizing: border-box;  /* perquè el 100 % inclogui el padding */
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  font: inherit;
+}</code></pre>
+      <div class="caixa caixa-nota"><p class="caixa-titol">Els controls no hereten la font</p><p>Els navegadors donen als <code>&lt;input&gt;</code>, <code>&lt;button&gt;</code>, <code>&lt;select&gt;</code> i <code>&lt;textarea&gt;</code> una font pròpia (sovint més petita), en lloc de la de la pàgina. Per això cal <code>font: inherit</code>: així el text que escriu l'usuari té la mateixa lletra i mida que la resta.</p></div>
+      <p>Les <strong>vores</strong> dels camps han de tenir prou contrast amb el fons (3:1, segons el criteri 1.4.11 de les WCAG), perquè l'usuari vegi on ha d'escriure.</p>
+      <h2 id="focus">El focus</h2>
+      <p>El camp on s'escriu ha de ser evident. Als camps de text, <code>:focus-visible</code> també s'activa quan cliques amb el ratolí, i pots fer servir <code>:focus</code> o <code>:focus-visible</code>:</p>
+      <pre><code>input:focus,
+textarea:focus {
+  border-color: #1d4ed8;
+  outline: 3px solid #93c5fd;
+}</code></pre>
+      <h2 id="placeholder">El text d'ajuda: ::placeholder</h2>
+      <p>El pseudoelement <code>::placeholder</code> dona estil al text d'exemple que hi ha dins d'un camp buit:</p>
+      <pre><code>::placeholder {
+  color: #6b7280;
+}</code></pre>
+      <p>Dos avisos: el gris clar que posen molts dissenys no té prou contrast, i el <code>placeholder</code> <strong>no substitueix</strong> l'etiqueta: desapareix quan escrius, i aleshores ja no saps què demanava el camp.</p>
+      <h2 id="textarea">L'àrea de text: resize</h2>
+      <p>Per defecte, l'usuari pot redimensionar un <code>&lt;textarea&gt;</code> en totes direccions, i pot trencar el disseny si el fa més ample. <code>resize: vertical</code> només el deixa créixer cap avall:</p>
+      <pre><code>textarea {
+  resize: vertical;
+  min-height: 6rem;
+}</code></pre>
+      <h2 id="accent">Caselles i opcions: accent-color</h2>
+      <p>Les caselles (<code>checkbox</code>), els botons d'opció (<code>radio</code>), els controls lliscants (<code>range</code>) i les barres de progrés són difícils d'estilitzar. <code>accent-color</code> en canvia el color principal mantenint el control del navegador (i tota la seva accessibilitat):</p>
+      <pre><code>form {
+  accent-color: #0f766e;
+}</code></pre>
+      <h2 id="validacio">Camps no vàlids: :invalid i :user-invalid</h2>
+      <p>El navegador valida els camps amb <code>required</code>, <code>type="email"</code>, <code>minlength</code>... (curs d'HTML). Hi ha pseudoclasses per donar-los estil:</p>
+      <ul>
+  <li><code>:invalid</code>: el camp no és vàlid <strong>ara mateix</strong>. Problema: un camp obligatori buit ja és invàlid en carregar la pàgina, i sortiria en vermell abans que l'usuari hi hagi escrit res.</li>
+  <li><code>:user-invalid</code>: el camp no és vàlid <strong>i l'usuari ja hi ha interactuat</strong> (n'ha sortit o ha intentat enviar el formulari). És la que normalment vols. Funciona a tots els navegadors actuals.</li>
+  <li><code>:valid</code>, <code>:required</code>, <code>:optional</code>, <code>:disabled</code>, <code>:checked</code>: altres estats útils.</li>
+</ul>
+      <pre><code>input:user-invalid {
+  border-color: crimson;
+}</code></pre>
+      <p>Recorda que el color sol no n'hi ha prou: el missatge d'error ha de ser text.</p>
+      <h2 id="appearance">appearance: none</h2>
+      <p><code>appearance: none</code> treu l'estil propi del sistema d'un control (per exemple, la fletxa d'un <code>&lt;select&gt;</code>), perquè el puguis dibuixar tu. Fes-ho només si després el tornes a fer clar i usable: el control continua funcionant, però tota la part visual passa a ser responsabilitat teva.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Escriu un correu incorrecte i surt del camp: s'activa <code>:user-invalid</code>. Canvia <code>accent-color</code> o <code>resize</code>.</p>
+      <div class="editor" data-titol="Prova-ho: un formulari amb estil">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    max-width: 26rem;
+  }
+  form {
+    accent-color: #0f766e;
+  }
+  .camp {
+    margin-bottom: 14px;
+  }
+  label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  input:not([type="checkbox"]),
+  textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+    font: inherit;
+  }
+  input:focus,
+  textarea:focus {
+    border-color: #1d4ed8;
+    outline: 3px solid #93c5fd;
+  }
+  input:user-invalid {
+    border-color: crimson;
+  }
+  ::placeholder {
+    color: #6b7280;
+  }
+  textarea {
+    resize: vertical;
+    min-height: 5rem;
+  }
+  .casella label {
+    display: inline;
+    font-weight: normal;
+  }
+&lt;/style&gt;
+
+&lt;form&gt;
+  &lt;div class="camp"&gt;
+    &lt;label for="correu"&gt;Correu electrònic&lt;/label&gt;
+    &lt;input id="correu" type="email" required placeholder="nom@exemple.cat"&gt;
+  &lt;/div&gt;
+  &lt;div class="camp"&gt;
+    &lt;label for="missatge"&gt;Missatge&lt;/label&gt;
+    &lt;textarea id="missatge"&gt;&lt;/textarea&gt;
+  &lt;/div&gt;
+  &lt;div class="camp casella"&gt;
+    &lt;input id="avisos" type="checkbox" checked&gt;
+    &lt;label for="avisos"&gt;Vull rebre avisos&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Camps amb una lletra diferent</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>input { padding: 8px; }  /* lletra petita del navegador */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>input { padding: 8px; font: inherit; }</code></pre>
+          <p>Els controls no hereten la font de la pàgina si no ho dius.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>width: 100% sense box-sizing</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>input { width: 100%; padding: 10px; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>input { box-sizing: border-box; width: 100%; padding: 10px; }</code></pre>
+          <p>Amb <code>content-box</code>, el camp surt del contenidor.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Vermell abans d'escriure</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>input:invalid { border-color: crimson; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>input:user-invalid { border-color: crimson; }</code></pre>
+          <p><code>:invalid</code> marca els camps obligatoris buits des que es carrega la pàgina.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Placeholder en lloc d'etiqueta</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;input placeholder="Correu electrònic"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;label for="c"&gt;Correu electrònic&lt;/label&gt;
+&lt;input id="c" placeholder="nom@exemple.cat"&gt;</code></pre>
+          <p>El placeholder desapareix en escriure i sol tenir poc contrast.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Camps: <code>box-sizing: border-box</code>, <code>width: 100%</code>, padding, vora amb contrast i <code>font: inherit</code>.</li>
+          <li>Marca bé el focus; <code>::placeholder</code> amb prou contrast, i mai en lloc de l'etiqueta.</li>
+          <li><code>resize: vertical</code> als textarea; <code>accent-color</code> per a caselles, opcions i controls lliscants.</li>
+          <li><code>:user-invalid</code> marca els errors després que l'usuari interactuï; <code>:invalid</code> ho fa des del principi.</li>
+          <li><code>appearance: none</code> treu l'estil del sistema: fes-lo servir amb compte.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": "label", "propietat": "display", "valor": "block", "missatge": "label amb display: block"},
+          {"css": ["input", "textarea"], "tots": true, "propietat": "box-sizing", "valor": "border-box", "missatge": "una regla amb input i textarea i box-sizing: border-box"},
+          {"css": ["input", "textarea"], "tots": true, "propietat": "width", "valor": "100%", "missatge": "input i textarea amb width: 100%"},
+          {"css": ["input", "textarea"], "tots": true, "propietat": "padding-top", "valor": "8px", "missatge": "input i textarea amb padding: 8px"},
+          {"css": ["input", "textarea"], "tots": true, "propietat": "border-top-color", "valor": "#94a3b8", "missatge": "input i textarea amb border: 1px solid #94a3b8"},
+          {"css": ["input", "textarea"], "tots": true, "propietat": "font-family", "valor": "inherit", "missatge": "input i textarea amb font: inherit"},
+          {"css": "input:focus", "propietat": "border-top-color", "valor": "#1d4ed8", "missatge": "input:focus amb border-color: #1d4ed8"},
+          {"css": "input:user-invalid", "propietat": "border-top-color", "valor": "crimson", "missatge": "input:user-invalid amb border-color: crimson"},
+          {"css": "input:invalid", "cap": true, "missatge": "que no facis servir :invalid (marcaria els camps abans d’escriure)"},
+          {"css": "textarea", "propietat": "resize", "valor": "vertical", "missatge": "textarea amb resize: vertical"},
+          {"css": "form", "propietat": "accent-color", "valor": "#0f766e", "missatge": "form amb accent-color: #0f766e"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">El formulari d'inscripció a la marató de programació</h3>
+        <p><strong>Enunciat:</strong> dona estil al formulari:
+<ol>
+  <li><code>label</code>: <code>display: block</code>.</li>
+  <li><code>input</code> i <code>textarea</code> (en una sola regla): <code>box-sizing: border-box</code>, <code>width: 100%</code>, <code>padding: 8px</code>, <code>border: 1px solid #94a3b8</code> i <code>font: inherit</code>.</li>
+  <li><code>input:focus</code>: <code>border-color: #1d4ed8</code>.</li>
+  <li><code>input:user-invalid</code>: <code>border-color: crimson</code> (fes servir <code>:user-invalid</code>, no <code>:invalid</code>).</li>
+  <li><code>textarea</code>: <code>resize: vertical</code>.</li>
+  <li><code>form</code>: <code>accent-color: #0f766e</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;form&gt;
+  &lt;label for="nom"&gt;Nom de l'equip&lt;/label&gt;
+  &lt;input id="nom" required&gt;
+  &lt;label for="correu"&gt;Correu de contacte&lt;/label&gt;
+  &lt;input id="correu" type="email" required&gt;
+  &lt;label for="idea"&gt;Idea del projecte&lt;/label&gt;
+  &lt;textarea id="idea"&gt;&lt;/textarea&gt;
+  &lt;p&gt;&lt;input id="normes" type="checkbox" required&gt; &lt;label for="normes" style="display:inline"&gt;Accepto les normes&lt;/label&gt;&lt;/p&gt;
+&lt;/form&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Una regla per als dos: <code>input, textarea { ... }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>font: inherit;</code> fa que els camps facin servir la lletra de la pàgina.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>border-color</code> canvia el color de les quatre vores.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  form {
+    accent-color: #0f766e;
+  }
+  label {
+    display: block;
+  }
+  input,
+  textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #94a3b8;
+    font: inherit;
+  }
+  input:focus {
+    border-color: #1d4ed8;
+  }
+  input:user-invalid {
+    border-color: crimson;
+  }
+  textarea {
+    resize: vertical;
+  }
+&lt;/style&gt;
+
+&lt;form&gt;
+  &lt;label for="nom"&gt;Nom de l'equip&lt;/label&gt;
+  &lt;input id="nom" required&gt;
+  &lt;label for="correu"&gt;Correu de contacte&lt;/label&gt;
+  &lt;input id="correu" type="email" required&gt;
+  &lt;label for="idea"&gt;Idea del projecte&lt;/label&gt;
+  &lt;textarea id="idea"&gt;&lt;/textarea&gt;
+  &lt;p&gt;&lt;input id="normes" type="checkbox" required&gt; &lt;label for="normes" style="display:inline"&gt;Accepto les normes&lt;/label&gt;&lt;/p&gt;
+&lt;/form&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Els camps ocupen tota l'amplada sense sortir-ne i fan servir la lletra de la pàgina. Amb <code>:user-invalid</code>, el correu només es marca en vermell si l'usuari hi ha escrit una adreça incorrecta i n'ha sortit, no en carregar la pàgina.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>1. Per què cal <code>font: inherit</code> als camps de formulari?</legend>
+          <label><input type="radio" name="q1" value="a"> Perquè els controls no hereten la font de la pàgina</label>
+          <label><input type="radio" name="q1" value="b"> Per fer-los més grans</label>
+          <label><input type="radio" name="q1" value="c"> Perquè és obligatori a HTML5</label>
+          <p class="explicacio">El navegador els dona una font pròpia.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quina diferència hi ha entre <code>:invalid</code> i <code>:user-invalid</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Cap</label>
+          <label><input type="radio" name="q2" value="b"> <code>:user-invalid</code> només s'aplica després que l'usuari hagi interactuat amb el camp</label>
+          <label><input type="radio" name="q2" value="c"> <code>:invalid</code> només funciona amb <code>type=email</code></label>
+          <p class="explicacio"><code>:invalid</code> s'aplica fins i tot abans d'escriure-hi res.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quina propietat canvia el color d'una casella de selecció sense haver-la de redibuixar?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>color</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>accent-color</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>background-color</code></label>
+          <p class="explicacio">També funciona amb <code>radio</code>, <code>range</code> i <code>progress</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Què fa <code>resize: vertical</code> en un <code>textarea</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> L'usuari només el pot fer més alt o més baix</label>
+          <label><input type="radio" name="q4" value="b"> El fa més alt automàticament</label>
+          <label><input type="radio" name="q4" value="c"> Impedeix redimensionar-lo</label>
+          <p class="explicacio">Per impedir-ho del tot seria <code>resize: none</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Styling_web_forms">Donar estil als formularis</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/accent-color">accent-color</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:user-invalid">:user-invalid</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

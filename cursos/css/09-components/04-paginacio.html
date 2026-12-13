@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paginació · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Com fer una paginació (1, 2, 3... Següent) i una ruta de navegació (Inici / Cursos / CSS) a partir de llistes d&#x27;enllaços: en fila, amb una àrea de clic còmoda, la pàgina actual marcada i separadors fets amb CSS.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-09-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Paginació</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Quin HTML fa servir una paginació accessible.</li>
+          <li>Com donar estil als números, a la pàgina actual i als enllaços desactivats.</li>
+          <li>Com fer una ruta de navegació (breadcrumb) amb separadors de CSS.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="html">L'HTML d'una paginació</h2>
+      <pre><code>&lt;nav aria-label="Paginació"&gt;
+  &lt;ul class="paginacio"&gt;
+    &lt;li&gt;&lt;a href="?p=1"&gt;Anterior&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="?p=1"&gt;1&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="?p=2" aria-current="page"&gt;2&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="?p=3"&gt;3&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="?p=3"&gt;Següent&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+      <p>Com a la barra de navegació: <code>&lt;nav&gt;</code> amb un <code>aria-label</code> que la distingeix, una llista i <code>aria-current="page"</code> a la pàgina actual. Si els números sols poden confondre, pots afegir un text per als lectors de pantalla: <code>aria-label="Pàgina 3"</code>.</p>
+      <h2 id="css">El CSS</h2>
+      <pre><code>.paginacio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.paginacio a {
+  display: block;
+  min-width: 44px;            /* objectiu còmode (WCAG 2.5.5) */
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  text-align: center;
+  text-decoration: none;
+  color: #0f766e;
+}
+.paginacio a:hover {
+  background-color: #f0fdfa;
+}
+.paginacio a[aria-current="page"] {
+  background-color: #0f766e;
+  border-color: #0f766e;
+  color: white;
+}</code></pre>
+      <h2 id="desactivat">Anterior i Següent als extrems</h2>
+      <p>A la primera pàgina no hi ha «Anterior». Un enllaç no es pot desactivar amb <code>disabled</code>; les opcions són treure'l o posar-hi un text que no sigui enllaç:</p>
+      <pre><code>&lt;li&gt;&lt;span class="desactivat"&gt;Anterior&lt;/span&gt;&lt;/li&gt;</code></pre>
+      <pre><code>.paginacio .desactivat {
+  display: block;
+  padding: 10px 12px;
+  color: #64748b;
+}</code></pre>
+      <h2 id="ruta">La ruta de navegació (breadcrumb)</h2>
+      <p>La <strong>ruta</strong> mostra on ets dins del lloc: «Inici / Cursos / CSS». És una llista <strong>ordenada</strong> (l'ordre importa):</p>
+      <pre><code>&lt;nav aria-label="Ruta de navegació"&gt;
+  &lt;ol class="ruta"&gt;
+    &lt;li&gt;&lt;a href="/"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/cursos/"&gt;Cursos&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/cursos/css/" aria-current="page"&gt;CSS&lt;/a&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</code></pre>
+      <p>Els separadors (<code>/</code>, <code>›</code>) són decoració: millor fer-los amb CSS que escriure'ls a l'HTML, perquè així els lectors de pantalla no els llegeixen entre cada element.</p>
+      <pre><code>.ruta {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+}
+.ruta li + li::before {       /* tots els li menys el primer */
+  content: "/";
+  margin: 0 8px;
+  color: #94a3b8;
+}</code></pre>
+      <p><code>li + li</code> (combinador de germà adjacent) selecciona cada <code>li</code> que va just després d'un altre: és a dir, tots menys el primer.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia l'<code>aria-current</code> a un altre número. Canvia el separador de la ruta per <code>"›"</code>.</p>
+      <div class="editor" data-titol="Prova-ho: paginació i ruta">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .ruta {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+  }
+  .ruta li + li::before {
+    content: "/";
+    margin: 0 8px;
+    color: #94a3b8;
+  }
+  .ruta a {
+    color: #0f766e;
+  }
+  .ruta a[aria-current="page"] {
+    color: inherit;
+    text-decoration: none;
+  }
+  .paginacio {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+  }
+  .paginacio a,
+  .paginacio .desactivat {
+    display: block;
+    min-width: 44px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    text-align: center;
+    text-decoration: none;
+    color: #0f766e;
+  }
+  .paginacio .desactivat {
+    color: #64748b;
+    border-color: transparent;
+  }
+  .paginacio a:hover {
+    background-color: #f0fdfa;
+  }
+  .paginacio a[aria-current="page"] {
+    background-color: #0f766e;
+    border-color: #0f766e;
+    color: white;
+  }
+&lt;/style&gt;
+
+&lt;nav aria-label="Ruta de navegació"&gt;
+  &lt;ol class="ruta"&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Cursos&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#" aria-current="page"&gt;CSS&lt;/a&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;
+
+&lt;nav aria-label="Paginació"&gt;
+  &lt;ul class="paginacio"&gt;
+    &lt;li&gt;&lt;span class="desactivat"&gt;Anterior&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#" aria-current="page"&gt;1&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;2&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;3&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Següent&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Separadors a l'HTML</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;li&gt;&lt;a href="/"&gt;Inici&lt;/a&gt; /&lt;/li&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.ruta li + li::before { content: "/"; }</code></pre>
+          <p>Els lectors de pantalla llegirien «barra» entre cada element.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Números minúsculs</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.paginacio a { padding: 2px; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.paginacio a { min-width: 44px; padding: 10px 12px; }</code></pre>
+          <p>Els números són objectius petits: dona'ls una àrea de clic còmoda.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Marcar la pàgina actual només amb una classe</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;a class="actual" href="?p=2"&gt;2&lt;/a&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;a aria-current="page" href="?p=2"&gt;2&lt;/a&gt;</code></pre>
+          <p><code>aria-current</code> informa també els lectors de pantalla.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Paginació: <code>&lt;nav aria-label&gt;</code> + llista en fila (<code>display: flex</code>, <code>gap</code>).</li>
+          <li>Enllaços com a caixes (<code>display: block</code>, padding, <code>min-width</code>) i la pàgina actual amb <code>a[aria-current="page"]</code>.</li>
+          <li>Als extrems, «Anterior» o «Següent» com a text, no com a enllaç.</li>
+          <li>Ruta: <code>&lt;ol&gt;</code> dins d'un <code>&lt;nav&gt;</code>; separadors amb <code>li + li::before</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".paginacio", "propietat": "display", "valor": "flex", "missatge": ".paginacio amb display: flex"},
+          {"css": ".paginacio", "propietat": ["column-gap", "gap"], "valor": "6px", "missatge": ".paginacio amb gap: 6px"},
+          {"css": ".paginacio", "propietat": "list-style-type", "valor": "none", "missatge": ".paginacio amb list-style: none"},
+          {"css": ".paginacio", "propietat": "padding-left", "valor": "0", "missatge": ".paginacio amb padding: 0"},
+          {"css": ".paginacio a", "propietat": "display", "valor": "block", "missatge": ".paginacio a amb display: block"},
+          {"css": ".paginacio a", "propietat": "min-width", "valor": "44px", "missatge": ".paginacio a amb min-width: 44px"},
+          {"css": ".paginacio a", "propietat": "padding-top", "valor": "10px", "missatge": ".paginacio a amb padding: 10px"},
+          {"css": ".paginacio a", "propietat": "border-top-color", "valor": "#c7d2fe", "missatge": ".paginacio a amb border: 1px solid #c7d2fe"},
+          {"css": ".paginacio a", "propietat": "text-align", "valor": "center", "missatge": ".paginacio a amb text-align: center"},
+          {"css": ".paginacio a", "propietat": "text-decoration-line", "valor": "none", "missatge": ".paginacio a amb text-decoration: none"},
+          {"css": [".paginacio a[aria-current=\"page\"]", ".paginacio [aria-current=\"page\"]", ".paginacio a[aria-current=page]"], "propietat": "background-color", "valor": "#4338ca", "missatge": ".paginacio a[aria-current=\"page\"] amb background-color: #4338ca"},
+          {"css": [".paginacio a[aria-current=\"page\"]", ".paginacio [aria-current=\"page\"]", ".paginacio a[aria-current=page]"], "propietat": "color", "valor": "white", "missatge": "la pàgina actual amb color: white"},
+          {"css": ".ruta li + li::before", "propietat": "content", "conte": "›", "missatge": ".ruta li + li::before amb content: \"›\""},
+          {"css": ".ruta li + li::before", "propietat": "margin-left", "valor": "8px", "missatge": ".ruta li + li::before amb margin: 0 8px"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Les pàgines de notícies de l'institut</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>.paginacio</code>: <code>display: flex</code>, <code>gap: 6px</code>, <code>list-style: none</code> i <code>padding: 0</code>.</li>
+  <li><code>.paginacio a</code>: <code>display: block</code>, <code>min-width: 44px</code>, <code>padding: 10px</code>, <code>border: 1px solid #c7d2fe</code>, <code>text-align: center</code> i <code>text-decoration: none</code>.</li>
+  <li><code>.paginacio a[aria-current="page"]</code>: <code>background-color: #4338ca</code> i <code>color: white</code>.</li>
+  <li>Separadors de la ruta: <code>.ruta li + li::before</code> amb <code>content: "›"</code> i <code>margin: 0 8px</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .ruta {
+    display: flex;
+    list-style: none;
+    padding: 0;
+  }
+  .paginacio a {
+    border-radius: 6px;
+    color: #4338ca;
+  }
+&lt;/style&gt;
+
+&lt;nav aria-label="Ruta de navegació"&gt;
+  &lt;ol class="ruta"&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Notícies&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#" aria-current="page"&gt;Pàgina 2&lt;/a&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;
+
+&lt;h1&gt;Notícies&lt;/h1&gt;
+
+&lt;nav aria-label="Paginació"&gt;
+  &lt;ul class="paginacio"&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Anterior&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;1&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#" aria-current="page"&gt;2&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;3&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Següent&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>li + li</code> selecciona tots els <code>li</code> que tenen un <code>li</code> just abans: tots menys el primer.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>La pàgina actual ja té <code>aria-current="page"</code> a l'HTML: només cal el selector d'atribut.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .ruta {
+    display: flex;
+    list-style: none;
+    padding: 0;
+  }
+  .ruta li + li::before {
+    content: "›";
+    margin: 0 8px;
+  }
+  .paginacio {
+    display: flex;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+  }
+  .paginacio a {
+    display: block;
+    min-width: 44px;
+    padding: 10px;
+    border: 1px solid #c7d2fe;
+    border-radius: 6px;
+    text-align: center;
+    text-decoration: none;
+    color: #4338ca;
+  }
+  .paginacio a[aria-current="page"] {
+    background-color: #4338ca;
+    color: white;
+  }
+&lt;/style&gt;
+
+&lt;nav aria-label="Ruta de navegació"&gt;
+  &lt;ol class="ruta"&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Notícies&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#" aria-current="page"&gt;Pàgina 2&lt;/a&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;
+
+&lt;h1&gt;Notícies&lt;/h1&gt;
+
+&lt;nav aria-label="Paginació"&gt;
+  &lt;ul class="paginacio"&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Anterior&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;1&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#" aria-current="page"&gt;2&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;3&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Següent&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Els números són caixes còmodes de clicar, en fila i amb espai regular. La pàgina actual es distingeix pel fons, gràcies a l'atribut <code>aria-current</code>, que també l'anuncia als lectors de pantalla. Els separadors de la ruta són decoració de CSS: no apareixen a l'HTML.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>1. Per què la ruta de navegació és una <code>&lt;ol&gt;</code> i no una <code>&lt;ul&gt;</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Perquè l'ordre dels elements importa</label>
+          <label><input type="radio" name="q1" value="b"> Perquè les <code>&lt;ul&gt;</code> no es poden posar en fila</label>
+          <label><input type="radio" name="q1" value="c"> Per l'estil</label>
+          <p class="explicacio">Va del més general al més concret.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què selecciona <code>.ruta li + li</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> El primer <code>li</code></label>
+          <label><input type="radio" name="q2" value="b"> Tots els <code>li</code> menys el primer</label>
+          <label><input type="radio" name="q2" value="c"> Només l'últim</label>
+          <p class="explicacio">Cada <code>li</code> que té un altre <code>li</code> just abans.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Per què els separadors es fan amb CSS?</legend>
+          <label><input type="radio" name="q3" value="a"> Perquè són decoració i així els lectors de pantalla no els llegeixen</label>
+          <label><input type="radio" name="q3" value="b"> Perquè l'HTML no admet barres</label>
+          <label><input type="radio" name="q3" value="c"> Perquè ocupen menys</label>
+          <p class="explicacio">El contingut de <code>content</code> no forma part del text de la llista.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Com es marca la pàgina actual?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>aria-current="page"</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>class="actual"</code> i prou</label>
+          <label><input type="radio" name="q4" value="c"> <code>disabled</code></label>
+          <p class="explicacio">I es fa servir com a selector a CSS.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/">Ruta de navegació (WAI-ARIA APG)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current">aria-current</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

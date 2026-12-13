@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L'element picture · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Imatges adaptables: l'element picture amb source per canviar d'imatge o de format segons la pantalla, i els atributs srcset i sizes.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-04-06">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>L'element picture</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="25"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Per què una sola imatge no serveix igual per a un mòbil i per a un monitor gran.</li>
+          <li>Com oferir mides diferents de la mateixa imatge amb <code>srcset</code> i <code>sizes</code>.</li>
+          <li>Com mostrar una imatge diferent segons l'amplada de la pantalla amb <code>&lt;picture&gt;</code>.</li>
+          <li>Com oferir formats moderns (AVIF, WebP) amb un format clàssic de reserva.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="problema">El problema</h2>
+      <p>Una foto de 2000 píxels d'amplada es veu molt bé en un monitor gran, però en un mòbil de 400 píxels fa descarregar molts més bytes dels necessaris. I una foto panoràmica que en un monitor és perfecta, en un mòbil queda tan petita que no s'hi veu res. Les <strong>imatges adaptables</strong> resolen aquests dos problemes.</p>
+
+      <h2 id="srcset">Mateixa imatge, mides diferents: srcset i sizes</h2>
+      <p>Si tens la mateixa imatge en diverses mides, les pots llistar a l'atribut <code>srcset</code> de l'<code>&lt;img&gt;</code>, cadascuna amb la seva amplada real seguida de <code>w</code>. A <code>sizes</code> indiques quant ocuparà la imatge a la pantalla. Amb aquesta informació, el navegador tria el fitxer més adequat:</p>
+<pre><code>&lt;img src="img/aula-800.jpg"
+     srcset="img/aula-400.jpg 400w, img/aula-800.jpg 800w, img/aula-1600.jpg 1600w"
+     sizes="(max-width: 600px) 100vw, 800px"
+     alt="Alumnes a l'aula d'informàtica" width="800" height="533"&gt;</code></pre>
+      <ul>
+        <li><code>400w</code> vol dir «aquest fitxer fa 400 píxels d'amplada».</li>
+        <li><code>sizes</code> diu: «si la pantalla fa 600 píxels o menys, la imatge ocupa tota l'amplada (<code>100vw</code>); si no, 800 píxels».</li>
+        <li><code>src</code> és la imatge de reserva per als navegadors que no entenen <code>srcset</code>.</li>
+      </ul>
+      <p>Una variant més senzilla és indicar la <strong>densitat</strong> de la pantalla amb <code>x</code>, útil per a imatges de mida fixa com un logotip: <code>srcset="logo.png 1x, logo@2x.png 2x"</code>. Les pantalles d'alta densitat descarregaran la versió doble.</p>
+      <p>Fixa't que aquí <strong>tu no tries</strong> la imatge: el navegador decideix, tenint en compte la pantalla i fins i tot la connexió.</p>
+
+      <h2 id="picture">Imatges diferents segons la pantalla: picture</h2>
+      <p>Quan vols mostrar una imatge <strong>diferent</strong> (per exemple, una foto retallada per al mòbil), fas servir <code>&lt;picture&gt;</code>. Conté diversos <code>&lt;source&gt;</code> i, al final, un <code>&lt;img&gt;</code> obligatori:</p>
+<pre><code>&lt;picture&gt;
+  &lt;source media="(min-width: 800px)" srcset="img/pati-panoramica.jpg"&gt;
+  &lt;img src="img/pati-quadrada.jpg" alt="El pati de l'institut amb la pista de bàsquet" width="400" height="400"&gt;
+&lt;/picture&gt;</code></pre>
+      <ul>
+        <li>El navegador mira els <code>&lt;source&gt;</code> <strong>en ordre</strong> i fa servir el primer que compleix la condició de <code>media</code>.</li>
+        <li>Si cap no la compleix, es mostra l'<code>&lt;img&gt;</code>.</li>
+        <li>L'<code>&lt;img&gt;</code> és el que realment es mostra a la pàgina (el <code>&lt;source&gt;</code> només li canvia el fitxer). Per això l'<code>alt</code>, el <code>width</code> i el <code>height</code> van a l'<code>&lt;img&gt;</code>.</li>
+        <li><code>&lt;source&gt;</code> és un element buit.</li>
+      </ul>
+      <p>Aquest ús s'anomena <em>direcció d'art</em> (<i lang="en">art direction</i>): adaptar el contingut de la imatge, no només la mida.</p>
+
+      <h2 id="formats">Formats moderns amb reserva</h2>
+      <p>L'altre gran ús de <code>&lt;picture&gt;</code> és oferir formats més lleugers. Amb l'atribut <code>type</code>, el navegador salta els formats que no entén:</p>
+<pre><code>&lt;picture&gt;
+  &lt;source type="image/avif" srcset="img/equip.avif"&gt;
+  &lt;source type="image/webp" srcset="img/equip.webp"&gt;
+  &lt;img src="img/equip.jpg" alt="L'equip de robòtica amb el trofeu" width="800" height="600"&gt;
+&lt;/picture&gt;</code></pre>
+      <p>Un navegador que admet AVIF farà servir el primer fitxer; un que no, passarà al WebP, i si tampoc, al JPEG de l'<code>&lt;img&gt;</code>.</p>
+      <p>Pots combinar <code>media</code>, <code>type</code>, <code>srcset</code> i <code>sizes</code> al mateix <code>&lt;source&gt;</code>.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>La imatge depèn de l'amplada del requadre del resultat: si fa 300 píxels o més, es veu el paisatge panoràmic; si no, el quadrat. A sota del dibuix tens l'amplada actual del requadre. Canvia el <code>300px</code> per un valor més gran que aquesta amplada (per exemple, <code>900px</code>) i prem «Executa»: ara cap condició es compleix i es mostra la imatge de l'<code>&lt;img&gt;</code>, la quadrada.</p>
+      <div class="editor" data-titol="Prova-ho: picture">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false"><style>
+  img { max-width: 100%; height: auto; }
+</style>
+
+<picture>
+  <source media="(min-width: 300px)" srcset="exemple/paisatge.svg">
+  <img src="exemple/paisatge-quadrat.svg" alt="Muntanyes verdes sota un cel blau amb el sol" width="400" height="400">
+</picture>
+
+<p>Amplada actual del requadre: <strong id="amplada"></strong> píxels.</p>
+<script>
+  const mostra = () => document.getElementById("amplada").textContent = window.innerWidth;
+  mostra();
+  window.addEventListener("resize", mostra);
+</script></textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar l'img dins de picture</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;picture&gt;
+  &lt;source media="(min-width: 800px)" srcset="gran.jpg"&gt;
+  &lt;source srcset="petita.jpg"&gt;
+&lt;/picture&gt;</code></pre>
+          <p>Sense <code>&lt;img&gt;</code> no es mostra res. L'<code>&lt;img&gt;</code> és obligatori i va l'últim.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Posar l'alt al source</h3>
+          <p><code>&lt;source&gt;</code> no té <code>alt</code>. El text alternatiu va a l'<code>&lt;img&gt;</code>, que és l'element que es mostra.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Ordre dels source</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;source media="(min-width: 400px)" srcset="mitjana.jpg"&gt;
+&lt;source media="(min-width: 1000px)" srcset="gran.jpg"&gt;</code></pre>
+          <p>Una pantalla de 1200 píxels també compleix <code>min-width: 400px</code>, així que es queda amb el primer i mai arriba a <code>gran.jpg</code>. Posa primer la condició més restrictiva.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Fer servir picture quan n'hi ha prou amb srcset</h3>
+          <p>Si només canvia la mida (no el contingut ni el format), un <code>&lt;img&gt;</code> amb <code>srcset</code> i <code>sizes</code> és més senzill i deixa decidir el navegador.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Mateixa imatge en diverses mides → <code>&lt;img srcset="... 400w, ... 800w" sizes="..."&gt;</code>; decideix el navegador.</li>
+          <li>Imatge diferent segons la pantalla → <code>&lt;picture&gt;</code> amb <code>&lt;source media="..." srcset="..."&gt;</code>.</li>
+          <li>Formats moderns → <code>&lt;source type="image/avif"&gt;</code>, <code>type="image/webp"</code>...</li>
+          <li>L'<code>&lt;img&gt;</code> final és obligatori i porta <code>alt</code>, <code>width</code> i <code>height</code>.</li>
+          <li>Es fa servir el primer <code>&lt;source&gt;</code> que encaixa: l'ordre importa.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "picture", "minim": 2, "missatge": "Dos elements picture"},
+          {"selector": "picture > img:last-child[alt]:not([alt=\"\"])", "minim": 2, "missatge": "Cada picture acaba amb un img amb alt"},
+          {"selector": "picture source[media][srcset]", "missatge": "Un source amb media i srcset (direcció d’art)"},
+          {"selector": "picture source[type=\"image/avif\"][srcset]", "missatge": "Un source amb type=\"image/avif\""},
+          {"selector": "picture source[type=\"image/webp\"][srcset]", "missatge": "Un source amb type=\"image/webp\""},
+          {"selector": "source[alt]", "minim": 0, "maxim": 0, "missatge": "Cap alt als source (va a l’img)"},
+          {"selector": "picture img[width][height]", "minim": 2, "missatge": "Els img amb width i height"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">Les imatges de la web del viatge</h3>
+        <p><strong>Enunciat:</strong> fes dues imatges adaptables per a la web d'un viatge de fi de curs:</p>
+        <ol>
+          <li><strong>Capçalera amb direcció d'art:</strong> a pantalles de 700 píxels o més, <code>exemple/paisatge.svg</code> (800 × 400); a les més petites, <code>exemple/paisatge-quadrat.svg</code> (400 × 400).</li>
+          <li><strong>Foto del grup amb formats moderns:</strong> ofereix <code>img/grup.avif</code>, després <code>img/grup.webp</code> i, de reserva, <code>img/grup.jpg</code> (1200 × 800). Aquests fitxers no existeixen a l'editor; només cal que el codi sigui correcte.</li>
+        </ol>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>A la capçalera, el <code>&lt;source&gt;</code> té la imatge gran i la condició <code>media="(min-width: 700px)"</code>; l'<code>&lt;img&gt;</code> té la petita.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Per als formats, l'ordre és del més modern al més clàssic: AVIF, WebP i, a l'<code>&lt;img&gt;</code>, JPEG.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;picture&gt;
+  &lt;source media="(min-width: 700px)" srcset="exemple/paisatge.svg"&gt;
+  &lt;img src="exemple/paisatge-quadrat.svg" alt="Muntanyes del Pirineu sota un cel clar"
+       width="400" height="400"&gt;
+&lt;/picture&gt;
+
+&lt;picture&gt;
+  &lt;source type="image/avif" srcset="img/grup.avif"&gt;
+  &lt;source type="image/webp" srcset="img/grup.webp"&gt;
+  &lt;img src="img/grup.jpg" alt="Tot el grup de DAW davant del refugi"
+       width="1200" height="800" loading="lazy"&gt;
+&lt;/picture&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> a la capçalera, les pantalles amples compleixen la condició i reben la panoràmica, i la resta reben la quadrada. A la foto del grup, cada navegador agafa el primer format que entén. En tots dos casos l'<code>&lt;img&gt;</code> final porta l'<code>alt</code> i les mides, i és la reserva per a qualsevol navegador.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>1. Quin element és obligatori dins de <code>&lt;picture&gt;</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Almenys dos <code>&lt;source&gt;</code></label>
+          <label><input type="radio" name="q1" value="b"> Un <code>&lt;figcaption&gt;</code></label>
+          <label><input type="radio" name="q1" value="c"> Un <code>&lt;img&gt;</code>, al final</label>
+          <p class="explicacio">L'<code>&lt;img&gt;</code> és el que es mostra; els <code>&lt;source&gt;</code> són opcionals.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Què vol dir <code>800w</code> dins de <code>srcset</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Que aquell fitxer fa 800 píxels d'amplada</label>
+          <label><input type="radio" name="q2" value="b"> Que la imatge es mostrarà a 800 píxels</label>
+          <label><input type="radio" name="q2" value="c"> Que només es fa servir en pantalles de 800 píxels</label>
+          <p class="explicacio">És l'amplada real del fitxer. On es mostra ho diu <code>sizes</code>.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Si cap <code>&lt;source&gt;</code> compleix la seva condició, què es mostra?</legend>
+          <label><input type="radio" name="q3" value="a"> Res</label>
+          <label><input type="radio" name="q3" value="b"> La imatge de l'<code>&lt;img&gt;</code></label>
+          <label><input type="radio" name="q3" value="c"> L'últim <code>&lt;source&gt;</code></label>
+          <p class="explicacio">L'<code>&lt;img&gt;</code> és la reserva.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Només vols que els mòbils descarreguin una versió més petita de la mateixa foto. Què és més senzill?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>&lt;img&gt;</code> amb <code>srcset</code> i <code>sizes</code></label>
+          <label><input type="radio" name="q4" value="b"> Un mapa d'imatge</label>
+          <label><input type="radio" name="q4" value="c"> Una imatge de fons</label>
+          <p class="explicacio"><code>&lt;picture&gt;</code> també funcionaria, però per canviar només la mida n'hi ha prou amb <code>srcset</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/picture">L'element picture</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/source">L'element source</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images">Imatges adaptables (guia)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

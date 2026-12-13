@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Llistes ordenades · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Llistes ordenades amb ol: tipus de numeració, start, reversed, l&#x27;atribut value de li i quan l&#x27;ordre importa.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-05-06">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Llistes ordenades</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="20"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Quan fer servir una llista ordenada en lloc d'una de no ordenada.</li>
+          <li>Com canviar el tipus de numeració amb <code>type</code>.</li>
+          <li>Com començar a un altre número amb <code>start</code> i comptar cap enrere amb <code>reversed</code>.</li>
+          <li>Com canviar el número d'un element concret amb <code>value</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="ol">ol: quan l'ordre importa</h2>
+      <p>Fes servir <code>&lt;ol&gt;</code> (<i lang="en">ordered list</i>) quan l'<strong>ordre</strong> dels elements forma part del significat: els passos d'una instal·lació, un rànquing, les instruccions d'una recepta. Si canviar l'ordre canvia el sentit, és una llista ordenada.</p>
+      <pre><code>&lt;ol&gt;
+  &lt;li&gt;Descarrega l'instal·lador.&lt;/li&gt;
+  &lt;li&gt;Executa'l com a administrador.&lt;/li&gt;
+  &lt;li&gt;Reinicia l'ordinador.&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+      <p>El navegador numera els elements automàticament: no escriguis tu els números. Si afegeixes o treus un pas, la numeració s'actualitza sola. Igual que amb <code>&lt;ul&gt;</code>, dins de <code>&lt;ol&gt;</code> només hi pot haver <code>&lt;li&gt;</code>, i les llistes es poden niar.</p>
+      <h2 id="type">El tipus de numeració: type</h2>
+      <p>A diferència del de <code>&lt;ul&gt;</code>, l'atribut <code>type</code> de <code>&lt;ol&gt;</code> és vàlid, perquè el tipus de numeració pot formar part del significat (per exemple, quan un document fa referència a «l'apartat b»):</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Valor</th><th scope="col">Numeració</th></tr></thead>
+    <tbody>
+      <tr><td><code>type="1"</code></td><td>1, 2, 3... (per defecte)</td></tr>
+      <tr><td><code>type="a"</code></td><td>a, b, c...</td></tr>
+      <tr><td><code>type="A"</code></td><td>A, B, C...</td></tr>
+      <tr><td><code>type="i"</code></td><td>i, ii, iii...</td></tr>
+      <tr><td><code>type="I"</code></td><td>I, II, III...</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>Si només és una qüestió d'aspecte, fes-ho amb CSS (<code>list-style-type: lower-alpha;</code>, <code>upper-roman;</code>...), que a més té molts altres estils.</p>
+      <h2 id="start">start i reversed</h2>
+      <p><code>start</code> indica el número pel qual comença la llista. Sempre s'escriu amb xifres, encara que la numeració sigui amb lletres: <code>start="3"</code> amb <code>type="a"</code> comença per la «c».</p>
+      <pre><code>&lt;ol start="4"&gt;
+  &lt;li&gt;Configura la xarxa.&lt;/li&gt;   &lt;!-- 4 --&gt;
+  &lt;li&gt;Instal·la els controladors.&lt;/li&gt;   &lt;!-- 5 --&gt;
+&lt;/ol&gt;</code></pre>
+      <p>És útil quan una llista continua després d'un paràgraf o d'una imatge.</p>
+      <p><code>reversed</code> és un atribut booleà que numera de més gran a més petit, ideal per a un compte enrere o un rànquing «del 10 a l'1»:</p>
+      <pre><code>&lt;ol reversed&gt;
+  &lt;li&gt;Tercer classificat&lt;/li&gt;   &lt;!-- 3 --&gt;
+  &lt;li&gt;Segon classificat&lt;/li&gt;    &lt;!-- 2 --&gt;
+  &lt;li&gt;Primer classificat&lt;/li&gt;   &lt;!-- 1 --&gt;
+&lt;/ol&gt;</code></pre>
+      <h2 id="value">value: canviar el número d'un element</h2>
+      <p>L'atribut <code>value</code> d'un <code>&lt;li&gt;</code> (només dins de <code>&lt;ol&gt;</code>) li assigna un número concret; els següents continuen a partir d'aquest:</p>
+      <pre><code>&lt;ol&gt;
+  &lt;li&gt;Inscripció&lt;/li&gt;        &lt;!-- 1 --&gt;
+  &lt;li value="5"&gt;Examen&lt;/li&gt;  &lt;!-- 5 --&gt;
+  &lt;li&gt;Notes&lt;/li&gt;             &lt;!-- 6 --&gt;
+&lt;/ol&gt;</code></pre>
+      <h2 id="niades">Llistes ordenades niades</h2>
+      <p>Es nien igual que les no ordenades, i es poden barrejar: una llista de passos pot tenir, dins d'un pas, una llista no ordenada d'opcions.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia el <code>type</code> de la primera llista per <code>A</code>, <code>i</code> o <code>I</code>. Treu <code>reversed</code> de la segona.</p>
+      <div class="editor" data-titol="Prova-ho: llistes ordenades">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;h3&gt;Instal·lació&lt;/h3&gt;
+&lt;ol type="1"&gt;
+  &lt;li&gt;Descarrega l'instal·lador.&lt;/li&gt;
+  &lt;li&gt;Executa'l com a administrador.
+    &lt;ol type="a"&gt;
+      &lt;li&gt;Accepta la llicència.&lt;/li&gt;
+      &lt;li&gt;Tria la carpeta de destinació.&lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Reinicia l'ordinador.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h3&gt;Top 3 de llenguatges de l'aula&lt;/h3&gt;
+&lt;ol reversed&gt;
+  &lt;li&gt;Python&lt;/li&gt;
+  &lt;li&gt;JavaScript&lt;/li&gt;
+  &lt;li&gt;Java&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h3&gt;Continua la llista&lt;/h3&gt;
+&lt;ol start="4"&gt;
+  &lt;li&gt;Quart pas&lt;/li&gt;
+  &lt;li value="10"&gt;Aquest és el 10&lt;/li&gt;
+  &lt;li&gt;I aquest, l'11&lt;/li&gt;
+&lt;/ol&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Escriure els números a mà</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;ol&gt;
+  &lt;li&gt;1. Descarrega&lt;/li&gt;
+  &lt;li&gt;2. Instal·la&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;ol&gt;
+  &lt;li&gt;Descarrega&lt;/li&gt;
+  &lt;li&gt;Instal·la&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+          <p>Es veurien dos números per cada element. El navegador ja numera.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir ol quan l'ordre no importa</h3>
+          <p>Una llista de requisits o d'ingredients no té ordre: és un <code>&lt;ul&gt;</code>. Fer servir <code>&lt;ol&gt;</code> només perquè t'agraden els números és triar l'element per l'aspecte.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>start amb lletres</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;ol type="a" start="c"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;ol type="a" start="3"&gt;</code></pre>
+          <p><code>start</code> sempre és un número enter, sigui quin sigui el tipus.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>&lt;ol&gt;</code> quan l'ordre forma part del significat; el navegador numera sol.</li>
+          <li><code>type</code>: <code>1</code>, <code>a</code>, <code>A</code>, <code>i</code>, <code>I</code>. Si només és estètica, CSS (<code>list-style-type</code>).</li>
+          <li><code>start="n"</code> comença al número n (sempre en xifres).</li>
+          <li><code>reversed</code> compta cap enrere.</li>
+          <li><code>value</code> en un <code>&lt;li&gt;</code> fixa el seu número i els següents continuen.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "ol", "minim": 4, "missatge": "Quatre llistes ordenades (dues parts, la subllista i el rànquing)"},
+          {"selector": "ol[start=\"4\"]", "missatge": "La segona part amb start=\"4\""},
+          {"selector": "ol[start=\"4\"] > li", "minim": 3, "missatge": "Tres passos a la segona part"},
+          {"selector": "ol[start=\"4\"] li ol[type=\"a\"] > li", "minim": 2, "noBuit": true, "missatge": "Una subllista type=\"a\" dins d’un pas de la segona part"},
+          {"selector": "ol[reversed] > li", "minim": 3, "maxim": 3, "noBuit": true, "missatge": "Un rànquing de tres elements amb reversed"},
+          {"selector": "h2, h3", "minim": 2, "noBuit": true, "missatge": "Els títols de les dues parts"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La guia per instal·lar un servidor web</h3>
+        <p><strong>Enunciat:</strong> escriu una guia en dues parts per instal·lar un servidor web:</p>
+      <ol>
+  <li>Un títol «Part 1: preparació» i una llista ordenada amb tres passos.</li>
+  <li>Un títol «Part 2: instal·lació» i una llista que <strong>continuï la numeració</strong> de la primera (és a dir, que comenci pel 4), amb tres passos més.</li>
+  <li>Un dels passos de la segona part ha de tenir una subllista d'opcions amb numeració en lletres minúscules (a, b, c...).</li>
+  <li>Al final, un rànquing dels tres servidors web més usats a l'aula, numerat del 3 a l'1.</li>
+</ol>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>La segona llista és un <code>&lt;ol&gt;</code> nou amb <code>start="4"</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>La subllista va dins d'un <code>&lt;li&gt;</code>: <code>&lt;ol type="a"&gt;&lt;li&gt;...&lt;/li&gt;&lt;/ol&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h2&gt;Part 1: preparació&lt;/h2&gt;
+&lt;ol&gt;
+  &lt;li&gt;Actualitza el sistema operatiu.&lt;/li&gt;
+  &lt;li&gt;Obre el port 80 al tallafocs.&lt;/li&gt;
+  &lt;li&gt;Crea un usuari per al servidor.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h2&gt;Part 2: instal·lació&lt;/h2&gt;
+&lt;ol start="4"&gt;
+  &lt;li&gt;Instal·la el servidor web.&lt;/li&gt;
+  &lt;li&gt;Tria la configuració:
+    &lt;ol type="a"&gt;
+      &lt;li&gt;Lloc web únic&lt;/li&gt;
+      &lt;li&gt;Diversos llocs (hosts virtuals)&lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Comprova que funciona obrint http://localhost.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h2&gt;Servidors més usats a l'aula&lt;/h2&gt;
+&lt;ol reversed&gt;
+  &lt;li&gt;Caddy&lt;/li&gt;
+  &lt;li&gt;Nginx&lt;/li&gt;
+  &lt;li&gt;Apache&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> la segona part continua la numeració amb <code>start="4"</code> en lloc d'escriure els números a mà; la subllista amb <code>type="a"</code> deixa clar que són opcions d'un pas, i <code>reversed</code> fa el compte enrere del rànquing sense haver d'ordenar res a mà.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quan fas servir <code>&lt;ol&gt;</code> en lloc de <code>&lt;ul&gt;</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Quan vols números en comptes de punts</label>
+          <label><input type="radio" name="q1" value="b"> Quan l'ordre dels elements forma part del significat</label>
+          <label><input type="radio" name="q1" value="c"> Quan la llista té més de deu elements</label>
+          <p class="explicacio">L'aspecte es pot canviar amb CSS; el que importa és el significat.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Quin atribut fa que una llista comenci pel 7?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>start="7"</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>value="7"</code> a <code>&lt;ol&gt;</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>begin="7"</code></label>
+          <p class="explicacio"><code>value</code> és un atribut de <code>&lt;li&gt;</code>, no de <code>&lt;ol&gt;</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>3. Què mostra <code>&lt;ol type="I" start="4"&gt;</code> al primer element?</legend>
+          <label><input type="radio" name="q3" value="a"> 4</label>
+          <label><input type="radio" name="q3" value="b"> D</label>
+          <label><input type="radio" name="q3" value="c"> IV</label>
+          <p class="explicacio"><code>I</code> són xifres romanes majúscules i comença pel 4.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què fa <code>reversed</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Inverteix l'ordre dels elements</label>
+          <label><input type="radio" name="q4" value="b"> Numera de més gran a més petit</label>
+          <label><input type="radio" name="q4" value="c"> Posa la llista a la dreta</label>
+          <p class="explicacio">Els elements no es mouen; només canvia la numeració.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ol">L'element ol</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/li">L'element li (atribut value)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

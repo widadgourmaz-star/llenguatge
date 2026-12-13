@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maquetació de 12 columnes · Curs de CSS · CodiClar</title>
+  <meta name="description" content="La graella de 12 columnes és la base de molts dissenys i frameworks: per què 12, com fer-la amb Grid i span, com canviar el nombre de columnes de cada bloc amb media queries pensant primer en el mòbil, i per què de vegades cal minmax(0, 1fr).">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-13-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Maquetació de 12 columnes</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="45"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Entendre per què moltes webs fan servir 12 columnes.</li>
+          <li>Fer una graella de 12 columnes amb <code>repeat(12, 1fr)</code> i <code>span</code>.</li>
+          <li>Adaptar-la al mòbil amb media queries, començant pel mòbil.</li>
+          <li>Evitar que el contingut llarg trenqui la graella amb <code>minmax(0, 1fr)</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="per-que">Per què 12 columnes</h2>
+      <p>12 es pot dividir entre 1, 2, 3, 4, 6 i 12. Amb una sola graella pots fer blocs de la meitat (6), un terç (4), un quart (3), dos terços (8) o tres quarts (9), i tot queda alineat a les mateixes línies. Per això el fan servir molts dissenyadors i frameworks com Bootstrap, que veuràs a la lliçó «Frameworks».</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Columnes (de 12)</th><th>Part de l'amplada</th><th>Ús típic</th></tr></thead>
+  <tbody>
+    <tr><td>12</td><td>Tota</td><td>Capçalera, peu, blocs al mòbil</td></tr>
+    <tr><td>8 + 4</td><td>Dos terços + un terç</td><td>Contingut + barra lateral</td></tr>
+    <tr><td>6 + 6</td><td>Meitats</td><td>Text + imatge</td></tr>
+    <tr><td>4 + 4 + 4</td><td>Terços</td><td>Tres targetes</td></tr>
+    <tr><td>3 + 3 + 3 + 3</td><td>Quarts</td><td>Quatre xifres o icones</td></tr>
+  </tbody>
+</table>
+</div>
+      <h2 id="grid">La graella amb Grid</h2>
+      <pre><code>.fila {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+}
+.principal { grid-column: span 8; }
+.lateral   { grid-column: span 4; }</code></pre>
+      <p>Cada bloc diu <strong>quantes</strong> columnes ocupa, amb <code>span</code>. Quan una fila s'omple (la suma arriba a 12), el bloc següent passa a la fila de sota. Abans de Grid, això es feia amb <code>float</code> o Flexbox i classes com <code>.col-8</code> amb percentatges; amb Grid és molt més curt i el <code>gap</code> ja es descompta sol.</p>
+      <h2 id="mobil">Primer el mòbil</h2>
+      <p>En un mòbil no hi ha espai per a tres targetes en fila: tot ha d'ocupar les 12 columnes. La manera més neta és escriure primer l'estil del mòbil i <strong>afegir</strong> les columnes quan la pantalla és prou ampla (<em>mobile first</em>):</p>
+      <pre><code>.fila &gt; * {
+  grid-column: span 12;        /* al mòbil, tot a tota l'amplada */
+}
+
+@media (min-width: 700px) {
+  .principal { grid-column: span 8; }
+  .lateral   { grid-column: span 4; }
+}</code></pre>
+      <h2 id="minmax0">minmax(0, 1fr)</h2>
+      <p><code>1fr</code> en realitat vol dir <code>minmax(auto, 1fr)</code>: una columna no es fa més estreta que el seu contingut més llarg. Una paraula molt llarga, una URL o una imatge sense <code>max-width</code> poden fer créixer una columna i descompensar tota la graella. Si et passa, escriu:</p>
+      <pre><code>grid-template-columns: repeat(12, minmax(0, 1fr));</code></pre>
+      <p>Ara les 12 columnes fan sempre exactament el mateix, i el contingut que no hi cap s'ha de controlar a dins (per exemple, amb <code>overflow-wrap: anywhere</code>).</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Les caixes de cada fila sumen 12. Canvia els <code>span</code> (per exemple, 9 + 3, o 3 + 3 + 6) i mira què passa quan la suma no és 12.</p>
+      <div class="editor" data-titol="Prova-ho: combinacions de 12">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .fila {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .fila div {
+    padding: 12px 4px;
+    border-radius: 6px;
+    background: #ccfbf1;
+    font-size: 0.85rem;
+    text-align: center;
+  }
+  .s12 { grid-column: span 12; }
+  .s8 { grid-column: span 8; }
+  .s6 { grid-column: span 6; }
+  .s4 { grid-column: span 4; }
+  .s3 { grid-column: span 3; }
+&lt;/style&gt;
+
+&lt;div class="fila"&gt;&lt;div class="s12"&gt;12&lt;/div&gt;&lt;/div&gt;
+&lt;div class="fila"&gt;&lt;div class="s8"&gt;8&lt;/div&gt;&lt;div class="s4"&gt;4&lt;/div&gt;&lt;/div&gt;
+&lt;div class="fila"&gt;&lt;div class="s6"&gt;6&lt;/div&gt;&lt;div class="s6"&gt;6&lt;/div&gt;&lt;/div&gt;
+&lt;div class="fila"&gt;&lt;div class="s4"&gt;4&lt;/div&gt;&lt;div class="s4"&gt;4&lt;/div&gt;&lt;div class="s4"&gt;4&lt;/div&gt;&lt;/div&gt;
+&lt;div class="fila"&gt;&lt;div class="s3"&gt;3&lt;/div&gt;&lt;div class="s3"&gt;3&lt;/div&gt;&lt;div class="s3"&gt;3&lt;/div&gt;&lt;div class="s3"&gt;3&lt;/div&gt;&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Blocs que sumen més de 12</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.a { grid-column: span 8; }
+.b { grid-column: span 6; }   /* passa a la fila de sota */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.a { grid-column: span 6; }
+.b { grid-column: span 6; }</code></pre>
+          <p>Si un bloc no hi cap, Grid el posa a la fila següent.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Primer l'ordinador, després el mòbil, amb max-width a tot arreu</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.lateral { grid-column: span 4; }
+@media (max-width: 699px) { .lateral { grid-column: span 12; } }
+/* i el mateix per a cada bloc */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.fila &gt; * { grid-column: span 12; }
+@media (min-width: 700px) { .lateral { grid-column: span 4; } }</code></pre>
+          <p>Amb <em>mobile first</em>, una sola regla cobreix tots els blocs al mòbil.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Una URL llarga eixampla una columna</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>grid-template-columns: repeat(12, 1fr);</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>grid-template-columns: repeat(12, minmax(0, 1fr));</code></pre>
+          <p><code>1fr</code> no es fa més petit que el contingut.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>12 es divideix entre 2, 3, 4 i 6: blocs de meitats, terços i quarts amb la mateixa graella.</li>
+          <li><code>grid-template-columns: repeat(12, 1fr)</code> i, a cada bloc, <code>grid-column: span N</code>.</li>
+          <li>Quan la suma passa de 12, el bloc salta a la fila de sota.</li>
+          <li><em>Mobile first</em>: tot a <code>span 12</code>, i <code>@media (min-width: ...)</code> per repartir les columnes.</li>
+          <li><code>minmax(0, 1fr)</code> evita que el contingut llarg eixampli una columna.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".fila", "propietat": "display", "valor": "grid", "missatge": ".fila amb display: grid"},
+          {"css": ".fila", "propietat": "grid-template-columns", "valors": ["repeat(12, 1fr)", "repeat(12, minmax(0, 1fr))"], "missatge": ".fila amb grid-template-columns: repeat(12, 1fr)"},
+          {"css": ".fila", "propietat": ["column-gap", "gap"], "valor": "16px", "missatge": ".fila amb gap: 16px"},
+          {"css": ".fila > *", "propietat": "grid-column-start", "valor": "span 12", "missatge": ".fila > * amb grid-column: span 12"},
+          {"css": ".principal", "media": "min-width", "propietat": "grid-column-start", "valor": "span 8", "missatge": "@media (min-width: 700px) amb .principal { grid-column: span 8 }"},
+          {"css": ".lateral", "media": "min-width", "propietat": "grid-column-start", "valor": "span 4", "missatge": "@media (min-width: 700px) amb .lateral { grid-column: span 4 }"},
+          {"css": ".targeta", "media": "min-width", "propietat": "grid-column-start", "valor": "span 4", "missatge": "@media (min-width: 700px) amb .targeta { grid-column: span 4 }"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">La portada de la jornada amb 12 columnes</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>.fila</code>: <code>display: grid</code>, <code>grid-template-columns: repeat(12, 1fr)</code> i <code>gap: 16px</code>.</li>
+  <li><code>.fila &gt; *</code>: <code>grid-column: span 12</code> (al mòbil, tot a tota l'amplada).</li>
+  <li>Dins de <code>@media (min-width: 700px)</code>:
+    <ul>
+      <li><code>.principal</code>: <code>grid-column: span 8</code>.</li>
+      <li><code>.lateral</code>: <code>grid-column: span 4</code>.</li>
+      <li><code>.targeta</code>: <code>grid-column: span 4</code>.</li>
+    </ul>
+  </li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    margin: 0;
+    padding: 16px;
+    font-family: system-ui, sans-serif;
+  }
+  .fila &gt; * {
+    padding: 12px;
+    border-radius: 6px;
+  }
+  .capcalera {
+    background: #134e4a;
+    color: white;
+  }
+  .principal {
+    background: #f0fdfa;
+  }
+  .lateral {
+    background: #fef3c7;
+  }
+  .targeta {
+    border: 1px solid #cbd5e1;
+  }
+  h1, h2 {
+    margin-top: 0;
+  }
+&lt;/style&gt;
+
+&lt;div class="fila"&gt;
+  &lt;header class="capcalera"&gt;Jornada Tech · Institut Exemple&lt;/header&gt;
+  &lt;main class="principal"&gt;
+    &lt;h1&gt;Jornada de tecnologia 2027&lt;/h1&gt;
+    &lt;p&gt;Un dia de tallers, xerrades i projectes de l'alumnat del cicle.&lt;/p&gt;
+  &lt;/main&gt;
+  &lt;aside class="lateral"&gt;
+    &lt;h2&gt;Dades&lt;/h2&gt;
+    &lt;p&gt;14 de maig, de 9:00 a 14:00. Entrada lliure.&lt;/p&gt;
+  &lt;/aside&gt;
+  &lt;article class="targeta"&gt;&lt;h2&gt;Tallers&lt;/h2&gt;&lt;p&gt;Sis tallers pràctics.&lt;/p&gt;&lt;/article&gt;
+  &lt;article class="targeta"&gt;&lt;h2&gt;Xerrades&lt;/h2&gt;&lt;p&gt;Persones del sector.&lt;/p&gt;&lt;/article&gt;
+  &lt;article class="targeta"&gt;&lt;h2&gt;Projectes&lt;/h2&gt;&lt;p&gt;Exposició de l'alumnat.&lt;/p&gt;&lt;/article&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Ja hi ha una regla <code>.fila &gt; *</code> per al padding: pots afegir-hi el <code>grid-column</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>La capçalera no cal tocar-la a la media query: continua amb <code>span 12</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>.principal</code> i <code>.fila &gt; *</code> tenen la mateixa especificitat (una classe cadascuna; <code>*</code> i <code>&gt;</code> no compten): les regles de la media query guanyen perquè van després. Per això la <code>@media</code> va al final.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    margin: 0;
+    padding: 16px;
+    font-family: system-ui, sans-serif;
+  }
+  .fila {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 16px;
+  }
+  .fila &gt; * {
+    grid-column: span 12;
+    padding: 12px;
+    border-radius: 6px;
+  }
+  .capcalera {
+    background: #134e4a;
+    color: white;
+  }
+  .principal {
+    background: #f0fdfa;
+  }
+  .lateral {
+    background: #fef3c7;
+  }
+  .targeta {
+    border: 1px solid #cbd5e1;
+  }
+  h1, h2 {
+    margin-top: 0;
+  }
+  @media (min-width: 700px) {
+    .principal { grid-column: span 8; }
+    .lateral   { grid-column: span 4; }
+    .targeta   { grid-column: span 4; }
+  }
+&lt;/style&gt;
+
+&lt;div class="fila"&gt;
+  &lt;header class="capcalera"&gt;Jornada Tech · Institut Exemple&lt;/header&gt;
+  &lt;main class="principal"&gt;
+    &lt;h1&gt;Jornada de tecnologia 2027&lt;/h1&gt;
+    &lt;p&gt;Un dia de tallers, xerrades i projectes de l'alumnat del cicle.&lt;/p&gt;
+  &lt;/main&gt;
+  &lt;aside class="lateral"&gt;
+    &lt;h2&gt;Dades&lt;/h2&gt;
+    &lt;p&gt;14 de maig, de 9:00 a 14:00. Entrada lliure.&lt;/p&gt;
+  &lt;/aside&gt;
+  &lt;article class="targeta"&gt;&lt;h2&gt;Tallers&lt;/h2&gt;&lt;p&gt;Sis tallers pràctics.&lt;/p&gt;&lt;/article&gt;
+  &lt;article class="targeta"&gt;&lt;h2&gt;Xerrades&lt;/h2&gt;&lt;p&gt;Persones del sector.&lt;/p&gt;&lt;/article&gt;
+  &lt;article class="targeta"&gt;&lt;h2&gt;Projectes&lt;/h2&gt;&lt;p&gt;Exposició de l'alumnat.&lt;/p&gt;&lt;/article&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Al mòbil, cada bloc ocupa les 12 columnes i queden un sota l'altre. A partir de 700px, el contingut principal (8) i la barra lateral (4) comparteixen fila, i les tres targetes (4 + 4 + 4) omplen la fila següent. La capçalera continua ocupant les 12 columnes a totes les mides.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>1. Per què és pràctic dividir la pàgina en 12 columnes?</legend>
+          <label><input type="radio" name="q1" value="a"> Perquè 12 es divideix entre 2, 3, 4 i 6</label>
+          <label><input type="radio" name="q1" value="b"> Perquè és obligatori a CSS</label>
+          <label><input type="radio" name="q1" value="c"> Perquè les pantalles tenen 12 parts</label>
+          <p class="explicacio">Permet meitats, terços i quarts amb la mateixa graella.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. En una graella de 12, un bloc té <code>span 8</code> i el següent <code>span 6</code>. On va el segon?</legend>
+          <label><input type="radio" name="q2" value="a"> Al costat del primer, sobresortint</label>
+          <label><input type="radio" name="q2" value="b"> A la fila de sota</label>
+          <label><input type="radio" name="q2" value="c"> S'encongeix a 4</label>
+          <p class="explicacio">8 + 6 = 14: no hi cap.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què vol dir <em>mobile first</em>?</legend>
+          <label><input type="radio" name="q3" value="a"> Fer només la versió mòbil</label>
+          <label><input type="radio" name="q3" value="b"> Escriure primer l'estil per al mòbil i afegir canvis amb <code>min-width</code> per a pantalles més grans</label>
+          <label><input type="radio" name="q3" value="c"> Fer servir <code>max-width</code> a totes les media queries</label>
+          <p class="explicacio">Una sola regla cobreix el mòbil.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. A què equival <code>1fr</code> en una columna?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>minmax(0, 1fr)</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>minmax(auto, 1fr)</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>1px</code></label>
+          <p class="explicacio">Per això el contingut llarg la pot eixamplar; <code>minmax(0, 1fr)</code> ho evita.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Common_grid_layouts">Dissenys habituals amb Grid (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/grid-column">grid-column</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/minmax">minmax()</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

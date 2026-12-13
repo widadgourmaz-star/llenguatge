@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pseudoelements · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Els pseudoelements donen estil a una part d&#x27;un element (la primera lletra, la primera línia, el text seleccionat, el marcador d&#x27;una llista) o hi afegeixen contingut decoratiu amb ::before i ::after.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-08-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Pseudoelements</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="45"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què és un pseudoelement i en què es diferencia d'una pseudoclasse.</li>
+          <li>Com afegir decoració amb <code>::before</code> i <code>::after</code>.</li>
+          <li>Com fer servir <code>::first-letter</code>, <code>::first-line</code>, <code>::selection</code>, <code>::marker</code> i <code>::placeholder</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">Què és un pseudoelement</h2>
+      <p>Un <strong>pseudoelement</strong> s'escriu amb <strong>dos parells de dos punts</strong> (<code>::</code>) i selecciona una <strong>part</strong> d'un element, o una caixa nova que no existeix a l'HTML:</p>
+      <pre><code>p::first-line { }      /* la primera línia de cada paràgraf */
+.titol::after { }      /* una caixa nova al final del títol */</code></pre>
+      <p>La diferència amb les pseudoclasses: una pseudoclasse (<code>:hover</code>) tria elements sencers que estan en un estat; un pseudoelement (<code>::first-line</code>) tria un tros d'element o en crea un.</p>
+      <p>Els més antics (<code>::before</code>, <code>::after</code>, <code>::first-letter</code>, <code>::first-line</code>) també funcionen amb un sol <code>:</code> per compatibilitat amb el CSS antic. Escriu-los sempre amb <code>::</code>. Pesen com un element a l'especificitat.</p>
+      <h2 id="before-after">::before i ::after</h2>
+      <p>Creen una caixa <strong>dins</strong> de l'element: <code>::before</code> al principi del contingut i <code>::after</code> al final. Necessiten la propietat <strong><code>content</code></strong>, encara que sigui buida; sense <code>content</code>, no apareixen.</p>
+      <pre><code>.extern::after {
+  content: " ↗";                 /* un text */
+}
+.titol::after {
+  content: "";                   /* buit: només per dibuixar */
+  display: block;                /* per defecte són en línia */
+  width: 60px;
+  height: 4px;
+  margin-top: 6px;
+  background: #0f766e;
+}</code></pre>
+      <p>Usos habituals: una línia decorativa sota un títol, una icona abans d'un enllaç, unes cometes en una cita, una capa sobre una imatge (amb <code>position: absolute</code>).</p>
+      <div class="caixa caixa-avis"><p class="caixa-titol">Només decoració</p><p>El contingut de <code>content</code> no és part de l'HTML: no es pot seleccionar ni copiar, i els lectors de pantalla el poden llegir o no segons el cas. No hi posis informació important. Els <strong>elements substituïts</strong>, com <code>&lt;img&gt;</code> o <code>&lt;video&gt;</code>, no tenen <code>::before</code> ni <code>::after</code>: el seu contingut ve d'un fitxer extern i no del document.</p></div>
+      <h2 id="first">::first-letter i ::first-line</h2>
+      <ul>
+  <li><code>::first-letter</code>: la primera lletra d'un bloc. Serveix per fer una <strong>caplletra</strong> com les dels llibres.</li>
+  <li><code>::first-line</code>: la primera línia <strong>tal com es veu</strong> (canvia si canvia l'amplada).</li>
+</ul>
+      <p>Només accepten algunes propietats: lletra, color, fons, i (<code>::first-letter</code>) marges, padding, vores i <code>float</code>.</p>
+      <pre><code>.article p:first-of-type::first-letter {
+  float: left;
+  font-size: 3em;
+  line-height: 1;
+  margin-right: 6px;
+}</code></pre>
+      <h2 id="altres">Altres pseudoelements</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Pseudoelement</th><th>Què és</th></tr></thead>
+  <tbody>
+    <tr><td><code>::selection</code></td><td>El text que l'usuari ha seleccionat. Només admet <code>color</code>, <code>background-color</code> i poques més.</td></tr>
+    <tr><td><code>::marker</code></td><td>El pic o el número d'un element de llista (lliçó de llistes).</td></tr>
+    <tr><td><code>::placeholder</code></td><td>El text d'ajuda d'un camp buit (lliçó de formularis).</td></tr>
+    <tr><td><code>::file-selector-button</code></td><td>El botó d'un <code>&lt;input type="file"&gt;</code>.</td></tr>
+    <tr><td><code>::backdrop</code></td><td>El fons que hi ha darrere d'un <code>&lt;dialog&gt;</code> obert amb <code>showModal()</code> o d'un element a pantalla completa.</td></tr>
+  </tbody>
+</table>
+</div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Selecciona text amb el ratolí. Canvia el <code>content</code> de les regles <code>::before</code> i <code>::after</code>, o treu-lo i mira què passa.</p>
+      <div class="editor" data-titol="Prova-ho: pseudoelements">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: Georgia, serif;
+    max-width: 30rem;
+  }
+  .titol::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    margin-top: 6px;
+    background: #0f766e;
+  }
+  .article p:first-of-type::first-letter {
+    float: left;
+    font-size: 3em;
+    line-height: 1;
+    margin-right: 6px;
+    color: #0f766e;
+  }
+  .article p::first-line {
+    font-variant: small-caps;
+  }
+  .extern::after {
+    content: " ↗";
+  }
+  ::selection {
+    background-color: #fde68a;
+    color: #1e293b;
+  }
+  .cita::before {
+    content: "«";
+  }
+  .cita::after {
+    content: "»";
+  }
+&lt;/style&gt;
+
+&lt;h2 class="titol"&gt;El nou laboratori&lt;/h2&gt;
+&lt;div class="article"&gt;
+  &lt;p&gt;Aquest curs, l'institut ha estrenat un laboratori amb vint ordinadors nous i una impressora 3D. L'alumnat de primer ja l'ha fet servir per a les pràctiques de sistemes.&lt;/p&gt;
+  &lt;p&gt;Segons la directora, &lt;span class="cita"&gt;és el millor lloc per aprendre fent&lt;/span&gt;.&lt;/p&gt;
+  &lt;p&gt;Més informació a la &lt;a class="extern" href="#"&gt;web del departament&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>::before sense content</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.titol::before { width: 20px; height: 20px; background: teal; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.titol::before { content: ""; display: inline-block; width: 20px; height: 20px; background: teal; }</code></pre>
+          <p>Sense <code>content</code>, el pseudoelement no es crea.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Mida en un ::after en línia</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.titol::after { content: ""; width: 60px; height: 4px; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.titol::after { content: ""; display: block; width: 60px; height: 4px; }</code></pre>
+          <p>Per defecte són en línia: <code>width</code> i <code>height</code> no hi fan res.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>::after en una imatge</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>img::after { content: "Foto"; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>figure::after { content: "Foto"; }  /* o millor, un &lt;figcaption&gt; */</code></pre>
+          <p><code>&lt;img&gt;</code> és un element substituït: no té <code>::before</code> ni <code>::after</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Informació important al CSS</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.preu::before { content: "Preu: 25 €"; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p class="preu"&gt;Preu: 25 €&lt;/p&gt;</code></pre>
+          <p>El text generat no és contingut real de la pàgina.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Els pseudoelements (<code>::nom</code>) seleccionen una part d'un element o en creen una de nova.</li>
+          <li><code>::before</code> i <code>::after</code> necessiten <code>content</code> (encara que sigui <code>""</code>) i són en línia per defecte.</li>
+          <li><code>::first-letter</code> (caplletres) i <code>::first-line</code> (primera línia visible).</li>
+          <li><code>::selection</code>, <code>::marker</code>, <code>::placeholder</code>, <code>::file-selector-button</code>, <code>::backdrop</code>.</li>
+          <li>El contingut generat és decoració: no hi posis informació important.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".titol::after", "propietat": "content", "valors": ["\"\"", "’’"], "missatge": ".titol::after amb content: \"\""},
+          {"css": ".titol::after", "propietat": "display", "valor": "block", "missatge": ".titol::after amb display: block"},
+          {"css": ".titol::after", "propietat": "width", "valor": "60px", "missatge": ".titol::after amb width: 60px"},
+          {"css": ".titol::after", "propietat": "height", "valor": "4px", "missatge": ".titol::after amb height: 4px"},
+          {"css": ".titol::after", "propietat": "background-color", "valor": "#7c3aed", "missatge": ".titol::after amb background-color: #7c3aed"},
+          {"css": [".article p:first-of-type::first-letter", ".article p:first-child::first-letter"], "propietat": "font-size", "valor": "3em", "missatge": "la caplletra amb font-size: 3em"},
+          {"css": [".article p:first-of-type::first-letter", ".article p:first-child::first-letter"], "propietat": "float", "valor": "left", "missatge": "la caplletra amb float: left"},
+          {"css": "::selection", "propietat": "background-color", "valor": "#ddd6fe", "missatge": "::selection amb background-color: #ddd6fe"},
+          {"css": ".descarrega::before", "propietat": "content", "conte": "⬇", "missatge": ".descarrega::before amb content: \"⬇ \""}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La revista digital de l'institut</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>.titol::after</code>: <code>content: ""</code>, <code>display: block</code>, <code>width: 60px</code>, <code>height: 4px</code> i <code>background-color: #7c3aed</code> (una ratlla decorativa sota el títol).</li>
+  <li>La primera lletra del primer paràgraf (<code>.article p:first-of-type::first-letter</code>): <code>font-size: 3em</code> i <code>float: left</code>.</li>
+  <li><code>::selection</code>: <code>background-color: #ddd6fe</code>.</li>
+  <li><code>.descarrega::before</code>: <code>content: "⬇ "</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: Georgia, serif;
+    max-width: 32rem;
+  }
+  .article p:first-of-type::first-letter {
+    line-height: 1;
+    margin-right: 6px;
+  }
+&lt;/style&gt;
+
+&lt;h1 class="titol"&gt;Entrevista a l'equip guanyador&lt;/h1&gt;
+&lt;div class="article"&gt;
+  &lt;p&gt;L'equip de Marta Vidal i Pau Soler va guanyar la marató de programació amb una aplicació per reservar les aules d'estudi de la biblioteca.&lt;/p&gt;
+  &lt;p&gt;Ens expliquen que la clau va ser dividir bé la feina des del primer minut.&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;a class="descarrega" href="#"&gt;Revista en PDF&lt;/a&gt;&lt;/p&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Sense <code>content</code>, <code>::after</code> no apareix.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>La regla de la caplletra ja existeix: només cal afegir-hi les dues propietats.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>::selection</code> es pot escriure sol, sense res davant.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    font-family: Georgia, serif;
+    max-width: 32rem;
+  }
+  .titol::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: #7c3aed;
+  }
+  .article p:first-of-type::first-letter {
+    font-size: 3em;
+    float: left;
+    line-height: 1;
+    margin-right: 6px;
+  }
+  ::selection {
+    background-color: #ddd6fe;
+  }
+  .descarrega::before {
+    content: "⬇ ";
+  }
+&lt;/style&gt;
+
+&lt;h1 class="titol"&gt;Entrevista a l'equip guanyador&lt;/h1&gt;
+&lt;div class="article"&gt;
+  &lt;p&gt;L'equip de Marta Vidal i Pau Soler va guanyar la marató de programació amb una aplicació per reservar les aules d'estudi de la biblioteca.&lt;/p&gt;
+  &lt;p&gt;Ens expliquen que la clau va ser dividir bé la feina des del primer minut.&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;a class="descarrega" href="#"&gt;Revista en PDF&lt;/a&gt;&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Tota la decoració és al CSS, sense afegir elements buits a l'HTML: la ratlla sota el títol és un <code>::after</code> de bloc, la caplletra és la primera lletra del primer paràgraf, el text seleccionat es pinta de lila i la icona de descàrrega apareix davant de l'enllaç.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quina propietat és imprescindible perquè aparegui un <code>::before</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>display</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>content</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>position</code></label>
+          <p class="explicacio">Encara que sigui buida: <code>content: ""</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quina diferència hi ha entre <code>:first-child</code> i <code>::first-letter</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Cap</label>
+          <label><input type="radio" name="q2" value="b"> <code>:first-child</code> és una pseudoclasse (un element sencer); <code>::first-letter</code>, un pseudoelement (una part)</label>
+          <label><input type="radio" name="q2" value="c"> <code>::first-letter</code> és més antic</label>
+          <p class="explicacio">Un o dos parells de dos punts.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Per què <code>img::after</code> no funciona?</legend>
+          <label><input type="radio" name="q3" value="a"> Perquè cal <code>!important</code></label>
+          <label><input type="radio" name="q3" value="b"> Perquè <code>&lt;img&gt;</code> és un element substituït: el seu contingut ve d'un fitxer extern</label>
+          <label><input type="radio" name="q3" value="c"> Perquè les imatges són de bloc</label>
+          <p class="explicacio">Passa el mateix amb altres elements substituïts, com <code>&lt;video&gt;</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Quin pseudoelement dona estil al text que l'usuari selecciona?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>::selection</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>::highlight</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>:selected</code></label>
+          <p class="explicacio">Només admet algunes propietats, com <code>color</code> i <code>background-color</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements">Pseudoelements (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::before">::before</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Pseudo_classes_and_elements">Pseudoclasses i pseudoelements (MDN Learn)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estil d'imatges · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Com donar estil a les imatges: que s&#x27;adaptin a la pantalla sense deformar-se, cantonades arrodonides i imatges rodones, marcs de miniatura, l&#x27;espai fantasma de sota les imatges, i text a sobre d&#x27;una imatge amb prou contrast.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-10-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Estil d'imatges</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com fer una imatge adaptable (responsive) sense que es deformi.</li>
+          <li>Com arrodonir cantonades i fer imatges rodones.</li>
+          <li>Per què queda un espai sota les imatges i com treure'l.</li>
+          <li>Com posar text a sobre d'una imatge i que es llegeixi bé.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="adaptable">Imatges adaptables</h2>
+      <p>Una imatge de 1200 píxels d'amplada no cap en un mòbil. La regla que gairebé totes les webs posen al principi del CSS:</p>
+      <pre><code>img {
+  max-width: 100%;    /* mai més ampla que el seu contenidor */
+  height: auto;       /* l'alçada es calcula per no deformar-la */
+}</code></pre>
+      <ul>
+  <li><code>max-width: 100%</code> (i no <code>width: 100%</code>): la imatge es pot fer petita, però no s'estira més enllà de la seva mida real i no perd qualitat.</li>
+  <li><code>height: auto</code>: si l'HTML té els atributs <code>width</code> i <code>height</code> (recomanat, perquè la pàgina no «salti» mentre es carrega), cal <code>height: auto</code> perquè l'alçada segueixi l'amplada.</li>
+</ul>
+      <h2 id="cantonades">Cantonades i imatges rodones</h2>
+      <pre><code>.foto {
+  border-radius: 12px;      /* cantonades arrodonides */
+}
+.avatar {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;        /* omple el quadrat sense deformar-se */
+  border-radius: 50%;       /* cercle */
+}</code></pre>
+      <p><code>border-radius: 50%</code> fa un <strong>cercle</strong> només si la imatge és <strong>quadrada</strong>; si no, fa una el·lipse. Per això a l'avatar se li fixen l'amplada i l'alçada, i <code>object-fit: cover</code> (lliçó d'object-fit) evita que es deformi.</p>
+      <h2 id="miniatura">Miniatures amb marc</h2>
+      <pre><code>.miniatura {
+  width: 150px;
+  padding: 4px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: white;
+}</code></pre>
+      <p>El <code>padding</code> fa de passe-partout entre la imatge i la vora.</p>
+      <h2 id="espai">L'espai de sota</h2>
+      <p>Una <code>&lt;img&gt;</code> és un element <strong>en línia</strong>: s'alinea amb la línia base del text, com una lletra. A sota queda l'espai reservat per a les lletres que baixen (g, p, q), i sovint es veu una franja buida entre la imatge i la vora del seu contenidor. Dues solucions:</p>
+      <pre><code>img {
+  display: block;            /* ja no és en línia: sense espai */
+}
+/* o */
+img {
+  vertical-align: middle;    /* o top, bottom */
+}</code></pre>
+      <h2 id="text">Text a sobre d'una imatge</h2>
+      <p>El patró: el contenidor <code>relative</code>, el text <code>absolute</code>. El problema és el <strong>contrast</strong>: una foto té zones clares i fosques, i el text blanc pot quedar sobre una zona clara. Posa-hi un fons semitransparent o un degradat:</p>
+      <pre><code>.portada {
+  position: relative;
+}
+.portada .titol {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 12px;
+  color: white;
+  background: linear-gradient(transparent, rgb(0 0 0 / 75%));
+}</code></pre>
+      <div class="caixa caixa-nota"><p class="caixa-titol">No escriguis text dins de les imatges</p><p>Un text que forma part de la imatge (un rètol fet amb un programa de dibuix) no es pot ampliar sense perdre qualitat, no es pot traduir ni copiar, i els lectors de pantalla només en saben el que diu l'<code>alt</code>. Les WCAG (1.4.5) demanen fer servir text real sempre que es pugui.</p></div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Fes la finestra estreta: les imatges s'adapten. Canvia el <code>border-radius</code> de l'avatar. Treu <code>display: block</code> de la portada i mira la franja de sota.</p>
+      <div class="editor" data-titol="Prova-ho: estils d'imatge">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    max-width: 36rem;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+  .portada {
+    position: relative;
+    border: 3px solid #0f766e;
+  }
+  .portada img {
+    display: block;
+  }
+  .portada .titol {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    padding: 12px;
+    color: white;
+    background: linear-gradient(transparent, rgb(0 0 0 / 75%));
+  }
+  .avatar {
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+  .miniatura {
+    width: 150px;
+    padding: 4px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+  }
+&lt;/style&gt;
+
+&lt;div class="portada"&gt;
+  &lt;img src="exemple/paisatge.svg" alt="Muntanyes verdes i el sol" width="800" height="400"&gt;
+  &lt;h2 class="titol"&gt;Sortida a la muntanya&lt;/h2&gt;
+&lt;/div&gt;
+&lt;p&gt;
+  &lt;img class="avatar" src="exemple/paisatge.svg" alt="Foto de perfil"&gt;
+  &lt;img class="miniatura" src="exemple/portatil.svg" alt="Portàtil amb codi"&gt;
+&lt;/p&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>width: 100% en lloc de max-width</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>img { width: 100%; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>img { max-width: 100%; height: auto; }</code></pre>
+          <p>Amb <code>width: 100%</code>, una imatge petita s'estira fins a l'amplada del contenidor i es veu borrosa.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Cercle d'una imatge rectangular</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.avatar { border-radius: 50%; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.avatar { width: 96px; height: 96px; object-fit: cover; border-radius: 50%; }</code></pre>
+          <p>Si la imatge no és quadrada, surt una el·lipse.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Amplada i alçada fixes que deformen</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>img { width: 300px; height: 300px; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>img { width: 300px; height: 300px; object-fit: cover; }</code></pre>
+          <p>Una foto horitzontal s'aixafa.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Text blanc directament sobre la foto</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.titol { position: absolute; color: white; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.titol { position: absolute; color: white; background: rgb(0 0 0 / 60%); }</code></pre>
+          <p>Sobre les zones clares de la foto no es llegiria.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Imatges adaptables: <code>max-width: 100%; height: auto</code>.</li>
+          <li><code>border-radius</code> arrodoneix; <code>50%</code> fa un cercle si la imatge és quadrada (amb <code>object-fit: cover</code>).</li>
+          <li>L'espai de sota desapareix amb <code>display: block</code> o <code>vertical-align</code>.</li>
+          <li>Text a sobre: contenidor <code>relative</code>, text <code>absolute</code> i un fons que garanteixi el contrast.</li>
+          <li>Text real millor que text dins de la imatge (WCAG 1.4.5).</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": "img", "propietat": "max-width", "valor": "100%", "missatge": "img amb max-width: 100%"},
+          {"css": "img", "propietat": "height", "valor": "auto", "missatge": "img amb height: auto"},
+          {"css": ".avatar", "propietat": "width", "valor": "120px", "missatge": ".avatar amb width: 120px"},
+          {"css": ".avatar", "propietat": "height", "valor": "120px", "missatge": ".avatar amb height: 120px"},
+          {"css": ".avatar", "propietat": "object-fit", "valor": "cover", "missatge": ".avatar amb object-fit: cover"},
+          {"css": ".avatar", "propietat": "border-top-left-radius", "valor": "50%", "missatge": ".avatar amb border-radius: 50%"},
+          {"css": ".capcalera", "propietat": "position", "valor": "relative", "missatge": ".capcalera amb position: relative"},
+          {"css": ".capcalera img", "propietat": "display", "valor": "block", "missatge": ".capcalera img amb display: block"},
+          {"css": ".capcalera h1", "propietat": "position", "valor": "absolute", "missatge": ".capcalera h1 amb position: absolute"},
+          {"css": ".capcalera h1", "propietat": "bottom", "valor": "0", "missatge": ".capcalera h1 amb bottom: 0"},
+          {"css": ".capcalera h1", "propietat": "left", "valor": "0", "missatge": ".capcalera h1 amb left: 0"},
+          {"css": ".capcalera h1", "propietat": "margin-top", "valor": "0", "missatge": ".capcalera h1 amb margin: 0"},
+          {"css": ".capcalera h1", "propietat": "color", "valor": "white", "missatge": ".capcalera h1 amb color: white"},
+          {"css": ".capcalera h1", "propietat": "background-color", "valor": "rgb(0 0 0 / 60%)", "missatge": ".capcalera h1 amb background-color: rgb(0 0 0 / 60%)"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La fitxa del professorat del cicle</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>img</code>: <code>max-width: 100%</code> i <code>height: auto</code>.</li>
+  <li><code>.avatar</code>: <code>width: 120px</code>, <code>height: 120px</code>, <code>object-fit: cover</code> i <code>border-radius: 50%</code>.</li>
+  <li><code>.capcalera</code>: <code>position: relative</code>.</li>
+  <li><code>.capcalera img</code>: <code>display: block</code>.</li>
+  <li><code>.capcalera h1</code>: <code>position: absolute</code>, <code>bottom: 0</code>, <code>left: 0</code>, <code>margin: 0</code>, <code>color: white</code> i <code>background-color: rgb(0 0 0 / 60%)</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    max-width: 40rem;
+  }
+  .capcalera h1 {
+    padding: 8px 12px;
+  }
+&lt;/style&gt;
+
+&lt;div class="capcalera"&gt;
+  &lt;img src="exemple/paisatge.svg" alt="Paisatge de muntanya" width="800" height="400"&gt;
+  &lt;h1&gt;Departament d'Informàtica&lt;/h1&gt;
+&lt;/div&gt;
+&lt;h2&gt;Pau Soler&lt;/h2&gt;
+&lt;img class="avatar" src="exemple/paisatge-quadrat.svg" alt="Foto de Pau Soler"&gt;
+&lt;p&gt;Professor de Programació i de Bases de dades.&lt;/p&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>L'avatar ja és quadrat (120 × 120): amb <code>border-radius: 50%</code> serà un cercle.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>El títol es col·loca respecte a <code>.capcalera</code>, que ha de ser <code>relative</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    max-width: 40rem;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+  .avatar {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+  .capcalera {
+    position: relative;
+  }
+  .capcalera img {
+    display: block;
+  }
+  .capcalera h1 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    margin: 0;
+    padding: 8px 12px;
+    color: white;
+    background-color: rgb(0 0 0 / 60%);
+  }
+&lt;/style&gt;
+
+&lt;div class="capcalera"&gt;
+  &lt;img src="exemple/paisatge.svg" alt="Paisatge de muntanya" width="800" height="400"&gt;
+  &lt;h1&gt;Departament d'Informàtica&lt;/h1&gt;
+&lt;/div&gt;
+&lt;h2&gt;Pau Soler&lt;/h2&gt;
+&lt;img class="avatar" src="exemple/paisatge-quadrat.svg" alt="Foto de Pau Soler"&gt;
+&lt;p&gt;Professor de Programació i de Bases de dades.&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> La imatge de capçalera, de 800 píxels, s'encongeix fins a l'amplada disponible sense deformar-se. El títol queda a baix a l'esquerra de la imatge amb un fons fosc que garanteix el contrast. I l'avatar és un cercle perfecte perquè és quadrat i <code>object-fit: cover</code> n'evita la deformació.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quina parella fa una imatge adaptable sense deformar-la?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>width: 100%; height: 100%</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>max-width: 100%; height: auto</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>width: auto; height: 100%</code></label>
+          <p class="explicacio">Es pot fer petita, però no més gran que la seva mida real.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Per què hi ha un espai buit sota d'una imatge?</legend>
+          <label><input type="radio" name="q2" value="a"> Perquè la imatge és en línia i deixa lloc per a les lletres que baixen</label>
+          <label><input type="radio" name="q2" value="b"> Per un marge per defecte de <code>img</code></label>
+          <label><input type="radio" name="q2" value="c"> Per un error del navegador</label>
+          <p class="explicacio">Es treu amb <code>display: block</code> o <code>vertical-align</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quan fa un cercle <code>border-radius: 50%</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Sempre</label>
+          <label><input type="radio" name="q3" value="b"> Quan l'element és quadrat</label>
+          <label><input type="radio" name="q3" value="c"> Quan té vora</label>
+          <p class="explicacio">Si no, fa una el·lipse.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Com assegures que el text blanc es llegeixi sobre una foto?</legend>
+          <label><input type="radio" name="q4" value="a"> Amb un fons fosc semitransparent o un degradat sota el text</label>
+          <label><input type="radio" name="q4" value="b"> Fent-lo més gran</label>
+          <label><input type="radio" name="q4" value="c"> No cal fer res</label>
+          <p class="explicacio">Les fotos tenen zones clares on el text blanc no té contrast.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Images_media_forms">Imatges i multimèdia (MDN Learn)</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/images-of-text.html">Imatges de text (WCAG 1.4.5)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

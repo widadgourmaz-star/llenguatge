@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L'element dialog · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="L&#x27;element dialog per fer finestres de diàleg modals i no modals: showModal, show i close, formularis amb method=&quot;dialog&quot;, el valor de retorn, ::backdrop i accessibilitat.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-07-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>L'element dialog</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="30"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què és un diàleg modal i un de no modal.</li>
+          <li>Com obrir-los amb <code>showModal()</code> i <code>show()</code>, i tancar-los amb <code>close()</code>.</li>
+          <li>Com tancar un diàleg amb un formulari <code>method="dialog"</code> i saber quin botó s'ha premut.</li>
+          <li>Com donar estil al fons amb <code>::backdrop</code> i què cal per fer-lo accessible.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">Què és un diàleg</h2>
+      <p>Un <strong>diàleg</strong> és una finestra que apareix a sobre de la pàgina per demanar o mostrar alguna cosa: «Segur que vols esborrar el fitxer?», un formulari d'inici de sessió, un avís de galetes. En HTML es fa amb l'element <code>&lt;dialog&gt;</code>:</p>
+      <pre><code>&lt;dialog id="confirmacio"&gt;
+  &lt;p&gt;Segur que vols esborrar el fitxer?&lt;/p&gt;
+  &lt;button type="button" id="tanca"&gt;Cancel·la&lt;/button&gt;
+&lt;/dialog&gt;</code></pre>
+      <p>Per defecte, un <code>&lt;dialog&gt;</code> està <strong>tancat</strong> i no es veu. S'obre amb JavaScript.</p>
+      <h2 id="modal">Modal o no modal</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Mètode</th><th scope="col">Tipus</th><th scope="col">Què passa</th></tr></thead>
+    <tbody>
+      <tr><td><code>showModal()</code></td><td>Modal</td><td>El diàleg queda a sobre de tot, centrat, amb un fons enfosquit. <strong>La resta de la pàgina queda bloquejada</strong> (no es pot clicar ni hi arriba el teclat) fins que es tanca. Es tanca amb <kbd>Esc</kbd>.</td></tr>
+      <tr><td><code>show()</code></td><td>No modal</td><td>El diàleg apareix, però es pot continuar fent servir la resta de la pàgina. <kbd>Esc</kbd> no el tanca.</td></tr>
+      <tr><td><code>close()</code></td><td></td><td>Tanca el diàleg.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <pre><code>const dialeg = document.getElementById("confirmacio");
+
+document.getElementById("obre").addEventListener("click", () =&gt; {
+  dialeg.showModal();
+});
+document.getElementById("tanca").addEventListener("click", () =&gt; {
+  dialeg.close();
+});</code></pre>
+      <p>Hi ha un atribut <code>open</code> que indica que el diàleg és obert, però es recomana <strong>no</strong> posar-lo ni treure'l a mà: el diàleg obert així és sempre no modal. Fes servir els mètodes.</p>
+      <h2 id="form-dialog">Tancar amb un formulari</h2>
+      <p>Si dins del diàleg hi ha un formulari amb <code>method="dialog"</code>, en enviar-lo <strong>no</strong> s'envia res al servidor: el diàleg es tanca, i el <code>value</code> del botó que s'ha premut queda a la propietat <code>returnValue</code> del diàleg. Així saps què ha triat l'usuari, sense escriure cap <code>close()</code>:</p>
+      <pre><code>&lt;dialog id="confirmacio"&gt;
+  &lt;form method="dialog"&gt;
+    &lt;p&gt;Segur que vols esborrar el fitxer?&lt;/p&gt;
+    &lt;button value="no"&gt;Cancel·la&lt;/button&gt;
+    &lt;button value="si"&gt;Esborra&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;
+
+&lt;script&gt;
+  const dialeg = document.getElementById("confirmacio");
+  dialeg.addEventListener("close", () =&gt; {
+    console.log("L'usuari ha triat: " + dialeg.returnValue);
+  });
+&lt;/script&gt;</code></pre>
+      <p>L'esdeveniment <code>close</code> es dispara sempre que el diàleg es tanca, sigui com sigui. Si es tanca amb <kbd>Esc</kbd>, el <code>returnValue</code> no canvia (si no hi havia cap valor, queda buit).</p>
+      <h2 id="backdrop">El fons: ::backdrop</h2>
+      <p>Quan el diàleg és modal, el navegador hi posa al darrere un fons que cobreix tota la pàgina. Li dones estil amb el pseudoelement <code>::backdrop</code>:</p>
+      <pre><code>dialog::backdrop {
+  background-color: rgb(0 0 0 / 0.5);   /* negre mig transparent */
+}
+dialog {
+  border: none;
+  border-radius: 8px;
+  padding: 1.5rem;
+}</code></pre>
+      <h2 id="accessibilitat">Accessibilitat</h2>
+      <ul>
+  <li>Amb <code>showModal()</code>, el navegador ja fa la feina difícil: bloqueja la resta de la pàgina, posa el focus dins del diàleg i el lector de pantalla l'anuncia com a diàleg.</li>
+  <li>Posa sempre un <strong>botó per tancar</strong> visible. No tothom sap que <kbd>Esc</kbd> el tanca, i no tothom té teclat.</li>
+  <li>En obrir-se, el focus va al primer element que el pot rebre. Si vols que vagi a un altre lloc, posa <code>autofocus</code> a aquell element. Si no hi ha res més important, posa'l al botó de tancar. (Als editors de CodiClar, el navegador bloqueja <code>autofocus</code> per seguretat, perquè el codi s'executa dins d'un iframe aïllat; en una pàgina normal funciona.)</li>
+  <li>No posis <code>tabindex</code> a l'element <code>&lt;dialog&gt;</code>.</li>
+</ul>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Obre el diàleg i prova de clicar el botó de la pàgina: no pots, perquè és modal. Tanca'l amb un botó o amb <kbd>Esc</kbd> i mira el missatge. Canvia <code>showModal()</code> per <code>show()</code> i torna-ho a provar.</p>
+      <div class="editor" data-titol="Prova-ho: un diàleg modal">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  dialog { border: none; border-radius: 8px; padding: 1.5rem; box-shadow: 0 8px 24px rgb(0 0 0 / 0.3); }
+  dialog::backdrop { background-color: rgb(0 0 0 / 0.5); }
+&lt;/style&gt;
+
+&lt;h1&gt;Els meus fitxers&lt;/h1&gt;
+&lt;button type="button" id="obre"&gt;Esborra «apunts.pdf»&lt;/button&gt;
+&lt;button type="button"&gt;Un altre botó de la pàgina&lt;/button&gt;
+&lt;p id="resultat"&gt;&lt;/p&gt;
+
+&lt;dialog id="confirmacio"&gt;
+  &lt;form method="dialog"&gt;
+    &lt;p&gt;Segur que vols esborrar «apunts.pdf»?&lt;/p&gt;
+    &lt;button value="no"&gt;Cancel·la&lt;/button&gt;
+    &lt;button value="si"&gt;Esborra&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;
+
+&lt;script&gt;
+  const dialeg = document.getElementById("confirmacio");
+  document.getElementById("obre").addEventListener("click", () =&gt; {
+    dialeg.returnValue = "";
+    dialeg.showModal();
+  });
+  dialeg.addEventListener("close", () =&gt; {
+    const text = dialeg.returnValue === "si" ? "Fitxer esborrat (de mentida)." :
+                 dialeg.returnValue === "no" ? "Has cancel·lat." : "Has tancat amb Esc.";
+    document.getElementById("resultat").textContent = text;
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Obrir-lo posant l'atribut open</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>dialeg.setAttribute("open", "");</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>dialeg.showModal();</code></pre>
+          <p>Amb <code>open</code> és sempre no modal: no bloqueja la pàgina ni es tanca amb <kbd>Esc</kbd>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Un diàleg sense botó per tancar</h3>
+          <p>Si només es pot tancar amb <kbd>Esc</kbd>, a un mòbil o a qui no ho sap li quedarà la pàgina bloquejada. Posa sempre un botó visible.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer el diàleg amb un div</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;div class="modal"&gt;...&lt;/div&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;dialog&gt;...&lt;/dialog&gt;</code></pre>
+          <p>Fer un modal accessible amb <code>&lt;div&gt;</code> vol dir programar a mà el focus, el bloqueig de la pàgina i <kbd>Esc</kbd>. <code>&lt;dialog&gt;</code> ja ho porta.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Oblidar method="dialog"</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;dialog&gt;
+  &lt;form&gt;
+    &lt;button value="si"&gt;D'acord&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;dialog&gt;
+  &lt;form method="dialog"&gt;
+    &lt;button value="si"&gt;D'acord&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;</code></pre>
+          <p>Sense <code>method="dialog"</code>, el formulari s'envia com un formulari normal i la pàgina es recarrega.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>&lt;dialog&gt;</code> fa finestres de diàleg; per defecte, està tancat.</li>
+          <li><code>showModal()</code> l'obre modal (bloqueja la pàgina, <kbd>Esc</kbd> el tanca); <code>show()</code>, no modal; <code>close()</code> el tanca.</li>
+          <li>Un <code>&lt;form method="dialog"&gt;</code> tanca el diàleg i deixa el <code>value</code> del botó a <code>returnValue</code>.</li>
+          <li><code>::backdrop</code> dona estil al fons dels diàlegs modals.</li>
+          <li>Posa sempre un botó per tancar, i <code>autofocus</code> on vulguis el focus inicial.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "button#surt[type=\"button\"]", "noBuit": true, "missatge": "Un botó de tipus button amb id=\"surt\""},
+          {"selector": "dialog#confirma", "missatge": "Un dialog amb id=\"confirma\""},
+          {"selector": "dialog#confirma form[method=\"dialog\" i]", "missatge": "Un formulari amb method=\"dialog\" dins del diàleg"},
+          {"selector": "dialog#confirma form button[value=\"no\"]", "noBuit": true, "missatge": "Un botó amb value=\"no\""},
+          {"selector": "dialog#confirma form button[value=\"si\"]", "noBuit": true, "missatge": "Un botó amb value=\"si\""},
+          {"patro": "showModal()", "missatge": "El diàleg obert amb showModal()"},
+          {"patro": "addEventListener(", "missatge": "Un addEventListener per al clic del botó"},
+          {"patro": "::backdrop", "missatge": "L’estil del fons amb ::backdrop"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Confirmar la sortida</h3>
+        <p><strong>Enunciat:</strong> fes un diàleg de confirmació per tancar la sessió:
+<ol>
+  <li>Un botó «Tanca la sessió» (de tipus <code>button</code>) amb l'<code>id</code> <code>surt</code>.</li>
+  <li>Un <code>&lt;dialog&gt;</code> amb l'<code>id</code> <code>confirma</code> que contingui un formulari amb <code>method="dialog"</code>.</li>
+  <li>Dins del formulari, la pregunta i dos botons: un amb <code>value="no"</code> i un altre amb <code>value="si"</code>.</li>
+  <li>Un script que obri el diàleg de manera <strong>modal</strong> en prémer el botó <code>surt</code>.</li>
+  <li>Un fons semitransparent amb <code>::backdrop</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;El meu compte&lt;/h1&gt;
+
+</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>El diàleg: <code>&lt;dialog id="confirma"&gt;&lt;form method="dialog"&gt;...&lt;/form&gt;&lt;/dialog&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>L'script: <code>document.getElementById("surt").addEventListener("click", () =&gt; { document.getElementById("confirma").showModal(); });</code></p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>El fons: <code>dialog::backdrop { background-color: rgb(0 0 0 / 0.5); }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  dialog::backdrop { background-color: rgb(0 0 0 / 0.5); }
+&lt;/style&gt;
+
+&lt;h1&gt;El meu compte&lt;/h1&gt;
+&lt;button type="button" id="surt"&gt;Tanca la sessió&lt;/button&gt;
+
+&lt;dialog id="confirma"&gt;
+  &lt;form method="dialog"&gt;
+    &lt;p&gt;Segur que vols tancar la sessió?&lt;/p&gt;
+    &lt;button value="no"&gt;Cancel·la&lt;/button&gt;
+    &lt;button value="si"&gt;Tanca la sessió&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;
+
+&lt;script&gt;
+  const dialeg = document.getElementById("confirma");
+  document.getElementById("surt").addEventListener("click", () =&gt; {
+    dialeg.showModal();
+  });
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> el botó obre el diàleg amb <code>showModal()</code>, i per això la resta de la pàgina queda bloquejada i <kbd>Esc</kbd> el tanca. El formulari amb <code>method="dialog"</code> tanca el diàleg en prémer qualsevol dels dos botons i deixa el seu <code>value</code> a <code>dialeg.returnValue</code>. Com que «Cancel·la» és el primer botó, en obrir-se el diàleg el focus hi va directament: l'opció segura.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quina diferència hi ha entre <code>showModal()</code> i <code>show()</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Cap</label>
+          <label><input type="radio" name="q1" value="b"> <code>showModal()</code> bloqueja la resta de la pàgina; <code>show()</code>, no</label>
+          <label><input type="radio" name="q1" value="c"> <code>show()</code> mostra el diàleg a pantalla completa</label>
+          <p class="explicacio">A més, el modal es tanca amb <kbd>Esc</kbd> i té un <code>::backdrop</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què passa en enviar un <code>&lt;form method="dialog"&gt;</code> que és dins d'un diàleg?</legend>
+          <label><input type="radio" name="q2" value="a"> S'envien les dades al servidor</label>
+          <label><input type="radio" name="q2" value="b"> El diàleg es tanca i el <code>value</code> del botó queda a <code>returnValue</code></label>
+          <label><input type="radio" name="q2" value="c"> La pàgina es recarrega</label>
+          <p class="explicacio">No s'envia res: només es tanca el diàleg.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Per què no s'aconsella obrir un diàleg posant-hi l'atribut <code>open</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Perquè no funciona en cap navegador</label>
+          <label><input type="radio" name="q3" value="b"> Perquè queda sempre no modal</label>
+          <label><input type="radio" name="q3" value="c"> Perquè l'esborra</label>
+          <p class="explicacio">Fes servir <code>showModal()</code> o <code>show()</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Amb què es dona estil al fons fosc que hi ha darrere d'un diàleg modal?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>dialog::backdrop</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>body::after</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>dialog:open</code></label>
+          <p class="explicacio">El pseudoelement <code>::backdrop</code> només existeix mentre el diàleg és modal.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog">L'element dialog</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::backdrop">::backdrop</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

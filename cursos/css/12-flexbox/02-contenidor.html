@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El contenidor flex · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Les propietats del contenidor flex: flex-direction, flex-wrap i flex-flow per a la direcció i les línies; justify-content per repartir l&#x27;espai a l&#x27;eix principal; align-items i align-content per a l&#x27;eix creuat; i com centrar una cosa en les dues direccions.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-12-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>El contenidor flex</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="50"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Canviar la direcció amb <code>flex-direction</code> i deixar saltar de línia amb <code>flex-wrap</code>.</li>
+          <li>Repartir l'espai de l'eix principal amb <code>justify-content</code>.</li>
+          <li>Alinear a l'eix creuat amb <code>align-items</code> i <code>align-content</code>.</li>
+          <li>Centrar un element en horitzontal i en vertical.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="direccio">flex-direction</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Valor</th><th>Eix principal</th></tr></thead>
+  <tbody>
+    <tr><td><code>row</code> (per defecte)</td><td>Fila, en la direcció del text.</td></tr>
+    <tr><td><code>row-reverse</code></td><td>Fila, al revés.</td></tr>
+    <tr><td><code>column</code></td><td>Columna, de dalt a baix.</td></tr>
+    <tr><td><code>column-reverse</code></td><td>Columna, de baix a dalt.</td></tr>
+  </tbody>
+</table>
+</div>
+      <div class="caixa caixa-avis">
+Els valors <code>-reverse</code> només canvien l'ordre <strong>visual</strong>. Els lectors de pantalla i el tabulador continuen seguint l'ordre de l'HTML. Si l'ordre importa, canvia'l a l'HTML (en parlarem més a la lliçó «Flexbox adaptable»).
+</div>
+      <h2 id="wrap">flex-wrap i flex-flow</h2>
+      <p>Per defecte (<code>nowrap</code>), tots els elements són a la mateixa línia i, si no hi caben, s'encongeixen o sobresurten. Amb <code>flex-wrap: wrap</code>, els que no hi caben <strong>passen a la línia següent</strong>. (<code>wrap-reverse</code> fa el mateix, però les línies van cap amunt.)</p>
+      <p><code>flex-flow</code> és la forma curta de les dues: <code>flex-flow: row wrap;</code>.</p>
+      <h2 id="justify">justify-content: l'eix principal</h2>
+      <p>Reparteix l'espai que <strong>sobra</strong> a l'eix principal:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Valor</th><th>Resultat</th></tr></thead>
+  <tbody>
+    <tr><td><code>flex-start</code> (o <code>normal</code>, per defecte)</td><td>Tots a l'inici.</td></tr>
+    <tr><td><code>flex-end</code></td><td>Tots al final.</td></tr>
+    <tr><td><code>center</code></td><td>Tots al mig.</td></tr>
+    <tr><td><code>space-between</code></td><td>El primer a l'inici, l'últim al final, i l'espai repartit entre ells.</td></tr>
+    <tr><td><code>space-around</code></td><td>Cada element té el mateix espai a cada costat (a les vores, la meitat que entre dos).</td></tr>
+    <tr><td><code>space-evenly</code></td><td>Exactament el mateix espai entre tots i a les vores.</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Si els elements ja omplen tota la línia (per exemple, perquè creixen amb <code>flex-grow</code>), no sobra espai i <code>justify-content</code> no fa res.</p>
+      <h2 id="align-items">align-items: l'eix creuat</h2>
+      <p>Alinea els elements <strong>dins de la seva línia</strong>, a l'eix creuat (per defecte, en vertical):</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Valor</th><th>Resultat</th></tr></thead>
+  <tbody>
+    <tr><td><code>stretch</code> (el comportament per defecte)</td><td>S'estiren fins a omplir la línia, si no tenen una alçada fixada.</td></tr>
+    <tr><td><code>flex-start</code></td><td>A dalt, amb la seva alçada.</td></tr>
+    <tr><td><code>flex-end</code></td><td>A baix.</td></tr>
+    <tr><td><code>center</code></td><td>Al mig.</td></tr>
+    <tr><td><code>baseline</code></td><td>Alinea la línia de base del text: útil quan hi ha lletres de mides diferents.</td></tr>
+  </tbody>
+</table>
+</div>
+      <h2 id="align-content">align-content: les línies</h2>
+      <p>Quan hi ha <strong>diverses línies</strong> (amb <code>flex-wrap: wrap</code>) i el contenidor és més alt que les línies, <code>align-content</code> reparteix l'espai <strong>entre les línies</strong>, amb els mateixos valors que <code>justify-content</code>. En un contenidor d'una sola línia (<code>nowrap</code>) no fa res.</p>
+      <ul>
+        <li><code>align-items</code>: on va cada element <strong>dins de la seva línia</strong>.</li>
+        <li><code>align-content</code>: on van <strong>les línies</strong> dins del contenidor.</li>
+      </ul>
+      <h2 id="centrar">Centrar en les dues direccions</h2>
+      <pre><code>.portada {
+  display: flex;
+  justify-content: center;   /* eix principal: horitzontal */
+  align-items: center;       /* eix creuat: vertical */
+  min-height: 300px;         /* cal una alçada perquè hi hagi espai per centrar */
+}</code></pre>
+      <div class="caixa caixa-nota">
+Amb <code>flex-direction: column</code>, els eixos es giren: <code>justify-content</code> treballa en vertical i <code>align-items</code>, en horitzontal. Per centrar en les dues direccions, no cal canviar res: les dues propietats a <code>center</code>.
+</div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia els valors de <code>justify-content</code> i <code>align-items</code> del contenidor (prova <code>space-between</code>, <code>space-evenly</code>, <code>flex-end</code>, <code>stretch</code>, <code>baseline</code>). Després canvia <code>flex-direction</code> a <code>column</code> i torna a provar.</p>
+      <div class="editor" data-titol="Prova-ho: justify-content i align-items">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .contenidor {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 200px;
+    padding: 8px;
+    border: 2px dashed #94a3b8;
+  }
+  .contenidor div {
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: #ccfbf1;
+  }
+  .gran {
+    font-size: 1.8rem;
+  }
+&lt;/style&gt;
+
+&lt;div class="contenidor"&gt;
+  &lt;div&gt;Un&lt;/div&gt;
+  &lt;div class="gran"&gt;Dos&lt;/div&gt;
+  &lt;div&gt;Tres&lt;br&gt;línies&lt;br&gt;de text&lt;/div&gt;
+&lt;/div&gt;</textarea>
+      </div>
+      <p>Fes més estreta la finestra (o canvia <code>width</code>) i mira com salten les caixes. Treu <code>flex-wrap: wrap</code> i compara. Canvia <code>align-content</code> per <code>space-between</code> o <code>center</code>.</p>
+      <div class="editor" data-titol="Prova-ho: flex-wrap i align-content">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  .contenidor {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 8px;
+    width: 320px;
+    height: 220px;
+    padding: 8px;
+    border: 2px dashed #94a3b8;
+  }
+  .contenidor div {
+    width: 90px;
+    padding: 12px 0;
+    border-radius: 6px;
+    background: #ccfbf1;
+    text-align: center;
+  }
+&lt;/style&gt;
+
+&lt;div class="contenidor"&gt;
+  &lt;div&gt;1&lt;/div&gt;&lt;div&gt;2&lt;/div&gt;&lt;div&gt;3&lt;/div&gt;&lt;div&gt;4&lt;/div&gt;&lt;div&gt;5&lt;/div&gt;&lt;div&gt;6&lt;/div&gt;&lt;div&gt;7&lt;/div&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Centrar en vertical sense alçada</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.portada {
+  display: flex;
+  align-items: center;   /* no es nota res */
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.portada {
+  display: flex;
+  align-items: center;
+  min-height: 300px;
+}</code></pre>
+          <p>Si el contenidor és tan alt com el contingut, no hi ha espai per centrar.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>justify-content per al vertical en una fila</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.fila { display: flex; justify-content: center; }  /* i esperar-ho en vertical */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.fila { display: flex; align-items: center; }</code></pre>
+          <p>En una fila, <code>justify-content</code> és horitzontal i <code>align-items</code>, vertical.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>align-content sense wrap</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.llista { display: flex; align-content: center; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.llista { display: flex; flex-wrap: wrap; align-content: center; }</code></pre>
+          <p><code>align-content</code> només actua quan hi ha diverses línies.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>row-reverse per ordenar contingut</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.passos { flex-direction: row-reverse; }   /* pas 3, 2, 1 a la pantalla */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;!-- Escriu els passos en l'ordre que s'han de llegir --&gt;</code></pre>
+          <p>El lector de pantalla i el tabulador segueixen l'HTML, no l'ordre visual.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>flex-direction</code>: <code>row</code>, <code>row-reverse</code>, <code>column</code>, <code>column-reverse</code>. Canvia l'eix principal.</li>
+          <li><code>flex-wrap: wrap</code> deixa saltar de línia; <code>flex-flow</code> és la forma curta de les dues.</li>
+          <li><code>justify-content</code> reparteix l'espai a l'eix principal: <code>center</code>, <code>space-between</code>, <code>space-evenly</code>...</li>
+          <li><code>align-items</code> alinea cada element a l'eix creuat dins de la seva línia; per defecte, s'estiren.</li>
+          <li><code>align-content</code> reparteix l'espai entre línies; només amb <code>wrap</code>.</li>
+          <li>Per centrar: <code>justify-content: center</code> i <code>align-items: center</code>, i una alçada.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".capcalera", "propietat": "justify-content", "valor": "space-between", "missatge": ".capcalera amb justify-content: space-between"},
+          {"css": ".capcalera", "propietat": "align-items", "valor": "center", "missatge": ".capcalera amb align-items: center"},
+          {"css": ".menu", "propietat": "flex-wrap", "valor": "wrap", "missatge": ".menu amb flex-wrap: wrap"},
+          {"css": ".portada", "propietat": "display", "valor": "flex", "missatge": ".portada amb display: flex"},
+          {"css": ".portada", "propietat": "flex-direction", "valor": "column", "missatge": ".portada amb flex-direction: column"},
+          {"css": ".portada", "propietat": "justify-content", "valor": "center", "missatge": ".portada amb justify-content: center"},
+          {"css": ".portada", "propietat": "align-items", "valor": "center", "missatge": ".portada amb align-items: center"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La capçalera i la portada de la jornada</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>.capcalera</code>: <code>justify-content: space-between</code> (logotip a l'esquerra, menú a la dreta) i <code>align-items: center</code>.</li>
+  <li><code>.menu</code>: <code>flex-wrap: wrap</code> (si no hi cap, els enllaços passen a una altra línia).</li>
+  <li><code>.portada</code>: <code>display: flex</code>, <code>flex-direction: column</code>, <code>justify-content: center</code> i <code>align-items: center</code> (el títol i el botó, centrats en les dues direccions).</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .capcalera {
+    display: flex;
+    gap: 32px;
+    padding: 12px 24px;
+    background: #134e4a;
+    color: white;
+  }
+  .logo {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+  .menu {
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .menu a {
+    color: white;
+  }
+  .portada {
+    min-height: 260px;
+    padding: 24px;
+    background: #f0fdfa;
+    text-align: center;
+  }
+  .boto {
+    padding: 10px 20px;
+    border-radius: 6px;
+    background: #0f766e;
+    color: white;
+    text-decoration: none;
+  }
+&lt;/style&gt;
+
+&lt;header class="capcalera"&gt;
+  &lt;p class="logo"&gt;Jornada Tech&lt;/p&gt;
+  &lt;nav aria-label="Principal"&gt;
+    &lt;ul class="menu"&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Tallers&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Horari&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Inscripcions&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;section class="portada"&gt;
+  &lt;h1&gt;Jornada de tecnologia 2027&lt;/h1&gt;
+  &lt;p&gt;Institut Exemple · 14 de maig&lt;/p&gt;
+  &lt;a class="boto" href="#"&gt;Veure els tallers&lt;/a&gt;
+&lt;/section&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>flex-flow: row wrap</code> també compta com <code>flex-wrap: wrap</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>A la portada, amb <code>column</code>, <code>justify-content</code> centra en vertical i <code>align-items</code>, en horitzontal.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Sense <code>align-items: center</code>, el botó s'estiraria a tota l'amplada.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .capcalera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+    padding: 12px 24px;
+    background: #134e4a;
+    color: white;
+  }
+  .logo {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .menu a {
+    color: white;
+  }
+  .portada {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 260px;
+    padding: 24px;
+    background: #f0fdfa;
+    text-align: center;
+  }
+  .boto {
+    padding: 10px 20px;
+    border-radius: 6px;
+    background: #0f766e;
+    color: white;
+    text-decoration: none;
+  }
+&lt;/style&gt;
+
+&lt;header class="capcalera"&gt;
+  &lt;p class="logo"&gt;Jornada Tech&lt;/p&gt;
+  &lt;nav aria-label="Principal"&gt;
+    &lt;ul class="menu"&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Tallers&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Horari&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Inscripcions&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;section class="portada"&gt;
+  &lt;h1&gt;Jornada de tecnologia 2027&lt;/h1&gt;
+  &lt;p&gt;Institut Exemple · 14 de maig&lt;/p&gt;
+  &lt;a class="boto" href="#"&gt;Veure els tallers&lt;/a&gt;
+&lt;/section&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>space-between</code> envia el primer fill (el logotip) a l'inici i l'últim (el <code>&lt;nav&gt;</code>) al final. <code>align-items: center</code> els alinea al mig en vertical, encara que tinguin mides de lletra diferents. La portada és una columna: <code>justify-content</code> la centra en vertical dins dels 260px, i <code>align-items</code> en horitzontal, i així el botó no s'estira a tota l'amplada.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. En un contenidor amb <code>flex-direction: row</code>, quina propietat centra els elements en vertical?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>justify-content: center</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>align-items: center</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>vertical-align: middle</code></label>
+          <p class="explicacio">En una fila, el vertical és l'eix creuat.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. I amb <code>flex-direction: column</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>justify-content: center</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>align-items: center</code></label>
+          <label><input type="radio" name="q2" value="c"> Cap de les dues</label>
+          <p class="explicacio">Amb column, l'eix principal és el vertical.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>3. Quin valor deixa el primer element a l'inici, l'últim al final i reparteix l'espai entre ells?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>space-around</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>space-evenly</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>space-between</code></label>
+          <p class="explicacio"><code>space-evenly</code> també en posa a les vores; <code>space-around</code>, la meitat.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Per què <code>align-content: center</code> no fa res en un contenidor sense <code>flex-wrap</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Perquè només hi ha una línia</label>
+          <label><input type="radio" name="q4" value="b"> Perquè cal <code>display: grid</code></label>
+          <label><input type="radio" name="q4" value="c"> Perquè l'ha de tenir cada element</label>
+          <p class="explicacio"><code>align-content</code> reparteix l'espai entre línies.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. Un contenidor flex té quatre botons en fila i no especifica <code>align-items</code>. Un dels botons té dues línies de text. Què passa amb els altres?</legend>
+          <label><input type="radio" name="q5" value="a"> S'estiren fins a la mateixa alçada</label>
+          <label><input type="radio" name="q5" value="b"> Queden centrats</label>
+          <label><input type="radio" name="q5" value="c"> Queden a baix</label>
+          <p class="explicacio">El comportament per defecte és <code>stretch</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex-direction">flex-direction</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/justify-content">justify-content</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/align-items">align-items</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Aligning_items">Alinear elements en un contenidor flex (MDN)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selectors d'atribut · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Els selectors d&#x27;atribut de CSS: [atr], [atr=valor] i les variants que comproven el començament (^=), el final ($=), una part (*=), una paraula (~=) o un prefix d&#x27;idioma (|=), amb l&#x27;opció i per no distingir majúscules. Exemples pràctics amb enllaços, formularis i idiomes.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-01-08">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Selectors d'atribut</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="30"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com seleccionar elements que tenen un atribut, o un atribut amb un valor concret.</li>
+          <li>Com comprovar el començament, el final o una part del valor (<code>^=</code>, <code>$=</code>, <code>*=</code>).</li>
+          <li>Què fan <code>~=</code> i <code>|=</code>, i l'opció <code>i</code>.</li>
+          <li>Casos pràctics: enllaços externs, PDF, camps de formulari i idiomes.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="basics">Tenir un atribut o tenir-ne un valor</h2>
+      <p>Els selectors d'atribut van entre claudàtors <code>[ ]</code> i seleccionen elements segons els seus atributs:</p>
+      <pre><code>/* Els elements que tenen l'atribut title (valgui el que valgui) */
+[title] {
+  text-decoration: underline dotted;
+}
+
+/* Els input amb type="email" exactament */
+input[type="email"] {
+  border-color: #1d4ed8;
+}</code></pre>
+      <p>Normalment es combinen amb un element o una classe, com a <code>input[type="email"]</code>. El valor pot anar amb cometes dobles, simples o sense (si és una sola paraula), però amb cometes és més clar.</p>
+      <h2 id="parcials">Una part del valor</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Selector</th><th scope="col">El valor...</th><th scope="col">Exemple</th></tr></thead>
+    <tbody>
+      <tr><td><code>[atr="v"]</code></td><td>és exactament <code>v</code></td><td><code>input[type="checkbox"]</code></td></tr>
+      <tr><td><code>[atr^="v"]</code></td><td><strong>comença</strong> per <code>v</code></td><td><code>a[href^="https://"]</code>: enllaços segurs</td></tr>
+      <tr><td><code>[atr$="v"]</code></td><td><strong>acaba</strong> en <code>v</code></td><td><code>a[href$=".pdf"]</code>: enllaços a PDF</td></tr>
+      <tr><td><code>[atr*="v"]</code></td><td><strong>conté</strong> <code>v</code> en algun lloc</td><td><code>a[href*="youtube"]</code></td></tr>
+      <tr><td><code>[atr~="v"]</code></td><td>és una llista de paraules separades per espais i <strong>una</strong> és exactament <code>v</code></td><td><code>[data-etiquetes~="nou"]</code></td></tr>
+      <tr><td><code>[atr|="v"]</code></td><td>és exactament <code>v</code> o comença per <code>v-</code></td><td><code>[lang|="en"]</code>: <code>en</code>, <code>en-GB</code>, <code>en-US</code></td></tr>
+    </tbody>
+  </table>
+</div>
+      <h2 id="majuscules">Majúscules: l'opció i</h2>
+      <p>Els valors dels atributs, en general, distingeixen majúscules. Si afegeixes una <code>i</code> abans de tancar el claudàtor, la comparació no les distingeix:</p>
+      <pre><code>a[href$=".pdf" i] {
+  /* troba .pdf, .PDF i .Pdf */
+}</code></pre>
+      <h2 id="practics">Usos pràctics</h2>
+      <pre><code>/* Una icona després dels enllaços a PDF */
+a[href$=".pdf" i]::after {
+  content: " (PDF)";
+}
+
+/* Els enllaços externs, d'un altre color */
+a[href^="http"] {
+  color: #047857;
+}
+
+/* Els camps obligatoris, amb una vora més gruixuda */
+input[required] {
+  border-width: 2px;
+}
+
+/* El text en anglès, en cursiva */
+[lang|="en"] {
+  font-style: italic;
+}</code></pre>
+      <p>Fixa't que aprofites informació que ja és a l'HTML (el tipus de camp, l'adreça de l'enllaç, l'idioma) sense haver d'afegir classes.</p>
+      <div class="caixa caixa-nota">
+  <p class="caixa-titol">Especificitat</p>
+  <p>Un selector d'atribut té la mateixa especificitat que una classe: <code>[type="email"]</code> pesa igual que <code>.email</code>.</p>
+</div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Mira quins enllaços i camps rep cada regla. Afegeix un enllaç a un fitxer <code>.PDF</code> en majúscules i treu la <code>i</code> del selector per veure la diferència.</p>
+      <div class="editor" data-titol="Prova-ho: enllaços i camps">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  a[href^="https://"] {
+    color: #047857;
+  }
+  a[href$=".pdf" i]::after {
+    content: " (PDF)";
+    font-size: 0.8em;
+  }
+  a[href*="exemple.cat"] {
+    font-weight: bold;
+  }
+  input[type="email"] {
+    border: 2px solid #1d4ed8;
+  }
+  input[required] {
+    background-color: #fef3c7;
+  }
+  [lang|="en"] {
+    font-style: italic;
+  }
+&lt;/style&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;a href="https://www.exemple.cat/horaris.pdf"&gt;Horaris&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://www.exemple.org"&gt;Una altra web&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="normativa.PDF"&gt;Normativa&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="contacte.html"&gt;Contacte&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;&lt;label&gt;Nom: &lt;input type="text" required&gt;&lt;/label&gt;&lt;/p&gt;
+&lt;p&gt;&lt;label&gt;Correu: &lt;input type="email" required&gt;&lt;/label&gt;&lt;/p&gt;
+&lt;p&gt;&lt;label&gt;Web: &lt;input type="url"&gt;&lt;/label&gt;&lt;/p&gt;
+
+&lt;p&gt;El lema és &lt;span lang="en-GB"&gt;Keep calm and code&lt;/span&gt;.&lt;/p&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar els claudàtors</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>input type="email" { border-color: blue; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>input[type="email"] { border-color: blue; }</code></pre>
+          <p>Els selectors d'atribut sempre van entre <code>[ ]</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Espai entre l'element i el claudàtor</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>input [type="email"] { ... }  /* un element amb type dins d'un input */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>input[type="email"] { ... }</code></pre>
+          <p>Amb espai, és un combinador descendent.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir = quan vols una part</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>a[href=".pdf"] { ... }   /* href ha de ser exactament ".pdf" */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>a[href$=".pdf"] { ... }  /* href acaba en ".pdf" */</code></pre>
+          <p><code>=</code> és el valor complet; <code>$=</code>, <code>^=</code> i <code>*=</code>, una part.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Classes amb [class="..."]</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>[class="avis"] { ... }  /* no troba class="avis gran" */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.avis { ... }</code></pre>
+          <p><code>[class="avis"]</code> exigeix que l'atribut sigui exactament «avis». Per a classes, fes servir el punt.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>[atr]</code>: té l'atribut. <code>[atr="v"]</code>: el valor és exactament <code>v</code>.</li>
+          <li><code>^=</code> comença per, <code>$=</code> acaba en, <code>*=</code> conté.</li>
+          <li><code>~=</code> una paraula d'una llista; <code>|=</code> el valor o el valor seguit de guió (idiomes).</li>
+          <li>Afegeix <code> i</code> per no distingir majúscules: <code>[href$=".pdf" i]</code>.</li>
+          <li>Tenen la mateixa especificitat que una classe.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": "a[href^=\"https://\"]", "propietat": "color", "valor": "#047857", "missatge": "a[href^=\"https://\"] amb color: #047857"},
+          {"css": "a[href$=\".pdf\" i]", "propietat": "font-weight", "valors": ["bold", "700"], "missatge": "a[href$=\".pdf\" i] amb font-weight: bold"},
+          {"css": "a[href*=\"youtube\"]", "propietat": "color", "valor": "#b91c1c", "missatge": "a[href*=\"youtube\"] amb color: #b91c1c"},
+          {"css": "input[type=\"search\"]", "propietat": "border-top-color", "valor": "#1d4ed8", "missatge": "input[type=\"search\"] amb border: 2px solid #1d4ed8"},
+          {"css": "[title]", "propietat": "cursor", "valor": "help", "missatge": "[title] amb cursor: help"},
+          {"selector": "[class]", "minim": 0, "maxim": 0, "missatge": "Sense afegir classes a l’HTML"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Els enllaços de l'aula virtual</h3>
+        <p><strong>Enunciat:</strong> a la pàgina de recursos hi ha enllaços de molts tipus. Sense afegir cap classe a l'HTML, escriu un <code>&lt;style&gt;</code> amb aquestes regles:
+<ol>
+  <li>Els enllaços que <strong>comencen</strong> per <code>https://</code>: <code>color: #047857</code>.</li>
+  <li>Els enllaços que <strong>acaben</strong> en <code>.pdf</code> (amb majúscules o minúscules, fes servir l'opció <code>i</code>): <code>font-weight: bold</code>.</li>
+  <li>Els enllaços que <strong>contenen</strong> <code>youtube</code>: <code>color: #b91c1c</code>.</li>
+  <li>Els <code>input</code> de tipus <code>search</code>: <code>border: 2px solid #1d4ed8</code>.</li>
+  <li>Els elements que tenen l'atribut <code>title</code>: <code>cursor: help</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Recursos de Llenguatges de marques&lt;/h1&gt;
+&lt;p&gt;&lt;label&gt;Cerca: &lt;input type="search"&gt;&lt;/label&gt;&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;a href="https://www.exemple.cat/tema1.pdf"&gt;Tema 1&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="tema2.PDF"&gt;Tema 2&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://www.youtube.com/watch?v=exemple"&gt;Vídeo de la pràctica&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="exercicis.html" title="Actualitzat el 12 de març"&gt;Exercicis&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Comença per: <code>a[href^="https://"]</code>. Acaba en: <code>a[href$=".pdf" i]</code>. Conté: <code>a[href*="youtube"]</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Per als camps de cerca: <code>input[type="search"]</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>L'atribut sol, sense valor: <code>[title]</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  a[href^="https://"] {
+    color: #047857;
+  }
+  a[href$=".pdf" i] {
+    font-weight: bold;
+  }
+  a[href*="youtube"] {
+    color: #b91c1c;
+  }
+  input[type="search"] {
+    border: 2px solid #1d4ed8;
+  }
+  [title] {
+    cursor: help;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Recursos de Llenguatges de marques&lt;/h1&gt;
+&lt;p&gt;&lt;label&gt;Cerca: &lt;input type="search"&gt;&lt;/label&gt;&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;a href="https://www.exemple.cat/tema1.pdf"&gt;Tema 1&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="tema2.PDF"&gt;Tema 2&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://www.youtube.com/watch?v=exemple"&gt;Vídeo de la pràctica&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="exercicis.html" title="Actualitzat el 12 de març"&gt;Exercicis&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> cada regla aprofita un atribut que ja és a l'HTML: com comença o acaba l'<code>href</code>, què conté, el <code>type</code> del camp o la presència de <code>title</code>. L'opció <code>i</code> fa que el «Tema 2» (<code>.PDF</code>) també surti en negreta. L'enllaç de YouTube rep dues regles de color: guanya l'última, perquè tenen la mateixa especificitat.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin selector troba els enllaços que porten a un PDF?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>a[href^=".pdf"]</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>a[href$=".pdf"]</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>a[href=".pdf"]</code></label>
+          <p class="explicacio"><code>$=</code> vol dir «acaba en».</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Què selecciona <code>input[required]</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Els input que tenen l'atribut <code>required</code></label>
+          <label><input type="radio" name="q2" value="b"> Els input amb <code>required="true"</code> només</label>
+          <label><input type="radio" name="q2" value="c"> Tots els input</label>
+          <p class="explicacio">Sense valor, només comprova que l'atribut hi és.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quins elements troba <code>[lang|="es"]</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Només <code>lang="es"</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>lang="es"</code>, <code>lang="es-ES"</code> i <code>lang="es-419"</code></label>
+          <label><input type="radio" name="q3" value="c"> Qualsevol <code>lang</code> que contingui «es»</label>
+          <p class="explicacio">Valor exacte, o seguit d'un guió.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Per a què serveix la <code>i</code> a <code>[href$=".pdf" i]</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Per fer-lo invisible</label>
+          <label><input type="radio" name="q4" value="b"> Per no distingir majúscules i minúscules</label>
+          <label><input type="radio" name="q4" value="c"> Per fer-lo més important</label>
+          <p class="explicacio">Així també troba «.PDF».</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Quina especificitat té <code>[type="email"]</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> La d'un element</label>
+          <label><input type="radio" name="q5" value="b"> La d'una classe</label>
+          <label><input type="radio" name="q5" value="c"> La d'un id</label>
+          <p class="explicacio">Els selectors d'atribut pesen com les classes.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Attribute_selectors">Selectors d'atribut</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Attribute_selectors">Selectors d'atribut (guia)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

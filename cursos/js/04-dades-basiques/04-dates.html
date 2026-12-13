@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dates · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="L&#x27;objecte Date: crear dates, els mesos que comencen a 0, llegir i canviar parts amb get i set, comptar dies, mostrar-les en català amb toLocaleDateString i els paranys de les zones horàries.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-04-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Dates</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="55"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Crear dates amb <code>new Date()</code> de diverses maneres.</li>
+          <li>Llegir i canviar el dia, el mes, l'any i l'hora amb els mètodes <code>get</code> i <code>set</code>.</li>
+          <li>Calcular la diferència entre dues dates i sumar dies.</li>
+          <li>Mostrar dates en català amb <code>toLocaleDateString</code> i evitar els paranys de les zones horàries.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="crear">Crear una data</h2>
+      <p><code>Date</code> guarda un moment concret: un dia i una hora. Es crea amb <code>new Date(...)</code>:</p>
+      <pre><code>const ara = new Date();                       // ara mateix
+const data = new Date(2026, 11, 13);          // 13 de desembre de 2026, a les 0:00
+const ambHora = new Date(2026, 11, 13, 9, 30);   // a les 9:30
+const deText = new Date("2026-12-13T09:30");  // a partir d'un text ISO
+const deMil = new Date(0);                    // 1 de gener de 1970, 0:00 UTC</code></pre>
+      <div class="caixa caixa-avis">
+<strong>Els mesos comencen a 0</strong>: gener és <code>0</code> i desembre és <code>11</code>. Els dies del mes sí que comencen a 1. És l'error més habitual amb <code>Date</code>.
+</div>
+      <p>Per dins, una data és el nombre de <strong>mil·lisegons</strong> des de l'1 de gener de 1970 a les 0:00 UTC (el que s'anomena <em>timestamp</em>). <code>Date.now()</code> dona aquest número per al moment actual, i és útil per mesurar quant tarda una cosa.</p>
+      <h2 id="get">Llegir les parts: get</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Mètode</th><th>Torna</th></tr></thead>
+  <tbody>
+    <tr><td><code>getFullYear()</code></td><td>L'any (2026)</td></tr>
+    <tr><td><code>getMonth()</code></td><td>El mes, <strong>de 0 a 11</strong></td></tr>
+    <tr><td><code>getDate()</code></td><td>El dia del mes, d'1 a 31</td></tr>
+    <tr><td><code>getDay()</code></td><td>El dia de la setmana, <strong>de 0 (diumenge) a 6 (dissabte)</strong></td></tr>
+    <tr><td><code>getHours()</code>, <code>getMinutes()</code>, <code>getSeconds()</code>, <code>getMilliseconds()</code></td><td>L'hora</td></tr>
+    <tr><td><code>getTime()</code></td><td>Els mil·lisegons des de 1970</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Compte amb <code>getDay()</code>: la setmana comença en <strong>diumenge</strong> (0), no en dilluns. I no confonguis <code>getDate()</code> (el dia del mes) amb <code>getDay()</code> (el dia de la setmana).</p>
+      <p>Tots aquests mètodes donen l'hora <strong>local</strong> de l'ordinador. Hi ha versions en UTC (<code>getUTCHours()</code>...).</p>
+      <h2 id="set">Canviar les parts: set</h2>
+      <p>Els mètodes <code>set</code> (<code>setFullYear</code>, <code>setMonth</code>, <code>setDate</code>, <code>setHours</code>...) <strong>modifiquen</strong> la data. Si el valor se surt de rang, la data s'ajusta sola, i això és molt útil per sumar dies:</p>
+      <pre><code>const data = new Date(2026, 11, 13);
+data.setDate(data.getDate() + 30);   // 30 dies més tard
+console.log(data);                    // 12 de gener de 2027
+
+new Date(2026, 0, 32)                 // 1 de febrer: el 32 de gener «es passa»
+new Date(2026, 2, 0)                  // l'últim dia de febrer (el dia 0 de març)</code></pre>
+      <h2 id="diferencia">Diferència entre dates</h2>
+      <p>Si restes dues dates, obtens la diferència en <strong>mil·lisegons</strong>. Per passar-la a dies, divideix entre els mil·lisegons d'un dia (1000 × 60 × 60 × 24 = 86.400.000):</p>
+      <pre><code>const MS_DIA = 1000 * 60 * 60 * 24;
+const inici = new Date(2026, 8, 14);
+const fi = new Date(2027, 5, 22);
+
+const dies = Math.round((fi - inici) / MS_DIA);   // 281</code></pre>
+      <p>El <code>Math.round</code> és necessari: si entremig hi ha un canvi d'hora (estiu o hivern), un dia fa 23 o 25 hores i la divisió no surt exacta.</p>
+      <h2 id="mostrar">Mostrar dates en català</h2>
+      <p><code>toLocaleDateString</code> i <code>toLocaleTimeString</code> formaten la data segons l'idioma que indiquis:</p>
+      <pre><code>const data = new Date(2026, 11, 13, 9, 30);
+
+data.toLocaleDateString("ca-ES")      // "13/12/2026"
+data.toLocaleTimeString("ca-ES")      // "9:30:00"
+data.toLocaleDateString("ca-ES", {
+  weekday: "long", day: "numeric", month: "long", year: "numeric"
+})                                    // "diumenge, 13 de desembre del 2026"
+data.toLocaleDateString("ca-ES", { weekday: "long" })   // "diumenge"</code></pre>
+      <p>Per a programes i servidors, el format estàndard és <strong>ISO 8601</strong>: <code>data.toISOString()</code> dona <code>"2026-12-13T08:30:00.000Z"</code> (en UTC, per això l'hora pot ser diferent).</p>
+      <h2 id="paranys">Paranys dels textos i les zones horàries</h2>
+      <p>Quan crees una data a partir d'un text:</p>
+      <ul>
+        <li><code>new Date("2026-12-13")</code>, <strong>només amb la data</strong>, s'interpreta en <strong>UTC</strong>. A Catalunya serà la 1:00 (o les 2:00 a l'estiu), però a Amèrica seria el dia anterior.</li>
+        <li><code>new Date("2026-12-13T00:00")</code>, <strong>amb l'hora i sense zona</strong>, s'interpreta en hora <strong>local</strong>.</li>
+        <li>Altres formats (<code>"13/12/2026"</code>, <code>"Dec 13 2026"</code>) poden donar resultats diferents segons el navegador. Fes servir només el format ISO.</li>
+      </ul>
+      <p>Els camps <code>&lt;input type="date"&gt;</code> donen el valor com a text ISO (<code>"2026-12-13"</code>). Per tenir la data a mitjanit en hora local, afegeix-hi l'hora: <code>new Date(input.value + "T00:00")</code>.</p>
+      <p>Tots aquests problemes (mesos des de 0, objectes que es modifiquen, zones horàries) són la raó per la qual s'ha creat <strong>Temporal</strong>, la nova API de dates que veuràs a la lliçó següent.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia la data. Fixa't que el mes 11 és desembre.</p>
+      <div class="editor" data-titol="Prova-ho: crear i llegir dates" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const data = new Date(2026, 11, 13, 9, 30);
+
+  console.log("Any:", data.getFullYear());
+  console.log("Mes (0-11):", data.getMonth());
+  console.log("Dia del mes:", data.getDate());
+  console.log("Dia de la setmana (0 = diumenge):", data.getDay());
+  console.log(data.toLocaleDateString("ca-ES"));
+  console.log(data.toLocaleDateString("ca-ES", {
+    weekday: "long", day: "numeric", month: "long", year: "numeric"
+  }));
+  console.log("Ara:", new Date().toLocaleString("ca-ES"));
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Calcula quants dies falten per a una data i quin dia serà d'aquí a 100 dies.</p>
+      <div class="editor" data-titol="Prova-ho: sumar dies i comptar-los" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const MS_DIA = 1000 * 60 * 60 * 24;
+
+  const avui = new Date();
+  avui.setHours(0, 0, 0, 0);
+
+  const estiu = new Date(2027, 5, 22);
+  console.log("Dies fins al 22 de juny:", Math.round((estiu - avui) / MS_DIA));
+
+  const futur = new Date(avui);
+  futur.setDate(futur.getDate() + 100);
+  console.log("D'aquí a 100 dies:", futur.toLocaleDateString("ca-ES", { dateStyle: "full" }));
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Mesos des d'1</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>new Date(2026, 12, 13)   // 13 de gener de 2027!</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>new Date(2026, 11, 13)   // 13 de desembre de 2026</code></pre>
+          <p>Els mesos van de 0 a 11.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Confondre getDay i getDate</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const dia = data.getDay();   // dia de la setmana</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const dia = data.getDate();   // dia del mes</code></pre>
+          <p><code>getDay</code> és el dia de la setmana; <code>getDate</code>, el del mes.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Dividir sense arrodonir</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const dies = (fi - inici) / MS_DIA;   // 190.958...</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const dies = Math.round((fi - inici) / MS_DIA);</code></pre>
+          <p>Amb un canvi d'hora entremig, la divisió no és exacta.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Crear dates amb formats no estàndard</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>new Date("13/12/2026")   // Invalid Date</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>new Date("2026-12-13T00:00")</code></pre>
+          <p>Fes servir el format ISO.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Modificar una data que fas servir a un altre lloc</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const fi = inici;
+fi.setDate(fi.getDate() + 7);   // també canvia inici!</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const fi = new Date(inici);
+fi.setDate(fi.getDate() + 7);</code></pre>
+          <p>Les dates són objectes: per copiar-ne una, crea'n una de nova.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>new Date(any, mes, dia, hora, minut)</code> amb <strong>mesos de 0 a 11</strong>.</li>
+          <li><code>getFullYear</code>, <code>getMonth</code>, <code>getDate</code>, <code>getDay</code> (0 = diumenge), <code>getHours</code>...</li>
+          <li>Els <code>set...</code> modifiquen la data i ajusten els valors fora de rang: <code>setDate(getDate() + 30)</code>.</li>
+          <li>Restar dates dona mil·lisegons: divideix entre 86.400.000 i arrodoneix.</li>
+          <li><code>toLocaleDateString("ca-ES", opcions)</code> per mostrar-les en català.</li>
+          <li>Amb textos, només format ISO; afegeix <code>T00:00</code> per tenir l'hora local.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "(function(){document.querySelector(&#39;#inici&#39;).value=&#39;2026-12-13&#39;;document.querySelector(&#39;#fi&#39;).value=&#39;2027-06-22&#39;;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#dies&#39;).textContent.trim() === &#39;191 dies&#39; &amp;&amp; document.querySelector(&#39;#dia&#39;).textContent.trim() === &#39;dimarts&#39;;})()", "missatge": "Del 2026-12-13 al 2027-06-22: «191 dies» i «dimarts»"},
+          {"js": "(function(){document.querySelector(&#39;#inici&#39;).value=&#39;2026-09-14&#39;;document.querySelector(&#39;#fi&#39;).value=&#39;2026-12-22&#39;;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#dies&#39;).textContent.trim() === &#39;99 dies&#39; &amp;&amp; document.querySelector(&#39;#dia&#39;).textContent.trim() === &#39;dimarts&#39;;})()", "missatge": "Del 2026-09-14 al 2026-12-22: «99 dies» i «dimarts»"},
+          {"js": "(function(){document.querySelector(&#39;#inici&#39;).value=&#39;2027-03-01&#39;;document.querySelector(&#39;#fi&#39;).value=&#39;2027-04-01&#39;;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#dies&#39;).textContent.trim() === &#39;31 dies&#39; &amp;&amp; document.querySelector(&#39;#dia&#39;).textContent.trim() === &#39;dijous&#39;;})()", "missatge": "Del 2027-03-01 al 2027-04-01: «31 dies» i «dijous»"},
+          {"js": "(function(){document.querySelector(&#39;#inici&#39;).value=&#39;2026-12-13&#39;;document.querySelector(&#39;#fi&#39;).value=&#39;2026-12-20&#39;;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#dies&#39;).textContent.trim() === &#39;7 dies&#39; &amp;&amp; document.querySelector(&#39;#dia&#39;).textContent.trim() === &#39;diumenge&#39;;})()", "missatge": "Del 2026-12-13 al 2026-12-20: «7 dies» i «diumenge»"},
+          {"patro": "T00:00", "missatge": "Crees les dates en hora local amb T00:00"},
+          {"patro": "Math.round(", "missatge": "Arrodoneixes els dies amb Math.round"},
+          {"patro": "toLocaleDateString(", "missatge": "Obtens el dia de la setmana amb toLocaleDateString"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Comptador de dies</h3>
+        <p>Completa el codi perquè, en prémer el botó:</p>
+      <ol>
+        <li><code>#dies</code> mostri els dies que hi ha entre les dues dates, amb el format <strong>191 dies</strong>.</li>
+        <li><code>#dia</code> mostri el dia de la setmana de la data final, en català i en minúscules, per exemple <strong>dimarts</strong>.</li>
+      </ol>
+      <p>Crea les dates en hora local afegint <code>"T00:00"</code> al valor dels camps, i arrodoneix el resultat amb <code>Math.round</code>.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;label for="inici"&gt;Data inicial:&lt;/label&gt;
+&lt;input type="date" id="inici" value="2026-12-13"&gt;
+&lt;label for="fi"&gt;Data final:&lt;/label&gt;
+&lt;input type="date" id="fi" value="2027-06-22"&gt;
+&lt;button id="boto"&gt;Calcula&lt;/button&gt;
+&lt;p&gt;Diferència: &lt;strong id="dies"&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;La data final és: &lt;strong id="dia"&gt;&lt;/strong&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const MS_DIA = 1000 * 60 * 60 * 24;
+
+  document.getElementById("boto").addEventListener("click", function () {
+    // Crea les dues dates, calcula la diferència i el dia de la setmana
+
+  });
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>const inici = new Date(document.getElementById("inici").value + "T00:00");</code> i el mateix per a la final.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>const dies = Math.round((fi - inici) / MS_DIA);</code> i després <code>`${dies} dies`</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>fi.toLocaleDateString("ca-ES", { weekday: "long" })</code> dona el nom del dia.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;label for="inici"&gt;Data inicial:&lt;/label&gt;
+&lt;input type="date" id="inici" value="2026-12-13"&gt;
+&lt;label for="fi"&gt;Data final:&lt;/label&gt;
+&lt;input type="date" id="fi" value="2027-06-22"&gt;
+&lt;button id="boto"&gt;Calcula&lt;/button&gt;
+&lt;p&gt;Diferència: &lt;strong id="dies"&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;La data final és: &lt;strong id="dia"&gt;&lt;/strong&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const MS_DIA = 1000 * 60 * 60 * 24;
+
+  document.getElementById("boto").addEventListener("click", function () {
+    const inici = new Date(document.getElementById("inici").value + "T00:00");
+    const fi = new Date(document.getElementById("fi").value + "T00:00");
+
+    const dies = Math.round((fi - inici) / MS_DIA);
+
+    document.getElementById("dies").textContent = `${dies} dies`;
+    document.getElementById("dia").textContent =
+      fi.toLocaleDateString("ca-ES", { weekday: "long" });
+  });
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Amb <code>"T00:00"</code>, les dues dates són a mitjanit en hora local. La resta dona mil·lisegons, que es converteixen en dies. Entre el 13 de desembre i el 22 de juny hi ha el canvi a l'horari d'estiu: sense <code>Math.round</code>, a Catalunya sortiria 190,958. <code>toLocaleDateString</code> amb <code>weekday: "long"</code> dona el nom del dia en català.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quina data crea <code>new Date(2026, 0, 15)</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> 15 de desembre de 2025</label>
+          <label><input type="radio" name="q1" value="b"> 15 de gener de 2026</label>
+          <label><input type="radio" name="q1" value="c"> 15 de febrer de 2026</label>
+          <label><input type="radio" name="q1" value="d"> 0 de gener</label>
+          <p class="explicacio">El mes 0 és gener.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Què torna <code>getDay()</code> per a un diumenge?</legend>
+          <label><input type="radio" name="q2" value="a"> 7</label>
+          <label><input type="radio" name="q2" value="b"> 1</label>
+          <label><input type="radio" name="q2" value="c"> 0</label>
+          <label><input type="radio" name="q2" value="d"> "diumenge"</label>
+          <p class="explicacio">La setmana va de 0 (diumenge) a 6 (dissabte).</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què dona la resta de dues dates?</legend>
+          <label><input type="radio" name="q3" value="a"> Els dies de diferència</label>
+          <label><input type="radio" name="q3" value="b"> Els mil·lisegons de diferència</label>
+          <label><input type="radio" name="q3" value="c"> Un text</label>
+          <label><input type="radio" name="q3" value="d"> Un error</label>
+          <p class="explicacio">Cal dividir entre 86.400.000 per tenir dies.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Com sumes 10 dies a <code>data</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>data + 10</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>data.setDate(data.getDate() + 10)</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>data.getDate() + 10</code></label>
+          <label><input type="radio" name="q4" value="d"> <code>data.addDays(10)</code></label>
+          <p class="explicacio"><code>setDate</code> modifica la data i ajusta el mes si cal.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Quin format de text és segur per crear dates?</legend>
+          <label><input type="radio" name="q5" value="a"> "13/12/2026"</label>
+          <label><input type="radio" name="q5" value="b"> "2026-12-13T10:00" (ISO)</label>
+          <label><input type="radio" name="q5" value="c"> "13 desembre 2026"</label>
+          <label><input type="radio" name="q5" value="d"> Tots</label>
+          <p class="explicacio">Els altres formats depenen del navegador.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date">MDN: Date</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toLocaleDateString">MDN: toLocaleDateString()</a></li>
+        <li><a href="https://javascript.info/date">javascript.info: Date i hora</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

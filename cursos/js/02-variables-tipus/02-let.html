@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>let · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="let crea variables que poden canviar de valor i que només existeixen dins del seu bloc. L&#x27;àmbit de bloc, la zona morta temporal, la redeclaració i les diferències amb var.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-02-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>let</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Fer servir <code>let</code> per a valors que canvien.</li>
+          <li>Entendre l'àmbit de bloc: una variable <code>let</code> només existeix dins de les seves claus.</li>
+          <li>Explicar per què <code>let</code> no deixa redeclarar ni fer servir una variable abans de declarar-la.</li>
+          <li>Convertir codi antic amb <code>var</code> a <code>let</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">let: variables que canvien</h2>
+      <p><code>let</code> declara una variable el valor de la qual pot canviar:</p>
+      <pre><code>let comptador = 0;
+comptador = comptador + 1;
+comptador = comptador + 1;
+console.log(comptador);   // 2</code></pre>
+      <p>Fes-lo servir per a comptadors, totals, l'estat d'un joc, el text que l'usuari va escrivint... tot el que es modifica mentre el programa funciona.</p>
+      <h2 id="bloc">Àmbit de bloc</h2>
+      <p>L'<strong>àmbit</strong> (<em>scope</em>) d'una variable és la part del codi on existeix. Una variable declarada amb <code>let</code> existeix <strong>només dins del bloc <code>{ }</code> on s'ha declarat</strong> (i dels blocs que hi ha a dins):</p>
+      <pre><code>let missatge = "fora";
+
+{
+  let missatge = "dins";     // una altra variable, només d'aquest bloc
+  let temporal = 42;
+  console.log(missatge);     // dins
+}
+
+console.log(missatge);       // fora
+console.log(temporal);       // ReferenceError: temporal is not defined</code></pre>
+      <p>Això és molt útil: les variables d'un bloc (el d'un <code>if</code>, el d'un bucle, el d'una funció) no xoquen amb les de fora, i desapareixen quan ja no calen.</p>
+      <p>Amb <code>var</code>, en canvi, el bloc no fa res: una variable <code>var</code> creada dins d'un <code>if</code> o d'un bucle es veu fora (només les funcions la limiten).</p>
+      <pre><code>{
+  var antiga = "em veig a fora";
+}
+console.log(antiga);         // em veig a fora</code></pre>
+      <h2 id="redeclarar">No es pot redeclarar</h2>
+      <p>En un mateix bloc, no pots declarar dues vegades el mateix nom amb <code>let</code>. És una protecció: si passa, probablement t'has equivocat de nom.</p>
+      <pre><code>let usuari = "Marta";
+let usuari = "Pau";          // SyntaxError: Identifier 'usuari' has already been declared
+
+usuari = "Pau";              // correcte: només canvies el valor</code></pre>
+      <p>En un bloc diferent, sí que pots fer servir el mateix nom (és una variable diferent, com has vist amb <code>missatge</code>).</p>
+      <h2 id="tdz">Abans de declarar-la: la zona morta</h2>
+      <p>Una variable <code>let</code> no es pot fer servir abans de la línia on es declara. Aquest tros de codi s'anomena <strong>zona morta temporal</strong> (<em>temporal dead zone</em>):</p>
+      <pre><code>console.log(nota);           // ReferenceError: Cannot access 'nota' before initialization
+let nota = 8;</code></pre>
+      <p>Amb <code>var</code>, el mateix codi mostraria <code>undefined</code> sense avisar, perquè les declaracions <code>var</code> «pugen» al principi (es diu <em>hoisting</em>). Un error clar és millor que un valor buit que passa desapercebut.</p>
+      <h2 id="global">Variables globals</h2>
+      <p>Una variable declarada fora de qualsevol bloc o funció és <strong>global</strong>: es pot fer servir a tot el script i també als altres scripts de la pàgina.</p>
+      <p>Una diferència més amb <code>var</code>: una variable global <code>var</code> es converteix en una propietat de l'objecte <code>window</code> (<code>window.nom</code>), i pot xocar amb propietats que ja hi són. Una global <code>let</code> no.</p>
+      <pre><code>var a = 1;
+let b = 2;
+console.log(window.a);   // 1
+console.log(window.b);   // undefined</code></pre>
+      <h2 id="resum">De var a let</h2>
+      <p>Quan actualitzis codi antic, canvia <code>var</code> per <code>let</code> (o per <code>const</code>, si el valor no canvia) i revisa els errors que surtin: solen ser redeclaracions o variables que es feien servir fora del seu bloc, és a dir, errors que el codi antic amagava.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Executa-ho: l'última línia dona error perquè <code>temporal</code> només existeix dins del bloc. Canvia <code>let temporal</code> per <code>var temporal</code> i torna a executar.</p>
+      <div class="editor" data-titol="Prova-ho: àmbit de bloc" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  let missatge = "fora";
+
+  {
+    let missatge = "dins";
+    let temporal = 42;
+    console.log("Dins del bloc:", missatge, temporal);
+  }
+
+  console.log("Fora del bloc:", missatge);
+  console.log(temporal);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>La primera línia mostra <code>undefined</code> sense avisar. Treu les <code>//</code> de la segona i torna a executar per veure l'error de <code>let</code>.</p>
+      <div class="editor" data-titol="Prova-ho: let contra var abans de declarar" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  console.log("Amb var:", ciutat);
+  // console.log("Amb let:", poble);
+
+  var ciutat = "Girona";
+  let poble = "Olot";
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fer servir fora del bloc una variable declarada a dins</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>{
+  let resultat = 10;
+}
+console.log(resultat);</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>let resultat;
+{
+  resultat = 10;
+}
+console.log(resultat);</code></pre>
+          <p>Si l'has de fer servir a fora, declara-la a fora.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Redeclarar amb let</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>let total = 0;
+let total = total + 5;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>let total = 0;
+total = total + 5;</code></pre>
+          <p>SyntaxError: already been declared.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir la variable abans de declarar-la</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>saluda(nom);
+let nom = "Pau";</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>let nom = "Pau";
+saluda(nom);</code></pre>
+          <p>Zona morta temporal: ReferenceError.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Pensar que let i var són iguals</h3>
+          <p>Si canvies <code>var</code> per <code>let</code> en codi antic, poden aparèixer errors que abans estaven amagats. No tornis a posar <code>var</code>: arregla la causa.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>let</code> crea variables que poden canviar de valor.</li>
+          <li>Una variable <code>let</code> només existeix dins del bloc <code>{ }</code> on es declara.</li>
+          <li>No es pot redeclarar el mateix nom amb <code>let</code> al mateix bloc.</li>
+          <li>Abans de la declaració hi ha la zona morta: fer-la servir dona ReferenceError.</li>
+          <li><code>var</code> no respecta els blocs, es pot redeclarar i «puja» (hoisting): evita'l.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"noConte": "var ", "missatge": "Ja no queda cap var"},
+          {"consola": ["Pau", "undefined"], "exacte": true, "missatge": "La consola mostra «Pau» i «undefined»"},
+          {"js": "nom === &#39;Pau&#39;", "missatge": "La variable nom val «Pau»"},
+          {"patro": "let temporal", "missatge": "temporal es declara amb let dins del bloc"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Modernitza el codi amb let</h3>
+        <p>Aquest codi antic fa servir <code>var</code>. Canvia <strong>tots</strong> els <code>var</code> per <code>let</code> i arregla els errors que apareguin, perquè la consola mostri exactament:</p>
+      <pre><code>Pau
+undefined</code></pre>
+      <p>La segona línia ha de dir <code>undefined</code> perquè, amb <code>let</code>, la variable <code>temporal</code> ja no existeix fora del bloc. Mira què fa <code>typeof</code>: amb una variable que no existeix, no dona error, sinó el text <code>"undefined"</code>.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  var nom = "Marta";
+  var nom = "Pau";
+
+  {
+    var temporal = "només dins del bloc";
+  }
+
+  console.log(nom);
+  console.log(typeof temporal);
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Quan canviïs els <code>var</code> per <code>let</code>, la consola dirà que <code>nom</code> ja està declarat (<code>has already been declared</code>).</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>A la segona línia no cal declarar-la de nou: només has de canviar el valor (<code>nom = "Pau";</code>).</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>La variable <code>temporal</code> es queda dins del bloc amb <code>let</code>: no la treguis a fora.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  let nom = "Marta";
+  nom = "Pau";
+
+  {
+    let temporal = "només dins del bloc";
+  }
+
+  console.log(nom);
+  console.log(typeof temporal);
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> La segona línia no ha de crear una variable nova, sinó canviar el valor de la que ja hi ha, i per això no porta <code>let</code>. Dins del bloc, <code>let temporal</code> només existeix entre les claus: a fora, <code>typeof temporal</code> dona <code>"undefined"</code>, que és el que volíem.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. On existeix una variable declarada amb <code>let</code> dins d'unes claus <code>{ }</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> A tot el script</label>
+          <label><input type="radio" name="q1" value="b"> Només dins d'aquelles claus</label>
+          <label><input type="radio" name="q1" value="c"> Només a la línia on es declara</label>
+          <label><input type="radio" name="q1" value="d"> A totes les pàgines</label>
+          <p class="explicacio"><code>let</code> té àmbit de bloc.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Què passa amb <code>console.log(x); let x = 5;</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Mostra 5</label>
+          <label><input type="radio" name="q2" value="b"> Mostra undefined</label>
+          <label><input type="radio" name="q2" value="c"> ReferenceError: no es pot fer servir abans de declarar-la</label>
+          <label><input type="radio" name="q2" value="d"> Mostra null</label>
+          <p class="explicacio">És la zona morta temporal.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Què mostra aquest codi? <code>{ var a = 1; } console.log(a);</code></legend>
+          <label><input type="radio" name="q3" value="a"> 1</label>
+          <label><input type="radio" name="q3" value="b"> undefined</label>
+          <label><input type="radio" name="q3" value="c"> Un error</label>
+          <label><input type="radio" name="q3" value="d"> null</label>
+          <p class="explicacio"><code>var</code> no respecta els blocs: la variable es veu fora.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Com canvies el valor de <code>let punts = 0;</code> a 10?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>let punts = 10;</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>punts = 10;</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>var punts = 10;</code></label>
+          <label><input type="radio" name="q4" value="d"> <code>const punts = 10;</code></label>
+          <p class="explicacio">Per canviar el valor no es torna a declarar.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let">MDN: let</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/Hoisting">MDN: Hoisting (glossari)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

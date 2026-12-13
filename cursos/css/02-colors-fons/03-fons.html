@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fons · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Totes les propietats de fons: color, imatge, repetició, posició, mida (cover i contain), fons fix, origin i clip, la propietat abreujada background i els fons múltiples, i quan una imatge ha d&#x27;anar a l&#x27;HTML i no al CSS.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-02-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Fons</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="45"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com posar una imatge de fons i controlar si es repeteix, on es col·loca i quina mida té.</li>
+          <li>Quina diferència hi ha entre <code>cover</code> i <code>contain</code>.</li>
+          <li>Com escriure-ho tot junt amb la propietat abreujada <code>background</code>.</li>
+          <li>Com posar diversos fons alhora, i quan una imatge no ha d'anar al fons.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="color">background-color</h2>
+      <p>Ja la coneixes: pinta tot el fons de l'element, inclosa la zona del <code>padding</code> i la de sota la vora. Si una imatge de fons no es carrega o és transparent, és el color que es veu.</p>
+      <h2 id="imatge">background-image</h2>
+      <p>Posa una imatge al fons. La ruta va dins de <code>url()</code>, i és <strong>relativa al fitxer CSS</strong>, no a la pàgina HTML (si el CSS és en un fitxer extern dins de <code>css/</code>, la imatge de <code>img/</code> és <code>url("../img/fons.jpg")</code>).</p>
+      <pre><code>.portada {
+  background-image: url("img/paisatge.jpg");
+  background-color: #1e3a8a;   /* es veu mentre la imatge es carrega o si falla */
+}</code></pre>
+      <p>Les cometes de <code>url()</code> són opcionals, però si la ruta té espais o parèntesis són obligatòries, i posar-les sempre evita problemes.</p>
+      <div class="caixa caixa-nota"><p class="caixa-titol">Les imatges d'aquest curs</p><p>Als editors, les rutes <code>exemple/paisatge.svg</code>, <code>exemple/patro.svg</code>... carreguen imatges de prova de CodiClar. En un projecte teu, posaries la ruta de la teva imatge.</p></div>
+      <h2 id="repeat">background-repeat</h2>
+      <p>Per defecte, la imatge <strong>es repeteix</strong> en totes dues direccions fins a omplir l'element, com unes rajoles. Pots canviar-ho:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Valor</th><th scope="col">Resultat</th></tr></thead>
+    <tbody>
+      <tr><td><code>repeat</code></td><td>Es repeteix en horitzontal i vertical (valor inicial).</td></tr>
+      <tr><td><code>no-repeat</code></td><td>Una sola vegada.</td></tr>
+      <tr><td><code>repeat-x</code> / <code>repeat-y</code></td><td>Només en horitzontal / només en vertical.</td></tr>
+      <tr><td><code>space</code></td><td>Es repeteix sense tallar cap còpia, i reparteix l'espai que sobra entre les còpies.</td></tr>
+      <tr><td><code>round</code></td><td>Es repeteix sense tallar cap còpia, i estira o encongeix les còpies perquè hi càpiguen justes.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <h2 id="position">background-position</h2>
+      <p>On es col·loca la imatge. El valor inicial és <code>0% 0%</code>: a dalt a l'esquerra. Pots fer servir paraules clau, percentatges o mides; el primer valor és l'horitzontal i el segon, el vertical:</p>
+      <pre><code>background-position: center;          /* al centre */
+background-position: right top;       /* a dalt a la dreta */
+background-position: 50% 100%;        /* centrada a baix */
+background-position: 20px 10px;       /* 20px des de l'esquerra, 10px des de dalt */</code></pre>
+      <h2 id="size">background-size</h2>
+      <p>La mida de la imatge. Els dos valors més útils són paraules clau:</p>
+      <ul>
+  <li><code>cover</code>: la imatge <strong>cobreix tot</strong> l'element, mantenint la proporció. Si l'element té una altra forma, se'n <strong>retalla</strong> una part. És el que es fa servir a les capçaleres grans.</li>
+  <li><code>contain</code>: la imatge <strong>es veu sencera</strong>, mantenint la proporció. Si l'element té una altra forma, <strong>sobra espai</strong> (que es pot omplir amb repeticions o amb el color de fons).</li>
+</ul>
+      <p>També pots donar mides: <code>background-size: 200px 100px</code>, <code>50%</code> o <code>100% auto</code>.</p>
+      <pre><code>.portada {
+  background-image: url("img/paisatge.jpg");
+  background-size: cover;
+  background-position: center;   /* retalla per igual pels dos costats */
+}</code></pre>
+      <h2 id="attachment">background-attachment</h2>
+      <p>Què fa el fons quan es fa desplaçament (<em>scroll</em>):</p>
+      <ul>
+  <li><code>scroll</code> (valor inicial): el fons es mou amb l'element.</li>
+  <li><code>fixed</code>: el fons queda fix respecte a la finestra, i l'element «llisca» per sobre (l'efecte de les webs amb fons fix).</li>
+  <li><code>local</code>: el fons es mou amb el <strong>contingut</strong> de l'element quan aquest té barra de desplaçament pròpia.</li>
+</ul>
+      <h2 id="origin-clip">background-origin i background-clip</h2>
+      <p>Totes dues accepten <code>border-box</code>, <code>padding-box</code> i <code>content-box</code> (les capes del model de caixa, que veuràs al mòdul 3):</p>
+      <ul>
+  <li><code>background-origin</code>: des d'on es compta la <strong>posició</strong> de la imatge. El valor inicial és <code>padding-box</code>.</li>
+  <li><code>background-clip</code>: fins on es <strong>pinta</strong> el fons. El valor inicial és <code>border-box</code> (per això el fons es veu sota una vora discontínua). Amb <code>padding-box</code>, el fons s'atura a la vora; amb <code>content-box</code>, no ocupa el <code>padding</code>.</li>
+</ul>
+      <h2 id="abreujada">La propietat abreujada background</h2>
+      <p><code>background</code> ho escriu tot en una sola línia. Les parts poden anar en qualsevol ordre, amb dues regles:</p>
+      <ul>
+  <li>La mida va <strong>just després de la posició</strong>, separada amb una barra: <code>center / cover</code>.</li>
+  <li>Si hi poses un valor de caixa (<code>padding-box</code>...), el primer és l'<code>origin</code> i el segon, el <code>clip</code>.</li>
+</ul>
+      <pre><code>.portada {
+  background: #1e3a8a url("img/paisatge.jpg") center / cover no-repeat;
+}</code></pre>
+      <div class="caixa caixa-avis"><p class="caixa-titol">background reinicia el que no escrius</p><p>Les parts que no escrius tornen al valor inicial. Si poses <code>background-size: cover;</code> i <strong>després</strong> <code>background: url("fons.jpg");</code>, la mida torna a ser <code>auto</code>. Escriu primer l'abreujada i després les propietats soltes, o posa-ho tot a l'abreujada.</p></div>
+      <h2 id="multiples">Fons múltiples</h2>
+      <p>Pots posar diverses imatges separant-les amb <strong>comes</strong>. La primera és la que queda <strong>a sobre</strong>. Les altres propietats també accepten una llista amb comes, en el mateix ordre:</p>
+      <pre><code>.targeta {
+  background-image: url("img/logo.svg"), url("img/patro.svg");
+  background-repeat: no-repeat, repeat;
+  background-position: right 10px top 10px, 0 0;
+  background-size: 48px, auto;
+}</code></pre>
+      <p>Amb l'abreujada, el color només pot anar a l'<strong>última</strong> capa:</p>
+      <pre><code>background: url("img/logo.svg") right 10px top 10px / 48px no-repeat,
+            url("img/patro.svg") #f0f9ff;</code></pre>
+      <h2 id="html-o-css">Imatge de fons o imatge a l'HTML?</h2>
+      <p>Els lectors de pantalla <strong>no anuncien</strong> les imatges de fons, i no tenen text alternatiu. Per tant:</p>
+      <ul>
+  <li>Si la imatge és <strong>decorativa</strong> (una textura, un dibuix d'ambient), va bé al CSS.</li>
+  <li>Si aporta <strong>informació</strong> (la foto d'un producte, un gràfic, el logo que fa d'enllaç), ha d'anar a l'HTML amb <code>&lt;img&gt;</code> i un <code>alt</code>.</li>
+</ul>
+      <p>I si hi ha text a sobre d'una imatge, posa sempre un <code>background-color</code> de reserva amb prou contrast amb el text: si la imatge no es carrega, el text s'ha de poder llegir igualment.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia <code>cover</code> per <code>contain</code> i mira què passa. Després treu la línia de <code>background-size</code>, i també prova <code>background-repeat: repeat-x</code>.</p>
+      <div class="editor" data-titol="Prova-ho: una capçalera amb imatge de fons">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .portada {
+    height: 220px;
+    background-color: #1e3a8a;
+    background-image: url("exemple/paisatge.svg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+    padding: 16px;
+  }
+  .portada h1 {
+    background-color: rgb(0 0 0 / 55%);
+    display: inline-block;
+    padding: 4px 10px;
+  }
+&lt;/style&gt;
+
+&lt;div class="portada"&gt;
+  &lt;h1&gt;Jornada de portes obertes&lt;/h1&gt;
+&lt;/div&gt;</textarea>
+      </div>
+      <p>La primera caixa fa servir un patró repetit amb <code>round</code>. A la segona, canvia <code>background-clip</code> entre <code>border-box</code>, <code>padding-box</code> i <code>content-box</code>. La tercera té dos fons: el logo i el patró.</p>
+      <div class="editor" data-titol="Prova-ho: rajoles, origin, clip i fons múltiples">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .caixa {
+    height: 110px;
+    margin-bottom: 12px;
+    padding: 20px;
+    border: 8px dashed #1d4ed8;
+  }
+  .rajoles {
+    background-image: url("exemple/patro.svg");
+    background-size: 60px;
+    background-repeat: round;
+  }
+  .clip {
+    background-color: #bfdbfe;
+    background-clip: content-box;
+  }
+  .multiple {
+    background: url("exemple/logo.svg") right 10px top 10px / 60px no-repeat,
+                url("exemple/patro.svg") 0 0 / 40px #f0f9ff;
+  }
+&lt;/style&gt;
+
+&lt;div class="caixa rajoles"&gt;Patró amb background-repeat: round&lt;/div&gt;
+&lt;div class="caixa clip"&gt;background-clip: content-box&lt;/div&gt;
+&lt;div class="caixa multiple"&gt;Dos fons: logo a sobre i patró a sota&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Ruta relativa a la pàgina en un CSS extern</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>/* css/estils.css */
+.portada { background-image: url("img/fons.jpg"); }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/* css/estils.css */
+.portada { background-image: url("../img/fons.jpg"); }</code></pre>
+          <p>Dins d'un fitxer CSS, <code>url()</code> és relativa al fitxer CSS.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Posar la mida sense barra a l'abreujada</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>background: url("fons.jpg") center cover;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>background: url("fons.jpg") center / cover;</code></pre>
+          <p>La mida va després de la posició i separada amb <code>/</code>. Sense la barra, la declaració és invàlida.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Abreujada que esborra el que hi havia</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.portada {
+  background-size: cover;
+  background: url("fons.jpg");
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.portada {
+  background: url("fons.jpg");
+  background-size: cover;
+}</code></pre>
+          <p><code>background</code> reinicia les parts que no escrius. Posa-la primer.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Text sobre imatge sense color de reserva</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.portada { color: white; background-image: url("fons.jpg"); }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.portada { color: white; background-color: #1e3a8a; background-image: url("fons.jpg"); }</code></pre>
+          <p>Si la imatge no es carrega, el text blanc sobre blanc no es llegeix.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Informació important en una imatge de fons</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;div class="grafic-resultats"&gt;&lt;/div&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;img src="grafic.png" alt="Resultats: 60 % aprovats, 40 % pendents"&gt;</code></pre>
+          <p>Els lectors de pantalla no anuncien els fons. El contingut va a l'HTML.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>background-image: url(...)</code>, amb la ruta relativa al fitxer CSS i un <code>background-color</code> de reserva.</li>
+          <li><code>background-repeat</code> (repeat, no-repeat, repeat-x, repeat-y, space, round) i <code>background-position</code> (horitzontal i vertical).</li>
+          <li><code>background-size: cover</code> omple i retalla; <code>contain</code> mostra la imatge sencera i deixa espai.</li>
+          <li><code>background-attachment</code> (scroll, fixed, local), <code>background-origin</code> i <code>background-clip</code>.</li>
+          <li><code>background</code> ho escriu tot (mida després de la posició amb <code>/</code>) i reinicia el que no hi poses.</li>
+          <li>Fons múltiples separats amb comes, el primer a sobre. Les imatges amb informació van a l'HTML.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".portada", "propietat": "background-image", "conte": "paisatge.svg", "missatge": ".portada amb la imatge de fons exemple/paisatge.svg"},
+          {"css": ".portada", "propietat": "background-repeat", "valor": "no-repeat", "missatge": ".portada sense repetició (no-repeat)"},
+          {"css": ".portada", "propietat": "background-size", "valor": "cover", "missatge": ".portada amb background-size: cover"},
+          {"css": ".portada", "propietat": "background-position-x", "valors": ["center", "50%"], "missatge": ".portada amb la imatge centrada (center)"},
+          {"css": ".portada", "propietat": "background-position-y", "valors": ["center", "50%"], "missatge": ".portada centrada també en vertical"},
+          {"css": ".portada", "propietat": "background-color", "valor": "#1e3a8a", "missatge": ".portada amb el color de reserva #1e3a8a"},
+          {"css": ".nota", "propietat": "background-image", "conte": "patro.svg", "missatge": ".nota amb la imatge de fons exemple/patro.svg"},
+          {"css": ".nota", "propietat": "background-size", "valors": ["40px", "40px auto"], "missatge": ".nota amb background-size: 40px"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La capçalera del viatge de final de curs</h3>
+        <p><strong>Enunciat:</strong> la pàgina del viatge necessita una capçalera amb imatge. A la regla <code>.portada</code> (pots fer servir les propietats soltes o l'abreujada <code>background</code>):
+<ol>
+  <li>Imatge de fons <code>exemple/paisatge.svg</code>.</li>
+  <li>Que <strong>no es repeteixi</strong>.</li>
+  <li>Que <strong>cobreixi</strong> tota la capçalera (<code>cover</code>).</li>
+  <li>Centrada (<code>center</code>).</li>
+  <li>Color de fons de reserva <code>#1e3a8a</code>.</li>
+</ol>
+A més, la classe <code>.nota</code> ha de tenir la imatge <code>exemple/patro.svg</code> com a fons, repetida, i <strong>amb una mida de 40px</strong>.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  .portada {
+    height: 200px;
+    color: white;
+    padding: 16px;
+  }
+  .nota {
+    padding: 12px;
+  }
+&lt;/style&gt;
+
+&lt;div class="portada"&gt;
+  &lt;h1&gt;Viatge a Menorca&lt;/h1&gt;
+&lt;/div&gt;
+&lt;p class="nota"&gt;Recorda portar el DNI i la targeta sanitària.&lt;/p&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>La imatge: <code>background-image: url("exemple/paisatge.svg");</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>background-size: cover;</code> i <code>background-position: center;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Amb l'abreujada, la mida va darrere de la posició amb una barra: <code>center / cover</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  .portada {
+    height: 200px;
+    color: white;
+    padding: 16px;
+    background: #1e3a8a url("exemple/paisatge.svg") center / cover no-repeat;
+  }
+  .nota {
+    padding: 12px;
+    background-image: url("exemple/patro.svg");
+    background-size: 40px;
+  }
+&lt;/style&gt;
+
+&lt;div class="portada"&gt;
+  &lt;h1&gt;Viatge a Menorca&lt;/h1&gt;
+&lt;/div&gt;
+&lt;p class="nota"&gt;Recorda portar el DNI i la targeta sanitària.&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> L'abreujada ho resol en una línia: el color de reserva, la imatge, la posició i, després de la barra, la mida. A <code>.nota</code> no cal escriure <code>background-repeat</code>, perquè el valor inicial ja és <code>repeat</code>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin valor de <code>background-size</code> fa que la imatge ompli tot l'element, encara que se'n retalli una part?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>contain</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>cover</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>auto</code></label>
+          <p class="explicacio"><code>contain</code> la mostra sencera i deixa espai; <code>cover</code> omple i retalla.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quin és el valor inicial de <code>background-repeat</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>no-repeat</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>repeat</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>repeat-x</code></label>
+          <p class="explicacio">Per això una imatge petita omple l'element com rajoles.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quina d'aquestes abreujades és <strong>correcta</strong>?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>background: url("f.jpg") center cover;</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>background: url("f.jpg") center / cover;</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>background: url("f.jpg") cover / center;</code></label>
+          <p class="explicacio">La mida va just després de la posició, amb una barra.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Amb <code>background-image: url("a.svg"), url("b.svg");</code>, quina imatge queda a sobre?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>a.svg</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>b.svg</code></label>
+          <label><input type="radio" name="q4" value="c"> Depèn de la mida</label>
+          <p class="explicacio">La primera capa de la llista és la que es dibuixa a sobre.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. La foto d'un producte que es ven a la botiga, on ha d'anar?</legend>
+          <label><input type="radio" name="q5" value="a"> Com a <code>background-image</code></label>
+          <label><input type="radio" name="q5" value="b"> A l'HTML, amb <code>&lt;img&gt;</code> i <code>alt</code></label>
+          <label><input type="radio" name="q5" value="c"> És igual</label>
+          <p class="explicacio">Aporta informació, i els fons no s'anuncien als lectors de pantalla.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background">La propietat background</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-image">background-image</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Backgrounds_and_borders">Fons i vores (guia)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arrays · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Un array guarda una llista ordenada de valors. Crear-ne, llegir i canviar elements per índex, length, at, afegir i treure amb push, pop, unshift i shift, arrays niats, còpies amb ... i desestructuració.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-06-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Arrays</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="55"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Crear un array i llegir-ne o canviar-ne els elements per índex.</li>
+          <li>Fer servir <code>length</code> i <code>at()</code> per arribar al final de la llista.</li>
+          <li>Afegir i treure elements amb <code>push</code>, <code>pop</code>, <code>unshift</code> i <code>shift</code>.</li>
+          <li>Entendre que copiar un array amb <code>=</code> no en fa una còpia, i fer-ne una amb <code>...</code>.</li>
+          <li>Treure valors d'un array amb la desestructuració.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">Què és un array</h2>
+      <p>Un <strong>array</strong> (o <em>vector</em>, o <em>llista</em>) guarda <strong>diversos valors en una sola variable</strong>, en ordre. En lloc de tenir <code>alumne1</code>, <code>alumne2</code> i <code>alumne3</code>, tens:</p>
+      <pre><code>const alumnes = ["Marta", "Pau", "Laia"];</code></pre>
+      <ul>
+        <li>Es crea amb <strong>claudàtors</strong> <code>[ ]</code> i els valors separats per comes.</li>
+        <li>Pot guardar qualsevol tipus de valor, fins i tot barrejats (<code>[1, "dos", true]</code>), però el més clar és que tots siguin del mateix tipus.</li>
+        <li>Un array buit és <code>[]</code>.</li>
+      </ul>
+      <p>També existeix <code>new Array()</code>, però té un parany: <code>new Array(3)</code> no crea <code>[3]</code>, sinó un array de 3 posicions <strong>buides</strong>. Fes servir sempre la forma <code>[ ]</code>.</p>
+      <h2 id="index">Índexs</h2>
+      <p>Cada element té una posició, l'<strong>índex</strong>, que <strong>comença a 0</strong>:</p>
+      <pre><code>const alumnes = ["Marta", "Pau", "Laia"];
+//                  0       1       2
+
+alumnes[0];   // "Marta"
+alumnes[2];   // "Laia"
+alumnes[5];   // undefined (no existeix)</code></pre>
+      <p>Per canviar un element, s'assigna a la seva posició:</p>
+      <pre><code>alumnes[1] = "Jordi";   // ["Marta", "Jordi", "Laia"]</code></pre>
+      <h2 id="length">length i at()</h2>
+      <p><code>length</code> diu quants elements hi ha. Com que els índexs comencen a 0, l'últim és a <code>length - 1</code>:</p>
+      <pre><code>alumnes.length;                    // 3
+alumnes[alumnes.length - 1];       // "Laia"</code></pre>
+      <p>El mètode <code>at()</code> accepta índexs <strong>negatius</strong>, que compten des del final. És la manera més clara d'agafar l'últim:</p>
+      <pre><code>alumnes.at(0);    // "Marta"
+alumnes.at(-1);   // "Laia" (l'últim)
+alumnes.at(-2);   // "Jordi" (el penúltim)</code></pre>
+      <p>Amb claudàtors, <code>alumnes[-1]</code> no funciona: dona <code>undefined</code>.</p>
+      <h2 id="afegir">Afegir i treure pels extrems</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Mètode</th><th>Què fa</th><th>Torna</th></tr></thead>
+  <tbody>
+    <tr><td><code>push(x)</code></td><td>Afegeix al <strong>final</strong></td><td>La nova longitud</td></tr>
+    <tr><td><code>pop()</code></td><td>Treu l'<strong>últim</strong></td><td>L'element tret</td></tr>
+    <tr><td><code>unshift(x)</code></td><td>Afegeix al <strong>principi</strong></td><td>La nova longitud</td></tr>
+    <tr><td><code>shift()</code></td><td>Treu el <strong>primer</strong></td><td>L'element tret</td></tr>
+  </tbody>
+</table>
+</div>
+      <pre><code>const cua = ["Marta", "Pau"];
+
+cua.push("Laia");        // ["Marta", "Pau", "Laia"]
+cua.unshift("Ona");      // ["Ona", "Marta", "Pau", "Laia"]
+const ultim = cua.pop(); // ultim = "Laia"; cua = ["Ona", "Marta", "Pau"]
+cua.shift();             // ["Marta", "Pau"]</code></pre>
+      <p>Tots quatre <strong>modifiquen l'array original</strong>. <code>push</code> i <code>unshift</code> accepten diversos valors alhora: <code>cua.push("A", "B")</code>. Per afegir o treure pel mig hi ha <code>splice</code>, que veuràs a la lliçó següent.</p>
+      <h2 id="const">Arrays amb const</h2>
+      <p>Si l'array es declara amb <code>const</code>, pots canviar-ne el contingut (<code>push</code>, <code>alumnes[0] = ...</code>), però no pots assignar-hi un array nou:</p>
+      <pre><code>const notes = [5, 7];
+notes.push(9);     // correcte: [5, 7, 9]
+notes = [1, 2];    // TypeError: Assignment to constant variable</code></pre>
+      <p><code>const</code> fixa la variable (quin array és), no el contingut. Per això els arrays gairebé sempre es declaren amb <code>const</code>.</p>
+      <h2 id="tipus">Un array és un objecte</h2>
+      <p><code>typeof</code> d'un array dona <code>"object"</code>, perquè els arrays són un tipus especial d'objecte. Per saber si un valor és un array, fes servir <code>Array.isArray()</code>:</p>
+      <pre><code>typeof [1, 2];          // "object"
+Array.isArray([1, 2]);  // true
+Array.isArray("hola");  // false</code></pre>
+      <h2 id="niats">Arrays dins d'arrays</h2>
+      <p>Un element pot ser un altre array. Així es representen taules o graelles (matrius). S'accedeix amb dos índexs: primer la fila, després la columna.</p>
+      <pre><code>const horari = [
+  ["Programació", "Bases de dades"],   // fila 0: dilluns
+  ["Sistemes", "Programació"]          // fila 1: dimarts
+];
+
+horari[1][0];   // "Sistemes"</code></pre>
+      <h2 id="copiar">Copiar un array: compte amb =</h2>
+      <p>Una variable no guarda l'array, sinó una <strong>referència</strong> a l'array. Si fas <code>const b = a;</code>, <code>a</code> i <code>b</code> són <strong>el mateix array</strong>: canviar-ne un canvia l'altre.</p>
+      <pre><code>const a = [1, 2, 3];
+const b = a;
+b.push(4);
+console.log(a);   // [1, 2, 3, 4]: a també ha canviat!</code></pre>
+      <p>Per fer una <strong>còpia</strong> independent, fes servir l'operador de propagació <code>...</code> (<em>spread</em>), que "desplega" els elements dins d'un array nou:</p>
+      <pre><code>const c = [...a];
+c.push(5);
+console.log(a);   // [1, 2, 3, 4]: no canvia</code></pre>
+      <p>El mateix operador serveix per <strong>unir</strong> arrays: <code>const tots = [...grupA, ...grupB];</code>.</p>
+      <p>Aquesta còpia és <strong>superficial</strong>: si l'array conté altres arrays o objectes, la còpia comparteix aquests elements interiors. Per a una còpia completa hi ha <code>structuredClone(array)</code>.</p>
+      <p>Compte també amb comparar: <code>[1, 2] === [1, 2]</code> és <code>false</code>, perquè són dos arrays diferents, encara que tinguin el mateix contingut.</p>
+      <h2 id="desestructuracio">Desestructuració</h2>
+      <p>La <strong>desestructuració</strong> treu valors d'un array i els guarda en variables, per posició:</p>
+      <pre><code>const podi = ["Laia", "Marta", "Pau"];
+
+const [primer, segon, tercer] = podi;
+// primer = "Laia", segon = "Marta", tercer = "Pau"
+
+const [guanyador, ...resta] = podi;
+// guanyador = "Laia", resta = ["Marta", "Pau"]
+
+const [, , bronze] = podi;   // salta els dos primers: bronze = "Pau"</code></pre>
+      <p>Un truc clàssic per intercanviar dues variables: <code>[x, y] = [y, x];</code>.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia els noms i afegeix-ne més. Mira com canvien <code>length</code> i <code>at(-1)</code>.</p>
+      <div class="editor" data-titol="Prova-ho: índexs, length i at" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const alumnes = ["Marta", "Pau", "Laia"];
+
+  console.log(alumnes);
+  console.log("Primer:", alumnes[0]);
+  console.log("Quants:", alumnes.length);
+  console.log("Últim:", alumnes.at(-1));
+  console.log("Posició 5:", alumnes[5]);
+
+  alumnes[1] = "Jordi";
+  console.log(alumnes);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Observa què torna cada mètode i com queda l'array després.</p>
+      <div class="editor" data-titol="Prova-ho: push, pop, unshift i shift" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const cua = ["Marta", "Pau"];
+
+  console.log("push torna:", cua.push("Laia"), cua);
+  console.log("unshift torna:", cua.unshift("Ona"), cua);
+  console.log("pop torna:", cua.pop(), cua);
+  console.log("shift torna:", cua.shift(), cua);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Canvia <code>[...a]</code> per <code>a</code> i mira què passa amb l'original.</p>
+      <div class="editor" data-titol="Prova-ho: referència o còpia" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const a = [1, 2, 3];
+
+  const mateix = a;
+  mateix.push(4);
+  console.log("a després de mateix.push:", a);
+
+  const copia = [...a];
+  copia.push(5);
+  console.log("a després de copia.push:", a);
+  console.log("copia:", copia);
+
+  const [primer, ...resta] = copia;
+  console.log(primer, resta);
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Començar a comptar per 1</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const dies = ["dl", "dt", "dc"];
+dies[1];   // "dt", no "dl"</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>dies[0];   // "dl"</code></pre>
+          <p>El primer element és a l'índex 0.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir length com a últim índex</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>alumnes[alumnes.length];   // undefined</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>alumnes[alumnes.length - 1];
+alumnes.at(-1);</code></pre>
+          <p>Si hi ha 3 elements, els índexs són 0, 1 i 2.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Pensar que = copia</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const copia = original;
+copia.pop();   // també treu de original</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const copia = [...original];
+copia.pop();</code></pre>
+          <p><code>=</code> només copia la referència: és el mateix array.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Índex negatiu amb claudàtors</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>notes[-1];   // undefined</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>notes.at(-1);</code></pre>
+          <p>Només <code>at()</code> entén els índexs negatius.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>const llista = [a, b, c];</code> crea un array. Els índexs comencen a 0.</li>
+          <li><code>llista[i]</code> llegeix o canvia un element; <code>llista.length</code> és el nombre d'elements.</li>
+          <li><code>at(-1)</code> torna l'últim element.</li>
+          <li><code>push</code>/<code>pop</code> treballen pel final; <code>unshift</code>/<code>shift</code>, pel principi. Modifiquen l'array.</li>
+          <li>Amb <code>const</code> pots canviar el contingut, però no assignar un altre array.</li>
+          <li><code>=</code> no copia: <code>[...llista]</code> sí (còpia superficial). <code>Array.isArray()</code> diu si és un array.</li>
+          <li><code>const [a, b, ...resta] = llista;</code> desestructura per posició.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "Array.isArray(classe) &amp;&amp; classe.join(&#39;,&#39;) === &#39;Marta,Pau,Laia,Nil,Ona&#39;", "missatge": "classe és [\"Marta\", \"Pau\", \"Laia\", \"Nil\", \"Ona\"]"},
+          {"consola": ["Alumnes: 5", "Primer: Marta", "Últim: Ona"], "exacte": true, "missatge": "La consola mostra «Alumnes: 5», «Primer: Marta» i «Últim: Ona», en ordre"},
+          {"patro": "unshift(", "missatge": "Afegeixes al principi amb unshift"},
+          {"patro": "push(", "missatge": "Afegeixes al final amb push"},
+          {"patro": "at(-1)", "missatge": "Obtens l&#39;últim amb at(-1)"},
+          {"patro": "const classe = [\"Pau\", \"Laia\", \"Jordi\"]", "missatge": "No has canviat la línia que crea l&#39;array"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">La llista de classe</h3>
+        <p>Partint de l'array <code>classe</code>, fes servir els mètodes de la lliçó (no tornis a escriure l'array sencer):</p>
+      <ol>
+        <li>Afegeix <strong>"Marta"</strong> al principi i <strong>"Ona"</strong> al final.</li>
+        <li>Canvia <strong>"Jordi"</strong> per <strong>"Nil"</strong> assignant a la seva posició.</li>
+        <li>Mostra a la consola, en aquest ordre, <code>Alumnes: 5</code>, <code>Primer: Marta</code> i <code>Últim: Ona</code>. L'últim l'has d'obtenir amb <code>at(-1)</code>.</li>
+      </ol>
+      <p>Al final, <code>classe</code> ha de ser <code>["Marta", "Pau", "Laia", "Nil", "Ona"]</code>.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  const classe = ["Pau", "Laia", "Jordi"];
+
+  // 1. Afegeix Marta al principi i Ona al final
+
+
+  // 2. Canvia Jordi per Nil
+
+
+  // 3. Mostra Alumnes, Primer i Últim
+
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>classe.unshift("Marta");</code> i <code>classe.push("Ona");</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Després d'afegir Marta, Jordi és a la posició 3: <code>classe[3] = "Nil";</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Per mostrar: <code>console.log("Alumnes: " + classe.length);</code>, <code>console.log("Primer: " + classe[0]);</code> i <code>console.log("Últim: " + classe.at(-1));</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  const classe = ["Pau", "Laia", "Jordi"];
+
+  // 1. Afegeix Marta al principi i Ona al final
+  classe.unshift("Marta");
+  classe.push("Ona");
+
+  // 2. Canvia Jordi per Nil
+  classe[3] = "Nil";
+
+  // 3. Mostra Alumnes, Primer i Últim
+  console.log("Alumnes: " + classe.length);
+  console.log("Primer: " + classe[0]);
+  console.log("Últim: " + classe.at(-1));
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>unshift</code> i <code>push</code> modifiquen l'array encara que sigui <code>const</code>, perquè no hi assignen un array nou. Després d'afegir Marta al principi, tots els elements es desplacen una posició, i per això Jordi passa de l'índex 2 al 3. <code>length</code> val 5, <code>classe[0]</code> és el primer i <code>at(-1)</code> l'últim.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Amb <code>const x = [10, 20, 30];</code>, què val <code>x[1]</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> 10</label>
+          <label><input type="radio" name="q1" value="b"> 20</label>
+          <label><input type="radio" name="q1" value="c"> 30</label>
+          <label><input type="radio" name="q1" value="d"> undefined</label>
+          <p class="explicacio">Els índexs comencen a 0.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quin és l'últim element de qualsevol array <code>llista</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>llista[llista.length]</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>llista.at(-1)</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>llista[-1]</code></label>
+          <label><input type="radio" name="q2" value="d"> <code>llista.last</code></label>
+          <p class="explicacio">També <code>llista[llista.length - 1]</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què fa <code>shift()</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Afegeix al principi</label>
+          <label><input type="radio" name="q3" value="b"> Treu el primer element</label>
+          <label><input type="radio" name="q3" value="c"> Treu l'últim element</label>
+          <label><input type="radio" name="q3" value="d"> Ordena l'array</label>
+          <p class="explicacio">I torna l'element que ha tret.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Després de <code>const a = [1]; const b = a; b.push(2);</code>, què val <code>a</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> [1]</label>
+          <label><input type="radio" name="q4" value="b"> [1, 2]</label>
+          <label><input type="radio" name="q4" value="c"> [2]</label>
+          <label><input type="radio" name="q4" value="d"> Error</label>
+          <p class="explicacio">a i b són el mateix array.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Què dona <code>typeof [1, 2, 3]</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> "array"</label>
+          <label><input type="radio" name="q5" value="b"> "object"</label>
+          <label><input type="radio" name="q5" value="c"> "list"</label>
+          <label><input type="radio" name="q5" value="d"> "number"</label>
+          <p class="explicacio">Per saber si és un array, fes servir Array.isArray().</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>6. Amb <code>const [a, ...b] = [1, 2, 3];</code>, què val <code>b</code>?</legend>
+          <label><input type="radio" name="q6" value="a"> 2</label>
+          <label><input type="radio" name="q6" value="b"> [2, 3]</label>
+          <label><input type="radio" name="q6" value="c"> 3</label>
+          <label><input type="radio" name="q6" value="d"> [1, 2, 3]</label>
+          <p class="explicacio">...b recull la resta en un array.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array">MDN: Array</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/at">MDN: Array.prototype.at()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax">MDN: Sintaxi de propagació (...)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring">MDN: Desestructuració</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

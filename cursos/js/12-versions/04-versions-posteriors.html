@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Versions posteriors (ES2016 a ES2026) · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Des del 2015, JavaScript té una versió nova cada any. Què va portar cadascuna, d&#x27;ES2016 a ES2026, amb exemples de les novetats més útils, i com saber si una funcionalitat es pot fer servir als navegadors (Baseline, MDN, detecció de funcionalitats).">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-12-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Versions posteriors (ES2016 a ES2026)</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="70"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Conèixer les novetats de cada versió des d'ES2016 fins a ES2026.</li>
+          <li>Fer servir les novetats més útils: <code>?.</code>, <code>??</code>, <code>at</code>, <code>Object.groupBy</code>, <code>toSorted</code>...</li>
+          <li>Saber comprovar si una funcionalitat funciona als navegadors.</li>
+          <li>Saber on seguir les novetats que arribaran.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="cada-any">Una versió cada any</h2>
+      <p>Després d'ES6, el TC39 va canviar de sistema: en lloc de grans versions cada molts anys, cada <strong>juny</strong> s'aprova una edició amb les propostes que han arribat a la <strong>fase 4</strong> aquell any. Les versions són més petites, però el llenguatge no para de millorar.</p>
+      <p>Moltes d'aquestes novetats ja les has fet servir al curs. Aquí tens el mapa complet, versió per versió.</p>
+      <h2 id="2016-2019">ES2016 a ES2019</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Versió</th><th>Novetats</th></tr></thead>
+  <tbody>
+    <tr><td><strong>ES2016</strong></td><td><code>Array.prototype.includes</code>, l'operador d'exponenciació <code>**</code></td></tr>
+    <tr><td><strong>ES2017</strong></td><td><code>async</code> i <code>await</code>, <code>Object.values</code>, <code>Object.entries</code>, <code>Object.getOwnPropertyDescriptors</code>, <code>padStart</code> i <code>padEnd</code>, coma final als paràmetres, <code>SharedArrayBuffer</code> i <code>Atomics</code></td></tr>
+    <tr><td><strong>ES2018</strong></td><td>rest i spread amb objectes (<code>{ ...obj }</code>), <code>for await...of</code>, <code>Promise.prototype.finally</code>, a les expressions regulars: grups amb nom, <em>lookbehind</em>, l'indicador <code>s</code> i <code>\p{...}</code></td></tr>
+    <tr><td><strong>ES2019</strong></td><td><code>flat</code> i <code>flatMap</code>, <code>Object.fromEntries</code>, <code>trimStart</code> i <code>trimEnd</code>, <code>catch</code> sense paràmetre, <code>Symbol.prototype.description</code>, <code>sort</code> estable</td></tr>
+  </tbody>
+</table>
+</div>
+      <pre><code>2 ** 10;                          // 1024
+[1, 2, 3].includes(2);            // true
+const copia = { ...alumne, nota: 8 };
+"7".padStart(3, "0");             // "007"
+[[1, 2], [3]].flat();             // [1, 2, 3]
+try { ... } catch { ... }         // sense (error)</code></pre>
+      <h2 id="2020-2022">ES2020 a ES2022</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Versió</th><th>Novetats</th></tr></thead>
+  <tbody>
+    <tr><td><strong>ES2020</strong></td><td>encadenament opcional <code>?.</code>, fusió de nuls <code>??</code>, <code>BigInt</code>, <code>Promise.allSettled</code>, <code>globalThis</code>, <code>import()</code> dinàmic, <code>matchAll</code>, <code>import.meta</code></td></tr>
+    <tr><td><strong>ES2021</strong></td><td><code>replaceAll</code>, <code>Promise.any</code> i <code>AggregateError</code>, assignació lògica (<code>&amp;&amp;=</code>, <code>||=</code>, <code>??=</code>), separadors numèrics (<code>1_000_000</code>), <code>WeakRef</code></td></tr>
+    <tr><td><strong>ES2022</strong></td><td>camps de classe, membres privats (<code>#</code>), blocs <code>static</code>, <code>await</code> al nivell superior dels mòduls, <code>at()</code>, <code>Object.hasOwn</code>, <code>cause</code> als errors, l'indicador <code>d</code> de les expressions regulars</td></tr>
+  </tbody>
+</table>
+</div>
+      <pre><code>alumne.tutor?.nom;                // undefined si no hi ha tutor, sense error
+alumne.nota ?? "pendent";         // només si és null o undefined (un 0 es manté)
+10n ** 20n;                       // BigInt: 100000000000000000000n
+config.idioma ??= "ca";           // assigna només si no en té
+const sou = 1_500_000;
+notes.at(-1);                     // l'últim element
+class Compte { #saldo = 0; }      // camp privat</code></pre>
+      <p>La diferència entre <code>??</code> i <code>||</code> és important: <code>0 || "pendent"</code> dona <code>"pendent"</code>, però <code>0 ?? "pendent"</code> dona <code>0</code>.</p>
+      <h2 id="2023-2024">ES2023 i ES2024</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Versió</th><th>Novetats</th></tr></thead>
+  <tbody>
+    <tr><td><strong>ES2023</strong></td><td><code>findLast</code> i <code>findLastIndex</code>, mètodes que no modifiquen l'array (<code>toSorted</code>, <code>toReversed</code>, <code>toSpliced</code>, <code>with</code>), la línia <code>#!</code> als scripts, símbols com a claus de <code>WeakMap</code></td></tr>
+    <tr><td><strong>ES2024</strong></td><td><code>Object.groupBy</code> i <code>Map.groupBy</code>, <code>Promise.withResolvers</code>, l'indicador <code>v</code> de les expressions regulars, <code>ArrayBuffer</code> redimensionables, <code>isWellFormed</code> i <code>toWellFormed</code> als textos, <code>Atomics.waitAsync</code></td></tr>
+  </tbody>
+</table>
+</div>
+      <pre><code>const ordenades = notes.toSorted((a, b) =&gt; a - b);   // notes no canvia
+notes.with(0, 10);                                  // còpia amb el primer canviat
+Object.groupBy(alumnes, (a) =&gt; a.grup);             // { A: [...], B: [...] }</code></pre>
+      <h2 id="2025-2026">ES2025 i ES2026</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Versió</th><th>Novetats</th></tr></thead>
+  <tbody>
+    <tr><td><strong>ES2025</strong></td><td>mètodes d'iteradors (<code>map</code>, <code>filter</code>, <code>take</code>... sobre iteradors), mètodes de <code>Set</code> (<code>union</code>, <code>intersection</code>, <code>difference</code>...), mòduls JSON i atributs d'importació (<code>with { type: "json" }</code>), <code>RegExp.escape</code>, modificadors i grups amb nom repetits a les expressions regulars, <code>Promise.try</code>, <code>Float16Array</code></td></tr>
+    <tr><td><strong>ES2026</strong></td><td><code>Math.sumPrecise</code>, <code>Iterator.concat</code>, <code>Array.fromAsync</code>, <code>Error.isError</code>, <code>getOrInsert</code> i <code>getOrInsertComputed</code> a <code>Map</code> i <code>WeakMap</code>, <code>Uint8Array</code> des de i cap a base64 i hexadecimal, accés al text original a <code>JSON.parse</code> i <code>JSON.rawJSON</code></td></tr>
+  </tbody>
+</table>
+</div>
+      <pre><code>new Set([1, 2, 3]).intersection(new Set([2, 3, 4]));  // Set {2, 3}
+import config from "./config.json" with { type: "json" };
+RegExp.escape("1+1=2");                               // protegeix els caràcters especials
+
+Math.sumPrecise([1e20, 0.1, -1e20]);                  // 0.1 (sumant amb + dona 0)
+comptador.getOrInsert("Marta", 0);                    // el valor, o el crea si no hi és
+new Uint8Array([72, 105]).toBase64();                 // "SGk="</code></pre>
+      <p>Les últimes versions s'aproven al juny, però això no vol dir que tots els navegadors ja les tinguin: cada navegador les implementa al seu ritme.</p>
+      <h2 id="compatibilitat">Es pot fer servir?</h2>
+      <p>Abans de fer servir una novetat en un projecte real, comprova si funciona als navegadors dels teus usuaris:</p>
+      <ul>
+        <li><strong>Baseline</strong>: és una etiqueta que veuràs a MDN i a altres webs. <strong>Disponible de fa poc</strong> (<em>Newly available</em>) vol dir que ja funciona a l'última versió de Chrome, Edge, Firefox i Safari. <strong>Disponible àmpliament</strong> (<em>Widely available</em>) vol dir que fa més de 30 mesos que hi funciona, i que es pot fer servir sense preocupar-se'n.</li>
+        <li>La <strong>taula de compatibilitat</strong> que hi ha al final de cada pàgina de MDN, o la web <strong>Can I use</strong>.</li>
+        <li><strong>Detecció de funcionalitats</strong> al codi, amb una alternativa si no hi és:</li>
+      </ul>
+      <pre><code>if (typeof Object.groupBy === "function") {
+  grups = Object.groupBy(alumnes, (a) =&gt; a.grup);
+} else {
+  grups = {};
+  for (const a of alumnes) (grups[a.grup] ??= []).push(a);
+}</code></pre>
+      <ul>
+        <li><strong>Polyfills</strong> (com els de la biblioteca core-js) i transpiladors (com Babel), que afegeixen o converteixen el que falta.</li>
+      </ul>
+      <h2 id="futur">El que vindrà</h2>
+      <p>Les propostes que arriben a la <strong>fase 4</strong> després de l'aprovació d'una edició entren a la de l'any següent. És el cas de <strong>Temporal</strong>, la nova API de dates que has vist a la lliçó <a href="../04-dades-basiques/05-temporal.html">Temporal</a>: va arribar a la fase 4 el març del 2026 i formarà part d'<strong>ES2027</strong>. Les propostes a la <strong>fase 3</strong> probablement arribaran en pocs anys, i sovint alguns navegadors ja les implementen.</p>
+      <p>Per seguir les novetats: el repositori de propostes del TC39 a GitHub, les notes de les versions noves dels navegadors i el blog de V8 (v8.dev).</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Cada línia fa servir una novetat. Mira de quina versió és.</p>
+      <div class="editor" data-titol="Prova-ho: novetats d'ES2016 a ES2024" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const alumne = { nom: "Pau", nota: 0, grup: "B" };
+  const notes = [7, 4.5, 9, 6];
+
+  console.log("ES2016:", 2 ** 8, notes.includes(9));
+  console.log("ES2017:", Object.entries(alumne), "5".padStart(3, "0"));
+  console.log("ES2018:", { ...alumne, nota: 8 });
+  console.log("ES2019:", [[1, 2], [3, [4]]].flat(), Object.fromEntries([["a", 1]]));
+  console.log("ES2020:", alumne.tutor?.nom, alumne.nota ?? "pendent", alumne.nota || "pendent", 2n ** 64n);
+  console.log("ES2021:", "a-b-c".replaceAll("-", "/"), 1_000_000);
+  console.log("ES2022:", notes.at(-1), Object.hasOwn(alumne, "nom"));
+  console.log("ES2023:", notes.toSorted((a, b) =&gt; a - b), notes, notes.findLast((n) =&gt; n &gt; 5));
+  console.log("ES2024:", Object.groupBy(notes, (n) =&gt; (n &gt;= 5 ? "aprovats" : "suspesos")));
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Si el teu navegador no en té alguna, ho veuràs a la consola.</p>
+      <div class="editor" data-titol="Prova-ho: novetats d'ES2025 i ES2026" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const proves = {
+    "ES2025 Set.union": () =&gt; [...new Set([1, 2]).union(new Set([2, 3]))],
+    "ES2025 iteradors": () =&gt; [1, 2, 3, 4, 5].values().filter((n) =&gt; n % 2).map((n) =&gt; n * 10).toArray(),
+    "ES2025 RegExp.escape": () =&gt; RegExp.escape("1+1=2?"),
+    "ES2025 Promise.try": () =&gt; typeof Promise.try(() =&gt; 1),
+    "ES2026 Math.sumPrecise": () =&gt; [1e20 + 0.1 - 1e20, Math.sumPrecise([1e20, 0.1, -1e20])],
+    "ES2026 Error.isError": () =&gt; [Error.isError(new TypeError("x")), Error.isError({ message: "x" })],
+    "ES2026 getOrInsert": () =&gt; { const m = new Map(); m.getOrInsert("Ona", 0); return [...m]; },
+    "ES2026 base64": () =&gt; new Uint8Array([72, 111, 108, 97]).toBase64(),
+    "ES2026 Iterator.concat": () =&gt; [...Iterator.concat([1, 2], [3])]
+  };
+
+  for (const [nom, prova] of Object.entries(proves)) {
+    try {
+      console.log(nom + ":", prova());
+    } catch (error) {
+      console.log(nom + ": el teu navegador encara no ho té (" + error.message + ")");
+    }
+  }
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fer servir || per a valors per defecte quan el 0 és vàlid</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const nota = alumne.nota || "pendent";   // amb un 0, "pendent"</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const nota = alumne.nota ?? "pendent";   // amb un 0, 0</code></pre>
+          <p><code>??</code> només salta amb <code>null</code> i <code>undefined</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Modificar l'array sense voler</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const ordenades = notes.sort((a, b) =&gt; a - b);   // notes també canvia</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const ordenades = notes.toSorted((a, b) =&gt; a - b);</code></pre>
+          <p>Els mètodes d'ES2023 (<code>toSorted</code>, <code>toReversed</code>...) tornen una còpia.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Abusar de ?.</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const nom = alumne?.dades?.nom?.trim?.();   // amaga errors de veritat</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const nom = alumne.dades.nom.trim();   // si alumne ha d'existir sempre</code></pre>
+          <p>Fes servir <code>?.</code> només on el valor pot faltar de debò.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir una novetat sense comprovar-ne la compatibilitat</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>// Error.isError(e) en una web per a tothom
+// (Safari encara no el té)</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>// Mira Baseline o la taula de MDN abans,
+// o fes servir detecció de funcionalitats</code></pre>
+          <p>Que estigui aprovada no vol dir que tots els navegadors la tinguin.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Cada juny s'aprova una versió nova amb les propostes que han arribat a la fase 4.</li>
+          <li>Les més útils del dia a dia: <code>includes</code>, <code>**</code>, <code>async</code>/<code>await</code>, <code>Object.entries</code>, spread d'objectes, <code>?.</code>, <code>??</code>, <code>at</code>, <code>toSorted</code>, <code>Object.groupBy</code>.</li>
+          <li>ES2025 va portar els mètodes d'iteradors i de <code>Set</code>; ES2026, <code>Math.sumPrecise</code>, <code>Error.isError</code>, <code>getOrInsert</code> i base64 a <code>Uint8Array</code>.</li>
+          <li><code>??</code> només substitueix <code>null</code> i <code>undefined</code>; <code>||</code> substitueix qualsevol valor fals (també el 0).</li>
+          <li>Abans de fer servir una novetat, comprova-la a Baseline o a MDN, o fes servir detecció de funcionalitats.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "tutorDe(ALUMNES[0]) === &#39;Ona Ferrer&#39; &amp;&amp; tutorDe(ALUMNES[1]) === &#39;Sense tutor&#39; &amp;&amp; tutorDe({ tutor: {} }) === &#39;Sense tutor&#39;", "missatge": "tutorDe torna el nom del tutor o «Sense tutor»"},
+          {"js": "notaDe(ALUMNES[0]) === 7 &amp;&amp; notaDe(ALUMNES[3]) === 0 &amp;&amp; notaDe(ALUMNES[4]) === &#39;pendent&#39;", "missatge": "notaDe torna la nota (també el 0) o «pendent»"},
+          {"js": "(function(){ const g = perGrup(ALUMNES); return !!g &amp;&amp; g.A.length === 2 &amp;&amp; g.B.length === 3 &amp;&amp; g.A[1].nom === &#39;Laia Puig&#39; &amp;&amp; g.B[2].nom === &#39;Jordi Mas&#39;; })()", "missatge": "perGrup agrupa els alumnes per grup"},
+          {"js": "(function(){ const ordre = ALUMNES.map((a) => a.nom).join(); const m = millor(ALUMNES); return !!m &amp;&amp; m.nom === &#39;Laia Puig&#39; &amp;&amp; ALUMNES.map((a) => a.nom).join() === ordre &amp;&amp; millor([{ nom: &#39;X&#39; }, { nom: &#39;Y&#39;, nota: 1 }]).nom === &#39;Y&#39;; })()", "missatge": "millor torna l&#39;alumne amb la nota més alta sense modificar l&#39;array"},
+          {"consola": ["Grup A: Marta Vidal, Laia Puig", "Grup B: Pau Soler, Nil Roca, Jordi Mas", "Millor: Laia Puig"], "exacte": true, "missatge": "La consola mostra els grups i el millor alumne"},
+          {"patro": "?.", "missatge": "Fas servir ?."},
+          {"patro": "??", "missatge": "Fas servir ??"},
+          {"patro": "Object.groupBy(", "missatge": "Fas servir Object.groupBy"},
+          {"patro": ".toSorted(", "missatge": "Fas servir toSorted"},
+          {"patro": ".at(-1)", "missatge": "Fas servir at(-1)"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Codi d'avui</h3>
+        <p>Tens les dades de <code>ALUMNES</code>, on algunes propietats poden faltar. Escriu quatre funcions fent servir novetats de les versions posteriors a ES6:</p>
+      <ol>
+        <li><code>tutorDe(alumne)</code>: torna el nom del tutor, o <strong>Sense tutor</strong> si no en té. Fes servir <code>?.</code> i <code>??</code>.</li>
+        <li><code>notaDe(alumne)</code>: torna la nota, o <strong>pendent</strong> si no en té. Compte: un <strong>0</strong> és una nota vàlida.</li>
+        <li><code>perGrup(alumnes)</code>: torna un objecte amb els alumnes agrupats per <code>grup</code>, fent servir <code>Object.groupBy</code>.</li>
+        <li><code>millor(alumnes)</code>: torna l'alumne amb la nota més alta. Fes-ho ordenant una <strong>còpia</strong> amb <code>toSorted</code> (sense modificar l'array original; els alumnes sense nota compten com a 0) i agafant l'últim amb <code>at(-1)</code>.</li>
+      </ol>
+      <p>Al final, mostra a la consola una línia per grup i el millor alumne:</p>
+      <pre><code>Grup A: Marta Vidal, Laia Puig
+Grup B: Pau Soler, Nil Roca, Jordi Mas
+Millor: Laia Puig</code></pre>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  const ALUMNES = [
+    { nom: "Marta Vidal", grup: "A", nota: 7, tutor: { nom: "Ona Ferrer" } },
+    { nom: "Pau Soler", grup: "B", nota: 4.5 },
+    { nom: "Laia Puig", grup: "A", nota: 9, tutor: { nom: "Ona Ferrer" } },
+    { nom: "Nil Roca", grup: "B", nota: 0 },
+    { nom: "Jordi Mas", grup: "B" }
+  ];
+
+  function tutorDe(alumne) {
+
+  }
+
+  function notaDe(alumne) {
+
+  }
+
+  function perGrup(alumnes) {
+
+  }
+
+  function millor(alumnes) {
+
+  }
+
+  // Mostra els grups i el millor alumne
+
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>tutorDe</code>: <code>return alumne.tutor?.nom ?? "Sense tutor";</code>. <code>notaDe</code>: <code>return alumne.nota ?? "pendent";</code> (amb <code>||</code>, el 0 donaria «pendent»).</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>perGrup</code>: <code>return Object.groupBy(alumnes, (a) =&gt; a.grup);</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>millor</code>: <code>return alumnes.toSorted((a, b) =&gt; (a.nota ?? 0) - (b.nota ?? 0)).at(-1);</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 4</summary>
+          <div><p>Per mostrar els grups: <code>for (const [grup, llista] of Object.entries(perGrup(ALUMNES))) { ... }</code> i, a dins, <code>llista.map((a) =&gt; a.nom).join(", ")</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  const ALUMNES = [
+    { nom: "Marta Vidal", grup: "A", nota: 7, tutor: { nom: "Ona Ferrer" } },
+    { nom: "Pau Soler", grup: "B", nota: 4.5 },
+    { nom: "Laia Puig", grup: "A", nota: 9, tutor: { nom: "Ona Ferrer" } },
+    { nom: "Nil Roca", grup: "B", nota: 0 },
+    { nom: "Jordi Mas", grup: "B" }
+  ];
+
+  function tutorDe(alumne) {
+    return alumne.tutor?.nom ?? "Sense tutor";
+  }
+
+  function notaDe(alumne) {
+    return alumne.nota ?? "pendent";
+  }
+
+  function perGrup(alumnes) {
+    return Object.groupBy(alumnes, (a) =&gt; a.grup);
+  }
+
+  function millor(alumnes) {
+    return alumnes.toSorted((a, b) =&gt; (a.nota ?? 0) - (b.nota ?? 0)).at(-1);
+  }
+
+  for (const [grup, llista] of Object.entries(perGrup(ALUMNES))) {
+    console.log(`Grup ${grup}: ${llista.map((a) =&gt; a.nom).join(", ")}`);
+  }
+  console.log(`Millor: ${millor(ALUMNES).nom}`);
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>?.</code> evita l'error quan no hi ha <code>tutor</code>, i <code>??</code> posa el text per defecte només si el resultat és <code>null</code> o <code>undefined</code>; per això a <code>notaDe</code> el 0 es manté (amb <code>||</code> es perdria). <code>Object.groupBy</code> crea un objecte amb una llista per cada valor de <code>grup</code>, en l'ordre en què apareixen. <code>toSorted</code> ordena una còpia, de manera que <code>ALUMNES</code> no canvia, i <code>at(-1)</code> agafa l'últim element, que és el de la nota més alta.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què dona <code>0 ?? 5</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> 5</label>
+          <label><input type="radio" name="q1" value="b"> 0</label>
+          <label><input type="radio" name="q1" value="c"> null</label>
+          <label><input type="radio" name="q1" value="d"> false</label>
+          <p class="explicacio">?? només substitueix null i undefined. En canvi, 0 || 5 dona 5.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. De quina versió són <code>async</code> i <code>await</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> ES2015</label>
+          <label><input type="radio" name="q2" value="b"> ES2017</label>
+          <label><input type="radio" name="q2" value="c"> ES2020</label>
+          <label><input type="radio" name="q2" value="d"> ES2022</label>
+          <p class="explicacio">ES2017.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què fa <code>notes.toSorted()</code> que no fa <code>notes.sort()</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Ordena numèricament</label>
+          <label><input type="radio" name="q3" value="b"> Torna una còpia ordenada sense modificar notes</label>
+          <label><input type="radio" name="q3" value="c"> Ordena al revés</label>
+          <label><input type="radio" name="q3" value="d"> Res: són iguals</label>
+          <p class="explicacio">sort modifica l'array original.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què vol dir que una funcionalitat és Baseline «Widely available»?</legend>
+          <label><input type="radio" name="q4" value="a"> Que és en fase 3</label>
+          <label><input type="radio" name="q4" value="b"> Que fa més de 30 mesos que funciona als principals navegadors</label>
+          <label><input type="radio" name="q4" value="c"> Que només funciona a Chrome</label>
+          <label><input type="radio" name="q4" value="d"> Que està obsoleta</label>
+          <p class="explicacio">«Newly available» vol dir que acaba d'arribar a tots.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>5. Quina d'aquestes novetats és d'ES2026?</legend>
+          <label><input type="radio" name="q5" value="a"> Object.groupBy</label>
+          <label><input type="radio" name="q5" value="b"> Array.prototype.at</label>
+          <label><input type="radio" name="q5" value="c"> Math.sumPrecise</label>
+          <label><input type="radio" name="q5" value="d"> Array.prototype.includes</label>
+          <p class="explicacio">groupBy és d'ES2024, at d'ES2022 i includes d'ES2016.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference">MDN: Referència de JavaScript</a></li>
+        <li><a href="https://github.com/tc39/proposals/blob/main/finished-proposals.md">Propostes acabades del TC39</a></li>
+        <li><a href="https://web.dev/baseline">web.dev: Baseline</a></li>
+        <li><a href="https://caniuse.com/">Can I use</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

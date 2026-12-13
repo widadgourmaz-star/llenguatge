@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atributs HTML · Referència · CodiClar</title>
+  <meta name="description" content="Llista dels atributs HTML: els globals, que serveixen per a qualsevol element, i els específics de cada element, amb els tipus d&#x27;input.">
+  <link rel="stylesheet" href="../assets/css/estil.css">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/temari.js" defer></script>
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/referencia.js" defer></script>
+</head>
+<body data-arrel="../" data-pagina="referencia">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <main id="contingut" class="contenidor referencia">
+    <nav class="engrunes" aria-label="Ruta"><a href="index.html">Referència</a> › <span aria-current="page">Atributs HTML</span></nav>
+    <h1>Atributs HTML</h1>
+    <p class="entradeta">Els atributs donen informació extra als elements i s'escriuen a l'etiqueta d'obertura: <code>nom="valor"</code>. Els <strong>globals</strong> es poden posar a qualsevol element; la resta només serveixen per als elements que s'indiquen.</p>
+
+    <div class="ref-cerca">
+      <label for="cerca">Cerca</label>
+      <input type="search" id="cerca" placeholder="Escriu un atribut, un element o una paraula (p. ex. href, input, validació)" autocomplete="off">
+      <p class="ref-resultat" id="resultat-cerca" role="status">164 atributs</p>
+    </div>
+
+    <details class="ref-llegenda">
+      <summary>Com es llegeix aquesta taula</summary>
+      <ul>
+        <li>El nom enllaça a la pàgina de <strong>MDN</strong> (en anglès), amb tots els detalls.</li>
+        <li><strong>Disponibilitat</strong> segueix l'indicador <strong>Baseline</strong>: <span class="estat ampli">Tots els navegadors</span> vol dir que fa més de 30 mesos que funciona a Chrome, Edge, Firefox i Safari; <span class="estat recent">Recent</span>, que ja funciona a l'última versió de tots quatre; <span class="estat limitat">Limitat</span>, que encara no funciona a tots; <span class="estat obsolet">Obsolet</span>, que no l'has de fer servir.</li>
+        <li><strong>Lliçó</strong> és la lliçó de CodiClar on s'explica.</li>
+      </ul>
+      <p>Les dades de disponibilitat són de <a href="https://github.com/web-platform-dx/web-features">web-features</a> i <a href="https://github.com/mdn/browser-compat-data">MDN browser-compat-data</a> (desembre del 2026).</p>
+    </details>
+
+    <nav class="ref-index" aria-label="Seccions">
+      <ul>
+        <li><a href="#globals">Atributs globals</a> (29)</li>
+        <li><a href="#enllacos">Enllaços i recursos</a> (16)</li>
+        <li><a href="#multimedia">Imatges i multimèdia</a> (27)</li>
+        <li><a href="#iframes">Iframes</a> (5)</li>
+        <li><a href="#formularis">Formularis</a> (37)</li>
+        <li><a href="#validacio">Validació de formularis</a> (7)</li>
+        <li><a href="#tipus-input">Tipus d&#x27;input</a> (22)</li>
+        <li><a href="#taules">Taules</a> (6)</li>
+        <li><a href="#llistes">Llistes, cites i dates</a> (4)</li>
+        <li><a href="#scripts">Scripts</a> (3)</li>
+        <li><a href="#metadades">Metadades</a> (3)</li>
+        <li><a href="#components">Components web</a> (5)</li>
+      </ul>
+    </nav>
+
+    <section class="ref-seccio" aria-labelledby="globals">
+      <h2 id="globals">Atributs globals</h2>
+      <p>Es poden posar a qualsevol element HTML.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Atribut</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/id" lang="en"><code>id</code></a></th>
+          <td>Un identificador únic a tota la pàgina. Serveix per a enllaços amb <code>#</code>, per al CSS i per al JavaScript.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/03-estils/05-id.html">L&#x27;atribut id</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/class" lang="en"><code>class</code></a></th>
+          <td>Una o més classes, separades per espais, per donar estil o seleccionar elements.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/03-estils/04-classes.html">Classes</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/style" lang="en"><code>style</code></a></th>
+          <td>Declaracions CSS aplicades només a aquest element. Millor fer servir un full d'estil.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/03-estils/01-style.html">L&#x27;atribut style</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/title" lang="en"><code>title</code></a></th>
+          <td>Informació extra que el navegador mostra en passar-hi el ratolí per sobre.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/lang" lang="en"><code>lang</code></a></th>
+          <td>L'idioma del contingut de l'element, com <code>ca</code> o <code>en</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/12-avancat/02-idiomes.html">Idiomes</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/dir" lang="en"><code>dir</code></a></th>
+          <td>La direcció del text: <code>ltr</code> (d'esquerra a dreta), <code>rtl</code> (de dreta a esquerra) o <code>auto</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/12-avancat/02-idiomes.html">Idiomes</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/hidden" lang="en"><code>hidden</code></a></th>
+          <td>Amaga l'element. Amb <code>until-found</code> es mostra si el troba la cerca del navegador.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/data-_star_" lang="en"><code>data-*</code></a></th>
+          <td>Atributs personalitzats per guardar dades pròpies, que el JavaScript llegeix amb <code>dataset</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/tabindex" lang="en"><code>tabindex</code></a></th>
+          <td>Si l'element pot rebre el focus amb el teclat i en quin ordre (<code>0</code> o <code>-1</code>; no facis servir números positius).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/10-accessibilitat/03-focus-tabindex.html">Focus i tabindex</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/accesskey" lang="en"><code>accesskey</code></a></th>
+          <td>Una tecla de drecera per activar l'element o posar-hi el focus.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/autofocus" lang="en"><code>autofocus</code></a></th>
+          <td>L'element rep el focus quan es carrega la pàgina o s'obre el diàleg.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/contenteditable" lang="en"><code>contenteditable</code></a></th>
+          <td>Permet que l'usuari editi el contingut de l'element.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/draggable" lang="en"><code>draggable</code></a></th>
+          <td>Si l'element es pot arrossegar amb l'API Drag and Drop.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/11-apis/02-arrossegar.html">Arrossegar i deixar anar</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/spellcheck" lang="en"><code>spellcheck</code></a></th>
+          <td>Si el navegador ha de revisar l'ortografia del text que s'hi escriu.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/translate" lang="en"><code>translate</code></a></th>
+          <td>Si els traductors automàtics han de traduir el contingut (<code>yes</code> o <code>no</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/12-avancat/02-idiomes.html">Idiomes</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inert" lang="en"><code>inert</code></a></th>
+          <td>Desactiva l'element i tot el que conté: no es pot clicar, enfocar ni el llegeixen els lectors de pantalla.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/popover" lang="en"><code>popover</code></a></th>
+          <td>Converteix l'element en una finestra emergent (*popover*) que s'obre i es tanca amb un botó.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/07-interactius/05-popover.html">Popover</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inputmode" lang="en"><code>inputmode</code></a></th>
+          <td>Quin teclat virtual s'ha de mostrar al mòbil: <code>numeric</code>, <code>email</code>, <code>tel</code>...</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/08-formularis/04-tipus-input.html">Tipus d&#x27;input</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/enterkeyhint" lang="en"><code>enterkeyhint</code></a></th>
+          <td>Quin text o icona ha de tenir la tecla d'Enter del teclat virtual: <code>send</code>, <code>search</code>, <code>next</code>...</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/autocapitalize" lang="en"><code>autocapitalize</code></a></th>
+          <td>Si el teclat virtual ha de posar majúscules automàticament.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/autocorrect" lang="en"><code>autocorrect</code></a></th>
+          <td>Si el navegador pot corregir automàticament el que s'escriu.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce" lang="en"><code>nonce</code></a></th>
+          <td>Un codi d'un sol ús que permet executar aquest script o estil amb la Política de Seguretat de Contingut (CSP).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/is" lang="en"><code>is</code></a></th>
+          <td>Fa que un element estàndard es comporti com un element personalitzat (component web).</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/part" lang="en"><code>part</code></a></th>
+          <td>Exposa una part de l'Shadow DOM d'un component web perquè es pugui estilitzar des de fora amb <code>::part()</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/exportparts" lang="en"><code>exportparts</code></a></th>
+          <td>Reexporta les parts d'un component web niat.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/slot" lang="en"><code>slot</code></a></th>
+          <td>Indica en quin <code>&lt;slot&gt;</code> d'un component web s'ha de col·locar l'element.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/12-avancat/07-web-components.html">Web Components</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/headingoffset" lang="en"><code>headingoffset</code></a></th>
+          <td>Desplaça el nivell dels encapçalaments de dins de l'element.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/headingreset" lang="en"><code>headingreset</code></a></th>
+          <td>Evita que un <code>headingoffset</code> exterior afecti els encapçalaments de dins.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/writingsuggestions" lang="en"><code>writingsuggestions</code></a></th>
+          <td>Si el navegador pot oferir suggeriments d'escriptura.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="enllacos">
+      <h2 id="enllacos">Enllaços i recursos</h2>
+      <p>Atributs per enllaçar pàgines i carregar recursos.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Atribut</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a#href" lang="en"><code>href</code></a></th>
+          <td>L'adreça de destinació de l'enllaç o del recurs.<br><span class="ref-ambit">Elements: a, area, link, base</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/04-enllacos-imatges/01-enllacos.html">Enllaços</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a#target" lang="en"><code>target</code></a></th>
+          <td>On s'obre l'enllaç: <code>_self</code> (la mateixa pestanya), <code>_blank</code> (una de nova)...<br><span class="ref-ambit">Elements: a, area, form, base</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/04-enllacos-imatges/01-enllacos.html">Enllaços</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel" lang="en"><code>rel</code></a></th>
+          <td>La relació amb el recurs enllaçat: <code>stylesheet</code>, <code>icon</code>, <code>noopener</code>, <code>nofollow</code>, <code>preload</code>...<br><span class="ref-ambit">Elements: a, area, link, form</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/04-enllacos-imatges/07-favicon.html">Favicon</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a#download" lang="en"><code>download</code></a></th>
+          <td>Descarrega el fitxer en lloc d'obrir-lo. El valor pot ser el nom del fitxer.<br><span class="ref-ambit">Elements: a, area</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a#hreflang" lang="en"><code>hreflang</code></a></th>
+          <td>L'idioma de la pàgina enllaçada.<br><span class="ref-ambit">Elements: a, link</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a#ping" lang="en"><code>ping</code></a></th>
+          <td>Adreces a les quals el navegador avisa quan es fa clic a l'enllaç.<br><span class="ref-ambit">Elements: a, area</span></td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a#referrerpolicy" lang="en"><code>referrerpolicy</code></a></th>
+          <td>Quanta informació de l'adreça d'origen (*referrer*) s'envia amb la petició.<br><span class="ref-ambit">Elements: a, area, iframe, img, link, script</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/09-multimedia/05-youtube.html">Vídeos de YouTube</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/crossorigin" lang="en"><code>crossorigin</code></a></th>
+          <td>Com es demana el recurs a un altre domini (CORS): <code>anonymous</code> o <code>use-credentials</code>.<br><span class="ref-ambit">Elements: img, link, script, audio, video</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/integrity" lang="en"><code>integrity</code></a></th>
+          <td>Una suma de verificació per comprovar que el fitxer descarregat no s'ha modificat.<br><span class="ref-ambit">Elements: link, script</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/fetchpriority" lang="en"><code>fetchpriority</code></a></th>
+          <td>La prioritat de càrrega: <code>high</code>, <code>low</code> o <code>auto</code>.<br><span class="ref-ambit">Elements: img, link, script</span></td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td><a href="../cursos/html/12-avancat/04-rendiment.html">Rendiment</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/link#as" lang="en"><code>as</code></a></th>
+          <td>Amb <code>rel="preload"</code>, el tipus de recurs que es precarrega: <code>style</code>, <code>script</code>, <code>font</code>, <code>image</code>...<br><span class="ref-ambit">Elements: link</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/12-avancat/04-rendiment.html">Rendiment</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/link#media" lang="en"><code>media</code></a></th>
+          <td>Una media query: el recurs només s'aplica si es compleix.<br><span class="ref-ambit">Elements: link, source, style</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a#type" lang="en"><code>type</code></a></th>
+          <td>El tipus del recurs (MIME) o, segons l'element, el seu comportament (per a <code>&lt;button&gt;</code>, <code>&lt;script&gt;</code> i <code>&lt;ol&gt;</code>).<br><span class="ref-ambit">Elements: a, link, script, source, embed, object, button, ol</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/07-interactius/01-botons.html">Botons</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/link#blocking" lang="en"><code>blocking</code></a></th>
+          <td>Amb <code>render</code>, el navegador no pinta la pàgina fins que s'ha carregat el recurs.<br><span class="ref-ambit">Elements: link, script, style</span></td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/link#imagesrcset" lang="en"><code>imagesrcset</code></a></th>
+          <td>Amb <code>rel="preload"</code>, les versions de la imatge que es precarreguen.<br><span class="ref-ambit">Elements: link</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/link#imagesizes" lang="en"><code>imagesizes</code></a></th>
+          <td>Amb <code>imagesrcset</code>, la mida de la imatge en cada situació.<br><span class="ref-ambit">Elements: link</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="multimedia">
+      <h2 id="multimedia">Imatges i multimèdia</h2>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Atribut</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#src" lang="en"><code>src</code></a></th>
+          <td>L'adreça del fitxer que es mostra o es carrega.<br><span class="ref-ambit">Elements: img, audio, video, iframe, script, source, track, embed, input</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/04-enllacos-imatges/03-imatges.html">Imatges</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#alt" lang="en"><code>alt</code></a></th>
+          <td>El text alternatiu: el que es llegeix si la imatge no es veu. Si és decorativa, <code>alt=""</code>.<br><span class="ref-ambit">Elements: img, area, input</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/04-enllacos-imatges/03-imatges.html">Imatges</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#width" lang="en"><code>width</code></a></th>
+          <td>L'amplada en píxels. Posar amplada i alçada evita salts en carregar la pàgina.<br><span class="ref-ambit">Elements: img, video, canvas, iframe, embed, object, source</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/04-enllacos-imatges/03-imatges.html">Imatges</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#height" lang="en"><code>height</code></a></th>
+          <td>L'alçada en píxels.<br><span class="ref-ambit">Elements: img, video, canvas, iframe, embed, object, source</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#srcset" lang="en"><code>srcset</code></a></th>
+          <td>Diverses versions de la imatge (per mida o densitat) perquè el navegador triï.<br><span class="ref-ambit">Elements: img, source</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/04-enllacos-imatges/06-picture.html">L&#x27;element picture</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#sizes" lang="en"><code>sizes</code></a></th>
+          <td>Quina amplada ocuparà la imatge en cada situació, per triar del <code>srcset</code>.<br><span class="ref-ambit">Elements: img, source, link</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#loading" lang="en"><code>loading</code></a></th>
+          <td>Amb <code>lazy</code>, la imatge o el marc no es carreguen fins que s'hi acosta l'scroll.<br><span class="ref-ambit">Elements: img, iframe</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/12-avancat/04-rendiment.html">Rendiment</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#decoding" lang="en"><code>decoding</code></a></th>
+          <td>Com descodifica la imatge el navegador: <code>async</code>, <code>sync</code> o <code>auto</code>.<br><span class="ref-ambit">Elements: img</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#usemap" lang="en"><code>usemap</code></a></th>
+          <td>Associa la imatge amb un mapa d'imatge (<code>&lt;map&gt;</code>).<br><span class="ref-ambit">Elements: img</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/04-enllacos-imatges/04-mapes-imatge.html">Mapes d&#x27;imatge</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#ismap" lang="en"><code>ismap</code></a></th>
+          <td>Envia les coordenades del clic al servidor (imatge dins d'un enllaç).<br><span class="ref-ambit">Elements: img</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/area#shape" lang="en"><code>shape</code></a></th>
+          <td>La forma de la zona d'un mapa d'imatge: <code>rect</code>, <code>circle</code>, <code>poly</code> o <code>default</code>.<br><span class="ref-ambit">Elements: area</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/04-enllacos-imatges/04-mapes-imatge.html">Mapes d&#x27;imatge</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/area#coords" lang="en"><code>coords</code></a></th>
+          <td>Les coordenades de la zona d'un mapa d'imatge.<br><span class="ref-ambit">Elements: area</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/04-enllacos-imatges/04-mapes-imatge.html">Mapes d&#x27;imatge</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/audio#controls" lang="en"><code>controls</code></a></th>
+          <td>Mostra els controls de reproducció del navegador.<br><span class="ref-ambit">Elements: audio, video</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/audio#autoplay" lang="en"><code>autoplay</code></a></th>
+          <td>Comença a reproduir-se sol. Els navegadors només ho permeten sense so (amb <code>muted</code>).<br><span class="ref-ambit">Elements: audio, video</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/09-multimedia/05-youtube.html">Vídeos de YouTube</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/audio#muted" lang="en"><code>muted</code></a></th>
+          <td>Comença sense so.<br><span class="ref-ambit">Elements: audio, video</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/audio#loop" lang="en"><code>loop</code></a></th>
+          <td>Torna a començar quan s'acaba.<br><span class="ref-ambit">Elements: audio, video</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/09-multimedia/05-youtube.html">Vídeos de YouTube</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/audio#preload" lang="en"><code>preload</code></a></th>
+          <td>Què s'ha de carregar abans de reproduir: <code>none</code>, <code>metadata</code> o <code>auto</code>.<br><span class="ref-ambit">Elements: audio, video</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/12-avancat/04-rendiment.html">Rendiment</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video#poster" lang="en"><code>poster</code></a></th>
+          <td>La imatge que es mostra abans de reproduir el vídeo.<br><span class="ref-ambit">Elements: video</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video#playsinline" lang="en"><code>playsinline</code></a></th>
+          <td>Al mòbil, reprodueix el vídeo dins de la pàgina, no a pantalla completa.<br><span class="ref-ambit">Elements: video</span></td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/audio#controlslist" lang="en"><code>controlslist</code></a></th>
+          <td>Amaga alguns controls, com el botó de descarregar (<code>nodownload</code>).<br><span class="ref-ambit">Elements: audio, video</span></td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video#disablepictureinpicture" lang="en"><code>disablepictureinpicture</code></a></th>
+          <td>Impedeix el mode imatge sobre imatge.<br><span class="ref-ambit">Elements: video</span></td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/audio#disableremoteplayback" lang="en"><code>disableremoteplayback</code></a></th>
+          <td>Impedeix enviar el vídeo o l'àudio a un altre dispositiu (com un televisor).<br><span class="ref-ambit">Elements: audio, video</span></td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/track#kind" lang="en"><code>kind</code></a></th>
+          <td>El tipus de pista: <code>subtitles</code>, <code>captions</code>, <code>descriptions</code>, <code>chapters</code> o <code>metadata</code>.<br><span class="ref-ambit">Elements: track</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/track#srclang" lang="en"><code>srclang</code></a></th>
+          <td>L'idioma de la pista de text.<br><span class="ref-ambit">Elements: track</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/track#label" lang="en"><code>label</code></a></th>
+          <td>El nom que es mostra a l'usuari.<br><span class="ref-ambit">Elements: track, option, optgroup</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/track#default" lang="en"><code>default</code></a></th>
+          <td>La pista que s'activa per defecte.<br><span class="ref-ambit">Elements: track</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/object#data" lang="en"><code>data</code></a></th>
+          <td>L'adreça del recurs que es mostra.<br><span class="ref-ambit">Elements: object</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="iframes">
+      <h2 id="iframes">Iframes</h2>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Atribut</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe#srcdoc" lang="en"><code>srcdoc</code></a></th>
+          <td>Codi HTML que es mostra dins del marc, en lloc d'una adreça.<br><span class="ref-ambit">Elements: iframe</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe#sandbox" lang="en"><code>sandbox</code></a></th>
+          <td>Aïlla el contingut del marc i li treu permisos (scripts, formularis...), excepte els que s'hi indiquen.<br><span class="ref-ambit">Elements: iframe</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe#allow" lang="en"><code>allow</code></a></th>
+          <td>Quines funcions del navegador pot fer servir el marc: <code>fullscreen</code>, <code>camera</code>, <code>geolocation</code>...<br><span class="ref-ambit">Elements: iframe</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe#allowfullscreen" lang="en"><code>allowfullscreen</code></a></th>
+          <td>Permet posar el marc a pantalla completa. Avui es fa amb <code>allow="fullscreen"</code>.<br><span class="ref-ambit">Elements: iframe</span></td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe#name" lang="en"><code>name</code></a></th>
+          <td>Un nom: en formularis, el nom amb què s'envia el camp; en <code>&lt;details&gt;</code>, agrupa desplegables perquè només n'hi hagi un d'obert.<br><span class="ref-ambit">Elements: iframe, form, input, button, select, textarea, fieldset, output, meta, map, slot, details, object</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/06-estructura/06-head.html">L&#x27;element head</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="formularis">
+      <h2 id="formularis">Formularis</h2>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Atribut</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form#action" lang="en"><code>action</code></a></th>
+          <td>L'adreça on s'envien les dades del formulari.<br><span class="ref-ambit">Elements: form</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form#method" lang="en"><code>method</code></a></th>
+          <td>Com s'envien les dades: <code>get</code> (a l'adreça) o <code>post</code> (al cos de la petició). També <code>dialog</code>, per tancar un diàleg.<br><span class="ref-ambit">Elements: form</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/08-formularis/02-atributs-formulari.html">Atributs del formulari</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form#enctype" lang="en"><code>enctype</code></a></th>
+          <td>Com es codifiquen les dades. Per pujar fitxers cal <code>multipart/form-data</code>.<br><span class="ref-ambit">Elements: form</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/08-formularis/02-atributs-formulari.html">Atributs del formulari</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form#accept-charset" lang="en"><code>accept-charset</code></a></th>
+          <td>La codificació de caràcters de l'enviament (avui sempre UTF-8).<br><span class="ref-ambit">Elements: form</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form#novalidate" lang="en"><code>novalidate</code></a></th>
+          <td>Envia el formulari sense fer la validació del navegador.<br><span class="ref-ambit">Elements: form</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete" lang="en"><code>autocomplete</code></a></th>
+          <td>Si el navegador pot omplir el camp automàticament, i amb quina dada (<code>email</code>, <code>name</code>, <code>new-password</code>...).<br><span class="ref-ambit">Elements: form, input, select, textarea</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/08-formularis/05-atributs-input.html">Atributs d&#x27;input</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#value" lang="en"><code>value</code></a></th>
+          <td>El valor del camp, de l'opció o de l'indicador.<br><span class="ref-ambit">Elements: input, button, option, li, meter, progress, data</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/placeholder" lang="en"><code>placeholder</code></a></th>
+          <td>Un text d'exemple que es mostra quan el camp és buit. No substitueix el <code>&lt;label&gt;</code>.<br><span class="ref-ambit">Elements: input, textarea</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#checked" lang="en"><code>checked</code></a></th>
+          <td>La casella o el botó d'opció surt marcat.<br><span class="ref-ambit">Elements: input</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/option#selected" lang="en"><code>selected</code></a></th>
+          <td>L'opció surt seleccionada.<br><span class="ref-ambit">Elements: option</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/disabled" lang="en"><code>disabled</code></a></th>
+          <td>Desactiva el camp: no es pot fer servir ni s'envia.<br><span class="ref-ambit">Elements: input, button, select, textarea, option, optgroup, fieldset</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/01-introduccio/05-atributs.html">Atributs</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/readonly" lang="en"><code>readonly</code></a></th>
+          <td>El camp no es pot modificar, però sí que s'envia.<br><span class="ref-ambit">Elements: input, textarea</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/multiple" lang="en"><code>multiple</code></a></th>
+          <td>Permet triar diversos valors (opcions, fitxers, correus).<br><span class="ref-ambit">Elements: input, select</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/form" lang="en"><code>form</code></a></th>
+          <td>Associa el camp amb un formulari pel seu <code>id</code>, encara que estigui fora.<br><span class="ref-ambit">Elements: input, button, select, textarea, fieldset, output, object</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/for" lang="en"><code>for</code></a></th>
+          <td>L'<code>id</code> del camp al qual es refereix l'etiqueta o el resultat.<br><span class="ref-ambit">Elements: label, output</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#list" lang="en"><code>list</code></a></th>
+          <td>L'<code>id</code> d'una <code>&lt;datalist&gt;</code> amb suggeriments.<br><span class="ref-ambit">Elements: input</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/accept" lang="en"><code>accept</code></a></th>
+          <td>Quins tipus de fitxer es poden triar: <code>image/*</code>, <code>.pdf</code>...<br><span class="ref-ambit">Elements: input</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/capture" lang="en"><code>capture</code></a></th>
+          <td>Al mòbil, obre directament la càmera o el micròfon: <code>user</code> (frontal) o <code>environment</code> (posterior).<br><span class="ref-ambit">Elements: input</span></td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/size" lang="en"><code>size</code></a></th>
+          <td>L'amplada del camp en caràcters o, a <code>&lt;select&gt;</code>, quantes opcions es veuen.<br><span class="ref-ambit">Elements: input, select</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/textarea#rows" lang="en"><code>rows</code></a></th>
+          <td>L'alçada del camp de text en línies.<br><span class="ref-ambit">Elements: textarea</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/textarea#cols" lang="en"><code>cols</code></a></th>
+          <td>L'amplada del camp de text en caràcters.<br><span class="ref-ambit">Elements: textarea</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/textarea#wrap" lang="en"><code>wrap</code></a></th>
+          <td>Com s'envien els salts de línia: <code>soft</code> o <code>hard</code>.<br><span class="ref-ambit">Elements: textarea</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/dirname" lang="en"><code>dirname</code></a></th>
+          <td>Envia també la direcció del text escrit amb aquest nom.<br><span class="ref-ambit">Elements: input, textarea</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#formaction" lang="en"><code>formaction</code></a></th>
+          <td>Una adreça d'enviament diferent per a aquest botó.<br><span class="ref-ambit">Elements: button, input</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#formmethod" lang="en"><code>formmethod</code></a></th>
+          <td>Un mètode d'enviament diferent per a aquest botó.<br><span class="ref-ambit">Elements: button, input</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#formenctype" lang="en"><code>formenctype</code></a></th>
+          <td>Una codificació diferent per a aquest botó.<br><span class="ref-ambit">Elements: button, input</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#formtarget" lang="en"><code>formtarget</code></a></th>
+          <td>On s'obre la resposta quan s'envia amb aquest botó.<br><span class="ref-ambit">Elements: button, input</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#formnovalidate" lang="en"><code>formnovalidate</code></a></th>
+          <td>Aquest botó envia el formulari sense validar-lo.<br><span class="ref-ambit">Elements: button, input</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#popovertarget" lang="en"><code>popovertarget</code></a></th>
+          <td>L'<code>id</code> del *popover* que obre o tanca el botó.<br><span class="ref-ambit">Elements: button, input</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/07-interactius/05-popover.html">Popover</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#popovertargetaction" lang="en"><code>popovertargetaction</code></a></th>
+          <td>Què fa el botó amb el *popover*: <code>toggle</code>, <code>show</code> o <code>hide</code>.<br><span class="ref-ambit">Elements: button, input</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#commandfor" lang="en"><code>commandfor</code></a></th>
+          <td>L'<code>id</code> de l'element que controla el botó (un diàleg, un *popover*...).<br><span class="ref-ambit">Elements: button</span></td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#command" lang="en"><code>command</code></a></th>
+          <td>L'acció que fa el botó sobre l'element de <code>commandfor</code>: <code>show-modal</code>, <code>close</code>, <code>toggle-popover</code>...<br><span class="ref-ambit">Elements: button</span></td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#open" lang="en"><code>open</code></a></th>
+          <td>El desplegable o el diàleg surt obert.<br><span class="ref-ambit">Elements: details, dialog</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/07-interactius/04-details.html">L&#x27;element details</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog#closedby" lang="en"><code>closedby</code></a></th>
+          <td>Com es pot tancar el diàleg: <code>any</code> (clicant fora o amb Esc), <code>closerequest</code> o <code>none</code>.<br><span class="ref-ambit">Elements: dialog</span></td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meter#low" lang="en"><code>low</code></a></th>
+          <td>On comença la zona de valors baixos de l'indicador.<br><span class="ref-ambit">Elements: meter</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meter#high" lang="en"><code>high</code></a></th>
+          <td>On comença la zona de valors alts de l'indicador.<br><span class="ref-ambit">Elements: meter</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meter#optimum" lang="en"><code>optimum</code></a></th>
+          <td>El valor òptim de l'indicador.<br><span class="ref-ambit">Elements: meter</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="validacio">
+      <h2 id="validacio">Validació de formularis</h2>
+      <p>El navegador comprova aquests atributs abans d'enviar el formulari.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Atribut</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/required" lang="en"><code>required</code></a></th>
+          <td>El camp és obligatori.<br><span class="ref-ambit">Elements: input, select, textarea</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/08-formularis/06-validacio.html">Validació</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/min" lang="en"><code>min</code></a></th>
+          <td>El valor mínim (números, dates...).<br><span class="ref-ambit">Elements: input, meter</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/08-formularis/05-atributs-input.html">Atributs d&#x27;input</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/max" lang="en"><code>max</code></a></th>
+          <td>El valor màxim.<br><span class="ref-ambit">Elements: input, meter, progress</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/08-formularis/05-atributs-input.html">Atributs d&#x27;input</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/step" lang="en"><code>step</code></a></th>
+          <td>L'interval entre valors vàlids (per exemple, <code>0.5</code>).<br><span class="ref-ambit">Elements: input</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/08-formularis/05-atributs-input.html">Atributs d&#x27;input</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/minlength" lang="en"><code>minlength</code></a></th>
+          <td>El nombre mínim de caràcters.<br><span class="ref-ambit">Elements: input, textarea</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/maxlength" lang="en"><code>maxlength</code></a></th>
+          <td>El nombre màxim de caràcters.<br><span class="ref-ambit">Elements: input, textarea</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/pattern" lang="en"><code>pattern</code></a></th>
+          <td>Una expressió regular que ha de complir el valor.<br><span class="ref-ambit">Elements: input</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="tipus-input">
+      <h2 id="tipus-input">Tipus d&#x27;input</h2>
+      <p>Els valors de l'atribut <code>type</code> de l'element <code>&lt;input&gt;</code>.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Atribut</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/text" lang="en"><code>type=&quot;text&quot;</code></a></th>
+          <td>Una línia de text (és el tipus per defecte).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/08-formularis/04-tipus-input.html">Tipus d&#x27;input</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/email" lang="en"><code>type=&quot;email&quot;</code></a></th>
+          <td>Una adreça de correu. Es valida el format i el mòbil mostra un teclat amb @.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/password" lang="en"><code>type=&quot;password&quot;</code></a></th>
+          <td>Una contrasenya: els caràcters no es veuen.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/number" lang="en"><code>type=&quot;number&quot;</code></a></th>
+          <td>Un número, amb fletxes per augmentar-lo i disminuir-lo.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/08-formularis/05-atributs-input.html">Atributs d&#x27;input</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/tel" lang="en"><code>type=&quot;tel&quot;</code></a></th>
+          <td>Un telèfon. No es valida el format, però el mòbil mostra el teclat numèric.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/url" lang="en"><code>type=&quot;url&quot;</code></a></th>
+          <td>Una adreça web. Es valida el format.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/search" lang="en"><code>type=&quot;search&quot;</code></a></th>
+          <td>Un camp de cerca.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/date" lang="en"><code>type=&quot;date&quot;</code></a></th>
+          <td>Una data, amb un calendari per triar-la.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/time" lang="en"><code>type=&quot;time&quot;</code></a></th>
+          <td>Una hora.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/datetime-local" lang="en"><code>type=&quot;datetime-local&quot;</code></a></th>
+          <td>Una data i una hora, sense fus horari.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/month" lang="en"><code>type=&quot;month&quot;</code></a></th>
+          <td>Un mes i un any.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/week" lang="en"><code>type=&quot;week&quot;</code></a></th>
+          <td>Una setmana i un any.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range" lang="en"><code>type=&quot;range&quot;</code></a></th>
+          <td>Un valor numèric triat amb un control lliscant.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/color" lang="en"><code>type=&quot;color&quot;</code></a></th>
+          <td>Un color, amb un selector de colors.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/checkbox" lang="en"><code>type=&quot;checkbox&quot;</code></a></th>
+          <td>Una casella que es marca o es desmarca.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/radio" lang="en"><code>type=&quot;radio&quot;</code></a></th>
+          <td>Un botó d'opció: d'un grup amb el mateix <code>name</code> només se'n pot triar un.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/08-formularis/04-tipus-input.html">Tipus d&#x27;input</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/file" lang="en"><code>type=&quot;file&quot;</code></a></th>
+          <td>Triar un o més fitxers per pujar-los.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/hidden" lang="en"><code>type=&quot;hidden&quot;</code></a></th>
+          <td>Un camp que no es veu però s'envia amb el formulari.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/submit" lang="en"><code>type=&quot;submit&quot;</code></a></th>
+          <td>Un botó que envia el formulari.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/08-formularis/01-formularis.html">Formularis</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/reset" lang="en"><code>type=&quot;reset&quot;</code></a></th>
+          <td>Un botó que torna els camps als valors inicials.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/button" lang="en"><code>type=&quot;button&quot;</code></a></th>
+          <td>Un botó sense cap acció per defecte (per fer-lo servir amb JavaScript).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/07-interactius/01-botons.html">Botons</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/image" lang="en"><code>type=&quot;image&quot;</code></a></th>
+          <td>Un botó d'enviament que es mostra com una imatge.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="taules">
+      <h2 id="taules">Taules</h2>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Atribut</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/td#colspan" lang="en"><code>colspan</code></a></th>
+          <td>Quantes columnes ocupa la cel·la.<br><span class="ref-ambit">Elements: td, th</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/05-taules-llistes/03-combinar-celles.html">Combinar cel·les</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/td#rowspan" lang="en"><code>rowspan</code></a></th>
+          <td>Quantes files ocupa la cel·la.<br><span class="ref-ambit">Elements: td, th</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/05-taules-llistes/03-combinar-celles.html">Combinar cel·les</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/th#scope" lang="en"><code>scope</code></a></th>
+          <td>Si la capçalera és d'una columna (<code>col</code>), d'una fila (<code>row</code>) o d'un grup.<br><span class="ref-ambit">Elements: th</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/05-taules-llistes/04-taules-accessibles.html">Taules accessibles</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/td#headers" lang="en"><code>headers</code></a></th>
+          <td>Els <code>id</code> de les capçaleres que descriuen la cel·la (taules complexes).<br><span class="ref-ambit">Elements: td, th</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/th#abbr" lang="en"><code>abbr</code></a></th>
+          <td>Una versió curta del text de la capçalera.<br><span class="ref-ambit">Elements: th</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/col#span" lang="en"><code>span</code></a></th>
+          <td>Quantes columnes inclou.<br><span class="ref-ambit">Elements: col, colgroup</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="llistes">
+      <h2 id="llistes">Llistes, cites i dates</h2>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Atribut</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ol#start" lang="en"><code>start</code></a></th>
+          <td>El número amb què comença la llista.<br><span class="ref-ambit">Elements: ol</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/05-taules-llistes/06-llistes-ordenades.html">Llistes ordenades</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ol#reversed" lang="en"><code>reversed</code></a></th>
+          <td>La llista es numera al revés.<br><span class="ref-ambit">Elements: ol</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/blockquote#cite" lang="en"><code>cite</code></a></th>
+          <td>L'adreça d'on surt la cita o que explica el canvi.<br><span class="ref-ambit">Elements: blockquote, q, del, ins</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/time#datetime" lang="en"><code>datetime</code></a></th>
+          <td>La data o l'hora en format que entenen les màquines, com <code>2026-12-13</code>.<br><span class="ref-ambit">Elements: time, del, ins</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="scripts">
+      <h2 id="scripts">Scripts</h2>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Atribut</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script#defer" lang="en"><code>defer</code></a></th>
+          <td>L'script es descarrega en paral·lel i s'executa quan s'ha llegit tot l'HTML, en ordre.<br><span class="ref-ambit">Elements: script</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script#async" lang="en"><code>async</code></a></th>
+          <td>L'script es descarrega en paral·lel i s'executa tan aviat com arriba, sense ordre.<br><span class="ref-ambit">Elements: script</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script#nomodule" lang="en"><code>nomodule</code></a></th>
+          <td>L'script només s'executa als navegadors que no entenen els mòduls.<br><span class="ref-ambit">Elements: script</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="metadades">
+      <h2 id="metadades">Metadades</h2>
+      <p>Atributs de l'element <code>&lt;meta&gt;</code>.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Atribut</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta#charset" lang="en"><code>charset</code></a></th>
+          <td>La codificació de caràcters de la pàgina. Sempre <code>utf-8</code>.<br><span class="ref-ambit">Elements: meta</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/12-avancat/01-jocs-caracters.html">Jocs de caràcters</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/content" lang="en"><code>content</code></a></th>
+          <td>El valor de la metadada.<br><span class="ref-ambit">Elements: meta</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/html/06-estructura/06-head.html">L&#x27;element head</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta#http-equiv" lang="en"><code>http-equiv</code></a></th>
+          <td>Fa que la metadada funcioni com una capçalera HTTP, com <code>content-security-policy</code> o <code>refresh</code>.<br><span class="ref-ambit">Elements: meta</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="components">
+      <h2 id="components">Components web</h2>
+      <p>Atributs de <code>&lt;template&gt;</code> per crear Shadow DOM declaratiu.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Atribut</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/template#shadowrootmode" lang="en"><code>shadowrootmode</code></a></th>
+          <td>Crea un Shadow DOM amb el contingut de la plantilla: <code>open</code> o <code>closed</code>.<br><span class="ref-ambit">Elements: template</span></td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/template#shadowrootclonable" lang="en"><code>shadowrootclonable</code></a></th>
+          <td>L'Shadow DOM es copia quan es clona l'element.<br><span class="ref-ambit">Elements: template</span></td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/template#shadowrootdelegatesfocus" lang="en"><code>shadowrootdelegatesfocus</code></a></th>
+          <td>En fer clic a una part no enfocable, el focus va al primer element enfocable de dins.<br><span class="ref-ambit">Elements: template</span></td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/template#shadowrootserializable" lang="en"><code>shadowrootserializable</code></a></th>
+          <td>L'Shadow DOM s'inclou quan es converteix l'element en text HTML.<br><span class="ref-ambit">Elements: template</span></td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/template#shadowrootcustomelementregistry" lang="en"><code>shadowrootcustomelementregistry</code></a></th>
+          <td>L'Shadow DOM fa servir el seu propi registre d'elements personalitzats.<br><span class="ref-ambit">Elements: template</span></td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <p class="ref-cap" id="cap-resultat" hidden>No hi ha cap resultat per a aquesta cerca.</p>
+
+    <h2 id="altres">Altres referències</h2>
+    <ul>
+      <li><a href="html-etiquetes.html">Etiquetes HTML</a></li>
+      <li><a href="css-propietats.html">Propietats CSS</a></li>
+      <li><a href="index.html">Totes les referències</a></li>
+    </ul>
+  </main>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

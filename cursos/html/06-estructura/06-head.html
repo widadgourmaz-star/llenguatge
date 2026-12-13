@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L'element head · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Tot el que va dins del head d&#x27;una pàgina: title, meta (charset, viewport, description, author, keywords, refresh), link, style, script i base.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-06-06">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>L'element head</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="30"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Per a què serveix el <code>&lt;head&gt;</code> i què hi pot anar.</li>
+          <li>Com escriure un bon <code>&lt;title&gt;</code> i les etiquetes <code>&lt;meta&gt;</code> més habituals.</li>
+          <li>Quan fer servir <code>&lt;link&gt;</code>, <code>&lt;style&gt;</code> i <code>&lt;script&gt;</code> dins del <code>&lt;head&gt;</code>.</li>
+          <li>Què fa l'element <code>&lt;base&gt;</code> i per què cal anar-hi amb compte.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">Què és el head</h2>
+      <p>El <code>&lt;head&gt;</code> conté les <strong>metadades</strong> de la pàgina: informació <em>sobre</em> la pàgina que no es mostra dins de la finestra. El títol de la pestanya, la codificació de caràcters, la descripció per als cercadors, els fulls d'estil i els scripts.</p>
+      <p>Va entre <code>&lt;html&gt;</code> i <code>&lt;body&gt;</code>, i només hi poden anar aquests elements:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Element</th><th scope="col">Per a què serveix</th></tr></thead>
+    <tbody>
+      <tr><td><code>&lt;title&gt;</code></td><td>El títol de la pàgina. Obligatori.</td></tr>
+      <tr><td><code>&lt;meta&gt;</code></td><td>Metadades: codificació, viewport, descripció, autor...</td></tr>
+      <tr><td><code>&lt;link&gt;</code></td><td>Relaciona la pàgina amb un altre fitxer: full d'estil, icona...</td></tr>
+      <tr><td><code>&lt;style&gt;</code></td><td>CSS escrit dins de la mateixa pàgina.</td></tr>
+      <tr><td><code>&lt;script&gt;</code></td><td>Codi JavaScript, escrit dins o en un fitxer extern.</td></tr>
+      <tr><td><code>&lt;base&gt;</code></td><td>L'adreça base per a totes les URL relatives de la pàgina.</td></tr>
+      <tr><td><code>&lt;noscript&gt;</code></td><td>Contingut alternatiu per si JavaScript està desactivat.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <h2 id="exemple">Un head complet</h2>
+      <pre><code>&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Horaris de DAW · Institut Exemple&lt;/title&gt;
+  &lt;meta name="description" content="Horaris de primer i segon curs del cicle de DAW de l'Institut Exemple."&gt;
+  &lt;meta name="author" content="Marta Vidal"&gt;
+  &lt;link rel="icon" href="img/favicon.svg" type="image/svg+xml"&gt;
+  &lt;link rel="stylesheet" href="css/estils.css"&gt;
+  &lt;script src="js/app.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;</code></pre>
+      <p>L'ordre recomanat: primer la <code>charset</code>, després la <code>viewport</code> i el <code>&lt;title&gt;</code>, i a continuació la resta.</p>
+      <h2 id="title">title</h2>
+      <p>El <code>&lt;title&gt;</code> es mostra a la pestanya del navegador, és el nom que es desa a les adreces d'interès i sol ser el títol de l'enllaç als resultats dels cercadors. Ja el vas veure a la lliçó «El títol de la pàgina» del mòdul 4. Recorda: <strong>un per pàgina</strong>, únic i descriptiu, amb el més important al principi.</p>
+      <h2 id="meta">meta</h2>
+      <p>L'element <code>&lt;meta&gt;</code> és buit (no té etiqueta de tancament). Les formes més habituals:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Codi</th><th scope="col">Què fa</th></tr></thead>
+    <tbody>
+      <tr><td><code>&lt;meta charset="utf-8"&gt;</code></td><td>La codificació de caràcters. Sense ella, les lletres com <em>à</em>, <em>ç</em> o <em>l·l</em> es poden veure malament. Ha d'estar dins dels primers 1.024 bytes del document: posa-la la primera.</td></tr>
+      <tr><td><code>&lt;meta name="viewport" content="..."&gt;</code></td><td>Com es mostra la pàgina als mòbils (lliçó anterior).</td></tr>
+      <tr><td><code>&lt;meta name="description" content="..."&gt;</code></td><td>Un resum breu de la pàgina. Els cercadors el poden mostrar sota el títol als resultats.</td></tr>
+      <tr><td><code>&lt;meta name="author" content="..."&gt;</code></td><td>Qui ha fet la pàgina.</td></tr>
+      <tr><td><code>&lt;meta name="keywords" content="..."&gt;</code></td><td>Paraules clau separades per comes. Els cercadors l'ignoren, perquè durant anys s'omplia de centenars de paraules per fer trampa: no t'hi esforcis.</td></tr>
+      <tr><td><code>&lt;meta http-equiv="refresh" content="30"&gt;</code></td><td>Recarrega la pàgina cada 30 segons (o, amb <code>content="5; url=nova.html"</code>, redirigeix al cap de 5 segons). Evita-ho: a qui llegeix lentament o fa servir un lector de pantalla, la pàgina li canvia a mig llegir.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <h2 id="link-style-script">link, style i script</h2>
+      <ul>
+  <li><code>&lt;link rel="stylesheet" href="..."&gt;</code> enllaça un full d'estil extern. És la manera recomanada de posar CSS: un sol fitxer per a tot el lloc (mòdul 3).</li>
+  <li><code>&lt;link rel="icon" href="..."&gt;</code> indica la icona de la pestanya (mòdul 4).</li>
+  <li><code>&lt;style&gt;</code> conté CSS per a aquesta pàgina sola. Útil per a proves o pàgines úniques.</li>
+  <li><code>&lt;script src="..." defer&gt;&lt;/script&gt;</code> carrega un fitxer de JavaScript. Amb <code>defer</code>, el navegador el descarrega mentre llegeix la pàgina i l'executa quan l'HTML ja és a punt; així, el codi ja pot trobar els elements del <code>&lt;body&gt;</code>. El veuràs a fons al mòdul de JavaScript d'aquest curs.</li>
+</ul>
+      <h2 id="base">base</h2>
+      <p>L'element <code>&lt;base&gt;</code> defineix l'adreça a partir de la qual es resolen <strong>totes</strong> les URL relatives de la pàgina, i també pot donar un <code>target</code> per defecte a tots els enllaços:</p>
+      <pre><code>&lt;head&gt;
+  &lt;base href="https://www.exemple.cat/apunts/" target="_blank"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Va a https://www.exemple.cat/apunts/html.html i s'obre en una pestanya nova --&gt;
+  &lt;a href="html.html"&gt;Apunts d'HTML&lt;/a&gt;
+&lt;/body&gt;</code></pre>
+      <ul>
+  <li>Només n'hi ha d'haver un per pàgina (si n'hi ha més, només compta el primer), i ha d'anar abans de qualsevol element amb una URL, com els <code>&lt;link&gt;</code>.</li>
+  <li>Afecta <strong>totes</strong> les rutes relatives: imatges, fulls d'estil, scripts i enllaços. Fàcilment trenca coses que funcionaven, i per això es fa servir poc.</li>
+</ul>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>El que hi ha al <code>&lt;head&gt;</code> no es veu a la pàgina; el <code>&lt;style&gt;</code>, en canvi, sí que s'aplica. Canvia el color del CSS i el títol, i mira el missatge: l'script llegeix <code>document.title</code>.</p>
+      <div class="editor" data-titol="Prova-ho: el title i el head">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Horaris de DAW · Institut Exemple&lt;/title&gt;
+  &lt;meta name="description" content="Horaris del cicle de DAW."&gt;
+  &lt;style&gt;
+    body { font-family: sans-serif; }
+    h1 { color: #1d4ed8; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Horaris de DAW&lt;/h1&gt;
+  &lt;p&gt;Res del head es veu aquí, excepte l'efecte del CSS.&lt;/p&gt;
+  &lt;p id="missatge"&gt;&lt;/p&gt;
+  &lt;script&gt;
+    document.getElementById("missatge").textContent = "El title d'aquesta pàgina és: " + document.title;
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Posar la charset tard</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;head&gt;
+  &lt;title&gt;Pàgina&lt;/title&gt;
+  &lt;link rel="stylesheet" href="estils.css"&gt;
+  &lt;meta charset="utf-8"&gt;
+&lt;/head&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Pàgina&lt;/title&gt;
+  &lt;link rel="stylesheet" href="estils.css"&gt;
+&lt;/head&gt;</code></pre>
+          <p>La declaració de la codificació ha d'arribar al principi del document. Posa-la sempre la primera.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Posar elements visibles al head</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;head&gt;
+  &lt;title&gt;Pàgina&lt;/title&gt;
+  &lt;h1&gt;Benvinguts&lt;/h1&gt;
+&lt;/head&gt;</code></pre>
+          <p>Al <code>&lt;head&gt;</code> només hi van metadades. El navegador tanca el <code>&lt;head&gt;</code> en trobar el <code>&lt;h1&gt;</code> i el posa al <code>&lt;body&gt;</code>: funciona per casualitat, però el document no és vàlid.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Repetir el mateix title a totes les pàgines</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;title&gt;Inici&lt;/title&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;title&gt;Horaris de DAW · Institut Exemple&lt;/title&gt;</code></pre>
+          <p>Cada pàgina ha de tenir el seu títol, descriptiu i únic.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Oblidar defer a l'script del head</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;script src="app.js"&gt;&lt;/script&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;script src="app.js" defer&gt;&lt;/script&gt;</code></pre>
+          <p>Sense <code>defer</code>, l'script s'executa abans que existeixi el <code>&lt;body&gt;</code>, i no troba els elements que busca.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>El <code>&lt;head&gt;</code> conté metadades: no es veu dins de la pàgina.</li>
+          <li><code>&lt;meta charset="utf-8"&gt;</code> la primera, després la <code>viewport</code> i un <code>&lt;title&gt;</code> únic.</li>
+          <li><code>&lt;meta name="description"&gt;</code> resumeix la pàgina per als cercadors; els cercadors ignoren <code>keywords</code>.</li>
+          <li><code>&lt;link&gt;</code> per a fulls d'estil i icones, <code>&lt;style&gt;</code> per a CSS intern, <code>&lt;script defer&gt;</code> per a JavaScript.</li>
+          <li><code>&lt;base&gt;</code> canvia totes les URL relatives: es fa servir poc.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "head > meta[charset]:first-child", "missatge": "La meta charset, com a primer element del head"},
+          {"selector": "head meta[charset=\"utf-8\" i]", "missatge": "La codificació utf-8"},
+          {"selector": "head meta[name=\"viewport\"][content*=\"width=device-width\"]", "missatge": "L’etiqueta viewport amb width=device-width"},
+          {"selector": "head title", "noBuit": true, "maxim": 1, "missatge": "Un sol title, amb text"},
+          {"selector": "head meta[name=\"description\"][content]:not([content=\"\"])", "missatge": "Una meta description amb contingut"},
+          {"selector": "head meta[name=\"author\"][content]:not([content=\"\"])", "missatge": "Una meta author amb contingut"},
+          {"selector": "head link[rel=\"stylesheet\"][href=\"css/estils.css\"]", "missatge": "Un link rel=\"stylesheet\" a css/estils.css"},
+          {"selector": "head script[src=\"js/horaris.js\"][defer]", "missatge": "L’script js/horaris.js amb defer"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">El head de la pàgina d'horaris</h3>
+        <p><strong>Enunciat:</strong> la pàgina d'horaris té el <code>&lt;head&gt;</code> buit. Omple'l amb:
+<ol>
+  <li>La codificació <code>utf-8</code>, com a <strong>primer</strong> element del <code>&lt;head&gt;</code>.</li>
+  <li>L'etiqueta <code>viewport</code> habitual.</li>
+  <li>Un <code>&lt;title&gt;</code> descriptiu.</li>
+  <li>Una <code>description</code> i un <code>author</code> (amb el contingut que vulguis).</li>
+  <li>Un enllaç al full d'estil <code>css/estils.css</code>.</li>
+  <li>L'script <code>js/horaris.js</code>, carregat amb <code>defer</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+&lt;head&gt;
+
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Horaris de DAW&lt;/h1&gt;
+  &lt;p&gt;Consulta els horaris de primer i segon curs.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Comença el <code>&lt;head&gt;</code> amb <code>&lt;meta charset="utf-8"&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Les dues meta amb nom: <code>&lt;meta name="description" content="..."&gt;</code> i <code>&lt;meta name="author" content="..."&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>El full d'estil: <code>&lt;link rel="stylesheet" href="css/estils.css"&gt;</code>. L'script: <code>&lt;script src="js/horaris.js" defer&gt;&lt;/script&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Horaris de DAW · Institut Exemple&lt;/title&gt;
+  &lt;meta name="description" content="Horaris de primer i segon curs del cicle de DAW."&gt;
+  &lt;meta name="author" content="Marta Vidal"&gt;
+  &lt;link rel="stylesheet" href="css/estils.css"&gt;
+  &lt;script src="js/horaris.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Horaris de DAW&lt;/h1&gt;
+  &lt;p&gt;Consulta els horaris de primer i segon curs.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> la <code>charset</code> va la primera perquè el navegador sàpiga com llegir la resta; la <code>viewport</code> i el <code>&lt;title&gt;</code> venen tot seguit. La descripció i l'autor són metadades amb <code>name</code> i <code>content</code>, el CSS extern s'enllaça amb <code>&lt;link rel="stylesheet"&gt;</code> i l'script porta <code>defer</code> perquè s'executi quan l'HTML ja és a punt. (Els fitxers <code>css/estils.css</code> i <code>js/horaris.js</code> no existeixen en aquest editor: l'activitat comprova que el <code>&lt;head&gt;</code> estigui ben escrit.)</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. On s'ha de posar <code>&lt;meta charset="utf-8"&gt;</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Al final del <code>&lt;head&gt;</code></label>
+          <label><input type="radio" name="q1" value="b"> Al principi del <code>&lt;head&gt;</code>, la primera</label>
+          <label><input type="radio" name="q1" value="c"> Al <code>&lt;body&gt;</code></label>
+          <p class="explicacio">Ha d'estar dins dels primers 1.024 bytes del document.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Per a què serveix <code>&lt;meta name="description"&gt;</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Per mostrar un text a dalt de la pàgina</label>
+          <label><input type="radio" name="q2" value="b"> Per donar un resum de la pàgina que els cercadors poden mostrar</label>
+          <label><input type="radio" name="q2" value="c"> Per posar el títol de la pestanya</label>
+          <p class="explicacio">No es veu a la pàgina; els cercadors el poden fer servir als resultats.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què fa <code>defer</code> a <code>&lt;script src="app.js" defer&gt;</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> No carrega l'script mai</label>
+          <label><input type="radio" name="q3" value="b"> Executa l'script quan l'HTML ja s'ha llegit</label>
+          <label><input type="radio" name="q3" value="c"> Executa l'script abans de llegir el <code>&lt;head&gt;</code></label>
+          <p class="explicacio">Així l'script ja troba els elements del <code>&lt;body&gt;</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Una pàgina té <code>&lt;base href="https://exemple.cat/docs/"&gt;</code>. On porta <code>&lt;a href="index.html"&gt;</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> A <code>index.html</code> de la mateixa carpeta que la pàgina</label>
+          <label><input type="radio" name="q4" value="b"> A <code>https://exemple.cat/docs/index.html</code></label>
+          <label><input type="radio" name="q4" value="c"> Enlloc: és un error</label>
+          <p class="explicacio">Totes les URL relatives es resolen a partir de la base.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/head">L'element head</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta">L'element meta</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/base">L'element base</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata">Què hi ha al head? (guia)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Media queries · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Les media queries apliquen CSS segons les característiques de la pantalla o de l&#x27;usuari: la sintaxi de @media, els tipus screen i print, les característiques més útils (amplada, orientació, hover, pointer, prefers-color-scheme, prefers-reduced-motion), la sintaxi de rang, els operadors, com triar els punts de ruptura i les consultes de contenidor.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-14-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Media queries</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="55"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Escriure media queries amb <code>min-width</code>, <code>max-width</code> i la sintaxi de rang.</li>
+          <li>Fer servir les característiques de preferència: mode fosc i moviment reduït.</li>
+          <li>Adaptar la interacció amb <code>hover</code> i <code>pointer</code>, i preparar la pàgina per imprimir.</li>
+          <li>Triar punts de ruptura segons el contingut i conèixer les consultes de contenidor.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="sintaxi">La sintaxi</h2>
+      <pre><code>@media screen and (min-width: 700px) {
+  .menu {
+    flex-direction: row;
+  }
+}</code></pre>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Part</th><th>Exemple</th><th>Què és</th></tr></thead>
+  <tbody>
+    <tr><td>Tipus de mitjà (opcional)</td><td><code>screen</code>, <code>print</code>, <code>all</code></td><td>Pantalla, impressió o tots. Si no el poses, és <code>all</code>.</td></tr>
+    <tr><td>Característica</td><td><code>(min-width: 700px)</code></td><td>Una condició, sempre entre parèntesis.</td></tr>
+    <tr><td>Regles</td><td><code>.menu { ... }</code></td><td>CSS normal que només s'aplica si es compleix.</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Les regles de dins d'una <code>@media</code> no tenen més especificitat que les de fora: guanyen perquè <strong>van després</strong>. Per això les media queries es posen al final (o després de la regla que modifiquen).</p>
+      <h2 id="amplada">Amplada: min-width, max-width i rangs</h2>
+      <pre><code>@media (min-width: 700px) { ... }   /* 700px o més */
+@media (max-width: 699px) { ... }   /* 699px o menys */
+
+/* Sintaxi de rang: més llegible */
+@media (width &gt;= 700px) { ... }
+@media (width &lt; 700px) { ... }
+@media (500px &lt;= width &lt; 900px) { ... }</code></pre>
+      <p>La sintaxi de rang funciona a tots els navegadors principals des del 2023. A més, evita un problema: amb <code>max-width: 699px</code> i <code>min-width: 700px</code>, una finestra de 699,5 píxels (possible amb zoom) no compliria cap de les dues; amb <code>width &lt; 700px</code> i <code>width &gt;= 700px</code> no hi ha forat.</p>
+      <h2 id="caracteristiques">Les característiques més útils</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Característica</th><th>Valors</th><th>Per a què</th></tr></thead>
+  <tbody>
+    <tr><td><code>width</code>, <code>height</code></td><td>Longituds</td><td>Mida del viewport.</td></tr>
+    <tr><td><code>orientation</code></td><td><code>portrait</code>, <code>landscape</code></td><td>Vertical (més alt que ample) o horitzontal.</td></tr>
+    <tr><td><code>hover</code></td><td><code>hover</code>, <code>none</code></td><td>Si el dispositiu principal pot passar per sobre (ratolí) o no (dit).</td></tr>
+    <tr><td><code>pointer</code></td><td><code>fine</code>, <code>coarse</code>, <code>none</code></td><td>Si apunta amb precisió (ratolí) o no (dit): per fer botons més grans.</td></tr>
+    <tr><td><code>prefers-color-scheme</code></td><td><code>light</code>, <code>dark</code></td><td>Si la persona té el sistema en mode clar o fosc.</td></tr>
+    <tr><td><code>prefers-reduced-motion</code></td><td><code>reduce</code>, <code>no-preference</code></td><td>Si ha demanat menys moviment (mòdul d'efectes).</td></tr>
+    <tr><td><code>prefers-contrast</code></td><td><code>more</code>, <code>less</code>, <code>no-preference</code></td><td>Si ha demanat més contrast.</td></tr>
+  </tbody>
+</table>
+</div>
+      <h3>Mode fosc</h3>
+      <p>Amb variables CSS, només cal canviar-les:</p>
+      <pre><code>:root {
+  --fons: #ffffff;
+  --text: #1e293b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fons: #0f172a;
+    --text: #e2e8f0;
+  }
+}
+body {
+  background: var(--fons);
+  color: var(--text);
+}</code></pre>
+      <h3>Efectes només per a qui té ratolí</h3>
+      <p>En una pantalla tàctil, un <code>:hover</code> es pot quedar «enganxat» després de tocar. Si un efecte només té sentit amb ratolí:</p>
+      <pre><code>@media (hover: hover) {
+  .targeta:hover {
+    transform: translateY(-4px);
+  }
+}</code></pre>
+      <h3>Imprimir</h3>
+      <pre><code>@media print {
+  nav, .anuncis, button {
+    display: none;          /* no té sentit en paper */
+  }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";   /* mostra on porten els enllaços */
+  }
+}</code></pre>
+      <p>Pots provar-ho amb la vista prèvia d'impressió del navegador (Ctrl+P).</p>
+      <h2 id="operadors">Combinar condicions</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Operador</th><th>Exemple</th><th>Significat</th></tr></thead>
+  <tbody>
+    <tr><td><code>and</code></td><td><code>(min-width: 700px) and (orientation: landscape)</code></td><td>Totes dues.</td></tr>
+    <tr><td>Coma</td><td><code>(max-width: 500px), print</code></td><td>Alguna de les dues (com un «o»).</td></tr>
+    <tr><td><code>not</code></td><td><code>not print</code></td><td>Inverteix tota la consulta.</td></tr>
+    <tr><td><code>only</code></td><td><code>only screen and (...)</code></td><td>Servia per amagar la regla a navegadors molt antics. Avui no fa res.</td></tr>
+  </tbody>
+</table>
+</div>
+      <h2 id="punts">Punts de ruptura</h2>
+      <p>Un <strong>punt de ruptura</strong> (<em>breakpoint</em>) és l'amplada on canvia el disseny. No hi ha valors «correctes»: no els triïs pensant en un mòbil concret (n'hi ha centenars de mides), sinó en el <strong>contingut</strong>. Estreny la finestra a poc a poc i, quan alguna cosa es vegi malament (línies massa llargues, columnes massa estretes), allà hi va un punt de ruptura.</p>
+      <p>Com a orientació, molts projectes en fan servir pocs, per exemple al voltant de 600, 900 i 1200 píxels. MDN recomana unitats relatives (<code>em</code> o <code>rem</code>): així el disseny també s'adapta quan algú augmenta la mida de lletra del navegador. A les media queries, <code>em</code> i <code>rem</code> es calculen amb la mida de lletra <strong>inicial</strong> del navegador (normalment 16px), no amb la que posis a <code>html</code>.</p>
+      <h2 id="container">Consultes de contenidor</h2>
+      <p>Una media query mira el <strong>viewport</strong>. Però un component (una targeta) pot estar en una columna estreta d'una pantalla ampla. Les <strong>consultes de contenidor</strong> miren la mida del <strong>pare</strong>:</p>
+      <pre><code>.columna {
+  container-type: inline-size;     /* aquest element es pot consultar */
+}
+@container (width &gt; 400px) {
+  .targeta {
+    display: flex;                 /* amb espai: imatge al costat del text */
+  }
+}</code></pre>
+      <p>Els estils de dins s'apliquen als <strong>descendents</strong> del contenidor, no al contenidor mateix. Funcionen a tots els navegadors principals des del febrer del 2023.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia l'amplada de la vista prèvia i mira quina línia s'activa. Si tens el sistema en mode fosc, també ho veuràs. Canvia els valors de les condicions.</p>
+      <div class="editor" data-titol="Prova-ho: amplada, orientació i hover">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  p {
+    margin: 4px 0;
+    padding: 6px 10px;
+    border-radius: 4px;
+    background: #f1f5f9;
+    color: #64748b;
+  }
+  @media (width &lt; 500px) {
+    .estret { background: #bbf7d0; color: #14532d; }
+  }
+  @media (500px &lt;= width &lt; 800px) {
+    .mitja { background: #bbf7d0; color: #14532d; }
+  }
+  @media (width &gt;= 800px) {
+    .ample { background: #bbf7d0; color: #14532d; }
+  }
+  @media (hover: hover) {
+    .hover { background: #bbf7d0; color: #14532d; }
+  }
+  @media (pointer: coarse) {
+    .dit { background: #bbf7d0; color: #14532d; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .fosc { background: #bbf7d0; color: #14532d; }
+  }
+&lt;/style&gt;
+
+&lt;p class="estret"&gt;Amplada menor de 500px&lt;/p&gt;
+&lt;p class="mitja"&gt;Entre 500px i 800px&lt;/p&gt;
+&lt;p class="ample"&gt;800px o més&lt;/p&gt;
+&lt;p class="hover"&gt;Pots passar el ratolí per sobre (hover: hover)&lt;/p&gt;
+&lt;p class="dit"&gt;Apuntes amb el dit (pointer: coarse)&lt;/p&gt;
+&lt;p class="fosc"&gt;Tens el mode fosc activat&lt;/p&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar els parèntesis</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>@media min-width: 700px { ... }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>@media (min-width: 700px) { ... }</code></pre>
+          <p>Cada característica va entre parèntesis.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>La media query abans de la regla normal</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>@media (min-width: 700px) { .menu { flex-direction: row; } }
+.menu { flex-direction: column; }   /* guanya sempre */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.menu { flex-direction: column; }
+@media (min-width: 700px) { .menu { flex-direction: row; } }</code></pre>
+          <p>Amb la mateixa especificitat, guanya la que va després.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Punts de ruptura per a un model de mòbil</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>@media (max-width: 414px) { ... }   /* «l'iPhone de la meva germana» */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>@media (width &lt; 40em) { ... }   /* on el contingut ho necessita */</code></pre>
+          <p>Tria'ls segons el contingut, no segons un aparell.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Forats entre max-width i min-width</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>@media (max-width: 699px) { ... }
+@media (min-width: 700px) { ... }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>@media (width &lt; 700px) { ... }
+@media (width &gt;= 700px) { ... }</code></pre>
+          <p>Amb la sintaxi de rang no hi ha amplades que quedin fora.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>@media (condició) { regles }</code>; tipus opcional: <code>screen</code>, <code>print</code>, <code>all</code>.</li>
+          <li><code>min-width</code> / <code>max-width</code>, o la sintaxi de rang: <code>(width &gt;= 700px)</code>.</li>
+          <li>Preferències: <code>prefers-color-scheme</code>, <code>prefers-reduced-motion</code>, <code>prefers-contrast</code>.</li>
+          <li><code>hover</code> i <code>pointer</code> per adaptar-se al ratolí o al dit; <code>print</code> per al paper.</li>
+          <li>Operadors: <code>and</code>, coma (o), <code>not</code>. Les <code>@media</code> van després de les regles que modifiquen.</li>
+          <li>Punts de ruptura segons el contingut; <code>@container</code> per mirar la mida del pare.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".menu", "media": "700px", "propietat": "flex-direction", "valor": "row", "missatge": "@media (min-width: 700px) amb .menu { flex-direction: row }"},
+          {"css": ":root", "media": "prefers-color-scheme:dark", "propietat": "--fons", "valor": "#0f172a", "missatge": "@media (prefers-color-scheme: dark) amb --fons: #0f172a"},
+          {"css": ":root", "media": "prefers-color-scheme:dark", "propietat": "--text", "valor": "#e2e8f0", "missatge": "@media (prefers-color-scheme: dark) amb --text: #e2e8f0"},
+          {"css": ".boto:hover", "media": "hover:hover", "propietat": ["background-color", "background"], "valor": "#115e59", "missatge": "@media (hover: hover) amb .boto:hover { background-color: #115e59 }"},
+          {"patro": "@media print", "missatge": "Hi ha una @media print"},
+          {"css": ".menu", "media": "print", "propietat": "display", "valor": "none", "missatge": "@media print amb .menu { display: none }"},
+          {"css": ".boto", "media": "print", "propietat": "display", "valor": "none", "missatge": "@media print amb .boto { display: none }"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">La web de la ràdio de l'institut</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li>Dins de <code>@media (min-width: 700px)</code> (o <code>(width &gt;= 700px)</code>): <code>.menu</code> amb <code>flex-direction: row</code>.</li>
+  <li>Dins de <code>@media (prefers-color-scheme: dark)</code>: <code>:root</code> amb <code>--fons: #0f172a</code> i <code>--text: #e2e8f0</code>.</li>
+  <li>Dins de <code>@media (hover: hover)</code>: <code>.boto:hover</code> amb <code>background-color: #115e59</code> (treu la regla <code>.boto:hover</code> de fora).</li>
+  <li>Dins de <code>@media print</code>: <code>.menu</code> i <code>.boto</code> amb <code>display: none</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  :root {
+    --fons: #ffffff;
+    --text: #1e293b;
+  }
+  body {
+    margin: 0;
+    padding: 16px;
+    background: var(--fons);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+  }
+  .menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+  }
+  .menu a {
+    color: inherit;
+  }
+  .boto {
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 6px;
+    background-color: #0f766e;
+    color: white;
+    font: inherit;
+  }
+  .boto:hover {
+    background-color: #115e59;
+  }
+&lt;/style&gt;
+
+&lt;nav aria-label="Principal"&gt;
+  &lt;ul class="menu"&gt;
+    &lt;li&gt;&lt;a href="#"&gt;En directe&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Programes&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Equip&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+&lt;h1&gt;Ràdio Exemple&lt;/h1&gt;
+&lt;p&gt;Cada divendres a l'hora del pati, les notícies de l'institut fetes per l'alumnat.&lt;/p&gt;
+&lt;button class="boto" type="button"&gt;Escolta en directe&lt;/button&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Les quatre <code>@media</code> van al final del <code>&lt;style&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Al mode fosc només canvies les variables: <code>body</code> ja les fa servir.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Pots posar <code>.menu, .boto { display: none; }</code> en una sola regla dins de <code>@media print</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 4</summary>
+          <div><p>Per provar el mode fosc, canvia el tema del sistema o, a les eines de desenvolupador de Chrome, la secció «Rendering» → «Emulate CSS media feature prefers-color-scheme».</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  :root {
+    --fons: #ffffff;
+    --text: #1e293b;
+  }
+  body {
+    margin: 0;
+    padding: 16px;
+    background: var(--fons);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+  }
+  .menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+  }
+  .menu a {
+    color: inherit;
+  }
+  .boto {
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 6px;
+    background-color: #0f766e;
+    color: white;
+    font: inherit;
+  }
+  @media (min-width: 700px) {
+    .menu {
+      flex-direction: row;
+    }
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fons: #0f172a;
+      --text: #e2e8f0;
+    }
+  }
+  @media (hover: hover) {
+    .boto:hover {
+      background-color: #115e59;
+    }
+  }
+  @media print {
+    .menu,
+    .boto {
+      display: none;
+    }
+  }
+&lt;/style&gt;
+
+&lt;nav aria-label="Principal"&gt;
+  &lt;ul class="menu"&gt;
+    &lt;li&gt;&lt;a href="#"&gt;En directe&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Programes&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Equip&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+&lt;h1&gt;Ràdio Exemple&lt;/h1&gt;
+&lt;p&gt;Cada divendres a l'hora del pati, les notícies de l'institut fetes per l'alumnat.&lt;/p&gt;
+&lt;button class="boto" type="button"&gt;Escolta en directe&lt;/button&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> El menú és una columna al mòbil i una fila a partir de 700px. Qui té el sistema en mode fosc veu fons fosc i text clar sense que hagis tocat cap altra regla. L'efecte de passar el ratolí només s'aplica als dispositius que tenen ratolí, i en imprimir desapareixen el menú i el botó, que en paper no serveixen.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin és l'equivalent de <code>(min-width: 700px)</code> amb la sintaxi de rang?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>(width &gt; 700px)</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>(width &gt;= 700px)</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>(width = 700px)</code></label>
+          <p class="explicacio"><code>min-width</code> inclou el valor.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Una regla dins d'una <code>@media</code> no s'aplica, tot i que la condició es compleix. Què és el més probable?</legend>
+          <label><input type="radio" name="q2" value="a"> Que la <code>@media</code> va abans d'una regla amb la mateixa especificitat</label>
+          <label><input type="radio" name="q2" value="b"> Que les <code>@media</code> no funcionen amb classes</label>
+          <label><input type="radio" name="q2" value="c"> Que cal <code>!important</code></label>
+          <p class="explicacio">Una <code>@media</code> no afegeix especificitat.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Quina característica detecta si la persona fa servir el dit en lloc del ratolí?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>(pointer: coarse)</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>(orientation: portrait)</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>(max-width: 500px)</code></label>
+          <p class="explicacio">Una tauleta gran també pot tenir <code>pointer: coarse</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Com hauries de triar els punts de ruptura?</legend>
+          <label><input type="radio" name="q4" value="a"> Segons les mides dels mòbils més venuts</label>
+          <label><input type="radio" name="q4" value="b"> Segons on el contingut es comença a veure malament</label>
+          <label><input type="radio" name="q4" value="c"> Sempre 320, 768 i 1024</label>
+          <p class="explicacio">Hi ha centenars de mides d'aparells.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Què mira una consulta <code>@container</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> La mida del viewport</label>
+          <label><input type="radio" name="q5" value="b"> La mida d'un element pare declarat amb <code>container-type</code></label>
+          <label><input type="radio" name="q5" value="c"> La mida de la imatge</label>
+          <p class="explicacio">Útil per a components que poden anar en columnes de mides diferents.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using">Fer servir media queries (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-color-scheme">prefers-color-scheme</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@container">@container</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design">Disseny adaptable (MDN)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

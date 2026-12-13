@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formularis i inputs · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Treballar amb formularis des de JavaScript: llegir els valors de cada tipus de camp, els esdeveniments input, change i submit, evitar l&#x27;enviament amb preventDefault, FormData, i la validació amb l&#x27;API de validació de restriccions (checkValidity, setCustomValidity).">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-09-06">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Formularis i inputs</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="70"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Accedir als camps d'un formulari i llegir-ne el valor segons el tipus.</li>
+          <li>Reaccionar als esdeveniments <code>input</code>, <code>change</code> i <code>submit</code>.</li>
+          <li>Gestionar l'enviament amb <code>preventDefault</code> i recollir les dades amb <code>FormData</code>.</li>
+          <li>Validar amb els atributs HTML i completar-ho amb <code>setCustomValidity</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="camps">Arribar als camps</h2>
+      <p>Un formulari té la propietat <strong><code>elements</code></strong>, amb tots els seus camps, als quals pots accedir pel seu atribut <strong><code>name</code></strong>:</p>
+      <pre><code>&lt;form id="inscripcio"&gt;
+  &lt;input name="nom"&gt;
+  &lt;input name="edat" type="number"&gt;
+&lt;/form&gt;
+
+const formulari = document.getElementById("inscripcio");
+formulari.elements.nom;          // l'input del nom
+formulari.elements.edat.value;   // el que hi ha escrit</code></pre>
+      <p>És més còmode que posar un <code>id</code> a cada camp, i el <code>name</code> també és el que es fa servir quan el formulari s'envia a un servidor.</p>
+      <h2 id="valors">Llegir els valors</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Camp</th><th>Com es llegeix</th></tr></thead>
+  <tbody>
+    <tr><td><code>input</code> de text, <code>email</code>, <code>password</code>, <code>textarea</code></td><td><code>.value</code> (text)</td></tr>
+    <tr><td><code>input type="number"</code> o <code>range</code></td><td><code>.value</code> és <strong>text</strong>; <code>.valueAsNumber</code> és un número (<code>NaN</code> si és buit)</td></tr>
+    <tr><td><code>input type="date"</code></td><td><code>.value</code> és <code>"2026-12-13"</code>; <code>.valueAsDate</code> és un <code>Date</code> (en UTC)</td></tr>
+    <tr><td><code>input type="checkbox"</code></td><td><code>.checked</code> (<code>true</code> o <code>false</code>)</td></tr>
+    <tr><td>Grup de <code>radio</code> amb el mateix <code>name</code></td><td><code>formulari.elements.nom.value</code>: el valor de l'opció marcada</td></tr>
+    <tr><td><code>select</code></td><td><code>.value</code> (el <code>value</code> de l'opció triada); <code>.selectedIndex</code>; <code>.selectedOptions</code> si és <code>multiple</code></td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Recorda que <code>value</code> sempre és <strong>text</strong>, també en els camps numèrics: converteix-lo amb <code>Number(...)</code> o fes servir <code>valueAsNumber</code> abans de fer càlculs.</p>
+      <p>Per canviar-los, assigna-hi: <code>camp.value = "Marta"</code>, <code>casella.checked = true</code>.</p>
+      <h2 id="esdeveniments">Esdeveniments dels formularis</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Esdeveniment</th><th>Quan passa</th></tr></thead>
+  <tbody>
+    <tr><td><code>input</code></td><td>Cada vegada que canvia el valor (cada tecla, en un camp de text)</td></tr>
+    <tr><td><code>change</code></td><td>Quan el canvi es confirma: en sortir del camp de text, o en triar una opció o marcar una casella</td></tr>
+    <tr><td><code>focus</code> / <code>blur</code></td><td>En entrar i sortir del camp</td></tr>
+    <tr><td><code>submit</code></td><td>Quan s'envia el formulari (al formulari, no al botó)</td></tr>
+    <tr><td><code>reset</code></td><td>Quan es buida amb un botó <code>type="reset"</code></td></tr>
+  </tbody>
+</table>
+</div>
+      <p><code>input</code> és ideal per a respostes immediates (comptar caràcters, filtrar una llista mentre escrius). <code>change</code>, per a accions que no cal repetir a cada tecla.</p>
+      <p>Canviar <code>value</code> des de JavaScript <strong>no</strong> dispara <code>input</code> ni <code>change</code>.</p>
+      <h2 id="submit">L'enviament: submit i preventDefault</h2>
+      <p>Quan es prem el botó d'un formulari (o Enter dins d'un camp), es produeix <code>submit</code> i, per defecte, el navegador <strong>envia les dades i carrega una pàgina nova</strong> (o la mateixa). Si les vols tractar amb JavaScript, cal evitar-ho:</p>
+      <pre><code>formulari.addEventListener("submit", (event) =&gt; {
+  event.preventDefault();          // no recarreguis la pàgina
+  const nom = formulari.elements.nom.value.trim();
+  console.log("Inscrit:", nom);
+  formulari.reset();               // buida el formulari
+});</code></pre>
+      <ul>
+        <li>Escolta <code>submit</code> al <strong>formulari</strong>, no <code>click</code> al botó: així també funciona amb la tecla Enter, i la validació del navegador es fa abans.</li>
+        <li>Un <code>&lt;button&gt;</code> dins d'un formulari és de tipus <code>submit</code> per defecte. Si un botó no ha d'enviar, posa-li <code>type="button"</code>.</li>
+        <li>Per enviar-lo des del codi, <code>formulari.requestSubmit()</code> (que valida i dispara <code>submit</code>). L'antic <code>formulari.submit()</code> no valida ni dispara l'esdeveniment.</li>
+      </ul>
+      <h2 id="formdata">FormData</h2>
+      <p><strong><code>FormData</code></strong> recull tots els camps d'un formulari (els que tenen <code>name</code>) d'una vegada:</p>
+      <pre><code>const dades = new FormData(formulari);
+dades.get("nom");                // el valor d'un camp
+dades.getAll("interessos");      // tots els valors d'unes caselles amb el mateix name
+Object.fromEntries(dades);       // { nom: "...", email: "...", ... }</code></pre>
+      <p>Les caselles <strong>no marcades</strong> no hi apareixen, i <code>Object.fromEntries</code> només es queda amb l'últim valor si n'hi ha diversos amb el mateix nom (per a això, <code>getAll</code>). <code>FormData</code> es pot enviar directament a un servidor amb <code>fetch</code> (mòdul d'asincronia).</p>
+      <h2 id="validacio">Validació amb HTML</h2>
+      <p>Els atributs de validació de l'HTML (curs d'HTML) funcionen sols: <code>required</code>, <code>type="email"</code>, <code>min</code>, <code>max</code>, <code>minlength</code>, <code>maxlength</code>, <code>pattern</code>... Si un camp no és vàlid, el navegador <strong>no deixa enviar</strong> el formulari i mostra un missatge. Des de JavaScript ho pots consultar:</p>
+      <pre><code>camp.checkValidity();     // true o false (i dispara l'esdeveniment invalid)
+formulari.checkValidity();
+formulari.reportValidity();   // a més, mostra els missatges a l'usuari
+camp.validity.valueMissing;   // required i buit
+camp.validity.typeMismatch;   // no és un email, una URL...
+camp.validity.tooShort;       // menys caràcters que minlength
+camp.validationMessage;       // el missatge que mostraria el navegador</code></pre>
+      <p>Les pseudoclasses CSS <code>:invalid</code>, <code>:valid</code> i <code>:user-invalid</code> (que només s'activa quan l'usuari ja ha interactuat amb el camp) permeten donar estil als camps segons el seu estat.</p>
+      <h2 id="propia">Validacions pròpies: setCustomValidity</h2>
+      <p>Per a regles que l'HTML no pot expressar (dues contrasenyes iguals, una data posterior a una altra...), fes servir <strong><code>setCustomValidity</code></strong>:</p>
+      <ul>
+        <li>Amb un <strong>text</strong>, el camp passa a ser <strong>invàlid</strong> i aquest és el missatge que es mostrarà.</li>
+        <li>Amb un text <strong>buit</strong> (<code>""</code>), torna a ser vàlid.</li>
+      </ul>
+      <p>El més habitual és comprovar-ho cada vegada que canvien els camps implicats:</p>
+      <pre><code>function comprova() {
+  if (repeteix.value !== contrasenya.value) {
+    repeteix.setCustomValidity("Les contrasenyes no coincideixen");
+  } else {
+    repeteix.setCustomValidity("");
+  }
+}
+
+contrasenya.addEventListener("input", comprova);
+repeteix.addEventListener("input", comprova);</code></pre>
+      <p>Així, mentre no coincideixin, el navegador no deixarà enviar el formulari, igual que amb un <code>required</code>. No t'oblidis de tornar-lo a deixar en blanc quan el problema es resolgui: si no, el camp quedarà invàlid per sempre.</p>
+      <h2 id="servidor">Validar també al servidor</h2>
+      <p>La validació del navegador és per <strong>ajudar l'usuari</strong>, no per protegir: qualsevol persona pot desactivar-la o enviar dades sense passar pel formulari. Si les dades van a un servidor, <strong>sempre</strong> s'han de tornar a validar allà.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Escriu al camp i canvia les opcions.</p>
+      <div class="editor" data-titol="Prova-ho: llegir camps i l'esdeveniment input" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;form id="f"&gt;
+  &lt;p&gt;&lt;input name="missatge" maxlength="40" placeholder="Escriu un missatge"&gt; &lt;span id="compte"&gt;0/40&lt;/span&gt;&lt;/p&gt;
+  &lt;p&gt;
+    &lt;label&gt;&lt;input type="radio" name="torn" value="matí" checked&gt; Matí&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="torn" value="tarda"&gt; Tarda&lt;/label&gt;
+  &lt;/p&gt;
+  &lt;p&gt;&lt;label&gt;&lt;input type="checkbox" name="avisos"&gt; Vull rebre avisos&lt;/label&gt;&lt;/p&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+  const f = document.getElementById("f");
+
+  f.elements.missatge.addEventListener("input", () =&gt; {
+    document.getElementById("compte").textContent = f.elements.missatge.value.length + "/40";
+  });
+
+  f.addEventListener("change", () =&gt; {
+    console.log("Torn:", f.elements.torn.value, "| Avisos:", f.elements.avisos.checked);
+  });
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Omple el formulari i envia'l. Prova d'enviar-lo buit.</p>
+      <div class="editor" data-titol="Prova-ho: submit i FormData" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;form id="f"&gt;
+  &lt;p&gt;&lt;label&gt;Nom: &lt;input name="nom" required&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label&gt;Edat: &lt;input name="edat" type="number" min="16" max="99" required&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;
+    &lt;label&gt;&lt;input type="checkbox" name="interessos" value="web"&gt; Web&lt;/label&gt;
+    &lt;label&gt;&lt;input type="checkbox" name="interessos" value="xarxes"&gt; Xarxes&lt;/label&gt;
+  &lt;/p&gt;
+  &lt;button&gt;Envia&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+  const f = document.getElementById("f");
+
+  f.addEventListener("submit", (event) =&gt; {
+    event.preventDefault();
+    const dades = new FormData(f);
+    console.log(Object.fromEntries(dades));
+    console.log("Interessos:", dades.getAll("interessos"));
+    console.log("Edat com a número:", f.elements.edat.valueAsNumber);
+    f.reset();
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Escoltar el clic del botó</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>boto.addEventListener("click", () =&gt; { ... });   // Enter no hi passa</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>formulari.addEventListener("submit", (e) =&gt; {
+  e.preventDefault();
+  ...
+});</code></pre>
+          <p><code>submit</code> cobreix el botó i la tecla Enter, i passa després de la validació.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Oblidar preventDefault</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>formulari.addEventListener("submit", () =&gt; {
+  mostraResultat();   // es veu un instant i la pàgina es recarrega
+});</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>formulari.addEventListener("submit", (event) =&gt; {
+  event.preventDefault();
+  mostraResultat();
+});</code></pre>
+          <p>Sense, el navegador envia el formulari i recarrega.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Sumar valors de camps numèrics</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const total = camp1.value + camp2.value;   // "23" + "4" = "234"</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const total = camp1.valueAsNumber + camp2.valueAsNumber;</code></pre>
+          <p><code>value</code> és sempre text.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>No esborrar el missatge propi</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>if (a !== b) camp.setCustomValidity("No coincideixen");
+// el camp ja no serà mai vàlid</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>camp.setCustomValidity(a !== b ? "No coincideixen" : "");</code></pre>
+          <p>Un text buit torna a fer vàlid el camp.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>formulari.elements.nom</code> dona el camp amb <code>name="nom"</code>.</li>
+          <li><code>value</code> és text (també als números: <code>valueAsNumber</code>); <code>checked</code> per a caselles; el <code>value</code> del grup per als radio.</li>
+          <li><code>input</code> (cada canvi), <code>change</code> (canvi confirmat), <code>submit</code> (al formulari).</li>
+          <li>Al <code>submit</code>, <code>event.preventDefault()</code> evita recarregar; <code>new FormData(formulari)</code> recull les dades; <code>reset()</code> el buida.</li>
+          <li>Els atributs HTML validen sols; <code>checkValidity</code>, <code>reportValidity</code> i <code>validity</code> ho consulten.</li>
+          <li><code>setCustomValidity("missatge")</code> invalida un camp; <code>setCustomValidity("")</code> el torna a validar.</li>
+          <li>Valida sempre també al servidor.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "(function(){ const f = document.getElementById(&#39;inscripcio&#39;); const v = { nom: &#39;Marta Vidal&#39;, email: &#39;marta@exemple.cat&#39;, cicle: &#39;DAW&#39;, contrasenya: &#39;contrasenya1&#39;, repeteix: &#39;contrasenya2&#39; }; for (const k in v) { f.elements[k].value = v[k]; f.elements[k].dispatchEvent(new Event(&#39;input&#39;, { bubbles: true })); } f.elements.normes.checked = true; f.elements.normes.dispatchEvent(new Event(&#39;input&#39;, { bubbles: true })); f.requestSubmit(); })(); document.getElementById(&#39;resultat&#39;).textContent.trim() === &#39;&#39; &amp;&amp; document.getElementById(&#39;inscripcio&#39;).elements.repeteix.validationMessage === &#39;Les contrasenyes no coincideixen&#39;", "missatge": "Si les contrasenyes no coincideixen, no s&#39;inscriu i repeteix té el missatge «Les contrasenyes no coincideixen»"},
+          {"js": "(function(){ const f = document.getElementById(&#39;inscripcio&#39;); const v = { nom: &#39;  Marta Vidal &#39;, email: &#39;marta@exemple.cat&#39;, cicle: &#39;DAW&#39;, contrasenya: &#39;contrasenya1&#39;, repeteix: &#39;contrasenya1&#39; }; for (const k in v) { f.elements[k].value = v[k]; f.elements[k].dispatchEvent(new Event(&#39;input&#39;, { bubbles: true })); } f.elements.normes.checked = true; f.elements.normes.dispatchEvent(new Event(&#39;input&#39;, { bubbles: true })); f.requestSubmit(); })(); document.getElementById(&#39;resultat&#39;).textContent.trim() === &#39;Inscripció feta: Marta Vidal (DAW)&#39;", "missatge": "Amb totes les dades bé, mostra «Inscripció feta: Marta Vidal (DAW)»"},
+          {"js": "(function(){ const f = document.getElementById(&#39;inscripcio&#39;); return f.elements.nom.value === &#39;&#39; &amp;&amp; f.elements.contrasenya.value === &#39;&#39; &amp;&amp; f.elements.normes.checked === false; })()", "missatge": "Després d&#39;inscriure&#39;s, el formulari queda buit (reset)"},
+          {"js": "document.getElementById(&#39;resultat&#39;).textContent = &#39;&#39;; (function(){ const f = document.getElementById(&#39;inscripcio&#39;); const v = { nom: &#39;Pau Soler&#39;, email: &#39;pau@exemple.cat&#39;, cicle: &#39;ASIX&#39;, contrasenya: &#39;secret1234&#39;, repeteix: &#39;secret1234&#39; }; for (const k in v) { f.elements[k].value = v[k]; f.elements[k].dispatchEvent(new Event(&#39;input&#39;, { bubbles: true })); } f.elements.normes.checked = false; f.elements.normes.dispatchEvent(new Event(&#39;input&#39;, { bubbles: true })); f.requestSubmit(); })(); document.getElementById(&#39;resultat&#39;).textContent.trim() === &#39;&#39;", "missatge": "Sense acceptar les normes, no s&#39;inscriu (la validació HTML continua funcionant)"},
+          {"js": "(function(){ const f = document.getElementById(&#39;inscripcio&#39;); const v = { nom: &#39;Pau Soler&#39;, email: &#39;pau@exemple.cat&#39;, cicle: &#39;ASIX&#39;, contrasenya: &#39;secret1234&#39;, repeteix: &#39;secret1234&#39; }; for (const k in v) { f.elements[k].value = v[k]; f.elements[k].dispatchEvent(new Event(&#39;input&#39;, { bubbles: true })); } f.elements.normes.checked = true; f.elements.normes.dispatchEvent(new Event(&#39;input&#39;, { bubbles: true })); f.requestSubmit(); })(); document.getElementById(&#39;resultat&#39;).textContent.trim() === &#39;Inscripció feta: Pau Soler (ASIX)&#39;", "missatge": "Funciona amb altres dades: «Inscripció feta: Pau Soler (ASIX)»"},
+          {"patro": "preventDefault()", "missatge": "Evites que el formulari recarregui la pàgina"},
+          {"patro": "setCustomValidity(", "missatge": "Fas servir setCustomValidity"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">Inscripció a l'activitat</h3>
+        <p>Completa el formulari d'inscripció:</p>
+      <ol>
+        <li>Cada vegada que canviï la <strong>contrasenya</strong> o el camp <strong>repeteix</strong> (esdeveniment <code>input</code>), si no coincideixen, posa a <code>repeteix</code> el missatge de validació <strong>Les contrasenyes no coincideixen</strong> amb <code>setCustomValidity</code>; si coincideixen, deixa'l vàlid.</li>
+        <li>En enviar el formulari (<code>submit</code>), evita que es recarregui la pàgina i mostra a <code>#resultat</code>: <strong>Inscripció feta: Marta Vidal (DAW)</strong>, amb el nom (sense espais als extrems) i el cicle triats. Després, buida el formulari amb <code>reset()</code>.</li>
+      </ol>
+      <p>La resta de comprovacions (camps obligatoris, correu, mida mínima de la contrasenya, acceptar les normes) ja les fa l'HTML: no les has de programar.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;form id="inscripcio"&gt;
+  &lt;p&gt;&lt;label&gt;Nom i cognom: &lt;input name="nom" required&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label&gt;Correu: &lt;input name="email" type="email" required&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label&gt;Cicle:
+    &lt;select name="cicle"&gt;
+      &lt;option value="DAW"&gt;DAW&lt;/option&gt;
+      &lt;option value="DAM"&gt;DAM&lt;/option&gt;
+      &lt;option value="ASIX"&gt;ASIX&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label&gt;Contrasenya: &lt;input name="contrasenya" type="password" minlength="8" required&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label&gt;Repeteix-la: &lt;input name="repeteix" type="password" required&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label&gt;&lt;input name="normes" type="checkbox" required&gt; Accepto les normes&lt;/label&gt;&lt;/p&gt;
+  &lt;button&gt;Inscriu-me&lt;/button&gt;
+&lt;/form&gt;
+&lt;p id="resultat"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const formulari = document.getElementById("inscripcio");
+  const contrasenya = formulari.elements.contrasenya;
+  const repeteix = formulari.elements.repeteix;
+
+  // 1. Comprova que les contrasenyes coincideixen
+
+
+  // 2. Gestiona l'enviament
+
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Fes una funció <code>comprova()</code> amb <code>repeteix.setCustomValidity(repeteix.value !== contrasenya.value ? "Les contrasenyes no coincideixen" : "");</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Escolta l'esdeveniment <code>input</code> als dos camps: <code>contrasenya.addEventListener("input", comprova);</code> i el mateix per a <code>repeteix</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>formulari.addEventListener("submit", (event) =&gt; { event.preventDefault(); ... });</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 4</summary>
+          <div><p>Dins: <code>const nom = formulari.elements.nom.value.trim();</code>, <code>const cicle = formulari.elements.cicle.value;</code>, mostra el text a <code>#resultat</code> i fes <code>formulari.reset();</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;form id="inscripcio"&gt;
+  &lt;p&gt;&lt;label&gt;Nom i cognom: &lt;input name="nom" required&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label&gt;Correu: &lt;input name="email" type="email" required&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label&gt;Cicle:
+    &lt;select name="cicle"&gt;
+      &lt;option value="DAW"&gt;DAW&lt;/option&gt;
+      &lt;option value="DAM"&gt;DAM&lt;/option&gt;
+      &lt;option value="ASIX"&gt;ASIX&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label&gt;Contrasenya: &lt;input name="contrasenya" type="password" minlength="8" required&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label&gt;Repeteix-la: &lt;input name="repeteix" type="password" required&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label&gt;&lt;input name="normes" type="checkbox" required&gt; Accepto les normes&lt;/label&gt;&lt;/p&gt;
+  &lt;button&gt;Inscriu-me&lt;/button&gt;
+&lt;/form&gt;
+&lt;p id="resultat"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const formulari = document.getElementById("inscripcio");
+  const contrasenya = formulari.elements.contrasenya;
+  const repeteix = formulari.elements.repeteix;
+
+  function comprova() {
+    if (repeteix.value !== contrasenya.value) {
+      repeteix.setCustomValidity("Les contrasenyes no coincideixen");
+    } else {
+      repeteix.setCustomValidity("");
+    }
+  }
+
+  contrasenya.addEventListener("input", comprova);
+  repeteix.addEventListener("input", comprova);
+
+  formulari.addEventListener("submit", (event) =&gt; {
+    event.preventDefault();
+    const nom = formulari.elements.nom.value.trim();
+    const cicle = formulari.elements.cicle.value;
+    document.getElementById("resultat").textContent = `Inscripció feta: ${nom} (${cicle})`;
+    formulari.reset();
+  });
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Cada vegada que l'usuari escriu en una de les dues contrasenyes, <code>comprova</code> marca <code>repeteix</code> com a invàlid (amb un missatge) o el torna a deixar vàlid. Com que és la validació del navegador, mentre no coincideixin el formulari no s'envia, igual que passa amb els camps <code>required</code>. L'esdeveniment <code>submit</code> només arriba quan tot és vàlid: aleshores s'evita la recàrrega amb <code>preventDefault</code>, es llegeixen els valors pel seu <code>name</code> i es buida el formulari.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què torna <code>.value</code> d'un <code>input type="number"</code> amb un 5?</legend>
+          <label><input type="radio" name="q1" value="a"> El número 5</label>
+          <label><input type="radio" name="q1" value="b"> El text "5"</label>
+          <label><input type="radio" name="q1" value="c"> true</label>
+          <label><input type="radio" name="q1" value="d"> NaN</label>
+          <p class="explicacio">valueAsNumber tornaria el número.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Com saps si una casella està marcada?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>casella.value</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>casella.checked</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>casella.selected</code></label>
+          <label><input type="radio" name="q2" value="d"> <code>casella.on</code></label>
+          <p class="explicacio">value és el valor que s'envia, no l'estat.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. A quin element i esdeveniment escoltes l'enviament d'un formulari?</legend>
+          <label><input type="radio" name="q3" value="a"> click al botó</label>
+          <label><input type="radio" name="q3" value="b"> submit al formulari</label>
+          <label><input type="radio" name="q3" value="c"> change al formulari</label>
+          <label><input type="radio" name="q3" value="d"> input al botó</label>
+          <p class="explicacio">Així també funciona amb Enter.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Per què es crida <code>event.preventDefault()</code> al submit?</legend>
+          <label><input type="radio" name="q4" value="a"> Per validar</label>
+          <label><input type="radio" name="q4" value="b"> Per evitar que el navegador enviï i recarregui la pàgina</label>
+          <label><input type="radio" name="q4" value="c"> Per buidar el formulari</label>
+          <label><input type="radio" name="q4" value="d"> Per aturar la bombolla</label>
+          <p class="explicacio">És l'acció per defecte del submit.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Com tornes vàlid un camp marcat amb setCustomValidity?</legend>
+          <label><input type="radio" name="q5" value="a"> <code>setCustomValidity(null)</code></label>
+          <label><input type="radio" name="q5" value="b"> <code>setCustomValidity("")</code></label>
+          <label><input type="radio" name="q5" value="c"> <code>checkValidity()</code></label>
+          <label><input type="radio" name="q5" value="d"> <code>valid = true</code></label>
+          <p class="explicacio">Un text buit vol dir que no hi ha error.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>6. N'hi ha prou amb la validació del navegador?</legend>
+          <label><input type="radio" name="q6" value="a"> Sí, sempre</label>
+          <label><input type="radio" name="q6" value="b"> No: si les dades van a un servidor, s'han de tornar a validar allà</label>
+          <label><input type="radio" name="q6" value="c"> Només amb required</label>
+          <label><input type="radio" name="q6" value="d"> Només si fas servir pattern</label>
+          <p class="explicacio">Es pot saltar fàcilment.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation">MDN: Validació de formularis al client</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/submit_event">MDN: HTMLFormElement: submit event</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/FormData">MDN: FormData</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/setCustomValidity">MDN: setCustomValidity()</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

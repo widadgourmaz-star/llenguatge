@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L'element div · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="L&#x27;element div: un contenidor genèric de bloc per agrupar elements i donar-los estil, com centrar-lo i posar-ne diversos en fila, i quan fer servir elements semàntics en el seu lloc.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-06-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>L'element div</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="20"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què és <code>&lt;div&gt;</code> i per què no té cap significat.</li>
+          <li>Com agrupar elements amb un <code>&lt;div&gt;</code> per donar-los estil.</li>
+          <li>Com centrar un bloc i com posar diversos <code>&lt;div&gt;</code> un al costat de l'altre.</li>
+          <li>Quan s'ha de fer servir un element semàntic en lloc d'un <code>&lt;div&gt;</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="div">Un contenidor genèric</h2>
+      <p><code>&lt;div&gt;</code> (de <i lang="en">division</i>) és un element de <strong>bloc sense cap significat</strong>. És l'equivalent de bloc del <code>&lt;span&gt;</code>: serveix per agrupar altres elements quan vols tractar-los com un conjunt, normalment per donar-los estil o per col·locar-los a la pàgina.</p>
+      <pre><code>&lt;div class="targeta"&gt;
+  &lt;h3&gt;DAW&lt;/h3&gt;
+  &lt;p&gt;Desenvolupament d'aplicacions web.&lt;/p&gt;
+  &lt;a href="daw.html"&gt;Més informació&lt;/a&gt;
+&lt;/div&gt;</code></pre>
+      <p>Per si sol, un <code>&lt;div&gt;</code> no fa res visible: només comença una línia nova, com qualsevol bloc. El que el fa útil és el CSS que hi apliques a través d'una classe.</p>
+      <h2 id="centrar">Centrar un bloc</h2>
+      <p>Una necessitat molt habitual és limitar l'amplada del contingut i centrar-lo a la pàgina, perquè les línies de text massa llargues costen de llegir. Amb un <code>&lt;div&gt;</code> contenidor:</p>
+      <pre><code>.contenidor {
+  max-width: 800px;   /* com a màxim 800 píxels d'amplada */
+  margin: 0 auto;     /* marges laterals automàtics: centrat */
+}</code></pre>
+      <p><code>max-width</code> (i no <code>width</code>) fa que, en una pantalla més estreta que 800 píxels, el bloc s'adapti a l'amplada disponible.</p>
+      <h2 id="fila">Diversos div en fila</h2>
+      <p>Com que són blocs, diversos <code>&lt;div&gt;</code> es posen un sota l'altre. Per posar-los en fila, el més senzill és fer que el contenidor sigui un contenidor flexible:</p>
+      <pre><code>.graella {
+  display: flex;
+  flex-wrap: wrap;   /* si no hi caben, passen a la línia següent */
+  gap: 16px;         /* espai entre elements */
+}
+.targeta {
+  flex: 1 1 200px;   /* cada targeta fa almenys uns 200 px i creix per omplir la fila */
+}</code></pre>
+      <p>Flexbox i grid es veuen a fons al curs de CSS. Aquí només en necessites aquesta idea: el <code>&lt;div&gt;</code> pare controla com es col·loquen els fills.</p>
+      <h2 id="semantica">div o un element semàntic?</h2>
+      <p>Durant anys les pàgines s'han fet només amb <code>&lt;div&gt;</code>: <code>&lt;div id="capcalera"&gt;</code>, <code>&lt;div id="menu"&gt;</code>, <code>&lt;div id="peu"&gt;</code>... Avui HTML té elements amb significat per a cadascuna d'aquestes parts (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;footer&gt;</code>...), que veuràs a la lliçó següent. Els lectors de pantalla i els cercadors els entenen; els <code>&lt;div&gt;</code>, no.</p>
+      <p>La regla: <strong>fes servir <code>&lt;div&gt;</code> només quan cap element semàntic no encaixi.</strong> Una pàgina feta només amb <code>&lt;div&gt;</code> funciona, però és com un llibre sense títols ni capítols.</p>
+      <div class="caixa caixa-nota">
+  <p class="caixa-titol">«Divitis»</p>
+  <p>Als desenvolupadors els agrada fer broma amb la «divitis»: l'hàbit de posar <code>&lt;div&gt;</code> dins de <code>&lt;div&gt;</code> dins de <code>&lt;div&gt;</code> sense necessitat. Cada <code>&lt;div&gt;</code> hauria de tenir un motiu per existir: agrupar coses que vols col·locar o pintar juntes.</p>
+</div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Fes la finestra estreta: les targetes passen a la línia següent. Canvia <code>max-width</code> del contenidor i el <code>flex</code> de les targetes.</p>
+      <div class="editor" data-titol="Prova-ho: div">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  .contenidor { max-width: 600px; margin: 0 auto; background-color: #f7f8fa; padding: 12px; }
+  .graella { display: flex; flex-wrap: wrap; gap: 12px; }
+  .targeta { flex: 1 1 150px; border: 1px solid #ccc; border-radius: 8px; padding: 12px; background: white; }
+  .targeta h3 { margin-top: 0; }
+&lt;/style&gt;
+
+&lt;div class="contenidor"&gt;
+  &lt;h2&gt;Cicles d'informàtica&lt;/h2&gt;
+  &lt;div class="graella"&gt;
+    &lt;div class="targeta"&gt;
+      &lt;h3&gt;SMX&lt;/h3&gt;
+      &lt;p&gt;Grau mitjà.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="targeta"&gt;
+      &lt;h3&gt;DAW&lt;/h3&gt;
+      &lt;p&gt;Grau superior.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="targeta"&gt;
+      &lt;h3&gt;ASIX&lt;/h3&gt;
+      &lt;p&gt;Grau superior.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fer tota la pàgina amb div</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;div class="menu"&gt;
+  &lt;div&gt;&lt;a href="index.html"&gt;Inici&lt;/a&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;a href="cicles.html"&gt;Cicles&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;nav&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="index.html"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="cicles.html"&gt;Cicles&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+          <p>Un menú és una navegació amb una llista d'enllaços: hi ha elements que ho diuen.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Un div dins d'un paràgraf</h3>
+          <p><code>&lt;p&gt;</code> no pot contenir blocs. Si poses un <code>&lt;div&gt;</code> dins d'un <code>&lt;p&gt;</code>, el navegador tanca el paràgraf abans del <code>&lt;div&gt;</code>. Si et cal agrupar text dins d'un paràgraf, fes servir <code>&lt;span&gt;</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir div per fer espai</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;div&gt;&lt;/div&gt;
+&lt;div&gt;&lt;/div&gt;</code></pre>
+          <p>Un <code>&lt;div&gt;</code> buit no és la manera de separar continguts: l'espai es fa amb <code>margin</code> o <code>padding</code>.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>&lt;div&gt;</code> és un contenidor de bloc sense significat; <code>&lt;span&gt;</code> és el seu equivalent en línia.</li>
+          <li>Serveix per agrupar elements i donar-los estil o col·locar-los.</li>
+          <li>Centrar: <code>max-width</code> + <code>margin: 0 auto</code>.</li>
+          <li>En fila: el pare amb <code>display: flex</code> (i <code>flex-wrap</code>, <code>gap</code>).</li>
+          <li>Si hi ha un element semàntic que encaixa, fes servir aquest i no un <code>&lt;div&gt;</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "div.contenidor", "missatge": "Un div amb la classe contenidor"},
+          {"patro": "max-width", "missatge": "Una amplada màxima amb max-width"},
+          {"patro": "auto", "missatge": "El contenidor centrat amb margin: 0 auto"},
+          {"selector": "div.contenidor div.graella", "missatge": "Un div.graella dins del contenidor"},
+          {"patro": "flex-wrap", "missatge": "La graella amb display: flex i flex-wrap"},
+          {"selector": "div.graella > div.targeta", "minim": 3, "maxim": 3, "missatge": "Tres div.targeta dins de la graella"},
+          {"selector": "div.targeta h3, div.targeta h4", "minim": 3, "noBuit": true, "missatge": "Un títol amb el nom a cada targeta"},
+          {"selector": "div.targeta a[href^=\"mailto:\"]", "minim": 3, "noBuit": true, "missatge": "Un enllaç de correu a cada targeta"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Les targetes de professorat</h3>
+        <p><strong>Enunciat:</strong> fes la secció «Equip docent» d'una web:</p>
+      <ol>
+  <li>Un <code>&lt;div&gt;</code> amb la classe <code>contenidor</code>, d'amplada màxima 700 píxels i centrat.</li>
+  <li>A dins, un títol i un <code>&lt;div&gt;</code> amb la classe <code>graella</code> que posi els fills en fila, amb espai entre ells i que passin a la línia següent si no hi caben.</li>
+  <li>Dins de la graella, tres <code>&lt;div class="targeta"&gt;</code>, cadascun amb un nom (en un títol), el mòdul que fa i el seu correu en un enllaç <code>mailto:</code>.</li>
+</ol>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>El contenidor: <code>max-width: 700px; margin: 0 auto;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>La graella: <code>display: flex; flex-wrap: wrap; gap: 16px;</code>. I a les targetes, <code>flex: 1 1 180px;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  .contenidor { max-width: 700px; margin: 0 auto; }
+  .graella { display: flex; flex-wrap: wrap; gap: 16px; }
+  .targeta { flex: 1 1 180px; border: 1px solid #ccc; border-radius: 8px; padding: 12px; }
+&lt;/style&gt;
+
+&lt;div class="contenidor"&gt;
+  &lt;h2&gt;Equip docent&lt;/h2&gt;
+  &lt;div class="graella"&gt;
+    &lt;div class="targeta"&gt;
+      &lt;h3&gt;Laia Puig&lt;/h3&gt;
+      &lt;p&gt;Programació&lt;/p&gt;
+      &lt;a href="mailto:lpuig@exemple.cat"&gt;lpuig@exemple.cat&lt;/a&gt;
+    &lt;/div&gt;
+    &lt;div class="targeta"&gt;
+      &lt;h3&gt;Jordi Ferrer&lt;/h3&gt;
+      &lt;p&gt;Bases de dades&lt;/p&gt;
+      &lt;a href="mailto:jferrer@exemple.cat"&gt;jferrer@exemple.cat&lt;/a&gt;
+    &lt;/div&gt;
+    &lt;div class="targeta"&gt;
+      &lt;h3&gt;Núria Costa&lt;/h3&gt;
+      &lt;p&gt;Sistemes informàtics&lt;/p&gt;
+      &lt;a href="mailto:ncosta@exemple.cat"&gt;ncosta@exemple.cat&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> cada <code>&lt;div&gt;</code> té una funció clara: el contenidor limita l'amplada i centra, la graella col·loca els fills en fila, i cada targeta agrupa les dades d'una persona perquè es puguin pintar juntes. A la lliçó següent veuràs que el contenidor podria ser un <code>&lt;section&gt;</code>, i cada targeta, un <code>&lt;article&gt;</code>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin significat té <code>&lt;div&gt;</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Indica una secció important</label>
+          <label><input type="radio" name="q1" value="b"> Cap: és un contenidor genèric</label>
+          <label><input type="radio" name="q1" value="c"> Indica el contingut principal</label>
+          <p class="explicacio">Per a aquests significats hi ha <code>&lt;section&gt;</code> i <code>&lt;main&gt;</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quina combinació centra un bloc d'amplada limitada?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>width: 800px; text-align: center;</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>max-width: 800px; margin: 0 auto;</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>display: center;</code></label>
+          <p class="explicacio"><code>text-align</code> centra el text de dins, no el bloc.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Com poses diversos <code>&lt;div&gt;</code> un al costat de l'altre?</legend>
+          <label><input type="radio" name="q3" value="a"> Amb <code>display: flex</code> al <code>&lt;div&gt;</code> que els conté</label>
+          <label><input type="radio" name="q3" value="b"> Amb <code>&lt;br&gt;</code> entre ells</label>
+          <label><input type="radio" name="q3" value="c"> No es pot: són blocs</label>
+          <p class="explicacio">El pare controla com es col·loquen els fills.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quan has de fer servir un <code>&lt;div&gt;</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Per a totes les parts de la pàgina</label>
+          <label><input type="radio" name="q4" value="b"> Quan cap element semàntic no encaixa</label>
+          <label><input type="radio" name="q4" value="c"> Només dins de taules</label>
+          <p class="explicacio">Si hi ha un element amb significat, fes servir aquest.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div">L'element div</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox">Flexbox (guia)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

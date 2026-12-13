@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guia d'estil · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Convencions per escriure JavaScript que tothom pugui llegir: noms, espais, sagnat, cometes, punts i comes, llargada de línia i noms de fitxer. I les eines que ho fan per tu: Prettier i ESLint.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-01-07">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Guia d'estil</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Aplicar les convencions de noms: camelCase, PascalCase i MAJÚSCULES per a constants fixes.</li>
+          <li>Escriure el codi amb espais i sagnat consistents.</li>
+          <li>Saber què són les guies d'estil i les eines Prettier i ESLint.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="perque">Per què una guia d'estil</h2>
+      <p>El navegador executa igual un codi net que un de desordenat. Però el codi el llegeixen persones: tu, els companys de projecte i el professorat. Una <strong>guia d'estil</strong> és un conjunt de normes perquè tot el codi d'un projecte sembli escrit per la mateixa persona.</p>
+      <p>No hi ha una única guia correcta. El més important és <strong>ser coherent</strong>: tria unes normes i segueix-les a tot el projecte. Quan treballis en un projecte que ja existeix, segueix les normes que ja té.</p>
+      <h2 id="noms">Noms</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Què</th><th>Estil</th><th>Exemple</th></tr></thead>
+  <tbody>
+    <tr><td>Variables i funcions</td><td>camelCase</td><td><code>notaFinal</code>, <code>calculaMitjana</code></td></tr>
+    <tr><td>Classes</td><td>PascalCase</td><td><code>Alumne</code>, <code>CarretCompra</code></td></tr>
+    <tr><td>Constants fixes del programa</td><td>MAJÚSCULES amb <code>_</code></td><td><code>NOTA_MINIMA</code>, <code>IVA</code></td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Les MAJÚSCULES es reserven per a valors fixos que configuren el programa i que coneixes abans d'executar-lo (<code>const NOTA_MINIMA = 5;</code>). Una constant que guarda un resultat calculat va en camelCase (<code>const mitjana = ...;</code>).</p>
+      <p>A més:</p>
+      <ul>
+        <li><strong>Noms que expliquen el contingut</strong>: <code>preuAmbIva</code> millor que <code>p2</code>; <code>alumnes</code> (una llista) millor que <code>dades</code>.</li>
+        <li>Les funcions fan coses, i el nom sol començar amb un verb: <code>calculaTotal</code>, <code>mostraMissatge</code>.</li>
+        <li>Els valors sí o no sovint comencen amb <code>es</code>, <code>te</code> o <code>pot</code>: <code>esMajorEdat</code>, <code>teBeca</code>.</li>
+        <li>En projectes compartits, molts equips escriuen els noms en anglès. En aquest curs els escrivim en català perquè s'entenguin millor.</li>
+      </ul>
+      <h2 id="espais">Espais</h2>
+      <ul>
+        <li>Un espai a cada costat dels operadors: <code>a + b</code>, <code>let x = 5</code>.</li>
+        <li>Un espai després de cada coma: <code>console.log(nom, edat)</code>.</li>
+        <li>Un espai abans de la clau d'obertura <code>{</code>, que va a la mateixa línia: <code>function saluda() {</code>.</li>
+        <li>Una línia en blanc entre parts diferents del codi.</li>
+      </ul>
+      <pre><code>// Difícil de llegir
+let total=preu*quantitat+despeses;console.log("Total:",total);
+
+// Fàcil de llegir
+let total = preu * quantitat + despeses;
+console.log("Total:", total);</code></pre>
+      <h2 id="sagnat">Sagnat</h2>
+      <p>El codi de dins d'un bloc <code>{ }</code> va <strong>sagnat</strong>. El més habitual en JavaScript són <strong>2 espais</strong> per nivell (alguns projectes en fan servir 4). No barregis espais i tabuladors.</p>
+      <pre><code>boto.addEventListener("click", function () {
+  if (comptador &lt; 10) {
+    comptador = comptador + 1;
+  }
+});</code></pre>
+      <h2 id="altres">Cometes, punts i comes i línies</h2>
+      <ul>
+        <li><strong>Cometes</strong>: pots fer servir <code>"dobles"</code> o <code>'simples'</code>, però sempre les mateixes. En aquest curs, dobles.</li>
+        <li><strong>Punt i coma</strong>: al final de cada sentència (ja has vist els paranys de no posar-ne).</li>
+        <li><strong>Llargada</strong>: línies de 80 a 100 caràcters com a màxim.</li>
+        <li><strong>Una declaració per línia</strong>: <code>let a = 1;</code> i <code>let b = 2;</code> en dues línies.</li>
+      </ul>
+      <h2 id="fitxers">Noms de fitxer</h2>
+      <p>Escriu els noms de fitxer <strong>en minúscules</strong>, sense espais ni accents, i amb guions per separar paraules: <code>calculadora-notes.js</code>. Molts servidors distingeixen majúscules i minúscules: si el fitxer es diu <code>App.js</code> i l'HTML diu <code>app.js</code>, a l'ordinador potser funciona, però al servidor no el trobarà.</p>
+      <h2 id="guies">Guies conegudes</h2>
+      <p>Algunes guies públiques, que no coincideixen en tot:</p>
+      <ul>
+        <li><strong>Google JavaScript Style Guide</strong>: 2 espais, punt i coma obligatori, cometes simples, línies de 80 caràcters (Google ja no l'actualitza i recomana TypeScript).</li>
+        <li><strong>Airbnb JavaScript Style Guide</strong>: molt popular, amb punts i comes i cometes simples.</li>
+        <li><strong>JavaScript Standard Style</strong>: sense punts i comes.</li>
+      </ul>
+      <h2 id="eines">Les eines ho fan per tu</h2>
+      <p>En projectes reals, l'estil no es revisa a mà:</p>
+      <ul>
+        <li><strong>Prettier</strong> és un <strong>formatador</strong>: reescriu el codi amb un estil fix (espais, sagnat, cometes, línies) cada cop que deses.</li>
+        <li><strong>ESLint</strong> és un <strong>linter</strong>: analitza el codi i avisa d'errors probables (una variable que no fas servir, una comparació sospitosa...) i de normes de l'equip.</li>
+      </ul>
+      <p>Tots dos s'instal·len amb npm i tenen extensió per a VS Code. Quan facis un projecte amb Node.js, val la pena configurar-los des del primer dia.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Els dos blocs fan exactament el mateix. Quin entendries millor si l'haguessis d'arreglar?</p>
+      <div class="editor" data-titol="Prova-ho: el mateix codi, dos estils" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+let NOTA1=7;let nota_2=8;let M=(NOTA1+nota_2)/2;console.log("Mitjana:",M);
+
+  const NOTA_MINIMA = 5;
+  let nota1 = 7;
+  let nota2 = 8;
+  let mitjana = (nota1 + nota2) / 2;
+
+  console.log("Mitjana:", mitjana);
+  console.log("Nota mínima per aprovar:", NOTA_MINIMA);
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Barrejar estils de noms</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>let nom_alumne = "Pau";
+let NotaFinal = 8;
+let EDAT = 17;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>let nomAlumne = "Pau";
+let notaFinal = 8;
+let edat = 17;</code></pre>
+          <p>Variables en camelCase. Les majúscules, només per a constants fixes del programa.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Noms que no diuen res</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>let x = 1.21;
+let d = [];</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const IVA = 1.21;
+let alumnes = [];</code></pre>
+          <p>Un bon nom estalvia comentaris.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Sagnat inconsistent</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>if (nota &gt;= 5) {
+console.log("Aprovat");
+      console.log("Enhorabona");
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>if (nota &gt;= 5) {
+  console.log("Aprovat");
+  console.log("Enhorabona");
+}</code></pre>
+          <p>El sagnat ha de mostrar quines línies van dins del bloc.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Noms de fitxer amb majúscules o espais</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;script src="JS/La Meva App.js"&gt;&lt;/script&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;script src="js/la-meva-app.js"&gt;&lt;/script&gt;</code></pre>
+          <p>Al servidor, una majúscula diferent fa que no trobi el fitxer.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Sigues coherent: les mateixes normes a tot el projecte.</li>
+          <li>camelCase per a variables i funcions, PascalCase per a classes, MAJÚSCULES per a constants fixes.</li>
+          <li>Espais al voltant dels operadors i després de les comes; sagnat de 2 espais.</li>
+          <li>Sempre el mateix tipus de cometes, punts i comes al final i línies curtes.</li>
+          <li>Fitxers en minúscules amb guions: <code>calculadora-notes.js</code>.</li>
+          <li>Prettier formata el codi i ESLint avisa d'errors probables.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"consola": ["Marta Vidal: mitjana 7.5", "Nota mínima: 5"], "exacte": true, "missatge": "La consola mostra els dos missatges en ordre"},
+          {"js": "nomAlumne === &#39;Marta Vidal&#39; &amp;&amp; nota1 === 7 &amp;&amp; nota2 === 8 &amp;&amp; mitjana === 7.5", "missatge": "Les variables es diuen nomAlumne, nota1, nota2 i mitjana"},
+          {"js": "NOTA_MINIMA === 5", "missatge": "Existeix la constant NOTA_MINIMA"},
+          {"patro": "const NOTA_MINIMA = 5;", "missatge": "NOTA_MINIMA es declara amb const"},
+          {"patro": "(nota1 + nota2) / 2", "missatge": "La mitjana s&#39;escriu amb espais: (nota1 + nota2) / 2"},
+          {"noConte": "NOM_alumne", "missatge": "Ja no queda cap NOM_alumne"},
+          {"noConte": "nota_1", "missatge": "Ja no queda cap nota_1"},
+          {"noConte": "\";let", "missatge": "No hi ha diverses sentències enganxades a la mateixa línia"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Posa ordre al codi</h3>
+        <p>Aquest codi funciona però no segueix cap estil. Reescriu-lo seguint la guia de la lliçó:</p>
+      <ul>
+        <li><code>NOM_alumne</code> → <strong><code>nomAlumne</code></strong>, <code>nota_1</code> → <strong><code>nota1</code></strong>, <code>Nota2</code> → <strong><code>nota2</code></strong>, <code>M</code> → <strong><code>mitjana</code></strong>.</li>
+        <li><code>notaminima</code> és un valor fix del programa: <strong><code>NOTA_MINIMA</code></strong>, amb <code>const</code>.</li>
+        <li>Una sentència per línia, amb <code>;</code>, espais al voltant de <code>=</code>, <code>+</code> i <code>/</code>, i un espai després de cada coma.</li>
+      </ul>
+      <p>La consola ha de continuar mostrant <strong>Marta Vidal: mitjana 7.5</strong> i <strong>Nota mínima: 5</strong>.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+let NOM_alumne="Marta Vidal";let nota_1=7;let Nota2=8;let notaminima=5
+let M=(nota_1+Nota2)/2
+console.log(NOM_alumne+": mitjana "+M);console.log("Nota mínima: "+notaminima)
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Comença separant les sentències: cada <code>let</code> i cada <code>console.log</code> en una línia pròpia.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Canvia els noms a la declaració i a tots els llocs on es fan servir.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>La línia de la mitjana queda així: <code>let mitjana = (nota1 + nota2) / 2;</code></p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  const NOTA_MINIMA = 5;
+
+  let nomAlumne = "Marta Vidal";
+  let nota1 = 7;
+  let nota2 = 8;
+  let mitjana = (nota1 + nota2) / 2;
+
+  console.log(nomAlumne + ": mitjana " + mitjana);
+  console.log("Nota mínima: " + NOTA_MINIMA);
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> El codi fa el mateix, però ara els noms diuen què guarden, cada sentència és en una línia i els espais separen les peces. <code>NOTA_MINIMA</code> destaca com a valor fix del programa, i en estar declarada amb <code>const</code> no es pot canviar per error.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin nom segueix l'estil habitual per a una variable?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>Nota_final</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>notaFinal</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>NOTAFINAL</code></label>
+          <label><input type="radio" name="q1" value="d"> <code>nota-final</code></label>
+          <p class="explicacio">camelCase per a variables i funcions.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Quan es fan servir noms en MAJÚSCULES, com <code>NOTA_MINIMA</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Per a totes les variables</label>
+          <label><input type="radio" name="q2" value="b"> Per a les classes</label>
+          <label><input type="radio" name="q2" value="c"> Per a constants fixes del programa, conegudes abans d'executar-lo</label>
+          <label><input type="radio" name="q2" value="d"> Mai en JavaScript</label>
+          <p class="explicacio">Una constant amb un resultat calculat va en camelCase.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què fa Prettier?</legend>
+          <label><input type="radio" name="q3" value="a"> Executa el codi més ràpid</label>
+          <label><input type="radio" name="q3" value="b"> Formata el codi automàticament amb un estil fix</label>
+          <label><input type="radio" name="q3" value="c"> Tradueix el codi a un altre idioma</label>
+          <label><input type="radio" name="q3" value="d"> Comprova si la web és accessible</label>
+          <p class="explicacio">Prettier és un formatador. ESLint és el linter que avisa d'errors probables.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Per què és millor <code>la-meva-app.js</code> que <code>La Meva App.js</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Perquè és més curt</label>
+          <label><input type="radio" name="q4" value="b"> Perquè molts servidors distingeixen majúscules i els espais donen problemes a les URL</label>
+          <label><input type="radio" name="q4" value="c"> Perquè els noms amb majúscules no funcionen mai</label>
+          <label><input type="radio" name="q4" value="d"> No hi ha cap diferència</label>
+          <p class="explicacio">Al servidor, <code>App.js</code> i <code>app.js</code> poden ser fitxers diferents.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Quina és la norma més important d'una guia d'estil?</legend>
+          <label><input type="radio" name="q5" value="a"> Fer servir sempre cometes simples</label>
+          <label><input type="radio" name="q5" value="b"> Ser coherent a tot el projecte</label>
+          <label><input type="radio" name="q5" value="c"> No posar mai punts i comes</label>
+          <label><input type="radio" name="q5" value="d"> Escriure-ho tot en una línia</label>
+          <p class="explicacio">Cada guia tria normes diferents; el que importa és seguir-les sempre.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://google.github.io/styleguide/jsguide.html">Google JavaScript Style Guide</a></li>
+        <li><a href="https://github.com/airbnb/javascript">Airbnb JavaScript Style Guide</a></li>
+        <li><a href="https://prettier.io/">Prettier</a></li>
+        <li><a href="https://eslint.org/">ESLint</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

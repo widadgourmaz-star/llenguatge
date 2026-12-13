@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transformacions 3D · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Girar elements en l&#x27;espai: rotateX(), rotateY(), translateZ(), la perspectiva (propietat i funció), transform-style: preserve-3d per a fills en 3D i backface-visibility per amagar la cara del darrere. Exemple complet: una targeta que es gira.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-11-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Transformacions 3D</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què fan <code>rotateX()</code>, <code>rotateY()</code> i <code>translateZ()</code>.</li>
+          <li>Per què cal <code>perspective</code> perquè el 3D es vegi.</li>
+          <li>Quan cal <code>transform-style: preserve-3d</code>.</li>
+          <li>Com fer una targeta de dues cares amb <code>backface-visibility</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="eixos">Els tres eixos</h2>
+      <p>En 2D, un element es mou per l'eix <strong>X</strong> (horitzontal) i l'eix <strong>Y</strong> (vertical). En 3D hi ha un tercer eix, el <strong>Z</strong>, que surt de la pantalla cap a tu.</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Funció</th><th>Què fa</th></tr></thead>
+  <tbody>
+    <tr><td><code>rotateX(angle)</code></td><td>Gira al voltant de l'eix horitzontal, com una persiana que es tomba.</td></tr>
+    <tr><td><code>rotateY(angle)</code></td><td>Gira al voltant de l'eix vertical, com una porta o una pàgina d'un llibre.</td></tr>
+    <tr><td><code>rotateZ(angle)</code></td><td>Gira dins del pla de la pantalla. És el mateix que <code>rotate()</code>.</td></tr>
+    <tr><td><code>translateZ(z)</code></td><td>Acosta (positiu) o allunya (negatiu) l'element. Només es nota amb perspectiva.</td></tr>
+    <tr><td><code>translate3d()</code>, <code>scale3d()</code>, <code>rotate3d()</code></td><td>Les versions amb els tres eixos alhora.</td></tr>
+  </tbody>
+</table>
+</div>
+      <h2 id="perspectiva">La perspectiva</h2>
+      <p>Sense perspectiva, un element girat amb <code>rotateY(60deg)</code> només sembla <strong>més estret</strong>: no hi ha profunditat. La perspectiva diu a quina distància és l'ull de qui mira. Com <strong>més petit</strong> el valor, <strong>més exagerat</strong> l'efecte.</p>
+      <p>Hi ha dues maneres d'escriure-la:</p>
+      <pre><code>/* 1. Propietat al PARE: tots els fills comparteixen el mateix punt de vista */
+.escena {
+  perspective: 800px;
+}
+.escena .carta {
+  transform: rotateY(40deg);
+}
+
+/* 2. Funció dins del transform: només per a aquest element, i ha d'anar primer */
+.carta {
+  transform: perspective(800px) rotateY(40deg);
+}</code></pre>
+      <p>La <strong>propietat</strong> <code>perspective</code> s'aplica als <strong>fills</strong>, no a l'element on l'escrius. <code>perspective-origin</code> canvia des d'on es mira (per defecte, el centre).</p>
+      <h2 id="preserve">transform-style: preserve-3d</h2>
+      <p>Per defecte, els fills d'un element transformat s'<strong>aplanen</strong> sobre el pla del pare (<code>transform-style: flat</code>). Si el pare és un objecte 3D amb peces a dins, com una targeta amb dues cares o un cub, cal:</p>
+      <pre><code>.carta {
+  transform-style: preserve-3d;
+}</code></pre>
+      <p>No s'hereta: si hi ha diversos nivells, cal posar-lo a cada element que tingui fills en 3D.</p>
+      <div class="caixa caixa-avis">
+Algunes propietats <strong>tornen a aplanar</strong> l'element encara que tingui <code>preserve-3d</code>: <code>overflow</code> diferent de <code>visible</code> o <code>clip</code>, <code>opacity</code> menor que 1, <code>filter</code>, <code>clip-path</code>, <code>mask-image</code>, <code>mix-blend-mode</code>... Si el 3D no funciona, busca-les al mateix element.
+</div>
+      <h2 id="backface">backface-visibility</h2>
+      <p>Un element girat 180 graus es veu <strong>pel darrere</strong>, com un mirall. Amb <code>backface-visibility: hidden</code>, quan està d'esquena no es veu. Amb això es fan les targetes de dues cares: dues capes una sobre l'altra, la de darrere ja girada 180 graus.</p>
+      <pre><code>.cara {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+.darrere {
+  transform: rotateY(180deg);
+}
+.escena:hover .carta {
+  transform: rotateY(180deg);   /* ara es veu la cara del darrere */
+}</code></pre>
+      <div class="caixa caixa-nota">
+Si el gir només passa amb <code>:hover</code>, amb el teclat o amb una pantalla tàctil no es veu. Fes que la targeta sigui un <code>&lt;button&gt;</code> i afegeix-hi el mateix canvi amb <code>:focus-visible</code>.
+</div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Passa el ratolí per sobre de cada caixa. Canvia el valor de <code>perspective</code> (prova 200px i 2000px) i mira com canvia l'efecte. Treu-la del tot i compara.</p>
+      <div class="editor" data-titol="Prova-ho: rotateX, rotateY i perspectiva">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .escena {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    padding: 32px;
+    perspective: 500px;
+  }
+  .caixa {
+    display: grid;
+    place-items: center;
+    width: 110px;
+    height: 110px;
+    border-radius: 8px;
+    background: #0f766e;
+    color: white;
+    transition: transform 0.6s;
+  }
+  .x:hover { transform: rotateX(60deg); }
+  .y:hover { transform: rotateY(60deg); }
+  .z:hover { transform: translateZ(80px); }
+&lt;/style&gt;
+
+&lt;div class="escena"&gt;
+  &lt;div class="caixa x"&gt;rotateX&lt;/div&gt;
+  &lt;div class="caixa y"&gt;rotateY&lt;/div&gt;
+  &lt;div class="caixa z"&gt;translateZ&lt;/div&gt;
+&lt;/div&gt;</textarea>
+      </div>
+      <p>Les dues targetes giren 180 graus. A la primera es veu el text al revés; a la segona, la cara del davant desapareix i es veu la del darrere.</p>
+      <div class="editor" data-titol="Prova-ho: amb i sense backface-visibility">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .fila {
+    display: flex;
+    gap: 32px;
+    padding: 24px;
+  }
+  .escena {
+    width: 160px;
+    height: 100px;
+    perspective: 800px;
+  }
+  .carta {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+  }
+  .escena:hover .carta {
+    transform: rotateY(180deg);
+  }
+  .cara {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+  }
+  .davant {
+    background: #0f766e;
+    color: white;
+  }
+  .darrere {
+    background: #fef3c7;
+    transform: rotateY(180deg);
+  }
+  .amaga .cara {
+    backface-visibility: hidden;
+  }
+&lt;/style&gt;
+
+&lt;div class="fila"&gt;
+  &lt;div class="escena"&gt;
+    &lt;div class="carta"&gt;
+      &lt;div class="cara darrere"&gt;Darrere&lt;/div&gt;
+      &lt;div class="cara davant"&gt;Sense hidden&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="escena amaga"&gt;
+    &lt;div class="carta"&gt;
+      &lt;div class="cara davant"&gt;Amb hidden&lt;/div&gt;
+      &lt;div class="cara darrere"&gt;Darrere&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Perspectiva al mateix element amb la propietat</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.carta {
+  perspective: 800px;
+  transform: rotateY(40deg);  /* sembla pla */
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.escena { perspective: 800px; }   /* al pare */
+/* o: transform: perspective(800px) rotateY(40deg); */</code></pre>
+          <p>La propietat <code>perspective</code> afecta els fills, no l'element on s'escriu.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Oblidar preserve-3d</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.carta { transform: rotateY(180deg); }
+/* les cares s'aplanen i es veuen malament */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.carta {
+  transform-style: preserve-3d;
+}</code></pre>
+          <p>Sense <code>preserve-3d</code>, els fills no tenen el seu propi gir en 3D.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>overflow: hidden a l'objecte 3D</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.carta {
+  transform-style: preserve-3d;
+  overflow: hidden;   /* torna a aplanar */
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.carta {
+  transform-style: preserve-3d;
+}
+.cara { overflow: hidden; }   /* a les cares, si cal */</code></pre>
+          <p><code>overflow</code>, <code>opacity</code> menor que 1, <code>filter</code> i altres obliguen a aplanar.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>perspective() després del gir</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>transform: rotateY(40deg) perspective(800px);</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>transform: perspective(800px) rotateY(40deg);</code></pre>
+          <p>La funció <code>perspective()</code> ha d'anar la primera.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>rotateX()</code>, <code>rotateY()</code> i <code>translateZ()</code> treballen amb el tercer eix, el Z.</li>
+          <li>Sense perspectiva no hi ha profunditat: <code>perspective</code> al pare o <code>perspective()</code> primera dins del <code>transform</code>.</li>
+          <li>Valor petit de perspectiva, efecte exagerat; valor gran, efecte suau.</li>
+          <li><code>transform-style: preserve-3d</code> perquè els fills mantinguin el seu 3D; no s'hereta.</li>
+          <li><code>backface-visibility: hidden</code> amaga la cara d'esquena: amb això es fan targetes de dues cares.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".escena", "propietat": "perspective", "valor": "800px", "missatge": ".escena amb perspective: 800px"},
+          {"css": ".carta", "propietat": "transform-style", "valor": "preserve-3d", "missatge": ".carta amb transform-style: preserve-3d"},
+          {"css": ".cara", "propietat": "backface-visibility", "valor": "hidden", "missatge": ".cara amb backface-visibility: hidden"},
+          {"css": ".darrere", "propietat": "transform", "valor": "rotateY(180deg)", "missatge": ".darrere amb transform: rotateY(180deg)"},
+          {"css": ".escena:hover .carta", "propietat": "transform", "valor": "rotateY(180deg)", "missatge": ".escena:hover .carta amb transform: rotateY(180deg)"},
+          {"css": ".carta:focus-visible", "propietat": "transform", "valor": "rotateY(180deg)", "missatge": ".carta:focus-visible amb transform: rotateY(180deg) (per al teclat)"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Les targetes de vocabulari per estudiar</h3>
+        <p>Cada targeta té una paraula al davant i la definició al darrere. Fes que es girin.</p>
+      <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>.escena</code>: <code>perspective: 800px</code>.</li>
+  <li><code>.carta</code>: <code>transform-style: preserve-3d</code>.</li>
+  <li><code>.cara</code>: <code>backface-visibility: hidden</code>.</li>
+  <li><code>.darrere</code>: <code>transform: rotateY(180deg)</code> (ja comença girada).</li>
+  <li><code>.escena:hover .carta</code> i <code>.carta:focus-visible</code>: <code>transform: rotateY(180deg)</code> (pot ser una regla per a cada selector o una de sola amb els dos).</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .targetes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 24px;
+  }
+  .escena {
+    width: 220px;
+    height: 130px;
+  }
+  .carta {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+    transition: transform 0.6s;
+  }
+  .cara {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 12px;
+    border-radius: 8px;
+  }
+  .davant {
+    background: #0f766e;
+    color: white;
+    font-size: 1.4rem;
+    font-weight: bold;
+  }
+  .darrere {
+    border: 2px solid #0f766e;
+    background: #f0fdfa;
+    color: #134e4a;
+  }
+&lt;/style&gt;
+
+&lt;div class="targetes"&gt;
+  &lt;div class="escena"&gt;
+    &lt;button class="carta" type="button"&gt;
+      &lt;span class="cara davant"&gt;HTML&lt;/span&gt;
+      &lt;span class="cara darrere"&gt;Llenguatge de marques que dona estructura al contingut d'una pàgina.&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="escena"&gt;
+    &lt;button class="carta" type="button"&gt;
+      &lt;span class="cara davant"&gt;CSS&lt;/span&gt;
+      &lt;span class="cara darrere"&gt;Llenguatge que defineix com es veu el contingut.&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>perspective</code> va al pare (<code>.escena</code>), no a la <code>.carta</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Pots escriure <code>.escena:hover .carta, .carta:focus-visible { ... }</code> en una sola regla.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Sense <code>backface-visibility: hidden</code>, la cara del davant es veu al revés quan està d'esquena.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .targetes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 24px;
+  }
+  .escena {
+    width: 220px;
+    height: 130px;
+    perspective: 800px;
+  }
+  .carta {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+  }
+  .escena:hover .carta,
+  .carta:focus-visible {
+    transform: rotateY(180deg);
+  }
+  .cara {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 12px;
+    border-radius: 8px;
+    backface-visibility: hidden;
+  }
+  .davant {
+    background: #0f766e;
+    color: white;
+    font-size: 1.4rem;
+    font-weight: bold;
+  }
+  .darrere {
+    border: 2px solid #0f766e;
+    background: #f0fdfa;
+    color: #134e4a;
+    transform: rotateY(180deg);
+  }
+&lt;/style&gt;
+
+&lt;div class="targetes"&gt;
+  &lt;div class="escena"&gt;
+    &lt;button class="carta" type="button"&gt;
+      &lt;span class="cara davant"&gt;HTML&lt;/span&gt;
+      &lt;span class="cara darrere"&gt;Llenguatge de marques que dona estructura al contingut d'una pàgina.&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="escena"&gt;
+    &lt;button class="carta" type="button"&gt;
+      &lt;span class="cara davant"&gt;CSS&lt;/span&gt;
+      &lt;span class="cara darrere"&gt;Llenguatge que defineix com es veu el contingut.&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> La perspectiva al pare dona profunditat. <code>preserve-3d</code> fa que les dues cares girin en 3D dins de la carta en lloc d'aplanar-se. La cara del darrere comença girada 180 graus i, amb <code>backface-visibility: hidden</code>, no es veu fins que la carta fa mitja volta. Com que la carta és un botó, també es gira quan hi arribes amb el tabulador.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Al voltant de quin eix gira <code>rotateY()</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> L'horitzontal, com una persiana</label>
+          <label><input type="radio" name="q1" value="b"> El vertical, com una porta</label>
+          <label><input type="radio" name="q1" value="c"> El que surt de la pantalla</label>
+          <p class="explicacio"><code>rotateX()</code> és l'horitzontal i <code>rotateZ()</code> el que surt de la pantalla.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. On s'escriu la propietat <code>perspective</code> perquè un element girat tingui profunditat?</legend>
+          <label><input type="radio" name="q2" value="a"> Al mateix element</label>
+          <label><input type="radio" name="q2" value="b"> Al pare</label>
+          <label><input type="radio" name="q2" value="c"> A l'element <code>html</code>, sempre</label>
+          <p class="explicacio">La propietat afecta els fills. La funció <code>perspective()</code>, en canvi, va dins del <code>transform</code> de l'element.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Què fa un valor de perspectiva més petit (200px en lloc de 1000px)?</legend>
+          <label><input type="radio" name="q3" value="a"> Un efecte 3D més exagerat</label>
+          <label><input type="radio" name="q3" value="b"> Un efecte més suau</label>
+          <label><input type="radio" name="q3" value="c"> Res: només canvia la mida</label>
+          <p class="explicacio">És com mirar l'objecte de més a prop.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Una carta amb <code>preserve-3d</code> i <code>overflow: hidden</code> es veu plana. Per què?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>overflow: hidden</code> obliga a aplanar</label>
+          <label><input type="radio" name="q4" value="b"> Falta <code>backface-visibility</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>preserve-3d</code> no funciona amb botons</label>
+          <p class="explicacio">També passa amb <code>opacity</code> menor que 1, <code>filter</code>, <code>clip-path</code> i altres.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transforms/Using">Fer servir transformacions (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/perspective">perspective</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transform-style">transform-style</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backface-visibility">backface-visibility</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

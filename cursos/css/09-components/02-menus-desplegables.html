@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menús desplegables · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Com fer un menú que s&#x27;obre en passar el ratolí o en arribar-hi amb el teclat: amagar el submenú, col·locar-lo sota el botó amb position absolute i mostrar-lo amb :hover i :focus-within. També les alternatives sense JavaScript: details i l&#x27;API Popover.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-09-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Menús desplegables</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="45"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com amagar i mostrar un submenú amb CSS.</li>
+          <li>Com col·locar el submenú just a sota del seu element.</li>
+          <li>Per què cal <code>:focus-within</code> a més de <code>:hover</code>.</li>
+          <li>Quines alternatives hi ha per a menús que s'obren amb un clic.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="estructura">L'estructura</h2>
+      <p>Un desplegable té dues parts: l'element que el conté (amb el text visible) i el submenú, amagat:</p>
+      <pre><code>&lt;li class="desplegable"&gt;
+  &lt;a href="cursos.html"&gt;Cursos&lt;/a&gt;
+  &lt;ul class="submenu"&gt;
+    &lt;li&gt;&lt;a href="html.html"&gt;HTML&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="css.html"&gt;CSS&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/li&gt;</code></pre>
+      <h2 id="css">El CSS, pas a pas</h2>
+      <pre><code>.desplegable {
+  position: relative;        /* 1. la referència del submenú */
+}
+.submenu {
+  display: none;             /* 2. amagat */
+  position: absolute;        /* 3. fora del flux, sobre el contingut */
+  top: 100%;                 /*    just a sota del pare */
+  left: 0;
+  z-index: 10;               /*    per sobre de la resta */
+  min-width: 180px;
+  background: white;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+}
+.desplegable:hover .submenu,
+.desplegable:focus-within .submenu {
+  display: block;            /* 4. visible */
+}</code></pre>
+      <ul>
+  <li><code>top: 100%</code> vol dir «a una distància del 100 % de l'alçada del pare des de dalt»: just a sota.</li>
+  <li><code>:hover</code> l'obre amb el ratolí.</li>
+  <li><code>:focus-within</code> l'obre quan l'usuari arriba amb la tecla Tab a l'enllaç principal <strong>o a qualsevol enllaç del submenú</strong>. Sense això, els enllaços del submenú serien invisibles per a qui fa servir el teclat.</li>
+</ul>
+      <div class="caixa caixa-avis"><p class="caixa-titol">Els límits del desplegable només amb CSS</p><p>Als mòbils no hi ha <code>:hover</code>: el primer toc segueix l'enllaç i el submenú pot no arribar-se a veure. A més, els lectors de pantalla no saben si el submenú està obert o tancat. I passar amb Tab per un menú amb molts submenús obligaria a recórrer-los tots. Per això el tutorial de menús del W3C (WAI) recomana que els submenús <strong>no</strong> s'obrin només en passar-hi amb Tab, sinó amb un <strong>botó</strong> que l'usuari activa i que indica l'estat amb <code>aria-expanded</code>; això necessita JavaScript, i ho veuràs al curs de JS. El desplegable amb CSS és útil per aprendre, i en llocs on el submenú no és l'única manera d'arribar a les pàgines.</p></div>
+      <h2 id="details">Alternativa amb clic: details</h2>
+      <p>L'element <code>&lt;details&gt;</code> s'obre i es tanca amb un clic o amb la tecla Intro, sense JavaScript, i el navegador ja n'informa l'estat:</p>
+      <pre><code>&lt;details class="desplegable"&gt;
+  &lt;summary&gt;Cursos&lt;/summary&gt;
+  &lt;ul class="submenu"&gt;...&lt;/ul&gt;
+&lt;/details&gt;</code></pre>
+      <p>Amb <code>details[open]</code> pots donar estil a l'estat obert.</p>
+      <h2 id="popover">Alternativa amb clic: l'API Popover</h2>
+      <p>L'atribut HTML <code>popover</code> converteix un element en una finestra emergent que el navegador mostra a sobre de tot, i un botó amb <code>popovertarget</code> l'obre i el tanca. Es tanca sol si cliques fora o prems Esc:</p>
+      <pre><code>&lt;button popovertarget="menu-cursos"&gt;Cursos&lt;/button&gt;
+&lt;ul id="menu-cursos" popover&gt;...&lt;/ul&gt;</code></pre>
+      <p>Funciona a tots els navegadors actuals des del gener del 2025. Per defecte, el navegador centra la finestra a la pantalla; per col·locar-la sota el botó, cal posicionament ancorat (<code>anchor-name</code> i <code>position-anchor</code>), que encara és nou.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Passa el ratolí per sobre de «Cursos» o arriba-hi amb la tecla Tab. Treu <code>:focus-within</code> i prova-ho amb el teclat.</p>
+      <div class="editor" data-titol="Prova-ho: desplegable amb :hover i :focus-within">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .menu {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+    padding: 8px;
+    list-style: none;
+    background: #0f766e;
+  }
+  .menu a {
+    display: block;
+    padding: 10px 16px;
+    color: white;
+    text-decoration: none;
+  }
+  .desplegable {
+    position: relative;
+  }
+  .submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 10;
+    min-width: 180px;
+    margin: 0;
+    padding: 4px 0;
+    list-style: none;
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+  }
+  .submenu a {
+    color: #1e293b;
+  }
+  .submenu a:hover,
+  .submenu a:focus-visible {
+    background: #f0fdfa;
+  }
+  .desplegable:hover .submenu,
+  .desplegable:focus-within .submenu {
+    display: block;
+  }
+&lt;/style&gt;
+
+&lt;ul class="menu"&gt;
+  &lt;li&gt;&lt;a href="#"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+  &lt;li class="desplegable"&gt;
+    &lt;a href="#"&gt;Cursos ▾&lt;/a&gt;
+    &lt;ul class="submenu"&gt;
+      &lt;li&gt;&lt;a href="#"&gt;HTML&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;CSS&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;JavaScript&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;&lt;a href="#"&gt;Contacte&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p style="padding: 16px"&gt;Contingut de la pàgina, que el submenú tapa quan s'obre.&lt;/p&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Sense position al pare</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.submenu { position: absolute; top: 100%; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.desplegable { position: relative; }
+.submenu { position: absolute; top: 100%; }</code></pre>
+          <p>Sense referència, el submenú es col·loca respecte a la pàgina.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Només :hover</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.desplegable:hover .submenu { display: block; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.desplegable:hover .submenu,
+.desplegable:focus-within .submenu { display: block; }</code></pre>
+          <p>Amb el teclat, el submenú no s'obriria mai.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Submenú per sota del contingut</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.submenu { position: absolute; }  /* queda darrere d'una imatge */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.submenu { position: absolute; z-index: 10; }</code></pre>
+          <p>Un element posicionat que ve després a l'HTML el pot tapar.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Un espai entre l'enllaç i el submenú</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.submenu { top: calc(100% + 10px); }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.submenu { top: 100%; }</code></pre>
+          <p>En passar el ratolí per l'espai buit, es perd el <code>:hover</code> i el submenú es tanca.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Pare <code>position: relative</code>; submenú <code>position: absolute; top: 100%; left: 0; z-index</code>.</li>
+          <li>Submenú amagat amb <code>display: none</code> i visible amb <code>:hover</code> <strong>i</strong> <code>:focus-within</code>.</li>
+          <li>Als mòbils no hi ha <code>:hover</code>, i els lectors de pantalla no en saben l'estat: per a menús importants, el W3C recomana un botó amb <code>aria-expanded</code> (JavaScript).</li>
+          <li>Alternatives sense JavaScript que s'obren amb un clic: <code>&lt;details&gt;</code> i l'atribut <code>popover</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".desplegable", "propietat": "position", "valor": "relative", "missatge": ".desplegable amb position: relative"},
+          {"css": ".submenu", "propietat": "display", "valor": "none", "missatge": ".submenu amb display: none"},
+          {"css": ".submenu", "propietat": "position", "valor": "absolute", "missatge": ".submenu amb position: absolute"},
+          {"css": ".submenu", "propietat": "top", "valor": "100%", "missatge": ".submenu amb top: 100%"},
+          {"css": ".submenu", "propietat": "left", "valor": "0", "missatge": ".submenu amb left: 0"},
+          {"css": ".submenu", "propietat": "z-index", "valor": "10", "missatge": ".submenu amb z-index: 10"},
+          {"css": ".submenu a", "propietat": "display", "valor": "block", "missatge": ".submenu a amb display: block"},
+          {"css": [".desplegable:hover .submenu", ".desplegable:focus-within .submenu"], "tots": true, "propietat": "display", "valor": "block", "missatge": "una regla amb .desplegable:hover .submenu i .desplegable:focus-within .submenu i display: block"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">El menú de serveis de la secretaria</h3>
+        <p><strong>Enunciat:</strong> fes que el submenú «Tràmits» funcioni:
+<ol>
+  <li><code>.desplegable</code>: <code>position: relative</code>.</li>
+  <li><code>.submenu</code>: <code>display: none</code>, <code>position: absolute</code>, <code>top: 100%</code>, <code>left: 0</code> i <code>z-index: 10</code>.</li>
+  <li><code>.submenu a</code>: <code>display: block</code>.</li>
+  <li>Una sola regla amb els selectors <code>.desplegable:hover .submenu</code> i <code>.desplegable:focus-within .submenu</code>: <code>display: block</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .menu {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+    padding: 8px;
+    list-style: none;
+    background: #1e293b;
+  }
+  .menu a {
+    padding: 10px 16px;
+    color: white;
+    text-decoration: none;
+  }
+  .submenu {
+    min-width: 200px;
+    margin: 0;
+    padding: 4px 0;
+    list-style: none;
+    background: #334155;
+  }
+&lt;/style&gt;
+
+&lt;ul class="menu"&gt;
+  &lt;li&gt;&lt;a href="#"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+  &lt;li class="desplegable"&gt;
+    &lt;a href="#"&gt;Tràmits ▾&lt;/a&gt;
+    &lt;ul class="submenu"&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Matrícula&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Beques&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Certificats&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;&lt;a href="#"&gt;Horaris&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p style="padding: 16px"&gt;Secretaria de l'Institut Exemple. Horari: de 9 a 13 h.&lt;/p&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Dos selectors a la mateixa regla, separats per una coma.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>La regla que mostra el submenú ha de ser més específica que la que l'amaga (ho és: té una pseudoclasse més).</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Prova-ho amb la tecla Tab a la vista prèvia.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .menu {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+    padding: 8px;
+    list-style: none;
+    background: #1e293b;
+  }
+  .menu a {
+    padding: 10px 16px;
+    color: white;
+    text-decoration: none;
+  }
+  .desplegable {
+    position: relative;
+  }
+  .submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 10;
+    min-width: 200px;
+    margin: 0;
+    padding: 4px 0;
+    list-style: none;
+    background: #334155;
+  }
+  .submenu a {
+    display: block;
+  }
+  .desplegable:hover .submenu,
+  .desplegable:focus-within .submenu {
+    display: block;
+  }
+&lt;/style&gt;
+
+&lt;ul class="menu"&gt;
+  &lt;li&gt;&lt;a href="#"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+  &lt;li class="desplegable"&gt;
+    &lt;a href="#"&gt;Tràmits ▾&lt;/a&gt;
+    &lt;ul class="submenu"&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Matrícula&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Beques&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Certificats&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;&lt;a href="#"&gt;Horaris&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p style="padding: 16px"&gt;Secretaria de l'Institut Exemple. Horari: de 9 a 13 h.&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> El submenú és fora del flux i es col·loca just a sota de «Tràmits», per sobre del paràgraf. S'obre amb el ratolí i també quan qualsevol dels seus enllaços rep el focus amb el teclat, gràcies a <code>:focus-within</code>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>1. Per què el pare del submenú necessita <code>position: relative</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Perquè el submenú absolut es col·loqui respecte a ell</label>
+          <label><input type="radio" name="q1" value="b"> Per amagar el submenú</label>
+          <label><input type="radio" name="q1" value="c"> Per l'especificitat</label>
+          <p class="explicacio">És el seu bloc contenidor.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Què aporta <code>:focus-within</code> en un desplegable?</legend>
+          <label><input type="radio" name="q2" value="a"> Que s'obri amb el teclat</label>
+          <label><input type="radio" name="q2" value="b"> Que s'obri més ràpid</label>
+          <label><input type="radio" name="q2" value="c"> Res, és el mateix que <code>:hover</code></label>
+          <p class="explicacio">S'activa quan qualsevol element de dins té el focus.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què significa <code>top: 100%</code> en el submenú?</legend>
+          <label><input type="radio" name="q3" value="a"> Que ocupa tota l'alçada</label>
+          <label><input type="radio" name="q3" value="b"> Que comença just a sota del pare</label>
+          <label><input type="radio" name="q3" value="c"> Que va a dalt de tot de la pàgina</label>
+          <p class="explicacio">El 100 % de l'alçada del bloc contenidor, des de dalt.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quin element HTML s'obre i es tanca amb un clic sense JavaScript?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>&lt;menu&gt;</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>&lt;details&gt;</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>&lt;nav&gt;</code></label>
+          <p class="explicacio">El text visible va a <code>&lt;summary&gt;</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://www.w3.org/WAI/tutorials/menus/flyout/">Menús de navegació amb submenús (W3C WAI)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Popover_API">API Popover (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details"><details></a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

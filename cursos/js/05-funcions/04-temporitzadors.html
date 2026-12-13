@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Temporitzadors · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Executar codi més tard o cada cert temps amb setTimeout i setInterval, aturar-los amb clearTimeout i clearInterval, i entendre per què els temps no són exactes.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-05-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Temporitzadors</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="50"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Executar una funció al cap d'un temps amb <code>setTimeout</code>.</li>
+          <li>Repetir una funció cada cert temps amb <code>setInterval</code>.</li>
+          <li>Aturar un temporitzador amb <code>clearTimeout</code> i <code>clearInterval</code>.</li>
+          <li>Saber que el temps és un mínim, no una hora exacta, i per què.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="settimeout">setTimeout: més tard, una vegada</h2>
+      <p><code>setTimeout</code> executa una funció <strong>una sola vegada</strong>, quan han passat com a mínim els mil·lisegons indicats:</p>
+      <pre><code>setTimeout(() =&gt; {
+  console.log("Ha passat un segon i mig");
+}, 1500);
+
+console.log("Això surt primer");</code></pre>
+      <ul>
+        <li>El primer argument és la <strong>funció</strong> que s'ha d'executar (sovint una funció fletxa).</li>
+        <li>El segon és el <strong>temps d'espera en mil·lisegons</strong> (1000 ms = 1 s). Si no el poses, val 0.</li>
+        <li>El programa <strong>no s'atura</strong> a esperar: continua amb la línia següent. Per això "Això surt primer" apareix abans.</li>
+      </ul>
+      <p>Pots passar una funció que ja tinguis, <strong>sense parèntesis</strong> (vols passar la funció, no cridar-la ara):</p>
+      <pre><code>function avisa() {
+  console.log("Temps!");
+}
+
+setTimeout(avisa, 2000);     // correcte
+setTimeout(avisa(), 2000);   // malament: crida avisa ara mateix</code></pre>
+      <p>Si la funció necessita arguments, posa'ls després del temps o fes servir una funció fletxa:</p>
+      <pre><code>setTimeout(saluda, 1000, "Laia");
+setTimeout(() =&gt; saluda("Laia"), 1000);</code></pre>
+      <h2 id="cleartimeout">Cancel·lar: clearTimeout</h2>
+      <p><code>setTimeout</code> torna un <strong>identificador</strong> (un número). Si el guardes, pots cancel·lar el temporitzador abans que s'executi:</p>
+      <pre><code>const id = setTimeout(() =&gt; console.log("No sortirà"), 3000);
+clearTimeout(id);</code></pre>
+      <h2 id="setinterval">setInterval: repetir</h2>
+      <p><code>setInterval</code> executa la funció <strong>cada</strong> cert temps, fins que l'atures amb <code>clearInterval</code>:</p>
+      <pre><code>let segons = 0;
+
+const id = setInterval(() =&gt; {
+  segons++;
+  console.log(segons);
+  if (segons === 5) {
+    clearInterval(id);   // s'atura després del 5
+  }
+}, 1000);</code></pre>
+      <p>Guarda sempre l'identificador: sense, no hi ha manera d'aturar l'interval.</p>
+      <h2 id="exacte">El temps no és exacte</h2>
+      <p>El número que passes és un <strong>temps mínim</strong>, no una cita exacta. Segons MDN, hi ha diversos motius perquè trigui més:</p>
+      <ul>
+        <li><strong>Només s'executa quan el codi actual ha acabat.</strong> JavaScript fa una cosa cada vegada. Quan arriba l'hora, la funció es posa a la cua i s'executa quan el codi que s'està executant acaba (aquest mecanisme s'anomena <strong>bucle d'esdeveniments</strong>, <em>event loop</em>). Per això un <code>setTimeout(..., 0)</code> no s'executa immediatament, sinó després del codi que l'ha programat.</li>
+        <li><strong>Mínim de 4 ms amb temporitzadors niats.</strong> Quan un temporitzador en programa un altre de manera repetida, a partir del cinquè nivell els navegadors apliquen un mínim de 4 ms.</li>
+        <li><strong>Pestanyes en segon pla.</strong> Per estalviar bateria, els navegadors alenteixen els temporitzadors de les pestanyes inactives (com a mínim 1 segon a Chrome i Firefox).</li>
+        <li><strong>Retard massa gran.</strong> El temps es guarda com un enter de 32 bits: per sobre de 2.147.483.647 ms (uns 24,8 dies) es desborda i el temporitzador s'executa immediatament.</li>
+      </ul>
+      <pre><code>console.log("1");
+setTimeout(() =&gt; console.log("3"), 0);
+console.log("2");
+// 1, 2, 3</code></pre>
+      <p>Per això, si has de mostrar un temps real (un cronòmetre, per exemple), no comptis voltes de l'interval: calcula la diferència amb <code>Date.now()</code> o <code>performance.now()</code>.</p>
+      <h2 id="recursiu">setTimeout encadenat</h2>
+      <p>Una alternativa a <code>setInterval</code> és que cada execució programi la següent:</p>
+      <pre><code>function tic() {
+  console.log("tic");
+  setTimeout(tic, 1000);
+}
+tic();</code></pre>
+      <p>La diferència: amb <code>setInterval</code>, si la tasca triga, les execucions poden quedar enganxades; amb <code>setTimeout</code> encadenat, sempre hi ha com a mínim el temps indicat <strong>entre el final d'una i l'inici de la següent</strong>.</p>
+      <h2 id="animacions">I per a animacions?</h2>
+      <p>Per moure coses a la pantalla, millor CSS (transicions i animacions) o <code>requestAnimationFrame</code>, que el navegador sincronitza amb el refresc de la pantalla. Els temporitzadors són per a esperes i tasques periòdiques: avisos, comptes enrere, comprovacions cada cert temps...</p>
+      <h2 id="string">No passis text</h2>
+      <p>Per compatibilitat antiga, <code>setTimeout</code> i <code>setInterval</code> accepten un text amb codi en lloc d'una funció (<code>setTimeout("avisa()", 1000)</code>). No ho facis: funciona com <code>eval</code>, és més lent i és un risc de seguretat. Passa sempre una funció.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Endevina l'ordre abans d'executar. Després canvia els temps.</p>
+      <div class="editor" data-titol="Prova-ho: l'ordre d'execució" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  console.log("A: inici");
+
+  setTimeout(() =&gt; console.log("B: després de 1000 ms"), 1000);
+  setTimeout(() =&gt; console.log("C: després de 0 ms"), 0);
+
+  console.log("D: final del codi");
+&lt;/script&gt;</textarea>
+      </div>
+      <p>L'interval actualitza l'hora cada segon. El botó l'atura.</p>
+      <div class="editor" data-titol="Prova-ho: un rellotge" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;p id="hora"&gt;--:--:--&lt;/p&gt;
+&lt;button id="atura"&gt;Atura&lt;/button&gt;
+
+&lt;script&gt;
+  function mostraHora() {
+    document.getElementById("hora").textContent =
+      new Date().toLocaleTimeString("ca-ES");
+  }
+
+  mostraHora();
+  const id = setInterval(mostraHora, 1000);
+
+  document.getElementById("atura").addEventListener("click", () =&gt; {
+    clearInterval(id);
+  });
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Si prems Cancel·la abans de 3 segons, l'avís no surt.</p>
+      <div class="editor" data-titol="Prova-ho: un avís que es pot cancel·lar" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;button id="programa"&gt;Programa l'avís&lt;/button&gt;
+&lt;button id="cancela"&gt;Cancel·la&lt;/button&gt;
+&lt;p id="estat"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  let idAvis = null;
+  const estat = document.getElementById("estat");
+
+  document.getElementById("programa").addEventListener("click", () =&gt; {
+    clearTimeout(idAvis);
+    estat.textContent = "L'avís sortirà d'aquí a 3 segons...";
+    idAvis = setTimeout(() =&gt; {
+      estat.textContent = "Avís: és l'hora del descans!";
+    }, 3000);
+  });
+
+  document.getElementById("cancela").addEventListener("click", () =&gt; {
+    clearTimeout(idAvis);
+    estat.textContent = "Avís cancel·lat";
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Cridar la funció en lloc de passar-la</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>setTimeout(avisa(), 1000);   // s'executa ara</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>setTimeout(avisa, 1000);
+// o bé
+setTimeout(() =&gt; avisa(), 1000);</code></pre>
+          <p>Amb parèntesis, la funció s'executa immediatament i <code>setTimeout</code> rep el que torna.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Temps en segons</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>setTimeout(avisa, 3);   // 3 mil·lisegons!</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>setTimeout(avisa, 3000);   // 3 segons</code></pre>
+          <p>El temps sempre és en mil·lisegons.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>No guardar l'identificador de l'interval</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>setInterval(() =&gt; { /* ... */ }, 1000);
+// ja no es pot aturar</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const id = setInterval(() =&gt; { /* ... */ }, 1000);
+// ...
+clearInterval(id);</code></pre>
+          <p>Sense l'identificador, l'interval no s'atura mai.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Crear un interval nou a cada clic</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>boto.addEventListener("click", () =&gt; {
+  setInterval(baixa, 1000);   // dos clics = el doble de ràpid
+});</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>boto.addEventListener("click", () =&gt; {
+  boto.disabled = true;
+  const id = setInterval(baixa, 1000);
+});</code></pre>
+          <p>Cada <code>setInterval</code> s'afegeix als que ja funcionen. Desactiva el botó o atura l'anterior.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>setTimeout(funció, ms)</code> executa la funció una vegada, al cap de com a mínim <code>ms</code> mil·lisegons.</li>
+          <li><code>setInterval(funció, ms)</code> la repeteix cada <code>ms</code> mil·lisegons.</li>
+          <li>Tots dos tornen un identificador per aturar-los amb <code>clearTimeout(id)</code> o <code>clearInterval(id)</code>.</li>
+          <li>Passa la funció sense parèntesis (o dins d'una funció fletxa).</li>
+          <li>El temps és un mínim: la funció espera que acabi el codi actual i pot trigar més.</li>
+          <li>Per a animacions, millor CSS o <code>requestAnimationFrame</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "document.querySelector(&#39;#boto&#39;).click(); document.querySelector(&#39;#compte&#39;).textContent.trim() === &#39;5&#39; &amp;&amp; document.querySelector(&#39;#boto&#39;).disabled === true", "missatge": "En prémer el botó es mostra 5 i el botó es desactiva"},
+          {"js": "document.querySelector(&#39;#compte&#39;).textContent.trim() === &#39;4&#39;", "espera": 1500, "missatge": "Al cap d&#39;un segon i mig es mostra 4"},
+          {"js": "document.querySelector(&#39;#compte&#39;).textContent.trim() === &#39;Temps!&#39; &amp;&amp; document.querySelector(&#39;#boto&#39;).disabled === false", "espera": 4000, "missatge": "Al cap de 5 segons es mostra «Temps!» i el botó es torna a activar"},
+          {"js": "document.querySelector(&#39;#compte&#39;).textContent.trim() === &#39;Temps!&#39;", "espera": 1500, "missatge": "Després de «Temps!» el compte s&#39;ha aturat (no segueix baixant)"},
+          {"patro": "setInterval(", "missatge": "Fas servir setInterval"},
+          {"patro": "clearInterval(", "missatge": "Atures l&#39;interval amb clearInterval"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Compte enrere</h3>
+        <p>Fes un compte enrere de 5 segons:</p>
+      <ol>
+        <li>En prémer el botó, <code>#compte</code> mostra <strong>5</strong> i el botó es <strong>desactiva</strong> (<code>disabled</code>), perquè no es puguin engegar dos comptes alhora.</li>
+        <li>Cada segon (<code>1000</code> ms), el número baixa: 4, 3, 2, 1.</li>
+        <li>Quan arriba a 0, <code>#compte</code> mostra <strong>Temps!</strong>, l'interval s'atura amb <code>clearInterval</code> i el botó es torna a activar.</li>
+      </ol>
+      <p>El comprovador triga uns 7 segons, perquè espera que el compte enrere acabi.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;p id="compte"&gt;Prem el botó&lt;/p&gt;
+&lt;button id="boto"&gt;Comença&lt;/button&gt;
+
+&lt;script&gt;
+  const boto = document.getElementById("boto");
+  const compte = document.getElementById("compte");
+
+  boto.addEventListener("click", () =&gt; {
+    // Escriu aquí el compte enrere
+
+  });
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Dins del clic: <code>let queda = 5;</code>, mostra'l a <code>compte.textContent</code> i posa <code>boto.disabled = true;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Després: <code>const id = setInterval(() =&gt; { ... }, 1000);</code>. A dins, resta 1 a <code>queda</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Dins de l'interval: si <code>queda === 0</code>, mostra «Temps!», fes <code>clearInterval(id)</code> i <code>boto.disabled = false</code>; si no, mostra <code>queda</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;p id="compte"&gt;Prem el botó&lt;/p&gt;
+&lt;button id="boto"&gt;Comença&lt;/button&gt;
+
+&lt;script&gt;
+  const boto = document.getElementById("boto");
+  const compte = document.getElementById("compte");
+
+  boto.addEventListener("click", () =&gt; {
+    let queda = 5;
+    compte.textContent = queda;
+    boto.disabled = true;
+
+    const id = setInterval(() =&gt; {
+      queda--;
+      if (queda === 0) {
+        compte.textContent = "Temps!";
+        clearInterval(id);
+        boto.disabled = false;
+      } else {
+        compte.textContent = queda;
+      }
+    }, 1000);
+  });
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Cada clic crea la seva variable <code>queda</code> i el seu interval. La funció de l'interval és una clausura: recorda <code>queda</code> i <code>id</code>. Cada segon resta 1; quan arriba a 0 mostra el missatge, atura l'interval amb el seu identificador i torna a activar el botó. Desactivar el botó evita que un segon clic posi en marxa un altre interval que baixaria el número el doble de ràpid.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què mostra <code>setTimeout(() =&gt; console.log('B'), 0); console.log('A');</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> B i després A</label>
+          <label><input type="radio" name="q1" value="b"> A i després B</label>
+          <label><input type="radio" name="q1" value="c"> Només A</label>
+          <label><input type="radio" name="q1" value="d"> Només B</label>
+          <p class="explicacio">La funció del temporitzador espera que acabi el codi actual, encara que el temps sigui 0.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Quant espera <code>setTimeout(f, 2)</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> 2 segons</label>
+          <label><input type="radio" name="q2" value="b"> 2 minuts</label>
+          <label><input type="radio" name="q2" value="c"> Com a mínim 2 mil·lisegons</label>
+          <label><input type="radio" name="q2" value="d"> Exactament 2 mil·lisegons</label>
+          <p class="explicacio">El temps és en mil·lisegons i és un mínim.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Com s'atura un <code>setInterval</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>clearInterval(id)</code> amb l'identificador que torna</label>
+          <label><input type="radio" name="q3" value="b"> <code>setInterval(null)</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>break</code></label>
+          <label><input type="radio" name="q3" value="d"> No es pot aturar</label>
+          <p class="explicacio">Cal guardar l'identificador que torna setInterval.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què passa amb <code>setTimeout(avisa(), 1000)</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> avisa s'executa al cap d'un segon</label>
+          <label><input type="radio" name="q4" value="b"> avisa s'executa ara mateix</label>
+          <label><input type="radio" name="q4" value="c"> Error de sintaxi</label>
+          <label><input type="radio" name="q4" value="d"> avisa no s'executa mai</label>
+          <p class="explicacio">Els parèntesis la criden immediatament.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Què és millor per a una animació fluida?</legend>
+          <label><input type="radio" name="q5" value="a"> <code>setInterval</code> cada 1 ms</label>
+          <label><input type="radio" name="q5" value="b"> CSS o <code>requestAnimationFrame</code></label>
+          <label><input type="radio" name="q5" value="c"> Un bucle <code>while</code></label>
+          <label><input type="radio" name="q5" value="d"> <code>setTimeout</code> amb 0</label>
+          <p class="explicacio">Es sincronitzen amb el refresc de la pantalla.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout">MDN: setTimeout()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval">MDN: setInterval()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/clearInterval">MDN: clearInterval()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model">MDN: El bucle d'esdeveniments</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

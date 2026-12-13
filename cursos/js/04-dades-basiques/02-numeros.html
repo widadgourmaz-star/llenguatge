@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Números · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Com guarda JavaScript els números, per què 0.1 + 0.2 no dona 0.3, NaN i Infinity, convertir textos en números amb Number, parseInt i parseFloat, arrodonir amb toFixed, formatar amb toLocaleString i BigInt.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-04-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Números</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="55"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Convertir textos en números amb <code>Number()</code>, <code>parseInt()</code> i <code>parseFloat()</code>, i saber-ne les diferències.</li>
+          <li>Detectar valors no vàlids amb <code>Number.isNaN()</code> i <code>Number.isFinite()</code>.</li>
+          <li>Arrodonir per mostrar amb <code>toFixed()</code> i formatar amb <code>toLocaleString()</code>.</li>
+          <li>Entendre els errors d'arrodoniment dels decimals i quan cal <code>BigInt</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="tipus">Un sol tipus de número</h2>
+      <p>A JavaScript, enters i decimals són del mateix tipus, <code>number</code>. Es guarden en un format de 64 bits (l'estàndard IEEE 754, <em>doble precisió</em>), que permet:</p>
+      <ul>
+        <li>Enters exactes fins a <strong>9.007.199.254.740.991</strong> (<code>Number.MAX_SAFE_INTEGER</code>).</li>
+        <li>Decimals amb unes 15 o 17 xifres significatives.</li>
+      </ul>
+      <pre><code>const enter = 42;
+const decimal = 3.14;
+const gran = 1.5e6;      // notació científica: 1.500.000
+const petit = 2e-3;      // 0.002
+const llegible = 1_000_000;   // els _ només ajuden a llegir (ES2021)</code></pre>
+      <h2 id="decimals">El problema dels decimals</h2>
+      <pre><code>0.1 + 0.2           // 0.30000000000000004
+0.1 + 0.2 === 0.3   // false</code></pre>
+      <p>No és un error de JavaScript: la majoria de decimals no es poden guardar exactament en binari, igual que 1/3 no es pot escriure exactament en decimal (0,3333...). Passa a gairebé tots els llenguatges. Conseqüències pràctiques:</p>
+      <ul>
+        <li><strong>Per mostrar</strong> un resultat, arrodoneix-lo: <code>(0.1 + 0.2).toFixed(2)</code> dona <code>"0.30"</code>.</li>
+        <li><strong>Per comparar</strong> decimals, no facis servir <code>===</code>; mira si la diferència és molt petita: <code>Math.abs(a - b) &lt; Number.EPSILON</code>.</li>
+        <li><strong>Per a diners</strong>, molts programes treballen en cèntims (enters): 12,50 € es guarda com <code>1250</code>.</li>
+      </ul>
+      <h2 id="especials">NaN i Infinity</h2>
+      <ul>
+        <li><strong><code>NaN</code></strong> (<em>Not a Number</em>) és el resultat d'una operació numèrica impossible: <code>"hola" * 2</code>, <code>Number("abc")</code>, <code>0 / 0</code>. Qualsevol càlcul amb <code>NaN</code> dona <code>NaN</code>.</li>
+        <li><strong><code>Infinity</code></strong> i <code>-Infinity</code> surten en dividir per zero (<code>5 / 0</code>) o en passar del número més gran possible.</li>
+      </ul>
+      <p><code>NaN</code> té una particularitat: <strong>no és igual a res, ni tan sols a si mateix</strong> (<code>NaN === NaN</code> és <code>false</code>). Per detectar-lo:</p>
+      <pre><code>Number.isNaN(valor)       // true només si és NaN
+Number.isFinite(valor)    // true si és un número normal (ni NaN ni Infinity)</code></pre>
+      <p>Existeix també la funció global <code>isNaN()</code>, més antiga, que primer converteix el valor: <code>isNaN("hola")</code> dona <code>true</code> encara que <code>"hola"</code> no sigui <code>NaN</code>. Fes servir les de <code>Number.</code>.</p>
+      <h2 id="convertir">De text a número</h2>
+      <p>El valor d'un camp de formulari, el text d'un element o una part d'una URL són sempre <strong>strings</strong>. Per calcular, cal convertir-los:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Text</th><th><code>Number(text)</code></th><th><code>parseInt(text)</code></th><th><code>parseFloat(text)</code></th></tr></thead>
+  <tbody>
+    <tr><td><code>"42"</code></td><td><code>42</code></td><td><code>42</code></td><td><code>42</code></td></tr>
+    <tr><td><code>"12.5"</code></td><td><code>12.5</code></td><td><code>12</code></td><td><code>12.5</code></td></tr>
+    <tr><td><code>"12px"</code></td><td><code>NaN</code></td><td><code>12</code></td><td><code>12</code></td></tr>
+    <tr><td><code>"12,5"</code></td><td><code>NaN</code></td><td><code>12</code></td><td><code>12</code></td></tr>
+    <tr><td><code>""</code> (buit)</td><td><code>0</code> (!)</td><td><code>NaN</code></td><td><code>NaN</code></td></tr>
+    <tr><td><code>"  7  "</code></td><td><code>7</code></td><td><code>7</code></td><td><code>7</code></td></tr>
+  </tbody>
+</table>
+</div>
+      <ul>
+        <li><strong><code>Number()</code></strong> exigeix que tot el text sigui un número (ignora els espais dels extrems). És el més estricte: si hi ha alguna cosa estranya, dona <code>NaN</code>, i així detectes l'error.</li>
+        <li><strong><code>parseInt()</code></strong> i <strong><code>parseFloat()</code></strong> llegeixen des del principi fins que troben un caràcter que no és un número, i es queden amb el que han llegit.</li>
+      </ul>
+      <p>Dues trampes: <code>Number("")</code> dona <code>0</code>, i els decimals amb <strong>coma</strong> no es reconeixen. Si l'usuari pot escriure <code>12,5</code>, substitueix la coma per un punt abans de convertir: <code>Number(text.replace(",", "."))</code>.</p>
+      <p><code>parseInt</code> té un segon paràmetre, la base: <code>parseInt("ff", 16)</code> és <code>255</code>.</p>
+      <h2 id="mostrar">De número a text</h2>
+      <pre><code>const preu = 45.375;
+
+preu.toFixed(2)          // "45.38": arrodonit a 2 decimals (és un string)
+(1234.5).toFixed(0)      // "1235"
+(255).toString(16)       // "ff": en hexadecimal
+(5).toString(2)          // "101": en binari</code></pre>
+      <p><code>toFixed()</code> és per <strong>mostrar</strong>: torna un text. No el facis servir enmig d'un càlcul.</p>
+      <p>Per mostrar números amb el format local (separador de milers, coma decimal, moneda), fes servir <code>toLocaleString</code> o <code>Intl.NumberFormat</code>:</p>
+      <pre><code>(1234.5).toLocaleString("ca-ES")                                     // "1.234,5"
+(1234.5).toLocaleString("ca-ES", { style: "currency", currency: "EUR" })   // "1.234,50 €"
+(0.215).toLocaleString("ca-ES", { style: "percent" })                // "22 %"</code></pre>
+      <h2 id="propietats">Propietats i mètodes de Number</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Nom</th><th>Què és</th></tr></thead>
+  <tbody>
+    <tr><td><code>Number.isInteger(x)</code></td><td><code>true</code> si és un enter</td></tr>
+    <tr><td><code>Number.isSafeInteger(x)</code></td><td><code>true</code> si és un enter exacte</td></tr>
+    <tr><td><code>Number.MAX_SAFE_INTEGER</code></td><td>L'enter exacte més gran (2<sup>53</sup> − 1)</td></tr>
+    <tr><td><code>Number.EPSILON</code></td><td>La diferència més petita entre 1 i el número següent</td></tr>
+    <tr><td><code>Number.MAX_VALUE</code></td><td>El número més gran (≈ 1,8 × 10<sup>308</sup>)</td></tr>
+  </tbody>
+</table>
+</div>
+      <h2 id="bigint">BigInt</h2>
+      <p>Per a enters més grans que <code>MAX_SAFE_INTEGER</code> hi ha el tipus <strong><code>bigint</code></strong> (ES2020). S'escriu amb una <code>n</code> al final o amb <code>BigInt()</code>:</p>
+      <pre><code>9007199254740991 + 2      // 9007199254740992: incorrecte!
+9007199254740991n + 2n    // 9007199254740993n: correcte
+
+BigInt("123456789012345678901234567890")</code></pre>
+      <p>No es poden barrejar <code>bigint</code> i <code>number</code> en una operació (<code>10n + 1</code> dona <code>TypeError</code>), i no tenen decimals (<code>7n / 2n</code> és <code>3n</code>). Serveixen per a identificadors molt llargs, criptografia o càlculs exactes amb enters enormes.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Mira la consola i prova altres operacions.</p>
+      <div class="editor" data-titol="Prova-ho: decimals i valors especials" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  console.log(0.1 + 0.2);
+  console.log((0.1 + 0.2).toFixed(2));
+  console.log(0.1 + 0.2 === 0.3);
+
+  console.log("hola" * 2, 5 / 0, -5 / 0);
+  console.log(NaN === NaN, Number.isNaN(NaN));
+  console.log(Number.isFinite(5 / 0));
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Canvia el text de la llista i observa les tres conversions.</p>
+      <div class="editor" data-titol="Prova-ho: convertir textos" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const textos = ["42", "12.5", "12px", "12,5", "", "  7  "];
+
+  for (const t of textos) {
+    console.log(`"${t}" →`, Number(t), parseInt(t), parseFloat(t));
+  }
+
+  console.log(Number("12,5".replace(",", ".")));
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Canvia l'idioma <code>ca-ES</code> per <code>en-US</code> o <code>de-DE</code>.</p>
+      <div class="editor" data-titol="Prova-ho: formatar números" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const preu = 1234.5;
+
+  console.log(preu.toFixed(2));
+  console.log(preu.toLocaleString("ca-ES"));
+  console.log(preu.toLocaleString("ca-ES", { style: "currency", currency: "EUR" }));
+  console.log((0.215).toLocaleString("ca-ES", { style: "percent" }));
+  console.log((255).toString(16), (5).toString(2));
+  console.log(9007199254740991 + 2, 9007199254740991n + 2n);
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Sumar textos de formulari</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const total = input1.value + input2.value;   // "23" en lloc de 5</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const total = Number(input1.value) + Number(input2.value);</code></pre>
+          <p>El valor d'un camp és un string.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Comparar amb NaN</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>if (valor === NaN) { ... }   // mai és cert</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>if (Number.isNaN(valor)) { ... }</code></pre>
+          <p><code>NaN</code> no és igual a res, ni a si mateix.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Comparar decimals amb ===</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>if (0.1 + 0.2 === 0.3) { ... }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>if (Math.abs(0.1 + 0.2 - 0.3) &lt; Number.EPSILON) { ... }</code></pre>
+          <p>Els decimals tenen petits errors d'arrodoniment.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Calcular amb el resultat de toFixed</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const iva = preu.toFixed(2) + 2;   // "10.002"</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const iva = preu + 2;
+console.log(iva.toFixed(2));</code></pre>
+          <p><code>toFixed</code> torna un text: fes-lo servir només per mostrar.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>No preveure el camp buit</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const n = Number(input.value);   // "" → 0</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const text = input.value.trim();
+const n = text === "" ? NaN : Number(text);</code></pre>
+          <p><code>Number("")</code> és 0, i semblaria un valor vàlid.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Enters i decimals són <code>number</code>; els decimals poden tenir errors petits (<code>0.1 + 0.2</code>).</li>
+          <li><code>NaN</code> surt d'operacions impossibles: detecta'l amb <code>Number.isNaN()</code>.</li>
+          <li><code>Number()</code> és estricte; <code>parseInt</code> i <code>parseFloat</code> llegeixen fins on poden.</li>
+          <li><code>Number("")</code> és 0 i la coma decimal no es reconeix: neteja el text abans.</li>
+          <li><code>toFixed(2)</code> arrodoneix per mostrar (torna text); <code>toLocaleString("ca-ES")</code> formata a la catalana.</li>
+          <li><code>bigint</code> (amb <code>n</code>) per a enters més grans que 2⁵³ − 1.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "(function(){document.querySelector(&#39;#preu&#39;).value=&#39;10&#39;;document.querySelector(&#39;#quantitat&#39;).value=&#39;3&#39;;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#total&#39;).textContent.trim();})() === &#39;36.30 €&#39;", "missatge": "Amb preu «10» i quantitat «3», el total és «36.30 €»"},
+          {"js": "(function(){document.querySelector(&#39;#preu&#39;).value=&#39;10,5&#39;;document.querySelector(&#39;#quantitat&#39;).value=&#39;2&#39;;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#total&#39;).textContent.trim();})() === &#39;25.41 €&#39;", "missatge": "Amb preu «10,5» i quantitat «2», el total és «25.41 €»"},
+          {"js": "(function(){document.querySelector(&#39;#preu&#39;).value=&#39;2.5&#39;;document.querySelector(&#39;#quantitat&#39;).value=&#39;4&#39;;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#total&#39;).textContent.trim();})() === &#39;12.10 €&#39;", "missatge": "Amb preu «2.5» i quantitat «4», el total és «12.10 €»"},
+          {"js": "(function(){document.querySelector(&#39;#preu&#39;).value=&#39;abc&#39;;document.querySelector(&#39;#quantitat&#39;).value=&#39;3&#39;;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#total&#39;).textContent.trim();})() === &#39;Introdueix un número vàlid&#39;", "missatge": "Amb preu «abc» i quantitat «3», el total és «Introdueix un número vàlid»"},
+          {"js": "(function(){document.querySelector(&#39;#preu&#39;).value=&#39;10&#39;;document.querySelector(&#39;#quantitat&#39;).value=&#39;&#39;;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#total&#39;).textContent.trim();})() === &#39;Introdueix un número vàlid&#39;", "missatge": "Amb preu «10» i quantitat «», el total és «Introdueix un número vàlid»"},
+          {"js": "(function(){document.querySelector(&#39;#preu&#39;).value=&#39;&#39;;document.querySelector(&#39;#quantitat&#39;).value=&#39;2&#39;;document.querySelector(&#39;#boto&#39;).click();return document.querySelector(&#39;#total&#39;).textContent.trim();})() === &#39;Introdueix un número vàlid&#39;", "missatge": "Amb preu «» i quantitat «2», el total és «Introdueix un número vàlid»"},
+          {"patro": "toFixed(2)", "missatge": "Arrodoneixes a dos decimals amb toFixed(2)"},
+          {"patro": "Number.isNaN", "missatge": "Detectes els valors no vàlids amb Number.isNaN"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Calculadora de preu amb IVA</h3>
+        <p>Completa el codi perquè, en prémer el botó, <code>#total</code> mostri el <strong>preu × quantitat amb un 21 % d'IVA</strong>, amb dos decimals i el símbol de l'euro. Per exemple, preu <code>10</code> i quantitat <code>3</code> donen <strong>36.30 €</strong>.</p>
+      <ul>
+        <li>El preu es pot escriure amb punt o amb <strong>coma</strong> (<code>10,5</code>).</li>
+        <li>Si el preu o la quantitat no són números vàlids, o el camp és buit, mostra <strong>Introdueix un número vàlid</strong>. Detecta els valors no vàlids amb <code>Number.isNaN</code>.</li>
+      </ul>
+      <p>Arrodoneix el total amb <code>toFixed(2)</code>.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;label for="preu"&gt;Preu (€):&lt;/label&gt;
+&lt;input type="text" id="preu" value="10"&gt;
+&lt;label for="quantitat"&gt;Quantitat:&lt;/label&gt;
+&lt;input type="text" id="quantitat" value="3"&gt;
+&lt;button id="boto"&gt;Calcula&lt;/button&gt;
+&lt;p&gt;Total amb IVA: &lt;strong id="total"&gt;&lt;/strong&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const IVA = 0.21;
+
+  document.getElementById("boto").addEventListener("click", function () {
+    const textPreu = document.getElementById("preu").value.trim();
+    const textQuantitat = document.getElementById("quantitat").value.trim();
+    const sortida = document.getElementById("total");
+
+    // Converteix els textos en números, comprova'ls i mostra el resultat
+
+  });
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Preu: <code>const preu = textPreu === "" ? NaN : Number(textPreu.replace(",", "."));</code> i el mateix per a la quantitat.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Si <code>Number.isNaN(preu) || Number.isNaN(quantitat)</code>, mostra el missatge d'error i fes <code>return;</code> per no continuar.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>El total és <code>preu * quantitat * (1 + IVA)</code>, i es mostra amb <code>total.toFixed(2) + " €"</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;label for="preu"&gt;Preu (€):&lt;/label&gt;
+&lt;input type="text" id="preu" value="10"&gt;
+&lt;label for="quantitat"&gt;Quantitat:&lt;/label&gt;
+&lt;input type="text" id="quantitat" value="3"&gt;
+&lt;button id="boto"&gt;Calcula&lt;/button&gt;
+&lt;p&gt;Total amb IVA: &lt;strong id="total"&gt;&lt;/strong&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const IVA = 0.21;
+
+  document.getElementById("boto").addEventListener("click", function () {
+    const textPreu = document.getElementById("preu").value.trim();
+    const textQuantitat = document.getElementById("quantitat").value.trim();
+    const sortida = document.getElementById("total");
+
+    const preu = textPreu === "" ? NaN : Number(textPreu.replace(",", "."));
+    const quantitat = textQuantitat === "" ? NaN : Number(textQuantitat.replace(",", "."));
+
+    if (Number.isNaN(preu) || Number.isNaN(quantitat)) {
+      sortida.textContent = "Introdueix un número vàlid";
+      return;
+    }
+
+    const total = preu * quantitat * (1 + IVA);
+    sortida.textContent = total.toFixed(2) + " €";
+  });
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Els camps buits es converteixen en <code>NaN</code> a propòsit, perquè <code>Number("")</code> donaria 0. La coma es canvia per un punt abans de convertir. Si algun valor és <code>NaN</code>, es mostra el missatge i <code>return</code> atura la funció. Al final, <code>toFixed(2)</code> arrodoneix només per mostrar el resultat.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què dona <code>0.1 + 0.2 === 0.3</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> true</label>
+          <label><input type="radio" name="q1" value="b"> false</label>
+          <label><input type="radio" name="q1" value="c"> NaN</label>
+          <label><input type="radio" name="q1" value="d"> Un error</label>
+          <p class="explicacio">0.1 + 0.2 dona 0.30000000000000004.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Què dona <code>Number("12px")</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> 12</label>
+          <label><input type="radio" name="q2" value="b"> "12"</label>
+          <label><input type="radio" name="q2" value="c"> NaN</label>
+          <label><input type="radio" name="q2" value="d"> 0</label>
+          <p class="explicacio"><code>Number</code> exigeix que tot el text sigui un número. <code>parseInt</code> donaria 12.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Com comproves si <code>x</code> és NaN?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>x === NaN</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>Number.isNaN(x)</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>x == NaN</code></label>
+          <label><input type="radio" name="q3" value="d"> <code>typeof x === "NaN"</code></label>
+          <p class="explicacio">NaN no és igual a res.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què torna <code>(3.14159).toFixed(2)</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> El número 3.14</label>
+          <label><input type="radio" name="q4" value="b"> El text "3.14"</label>
+          <label><input type="radio" name="q4" value="c"> 3</label>
+          <label><input type="radio" name="q4" value="d"> "3.15"</label>
+          <p class="explicacio"><code>toFixed</code> torna un string.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Quant val <code>Number("")</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> NaN</label>
+          <label><input type="radio" name="q5" value="b"> 0</label>
+          <label><input type="radio" name="q5" value="c"> undefined</label>
+          <label><input type="radio" name="q5" value="d"> ""</label>
+          <p class="explicacio">Per això cal comprovar a part si el camp és buit.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number">MDN: Number</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Numbers_and_strings">MDN: Números i strings (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat">MDN: Intl.NumberFormat</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

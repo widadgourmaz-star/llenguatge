@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Operadors · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Els operadors aritmètics, d&#x27;assignació, de text, de comparació i lògics. Prioritat, el residu %, la potència **, l&#x27;increment ++, les conversions automàtiques de tipus i per què cal fer servir === i no ==.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-02-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Operadors</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="55"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Calcular amb <code>+ - * / % **</code> i controlar la prioritat amb parèntesis.</li>
+          <li>Fer servir les assignacions abreujades (<code>+=</code>, <code>-=</code>...) i l'increment <code>++</code>.</li>
+          <li>Preveure què passa quan <code>+</code> barreja textos i números.</li>
+          <li>Comparar amb <code>===</code> i <code>!==</code> i combinar condicions amb <code>&amp;&amp;</code>, <code>||</code> i <code>!</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="aritmetics">Operadors aritmètics</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Operador</th><th>Què fa</th><th>Exemple</th><th>Resultat</th></tr></thead>
+  <tbody>
+    <tr><td><code>+</code></td><td>Suma</td><td><code>7 + 2</code></td><td><code>9</code></td></tr>
+    <tr><td><code>-</code></td><td>Resta</td><td><code>7 - 2</code></td><td><code>5</code></td></tr>
+    <tr><td><code>*</code></td><td>Multiplicació</td><td><code>7 * 2</code></td><td><code>14</code></td></tr>
+    <tr><td><code>/</code></td><td>Divisió (amb decimals)</td><td><code>7 / 2</code></td><td><code>3.5</code></td></tr>
+    <tr><td><code>%</code></td><td>Residu de la divisió</td><td><code>7 % 2</code></td><td><code>1</code></td></tr>
+    <tr><td><code>**</code></td><td>Potència</td><td><code>7 ** 2</code></td><td><code>49</code></td></tr>
+  </tbody>
+</table>
+</div>
+      <p>El <strong>residu</strong> <code>%</code> és més útil del que sembla: <code>n % 2</code> és <code>0</code> si <code>n</code> és parell; <code>minuts % 60</code> dona els minuts que sobren després de fer hores.</p>
+      <h2 id="prioritat">Prioritat</h2>
+      <p>Com a matemàtiques: primer <code>**</code>, després <code>*</code>, <code>/</code> i <code>%</code>, i al final <code>+</code> i <code>-</code>. Si tenen la mateixa prioritat, d'esquerra a dreta. Els parèntesis canvien l'ordre:</p>
+      <pre><code>2 + 3 * 4       // 14
+(2 + 3) * 4     // 20
+(7 + 8) / 2     // 7.5: la mitjana necessita parèntesis</code></pre>
+      <p>Davant del dubte, posa parèntesis: no fan cap mal i el codi s'entén millor.</p>
+      <h2 id="assignacio">Assignació abreujada</h2>
+      <p>Fer una operació amb una variable i guardar-hi el resultat és tan habitual que té una forma curta:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Forma curta</th><th>Equival a</th></tr></thead>
+  <tbody>
+    <tr><td><code>x += 5</code></td><td><code>x = x + 5</code></td></tr>
+    <tr><td><code>x -= 5</code></td><td><code>x = x - 5</code></td></tr>
+    <tr><td><code>x *= 5</code></td><td><code>x = x * 5</code></td></tr>
+    <tr><td><code>x /= 5</code></td><td><code>x = x / 5</code></td></tr>
+    <tr><td><code>x %= 5</code></td><td><code>x = x % 5</code></td></tr>
+    <tr><td><code>x **= 2</code></td><td><code>x = x ** 2</code></td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Per sumar o restar 1 hi ha <code>++</code> i <code>--</code>: <code>punts++</code> suma 1 a <code>punts</code>. Si ho fas servir dins d'una altra expressió, importa on va: <code>x++</code> torna el valor <strong>d'abans</strong> de sumar i <code>++x</code>, el <strong>de després</strong>. Per evitar confusions, fes-lo servir sol, en una línia pròpia.</p>
+      <pre><code>let punts = 10;
+punts += 5;    // 15
+punts++;       // 16
+punts *= 2;    // 32</code></pre>
+      <h2 id="text">Amb textos: + enganxa</h2>
+      <p>Amb strings, <code>+</code> <strong>enganxa</strong> (concatena) els textos. <code>+=</code> afegeix text al final:</p>
+      <pre><code>let nom = "Marta" + " " + "Vidal";   // "Marta Vidal"
+let frase = "Hola";
+frase += ", món";                     // "Hola, món"</code></pre>
+      <p>Si <code>+</code> troba un text i un número, <strong>converteix el número en text</strong> i els enganxa. Els altres operadors fan el contrari: intenten convertir el text en número.</p>
+      <pre><code>"5" + 2        // "52"  (enganxa)
+5 + 2 + "€"    // "7€"  (d'esquerra a dreta: primer 5 + 2, després enganxa)
+"€" + 5 + 2    // "€52"
+"5" - 2        // 3     (converteix "5" en 5)
+"5" * "2"      // 10
+"hola" * 2     // NaN   (no és un número)</code></pre>
+      <p>Aquestes conversions automàtiques són una font d'errors típica, sobretot amb dades de formularis, que sempre són text. A la lliçó de números veuràs com convertir un text en número a propòsit amb <code>Number()</code>.</p>
+      <h2 id="comparacio">Comparació</h2>
+      <p>Els operadors de comparació donen <code>true</code> o <code>false</code>:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Operador</th><th>Vol dir</th><th>Exemple (amb <code>nota = 7</code>)</th></tr></thead>
+  <tbody>
+    <tr><td><code>===</code></td><td>Igual (valor i tipus)</td><td><code>nota === 7</code> → <code>true</code></td></tr>
+    <tr><td><code>!==</code></td><td>Diferent (valor o tipus)</td><td><code>nota !== 7</code> → <code>false</code></td></tr>
+    <tr><td><code>&gt;</code> <code>&lt;</code></td><td>Més gran, més petit</td><td><code>nota &gt; 5</code> → <code>true</code></td></tr>
+    <tr><td><code>&gt;=</code> <code>&lt;=</code></td><td>Més gran o igual, més petit o igual</td><td><code>nota &lt;= 7</code> → <code>true</code></td></tr>
+  </tbody>
+</table>
+</div>
+      <p>També existeixen <code>==</code> i <code>!=</code>, que <strong>converteixen els tipus abans de comparar</strong>, amb resultats sorprenents:</p>
+      <pre><code>7 === "7"      // false: un és número i l'altre text
+7 == "7"       // true:  converteix "7" en 7
+0 == ""        // true
+null == undefined   // true</code></pre>
+      <div class="caixa caixa-avis">
+Fes servir sempre <strong><code>===</code></strong> i <strong><code>!==</code></strong>. El codi és més previsible i és el que recomanen les guies d'estil i eines com ESLint.
+</div>
+      <p>Els textos es comparen caràcter a caràcter, segons el codi Unicode de cada lletra: <code>"a" &lt; "b"</code> és <code>true</code>, però <code>"Z" &lt; "a"</code> també (les majúscules van abans), i <code>"10" &lt; "9"</code> és <code>true</code> perquè es compara <code>"1"</code> amb <code>"9"</code>. Per comparar números, assegura't que són números.</p>
+      <h2 id="logics">Operadors lògics</h2>
+      <p>Serveixen per combinar condicions:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Operador</th><th>Nom</th><th>És <code>true</code> quan...</th><th>Exemple</th></tr></thead>
+  <tbody>
+    <tr><td><code>&amp;&amp;</code></td><td>I</td><td>Les dues condicions són certes</td><td><code>nota &gt;= 5 &amp;&amp; assistencia &gt;= 80</code></td></tr>
+    <tr><td><code>||</code></td><td>O</td><td>Almenys una és certa</td><td><code>esDissabte || esDiumenge</code></td></tr>
+    <tr><td><code>!</code></td><td>No</td><td>La condició és falsa</td><td><code>!esFestiu</code></td></tr>
+  </tbody>
+</table>
+</div>
+      <p><code>&amp;&amp;</code> i <code>||</code> deixen d'avaluar tan aviat com saben el resultat: si la primera condició d'un <code>&amp;&amp;</code> és falsa, la segona ni es mira. Ho aprofitaràs a la lliçó d'<code>if</code>, on també veuràs l'operador condicional <code>? :</code> i <code>??</code>.</p>
+      <h2 id="typeof">Altres operadors</h2>
+      <p>Ja coneixes <code>typeof</code>, que dona el tipus d'un valor. Més endavant veuràs <code>instanceof</code> (classes), <code>in</code> (objectes) i <code>delete</code> (propietats). La taula completa de prioritats és a MDN.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia els números i prediu el resultat abans d'executar.</p>
+      <div class="editor" data-titol="Prova-ho: aritmètica i prioritat" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  console.log(2 + 3 * 4);
+  console.log((2 + 3) * 4);
+  console.log(7 / 2, 7 % 2, 7 ** 2);
+  console.log("Parell?", 10 % 2 === 0);
+
+  let punts = 10;
+  punts += 5;
+  punts++;
+  console.log("Punts:", punts);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Endevina cada resultat abans de mirar la consola.</p>
+      <div class="editor" data-titol="Prova-ho: textos i números barrejats" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  console.log("5" + 2);
+  console.log(5 + 2 + "€");
+  console.log("€" + 5 + 2);
+  console.log("5" - 2);
+  console.log("5" * "2");
+  console.log("hola" * 2);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Fixa't en les diferències entre les dues columnes.</p>
+      <div class="editor" data-titol="Prova-ho: === contra ==" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  console.log(7 === "7", 7 == "7");
+  console.log(0 === "", 0 == "");
+  console.log(null === undefined, null == undefined);
+  console.log("Z" &lt; "a", "10" &lt; "9", 10 &lt; 9);
+
+  let nota = 7;
+  let assistencia = 85;
+  console.log("Aprova:", nota &gt;= 5 &amp;&amp; assistencia &gt;= 80);
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar els parèntesis en una mitjana</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>let mitjana = nota1 + nota2 / 2;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>let mitjana = (nota1 + nota2) / 2;</code></pre>
+          <p>La divisió es fa abans que la suma.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Sumar números que són textos</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>let total = "10" + 5;   // "105"</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>let total = Number("10") + 5;   // 15</code></pre>
+          <p>Amb un text, <code>+</code> enganxa.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir == en lloc de ===</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>if (resposta == 0) { ... }   // també és cert amb ""</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>if (resposta === 0) { ... }</code></pre>
+          <p><code>==</code> converteix els tipus i dona resultats inesperats.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Confondre = amb ===</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>if (nota = 10) { ... }   // assigna 10!</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>if (nota === 10) { ... }</code></pre>
+          <p>Un sol <code>=</code> assigna; per comparar en calen tres.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Comparar números guardats com a text</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>"10" &lt; "9"   // true</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>10 &lt; 9       // false</code></pre>
+          <p>Els textos es comparen lletra a lletra.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Aritmètics: <code>+ - * / % **</code>; <code>%</code> és el residu.</li>
+          <li>Prioritat: <code>**</code>, després <code>* / %</code>, després <code>+ -</code>; els parèntesis manen.</li>
+          <li>Abreujats: <code>x += 5</code>, <code>x -= 5</code>...; <code>x++</code> suma 1.</li>
+          <li>Amb un text, <code>+</code> enganxa; <code>- * /</code> converteixen el text en número.</li>
+          <li>Compara amb <code>===</code> i <code>!==</code>, mai amb <code>==</code>.</li>
+          <li>Lògics: <code>&amp;&amp;</code> (i), <code>||</code> (o), <code>!</code> (no).</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "hores === 2 &amp;&amp; minuts === 15", "missatge": "hores val 2 i minuts val 15"},
+          {"consola": "135 minuts són 2 h i 15 min", "exacte": true, "missatge": "La consola mostra «135 minuts són 2 h i 15 min»"},
+          {"consola": "Més de dues hores: true", "exacte": true, "missatge": "La consola mostra «Més de dues hores: true»"},
+          {"js": "mesDeDuesHores === true", "missatge": "mesDeDuesHores és el booleà true"},
+          {"patro": "totalMinuts % 60", "missatge": "Els minuts es calculen amb totalMinuts % 60"},
+          {"patro": "/ 60", "missatge": "Les hores es calculen dividint entre 60"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Converteix minuts en hores i minuts</h3>
+        <p>Una sortida de l'institut dura <strong>135 minuts</strong>. Calcula quantes hores i minuts són i mostra-ho a la consola:</p>
+      <ol>
+        <li><code>minuts</code>: els minuts que sobren després de fer hores. Fes servir el residu <code>%</code>.</li>
+        <li><code>hores</code>: les hores completes. Pista: als minuts totals, treu-hi els que sobren i divideix entre 60.</li>
+        <li>Mostra <strong>135 minuts són 2 h i 15 min</strong>, construint el text amb les variables.</li>
+        <li>Mostra <strong>Més de dues hores: true</strong>, calculant el booleà amb un operador de comparació.</li>
+      </ol>
+      <p>El codi ha de funcionar amb qualsevol valor de <code>totalMinuts</code>: no escriguis 2 ni 15 a mà.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  const totalMinuts = 135;
+
+  const minuts = ;
+  const hores = ;
+  const mesDeDuesHores = ;
+
+  console.log();
+  console.log();
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>const minuts = totalMinuts % 60;</code> dona 15.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>const hores = (totalMinuts - minuts) / 60;</code> dona 2. Calen els parèntesis.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Per al text: <code>totalMinuts + " minuts són " + hores + " h i " + minuts + " min"</code>. Per al booleà: <code>totalMinuts &gt; 120</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  const totalMinuts = 135;
+
+  const minuts = totalMinuts % 60;
+  const hores = (totalMinuts - minuts) / 60;
+  const mesDeDuesHores = totalMinuts &gt; 120;
+
+  console.log(totalMinuts + " minuts són " + hores + " h i " + minuts + " min");
+  console.log("Més de dues hores: " + mesDeDuesHores);
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> El residu de dividir entre 60 són els minuts que no arriben a fer una hora. Si els restes del total, queda un múltiple de 60, i en dividir-lo surten les hores exactes, sense decimals. La comparació <code>&gt;</code> dona directament un booleà, i en enganxar-lo a un text es converteix en <code>"true"</code>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quant dona <code>2 + 3 * 4</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> 20</label>
+          <label><input type="radio" name="q1" value="b"> 14</label>
+          <label><input type="radio" name="q1" value="c"> 24</label>
+          <label><input type="radio" name="q1" value="d"> 9</label>
+          <p class="explicacio">La multiplicació es fa abans: 2 + 12.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Quant dona <code>17 % 5</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> 3.4</label>
+          <label><input type="radio" name="q2" value="b"> 3</label>
+          <label><input type="radio" name="q2" value="c"> 2</label>
+          <label><input type="radio" name="q2" value="d"> 85</label>
+          <p class="explicacio">17 entre 5 dona 3 i sobren 2.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què dona <code>"5" + 3</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> 8</label>
+          <label><input type="radio" name="q3" value="b"> "53"</label>
+          <label><input type="radio" name="q3" value="c"> NaN</label>
+          <label><input type="radio" name="q3" value="d"> Un error</label>
+          <p class="explicacio">Amb un text, <code>+</code> enganxa.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Què dona <code>"5" - 3</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> 2</label>
+          <label><input type="radio" name="q4" value="b"> "53"</label>
+          <label><input type="radio" name="q4" value="c"> "5-3"</label>
+          <label><input type="radio" name="q4" value="d"> NaN</label>
+          <p class="explicacio"><code>-</code> converteix el text en número.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Quin és el resultat de <code>7 === "7"</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> true</label>
+          <label><input type="radio" name="q5" value="b"> false</label>
+          <label><input type="radio" name="q5" value="c"> Un error</label>
+          <label><input type="radio" name="q5" value="d"> undefined</label>
+          <p class="explicacio"><code>===</code> també compara el tipus: un és number i l'altre string.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>6. Quan és certa la condició <code>a &amp;&amp; b</code>?</legend>
+          <label><input type="radio" name="q6" value="a"> Quan a o b és cert</label>
+          <label><input type="radio" name="q6" value="b"> Només quan a i b són certs</label>
+          <label><input type="radio" name="q6" value="c"> Quan cap no és cert</label>
+          <label><input type="radio" name="q6" value="d"> Sempre</label>
+          <p class="explicacio"><code>&amp;&amp;</code> és la «i» lògica.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators">MDN: Expressions i operadors (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence">MDN: Prioritat dels operadors</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness">MDN: Igualtat i semblança (== i ===)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seguretat · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Seguretat des de l&#x27;HTML: per què no et pots refiar del navegador, l&#x27;atac XSS i com evitar-lo (textContent, sanejar, res d&#x27;onclick), la Content Security Policy, enllaços amb target=&quot;_blank&quot; i noreferrer, iframes amb sandbox, la integritat de recursos (SRI) i formularis segurs.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-12-08">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Seguretat</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="45"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Per què el codi del navegador no és de fiar i què s'ha de fer sempre al servidor.</li>
+          <li>Què és un atac XSS i com evitar-lo des de l'HTML i el JavaScript.</li>
+          <li>Què és la Content Security Policy (CSP) i com es declara.</li>
+          <li>Com protegir enllaços, iframes i recursos externs (<code>rel</code>, <code>sandbox</code>, <code>integrity</code>).</li>
+          <li>Com fer formularis més segurs.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="principi">El principi bàsic: no et refiïs del navegador</h2>
+      <p>Tot el que envies al navegador (HTML, CSS, JavaScript) l'usuari ho pot <strong>veure i modificar</strong> amb les eines de desenvolupament. Per tant:</p>
+      <ul>
+  <li><strong>No hi posis secrets</strong>: contrasenyes, claus d'API privades, dades d'altres usuaris. Si són al codi de la pàgina, són públiques.</li>
+  <li><strong>La validació del formulari al navegador és per comoditat</strong>, no per seguretat: qualsevol pot treure un <code>required</code> o enviar dades directament al servidor. El servidor ho ha de tornar a comprovar tot.</li>
+  <li><strong>Fes servir HTTPS</strong> a tota la web. Sense, les dades viatgen sense xifrar i es poden llegir o modificar pel camí. Els navegadors bloquegen o avisen quan una pàgina HTTPS carrega recursos per HTTP (contingut mixt).</li>
+</ul>
+      <h2 id="xss">L'atac XSS</h2>
+      <p>Un atac <strong>XSS</strong> (<em>cross-site scripting</em>) és aconseguir que una web executi codi d'un atacant com si fos seu. Llavors l'atacant pot fer el que faria la pàgina: llegir dades, fer peticions en nom de l'usuari, canviar el contingut...</p>
+      <p>Passa quan la pàgina posa <strong>dades de l'usuari dins de l'HTML</strong> sense precaucions. Per exemple, una pàgina que llegeix el nom de la URL i el mostra amb <code>innerHTML</code>:</p>
+      <pre><code>// https://www.exemple.cat/benvinguda?nom=Marta
+const nom = new URLSearchParams(location.search).get("nom");
+document.getElementById("hola").innerHTML = "Hola, " + nom + "!";</code></pre>
+      <p>Si algú envia aquest enllaç a una víctima, el «nom» és codi:</p>
+      <pre><code>https://www.exemple.cat/benvinguda?nom=&lt;img src=x onerror="robaDades()"&gt;</code></pre>
+      <p>La imatge no es pot carregar, salta l'<code>onerror</code> i s'executa el codi de l'atacant dins de la web. (Un <code>&lt;script&gt;</code> inserit amb <code>innerHTML</code> no s'executa, però els atributs d'esdeveniment com <code>onerror</code> sí.)</p>
+      <h2 id="evitar-xss">Com evitar l'XSS</h2>
+      <ol>
+  <li><strong>Posa el text com a text</strong>: <code>textContent</code> en lloc d'<code>innerHTML</code>. El navegador el mostra tal com és, sense interpretar-lo.</li>
+  <li><strong>Construeix l'HTML amb el DOM</strong>: <code>createElement</code>, <code>textContent</code>, <code>setAttribute</code>, <code>append</code>.</li>
+  <li><strong>Si de debò has de mostrar HTML de l'usuari</strong> (per exemple, d'un editor de text), saneja'l primer amb una llibreria especialitzada com DOMPurify, que treu els <code>&lt;script&gt;</code>, els <code>onerror</code> i companyia.</li>
+  <li><strong>Al servidor</strong>, fes servir sistemes de plantilles que escapin les dades (converteixen <code>&lt;</code> en <code>&amp;lt;</code>, etc.).</li>
+  <li><strong>No posis JavaScript dins de l'HTML</strong>: res d'atributs <code>onclick="..."</code> ni d'enllaços <code>href="javascript:..."</code>. A més de ser una mala pràctica, impedeixen fer servir una CSP estricta.</li>
+</ol>
+      <h2 id="csp">Content Security Policy (CSP)</h2>
+      <p>La <strong>CSP</strong> és una política que la web envia al navegador per dir-li <strong>d'on pot carregar recursos</strong> i, sobretot, quin JavaScript pot executar. Si tot i així s'hi cola codi, el navegador no l'executa. Es declara amb una capçalera HTTP del servidor (la manera recomanada):</p>
+      <pre><code>Content-Security-Policy: default-src 'self'; img-src 'self' https://imatges.exemple.cat</code></pre>
+      <p>O, per a webs estàtiques, amb un <code>&lt;meta&gt;</code> al <code>&lt;head&gt;</code> (que no admet totes les opcions de la CSP):</p>
+      <pre><code>&lt;meta http-equiv="Content-Security-Policy" content="default-src 'self'"&gt;</code></pre>
+      <ul>
+  <li><code>default-src 'self'</code>: per defecte, només recursos del mateix origen.</li>
+  <li><code>img-src</code>, <code>script-src</code>, <code>style-src</code>...: excepcions per a cada tipus de recurs.</li>
+  <li>Amb una CSP així, el <strong>JavaScript en línia queda bloquejat</strong>: els <code>&lt;script&gt;</code> amb codi a dins, els atributs <code>onclick</code> i els enllaços <code>javascript:</code>. Per això cal tenir el JavaScript en fitxers externs. Afegir <code>'unsafe-inline'</code> ho torna a permetre, però anul·la bona part de la protecció.</li>
+</ul>
+      <p>Per provar una política sense trencar res, el servidor pot enviar <code>Content-Security-Policy-Report-Only</code>: el navegador només informa de què hauria bloquejat.</p>
+      <h2 id="enllacos">Enllaços que obren una pestanya nova</h2>
+      <p>Una pàgina oberta amb <code>target="_blank"</code> podria accedir a la pàgina que l'ha obert a través de <code>window.opener</code>. Avui, <code>target="_blank"</code> ja es comporta com si portés <code>rel="noopener"</code>, que talla aquest accés. Si a més no vols que la web de destinació sàpiga des d'on ve l'usuari (la capçalera <code>Referer</code>), afegeix <code>noreferrer</code>:</p>
+      <pre><code>&lt;a href="https://www.exemple.org" target="_blank" rel="noopener noreferrer"&gt;Web externa&lt;/a&gt;</code></pre>
+      <p>Amb l'atribut <code>referrerpolicy</code> (a <code>&lt;a&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;iframe&gt;</code>...) o un <code>&lt;meta name="referrer"&gt;</code> pots controlar la informació que s'envia.</p>
+      <h2 id="iframes">Iframes</h2>
+      <ul>
+  <li><strong>Contingut d'altres dins de la teva web</strong>: l'atribut <code>sandbox</code> li treu permisos (scripts, formularis, finestres emergents...). Afegeix només els que calguin: <code>sandbox="allow-scripts"</code>. Ho vas veure a la lliçó <a href="../07-interactius/02-iframes.html">Iframes</a>.</li>
+  <li><strong>La teva web dins de la d'altres</strong>: una web maliciosa podria carregar la teva en un iframe invisible i fer que l'usuari hi cliqui sense saber-ho (<em>clickjacking</em>). Per evitar-ho, el servidor envia la directiva CSP <code>frame-ancestors</code> (o la capçalera antiga <code>X-Frame-Options</code>). <code>frame-ancestors</code> no funciona amb <code>&lt;meta&gt;</code>.</li>
+</ul>
+      <h2 id="sri">Recursos externs: integritat (SRI)</h2>
+      <p>Si carregues un script o un CSS d'un servidor extern (una CDN), i algú el modifica, el codi maliciós s'executa a la teva web. Amb l'atribut <code>integrity</code> indiques el <strong>resum criptogràfic</strong> (<em>hash</em>) del fitxer que esperes; si no coincideix, el navegador no el carrega:</p>
+      <pre><code>&lt;script src="https://cdn.exemple.org/llibreria.min.js"
+        integrity="sha384-...el resum del fitxer..."
+        crossorigin="anonymous"&gt;&lt;/script&gt;</code></pre>
+      <p>Les CDN solen donar el codi amb el resum ja posat. També el pots calcular tu: <code>openssl dgst -sha384 -binary llibreria.min.js | openssl base64 -A</code>. Cal l'atribut <code>crossorigin</code>, perquè la comprovació es fa amb CORS.</p>
+      <h2 id="formularis">Formularis</h2>
+      <ul>
+  <li>Envia les dades sensibles amb <code>method="post"</code> i a una adreça <code>https://</code>. Amb <code>get</code>, les dades van a la URL i queden a l'historial i als registres dels servidors.</li>
+  <li>Fes servir <code>type="password"</code> i l'<code>autocomplete</code> adequat (<code>current-password</code> per iniciar sessió, <code>new-password</code> per crear-ne una): ajuda els gestors de contrasenyes, que permeten tenir contrasenyes llargues i diferents.</li>
+  <li>Recorda: tot el que arriba d'un formulari s'ha de validar al servidor.</li>
+</ul>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Aquest exemple s'executa aïllat, així que no hi ha perill. El camp té un «nom» maliciós. Prem «Mostra amb innerHTML»: el codi de l'atacant s'executa (el fons es torna vermell). Després recarrega amb «Executa» i prova «Mostra amb textContent»: només es veu text.</p>
+      <div class="editor" data-titol="Prova-ho: un XSS controlat">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;label for="nom"&gt;Nom:&lt;/label&gt;
+&lt;input type="text" id="nom" size="50"&gt;
+&lt;p&gt;
+  &lt;button type="button" id="perillos"&gt;Mostra amb innerHTML&lt;/button&gt;
+  &lt;button type="button" id="segur"&gt;Mostra amb textContent&lt;/button&gt;
+&lt;/p&gt;
+&lt;p id="hola"&gt;&lt;/p&gt;
+&lt;p id="avis" role="status"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  // El que posaria un atacant (per exemple, en un enllaç)
+  document.getElementById("nom").value =
+    `&lt;img src="data:," onerror="document.body.style.background='crimson'; document.getElementById('avis').textContent='Codi de l’atacant executat!'"&gt;`;
+
+  const hola = document.getElementById("hola");
+
+  document.getElementById("perillos").addEventListener("click", () =&gt; {
+    hola.innerHTML = "Hola, " + document.getElementById("nom").value + "!";
+  });
+
+  document.getElementById("segur").addEventListener("click", () =&gt; {
+    hola.textContent = "Hola, " + document.getElementById("nom").value + "!";
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Mostrar dades de l'usuari amb innerHTML</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>comentari.innerHTML = text;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>comentari.textContent = text;</code></pre>
+          <p>Amb <code>innerHTML</code>, si el text conté HTML (<code>&lt;img onerror=...&gt;</code>), s'interpreta i s'executa.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Secrets al codi del navegador</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const CLAU_API = "sk-1234-secreta"; // al fitxer app.js</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>// La clau és només al servidor; el navegador demana les dades al teu servidor</code></pre>
+          <p>Tot el que hi ha a la pàgina, qualsevol el pot llegir amb F12.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Contrasenya enviada amb GET</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;form action="/entra" method="get"&gt;
+  &lt;input type="password" name="contrasenya"&gt;
+&lt;/form&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;form action="https://www.exemple.cat/entra" method="post"&gt;
+  &lt;input type="password" name="contrasenya" autocomplete="current-password"&gt;
+&lt;/form&gt;</code></pre>
+          <p>Amb GET, la contrasenya queda a la URL i a l'historial.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Script d'una CDN sense integrity</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;script src="https://cdn.exemple.org/llibreria.js"&gt;&lt;/script&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;script src="https://cdn.exemple.org/llibreria.js"
+        integrity="sha384-..." crossorigin="anonymous"&gt;&lt;/script&gt;</code></pre>
+          <p>Si algú modifica el fitxer a la CDN, el navegador no el carregarà.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>El navegador no és de fiar: res de secrets al codi, i el servidor ho ha de validar tot. HTTPS sempre.</li>
+          <li>XSS: codi de l'atacant executat a la teva web. Evita'l amb <code>textContent</code> i el DOM, sanejant l'HTML si cal, i sense <code>onclick</code> ni <code>javascript:</code>.</li>
+          <li>La CSP (capçalera o <code>&lt;meta&gt;</code>) limita d'on es carreguen recursos i bloqueja el JavaScript en línia.</li>
+          <li><code>rel="noopener noreferrer"</code> als enllaços externs, <code>sandbox</code> als iframes d'altres, <code>frame-ancestors</code> contra el clickjacking.</li>
+          <li><code>integrity</code> + <code>crossorigin</code> als recursos de CDN. Formularis sensibles amb <code>post</code>, HTTPS i <code>autocomplete</code> correcte.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"noConte": "innerHTML", "missatge": "Sense innerHTML"},
+          {"patro": "createElement(\"li\")", "missatge": "Crear cada comentari amb createElement(\"li\")"},
+          {"patro": "textContent", "missatge": "Posar el text del comentari amb textContent"},
+          {"noConte": "onclick", "missatge": "Sense l’atribut onclick"},
+          {"patro": "addEventListener(\"click\"", "missatge": "Connectar el botó amb addEventListener(\"click\", ...)"},
+          {"selector": "form[method=\"post\" i][action^=\"https://\"]", "missatge": "El formulari amb method=\"post\" i una action que comenci per https://"},
+          {"selector": "input[type=\"password\"][autocomplete=\"current-password\"]", "missatge": "La contrasenya amb autocomplete=\"current-password\""},
+          {"selector": "a[target=\"_blank\"][rel~=\"noopener\"][rel~=\"noreferrer\"]", "missatge": "L’enllaç extern amb rel=\"noopener noreferrer\""},
+          {"selector": "ul#comentaris", "missatge": "La llista de comentaris (ul#comentaris)"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Arregla el llibre de visites</h3>
+        <p><strong>Enunciat:</strong> el llibre de visites de la web de l'institut funciona, però té problemes de seguretat. Arregla'l:
+<ol>
+  <li>Els comentaris es mostren amb <code>innerHTML</code>: fes que cada comentari sigui un <code>&lt;li&gt;</code> creat amb <code>createElement</code> i amb el text posat amb <code>textContent</code>. No hi ha d'haver cap <code>innerHTML</code>.</li>
+  <li>El botó té un atribut <code>onclick</code>: treu-lo i connecta l'esdeveniment amb <code>addEventListener</code>.</li>
+  <li>El formulari d'accés envia la contrasenya amb GET: fes que faci servir <code>method="post"</code> i una <code>action</code> que comenci per <code>https://</code>.</li>
+  <li>El camp de contrasenya ha de tenir <code>autocomplete="current-password"</code>.</li>
+  <li>L'enllaç extern que s'obre en una pestanya nova ha de tenir <code>rel="noopener noreferrer"</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Llibre de visites&lt;/h1&gt;
+
+&lt;label for="comentari"&gt;Comentari:&lt;/label&gt;
+&lt;input type="text" id="comentari"&gt;
+&lt;button type="button" onclick="publica()"&gt;Publica&lt;/button&gt;
+&lt;ul id="comentaris"&gt;&lt;/ul&gt;
+
+&lt;h2&gt;Accés per al professorat&lt;/h2&gt;
+&lt;form action="/entra" method="get"&gt;
+  &lt;label for="usuari"&gt;Usuari:&lt;/label&gt;
+  &lt;input type="text" id="usuari" name="usuari" autocomplete="username"&gt;
+  &lt;label for="contrasenya"&gt;Contrasenya:&lt;/label&gt;
+  &lt;input type="password" id="contrasenya" name="contrasenya"&gt;
+  &lt;button&gt;Entra&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;p&gt;&lt;a href="https://www.exemple.org" target="_blank"&gt;Web del Departament&lt;/a&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  function publica() {
+    const text = document.getElementById("comentari").value;
+    document.getElementById("comentaris").innerHTML += "&lt;li&gt;" + text + "&lt;/li&gt;";
+  }
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Dona un <code>id</code> al botó (per exemple <code>id="publica"</code>) per trobar-lo des de l'script.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Per crear el comentari: <code>const li = document.createElement("li"); li.textContent = text; llista.append(li);</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>L'<code>action</code> pot ser <code>https://www.exemple.cat/entra</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Llibre de visites&lt;/h1&gt;
+
+&lt;label for="comentari"&gt;Comentari:&lt;/label&gt;
+&lt;input type="text" id="comentari"&gt;
+&lt;button type="button" id="publica"&gt;Publica&lt;/button&gt;
+&lt;ul id="comentaris"&gt;&lt;/ul&gt;
+
+&lt;h2&gt;Accés per al professorat&lt;/h2&gt;
+&lt;form action="https://www.exemple.cat/entra" method="post"&gt;
+  &lt;label for="usuari"&gt;Usuari:&lt;/label&gt;
+  &lt;input type="text" id="usuari" name="usuari" autocomplete="username"&gt;
+  &lt;label for="contrasenya"&gt;Contrasenya:&lt;/label&gt;
+  &lt;input type="password" id="contrasenya" name="contrasenya" autocomplete="current-password"&gt;
+  &lt;button&gt;Entra&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;p&gt;&lt;a href="https://www.exemple.org" target="_blank" rel="noopener noreferrer"&gt;Web del Departament&lt;/a&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById("publica").addEventListener("click", () =&gt; {
+    const text = document.getElementById("comentari").value;
+    const li = document.createElement("li");
+    li.textContent = text;
+    document.getElementById("comentaris").append(li);
+  });
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> cada comentari es crea amb <code>createElement</code> i el text es posa amb <code>textContent</code>: si algú escriu HTML, es mostra com a text i no s'executa. L'esdeveniment es connecta amb <code>addEventListener</code>, sense JavaScript dins de l'HTML. La contrasenya viatja amb POST per HTTPS i té l'<code>autocomplete</code> adequat, i l'enllaç extern no deixa accés a la pàgina ni envia d'on ve l'usuari.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Has posat <code>required</code> a un camp. Ja no cal comprovar-lo al servidor?</legend>
+          <label><input type="radio" name="q1" value="a"> Correcte, ja està validat</label>
+          <label><input type="radio" name="q1" value="b"> Sí que cal: qualsevol pot saltar-se la validació del navegador</label>
+          <label><input type="radio" name="q1" value="c"> Només si el formulari és molt llarg</label>
+          <p class="explicacio">La validació del navegador és per comoditat de l'usuari.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quina línia és vulnerable a XSS si <code>text</code> l'ha escrit un usuari?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>el.textContent = text;</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>el.innerHTML = text;</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>li.append(text);</code></label>
+          <p class="explicacio"><code>innerHTML</code> interpreta el text com a HTML.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què passa amb un <code>&lt;script&gt;</code> amb codi a dins si la pàgina té la CSP <code>default-src 'self'</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> S'executa normalment</label>
+          <label><input type="radio" name="q3" value="b"> No s'executa: el JavaScript en línia queda bloquejat</label>
+          <label><input type="radio" name="q3" value="c"> S'executa dues vegades</label>
+          <p class="explicacio">Per això el JavaScript va en fitxers externs.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Per a què serveix l'atribut <code>integrity</code> en un <code>&lt;script&gt;</code> d'una CDN?</legend>
+          <label><input type="radio" name="q4" value="a"> Perquè carregui més ràpid</label>
+          <label><input type="radio" name="q4" value="b"> Perquè el navegador comprovi que el fitxer no ha estat modificat</label>
+          <label><input type="radio" name="q4" value="c"> Per amagar el codi</label>
+          <p class="explicacio">Si el resum no coincideix, no es carrega. Cal també <code>crossorigin</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. Una altra web carrega la teva en un iframe invisible per enganyar els usuaris. Què ho evita?</legend>
+          <label><input type="radio" name="q5" value="a"> La directiva CSP <code>frame-ancestors</code> enviada pel servidor</label>
+          <label><input type="radio" name="q5" value="b"> Posar <code>sandbox</code> als teus iframes</label>
+          <label><input type="radio" name="q5" value="c"> <code>rel="noopener"</code></label>
+          <p class="explicacio">O la capçalera antiga <code>X-Frame-Options</code>. <code>frame-ancestors</code> no funciona amb <code>&lt;meta&gt;</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS">Cross-site scripting (XSS)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP">Content Security Policy (CSP)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity">Subresource Integrity (SRI)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/noopener">rel="noopener"</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

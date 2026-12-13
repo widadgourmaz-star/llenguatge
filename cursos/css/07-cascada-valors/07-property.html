@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@property · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Com registrar una variable CSS amb @property per dir-ne el tipus, si s&#x27;hereta i el valor inicial. Així el navegador la pot comprovar i, sobretot, animar (per exemple, un degradat que es mou).">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-07-07">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>@property</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què aporta registrar una variable amb <code>@property</code>.</li>
+          <li>Les tres parts d'una regla <code>@property</code>: <code>syntax</code>, <code>inherits</code> i <code>initial-value</code>.</li>
+          <li>Com animar una variable amb una transició.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="problema">El problema</h2>
+      <p>Per al navegador, una variable normal és només <strong>text</strong>: no sap si <code>--progres: 40%</code> és un percentatge o una paraula. Això té dues conseqüències:</p>
+      <ul>
+  <li>No pot comprovar si el valor té sentit.</li>
+  <li><strong>No la pot animar</strong>: entre <code>0%</code> i <code>80%</code> no sap calcular els valors intermedis, i el canvi és sobtat.</li>
+</ul>
+      <h2 id="property">@property</h2>
+      <p><code>@property</code> <strong>registra</strong> la variable i en diu el tipus:</p>
+      <pre><code>@property --progres {
+  syntax: "&lt;percentage&gt;";
+  inherits: false;
+  initial-value: 0%;
+}</code></pre>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Descriptor</th><th>Què indica</th></tr></thead>
+  <tbody>
+    <tr><td><code>syntax</code></td><td>El tipus de valor, entre cometes: <code>"&lt;length&gt;"</code>, <code>"&lt;percentage&gt;"</code>, <code>"&lt;length-percentage&gt;"</code>, <code>"&lt;color&gt;"</code>, <code>"&lt;number&gt;"</code>, <code>"&lt;integer&gt;"</code>, <code>"&lt;angle&gt;"</code>, <code>"&lt;time&gt;"</code>... o <code>"*"</code> (qualsevol cosa, com una variable normal).</td></tr>
+    <tr><td><code>inherits</code></td><td><code>true</code> si s'hereta com les variables normals; <code>false</code> si no.</td></tr>
+    <tr><td><code>initial-value</code></td><td>El valor quan no se n'ha definit cap. Obligatori si <code>syntax</code> no és <code>"*"</code>.</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Ara el navegador sap que <code>--progres</code> és un percentatge:</p>
+      <ul>
+  <li>Si li dones un valor que no ho és (<code>--progres: vermell</code>), no el fa servir i es queda amb el valor heretat (si <code>inherits: true</code>) o amb l'<code>initial-value</code>.</li>
+  <li>El pot <strong>animar</strong> amb <code>transition</code> o <code>animation</code>.</li>
+</ul>
+      <h2 id="animar">Animar una variable</h2>
+      <p>Els degradats no es poden animar directament, però sí una variable registrada que hi hagi a dins:</p>
+      <pre><code>.barra {
+  background: linear-gradient(to right, #0f766e var(--progres), #e2e8f0 0);
+  transition: --progres 0.6s;
+}
+.barra:hover {
+  --progres: 80%;
+}</code></pre>
+      <p>El navegador anima <code>--progres</code> de 0% a 80%, i el degradat es torna a dibuixar a cada pas. (Un color final amb posició <code>0</code> comença just on acaba l'anterior: dues zones sense transició.)</p>
+      <div class="caixa caixa-nota"><p class="caixa-titol">Moviment i accessibilitat</p><p>Algunes persones es marregen o es desconcentren amb el moviment. Si l'animació no és imprescindible, respecta l'opció del sistema «reduir moviment» amb <code>@media (prefers-reduced-motion: reduce)</code>. Les animacions s'expliquen al mòdul d'efectes i moviment.</p></div>
+      <p><code>@property</code> funciona a tots els navegadors actuals des del juliol del 2024. Si un navegador antic no l'entén, la variable funciona com una variable normal (sense animació).</p>
+      <p>També es pot registrar una variable des de JavaScript, amb <code>CSS.registerProperty()</code>.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Passa el ratolí per sobre de les dues caixes. La de l'esquerra fa servir una variable registrada i gira suaument; la de la dreta, no registrada, salta.</p>
+      <div class="editor" data-titol="Prova-ho: un degradat que gira">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  @property --angle {
+    syntax: "&lt;angle&gt;";
+    inherits: false;
+    initial-value: 0deg;
+  }
+  body {
+    display: flex;
+    gap: 16px;
+    font-family: system-ui, sans-serif;
+  }
+  .caixa {
+    width: 140px;
+    height: 140px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    background: linear-gradient(var(--angle), #0f766e, #7c3aed);
+    transition: --angle 1s;
+  }
+  .caixa:hover {
+    --angle: 180deg;
+  }
+  .no-registrada {
+    background: linear-gradient(var(--angle2, 0deg), #0f766e, #7c3aed);
+    transition: --angle2 1s;
+  }
+  .no-registrada:hover {
+    --angle2: 180deg;
+  }
+&lt;/style&gt;
+
+&lt;div class="caixa"&gt;Registrada&lt;/div&gt;
+&lt;div class="caixa no-registrada"&gt;Sense registrar&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>syntax sense cometes</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>@property --x { syntax: &lt;length&gt;; inherits: false; initial-value: 0px; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>@property --x { syntax: "&lt;length&gt;"; inherits: false; initial-value: 0px; }</code></pre>
+          <p>El valor de <code>syntax</code> és un text entre cometes. Sense cometes, la regla no és vàlida.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Sense initial-value</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>@property --x { syntax: "&lt;length&gt;"; inherits: false; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>@property --x { syntax: "&lt;length&gt;"; inherits: false; initial-value: 0px; }</code></pre>
+          <p>Amb una <code>syntax</code> diferent de <code>"*"</code>, <code>initial-value</code> és obligatori.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>initial-value relatiu</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>@property --x { syntax: "&lt;length&gt;"; inherits: false; initial-value: 2em; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>@property --x { syntax: "&lt;length&gt;"; inherits: false; initial-value: 32px; }</code></pre>
+          <p>L'<code>initial-value</code> no pot dependre de l'element (com <code>em</code>): ha de ser un valor fix.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>@property --nom { syntax; inherits; initial-value; }</code> registra una variable amb tipus.</li>
+          <li><code>syntax</code> entre cometes: <code>"&lt;length&gt;"</code>, <code>"&lt;color&gt;"</code>, <code>"&lt;percentage&gt;"</code>, <code>"&lt;angle&gt;"</code>...</li>
+          <li>Una variable registrada es comprova i es pot animar amb <code>transition</code> i <code>animation</code>.</li>
+          <li>Serveix, per exemple, per animar degradats.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": "@property --progres", "propietat": "syntax", "valor": "<percentage>", "missatge": "@property --progres amb syntax: \"<percentage>\""},
+          {"css": "@property --progres", "propietat": "inherits", "valor": "false", "missatge": "@property --progres amb inherits: false"},
+          {"css": "@property --progres", "propietat": "initial-value", "valor": "0%", "missatge": "@property --progres amb initial-value: 0%"},
+          {"css": ".barra", "propietat": ["background", "background-image"], "conte": "var(--progres)", "missatge": ".barra amb un degradat que fa servir var(--progres)"},
+          {"css": ".barra", "propietat": "transition-property", "conte": "--progres", "missatge": ".barra amb transition: --progres 1s"},
+          {"css": ".barra:hover", "propietat": "--progres", "valor": "75%", "missatge": ".barra:hover amb --progres: 75%"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">La barra de progrés de les inscripcions</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li>Registra <code>--progres</code> amb <code>@property</code>: <code>syntax: "&lt;percentage&gt;"</code>, <code>inherits: false</code> i <code>initial-value: 0%</code>.</li>
+  <li><code>.barra</code>: <code>background: linear-gradient(to right, #0f766e var(--progres), #e2e8f0 0)</code> i <code>transition: --progres 1s</code>.</li>
+  <li><code>.barra:hover</code>: <code>--progres: 75%</code>.</li>
+</ol>
+Passa el ratolí per sobre de la barra: s'ha d'omplir a poc a poc.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .barra {
+    height: 24px;
+    border-radius: 999px;
+    border: 1px solid #0f766e;
+  }
+&lt;/style&gt;
+
+&lt;h2&gt;Inscripcions a la sortida&lt;/h2&gt;
+&lt;div class="barra" role="img" aria-label="Places ocupades: 75 %"&gt;&lt;/div&gt;
+&lt;p&gt;Passa el ratolí per sobre de la barra.&lt;/p&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>El valor de <code>syntax</code> va entre cometes.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>transition</code> pot animar una variable registrada: <code>transition: --progres 1s;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  @property --progres {
+    syntax: "&lt;percentage&gt;";
+    inherits: false;
+    initial-value: 0%;
+  }
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .barra {
+    height: 24px;
+    border-radius: 999px;
+    border: 1px solid #0f766e;
+    background: linear-gradient(to right, #0f766e var(--progres), #e2e8f0 0);
+    transition: --progres 1s;
+  }
+  .barra:hover {
+    --progres: 75%;
+  }
+&lt;/style&gt;
+
+&lt;h2&gt;Inscripcions a la sortida&lt;/h2&gt;
+&lt;div class="barra" role="img" aria-label="Places ocupades: 75 %"&gt;&lt;/div&gt;
+&lt;p&gt;Passa el ratolí per sobre de la barra.&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Com que <code>--progres</code> està registrada com a percentatge, el navegador sap calcular els valors intermedis entre 0% i 75%, i el degradat es redibuixa a cada pas: la barra s'omple a poc a poc. Sense <code>@property</code>, saltaria de cop.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>1. Per què una variable normal no es pot animar?</legend>
+          <label><input type="radio" name="q1" value="a"> Perquè el navegador no en sap el tipus i no pot calcular valors intermedis</label>
+          <label><input type="radio" name="q1" value="b"> Perquè les variables no poden canviar</label>
+          <label><input type="radio" name="q1" value="c"> Perquè cal JavaScript</label>
+          <p class="explicacio">Per al navegador, una variable normal és només text.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Quin descriptor és obligatori quan <code>syntax</code> no és <code>"*"</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>initial-value</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>transition</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>animation</code></label>
+          <p class="explicacio"><code>syntax</code> i <code>inherits</code> també són obligatoris.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Com s'escriu correctament el tipus d'una longitud?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>syntax: length;</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>syntax: "&lt;length&gt;";</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>type: px;</code></label>
+          <p class="explicacio">Entre cometes i amb els símbols < >.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què passa si a una variable registrada com a <code>&lt;color&gt;</code> li dones el valor <code>20px</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Es fa servir 20px igualment</label>
+          <label><input type="radio" name="q4" value="b"> No es fa servir: queda el valor heretat o l'inicial</label>
+          <label><input type="radio" name="q4" value="c"> La pàgina dona un error</label>
+          <p class="explicacio">El navegador comprova el tipus.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@property">@property</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/CSS_Properties_and_Values_API">CSS Properties and Values API (MDN)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

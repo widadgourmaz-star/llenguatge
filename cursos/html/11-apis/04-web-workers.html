@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Workers · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Els Web Workers: executar JavaScript en segon pla perquè la pàgina no es quedi penjada. Com es crea un worker, com s&#x27;envien missatges amb postMessage i onmessage, què no pot fer un worker i com s&#x27;atura.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-11-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Web Workers</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Per què una tasca llarga de JavaScript deixa la pàgina penjada.</li>
+          <li>Com crear un worker amb <code>new Worker()</code> i comunicar-s'hi amb <code>postMessage</code> i <code>onmessage</code>.</li>
+          <li>Què pot fer i què no pot fer un worker (no toca el DOM).</li>
+          <li>Com tractar els errors i com aturar un worker amb <code>terminate()</code> o <code>close()</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="problema">El problema: una sola cua de feina</h2>
+      <p>El JavaScript d'una pàgina s'executa en un sol fil, el <strong>fil principal</strong>, que també és el que pinta la pàgina i respon als clics. Si li dones una tasca que triga uns segons (processar una imatge, fer molts càlculs, analitzar un fitxer gran), mentre la fa <strong>no pot fer res més</strong>: els botons no responen, les animacions fetes amb JavaScript s'aturen i el navegador pot acabar dient que la pàgina no respon.</p>
+      <p>Un <strong>Web Worker</strong> és un script que s'executa en <strong>un altre fil, en segon pla</strong>. La tasca llarga la fa el worker i el fil principal queda lliure per a l'usuari.</p>
+      <h2 id="crear">Crear un worker</h2>
+      <p>El codi del worker va en un <strong>fitxer separat</strong>. La pàgina el crea amb <code>new Worker()</code>:</p>
+      <pre><code>// pagina.js (fil principal)
+const worker = new Worker("calcul.js");</code></pre>
+      <p>La pàgina i el worker no comparteixen variables: es comuniquen <strong>enviant-se missatges</strong>. Tots dos fan servir el mateix:</p>
+      <ul>
+  <li><code>postMessage(dades)</code> envia un missatge a l'altre costat.</li>
+  <li>L'esdeveniment <code>message</code> (amb <code>onmessage</code> o <code>addEventListener("message", ...)</code>) rep els missatges; les dades són a <code>e.data</code>.</li>
+</ul>
+      <pre><code>// pagina.js
+worker.postMessage(1000000);           // envia la feina
+
+worker.onmessage = (e) =&gt; {            // rep el resultat
+  console.log("Resultat: " + e.data);
+};</code></pre>
+      <pre><code>// calcul.js (el worker)
+onmessage = (e) =&gt; {
+  let suma = 0;
+  for (let i = 1; i &lt;= e.data; i++) {
+    suma += i;
+  }
+  postMessage(suma);                   // torna el resultat a la pàgina
+};</code></pre>
+      <p>Les dades que s'envien es <strong>copien</strong>, no es comparteixen: si el worker modifica l'objecte que ha rebut, l'original de la pàgina no canvia. Es poden enviar números, textos, arrays i objectes senzills, però no funcions ni elements del DOM.</p>
+      <div class="caixa caixa-avis">
+  <p class="caixa-titol">Amb fitxers locals no funciona a Chrome</p>
+  <p>Si obres la pàgina fent doble clic (adreça <code>file:///...</code>), Chrome no deixa crear el worker des d'un fitxer i dona un <code>SecurityError</code>. Obre la carpeta amb un servidor local: per exemple, amb una extensió de servidor local del teu editor o amb l'ordre <code>python3 -m http.server</code> dins la carpeta, i després <code>http://localhost:8000</code>. El fitxer del worker ha de ser del mateix origen que la pàgina.</p>
+</div>
+      <h2 id="limits">Què pot fer i què no pot fer un worker</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Pot</th><th scope="col">No pot</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Fer càlculs, fer servir <code>Math</code>, <code>Date</code>, <code>Array</code>, <code>JSON</code>…<br>Fer peticions amb <code>fetch()</code>.<br>Fer servir <code>setTimeout</code> i <code>setInterval</code>.<br>Carregar altres scripts amb <code>importScripts("altre.js")</code>.<br>Crear altres workers.</td>
+        <td>Accedir al DOM: res de <code>document.getElementById</code>, ni canviar la pàgina.<br>Fer servir l'objecte <code>window</code> ni moltes de les seves funcions.<br>Veure les variables de la pàgina.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+      <p>Per tant, el repartiment és sempre el mateix: <strong>el worker calcula i envia el resultat; la pàgina el rep i actualitza el DOM.</strong></p>
+      <h2 id="errors">Errors i aturar un worker</h2>
+      <p>Si hi ha un error dins del worker, la pàgina rep l'esdeveniment <code>error</code>, amb <code>message</code> (el text de l'error), <code>filename</code> i <code>lineno</code> (fitxer i línia):</p>
+      <pre><code>worker.onerror = (e) =&gt; {
+  console.log("Error al worker: " + e.message + " (línia " + e.lineno + ")");
+};</code></pre>
+      <p>Un worker continua viu, esperant missatges, fins que l'atures:</p>
+      <ul>
+  <li>Des de la pàgina: <code>worker.terminate()</code>. L'atura a l'instant, encara que estigui a mig càlcul.</li>
+  <li>Des del mateix worker: <code>close()</code> (o <code>self.close()</code>).</li>
+</ul>
+      <h2 id="tipus">Altres tipus de workers</h2>
+      <p>El que has vist és un <strong>worker dedicat</strong> (<em>dedicated worker</em>), que només fa servir l'script que l'ha creat. N'hi ha d'altres:</p>
+      <ul>
+  <li><strong>Shared workers</strong>: els poden fer servir diverses pàgines, finestres o iframes del mateix domini.</li>
+  <li><strong>Service workers</strong>: fan d'intermediaris entre la web, el navegador i la xarxa. Serveixen, per exemple, perquè una web funcioni sense connexió. Es veuen en temes més avançats.</li>
+</ul>
+      <p>També es pot crear un worker que sigui un mòdul (i pugui fer servir <code>import</code>): <code>new Worker("calcul.js", { type: "module" })</code>.</p>
+      <h2 id="editor">I als editors de CodiClar?</h2>
+      <p>Als editors només hi ha un fitxer, així que no podem tenir <code>calcul.js</code> a part. Fem servir un truc que també explica MDN: escrivim el codi del worker dins d'un <code>&lt;script type="text/js-worker"&gt;</code> (el navegador no l'executa, perquè no és un tipus de JavaScript), en fem un <code>Blob</code> i creem el worker a partir de la seva adreça:</p>
+      <pre><code>&lt;script type="text/js-worker" id="codi-worker"&gt;
+  onmessage = (e) =&gt; { postMessage(e.data * 2); };
+&lt;/script&gt;
+
+&lt;script&gt;
+  const codi = document.getElementById("codi-worker").textContent;
+  const blob = new Blob([codi], { type: "text/javascript" });
+  const worker = new Worker(URL.createObjectURL(blob));
+&lt;/script&gt;</code></pre>
+      <p>Tot el que hi ha dins del worker i la comunicació amb missatges és exactament igual que amb un fitxer. En un projecte real, posa el worker en el seu fitxer.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>El rellotge es mou cada dècima de segon. Prem «Calcula sense worker»: el rellotge i els botons es queden congelats uns segons. Després prem «Calcula amb worker»: el càlcul triga el mateix, però el rellotge continua. Si el teu ordinador és molt ràpid o molt lent, canvia el número.</p>
+      <div class="editor" data-titol="Prova-ho: amb worker i sense">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;p&gt;Rellotge: &lt;strong id="rellotge"&gt;0.0&lt;/strong&gt; s&lt;/p&gt;
+
+&lt;label for="fins"&gt;Compta els nombres primers fins a:&lt;/label&gt;
+&lt;input type="number" id="fins" value="5000000" min="1000" step="1000000"&gt;
+
+&lt;p&gt;
+  &lt;button type="button" id="sense"&gt;Calcula sense worker&lt;/button&gt;
+  &lt;button type="button" id="amb"&gt;Calcula amb worker&lt;/button&gt;
+&lt;/p&gt;
+&lt;p id="resultat" aria-live="polite"&gt;&lt;/p&gt;
+
+&lt;script type="text/js-worker" id="codi-worker"&gt;
+  function comptaPrimers(fins) {
+    let total = 0;
+    for (let n = 2; n &lt;= fins; n++) {
+      let primer = true;
+      for (let d = 2; d * d &lt;= n; d++) {
+        if (n % d === 0) { primer = false; break; }
+      }
+      if (primer) total++;
+    }
+    return total;
+  }
+
+  onmessage = (e) =&gt; {
+    postMessage(comptaPrimers(e.data));
+  };
+&lt;/script&gt;
+
+&lt;script&gt;
+  // El rellotge: es mou només si el fil principal està lliure
+  const inici = Date.now();
+  setInterval(() =&gt; {
+    document.getElementById("rellotge").textContent = ((Date.now() - inici) / 1000).toFixed(1);
+  }, 100);
+
+  const resultat = document.getElementById("resultat");
+  const fins = () =&gt; Number(document.getElementById("fins").value);
+
+  // La mateixa funció, al fil principal
+  function comptaPrimers(fins) {
+    let total = 0;
+    for (let n = 2; n &lt;= fins; n++) {
+      let primer = true;
+      for (let d = 2; d * d &lt;= n; d++) {
+        if (n % d === 0) { primer = false; break; }
+      }
+      if (primer) total++;
+    }
+    return total;
+  }
+
+  document.getElementById("sense").addEventListener("click", () =&gt; {
+    const t = Date.now();
+    const total = comptaPrimers(fins());
+    resultat.textContent = "Sense worker: " + total + " primers (" + (Date.now() - t) + " ms).";
+  });
+
+  // El worker es crea a partir del codi del primer script
+  const codi = document.getElementById("codi-worker").textContent;
+  const worker = new Worker(URL.createObjectURL(new Blob([codi], { type: "text/javascript" })));
+  let t;
+
+  worker.onmessage = (e) =&gt; {
+    resultat.textContent = "Amb worker: " + e.data + " primers (" + (Date.now() - t) + " ms).";
+  };
+
+  document.getElementById("amb").addEventListener("click", () =&gt; {
+    t = Date.now();
+    resultat.textContent = "El worker està calculant...";
+    worker.postMessage(fins());
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Tocar el DOM des del worker</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>// calcul.js
+onmessage = (e) =&gt; {
+  document.getElementById("resultat").textContent = e.data * 2;
+};</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>// calcul.js
+onmessage = (e) =&gt; {
+  postMessage(e.data * 2);
+};
+// pagina.js
+worker.onmessage = (e) =&gt; {
+  document.getElementById("resultat").textContent = e.data;
+};</code></pre>
+          <p>Al worker no hi ha <code>document</code>. El worker envia el resultat i la pàgina actualitza el DOM.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar que postMessage retorni el resultat</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const resultat = worker.postMessage(1000);</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>worker.onmessage = (e) =&gt; {
+  const resultat = e.data;
+};
+worker.postMessage(1000);</code></pre>
+          <p><code>postMessage</code> només envia. La resposta arriba més tard, a l'esdeveniment <code>message</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Obrir la pàgina amb file://</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>file:///C:/projecte/index.html</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>http://localhost:8000/index.html</code></pre>
+          <p>Chrome no deixa crear un worker des d'un fitxer local: fes servir un servidor local.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Deixar workers vius per a res</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>document.getElementById("calcula").addEventListener("click", () =&gt; {
+  const w = new Worker("calcul.js"); // un de nou a cada clic
+  w.postMessage(dades);
+});</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const w = new Worker("calcul.js"); // un de sol
+document.getElementById("calcula").addEventListener("click", () =&gt; {
+  w.postMessage(dades);
+});</code></pre>
+          <p>Crea el worker una vegada i reaprofita'l; si no el necessites més, atura'l amb <code>terminate()</code>.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Una tasca llarga al fil principal deixa la pàgina penjada; un Web Worker la fa en segon pla.</li>
+          <li><code>new Worker("fitxer.js")</code> crea el worker; el fitxer ha de ser del mateix origen (amb <code>file://</code>, Chrome no ho permet).</li>
+          <li>Es comuniquen amb <code>postMessage()</code> i l'esdeveniment <code>message</code> (<code>e.data</code>); les dades es copien.</li>
+          <li>Un worker no té accés al DOM ni a <code>window</code>: calcula, i la pàgina mostra el resultat.</li>
+          <li>Errors amb l'esdeveniment <code>error</code>; s'atura amb <code>worker.terminate()</code> o, des de dins, <code>close()</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "input#n[type=\"number\"]", "missatge": "Un camp de tipus number amb id=\"n\""},
+          {"selector": "label[for=\"n\"]", "missatge": "Una etiqueta (label for=\"n\") per al camp"},
+          {"selector": "button#calcula[type=\"button\"]", "noBuit": true, "missatge": "Un botó de tipus button amb id=\"calcula\""},
+          {"selector": "p#resultat", "missatge": "Un paràgraf amb id=\"resultat\""},
+          {"selector": "script[type=\"text/js-worker\"]", "noBuit": true, "missatge": "El codi del worker dins d’un script type=\"text/js-worker\""},
+          {"patro": "new Blob(", "missatge": "Crear un Blob amb el codi del worker"},
+          {"patro": "URL.createObjectURL(", "missatge": "Fer servir URL.createObjectURL per obtenir l’adreça del Blob"},
+          {"patro": "new Worker(", "missatge": "Crear el worker amb new Worker(...)"},
+          {"patro": ".postMessage(", "missatge": "Enviar el número al worker amb worker.postMessage(...)"},
+          {"patro": "onmessage", "missatge": "Rebre els missatges amb onmessage (al worker i a la pàgina)"},
+          {"patro": "textContent", "missatge": "Mostrar el resultat amb textContent"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">La calculadora que no es penja</h3>
+        <p><strong>Enunciat:</strong> fes una pàgina que calculi en segon pla la suma dels quadrats d'1 a N (1² + 2² + … + N²).
+<ol>
+  <li>Un camp numèric amb l'<code>id</code> <code>n</code> i una etiqueta, un botó de tipus <code>button</code> amb l'<code>id</code> <code>calcula</code> i un paràgraf amb l'<code>id</code> <code>resultat</code>.</li>
+  <li>El codi del worker, dins d'un <code>&lt;script type="text/js-worker"&gt;</code>: amb <code>onmessage</code> rep N, calcula la suma i la torna amb <code>postMessage</code>.</li>
+  <li>A la pàgina, crea el worker a partir d'un <code>Blob</code> amb <code>URL.createObjectURL</code> (com a l'exemple).</li>
+  <li>En clicar el botó, envia el valor del camp al worker amb <code>postMessage</code>.</li>
+  <li>Amb <code>onmessage</code>, rep la resposta i mostra-la al paràgraf amb <code>textContent</code>.</li>
+</ol>
+Comprova-ho: amb N = 3, el resultat ha de ser 14 (1 + 4 + 9).</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Suma de quadrats&lt;/h1&gt;
+
+</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Al worker: <code>onmessage = (e) =&gt; { let suma = 0; for (let i = 1; i &lt;= e.data; i++) { suma += i * i; } postMessage(suma); };</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Envia un número, no text: <code>worker.postMessage(Number(document.getElementById("n").value));</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>A la pàgina: <code>worker.onmessage = (e) =&gt; { ... e.data ... };</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Suma de quadrats&lt;/h1&gt;
+
+&lt;label for="n"&gt;N:&lt;/label&gt;
+&lt;input type="number" id="n" value="3" min="1"&gt;
+&lt;button type="button" id="calcula"&gt;Calcula&lt;/button&gt;
+&lt;p id="resultat"&gt;&lt;/p&gt;
+
+&lt;script type="text/js-worker" id="codi-worker"&gt;
+  onmessage = (e) =&gt; {
+    let suma = 0;
+    for (let i = 1; i &lt;= e.data; i++) {
+      suma += i * i;
+    }
+    postMessage(suma);
+  };
+&lt;/script&gt;
+
+&lt;script&gt;
+  const codi = document.getElementById("codi-worker").textContent;
+  const blob = new Blob([codi], { type: "text/javascript" });
+  const worker = new Worker(URL.createObjectURL(blob));
+
+  worker.onmessage = (e) =&gt; {
+    document.getElementById("resultat").textContent = "Resultat: " + e.data;
+  };
+
+  document.getElementById("calcula").addEventListener("click", () =&gt; {
+    worker.postMessage(Number(document.getElementById("n").value));
+  });
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> el càlcul és dins del worker, que rep N a <code>e.data</code>, suma els quadrats i torna el resultat amb <code>postMessage</code>. La pàgina crea el worker a partir del <code>Blob</code>, li envia el número en clicar i, quan arriba la resposta a <code>onmessage</code>, l'escriu al paràgraf. Com que el worker no pot tocar el DOM, mostrar el resultat és feina de la pàgina.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>1. Per què una tasca molt llarga de JavaScript deixa la pàgina sense respondre?</legend>
+          <label><input type="radio" name="q1" value="a"> Perquè el fil principal, que també atén els clics i pinta la pàgina, està ocupat</label>
+          <label><input type="radio" name="q1" value="b"> Perquè el navegador es queda sense memòria</label>
+          <label><input type="radio" name="q1" value="c"> Perquè JavaScript no pot fer bucles llargs</label>
+          <p class="explicacio">Un worker fa la tasca en un altre fil.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Quina d'aquestes coses NO pot fer un worker?</legend>
+          <label><input type="radio" name="q2" value="a"> Fer càlculs amb <code>Math</code></label>
+          <label><input type="radio" name="q2" value="b"> Fer una petició amb <code>fetch()</code></label>
+          <label><input type="radio" name="q2" value="c"> Canviar el text d'un element amb <code>document.getElementById</code></label>
+          <p class="explicacio">El worker no té accés al DOM; envia el resultat i la pàgina el mostra.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Com rep la pàgina el resultat del worker?</legend>
+          <label><input type="radio" name="q3" value="a"> Com a valor de retorn de <code>postMessage()</code></label>
+          <label><input type="radio" name="q3" value="b"> A l'esdeveniment <code>message</code>, a <code>e.data</code></label>
+          <label><input type="radio" name="q3" value="c"> En una variable compartida</label>
+          <p class="explicacio">Es comuniquen només amb missatges.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Obres <code>index.html</code> amb doble clic i Chrome dona <code>SecurityError</code> en fer <code>new Worker("calcul.js")</code>. Què fas?</legend>
+          <label><input type="radio" name="q4" value="a"> Canvio el nom del fitxer</label>
+          <label><input type="radio" name="q4" value="b"> Obro la pàgina amb un servidor local (http://localhost)</label>
+          <label><input type="radio" name="q4" value="c"> Poso el worker dins d'un <code>&lt;div&gt;</code></label>
+          <p class="explicacio">Amb <code>file://</code>, Chrome no deixa carregar el worker.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. Com atures un worker des de la pàgina?</legend>
+          <label><input type="radio" name="q5" value="a"> <code>worker.terminate()</code></label>
+          <label><input type="radio" name="q5" value="b"> <code>worker.stop()</code></label>
+          <label><input type="radio" name="q5" value="c"> <code>delete worker</code></label>
+          <p class="explicacio">Des de dins del worker, amb <code>close()</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API">L'API de Web Workers</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers">Fer servir Web Workers (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Worker/Worker">El constructor Worker()</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Valors, funcions i regles @ de CSS · Referència · CodiClar</title>
+  <meta name="description" content="Referència de les unitats, les funcions (calc, rgb, var...), les regles @ (@media, @font-face...) i les característiques de les media queries de CSS.">
+  <link rel="stylesheet" href="../assets/css/estil.css">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/temari.js" defer></script>
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/referencia.js" defer></script>
+</head>
+<body data-arrel="../" data-pagina="referencia">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <main id="contingut" class="contenidor referencia">
+    <nav class="engrunes" aria-label="Ruta"><a href="index.html">Referència</a> › <span aria-current="page">Valors, funcions i regles @ de CSS</span></nav>
+    <h1>Valors, funcions i regles @ de CSS</h1>
+    <p class="entradeta">Aquí tens el que va <strong>després dels dos punts</strong> d'una declaració: unitats, paraules clau i funcions com <code>calc()</code> o <code>rgb()</code>. Al final hi ha les <strong>regles @</strong> (*at-rules*), que comencen amb <code>@</code>, i les característiques que es poden consultar amb <code>@media</code>.</p>
+
+    <div class="ref-cerca">
+      <label for="cerca">Cerca</label>
+      <input type="search" id="cerca" placeholder="Escriu una funció, unitat o regla (p. ex. calc, rem, @media, color)" autocomplete="off">
+      <p class="ref-resultat" id="resultat-cerca" role="status">208 entrades</p>
+    </div>
+
+    <details class="ref-llegenda">
+      <summary>Com es llegeix aquesta taula</summary>
+      <ul>
+        <li>El nom enllaça a la pàgina de <strong>MDN</strong> (en anglès), amb tots els detalls.</li>
+        <li><strong>Disponibilitat</strong> segueix l'indicador <strong>Baseline</strong>: <span class="estat ampli">Tots els navegadors</span> vol dir que fa més de 30 mesos que funciona a Chrome, Edge, Firefox i Safari; <span class="estat recent">Recent</span>, que ja funciona a l'última versió de tots quatre; <span class="estat limitat">Limitat</span>, que encara no funciona a tots; <span class="estat obsolet">Obsolet</span>, que no l'has de fer servir.</li>
+        <li><strong>Lliçó</strong> és la lliçó de CodiClar on s'explica.</li>
+      </ul>
+      <p>Les dades de disponibilitat són de <a href="https://github.com/web-platform-dx/web-features">web-features</a> i <a href="https://github.com/mdn/browser-compat-data">MDN browser-compat-data</a> (desembre del 2026).</p>
+    </details>
+
+    <nav class="ref-index" aria-label="Seccions">
+      <ul>
+        <li><a href="#globals">Valors globals</a> (6)</li>
+        <li><a href="#absolutes">Unitats de longitud absolutes</a> (7)</li>
+        <li><a href="#relatives-lletra">Unitats relatives a la lletra</a> (12)</li>
+        <li><a href="#relatives-finestra">Unitats relatives a la finestra</a> (9)</li>
+        <li><a href="#relatives-contenidor">Unitats relatives al contenidor</a> (6)</li>
+        <li><a href="#altres-unitats">Altres unitats</a> (12)</li>
+        <li><a href="#matematiques">Funcions matemàtiques</a> (25)</li>
+        <li><a href="#colors">Colors</a> (17)</li>
+        <li><a href="#degradats">Degradats</a> (6)</li>
+        <li><a href="#transformacions">Funcions de transformació</a> (21)</li>
+        <li><a href="#filtres">Funcions de filtre</a> (10)</li>
+        <li><a href="#formes">Formes</a> (9)</li>
+        <li><a href="#temporitzacio">Funcions de temporització</a> (3)</li>
+        <li><a href="#altres-funcions">Altres funcions</a> (16)</li>
+        <li><a href="#regles">Regles @</a> (19)</li>
+        <li><a href="#media">Característiques de @media</a> (30)</li>
+      </ul>
+    </nav>
+
+    <section class="ref-seccio" aria-labelledby="globals">
+      <h2 id="globals">Valors globals</h2>
+      <p>Paraules clau que serveixen per a <strong>qualsevol</strong> propietat.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Valor</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/inherit" lang="en"><code>inherit</code></a></th>
+          <td>Agafa el mateix valor que té l'element pare.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/01-herencia.html">Herència</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/initial" lang="en"><code>initial</code></a></th>
+          <td>Torna al valor inicial de la propietat, el que diu l'especificació.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/01-herencia.html">Herència</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/unset" lang="en"><code>unset</code></a></th>
+          <td>Fa com <code>inherit</code> si la propietat s'hereta i com <code>initial</code> si no.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/01-herencia.html">Herència</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/revert" lang="en"><code>revert</code></a></th>
+          <td>Torna a l'estil que tindria l'element sense el teu CSS (el del navegador).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/01-herencia.html">Herència</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/revert-layer" lang="en"><code>revert-layer</code></a></th>
+          <td>Torna al valor que tindria l'element a la capa (<code>@layer</code>) anterior.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/revert-rule" lang="en"><code>revert-rule</code></a></th>
+          <td>Ignora aquesta declaració i fa servir el valor que donaria la regla anterior.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="absolutes">
+      <h2 id="absolutes">Unitats de longitud absolutes</h2>
+      <p>Tenen sempre la mateixa mida. A la pantalla, la més útil és <code>px</code>; les altres serveixen sobretot per imprimir.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Valor</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>px</code></a></th>
+          <td>Píxel CSS. 1px és 1/96 de polzada; no és sempre un píxel físic de la pantalla.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>cm</code></a></th>
+          <td>Centímetre (1cm = 37,8px aproximadament).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>mm</code></a></th>
+          <td>Mil·límetre.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>Q</code></a></th>
+          <td>Quart de mil·límetre (1Q = 0,25mm).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>in</code></a></th>
+          <td>Polzada (1in = 2,54cm = 96px).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>pt</code></a></th>
+          <td>Punt tipogràfic (1pt = 1/72 de polzada).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>pc</code></a></th>
+          <td>Pica (1pc = 12pt).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="relatives-lletra">
+      <h2 id="relatives-lletra">Unitats relatives a la lletra</h2>
+      <p>Depenen de la font. Les que comencen per <code>r</code> agafen la font de l'element arrel (<code>&lt;html&gt;</code>).</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Valor</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>em</code></a></th>
+          <td>La mida de lletra de l'element (a <code>font-size</code>, la del pare). <code>2em</code> és el doble.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>rem</code></a></th>
+          <td>La mida de lletra de l'element arrel. Molt útil perquè no s'acumula.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>ex</code></a></th>
+          <td>L'alçada de la lletra x de la font.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>rex</code></a></th>
+          <td>Com <code>ex</code>, però de la font de l'arrel.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>ch</code></a></th>
+          <td>L'amplada del caràcter 0 (zero). Útil per a l'amplada de línies de text: <code>max-width: 65ch</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>rch</code></a></th>
+          <td>Com <code>ch</code>, però de la font de l'arrel.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>cap</code></a></th>
+          <td>L'alçada de les majúscules de la font.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>rcap</code></a></th>
+          <td>Com <code>cap</code>, però de la font de l'arrel.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>ic</code></a></th>
+          <td>L'amplada d'un caràcter ideogràfic (xinès o japonès) de la font.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>ric</code></a></th>
+          <td>Com <code>ic</code>, però de la font de l'arrel.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>lh</code></a></th>
+          <td>L'interlineat (<code>line-height</code>) de l'element.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>rlh</code></a></th>
+          <td>L'interlineat de l'element arrel.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="relatives-finestra">
+      <h2 id="relatives-finestra">Unitats relatives a la finestra</h2>
+      <p>Depenen de la mida de la finestra del navegador (*viewport*).</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Valor</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>vw</code></a></th>
+          <td>1% de l'amplada de la finestra.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>vh</code></a></th>
+          <td>1% de l'alçada de la finestra. Al mòbil, millor <code>dvh</code>, <code>svh</code> o <code>lvh</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>vmin</code></a></th>
+          <td>1% de la mida més petita de la finestra (amplada o alçada).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>vmax</code></a></th>
+          <td>1% de la mida més gran de la finestra.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>vi</code></a></th>
+          <td>1% de la finestra en l'eix de la línia (l'amplada, en text horitzontal).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>vb</code></a></th>
+          <td>1% de la finestra en l'eix de bloc (l'alçada, en text horitzontal).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>svh</code></a></th>
+          <td>1% de l'alçada <strong>petita</strong> de la finestra, amb les barres del navegador del mòbil visibles. També <code>svw</code>, <code>svi</code>, <code>svb</code>, <code>svmin</code>, <code>svmax</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>lvh</code></a></th>
+          <td>1% de l'alçada <strong>gran</strong> de la finestra, amb les barres del navegador amagades. També <code>lvw</code>, <code>lvi</code>, <code>lvb</code>, <code>lvmin</code>, <code>lvmax</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>dvh</code></a></th>
+          <td>1% de l'alçada <strong>dinàmica</strong>: canvia quan les barres del mòbil apareixen o s'amaguen. També <code>dvw</code>, <code>dvi</code>, <code>dvb</code>, <code>dvmin</code>, <code>dvmax</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="relatives-contenidor">
+      <h2 id="relatives-contenidor">Unitats relatives al contenidor</h2>
+      <p>Depenen de la mida del contenidor de consulta més proper (<code>container-type</code>).</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Valor</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>cqw</code></a></th>
+          <td>1% de l'amplada del contenidor.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>cqh</code></a></th>
+          <td>1% de l'alçada del contenidor.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>cqi</code></a></th>
+          <td>1% de la mida del contenidor en l'eix de la línia.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>cqb</code></a></th>
+          <td>1% de la mida del contenidor en l'eix de bloc.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>cqmin</code></a></th>
+          <td>El valor més petit entre <code>cqi</code> i <code>cqb</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" lang="en"><code>cqmax</code></a></th>
+          <td>El valor més gran entre <code>cqi</code> i <code>cqb</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="altres-unitats">
+      <h2 id="altres-unitats">Altres unitats</h2>
+      <p>Percentatges, fraccions de la graella, angles, temps i resolució.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Valor</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/percentage" lang="en"><code>%</code></a></th>
+          <td>Percentatge d'una altra mida: normalment la del pare (a <code>width</code>, la seva amplada).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/flex_value" lang="en"><code>fr</code></a></th>
+          <td>Fracció de l'espai lliure d'una graella: <code>grid-template-columns: 1fr 2fr</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/angle" lang="en"><code>deg</code></a></th>
+          <td>Graus (una volta són <code>360deg</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/angle" lang="en"><code>rad</code></a></th>
+          <td>Radiants (una volta són 2π radiants).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/angle" lang="en"><code>grad</code></a></th>
+          <td>Gradians (una volta són <code>400grad</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/angle" lang="en"><code>turn</code></a></th>
+          <td>Voltes: <code>0.5turn</code> és mitja volta.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/time" lang="en"><code>s</code></a></th>
+          <td>Segons, per a durades d'animacions i transicions.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/time" lang="en"><code>ms</code></a></th>
+          <td>Mil·lisegons (<code>1000ms</code> = <code>1s</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/resolution" lang="en"><code>dpi</code></a></th>
+          <td>Punts per polzada, a les media queries de resolució.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/resolution" lang="en"><code>dpcm</code></a></th>
+          <td>Punts per centímetre.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/resolution" lang="en"><code>dppx</code></a></th>
+          <td>Punts per píxel CSS. <code>2dppx</code> és una pantalla de doble densitat.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/resolution" lang="en"><code>x</code></a></th>
+          <td>El mateix que <code>dppx</code>, com a <code>image-set()</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/04-unitats.html">Unitats</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="matematiques">
+      <h2 id="matematiques">Funcions matemàtiques</h2>
+      <p>Fan càlculs amb mides i números, fins i tot barrejant unitats.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Valor</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/calc" lang="en"><code>calc()</code></a></th>
+          <td>Fa un càlcul: <code>calc(100% - 2rem)</code>. Deixa espais al voltant de <code>+</code> i <code>-</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/05-funcions-matematiques.html">Funcions matemàtiques</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/min" lang="en"><code>min()</code></a></th>
+          <td>El valor més petit d'una llista: <code>width: min(100%, 600px)</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/05-funcions-matematiques.html">Funcions matemàtiques</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/max" lang="en"><code>max()</code></a></th>
+          <td>El valor més gran d'una llista.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/05-funcions-matematiques.html">Funcions matemàtiques</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/clamp" lang="en"><code>clamp()</code></a></th>
+          <td>Un valor entre un mínim i un màxim: <code>font-size: clamp(1rem, 2.5vw, 2rem)</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/05-funcions-matematiques.html">Funcions matemàtiques</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/round" lang="en"><code>round()</code></a></th>
+          <td>Arrodoneix un valor a un múltiple d'un altre (<code>up</code>, <code>down</code>, <code>nearest</code>, <code>to-zero</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/mod" lang="en"><code>mod()</code></a></th>
+          <td>El residu d'una divisió (amb el signe del divisor).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/rem" lang="en"><code>rem()</code></a></th>
+          <td>El residu d'una divisió (amb el signe del dividend). No confondre amb la unitat <code>rem</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/abs" lang="en"><code>abs()</code></a></th>
+          <td>El valor absolut (sense signe).</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/sign" lang="en"><code>sign()</code></a></th>
+          <td>El signe d'un valor: <code>-1</code>, <code>0</code> o <code>1</code>.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/sin" lang="en"><code>sin()</code></a></th>
+          <td>El sinus d'un angle.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/cos" lang="en"><code>cos()</code></a></th>
+          <td>El cosinus d'un angle.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/tan" lang="en"><code>tan()</code></a></th>
+          <td>La tangent d'un angle.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/asin" lang="en"><code>asin()</code></a></th>
+          <td>L'arcsinus: torna un angle.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/acos" lang="en"><code>acos()</code></a></th>
+          <td>L'arccosinus: torna un angle.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/atan" lang="en"><code>atan()</code></a></th>
+          <td>L'arctangent: torna un angle.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/atan2" lang="en"><code>atan2()</code></a></th>
+          <td>L'arctangent de dos valors (y, x): torna un angle.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/pow" lang="en"><code>pow()</code></a></th>
+          <td>Una potència: <code>pow(2, 3)</code> és 8.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/sqrt" lang="en"><code>sqrt()</code></a></th>
+          <td>L'arrel quadrada.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/hypot" lang="en"><code>hypot()</code></a></th>
+          <td>L'arrel quadrada de la suma dels quadrats (la hipotenusa).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/log" lang="en"><code>log()</code></a></th>
+          <td>El logaritme (natural, o en la base que indiquis).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/exp" lang="en"><code>exp()</code></a></th>
+          <td>La potència de *e*: <code>exp(1)</code> és 2,718...</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/progress" lang="en"><code>progress()</code></a></th>
+          <td>Quin punt ocupa un valor entre dos altres, com un número de 0 a 1.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/random" lang="en"><code>random()</code></a></th>
+          <td>Un valor aleatori entre un mínim i un màxim.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/sibling-index" lang="en"><code>sibling-index()</code></a></th>
+          <td>La posició de l'element entre els seus germans (1, 2, 3...).</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/sibling-count" lang="en"><code>sibling-count()</code></a></th>
+          <td>Quants germans té l'element, comptant-lo a ell.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="colors">
+      <h2 id="colors">Colors</h2>
+      <p>Les maneres d'escriure un color.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Valor</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/hex-color" lang="en"><code>#rrggbb</code></a></th>
+          <td>Color hexadecimal: vermell, verd i blau de <code>00</code> a <code>ff</code>. També <code>#rgb</code> i, amb transparència, <code>#rrggbbaa</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/02-colors-fons/02-valors-color.html">Valors de color</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/named-color" lang="en"><code>noms de colors</code></a></th>
+          <td>Els 148 noms de colors, com <code>red</code>, <code>tomato</code> o <code>rebeccapurple</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/02-colors-fons/02-valors-color.html">Valors de color</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value" lang="en"><code>currentColor</code></a></th>
+          <td>El valor de la propietat <code>color</code> de l'element. Útil per a vores i icones.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value" lang="en"><code>transparent</code></a></th>
+          <td>Totalment transparent.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/02-colors-fons/01-colors.html">Colors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/rgb" lang="en"><code>rgb()</code></a></th>
+          <td>Color amb vermell, verd i blau (0-255): <code>rgb(255 0 0)</code>. Amb <code>/</code> s'hi afegeix la transparència. <code>rgba()</code> és un nom antic.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/02-colors-fons/02-valors-color.html">Valors de color</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/hsl" lang="en"><code>hsl()</code></a></th>
+          <td>Color amb to (0-360), saturació i lluminositat: <code>hsl(200 80% 50%)</code>. <code>hsla()</code> és un nom antic.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/02-colors-fons/02-valors-color.html">Valors de color</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/hwb" lang="en"><code>hwb()</code></a></th>
+          <td>Color amb to, quantitat de blanc i quantitat de negre.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/lab" lang="en"><code>lab()</code></a></th>
+          <td>Color a l'espai CIELAB: lluminositat i dos eixos de color. Pot mostrar més colors que <code>rgb()</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/lch" lang="en"><code>lch()</code></a></th>
+          <td>Color a l'espai CIELAB amb lluminositat, croma i to.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/oklab" lang="en"><code>oklab()</code></a></th>
+          <td>Com <code>lab()</code>, però a l'espai Oklab, més uniforme a la vista.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/oklch" lang="en"><code>oklch()</code></a></th>
+          <td>Com <code>lch()</code>, però a l'espai Oklab. Molt útil per fer paletes de colors.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/02-colors-fons/02-valors-color.html">Valors de color</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/color" lang="en"><code>color()</code></a></th>
+          <td>Color en un espai de color concret, com <code>color(display-p3 1 0 0)</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/color-mix" lang="en"><code>color-mix()</code></a></th>
+          <td>Barreja dos colors: <code>color-mix(in oklch, blue 40%, white)</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/08-funcions.html">Funcions CSS</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark" lang="en"><code>light-dark()</code></a></th>
+          <td>Tria un color per al mode clar i un altre per al fosc (necessita <code>color-scheme</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/08-funcions.html">Funcions CSS</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/contrast-color" lang="en"><code>contrast-color()</code></a></th>
+          <td>Torna blanc o negre, el que contrasti més amb el color donat.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/alpha" lang="en"><code>alpha()</code></a></th>
+          <td>Canvia la transparència d'un color: <code>alpha(from red / 50%)</code>.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/system-color" lang="en"><code>colors del sistema</code></a></th>
+          <td>Paraules clau amb els colors del sistema operatiu, com <code>Canvas</code>, <code>CanvasText</code> o <code>LinkText</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="degradats">
+      <h2 id="degradats">Degradats</h2>
+      <p>Imatges generades pel navegador que passen d'un color a un altre. Es fan servir a <code>background-image</code>.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Valor</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/linear-gradient" lang="en"><code>linear-gradient()</code></a></th>
+          <td>Degradat en línia recta: <code>linear-gradient(to right, red, blue)</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/02-colors-fons/04-degradats.html">Degradats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/radial-gradient" lang="en"><code>radial-gradient()</code></a></th>
+          <td>Degradat circular o el·líptic des d'un punt.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/02-colors-fons/04-degradats.html">Degradats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/conic-gradient" lang="en"><code>conic-gradient()</code></a></th>
+          <td>Degradat que gira al voltant d'un punt, com un gràfic de formatge.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/02-colors-fons/04-degradats.html">Degradats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/repeating-linear-gradient" lang="en"><code>repeating-linear-gradient()</code></a></th>
+          <td>Degradat lineal que es repeteix (ratlles).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/02-colors-fons/04-degradats.html">Degradats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/repeating-radial-gradient" lang="en"><code>repeating-radial-gradient()</code></a></th>
+          <td>Degradat radial que es repeteix (cercles).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/02-colors-fons/04-degradats.html">Degradats</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/repeating-conic-gradient" lang="en"><code>repeating-conic-gradient()</code></a></th>
+          <td>Degradat cònic que es repeteix.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/02-colors-fons/04-degradats.html">Degradats</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="transformacions">
+      <h2 id="transformacions">Funcions de transformació</h2>
+      <p>Es fan servir a la propietat <code>transform</code>.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Valor</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/transform-function/translate" lang="en"><code>translate()</code></a></th>
+          <td>Mou l'element en x i y: <code>translate(20px, 10px)</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/11-efectes-moviment/01-transformacions-2d.html">Transformacions 2D</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/transform-function/translateX" lang="en"><code>translateX()</code></a></th>
+          <td>Mou l'element en horitzontal.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/11-efectes-moviment/01-transformacions-2d.html">Transformacions 2D</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/transform-function/translateY" lang="en"><code>translateY()</code></a></th>
+          <td>Mou l'element en vertical.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/11-efectes-moviment/01-transformacions-2d.html">Transformacions 2D</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/transform-function/translateZ" lang="en"><code>translateZ()</code></a></th>
+          <td>Mou l'element cap endavant o cap enrere (3D).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/11-efectes-moviment/02-transformacions-3d.html">Transformacions 3D</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/transform-function/translate3d" lang="en"><code>translate3d()</code></a></th>
+          <td>Mou l'element en x, y i z.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/transform-function/rotate" lang="en"><code>rotate()</code></a></th>
+          <td>Gira l'element en 2D: <code>rotate(45deg)</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/11-efectes-moviment/01-transformacions-2d.html">Transformacions 2D</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/transform-function/rotateX" lang="en"><code>rotateX()</code></a></th>
+          <td>Gira l'element al voltant de l'eix horitzontal (3D).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/11-efectes-moviment/02-transformacions-3d.html">Transformacions 3D</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/transform-function/rotateY" lang="en"><code>rotateY()</code></a></th>
+          <td>Gira l'element al voltant de l'eix vertical (3D).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/11-efectes-moviment/02-transformacions-3d.html">Transformacions 3D</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/transform-function/rotateZ" lang="en"><code>rotateZ()</code></a></th>
+          <td>Gira l'element al voltant de l'eix z (com <code>rotate()</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/11-efectes-moviment/02-transformacions-3d.html">Transformacions 3D</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/transform-function/rotate3d" lang="en"><code>rotate3d()</code></a></th>
+          <td>Gira l'element al voltant d'un eix 3D qualsevol.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/transform-function/scale" lang="en"><code>scale()</code></a></th>
+          <td>Fa l'element més gran o més petit: <code>scale(1.5)</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/11-efectes-moviment/01-transformacions-2d.html">Transformacions 2D</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/transform-function/scaleX" lang="en"><code>scaleX()</code></a></th>
+          <td>Escala l'element en horitzontal.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/transform-function/scaleY" lang="en"><code>scaleY()</code></a></th>
+          <td>Escala l'element en vertical.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/transform-function/scaleZ" lang="en"><code>scaleZ()</code></a></th>
+          <td>Escala l'element en l'eix z (3D).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/transform-function/scale3d" lang="en"><code>scale3d()</code></a></th>
+          <td>Escala l'element en x, y i z.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/transform-function/skew" lang="en"><code>skew()</code></a></th>
+          <td>Inclina l'element: <code>skew(10deg, 5deg)</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/11-efectes-moviment/01-transformacions-2d.html">Transformacions 2D</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/transform-function/skewX" lang="en"><code>skewX()</code></a></th>
+          <td>Inclina l'element en horitzontal.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/transform-function/skewY" lang="en"><code>skewY()</code></a></th>
+          <td>Inclina l'element en vertical.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/transform-function/matrix" lang="en"><code>matrix()</code></a></th>
+          <td>Una transformació 2D escrita com a matriu de sis números.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/transform-function/matrix3d" lang="en"><code>matrix3d()</code></a></th>
+          <td>Una transformació 3D escrita com a matriu de setze números.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/transform-function/perspective" lang="en"><code>perspective()</code></a></th>
+          <td>Dona perspectiva només a aquest element (a diferència de la propietat <code>perspective</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/11-efectes-moviment/02-transformacions-3d.html">Transformacions 3D</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="filtres">
+      <h2 id="filtres">Funcions de filtre</h2>
+      <p>Es fan servir a <code>filter</code> i a <code>backdrop-filter</code>.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Valor</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/filter-function/blur" lang="en"><code>blur()</code></a></th>
+          <td>Desenfoca: <code>blur(4px)</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/10-imatges/03-filtres.html">Filtres</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/filter-function/brightness" lang="en"><code>brightness()</code></a></th>
+          <td>Canvia la brillantor (<code>1</code> és igual, <code>0</code> negre).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/10-imatges/03-filtres.html">Filtres</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/filter-function/contrast" lang="en"><code>contrast()</code></a></th>
+          <td>Canvia el contrast.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/10-imatges/03-filtres.html">Filtres</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/filter-function/grayscale" lang="en"><code>grayscale()</code></a></th>
+          <td>Passa a escala de grisos (<code>1</code> o <code>100%</code> del tot).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/10-imatges/03-filtres.html">Filtres</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/filter-function/sepia" lang="en"><code>sepia()</code></a></th>
+          <td>Dona un to sèpia, de foto antiga.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/10-imatges/03-filtres.html">Filtres</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/filter-function/saturate" lang="en"><code>saturate()</code></a></th>
+          <td>Canvia la saturació dels colors.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/10-imatges/03-filtres.html">Filtres</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/filter-function/hue-rotate" lang="en"><code>hue-rotate()</code></a></th>
+          <td>Gira el to de tots els colors: <code>hue-rotate(90deg)</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/10-imatges/03-filtres.html">Filtres</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/filter-function/invert" lang="en"><code>invert()</code></a></th>
+          <td>Inverteix els colors.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/10-imatges/03-filtres.html">Filtres</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/filter-function/opacity" lang="en"><code>opacity()</code></a></th>
+          <td>Fa l'element transparent (com la propietat <code>opacity</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/10-imatges/03-filtres.html">Filtres</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/filter-function/drop-shadow" lang="en"><code>drop-shadow()</code></a></th>
+          <td>Una ombra que segueix la forma real de la imatge (també les parts transparents).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/10-imatges/03-filtres.html">Filtres</a></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="formes">
+      <h2 id="formes">Formes</h2>
+      <p>Es fan servir a <code>clip-path</code>, <code>shape-outside</code> i <code>offset-path</code>.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Valor</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/basic-shape/circle" lang="en"><code>circle()</code></a></th>
+          <td>Un cercle: <code>circle(50% at center)</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/10-imatges/04-formes.html">Formes</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/basic-shape/ellipse" lang="en"><code>ellipse()</code></a></th>
+          <td>Una el·lipse.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/10-imatges/04-formes.html">Formes</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/basic-shape/inset" lang="en"><code>inset()</code></a></th>
+          <td>Un rectangle definit per la distància a cada costat, amb cantonades arrodonides opcionals.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/10-imatges/04-formes.html">Formes</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/basic-shape/rect" lang="en"><code>rect()</code></a></th>
+          <td>Un rectangle definit per la distància des de dalt i des de l'esquerra.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/basic-shape/xywh" lang="en"><code>xywh()</code></a></th>
+          <td>Un rectangle definit per la posició (x, y), l'amplada i l'alçada.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/basic-shape/polygon" lang="en"><code>polygon()</code></a></th>
+          <td>Un polígon a partir dels seus vèrtexs: <code>polygon(50% 0, 100% 100%, 0 100%)</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/10-imatges/04-formes.html">Formes</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/basic-shape/path" lang="en"><code>path()</code></a></th>
+          <td>Una forma escrita amb la sintaxi dels camins SVG.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/10-imatges/04-formes.html">Formes</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/basic-shape/shape" lang="en"><code>shape()</code></a></th>
+          <td>Una forma amb ordres semblants a SVG, però amb unitats CSS com <code>%</code> o <code>calc()</code>.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/ray" lang="en"><code>ray()</code></a></th>
+          <td>Un camí en línia recta amb un angle, per a <code>offset-path</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="temporitzacio">
+      <h2 id="temporitzacio">Funcions de temporització</h2>
+      <p>Corbes de velocitat per a <code>transition-timing-function</code> i <code>animation-timing-function</code>. També hi ha les paraules clau <code>ease</code>, <code>linear</code>, <code>ease-in</code>, <code>ease-out</code> i <code>ease-in-out</code>.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Valor</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/cubic-bezier" lang="en"><code>cubic-bezier()</code></a></th>
+          <td>Una corba de velocitat personalitzada amb quatre números.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/steps" lang="en"><code>steps()</code></a></th>
+          <td>L'animació avança a salts, en un nombre de passos.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/11-efectes-moviment/04-animacions.html">Animacions</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/linear" lang="en"><code>linear()</code></a></th>
+          <td>Una corba feta de trams rectes entre diversos punts (per a rebots i efectes elàstics).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="altres-funcions">
+      <h2 id="altres-funcions">Altres funcions</h2>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Valor</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/var" lang="en"><code>var()</code></a></th>
+          <td>Llegeix una propietat personalitzada (variable): <code>var(--color, blue)</code>. El segon valor és el de reserva.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/06-variables.html">Variables (custom properties)</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/env" lang="en"><code>env()</code></a></th>
+          <td>Llegeix una variable de l'entorn, com <code>env(safe-area-inset-top)</code> per a la zona segura dels mòbils amb osca.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/attr" lang="en"><code>attr()</code></a></th>
+          <td>Llegeix el valor d'un atribut HTML. A <code>content</code> funciona a tots els navegadors; a altres propietats encara no.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/08-funcions.html">Funcions CSS</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/url_function" lang="en"><code>url()</code></a></th>
+          <td>L'adreça d'un fitxer: imatges, fonts...</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/02-colors-fons/03-fons.html">Fons</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/counter" lang="en"><code>counter()</code></a></th>
+          <td>El valor d'un comptador, a <code>content</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/08-pseudoclasses-pseudoelements/03-comptadors.html">Comptadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/counters" lang="en"><code>counters()</code></a></th>
+          <td>Els valors d'un comptador i dels seus pares, units amb un text (per a numeracions com 1.2.3).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/08-pseudoclasses-pseudoelements/03-comptadors.html">Comptadors</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/symbols" lang="en"><code>symbols()</code></a></th>
+          <td>Defineix un estil de llista sense fer servir <code>@counter-style</code>.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/image/image-set" lang="en"><code>image-set()</code></a></th>
+          <td>Una llista d'imatges perquè el navegador triï la millor per a la pantalla: <code>image-set("a.png" 1x, "a@2x.png" 2x)</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/14-disseny-adaptable/05-imatges.html">Imatges adaptables</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/cross-fade" lang="en"><code>cross-fade()</code></a></th>
+          <td>Barreja dues imatges amb una transparència.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/image/paint" lang="en"><code>paint()</code></a></th>
+          <td>Una imatge dibuixada amb JavaScript amb la CSS Painting API.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/repeat" lang="en"><code>repeat()</code></a></th>
+          <td>Repeteix columnes o files d'una graella: <code>repeat(3, 1fr)</code> o <code>repeat(auto-fill, minmax(200px, 1fr))</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/13-grid/01-introduccio.html">Introducció a Grid</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/minmax" lang="en"><code>minmax()</code></a></th>
+          <td>Una mida de graella entre un mínim i un màxim.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/13-grid/02-contenidor.html">El contenidor grid</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/fit-content_function" lang="en"><code>fit-content()</code></a></th>
+          <td>Una mida de graella que s'adapta al contingut però no passa d'un màxim.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/anchor" lang="en"><code>anchor()</code></a></th>
+          <td>Una posició respecte d'un element àncora: <code>top: anchor(bottom)</code>.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/anchor-size" lang="en"><code>anchor-size()</code></a></th>
+          <td>Una mida de l'element àncora: <code>width: anchor-size(width)</code>.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/if" lang="en"><code>if()</code></a></th>
+          <td>Tria un valor segons una condició (una media query, <code>@supports</code> o un estil).</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="regles">
+      <h2 id="regles">Regles @</h2>
+      <p>Les regles @ (*at-rules*) donen instruccions al CSS: importar fitxers, condicions, fonts, animacions...</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Valor</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@import" lang="en"><code>@import</code></a></th>
+          <td>Importa un altre full d'estil. Ha d'anar al principi del fitxer.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/01-introduccio/03-com-afegir-css.html">Com afegir CSS</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@charset" lang="en"><code>@charset</code></a></th>
+          <td>La codificació del fitxer CSS (<code>@charset "UTF-8";</code>). Normalment no cal.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@namespace" lang="en"><code>@namespace</code></a></th>
+          <td>Defineix un espai de noms per als selectors (per a SVG o XML).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media" lang="en"><code>@media</code></a></th>
+          <td>Aplica estils segons el dispositiu: la mida de la pantalla, la impressió (<code>print</code>), el mode fosc...</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/14-disseny-adaptable/04-media-queries.html">Media queries</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@supports" lang="en"><code>@supports</code></a></th>
+          <td>Aplica estils només si el navegador entén una propietat o un selector.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/13-grid/05-supports.html">@supports</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@container" lang="en"><code>@container</code></a></th>
+          <td>Aplica estils segons la mida del contenidor (*container queries*).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/14-disseny-adaptable/04-media-queries.html">Media queries</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@layer" lang="en"><code>@layer</code></a></th>
+          <td>Organitza el CSS en capes amb un ordre de prioritat.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/03-important-layer.html">!important i @layer</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@scope" lang="en"><code>@scope</code></a></th>
+          <td>Limita uns estils a una part de la pàgina, entre un element i un altre.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-face" lang="en"><code>@font-face</code></a></th>
+          <td>Carrega una font des d'un fitxer per fer-la servir a <code>font-family</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/04-text-fonts/03-fonts-personalitzades.html">Fonts personalitzades</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-feature-values" lang="en"><code>@font-feature-values</code></a></th>
+          <td>Dona noms a característiques OpenType d'una font per fer-les servir a <code>font-variant-alternates</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-palette-values" lang="en"><code>@font-palette-values</code></a></th>
+          <td>Defineix una paleta de colors per a una font de color.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@counter-style" lang="en"><code>@counter-style</code></a></th>
+          <td>Crea un estil de numeració propi per a llistes.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@keyframes" lang="en"><code>@keyframes</code></a></th>
+          <td>Defineix els passos d'una animació.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/11-efectes-moviment/04-animacions.html">Animacions</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@property" lang="en"><code>@property</code></a></th>
+          <td>Registra una variable CSS amb un tipus i un valor inicial, perquè es pugui animar.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td><a href="../cursos/css/07-cascada-valors/07-property.html">@property</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@page" lang="en"><code>@page</code></a></th>
+          <td>Estils per a les pàgines impreses: mida, marges...</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@starting-style" lang="en"><code>@starting-style</code></a></th>
+          <td>L'estil inicial d'un element quan apareix, per fer-hi una transició d'entrada.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td><a href="../cursos/css/11-efectes-moviment/03-transicions.html">Transicions</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@view-transition" lang="en"><code>@view-transition</code></a></th>
+          <td>Activa les transicions de vista entre pàgines del mateix lloc.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@position-try" lang="en"><code>@position-try</code></a></th>
+          <td>Defineix una posició alternativa amb nom per al posicionament amb àncora.</td>
+          <td><span class="estat recent" title="Baseline: disponible de fa poc (ja funciona a l’última versió de tots els navegadors principals)">Recent</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@function" lang="en"><code>@function</code></a></th>
+          <td>Defineix una funció CSS pròpia.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="ref-seccio" aria-labelledby="media">
+      <h2 id="media">Característiques de @media</h2>
+      <p>Es posen entre parèntesis a <code>@media</code>: <code>@media (width &gt;= 600px)</code>. Les de mida també es poden escriure amb <code>min-</code> i <code>max-</code>, com <code>(min-width: 600px)</code>.</p>
+      <div class="taula-contenidor">
+      <table class="taula taula-ref">
+        <thead><tr><th scope="col">Valor</th><th scope="col">Què fa</th><th scope="col">Disponibilitat</th><th scope="col">Lliçó</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/width" lang="en"><code>(width)</code></a></th>
+          <td>L'amplada de la finestra. És la més utilitzada.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/14-disseny-adaptable/04-media-queries.html">Media queries</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/height" lang="en"><code>(height)</code></a></th>
+          <td>L'alçada de la finestra.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/aspect-ratio" lang="en"><code>(aspect-ratio)</code></a></th>
+          <td>La proporció entre amplada i alçada de la finestra.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/orientation" lang="en"><code>(orientation)</code></a></th>
+          <td>Si la finestra és vertical (<code>portrait</code>) o horitzontal (<code>landscape</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/14-disseny-adaptable/04-media-queries.html">Media queries</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/resolution" lang="en"><code>(resolution)</code></a></th>
+          <td>La densitat de píxels de la pantalla.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/hover" lang="en"><code>(hover)</code></a></th>
+          <td>Si el dispositiu principal pot passar per sobre dels elements (ratolí sí, dit no).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/any-hover" lang="en"><code>(any-hover)</code></a></th>
+          <td>Si <strong>algun</strong> dispositiu pot passar per sobre dels elements.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/pointer" lang="en"><code>(pointer)</code></a></th>
+          <td>La precisió del dispositiu principal: <code>fine</code> (ratolí), <code>coarse</code> (dit) o <code>none</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/any-pointer" lang="en"><code>(any-pointer)</code></a></th>
+          <td>La precisió de <strong>algun</strong> dels dispositius per apuntar.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-color-scheme" lang="en"><code>(prefers-color-scheme)</code></a></th>
+          <td>Si l'usuari ha triat el mode clar (<code>light</code>) o el fosc (<code>dark</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion" lang="en"><code>(prefers-reduced-motion)</code></a></th>
+          <td>Si l'usuari ha demanat menys animacions (<code>reduce</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td><a href="../cursos/css/11-efectes-moviment/03-transicions.html">Transicions</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-contrast" lang="en"><code>(prefers-contrast)</code></a></th>
+          <td>Si l'usuari ha demanat més o menys contrast.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/forced-colors" lang="en"><code>(forced-colors)</code></a></th>
+          <td>Si hi ha activat un mode de colors forçats, com el contrast alt de Windows.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/inverted-colors" lang="en"><code>(inverted-colors)</code></a></th>
+          <td>Si el sistema està invertint els colors.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/display-mode" lang="en"><code>(display-mode)</code></a></th>
+          <td>Com es mostra la web: a la pestanya (<code>browser</code>), en pantalla completa o com a aplicació instal·lada (<code>standalone</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/scripting" lang="en"><code>(scripting)</code></a></th>
+          <td>Si el JavaScript està activat.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/color" lang="en"><code>(color)</code></a></th>
+          <td>Els bits per color de la pantalla (si és en color).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/color-gamut" lang="en"><code>(color-gamut)</code></a></th>
+          <td>Quants colors pot mostrar la pantalla: <code>srgb</code>, <code>p3</code> o <code>rec2020</code>.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/dynamic-range" lang="en"><code>(dynamic-range)</code></a></th>
+          <td>Si la pantalla admet HDR (<code>high</code>).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/video-dynamic-range" lang="en"><code>(video-dynamic-range)</code></a></th>
+          <td>Si la pantalla admet HDR per als vídeos.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/monochrome" lang="en"><code>(monochrome)</code></a></th>
+          <td>Els bits per píxel d'una pantalla en blanc i negre (<code>0</code> si és en color).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/color-index" lang="en"><code>(color-index)</code></a></th>
+          <td>Quants colors té la taula de colors de la pantalla.</td>
+          <td><span class="estat limitat" title="Encara no funciona a tots els navegadors principals">Limitat</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/update" lang="en"><code>(update)</code></a></th>
+          <td>Si la pantalla es pot actualitzar de pressa (<code>fast</code>), a poc a poc (<code>slow</code>, com la tinta electrònica) o gens (<code>none</code>, com el paper).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/overflow-block" lang="en"><code>(overflow-block)</code></a></th>
+          <td>Què passa amb el contingut que no hi cap en vertical (desplaçament o noves pàgines).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/overflow-inline" lang="en"><code>(overflow-inline)</code></a></th>
+          <td>Si el contingut que no hi cap en horitzontal es pot desplaçar.</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/grid" lang="en"><code>(grid)</code></a></th>
+          <td>Si la pantalla és de quadrícula de caràcters (com un terminal antic).</td>
+          <td><span class="estat ampli" title="Baseline: disponible àmpliament (fa més de 30 mesos que funciona a tots els navegadors principals)">Tots els navegadors</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/scan" lang="en"><code>(scan)</code></a></th>
+          <td>Si la pantalla de televisió és entrellaçada o progressiva.</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/device-width" lang="en"><code>(device-width)</code></a></th>
+          <td>L'amplada de la pantalla del dispositiu. Obsoleta: fes servir <code>width</code>.</td>
+          <td><span class="estat obsolet" title="Obsolet: no l’has de fer servir">Obsolet</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/device-height" lang="en"><code>(device-height)</code></a></th>
+          <td>L'alçada de la pantalla del dispositiu. Obsoleta: fes servir <code>height</code>.</td>
+          <td><span class="estat obsolet" title="Obsolet: no l’has de fer servir">Obsolet</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/device-aspect-ratio" lang="en"><code>(device-aspect-ratio)</code></a></th>
+          <td>La proporció de la pantalla del dispositiu. Obsoleta: fes servir <code>aspect-ratio</code>.</td>
+          <td><span class="estat obsolet" title="Obsolet: no l’has de fer servir">Obsolet</span></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <p class="ref-cap" id="cap-resultat" hidden>No hi ha cap resultat per a aquesta cerca.</p>
+
+    <h2 id="altres">Altres referències</h2>
+    <ul>
+      <li><a href="css-propietats.html">Propietats CSS</a></li>
+      <li><a href="css-selectors.html">Selectors CSS</a></li>
+      <li><a href="html-etiquetes.html">Etiquetes HTML</a></li>
+      <li><a href="index.html">Totes les referències</a></li>
+    </ul>
+  </main>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

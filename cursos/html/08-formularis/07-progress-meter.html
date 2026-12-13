@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progress i meter · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Els elements progress i meter: una barra de progrés d&#x27;una tasca i un indicador de mesura dins d&#x27;un rang, amb els seus atributs i quan fer servir cadascun.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-08-07">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Progress i meter</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="20"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com mostrar el progrés d'una tasca amb <code>&lt;progress&gt;</code>, i com fer una barra indeterminada.</li>
+          <li>Com mostrar una mesura dins d'un rang amb <code>&lt;meter&gt;</code> (<code>min</code>, <code>max</code>, <code>low</code>, <code>high</code>, <code>optimum</code>).</li>
+          <li>Quan fer servir cadascun.</li>
+          <li>Com fer-los accessibles amb una etiqueta.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="progress">progress: com va una tasca</h2>
+      <p><code>&lt;progress&gt;</code> mostra <strong>quant falta per acabar una tasca</strong>: una càrrega de fitxer, una descàrrega, els passos d'un formulari llarg.</p>
+      <pre><code>&lt;label for="pujada"&gt;Pujant el treball&lt;/label&gt;
+&lt;progress id="pujada" value="70" max="100"&gt;70 %&lt;/progress&gt;</code></pre>
+      <ul>
+  <li><code>max</code>: el total de la feina. Per defecte, <code>1</code>.</li>
+  <li><code>value</code>: quanta feina s'ha fet, entre 0 i <code>max</code>. El mínim és sempre 0 (no té atribut <code>min</code>).</li>
+  <li>El text de dins (<code>70 %</code>) només el veuen els navegadors molt antics que no coneixen l'element. <strong>No és una etiqueta</strong>: posa-n'hi una amb <code>&lt;label&gt;</code> o amb <code>aria-label</code>.</li>
+</ul>
+      <p>Si <strong>no poses <code>value</code></strong>, la barra és <strong>indeterminada</strong>: indica que s'està treballant, però no quant falta (el navegador la mostra animada). Útil quan no se sap quant trigarà:</p>
+      <pre><code>&lt;progress aria-label="Carregant les notes"&gt;&lt;/progress&gt;</code></pre>
+      <p>Normalment el <code>value</code> s'actualitza amb JavaScript a mesura que avança la tasca: <code>barra.value = 45;</code>.</p>
+      <h2 id="meter">meter: una mesura dins d'un rang</h2>
+      <p><code>&lt;meter&gt;</code> mostra <strong>un valor conegut dins d'un rang</strong>: l'espai ocupat d'un disc, la bateria, la nota d'un examen, la força d'una contrasenya.</p>
+      <pre><code>&lt;label for="disc"&gt;Espai ocupat&lt;/label&gt;
+&lt;meter id="disc" min="0" max="500" value="420"&gt;420 GB de 500 GB&lt;/meter&gt;</code></pre>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Atribut</th><th scope="col">Què és</th><th scope="col">Per defecte</th></tr></thead>
+    <tbody>
+      <tr><td><code>value</code></td><td>El valor actual</td><td>0</td></tr>
+      <tr><td><code>min</code> / <code>max</code></td><td>Els límits del rang</td><td>0 / 1</td></tr>
+      <tr><td><code>low</code></td><td>Fins on arriba la zona «baixa»</td><td>El <code>min</code></td></tr>
+      <tr><td><code>high</code></td><td>On comença la zona «alta»</td><td>El <code>max</code></td></tr>
+      <tr><td><code>optimum</code></td><td>El valor ideal: diu quina zona és la bona</td><td>El mig del rang</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>Amb <code>low</code>, <code>high</code> i <code>optimum</code>, el navegador pot pintar la barra d'un color o d'un altre segons si el valor és a la zona bona o no. Per exemple, a la bateria, el que és bo és un valor alt:</p>
+      <pre><code>&lt;label for="bateria"&gt;Bateria&lt;/label&gt;
+&lt;meter id="bateria" min="0" max="100" low="20" high="80" optimum="100" value="15"&gt;15 %&lt;/meter&gt;</code></pre>
+      <p>Com que <code>optimum</code> és a la zona alta i el valor (15) és a la zona baixa, la majoria de navegadors la mostren en vermell. A l'espai del disc passaria el contrari: el bo seria un valor baix (<code>optimum="0"</code>).</p>
+      <h2 id="quin">Quin faig servir?</h2>
+      <ul>
+  <li><strong><code>&lt;progress&gt;</code></strong>: una <strong>tasca que avança</strong> fins que acaba.</li>
+  <li><strong><code>&lt;meter&gt;</code></strong>: una <strong>mesura</strong> que pot pujar o baixar, sense «acabar» mai.</li>
+</ul>
+      <p>Pregunta't: «Quan arribi al màxim, haurà acabat alguna cosa?». Si sí, <code>&lt;progress&gt;</code>; si no, <code>&lt;meter&gt;</code>.</p>
+      <h2 id="estil">Estil</h2>
+      <p>Tots dos es poden fer més grans amb <code>width</code> i <code>height</code>. Per canviar-ne els colors de dins, cada navegador fa servir pseudoelements propis (no estàndard), i el resultat no és igual a tot arreu. Si el color és important, posa també el valor en text al costat.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Prem «Puja» per veure avançar la barra. Canvia el <code>value</code> de les bateries i mira com canvia el color. Treu el <code>value</code> del primer <code>progress</code>.</p>
+      <div class="editor" data-titol="Prova-ho: progress i meter">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  progress, meter { width: 220px; height: 1.2em; }
+  p { font-family: sans-serif; }
+&lt;/style&gt;
+
+&lt;p&gt;
+  &lt;label for="pujada"&gt;Pujant el treball&lt;/label&gt;&lt;br&gt;
+  &lt;progress id="pujada" value="0" max="100"&gt;&lt;/progress&gt;
+  &lt;button type="button" id="puja"&gt;Puja&lt;/button&gt;
+&lt;/p&gt;
+
+&lt;p&gt;
+  &lt;label for="carrega"&gt;Carregant les notes&lt;/label&gt;&lt;br&gt;
+  &lt;progress id="carrega"&gt;&lt;/progress&gt;
+&lt;/p&gt;
+
+&lt;p&gt;
+  &lt;label for="bat1"&gt;Bateria (15 %)&lt;/label&gt;&lt;br&gt;
+  &lt;meter id="bat1" min="0" max="100" low="20" high="80" optimum="100" value="15"&gt;&lt;/meter&gt;
+&lt;/p&gt;
+&lt;p&gt;
+  &lt;label for="bat2"&gt;Bateria (50 %)&lt;/label&gt;&lt;br&gt;
+  &lt;meter id="bat2" min="0" max="100" low="20" high="80" optimum="100" value="50"&gt;&lt;/meter&gt;
+&lt;/p&gt;
+&lt;p&gt;
+  &lt;label for="bat3"&gt;Bateria (95 %)&lt;/label&gt;&lt;br&gt;
+  &lt;meter id="bat3" min="0" max="100" low="20" high="80" optimum="100" value="95"&gt;&lt;/meter&gt;
+&lt;/p&gt;
+
+&lt;script&gt;
+  const barra = document.getElementById("pujada");
+  document.getElementById("puja").addEventListener("click", () =&gt; {
+    barra.value = 0;
+    const interval = setInterval(() =&gt; {
+      barra.value += 5;
+      if (barra.value &gt;= 100) clearInterval(interval);
+    }, 100);
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fer servir progress per a una mesura</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;label for="disc"&gt;Disc&lt;/label&gt;
+&lt;progress id="disc" value="420" max="500"&gt;&lt;/progress&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;label for="disc"&gt;Disc&lt;/label&gt;
+&lt;meter id="disc" min="0" max="500" value="420"&gt;&lt;/meter&gt;</code></pre>
+          <p>L'espai del disc no és una tasca que acaba: és una mesura.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Confiar en el text de dins com a etiqueta</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;progress value="70" max="100"&gt;Pujant: 70 %&lt;/progress&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;label for="p"&gt;Pujant el treball&lt;/label&gt;
+&lt;progress id="p" value="70" max="100"&gt;70 %&lt;/progress&gt;</code></pre>
+          <p>El contingut de dins només és per a navegadors antics.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Posar min a progress</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;progress min="10" max="100" value="50"&gt;</code></pre>
+          <p><code>&lt;progress&gt;</code> no té <code>min</code>: sempre comença a 0.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Comunicar-ho només amb el color</h3>
+          <p>El color de <code>&lt;meter&gt;</code> depèn del navegador i no tothom el distingeix. Mostra també el valor en text (per exemple, «15 %»).</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>&lt;progress value max&gt;</code>: el progrés d'una tasca; sense <code>value</code>, indeterminada. El mínim és sempre 0.</li>
+          <li><code>&lt;meter value min max low high optimum&gt;</code>: una mesura dins d'un rang.</li>
+          <li><code>optimum</code> diu quina zona és la bona, i el navegador pot canviar el color.</li>
+          <li>Si en arribar al màxim s'acaba alguna cosa, <code>&lt;progress&gt;</code>; si no, <code>&lt;meter&gt;</code>.</li>
+          <li>Posa sempre una etiqueta, i el valor també en text.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "progress#curs[value=\"18\"][max=\"30\"]", "missatge": "Un progress id=\"curs\" amb value=\"18\" i max=\"30\""},
+          {"selector": "meter#nota[value=\"6.5\"][max=\"10\"]", "missatge": "Un meter id=\"nota\" amb value=\"6.5\" i max=\"10\""},
+          {"selector": "meter#nota[low=\"5\"][high=\"7\"][optimum=\"10\"]", "missatge": "El meter amb low=\"5\", high=\"7\" i optimum=\"10\""},
+          {"selector": "progress#sincronitza:not([value])", "missatge": "Un progress id=\"sincronitza\" sense value (indeterminat)"},
+          {"selector": "label[for=\"curs\"], label[for=\"nota\"], label[for=\"sincronitza\"]", "minim": 3, "noBuit": true, "missatge": "Una etiqueta per a cada element"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">El tauler del curs</h3>
+        <p><strong>Enunciat:</strong> fes el tauler d'un alumne amb:
+<ol>
+  <li>Una barra de progrés amb l'<code>id</code> <code>curs</code> que mostri que ha fet <strong>18 de 30 lliçons</strong>.</li>
+  <li>Un indicador <code>meter</code> amb l'<code>id</code> <code>nota</code> per a una nota de <strong>6.5</strong> sobre 10, amb <code>low="5"</code>, <code>high="7"</code> i <code>optimum="10"</code>.</li>
+  <li>Una barra de progrés <strong>indeterminada</strong> amb l'<code>id</code> <code>sincronitza</code>.</li>
+  <li>Una etiqueta <code>&lt;label&gt;</code> associada a cadascun.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;El meu tauler&lt;/h1&gt;
+
+</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>El progrés: <code>&lt;progress id="curs" value="18" max="30"&gt;&lt;/progress&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>La barra indeterminada és un <code>&lt;progress&gt;</code> sense l'atribut <code>value</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;El meu tauler&lt;/h1&gt;
+
+&lt;p&gt;
+  &lt;label for="curs"&gt;Lliçons fetes (18 de 30)&lt;/label&gt;&lt;br&gt;
+  &lt;progress id="curs" value="18" max="30"&gt;18 de 30&lt;/progress&gt;
+&lt;/p&gt;
+&lt;p&gt;
+  &lt;label for="nota"&gt;Nota de l'últim examen: 6,5&lt;/label&gt;&lt;br&gt;
+  &lt;meter id="nota" min="0" max="10" low="5" high="7" optimum="10" value="6.5"&gt;6,5 sobre 10&lt;/meter&gt;
+&lt;/p&gt;
+&lt;p&gt;
+  &lt;label for="sincronitza"&gt;Sincronitzant amb el servidor&lt;/label&gt;&lt;br&gt;
+  &lt;progress id="sincronitza"&gt;&lt;/progress&gt;
+&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> el curs és una tasca que s'acaba en arribar a 30 lliçons: per això és un <code>&lt;progress&gt;</code>. La nota és una mesura dins d'un rang, amb una zona bona a dalt (<code>optimum="10"</code>): és un <code>&lt;meter&gt;</code>. La sincronització no sap quant trigarà, i per això el <code>&lt;progress&gt;</code> no té <code>value</code>. Les etiquetes inclouen el valor en text.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Vols mostrar l'espai ocupat d'un disc. Què fas servir?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>&lt;progress&gt;</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>&lt;meter&gt;</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>&lt;input type="range"&gt;</code></label>
+          <p class="explicacio">És una mesura, no una tasca que avança.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Com fas una barra de progrés indeterminada?</legend>
+          <label><input type="radio" name="q2" value="a"> Amb <code>value="0"</code></label>
+          <label><input type="radio" name="q2" value="b"> Sense l'atribut <code>value</code></label>
+          <label><input type="radio" name="q2" value="c"> Amb <code>max="0"</code></label>
+          <p class="explicacio">Indica que s'està treballant sense dir quant falta.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quin és el <code>max</code> per defecte d'un <code>&lt;progress&gt;</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> 100</label>
+          <label><input type="radio" name="q3" value="b"> 1</label>
+          <label><input type="radio" name="q3" value="c"> No en té</label>
+          <p class="explicacio">Per això sovint s'escriu <code>max="100"</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què indica l'atribut <code>optimum</code> de <code>&lt;meter&gt;</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> El valor màxim</label>
+          <label><input type="radio" name="q4" value="b"> El valor ideal, que diu quina zona del rang és la bona</label>
+          <label><input type="radio" name="q4" value="c"> El valor inicial</label>
+          <p class="explicacio">El navegador hi pot basar el color de la barra.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/progress">L'element progress</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meter">L'element meter</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

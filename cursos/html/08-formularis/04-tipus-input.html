@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tipus d'input · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Tots els tipus de l&#x27;element input: text, password, email, tel, url, search, number, range, date, time, datetime-local, month, week, color, file, hidden, checkbox, radio i els botons submit, reset, button i image.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-08-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Tipus d'input</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Quins tipus d'<code>&lt;input&gt;</code> hi ha i per a què serveix cadascun.</li>
+          <li>Per què triar el tipus correcte (validació, teclat del mòbil, selectors).</li>
+          <li>En quin format envien el valor els camps de data, hora i color.</li>
+          <li>Quins tipus no són segurs o no funcionen igual a tots els navegadors.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="per-que">Per què importa el tipus</h2>
+      <p>L'atribut <code>type</code> d'<code>&lt;input&gt;</code> canvia molt més que l'aspecte:</p>
+      <ul>
+  <li><strong>Validació:</strong> un camp <code>email</code> no deixa enviar un text que no tingui forma de correu.</li>
+  <li><strong>Teclat del mòbil:</strong> <code>tel</code> mostra el teclat numèric; <code>email</code>, un teclat amb l'<code>@</code>.</li>
+  <li><strong>Selectors:</strong> <code>date</code> obre un calendari; <code>color</code>, una paleta.</li>
+</ul>
+      <p>Si un navegador no coneix un tipus, el mostra com a <code>text</code>: el formulari continua funcionant.</p>
+      <h2 id="text">Text</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Tipus</th><th scope="col">Per a què</th><th scope="col">A tenir en compte</th></tr></thead>
+    <tbody>
+      <tr><td><code>text</code></td><td>Text d'una línia. El valor per defecte.</td><td>Els salts de línia s'eliminen.</td></tr>
+      <tr><td><code>password</code></td><td>Contrasenyes: el text es veu amagat (●●●).</td><td>Només s'amaga a la pantalla. El navegador avisa si la pàgina no és segura (no fa servir <code>https</code>).</td></tr>
+      <tr><td><code>email</code></td><td>Una adreça de correu.</td><td>Comprova que tingui forma de correu. Amb <code>multiple</code>, accepta diverses adreces separades per comes.</td></tr>
+      <tr><td><code>tel</code></td><td>Un número de telèfon.</td><td><strong>No</strong> comprova el format, perquè cada país en fa servir un. Mostra el teclat de telèfon.</td></tr>
+      <tr><td><code>url</code></td><td>Una adreça web.</td><td>Ha de ser una URL completa, amb l'esquema: <code>https://...</code>.</td></tr>
+      <tr><td><code>search</code></td><td>Un camp de cerca.</td><td>Alguns navegadors hi posen una creu per esborrar.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <h2 id="numeros">Números</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Tipus</th><th scope="col">Per a què</th><th scope="col">A tenir en compte</th></tr></thead>
+    <tbody>
+      <tr><td><code>number</code></td><td>Una quantitat: una edat, unes unitats, una nota.</td><td>Té fletxes per pujar i baixar, i accepta <code>min</code>, <code>max</code> i <code>step</code> (per defecte, 1: només enters).</td></tr>
+      <tr><td><code>range</code></td><td>Un valor aproximat amb un control lliscant: un volum, una valoració.</td><td>Per defecte va de 0 a 100 i comença al mig. L'usuari no veu el número exacte.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <div class="caixa caixa-nota">
+  <p class="caixa-titol">Codis postals, DNI i targetes no són «number»</p>
+  <p>Són codis fets de xifres, no quantitats: no té sentit sumar-hi 1, i les fletxes (o la roda del ratolí) en podrien canviar el valor sense voler. Fes servir <code>type="text"</code> amb <code>inputmode="numeric"</code>, que mostra el teclat numèric al mòbil.</p>
+</div>
+      <h2 id="dates">Dates i hores</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Tipus</th><th scope="col">Per a què</th><th scope="col">Valor que s'envia</th></tr></thead>
+    <tbody>
+      <tr><td><code>date</code></td><td>Una data (dia, mes i any).</td><td><code>2026-09-14</code></td></tr>
+      <tr><td><code>time</code></td><td>Una hora.</td><td><code>15:30</code></td></tr>
+      <tr><td><code>datetime-local</code></td><td>Una data i una hora, sense zona horària.</td><td><code>2026-09-14T15:30</code></td></tr>
+      <tr><td><code>month</code></td><td>Un mes d'un any.</td><td><code>2026-09</code></td></tr>
+      <tr><td><code>week</code></td><td>Una setmana d'un any.</td><td><code>2026-W38</code></td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>L'usuari veu la data en el format del seu idioma (14/09/2026), però el valor que s'envia és <strong>sempre</strong> en el format de la taula (any-mes-dia). Així el servidor no s'ha d'endevinar si 03/04 és el 3 d'abril o el 4 de març.</p>
+      <p><code>month</code> i <code>week</code> només tenen un selector en els navegadors basats en Chromium i en alguns mòbils; en els altres (com Firefox o Safari d'escriptori) es veuen com un camp de text. Si els fas servir, explica el format esperat.</p>
+      <h2 id="altres">Color, fitxers i camps ocults</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Tipus</th><th scope="col">Per a què</th><th scope="col">A tenir en compte</th></tr></thead>
+    <tbody>
+      <tr><td><code>color</code></td><td>Triar un color amb una paleta.</td><td>El valor és hexadecimal en minúscules, <code>#rrggbb</code>. Per defecte, <code>#000000</code>.</td></tr>
+      <tr><td><code>file</code></td><td>Triar un o diversos fitxers del dispositiu.</td><td><code>accept</code> limita els tipus (<code>.pdf</code>, <code>image/*</code>), <code>multiple</code> en deixa triar diversos. Recorda: <code>method="post"</code> i <code>enctype="multipart/form-data"</code>.</td></tr>
+      <tr><td><code>hidden</code></td><td>Un valor que no es veu però s'envia (per exemple, l'identificador d'un producte).</td><td><strong>No és secret ni segur</strong>: es veu al codi font i l'usuari el pot canviar amb les eines de desenvolupament.</td></tr>
+      <tr><td><code>checkbox</code> / <code>radio</code></td><td>Caselles i botons d'opció.</td><td>Els vas veure a la primera lliçó. <code>checked</code> els marca d'entrada.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <h2 id="botons">Botons</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Tipus</th><th scope="col">Què fa</th></tr></thead>
+    <tbody>
+      <tr><td><code>submit</code></td><td>Envia el formulari. El text és el <code>value</code>.</td></tr>
+      <tr><td><code>reset</code></td><td>Torna els camps al valor inicial. No es recomana.</td></tr>
+      <tr><td><code>button</code></td><td>No fa res per si sol (amb JavaScript).</td></tr>
+      <tr><td><code>image</code></td><td>Un botó d'enviar fet amb una imatge (<code>src</code> i <code>alt</code> obligatori). Envia també on s'ha clicat: <code>nom.x</code> i <code>nom.y</code>.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>Avui, per als botons, es fa servir més <code>&lt;button&gt;</code>, que pot tenir contingut HTML.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Prova cada camp i envia el formulari: fixa't en el format del valor de les dates i del color. Escriu un correu sense <code>@</code> i intenta enviar.</p>
+      <div class="editor" data-titol="Prova-ho: tots els tipus">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  form { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1rem; align-items: center; font-family: sans-serif; }
+  button { grid-column: 1 / -1; justify-self: start; }
+&lt;/style&gt;
+
+&lt;form action="/proves" method="post"&gt;
+  &lt;label for="t1"&gt;text&lt;/label&gt;           &lt;input type="text" id="t1" name="text"&gt;
+  &lt;label for="t2"&gt;password&lt;/label&gt;       &lt;input type="password" id="t2" name="password"&gt;
+  &lt;label for="t3"&gt;email&lt;/label&gt;          &lt;input type="email" id="t3" name="email"&gt;
+  &lt;label for="t4"&gt;tel&lt;/label&gt;            &lt;input type="tel" id="t4" name="tel"&gt;
+  &lt;label for="t5"&gt;url&lt;/label&gt;            &lt;input type="url" id="t5" name="url"&gt;
+  &lt;label for="t6"&gt;search&lt;/label&gt;         &lt;input type="search" id="t6" name="search"&gt;
+  &lt;label for="t7"&gt;number&lt;/label&gt;         &lt;input type="number" id="t7" name="number" min="0" max="10"&gt;
+  &lt;label for="t8"&gt;range&lt;/label&gt;          &lt;input type="range" id="t8" name="range"&gt;
+  &lt;label for="t9"&gt;date&lt;/label&gt;           &lt;input type="date" id="t9" name="date"&gt;
+  &lt;label for="t10"&gt;time&lt;/label&gt;          &lt;input type="time" id="t10" name="time"&gt;
+  &lt;label for="t11"&gt;datetime-local&lt;/label&gt;&lt;input type="datetime-local" id="t11" name="datetime"&gt;
+  &lt;label for="t12"&gt;month&lt;/label&gt;         &lt;input type="month" id="t12" name="month"&gt;
+  &lt;label for="t13"&gt;week&lt;/label&gt;          &lt;input type="week" id="t13" name="week"&gt;
+  &lt;label for="t14"&gt;color&lt;/label&gt;         &lt;input type="color" id="t14" name="color" value="#1d4ed8"&gt;
+  &lt;label for="t15"&gt;file&lt;/label&gt;          &lt;input type="file" id="t15" name="fitxer"&gt;
+  &lt;input type="hidden" name="ocult" value="producte-42"&gt;
+  &lt;button type="submit"&gt;Envia&lt;/button&gt;
+&lt;/form&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fer servir text per a tot</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;input type="text" name="correu"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;input type="email" name="correu"&gt;</code></pre>
+          <p>Perds la validació i el teclat adequat al mòbil.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Codis postals amb number</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;input type="number" name="cp"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;input type="text" inputmode="numeric" name="cp"&gt;</code></pre>
+          <p>No és una quantitat: les fletxes per sumar i restar no tenen sentit, i els programes que tracten el valor com un número li poden treure el zero de davant.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Guardar coses secretes en un hidden</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;input type="hidden" name="preu" value="19.99"&gt;</code></pre>
+          <p>L'usuari pot canviar el valor abans d'enviar-lo. El servidor ha de calcular i comprovar ell mateix les dades importants.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar que tel comprovi el format</h3>
+          <p><code>type="tel"</code> no valida res. Si necessites un format concret, afegeix-hi l'atribut <code>pattern</code> (lliçó següent).</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>El <code>type</code> adequat dona validació, el teclat correcte al mòbil i selectors.</li>
+          <li>Text: <code>text</code>, <code>password</code>, <code>email</code>, <code>tel</code> (sense validació), <code>url</code>, <code>search</code>.</li>
+          <li>Números: <code>number</code> (quantitats) i <code>range</code> (valors aproximats). Els codis amb xifres, <code>text</code> amb <code>inputmode="numeric"</code>.</li>
+          <li>Dates: <code>date</code>, <code>time</code>, <code>datetime-local</code>, <code>month</code>, <code>week</code>; el valor s'envia sempre en format any-mes-dia.</li>
+          <li><code>color</code>, <code>file</code>, <code>hidden</code> (no és segur), i els botons <code>submit</code>, <code>reset</code>, <code>button</code> i <code>image</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "input[name=\"correu\"][type=\"email\"]", "missatge": "correu de tipus email"},
+          {"selector": "input[name=\"mobil\"][type=\"tel\"]", "missatge": "mobil de tipus tel"},
+          {"selector": "input[name=\"naixement\"][type=\"date\"]", "missatge": "naixement de tipus date"},
+          {"selector": "input[name=\"curs\"][type=\"number\"][min=\"1\"][max=\"2\"]", "missatge": "curs de tipus number amb min=\"1\" i max=\"2\""},
+          {"selector": "input[name=\"portafoli\"][type=\"url\"]", "missatge": "portafoli de tipus url"},
+          {"selector": "input[name=\"foto\"][type=\"file\"][accept=\"image/*\"]", "missatge": "foto de tipus file amb accept=\"image/*\""},
+          {"selector": "form[enctype=\"multipart/form-data\" i]", "missatge": "El form amb enctype=\"multipart/form-data\""},
+          {"selector": "input[name=\"cp\"][type=\"text\"][inputmode=\"numeric\"]", "missatge": "cp de tipus text amb inputmode=\"numeric\""}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">El formulari d'alta d'alumnat</h3>
+        <p><strong>Enunciat:</strong> completa el formulari d'alta canviant el <code>type</code> de cada camp pel més adequat:
+<ol>
+  <li><code>correu</code>: una adreça de correu.</li>
+  <li><code>mobil</code>: un número de telèfon.</li>
+  <li><code>naixement</code>: una data.</li>
+  <li><code>curs</code>: un número entre 1 i 2 (afegeix-hi <code>min</code> i <code>max</code>).</li>
+  <li><code>portafoli</code>: l'adreça web del portafoli.</li>
+  <li><code>foto</code>: un fitxer d'imatge (amb <code>accept="image/*"</code>). Recorda preparar el formulari per enviar fitxers.</li>
+  <li><code>cp</code>: el codi postal, com a text amb el teclat numèric.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;form action="/alta" method="post"&gt;
+  &lt;p&gt;&lt;label for="correu"&gt;Correu&lt;/label&gt; &lt;input type="text" id="correu" name="correu"&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="mobil"&gt;Mòbil&lt;/label&gt; &lt;input type="text" id="mobil" name="mobil"&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="naixement"&gt;Data de naixement&lt;/label&gt; &lt;input type="text" id="naixement" name="naixement"&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="curs"&gt;Curs&lt;/label&gt; &lt;input type="text" id="curs" name="curs"&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="portafoli"&gt;Portafoli&lt;/label&gt; &lt;input type="text" id="portafoli" name="portafoli"&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="foto"&gt;Foto&lt;/label&gt; &lt;input type="text" id="foto" name="foto"&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="cp"&gt;Codi postal&lt;/label&gt; &lt;input type="text" id="cp" name="cp"&gt;&lt;/p&gt;
+  &lt;button type="submit"&gt;Dona d'alta&lt;/button&gt;
+&lt;/form&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Canvia només el valor de <code>type</code> a cada camp: <code>email</code>, <code>tel</code>, <code>date</code>, <code>number</code>, <code>url</code> i <code>file</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Al <code>&lt;form&gt;</code>, afegeix <code>enctype="multipart/form-data"</code>. Al codi postal, deixa <code>type="text"</code> i afegeix <code>inputmode="numeric"</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;form action="/alta" method="post" enctype="multipart/form-data"&gt;
+  &lt;p&gt;&lt;label for="correu"&gt;Correu&lt;/label&gt; &lt;input type="email" id="correu" name="correu"&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="mobil"&gt;Mòbil&lt;/label&gt; &lt;input type="tel" id="mobil" name="mobil"&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="naixement"&gt;Data de naixement&lt;/label&gt; &lt;input type="date" id="naixement" name="naixement"&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="curs"&gt;Curs&lt;/label&gt; &lt;input type="number" id="curs" name="curs" min="1" max="2"&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="portafoli"&gt;Portafoli&lt;/label&gt; &lt;input type="url" id="portafoli" name="portafoli"&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="foto"&gt;Foto&lt;/label&gt; &lt;input type="file" id="foto" name="foto" accept="image/*"&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="cp"&gt;Codi postal&lt;/label&gt; &lt;input type="text" id="cp" name="cp" inputmode="numeric"&gt;&lt;/p&gt;
+  &lt;button type="submit"&gt;Dona d'alta&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> cada camp té el tipus que correspon a la seva dada: el navegador comprovarà el correu i l'adreça web, obrirà un calendari per a la data, limitarà el curs entre 1 i 2 i mostrarà el teclat adequat al mòbil. El codi postal és un codi, no una quantitat: per això és <code>text</code> amb <code>inputmode="numeric"</code>. I com que hi ha un fitxer, el formulari necessita <code>multipart/form-data</code>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin tipus d'input comprova que el text tingui forma d'adreça de correu?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>text</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>email</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>tel</code></label>
+          <p class="explicacio">A més, al mòbil mostra un teclat amb l'<code>@</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. En quin format s'envia el valor d'un <code>&lt;input type="date"&gt;</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Com el veu l'usuari: 14/09/2026</label>
+          <label><input type="radio" name="q2" value="b"> Sempre <code>2026-09-14</code></label>
+          <label><input type="radio" name="q2" value="c"> Depèn del servidor</label>
+          <p class="explicacio">Any-mes-dia, sigui quin sigui l'idioma de l'usuari.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Per què no és bona idea <code>type="number"</code> per a un codi postal?</legend>
+          <label><input type="radio" name="q3" value="a"> Perquè no és una quantitat, sinó un codi fet de xifres</label>
+          <label><input type="radio" name="q3" value="b"> Perquè no funciona al mòbil</label>
+          <label><input type="radio" name="q3" value="c"> Perquè no es pot enviar</label>
+          <p class="explicacio">Millor <code>type="text"</code> amb <code>inputmode="numeric"</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Es pot fer servir un <code>&lt;input type="hidden"&gt;</code> per guardar el preu d'un producte i fiar-se'n?</legend>
+          <label><input type="radio" name="q4" value="a"> Sí, l'usuari no el veu</label>
+          <label><input type="radio" name="q4" value="b"> No: l'usuari el pot canviar abans d'enviar</label>
+          <label><input type="radio" name="q4" value="c"> Sí, si el formulari és POST</label>
+          <p class="explicacio">El servidor ha de comprovar sempre les dades importants.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input">L'element input i tots els seus tipus</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Basic_native_form_controls">Tipus d'input bàsics (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/HTML5_input_types">Els tipus d'input d'HTML5 (guia)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

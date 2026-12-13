@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classes · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="L'atribut class: com agrupar elements per donar-los estil amb CSS, com fer servir diverses classes i com triar bons noms.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-03-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Classes</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="20"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Per a què serveix l'atribut <code>class</code>.</li>
+          <li>Com seleccionar una classe des de CSS amb un punt: <code>.nom</code>.</li>
+          <li>Com posar diverses classes a un mateix element.</li>
+          <li>Com triar noms de classe que s'entenguin i no caduquin.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="problema">El problema</h2>
+      <p>A la lliçó anterior, la regla <code>p { ... }</code> s'aplicava a <strong>tots</strong> els paràgrafs. Però sovint vols que només <strong>alguns</strong> es vegin diferent: els avisos, les notes, els missatges d'error... Per a això hi ha les classes.</p>
+
+      <h2 id="class">L'atribut class</h2>
+      <p><code>class</code> és un atribut global que posa un o més «noms de grup» a un element. Després, des de CSS, selecciones tots els elements d'aquell grup amb un <strong>punt</strong> davant del nom:</p>
+<pre><code>&lt;style&gt;
+  .avis {
+    background-color: lightyellow;
+    border-left: 4px solid orange;
+  }
+&lt;/style&gt;
+
+&lt;p&gt;Un paràgraf normal.&lt;/p&gt;
+&lt;p class="avis"&gt;Un paràgraf amb la classe avis.&lt;/p&gt;
+&lt;div class="avis"&gt;També un div: la classe no depèn de l'element.&lt;/div&gt;</code></pre>
+      <p>Una mateixa classe es pot posar a tants elements com vulguis, i d'elements diferents. Si vols que la regla només s'apliqui a un tipus d'element amb aquella classe, escriu l'element i la classe junts, sense espai: <code>p.avis</code>.</p>
+
+      <h2 id="diverses">Diverses classes en un element</h2>
+      <p>Un element pot tenir diverses classes, separades per <strong>espais</strong>. Rep els estils de totes:</p>
+<pre><code>&lt;style&gt;
+  .missatge { padding: 8px; border-radius: 6px; }
+  .error { background-color: #fde2e2; }
+  .exit { background-color: #dcf5e3; }
+&lt;/style&gt;
+
+&lt;p class="missatge error"&gt;Error: falta el correu.&lt;/p&gt;
+&lt;p class="missatge exit"&gt;S'ha desat correctament.&lt;/p&gt;</code></pre>
+      <p>Aquesta tècnica és molt habitual: una classe <strong>base</strong> amb el que comparteixen tots els missatges (<code>missatge</code>) i una classe <strong>variant</strong> amb el que canvia (<code>error</code>, <code>exit</code>). Per seleccionar només els elements que tenen totes dues classes, escriu-les juntes: <code>.missatge.error</code>.</p>
+      <p>Per cert: CodiClar fa servir exactament aquesta idea. Les caixes de cada lliçó tenen la classe <code>caixa</code> i una variant: <code>caixa-objectiu</code>, <code>caixa-avis</code>, <code>caixa-resum</code>...</p>
+
+      <h2 id="noms">Com triar els noms</h2>
+      <ul>
+        <li><strong>Pel significat, no per l'aspecte.</strong> <code>class="error"</code> continua tenint sentit encara que demà el color sigui taronja; <code>class="vermell"</code> no.</li>
+        <li><strong>Sense espais</strong>: un espai separa dues classes. Per a noms de diverses paraules, fes servir guions: <code>targeta-curs</code>.</li>
+        <li><strong>Que no comencin amb un número</strong>: <code>class="2col"</code> és vàlid a HTML, però en CSS no es pot seleccionar escrivint simplement <code>.2col</code>.</li>
+        <li><strong>Distingeixen majúscules i minúscules</strong>: <code>.Avis</code> no selecciona <code>class="avis"</code>. El més habitual és escriure-les sempre en minúscules.</li>
+      </ul>
+
+      <h2 id="js">Les classes també serveixen a JavaScript</h2>
+      <p>JavaScript pot trobar elements per la seva classe i afegir-ne o treure'n per canviar-ne l'aspecte (per exemple, per mostrar un menú o marcar una resposta com a correcta). Ho veuràs al curs de JavaScript; per ara, n'hi ha prou que sàpigues que és una altra raó per triar bons noms.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Afegeix la classe <code>destacat</code> a un altre element, o treu la classe <code>error</code> del primer missatge.</p>
+      <div class="editor" data-titol="Prova-ho: classes">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false"><style>
+  .missatge { padding: 8px; border-radius: 6px; margin: 6px 0; }
+  .error { background-color: #fde2e2; }
+  .exit { background-color: #dcf5e3; }
+  .destacat { font-weight: bold; }
+  p.nota { font-style: italic; }
+</style>
+
+<p class="missatge error destacat">Error: falta el correu.</p>
+<p class="missatge exit">S'ha desat correctament.</p>
+<p class="nota">Nota: aquest paràgraf té la classe nota.</p>
+<div class="nota">Aquest div també té la classe nota, però la regla p.nota no l'afecta.</div></textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Posar el punt a l'HTML</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p class=".avis"&gt;...&lt;/p&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p class="avis"&gt;...&lt;/p&gt;   &lt;!-- i al CSS: .avis { } --&gt;</code></pre>
+          <p>El punt només va al selector CSS.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Repetir l'atribut class</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p class="missatge" class="error"&gt;...&lt;/p&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p class="missatge error"&gt;...&lt;/p&gt;</code></pre>
+          <p>Un element no pot tenir el mateix atribut dues vegades: el navegador es queda amb el primer i ignora el segon.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Confondre «.a.b» i «.a .b»</h3>
+          <p><code>.missatge.error</code> (junt) és un element amb totes dues classes. <code>.missatge .error</code> (amb espai) és un element amb la classe <code>error</code> que és <strong>a dins</strong> d'un element amb la classe <code>missatge</code>. Un espai ho canvia tot.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>class="nom"</code> a l'HTML, <code>.nom { }</code> al CSS.</li>
+          <li>Una classe es pot repetir en molts elements, de qualsevol tipus.</li>
+          <li>Diverses classes es separen amb espais: <code>class="missatge error"</code>.</li>
+          <li><code>p.avis</code>: paràgrafs amb la classe; <code>.a.b</code>: elements amb les dues classes.</li>
+          <li>Noms pel significat, en minúscules, amb guions i sense començar per un número.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "style", "noBuit": true, "missatge": "Un element style amb les regles"},
+          {"patro": ".missatge", "missatge": "Una regla per a la classe missatge"},
+          {"patro": ".error", "missatge": "Una regla per a la classe error"},
+          {"patro": ".exit", "missatge": "Una regla per a la classe exit"},
+          {"patro": ".avis", "missatge": "Una regla per a la classe avis"},
+          {"selector": ".missatge", "minim": 4, "noBuit": true, "missatge": "Almenys quatre elements amb la classe missatge"},
+          {"selector": ".missatge.error", "noBuit": true, "missatge": "Un missatge amb les classes missatge i error"},
+          {"selector": ".missatge.exit", "noBuit": true, "missatge": "Un missatge amb les classes missatge i exit"},
+          {"selector": ".missatge.avis", "noBuit": true, "missatge": "Un missatge amb les classes missatge i avis"},
+          {"selector": "[style]", "minim": 0, "maxim": 0, "missatge": "Cap atribut style: fes-ho tot amb classes"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Els missatges d'un formulari</h3>
+        <p><strong>Enunciat:</strong> fes els missatges que mostraria un formulari d'inscripció. Fes servir una classe base i tres variants:</p>
+        <ol>
+          <li>Una regla <code>.missatge</code> amb el que comparteixen tots: per exemple, un <code>padding</code> i una vora arrodonida.</li>
+          <li>Tres regles de variant amb un color de fons diferent: <code>.error</code>, <code>.exit</code> i <code>.avis</code>.</li>
+          <li>Almenys quatre paràgrafs amb la classe <code>missatge</code>: un d'error, un d'èxit, un d'avís i un de normal (només amb <code>missatge</code>).</li>
+          <li>Cada missatge ha de dir amb paraules de quin tipus és («Error: ...», «Fet: ...»): el color no pot ser l'única pista.</li>
+        </ol>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Al CSS, cada classe porta un punt davant: <code>.missatge { padding: 8px; }</code>. A l'HTML, no: <code>class="missatge error"</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Una vora arrodonida es fa amb <code>border-radius: 6px;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  .missatge { padding: 8px 12px; border-radius: 6px; background-color: #eeeeee; }
+  .error { background-color: #fde2e2; }
+  .exit { background-color: #dcf5e3; }
+  .avis { background-color: #fff4cc; }
+&lt;/style&gt;
+
+&lt;p class="missatge error"&gt;Error: el correu no és vàlid.&lt;/p&gt;
+&lt;p class="missatge exit"&gt;Fet: t'has inscrit correctament.&lt;/p&gt;
+&lt;p class="missatge avis"&gt;Atenció: només queden 3 places.&lt;/p&gt;
+&lt;p class="missatge"&gt;Rebràs un correu de confirmació.&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> tots els missatges comparteixen la classe <code>missatge</code>, que defineix l'espai i les vores. Les variants només canvien el fons. Com que <code>.error</code>, <code>.exit</code> i <code>.avis</code> s'escriuen després de <code>.missatge</code>, el seu fons guanya. Si vols afegir un tipus nou de missatge, només cal una regla de variant.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>1. Com selecciones des de CSS els elements amb <code>class="nota"</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>.nota { }</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>#nota { }</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>nota { }</code></label>
+          <p class="explicacio">El punt indica una classe. <code>nota</code> sense res seleccionaria elements <code>&lt;nota&gt;</code>, que no existeixen.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Com poses les classes <code>boto</code> i <code>gran</code> a un element?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>class="boto, gran"</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>class="boto" class="gran"</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>class="boto gran"</code></label>
+          <p class="explicacio">Les classes es separen amb espais, dins d'un sol atribut.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quin nom de classe és millor per a un missatge d'error?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>text-vermell</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>error</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>Error Formulari</code></label>
+          <p class="explicacio">Pel significat i sense espais. Un espai crearia dues classes.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Què selecciona <code>p.avis</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Els paràgrafs que tenen la classe <code>avis</code></label>
+          <label><input type="radio" name="q4" value="b"> Tots els paràgrafs i tots els elements amb la classe <code>avis</code></label>
+          <label><input type="radio" name="q4" value="c"> Els elements amb la classe <code>avis</code> que són dins d'un paràgraf</label>
+          <p class="explicacio">Element i classe junts, sense espai: han de coincidir totes dues coses.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/class">L'atribut global class</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Class_selectors">Selectors de classe</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

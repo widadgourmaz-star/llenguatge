@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prova el codi · CodiClar</title>
+  <meta name="description" content="Editor en línia per provar codi HTML, CSS i JavaScript i veure'n el resultat al moment.">
+  <link rel="stylesheet" href="assets/css/estil.css">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script src="assets/js/temari.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/imatges.js" defer></script>
+  <script src="assets/js/multimedia.js" defer></script>
+  <script src="assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="" data-pagina="prova">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <main id="contingut" class="prova-pagina">
+    <h1>Prova el codi</h1>
+    <p>Escriu HTML, CSS i JavaScript a les pestanyes i mira el resultat a la dreta. El codi es guarda al teu navegador, així el trobaràs quan tornis.</p>
+
+    <div class="prova-accions">
+      <button type="button" class="boto boto-petit" id="prova-executa">▶ Executa</button>
+      <button type="button" class="boto boto-petit boto-secundari" id="prova-exemple">Carrega l'exemple</button>
+      <button type="button" class="boto boto-petit boto-secundari" id="prova-buida">Buida-ho tot</button>
+    </div>
+
+    <div class="prova-taller" id="prova-taller">
+      <div>
+        <div class="prova-pestanyes" role="tablist" aria-label="Llenguatge">
+          <button type="button" role="tab" data-tipus="html" aria-controls="codi-html">HTML</button>
+          <button type="button" role="tab" data-tipus="css" aria-controls="codi-css">CSS</button>
+          <button type="button" role="tab" data-tipus="js" aria-controls="codi-js">JavaScript</button>
+        </div>
+<textarea class="editor-codi" id="codi-html" role="tabpanel" aria-label="Codi HTML" spellcheck="false"><h1>Hola, CodiClar!</h1>
+<p>Edita aquest codi i mira el resultat a la dreta.</p>
+<button id="boto">Fes clic</button>
+<p id="missatge"></p></textarea>
+<textarea class="editor-codi" id="codi-css" role="tabpanel" aria-label="Codi CSS" spellcheck="false">body {
+  font-family: system-ui, sans-serif;
+  padding: 1rem;
+}
+
+h1 {
+  color: #1d4ed8;
+}</textarea>
+<textarea class="editor-codi" id="codi-js" role="tabpanel" aria-label="Codi JavaScript" spellcheck="false">const boto = document.querySelector("#boto");
+const missatge = document.querySelector("#missatge");
+
+boto.addEventListener("click", () => {
+  missatge.textContent = "Has fet clic al botó!";
+});</textarea>
+      </div>
+      <div class="prova-sortida">
+        <iframe class="editor-resultat" id="prova-resultat" title="Resultat del codi" sandbox="allow-scripts allow-modals allow-forms" allow="geolocation"></iframe>
+      </div>
+    </div>
+    <p class="editor-ajuda">L'HTML i el CSS s'actualitzen mentre escrius; el JavaScript s'executa quan prems ▶ Executa. Tab escriu espais dins l'editor. Per sortir-ne amb el teclat, prem Esc i després Tab.</p>
+  </main>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

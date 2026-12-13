@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atributs d'input · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Els atributs dels camps de formulari: value, placeholder, readonly i disabled, required, maxlength i minlength, min, max i step, pattern, multiple, autocomplete, autofocus, list, accept, size i inputmode.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-08-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Atributs d'input</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com donar un valor inicial i un text d'exemple a un camp.</li>
+          <li>La diferència entre <code>readonly</code> i <code>disabled</code>.</li>
+          <li>Com limitar què es pot escriure: <code>required</code>, <code>maxlength</code>, <code>min</code>, <code>max</code>, <code>step</code> i <code>pattern</code>.</li>
+          <li>Com ajudar l'usuari amb <code>autocomplete</code>, <code>inputmode</code> i <code>list</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="value">value i placeholder</h2>
+      <ul>
+  <li><code>value</code>: el <strong>valor inicial</strong> del camp. L'usuari el pot canviar.</li>
+  <li><code>placeholder</code>: un <strong>text d'exemple</strong> en gris, que desapareix quan l'usuari escriu. No s'envia.</li>
+</ul>
+      <pre><code>&lt;label for="usuari"&gt;Usuari&lt;/label&gt;
+&lt;input type="text" id="usuari" name="usuari" placeholder="Per exemple: mvidal"&gt;
+
+&lt;label for="pais"&gt;País&lt;/label&gt;
+&lt;input type="text" id="pais" name="pais" value="Catalunya"&gt;</code></pre>
+      <p>El <code>placeholder</code> <strong>no substitueix l'etiqueta</strong>: quan l'usuari comença a escriure, desapareix i ja no sap què li demanaven. Fes-lo servir només per a exemples del format.</p>
+      <h2 id="readonly">readonly i disabled</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col"></th><th scope="col"><code>readonly</code></th><th scope="col"><code>disabled</code></th></tr></thead>
+    <tbody>
+      <tr><td>Es pot modificar</td><td>No</td><td>No</td></tr>
+      <tr><td>Rep el focus i es pot seleccionar i copiar</td><td>Sí</td><td>No</td></tr>
+      <tr><td>S'envia amb el formulari</td><td>Sí</td><td><strong>No</strong></td></tr>
+      <tr><td>Exemple d'ús</td><td>Un número d'expedient que l'usuari ha de veure però no canviar</td><td>Un camp que no s'aplica («Nom de l'empresa» si no treballes)</td></tr>
+    </tbody>
+  </table>
+</div>
+      <h2 id="limits">Límits: required, maxlength, min, max, step</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Atribut</th><th scope="col">Què fa</th><th scope="col">Exemple</th></tr></thead>
+    <tbody>
+      <tr><td><code>required</code></td><td>El camp és obligatori: no es pot enviar buit.</td><td><code>&lt;input name="nom" required&gt;</code></td></tr>
+      <tr><td><code>maxlength</code></td><td>Màxim de caràcters. El navegador no deixa escriure'n més.</td><td><code>maxlength="20"</code></td></tr>
+      <tr><td><code>minlength</code></td><td>Mínim de caràcters (si el camp no és buit).</td><td><code>minlength="8"</code></td></tr>
+      <tr><td><code>min</code> / <code>max</code></td><td>Valor mínim i màxim en números, dates i hores.</td><td><code>min="1" max="10"</code>, <code>min="2026-09-01"</code></td></tr>
+      <tr><td><code>step</code></td><td>De quant en quant pot anar el valor. <code>step="0.25"</code> accepta 7.25 o 7.5; <code>step="any"</code> accepta qualsevol decimal.</td><td><code>step="0.5"</code></td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>Compte amb les notes: un <code>&lt;input type="number"&gt;</code> sense <code>step</code> només accepta enters, i 7.5 donaria error. Posa <code>step="0.1"</code> o <code>step="any"</code>.</p>
+      <h2 id="pattern">pattern: un format concret</h2>
+      <p><code>pattern</code> obliga el valor a seguir una <strong>expressió regular</strong>. Funciona en els tipus <code>text</code>, <code>tel</code>, <code>email</code>, <code>url</code>, <code>password</code> i <code>search</code>. L'expressió ha de coincidir amb <strong>tot</strong> el valor, no només amb una part:</p>
+      <pre><code>&lt;label for="dni"&gt;DNI&lt;/label&gt;
+&lt;input type="text" id="dni" name="dni"
+       pattern="[0-9]{8}[A-Za-z]"
+       title="8 xifres i una lletra, per exemple 12345678Z"&gt;
+&lt;p&gt;Format: 8 xifres i una lletra.&lt;/p&gt;</code></pre>
+      <ul>
+  <li><code>[0-9]{8}</code>: exactament vuit xifres. <code>[A-Za-z]</code>: una lletra.</li>
+  <li>No es posen barres <code>/.../</code> com en JavaScript.</li>
+  <li>Si el camp és buit, <code>pattern</code> no comprova res: per fer-lo obligatori, afegeix <code>required</code>.</li>
+  <li>Explica el format amb un text <strong>visible</strong> al costat del camp. El <code>title</code> el pot fer servir el navegador en el missatge d'error, però no tothom el veu.</li>
+</ul>
+      <p>Aquest patró només comprova la <strong>forma</strong> (8 xifres i una lletra), no que la lletra sigui la correcta per a aquelles xifres. Les expressions regulars les aprofundiràs al curs de JavaScript.</p>
+      <h2 id="ajudes">Ajudes per a l'usuari</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Atribut</th><th scope="col">Què fa</th></tr></thead>
+    <tbody>
+      <tr><td><code>autocomplete</code></td><td>Diu al navegador quina dada és, perquè la pugui omplir amb les desades: <code>name</code>, <code>email</code>, <code>tel</code>, <code>street-address</code>, <code>postal-code</code>, <code>username</code>, <code>current-password</code>, <code>new-password</code>... Amb <code>off</code>, li demana que no ho faci.</td></tr>
+      <tr><td><code>inputmode</code></td><td>Quin teclat ha de mostrar el mòbil, sense canviar el tipus: <code>numeric</code>, <code>decimal</code>, <code>tel</code>, <code>email</code>, <code>url</code>, <code>search</code>.</td></tr>
+      <tr><td><code>list</code></td><td>Connecta el camp amb un <code>&lt;datalist&gt;</code> de suggeriments.</td></tr>
+      <tr><td><code>autofocus</code></td><td>Posa el focus en aquest camp quan es carrega la pàgina. Fes-lo servir poc: als usuaris de lector de pantalla els pot fer saltar contingut.</td></tr>
+      <tr><td><code>multiple</code></td><td>En <code>email</code> i <code>file</code>: deixa posar diversos correus o triar diversos fitxers.</td></tr>
+      <tr><td><code>accept</code></td><td>En <code>file</code>: quins fitxers es poden triar (<code>.pdf</code>, <code>image/*</code>, <code>.jpg,.png</code>).</td></tr>
+      <tr><td><code>size</code></td><td>L'amplada visible del camp en caràcters (per a <code>text</code>, <code>password</code>...). Millor fer-ho amb CSS (<code>width</code>).</td></tr>
+    </tbody>
+  </table>
+</div>
+      <pre><code>&lt;label for="correu"&gt;Correu&lt;/label&gt;
+&lt;input type="email" id="correu" name="correu" autocomplete="email" required&gt;
+
+&lt;label for="nova"&gt;Contrasenya nova&lt;/label&gt;
+&lt;input type="password" id="nova" name="nova" autocomplete="new-password" minlength="12" required&gt;</code></pre>
+      <p>Amb <code>autocomplete="new-password"</code>, alguns navegadors ofereixen generar una contrasenya segura.</p>
+      <h2 id="form-atributs">I els atributs form*?</h2>
+      <p><code>form</code>, <code>formaction</code>, <code>formmethod</code>, <code>formenctype</code>, <code>formtarget</code> i <code>formnovalidate</code> també són atributs d'<code>&lt;input&gt;</code> (els de tipus <code>submit</code> i <code>image</code>). Els vas veure a la lliçó «Atributs del formulari».</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Prova d'enviar el formulari buit, amb un DNI mal escrit o amb una nota com 7.5. Mira quins camps s'envien i quins no (el desactivat no hi és).</p>
+      <div class="editor" data-titol="Prova-ho: atributs d'input">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;form action="/matricula" method="post"&gt;
+  &lt;p&gt;
+    &lt;label for="expedient"&gt;Expedient&lt;/label&gt;
+    &lt;input type="text" id="expedient" name="expedient" value="2026-0142" readonly&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;label for="empresa"&gt;Empresa&lt;/label&gt;
+    &lt;input type="text" id="empresa" name="empresa" value="(no treballo)" disabled&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;label for="dni"&gt;DNI&lt;/label&gt;
+    &lt;input type="text" id="dni" name="dni" required
+           pattern="[0-9]{8}[A-Za-z]" title="8 xifres i una lletra"&gt;
+    &lt;small&gt;Format: 8 xifres i una lletra.&lt;/small&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;label for="nota"&gt;Nota d'accés&lt;/label&gt;
+    &lt;input type="number" id="nota" name="nota" min="5" max="10" step="0.01" required&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;label for="usuari"&gt;Usuari&lt;/label&gt;
+    &lt;input type="text" id="usuari" name="usuari" placeholder="Per exemple: mvidal"
+           minlength="3" maxlength="12" autocomplete="username"&gt;
+  &lt;/p&gt;
+  &lt;button type="submit"&gt;Envia&lt;/button&gt;
+&lt;/form&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Desactivar un camp que s'ha d'enviar</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;input name="expedient" value="2026-0142" disabled&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;input name="expedient" value="2026-0142" readonly&gt;</code></pre>
+          <p>Els camps <code>disabled</code> no s'envien.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Notes decimals sense step</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;input type="number" name="nota" min="0" max="10"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;input type="number" name="nota" min="0" max="10" step="0.01"&gt;</code></pre>
+          <p>Sense <code>step</code>, 7.5 no és vàlid.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Patró que no exigeix el camp</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;input name="dni" pattern="[0-9]{8}[A-Za-z]"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;input name="dni" pattern="[0-9]{8}[A-Za-z]" required&gt;</code></pre>
+          <p>Un camp buit no es comprova amb <code>pattern</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Placeholder en lloc d'etiqueta</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;input type="email" name="correu" placeholder="Correu"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;label for="correu"&gt;Correu&lt;/label&gt;
+&lt;input type="email" id="correu" name="correu" placeholder="nom@exemple.cat"&gt;</code></pre>
+          <p>El <code>placeholder</code> és per a un exemple, no per dir què és el camp.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>value</code> és el valor inicial; <code>placeholder</code>, un exemple que no substitueix l'etiqueta.</li>
+          <li><code>readonly</code>: no es pot canviar però s'envia. <code>disabled</code>: no es pot fer servir i no s'envia.</li>
+          <li><code>required</code>, <code>minlength</code>/<code>maxlength</code>, <code>min</code>/<code>max</code> i <code>step</code> limiten què s'accepta.</li>
+          <li><code>pattern</code> exigeix un format amb una expressió regular sobre tot el valor; explica'l amb text visible.</li>
+          <li><code>autocomplete</code>, <code>inputmode</code>, <code>list</code>, <code>multiple</code> i <code>accept</code> ajuden l'usuari.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "input[name=\"codi\"][readonly]:not([disabled])", "missatge": "codi amb readonly (i sense disabled)"},
+          {"selector": "input[name=\"nom\"][required][autocomplete=\"name\"]", "missatge": "nom amb required i autocomplete=\"name\""},
+          {"selector": "input[name=\"correu\"][required][placeholder=\"nom@exemple.cat\"]", "missatge": "correu amb required i placeholder=\"nom@exemple.cat\""},
+          {"selector": "input[name=\"hores\"][required][min=\"100\"][max=\"400\"][step=\"10\"]", "missatge": "hores amb required, min=\"100\", max=\"400\" i step=\"10\""},
+          {"selector": "input[name=\"nota\"][min=\"0\"][max=\"10\"][step=\"0.01\"]", "missatge": "nota amb min=\"0\", max=\"10\" i step=\"0.01\""},
+          {"selector": "input[name=\"nss\"][required][pattern=\"[0-9]{12}\"]", "missatge": "nss amb required i pattern=\"[0-9]{12}\""}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La inscripció a les pràctiques</h3>
+        <p><strong>Enunciat:</strong> afegeix els atributs que falten al formulari d'inscripció a les pràctiques:
+<ol>
+  <li><code>codi</code>: només lectura (s'ha d'enviar).</li>
+  <li><code>nom</code>: obligatori i amb <code>autocomplete="name"</code>.</li>
+  <li><code>correu</code>: obligatori, i amb el text d'exemple «nom@exemple.cat».</li>
+  <li><code>hores</code>: obligatori, entre 100 i 400 hores, de 10 en 10.</li>
+  <li><code>nota</code>: entre 0 i 10, amb decimals (<code>step="0.01"</code>).</li>
+  <li><code>nss</code> (número de la Seguretat Social): obligatori i amb el patró de 12 xifres <code>[0-9]{12}</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;form action="/practiques" method="post"&gt;
+  &lt;p&gt;&lt;label for="codi"&gt;Codi&lt;/label&gt; &lt;input type="text" id="codi" name="codi" value="FCT-26"&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="nom"&gt;Nom&lt;/label&gt; &lt;input type="text" id="nom" name="nom"&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="correu"&gt;Correu&lt;/label&gt; &lt;input type="email" id="correu" name="correu"&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="hores"&gt;Hores&lt;/label&gt; &lt;input type="number" id="hores" name="hores"&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="nota"&gt;Nota mitjana&lt;/label&gt; &lt;input type="number" id="nota" name="nota"&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="nss"&gt;Núm. Seguretat Social&lt;/label&gt; &lt;input type="text" id="nss" name="nss"&gt; &lt;small&gt;12 xifres&lt;/small&gt;&lt;/p&gt;
+  &lt;button type="submit"&gt;Inscriu-me&lt;/button&gt;
+&lt;/form&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Els booleans (<code>readonly</code>, <code>required</code>) només cal escriure'ls: <code>&lt;input ... required&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Les hores: <code>min="100" max="400" step="10"</code>. El patró: <code>pattern="[0-9]{12}"</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;form action="/practiques" method="post"&gt;
+  &lt;p&gt;&lt;label for="codi"&gt;Codi&lt;/label&gt; &lt;input type="text" id="codi" name="codi" value="FCT-26" readonly&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="nom"&gt;Nom&lt;/label&gt; &lt;input type="text" id="nom" name="nom" required autocomplete="name"&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="correu"&gt;Correu&lt;/label&gt; &lt;input type="email" id="correu" name="correu" required placeholder="nom@exemple.cat"&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="hores"&gt;Hores&lt;/label&gt; &lt;input type="number" id="hores" name="hores" required min="100" max="400" step="10"&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="nota"&gt;Nota mitjana&lt;/label&gt; &lt;input type="number" id="nota" name="nota" min="0" max="10" step="0.01"&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for="nss"&gt;Núm. Seguretat Social&lt;/label&gt; &lt;input type="text" id="nss" name="nss" required pattern="[0-9]{12}" inputmode="numeric"&gt; &lt;small&gt;12 xifres&lt;/small&gt;&lt;/p&gt;
+  &lt;button type="submit"&gt;Inscriu-me&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> el codi és <code>readonly</code> perquè l'usuari el vegi i s'enviï, però no el pugui canviar. <code>required</code> fa obligatoris els camps importants; <code>min</code>, <code>max</code> i <code>step</code> limiten les hores i permeten decimals a la nota, i <code>pattern</code> exigeix exactament 12 xifres. A més, <code>inputmode="numeric"</code> mostra el teclat numèric al mòbil.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quina diferència hi ha entre <code>readonly</code> i <code>disabled</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Cap</label>
+          <label><input type="radio" name="q1" value="b"> El camp <code>readonly</code> s'envia; el <code>disabled</code>, no</label>
+          <label><input type="radio" name="q1" value="c"> El <code>disabled</code> es pot modificar</label>
+          <p class="explicacio">A més, el <code>readonly</code> pot rebre el focus i es pot copiar.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Un camp té <code>pattern="[0-9]{5}"</code> i l'usuari escriu «080012». És vàlid?</legend>
+          <label><input type="radio" name="q2" value="a"> Sí, perquè conté 5 xifres seguides</label>
+          <label><input type="radio" name="q2" value="b"> No, perquè el patró ha de coincidir amb tot el valor</label>
+          <label><input type="radio" name="q2" value="c"> Sí, perquè són xifres</label>
+          <p class="explicacio">El patró s'aplica a tot el valor, com si tingués <code>^</code> i <code>$</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Un <code>&lt;input type="number"&gt;</code> sense <code>step</code> accepta 7.5?</legend>
+          <label><input type="radio" name="q3" value="a"> Sí</label>
+          <label><input type="radio" name="q3" value="b"> No: per defecte, <code>step</code> és 1</label>
+          <label><input type="radio" name="q3" value="c"> Només si hi ha <code>max</code></label>
+          <p class="explicacio">Posa <code>step="0.1"</code>, <code>step="0.01"</code> o <code>step="any"</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Per a què serveix <code>autocomplete="email"</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Per validar el correu</label>
+          <label><input type="radio" name="q4" value="b"> Perquè el navegador sàpiga que és un correu i el pugui omplir amb el desat</label>
+          <label><input type="radio" name="q4" value="c"> Per mostrar el teclat amb @</label>
+          <p class="explicacio">Estalvia temps i errors a l'usuari.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input">Atributs de l'element input</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/pattern">L'atribut pattern</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete">L'atribut autocomplete</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

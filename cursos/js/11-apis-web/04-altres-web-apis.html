@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Altres Web APIs · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Més APIs del navegador que es fan servir sovint: Web Storage (localStorage i sessionStorage), la geolocalització, els Web Workers per fer càlculs sense bloquejar la pàgina, el porta-retalls i un mapa d&#x27;altres APIs que trobaràs.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-11-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Altres Web APIs</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="70"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Guardar dades al navegador amb <code>localStorage</code> i <code>sessionStorage</code>.</li>
+          <li>Desar objectes i arrays a l'emmagatzematge amb JSON.</li>
+          <li>Obtenir la ubicació de l'usuari amb l'API de geolocalització.</li>
+          <li>Fer càlculs llargs en un Web Worker.</li>
+          <li>Conèixer altres Web APIs i què cal perquè funcionin (permisos i HTTPS).</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="apis">Què és una Web API</h2>
+      <p>Una <strong>Web API</strong> és un conjunt de funcions i objectes que el <strong>navegador</strong> posa a l'abast de JavaScript. No formen part del llenguatge (no existeixen a Node.js, per exemple), sinó de l'entorn. Ja n'has fet servir moltes: el DOM, els temporitzadors, <code>fetch</code>, <code>URL</code>...</p>
+      <p>Moltes APIs tenen accés a coses delicades (la ubicació, el porta-retalls, la càmera...), i per això:</p>
+      <ul>
+        <li>Demanen <strong>permís</strong> a l'usuari la primera vegada.</li>
+        <li>Només funcionen en un <strong>context segur</strong>: pàgines servides per <strong>HTTPS</strong> o des de <code>localhost</code>.</li>
+        <li>Algunes només funcionen com a resposta a una <strong>acció de l'usuari</strong> (un clic, una tecla).</li>
+      </ul>
+      <h2 id="storage">Web Storage: localStorage i sessionStorage</h2>
+      <p>Permeten guardar dades al navegador en parelles <strong>clau → valor</strong>, sense servidor:</p>
+      <ul>
+        <li><strong><code>localStorage</code></strong>: les dades <strong>es mantenen</strong> encara que es tanqui el navegador, fins que s'esborren.</li>
+        <li><strong><code>sessionStorage</code></strong>: les dades duren mentre la <strong>pestanya</strong> està oberta. Cada pestanya té el seu.</li>
+      </ul>
+      <p>Totes dues tenen els mateixos mètodes:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Mètode o propietat</th><th>Què fa</th></tr></thead>
+  <tbody>
+    <tr><td><code>setItem(clau, valor)</code></td><td>desa un valor (si la clau ja existia, el substitueix)</td></tr>
+    <tr><td><code>getItem(clau)</code></td><td>torna el valor, o <code>null</code> si no existeix</td></tr>
+    <tr><td><code>removeItem(clau)</code></td><td>esborra una clau</td></tr>
+    <tr><td><code>clear()</code></td><td>ho esborra tot (d'aquesta pàgina)</td></tr>
+    <tr><td><code>key(n)</code> i <code>length</code></td><td>per recórrer totes les claus</td></tr>
+  </tbody>
+</table>
+</div>
+      <pre><code>localStorage.setItem("tema", "fosc");
+localStorage.getItem("tema");     // "fosc"
+localStorage.getItem("idioma");   // null
+localStorage.removeItem("tema");</code></pre>
+      <p>Coses importants:</p>
+      <ul>
+        <li>Només desa <strong>text</strong>. Si hi poses un número, en tornaràs un text (<code>"5"</code>). Per desar <strong>objectes i arrays</strong>, converteix-los amb <code>JSON.stringify</code> i recupera'ls amb <code>JSON.parse</code>.</li>
+        <li>Les dades són de cada <strong>origen</strong> (protocol, domini i port): una altra web no les pot llegir.</li>
+        <li>L'espai és limitat (uns <strong>5 MB</strong> per origen a la majoria de navegadors). Si s'omple, <code>setItem</code> llança un error.</li>
+        <li>Quan una altra pestanya del mateix lloc canvia <code>localStorage</code>, es dispara l'esdeveniment <strong><code>storage</code></strong> a <code>window</code>.</li>
+        <li><strong>No hi desis contrasenyes ni dades privades</strong>: qualsevol script de la pàgina les pot llegir.</li>
+      </ul>
+      <pre><code>const tasques = ["Estudiar JSON", "Fer l'activitat"];
+localStorage.setItem("deures", JSON.stringify(tasques));
+
+const recuperades = JSON.parse(localStorage.getItem("deures")) ?? [];</code></pre>
+      <p>L'operador <code>??</code> fa que, si la clau no existeix (<code>getItem</code> torna <code>null</code> i <code>JSON.parse(null)</code> també), tinguis un array buit.</p>
+      <h2 id="geo">Geolocalització</h2>
+      <p><strong><code>navigator.geolocation</code></strong> dona la ubicació del dispositiu (pel GPS, la xarxa wifi...). El navegador sempre demana permís a l'usuari, i només funciona en pàgines HTTPS:</p>
+      <pre><code>navigator.geolocation.getCurrentPosition(
+  (posicio) =&gt; {
+    const { latitude, longitude, accuracy } = posicio.coords;
+    console.log(latitude, longitude, "precisió:", accuracy, "m");
+  },
+  (error) =&gt; {
+    console.log("No s'ha pogut obtenir la ubicació:", error.message);
+  },
+  { enableHighAccuracy: true, timeout: 10000 }
+);</code></pre>
+      <ul>
+        <li>El primer callback rep la <strong>posició</strong> (<code>coords.latitude</code>, <code>coords.longitude</code>, <code>coords.accuracy</code>...).</li>
+        <li>El segon rep l'<strong>error</strong>. El seu <code>code</code> és <code>1</code> (l'usuari no ha donat permís), <code>2</code> (no s'ha pogut saber la posició) o <code>3</code> (s'ha esgotat el temps).</li>
+        <li><code>watchPosition</code> funciona igual, però avisa cada vegada que la posició canvia. Torna un número per aturar-lo amb <code>clearWatch(numero)</code>.</li>
+      </ul>
+      <p>Aquesta API fa servir callbacks, no promeses.</p>
+      <p>En aquest editor, la geolocalització està bloquejada; prova-la en una pàgina teva servida per HTTPS o des de <code>localhost</code>.</p>
+      <h2 id="workers">Web Workers</h2>
+      <p>JavaScript fa servir <strong>un sol fil</strong> per executar el codi de la pàgina: mentre fa un càlcul molt llarg, la pàgina <strong>es congela</strong> (els botons no responen). Un <strong>Web Worker</strong> executa un script en un <strong>fil separat</strong>, en segon pla:</p>
+      <pre><code>// main.js
+const worker = new Worker("calcul.js");
+
+worker.postMessage(40);                 // envia dades al worker
+worker.onmessage = (e) =&gt; {
+  console.log("Resultat:", e.data);    // rep la resposta
+};
+
+// calcul.js
+onmessage = (e) =&gt; {
+  const resultat = calculMoltLlarg(e.data);
+  postMessage(resultat);
+};</code></pre>
+      <ul>
+        <li>La pàgina i el worker es comuniquen <strong>només amb missatges</strong>: <code>postMessage</code> per enviar i l'esdeveniment <code>message</code> per rebre. Les dades es <strong>copien</strong>.</li>
+        <li>Un worker <strong>no pot accedir al DOM</strong> (no hi ha <code>document</code>), però sí a <code>fetch</code>, temporitzadors i moltes altres APIs.</li>
+        <li><code>worker.terminate()</code> l'atura des de la pàgina.</li>
+      </ul>
+      <h2 id="clipboard">Porta-retalls</h2>
+      <p><code>navigator.clipboard.writeText(text)</code> copia un text al porta-retalls, i <code>readText()</code> el llegeix. Totes dues tornen promeses, necessiten HTTPS i, normalment, una acció de l'usuari (llegir, a més, demana permís):</p>
+      <pre><code>boto.addEventListener("click", async () =&gt; {
+  try {
+    await navigator.clipboard.writeText(codi.textContent);
+    boto.textContent = "Copiat!";
+  } catch (error) {
+    boto.textContent = "No s'ha pogut copiar";
+  }
+});</code></pre>
+      <h2 id="altres">Altres APIs que trobaràs</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>API</th><th>Per a què serveix</th></tr></thead>
+  <tbody>
+    <tr><td>Validació de formularis</td><td><code>checkValidity</code>, <code>setCustomValidity</code>... (lliçó de <a href="../09-dom/06-formularis.html">formularis</a>)</td></tr>
+    <tr><td>History</td><td>canviar l'adreça sense recarregar (lliçó <a href="01-window-api.html">Window API</a>)</td></tr>
+    <tr><td>Notifications</td><td>mostrar notificacions del sistema (amb permís)</td></tr>
+    <tr><td>IntersectionObserver</td><td>saber quan un element entra a la pantalla (per carregar imatges o animar en fer scroll)</td></tr>
+    <tr><td>Canvas</td><td>dibuixar gràfics (lliçó següent)</td></tr>
+    <tr><td>Web Audio, Media</td><td>reproduir i processar so i vídeo, accedir a la càmera i el micròfon</td></tr>
+    <tr><td>WebSocket</td><td>comunicació en temps real amb el servidor (xats, jocs)</td></tr>
+    <tr><td>IndexedDB</td><td>una base de dades al navegador, per a moltes dades</td></tr>
+    <tr><td>Drag and Drop</td><td>arrossegar i deixar anar elements</td></tr>
+    <tr><td>Fullscreen</td><td>posar un element a pantalla completa</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Abans de fer servir una API nova, mira a MDN o a la pàgina de compatibilitat de cada API si funciona als navegadors que necessites.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Prem els botons i recarrega la pàgina: el comptador es manté.</p>
+      <div class="editor" data-titol="Prova-ho: localStorage" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;p&gt;Has visitat aquest exemple &lt;strong id="visites"&gt;&lt;/strong&gt; vegades.&lt;/p&gt;
+&lt;button id="reinicia"&gt;Reinicia&lt;/button&gt;
+
+&lt;script&gt;
+  const visites = Number(localStorage.getItem("visites") ?? 0) + 1;
+  localStorage.setItem("visites", visites);
+  document.getElementById("visites").textContent = visites;
+
+  document.getElementById("reinicia").addEventListener("click", () =&gt; {
+    localStorage.removeItem("visites");
+    document.getElementById("visites").textContent = 0;
+  });
+
+  // Desar un objecte
+  localStorage.setItem("alumna", JSON.stringify({ nom: "Ona", curs: 2 }));
+  const alumna = JSON.parse(localStorage.getItem("alumna"));
+  console.log(alumna.nom, alumna.curs, typeof localStorage.getItem("visites"));
+
+  console.log("Claus desades:", localStorage.length);
+  for (let i = 0; i &lt; localStorage.length; i++) {
+    console.log(localStorage.key(i));
+  }
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Prem «Calcula sense worker» i, mentre calcula, intenta prémer «Hola»: no respon. Amb el worker, sí. El worker es crea a partir d'un text per no haver de fer un fitxer.</p>
+      <div class="editor" data-titol="Prova-ho: un Web Worker" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;button id="sense"&gt;Calcula sense worker&lt;/button&gt;
+&lt;button id="amb"&gt;Calcula amb worker&lt;/button&gt;
+&lt;button id="hola"&gt;Hola&lt;/button&gt;
+&lt;p id="resultat"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  function calculLlarg() {
+    let suma = 0;
+    for (let i = 0; i &lt; 400000000; i++) suma += i % 7;
+    return suma;
+  }
+
+  const codiWorker = `
+    onmessage = (e) =&gt; {
+      let suma = 0;
+      for (let i = 0; i &lt; e.data; i++) suma += i % 7;
+      postMessage(suma);
+    };
+  `;
+  const worker = new Worker(URL.createObjectURL(new Blob([codiWorker], { type: "text/javascript" })));
+  worker.onmessage = (e) =&gt; {
+    document.getElementById("resultat").textContent = "Amb worker: " + e.data;
+  };
+
+  document.getElementById("sense").addEventListener("click", () =&gt; {
+    document.getElementById("resultat").textContent = "Sense worker: " + calculLlarg();
+  });
+  document.getElementById("amb").addEventListener("click", () =&gt; {
+    document.getElementById("resultat").textContent = "Calculant...";
+    worker.postMessage(400000000);
+  });
+  document.getElementById("hola").addEventListener("click", () =&gt; console.log("Hola!"));
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Desar un objecte directament</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>localStorage.setItem("alumne", { nom: "Pau" });
+localStorage.getItem("alumne");   // "[object Object]"</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>localStorage.setItem("alumne", JSON.stringify({ nom: "Pau" }));
+JSON.parse(localStorage.getItem("alumne")).nom;   // "Pau"</code></pre>
+          <p>L'emmagatzematge només desa text.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Oblidar que es recupera un text</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>localStorage.setItem("punts", 5);
+localStorage.getItem("punts") + 1;   // "51"</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>Number(localStorage.getItem("punts")) + 1;   // 6</code></pre>
+          <p>Converteix els números en recuperar-los.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>No preveure que la clau no existeixi</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>const tasques = JSON.parse(localStorage.getItem("deures"));
+tasques.push("Nova");   // TypeError si és null</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const tasques = JSON.parse(localStorage.getItem("deures")) ?? [];
+tasques.push("Nova");</code></pre>
+          <p>La primera vegada, <code>getItem</code> torna <code>null</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Desar dades sensibles</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>localStorage.setItem("contrasenya", "1234");</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>// Les contrasenyes i dades privades
+// les ha de gestionar el servidor</code></pre>
+          <p>Qualsevol script de la pàgina pot llegir <code>localStorage</code>.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Una Web API és una funcionalitat del navegador; les delicades demanen permís i HTTPS.</li>
+          <li><code>localStorage</code> es manté; <code>sessionStorage</code> dura mentre la pestanya és oberta.</li>
+          <li><code>setItem</code>, <code>getItem</code> (o <code>null</code>), <code>removeItem</code> i <code>clear</code>. Només desen text: fes servir JSON per a objectes.</li>
+          <li><code>navigator.geolocation.getCurrentPosition(ok, error)</code> dona la latitud i la longitud, amb permís de l'usuari.</li>
+          <li>Un Web Worker fa càlculs en un altre fil; es comunica amb <code>postMessage</code> i no pot tocar el DOM.</li>
+          <li><code>navigator.clipboard.writeText(text)</code> copia al porta-retalls.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "(function(){ localStorage.removeItem(&#39;deures&#39;); desaTasques([&#39;a&#39;, &#39;b c&#39;]); return localStorage.getItem(&#39;deures&#39;) === &#39;[\"a\",\"b c\"]&#39;; })()", "missatge": "desaTasques desa l&#39;array en JSON a la clau deures"},
+          {"js": "(function(){ localStorage.setItem(&#39;deures&#39;, &#39;[\"x\",\"y\"]&#39;); const t = carregaTasques(); return Array.isArray(t) &amp;&amp; t.length === 2 &amp;&amp; t[1] === &#39;y&#39;; })()", "missatge": "carregaTasques torna l&#39;array desat"},
+          {"js": "(function(){ localStorage.removeItem(&#39;deures&#39;); const a = carregaTasques(); localStorage.setItem(&#39;deures&#39;, &#39;{malmès&#39;); const b = carregaTasques(); return Array.isArray(a) &amp;&amp; a.length === 0 &amp;&amp; Array.isArray(b) &amp;&amp; b.length === 0; })()", "missatge": "Si la clau no existeix o no és JSON vàlid, carregaTasques torna []"},
+          {"js": "(function(){ localStorage.removeItem(&#39;deures&#39;); const n1 = afegeixTasca(&#39;Una&#39;); const n2 = afegeixTasca(&#39;Dues&#39;); return n1 === 1 &amp;&amp; n2 === 2 &amp;&amp; localStorage.getItem(&#39;deures&#39;) === &#39;[\"Una\",\"Dues\"]&#39;; })()", "missatge": "afegeixTasca afegeix al final, desa i torna quantes n&#39;hi ha"},
+          {"js": "(function(){ localStorage.setItem(&#39;deures&#39;, &#39;[\"z\"]&#39;); esborraTot(); return localStorage.getItem(&#39;deures&#39;) === null; })()", "missatge": "esborraTot esborra la clau deures"},
+          {"consola": "Estudiar JSON | Fer l&#39;activitat de fetch", "exacte": true, "missatge": "La consola mostra les dues tasques"},
+          {"patro": "localStorage.setItem(", "missatge": "Fas servir localStorage.setItem"},
+          {"patro": "JSON.parse(", "missatge": "Fas servir JSON.parse"},
+          {"patro": "JSON.stringify(", "missatge": "Fas servir JSON.stringify"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Llista de deures que es recorda</h3>
+        <p>Fes les funcions d'una llista de deures que es guarda a <code>localStorage</code>, a la clau <strong>deures</strong>, com un array de textos en JSON:</p>
+      <ol>
+        <li><code>desaTasques(tasques)</code>: desa l'array a la clau <code>deures</code>.</li>
+        <li><code>carregaTasques()</code>: torna l'array desat. Si la clau <strong>no existeix</strong> o el que hi ha <strong>no és JSON vàlid</strong>, torna un array buit.</li>
+        <li><code>afegeixTasca(text)</code>: afegeix el text al final de la llista desada, la torna a desar i <strong>torna quantes tasques hi ha</strong> ara.</li>
+        <li><code>esborraTot()</code>: esborra la clau <code>deures</code>.</li>
+      </ol>
+      <p>Al final, crida <code>esborraTot()</code>, afegeix les tasques <strong>Estudiar JSON</strong> i <strong>Fer l'activitat de fetch</strong>, i mostra a la consola la llista separada per <code> | </code>:</p>
+      <p><code>Estudiar JSON | Fer l'activitat de fetch</code></p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  function desaTasques(tasques) {
+
+  }
+
+  function carregaTasques() {
+
+  }
+
+  function afegeixTasca(text) {
+
+  }
+
+  function esborraTot() {
+
+  }
+
+  // Prova-les aquí
+
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>desaTasques</code>: <code>localStorage.setItem("deures", JSON.stringify(tasques));</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>carregaTasques</code>: dins d'un <code>try</code>, <code>return JSON.parse(localStorage.getItem("deures")) ?? [];</code>, i al <code>catch</code>, <code>return [];</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>afegeixTasca</code>: <code>const tasques = carregaTasques(); tasques.push(text); desaTasques(tasques); return tasques.length;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 4</summary>
+          <div><p>Per mostrar-les: <code>console.log(carregaTasques().join(" | "));</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  function desaTasques(tasques) {
+    localStorage.setItem("deures", JSON.stringify(tasques));
+  }
+
+  function carregaTasques() {
+    try {
+      return JSON.parse(localStorage.getItem("deures")) ?? [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function afegeixTasca(text) {
+    const tasques = carregaTasques();
+    tasques.push(text);
+    desaTasques(tasques);
+    return tasques.length;
+  }
+
+  function esborraTot() {
+    localStorage.removeItem("deures");
+  }
+
+  esborraTot();
+  afegeixTasca("Estudiar JSON");
+  afegeixTasca("Fer l'activitat de fetch");
+  console.log(carregaTasques().join(" | "));
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Com que <code>localStorage</code> només desa text, l'array es converteix amb <code>JSON.stringify</code> en desar i amb <code>JSON.parse</code> en llegir. Si la clau no existeix, <code>getItem</code> torna <code>null</code>, <code>JSON.parse(null)</code> també, i <code>?? []</code> ho converteix en un array buit; si el text està malmès, el <code>catch</code> fa el mateix. <code>afegeixTasca</code> reaprofita les altres dues funcions: llegeix, modifica i torna a desar.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quina diferència hi ha entre <code>localStorage</code> i <code>sessionStorage</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Cap</label>
+          <label><input type="radio" name="q1" value="b"> localStorage es manté en tancar el navegador; sessionStorage dura mentre la pestanya és oberta</label>
+          <label><input type="radio" name="q1" value="c"> sessionStorage és més gran</label>
+          <label><input type="radio" name="q1" value="d"> localStorage s'envia al servidor</label>
+          <p class="explicacio">Les galetes sí que s'envien al servidor; Web Storage no.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Què torna <code>localStorage.getItem("x")</code> si la clau no existeix?</legend>
+          <label><input type="radio" name="q2" value="a"> undefined</label>
+          <label><input type="radio" name="q2" value="b"> ""</label>
+          <label><input type="radio" name="q2" value="c"> null</label>
+          <label><input type="radio" name="q2" value="d"> Un error</label>
+          <p class="explicacio">Per això es fa servir ?? per donar un valor per defecte.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Com es desa un array a <code>localStorage</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> setItem("clau", array)</label>
+          <label><input type="radio" name="q3" value="b"> setItem("clau", JSON.stringify(array))</label>
+          <label><input type="radio" name="q3" value="c"> setArray("clau", array)</label>
+          <label><input type="radio" name="q3" value="d"> No es pot</label>
+          <p class="explicacio">Només desa text.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>4. Què NO pot fer un Web Worker?</legend>
+          <label><input type="radio" name="q4" value="a"> Fer càlculs</label>
+          <label><input type="radio" name="q4" value="b"> Fer servir fetch</label>
+          <label><input type="radio" name="q4" value="c"> Modificar el DOM</label>
+          <label><input type="radio" name="q4" value="d"> Enviar missatges a la pàgina</label>
+          <p class="explicacio">Ha d'enviar un missatge a la pàgina perquè ella el modifiqui.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Què cal perquè funcioni la geolocalització?</legend>
+          <label><input type="radio" name="q5" value="a"> Res</label>
+          <label><input type="radio" name="q5" value="b"> El permís de l'usuari i una pàgina segura (HTTPS o localhost)</label>
+          <label><input type="radio" name="q5" value="c"> Instal·lar una biblioteca</label>
+          <label><input type="radio" name="q5" value="d"> Una clau d'API</label>
+          <p class="explicacio">El navegador sempre demana permís.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API">MDN: Fer servir Web Storage</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API">MDN: Geolocation API</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers">MDN: Fer servir Web Workers</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API">MDN: Llista de Web APIs</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

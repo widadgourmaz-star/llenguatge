@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Promeses · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Una promesa representa un resultat que arribarà més endavant. Els seus estats, crear-ne amb new Promise, consumir-les amb then, catch i finally, encadenar-les, i combinar-ne diverses amb Promise.all, allSettled, race i any.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-10-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Promeses</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="70"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Entendre què és una promesa i els seus tres estats.</li>
+          <li>Fer servir una promesa amb <code>then</code>, <code>catch</code> i <code>finally</code>.</li>
+          <li>Encadenar promeses en lloc de niar callbacks.</li>
+          <li>Crear promeses amb <code>new Promise</code> (i <code>Promise.resolve</code>, <code>Promise.reject</code>).</li>
+          <li>Combinar promeses amb <code>Promise.all</code>, <code>allSettled</code>, <code>race</code> i <code>any</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">Què és una promesa</h2>
+      <p>Una <strong>promesa</strong> (<code>Promise</code>) és un objecte que representa el resultat <strong>futur</strong> d'una tasca asíncrona. En lloc de passar un callback a la funció, la funció <strong>torna una promesa</strong>, i tu hi enganxes el que vols fer quan arribi el resultat.</p>
+      <p>És com el tiquet que et donen en una cafeteria: encara no tens el cafè, però tens una cosa que et garanteix que, quan estigui a punt, te'l donaran (o et diran que no n'hi ha).</p>
+      <p>Una promesa sempre està en un d'aquests <strong>estats</strong>:</p>
+      <ul>
+        <li><strong>Pendent</strong> (<em>pending</em>): la tasca encara no ha acabat.</li>
+        <li><strong>Complerta</strong> (<em>fulfilled</em>): ha acabat bé i té un <strong>valor</strong>.</li>
+        <li><strong>Rebutjada</strong> (<em>rejected</em>): ha fallat i té un <strong>motiu</strong> (normalment, un <code>Error</code>).</li>
+      </ul>
+      <p>Quan passa de pendent a complerta o rebutjada, es diu que s'ha <strong>resolt</strong> (<em>settled</em>), i ja <strong>no torna a canviar</strong>.</p>
+      <p>Moltes APIs modernes tornen promeses: <code>fetch</code> (per demanar dades a un servidor), <code>navigator.clipboard.writeText</code>, <code>Notification.requestPermission</code>...</p>
+      <h2 id="then">then, catch i finally</h2>
+      <pre><code>carregaAlumne(1)
+  .then((alumne) =&gt; {
+    console.log("Ha arribat:", alumne.nom);
+  })
+  .catch((error) =&gt; {
+    console.log("Error:", error.message);
+  })
+  .finally(() =&gt; {
+    console.log("Fet, hagi anat bé o malament");
+  });</code></pre>
+      <ul>
+        <li><strong><code>then(funcio)</code></strong>: s'executa quan la promesa es <strong>compleix</strong>, amb el valor.</li>
+        <li><strong><code>catch(funcio)</code></strong>: s'executa si es <strong>rebutja</strong> (o si hi ha un error dins d'un <code>then</code> anterior).</li>
+        <li><strong><code>finally(funcio)</code></strong>: s'executa <strong>sempre</strong> al final. No rep cap valor.</li>
+      </ul>
+      <p>Aquests callbacks sempre s'executen de manera <strong>asíncrona</strong>, encara que la promesa ja estigui resolta: el codi que hi ha després del <code>then</code> s'executa abans.</p>
+      <h2 id="cadena">Encadenar</h2>
+      <p><code>then</code> <strong>torna una promesa nova</strong>, amb el valor que torni la seva funció. Si aquesta funció torna una altra promesa, la cadena <strong>espera</strong> que es resolgui. Així, les tasques que depenen una de l'altra s'escriuen <strong>una sota l'altra</strong>, en lloc de niar-se:</p>
+      <pre><code>carregaAlumne(1)
+  .then((alumne) =&gt; carregaNotes(alumne.id))   // torna una promesa
+  .then((notes) =&gt; calculaMitjana(notes))
+  .then((mitjana) =&gt; console.log("Mitjana:", mitjana))
+  .catch((error) =&gt; console.log("Error:", error.message));   // un sol catch per a tot</code></pre>
+      <p>Compara-ho amb la piràmide de la lliçó de callbacks. A més, un <strong>sol <code>catch</code></strong> al final captura l'error de qualsevol pas.</p>
+      <p>Si dins d'un <code>then</code> amb claus oblides el <strong><code>return</code></strong>, el següent <code>then</code> rep <code>undefined</code> i no espera res: és l'error més habitual amb promeses.</p>
+      <h2 id="crear">Crear una promesa</h2>
+      <p>Per convertir una tasca basada en callbacks en una promesa, es fa servir el constructor <strong><code>new Promise</code></strong>. Rep una funció amb dos paràmetres, <strong><code>resolve</code></strong> i <strong><code>reject</code></strong>, que es criden per complir-la o rebutjar-la:</p>
+      <pre><code>function espera(ms) {
+  return new Promise((resolve) =&gt; {
+    setTimeout(resolve, ms);
+  });
+}
+
+espera(1000).then(() =&gt; console.log("Ha passat un segon"));
+
+function carregaAlumne(id) {
+  return new Promise((resolve, reject) =&gt; {
+    setTimeout(() =&gt; {
+      const alumne = ALUMNES[id];
+      if (alumne) {
+        resolve(alumne);
+      } else {
+        reject(new Error("No existeix l'alumne " + id));
+      }
+    }, 300);
+  });
+}</code></pre>
+      <ul>
+        <li>Rebutja sempre amb un objecte <code>Error</code>, com amb <code>throw</code>.</li>
+        <li>Si dins de la funció hi ha un error (un <code>throw</code>), la promesa es rebutja sola.</li>
+        <li>Només compta la <strong>primera</strong> crida a <code>resolve</code> o <code>reject</code>.</li>
+      </ul>
+      <p>Dreceres:</p>
+      <ul>
+        <li><code>Promise.resolve(valor)</code>: una promesa ja complerta.</li>
+        <li><code>Promise.reject(error)</code>: una promesa ja rebutjada.</li>
+        <li><code>Promise.withResolvers()</code> (ES2024) torna <code>{ promise, resolve, reject }</code>, útil quan has de cridar <code>resolve</code> des de fora.</li>
+      </ul>
+      <p>En la pràctica, normalment <strong>consumiràs</strong> promeses que creen altres (com <code>fetch</code>) més que no pas crear-ne de noves.</p>
+      <h2 id="combinar">Diverses promeses alhora</h2>
+      <p>Si diverses tasques <strong>no depenen</strong> l'una de l'altra, és millor engegar-les <strong>alhora</strong> i esperar-les totes:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Mètode</th><th>Es compleix...</th><th>Es rebutja...</th></tr></thead>
+  <tbody>
+    <tr><td><code>Promise.all(llista)</code></td><td>quan <strong>totes</strong> es compleixen, amb un array dels valors (en el mateix ordre)</td><td>tan aviat com <strong>una</strong> es rebutja</td></tr>
+    <tr><td><code>Promise.allSettled(llista)</code></td><td>quan <strong>totes</strong> s'han resolt, amb un array de <code>{ status, value }</code> o <code>{ status, reason }</code></td><td>mai</td></tr>
+    <tr><td><code>Promise.race(llista)</code></td><td>amb la <strong>primera</strong> que es resol (bé o malament)</td><td>si la primera que es resol és un rebuig</td></tr>
+    <tr><td><code>Promise.any(llista)</code></td><td>amb la <strong>primera que es compleix</strong></td><td>si <strong>totes</strong> es rebutgen (amb un <code>AggregateError</code>)</td></tr>
+  </tbody>
+</table>
+</div>
+      <pre><code>Promise.all([carregaAlumne(1), carregaAlumne(2), carregaAlumne(3)])
+  .then((alumnes) =&gt; {
+    console.log(alumnes.map((a) =&gt; a.nom));   // els tres noms, en ordre
+  });</code></pre>
+      <p>Les tres càrregues es fan en paral·lel: triga el que triga la més lenta, no la suma de totes.</p>
+      <p><code>Promise.race</code> s'usa, per exemple, per posar un límit de temps: <code>Promise.race([fetch(url), espera(5000).then(() =&gt; { throw new Error("Massa lent"); })])</code>.</p>
+      <h2 id="microtasques">Promeses i bucle d'esdeveniments</h2>
+      <p>Els callbacks de les promeses van a la cua de <strong>microtasques</strong>, que té prioritat sobre la dels temporitzadors i esdeveniments. Per això:</p>
+      <pre><code>setTimeout(() =&gt; console.log("temporitzador"), 0);
+Promise.resolve().then(() =&gt; console.log("promesa"));
+console.log("codi");
+// codi, promesa, temporitzador</code></pre>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia l'id per un que no existeixi.</p>
+      <div class="editor" data-titol="Prova-ho: then, catch i finally" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const ALUMNES = {
+    1: { nom: "Marta Vidal", nota: 7 },
+    2: { nom: "Pau Soler", nota: 4.5 },
+    3: { nom: "Laia Puig", nota: 9 }
+  };
+
+  function carregaAlumne(id) {
+    return new Promise((resolve, reject) =&gt; {
+      setTimeout(() =&gt; {
+        const alumne = ALUMNES[id];
+        if (alumne) {
+          resolve(alumne);
+        } else {
+          reject(new Error("No existeix l'alumne " + id));
+        }
+      }, 500);
+    });
+  }
+
+  console.log("Demano l'alumne...");
+  const promesa = carregaAlumne(1);
+  console.log(promesa);
+
+  promesa
+    .then((alumne) =&gt; console.log("Ha arribat:", alumne.nom))
+    .catch((error) =&gt; console.log("Error:", error.message))
+    .finally(() =&gt; console.log("Fet"));
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Cada <code>then</code> rep el que torna l'anterior.</p>
+      <div class="editor" data-titol="Prova-ho: encadenar" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  function espera(ms, valor) {
+    return new Promise((resolve) =&gt; setTimeout(() =&gt; resolve(valor), ms));
+  }
+
+  espera(300, 5)
+    .then((n) =&gt; {
+      console.log("Primer:", n);
+      return espera(300, n * 2);
+    })
+    .then((n) =&gt; {
+      console.log("Segon:", n);
+      return n + 1;
+    })
+    .then((n) =&gt; {
+      console.log("Tercer:", n);
+      throw new Error("Alguna cosa ha fallat");
+    })
+    .then(() =&gt; console.log("Aquest no s'executa"))
+    .catch((error) =&gt; console.log("Capturat:", error.message));
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Mira quant triga cada una i què torna.</p>
+      <div class="editor" data-titol="Prova-ho: all, allSettled, race i any" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  const rapida = new Promise((resolve) =&gt; setTimeout(() =&gt; resolve("ràpida"), 200));
+  const lenta = new Promise((resolve) =&gt; setTimeout(() =&gt; resolve("lenta"), 600));
+  const falla = new Promise((resolve, reject) =&gt; setTimeout(() =&gt; reject(new Error("fallada")), 400));
+
+  Promise.all([rapida, lenta]).then((v) =&gt; console.log("all:", v));
+  Promise.all([rapida, falla]).catch((e) =&gt; console.log("all amb error:", e.message));
+  Promise.allSettled([rapida, falla]).then((r) =&gt; console.log("allSettled:", r));
+  Promise.race([rapida, lenta]).then((v) =&gt; console.log("race:", v));
+  Promise.any([falla, lenta]).then((v) =&gt; console.log("any:", v));
+
+  setTimeout(() =&gt; console.log("temporitzador 0"), 0);
+  Promise.resolve().then(() =&gt; console.log("microtasca"));
+  console.log("codi");
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar el return dins del then</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>carregaAlumne(1)
+  .then((a) =&gt; { carregaNotes(a.id); })
+  .then((notes) =&gt; console.log(notes));   // undefined</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>carregaAlumne(1)
+  .then((a) =&gt; carregaNotes(a.id))
+  .then((notes) =&gt; console.log(notes));</code></pre>
+          <p>Sense <code>return</code>, el següent <code>then</code> no espera la promesa.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Niar then com si fossin callbacks</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>carregaAlumne(1).then((a) =&gt; {
+  carregaNotes(a.id).then((n) =&gt; {
+    calcula(n).then(...);
+  });
+});</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>carregaAlumne(1)
+  .then((a) =&gt; carregaNotes(a.id))
+  .then((n) =&gt; calcula(n))
+  .then(...);</code></pre>
+          <p>Torna la promesa i encadena.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>No capturar els errors</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>carregaAlumne(7).then((a) =&gt; console.log(a));
+// Uncaught (in promise) Error: ...</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>carregaAlumne(7)
+  .then((a) =&gt; console.log(a))
+  .catch((e) =&gt; console.log(e.message));</code></pre>
+          <p>Una promesa rebutjada sense <code>catch</code> dona un error no capturat.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer en sèrie el que pot anar en paral·lel</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>carregaAlumne(1)
+  .then(() =&gt; carregaAlumne(2))
+  .then(() =&gt; carregaAlumne(3));   // 3 esperes seguides</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>Promise.all([carregaAlumne(1), carregaAlumne(2), carregaAlumne(3)]);</code></pre>
+          <p>Si no depenen l'una de l'altra, engega-les alhora.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Una promesa representa un resultat futur: pendent, complerta (amb valor) o rebutjada (amb motiu).</li>
+          <li><code>then</code> (complerta), <code>catch</code> (rebutjada o error) i <code>finally</code> (sempre).</li>
+          <li><code>then</code> torna una promesa nova: es poden encadenar, retornant la promesa del pas següent.</li>
+          <li><code>new Promise((resolve, reject) =&gt; { ... })</code> crea una promesa; rebutja amb un <code>Error</code>.</li>
+          <li><code>Promise.all</code> (totes, o la primera fallada), <code>allSettled</code> (totes, amb l'estat), <code>race</code> (la primera), <code>any</code> (la primera bona).</li>
+          <li>Els callbacks de les promeses són microtasques: van abans que els temporitzadors.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "(function(){ const p = espera(200); const inici = Date.now(); return p instanceof Promise &amp;&amp; p.then(() => Date.now() - inici >= 150); })()", "missatge": "espera(200) torna una promesa que es compleix al cap de 200 ms"},
+          {"js": "(function(){ const p = carregaAlumne(2); return p instanceof Promise &amp;&amp; p.then((a) => a === ALUMNES[2]); })()", "missatge": "carregaAlumne(2) es compleix amb l&#39;alumne 2"},
+          {"js": "carregaAlumne(7).then(() => false, (e) => e instanceof Error &amp;&amp; e.message === \"No existeix l&#39;alumne 7\")", "missatge": "carregaAlumne(7) es rebutja amb l&#39;error «No existeix l&#39;alumne 7»"},
+          {"js": "(function(){ const inici = Date.now(); return carregaTots([3, 1, 2]).then((noms) => Array.isArray(noms) &amp;&amp; noms.join(&#39;,&#39;) === &#39;Laia Puig,Marta Vidal,Pau Soler&#39; &amp;&amp; Date.now() - inici < 700); })()", "missatge": "carregaTots([3, 1, 2]) torna els tres noms en ordre, carregats en paral·lel"},
+          {"js": "carregaTots([1, 9]).then(() => false, (e) => e instanceof Error)", "missatge": "carregaTots es rebutja si algun alumne no existeix"},
+          {"consola": "Marta Vidal, Laia Puig", "exacte": true, "missatge": "La consola mostra «Marta Vidal, Laia Puig»"},
+          {"patro": "Promise.all(", "missatge": "Fas servir Promise.all"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Alumnes amb promeses</h3>
+        <p>Escriu tres funcions que tornin <strong>promeses</strong>:</p>
+      <ol>
+        <li><code>espera(ms)</code>: una promesa que es compleix al cap de <code>ms</code> mil·lisegons.</li>
+        <li><code>carregaAlumne(id)</code>: al cap de <strong>300 ms</strong>, es compleix amb l'alumne de <code>ALUMNES</code> o es rebutja amb un <code>Error</code> amb el missatge <strong>No existeix l'alumne 7</strong> (amb l'id que toqui).</li>
+        <li><code>carregaTots(ids)</code>: carrega <strong>en paral·lel</strong> tots els alumnes de l'array <code>ids</code> i es compleix amb un array dels seus <strong>noms</strong>, en el mateix ordre. Si algun no existeix, es rebutja.</li>
+      </ol>
+      <p>Al final, fes servir <code>carregaTots([1, 3])</code> per mostrar a la consola <strong>Marta Vidal, Laia Puig</strong>.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  const ALUMNES = {
+    1: { nom: "Marta Vidal", nota: 7 },
+    2: { nom: "Pau Soler", nota: 4.5 },
+    3: { nom: "Laia Puig", nota: 9 }
+  };
+
+  function espera(ms) {
+
+  }
+
+  function carregaAlumne(id) {
+
+  }
+
+  function carregaTots(ids) {
+
+  }
+
+  // Mostra "Marta Vidal, Laia Puig"
+
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>espera: <code>return new Promise((resolve) =&gt; setTimeout(resolve, ms));</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>carregaAlumne: <code>return new Promise((resolve, reject) =&gt; { setTimeout(() =&gt; { ... }, 300); });</code> i, a dins, <code>resolve(alumne)</code> o <code>reject(new Error(...))</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>carregaTots: <code>return Promise.all(ids.map((id) =&gt; carregaAlumne(id))).then((alumnes) =&gt; alumnes.map((a) =&gt; a.nom));</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 4</summary>
+          <div><p>Per mostrar-ho: <code>carregaTots([1, 3]).then((noms) =&gt; console.log(noms.join(", ")));</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  const ALUMNES = {
+    1: { nom: "Marta Vidal", nota: 7 },
+    2: { nom: "Pau Soler", nota: 4.5 },
+    3: { nom: "Laia Puig", nota: 9 }
+  };
+
+  function espera(ms) {
+    return new Promise((resolve) =&gt; setTimeout(resolve, ms));
+  }
+
+  function carregaAlumne(id) {
+    return new Promise((resolve, reject) =&gt; {
+      setTimeout(() =&gt; {
+        const alumne = ALUMNES[id];
+        if (alumne) {
+          resolve(alumne);
+        } else {
+          reject(new Error("No existeix l'alumne " + id));
+        }
+      }, 300);
+    });
+  }
+
+  function carregaTots(ids) {
+    return Promise.all(ids.map((id) =&gt; carregaAlumne(id)))
+      .then((alumnes) =&gt; alumnes.map((a) =&gt; a.nom));
+  }
+
+  carregaTots([1, 3])
+    .then((noms) =&gt; console.log(noms.join(", ")))
+    .catch((error) =&gt; console.log(error.message));
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>new Promise</code> converteix el temporitzador en una promesa: <code>resolve</code> la compleix i <code>reject</code> la rebutja. A <code>carregaTots</code>, <code>map</code> engega totes les càrregues alhora i <code>Promise.all</code> espera que acabin, mantenint l'ordre de l'array encara que acabin en un altre ordre. El <code>then</code> final transforma els alumnes en noms; si alguna càrrega falla, <code>Promise.all</code> es rebutja i ho recull el <code>catch</code>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quins són els tres estats d'una promesa?</legend>
+          <label><input type="radio" name="q1" value="a"> inici, mig i final</label>
+          <label><input type="radio" name="q1" value="b"> pendent, complerta i rebutjada</label>
+          <label><input type="radio" name="q1" value="c"> true, false i null</label>
+          <label><input type="radio" name="q1" value="d"> creada, enviada i rebuda</label>
+          <p class="explicacio">Complerta o rebutjada vol dir resolta.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què torna <code>then</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> El valor de la promesa</label>
+          <label><input type="radio" name="q2" value="b"> Una promesa nova</label>
+          <label><input type="radio" name="q2" value="c"> undefined</label>
+          <label><input type="radio" name="q2" value="d"> La mateixa promesa sense canvis</label>
+          <p class="explicacio">Per això es poden encadenar.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quan es rebutja <code>Promise.all</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Quan totes es rebutgen</label>
+          <label><input type="radio" name="q3" value="b"> Tan aviat com una es rebutja</label>
+          <label><input type="radio" name="q3" value="c"> Mai</label>
+          <label><input type="radio" name="q3" value="d"> Quan la primera es compleix</label>
+          <p class="explicacio">allSettled no es rebutja mai.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què mostra <code>setTimeout(() =&gt; console.log("A"), 0); Promise.resolve().then(() =&gt; console.log("B"));</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> A, B</label>
+          <label><input type="radio" name="q4" value="b"> B, A</label>
+          <label><input type="radio" name="q4" value="c"> Només B</label>
+          <label><input type="radio" name="q4" value="d"> Només A</label>
+          <p class="explicacio">Les microtasques de les promeses van abans.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Dins de <code>new Promise((resolve, reject) =&gt; ...)</code>, com indiques que ha fallat?</legend>
+          <label><input type="radio" name="q5" value="a"> return false</label>
+          <label><input type="radio" name="q5" value="b"> reject(new Error("..."))</label>
+          <label><input type="radio" name="q5" value="c"> resolve(null)</label>
+          <label><input type="radio" name="q5" value="d"> throw false fora de la promesa</label>
+          <p class="explicacio">Rebutja amb un objecte Error.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises">MDN: Fer servir promeses (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise">MDN: Promise</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all">MDN: Promise.all()</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

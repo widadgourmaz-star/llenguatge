@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El model de caixa · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Cada element és una caixa amb quatre capes: contingut, padding, vora i marge. Com es calcula la mida que ocupa, quina diferència hi ha entre les caixes de bloc i les de línia, i com veure el model de caixa a les eines de desenvolupament.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-03-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>El model de caixa</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Quines són les quatre capes de la caixa i per a què serveix cada una.</li>
+          <li>Com es calcula l'amplada total que ocupa un element.</li>
+          <li>Com es comporten diferent les caixes de bloc i les de línia (inline).</li>
+          <li>Com inspeccionar el model de caixa d'un element amb les eines de desenvolupament.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="caixes">Tot és una caixa</h2>
+      <p>Per al navegador, <strong>cada element</strong> de la pàgina és una caixa rectangular. Un paràgraf, un títol, un enllaç, una imatge: totes són caixes. Entendre com són aquestes caixes és la base per col·locar coses a la pàgina, i és el que fa que el CSS «tingui sentit».</p>
+      <h2 id="capes">Les quatre capes</h2>
+      <p>Cada caixa té quatre capes, de dins cap a fora:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Capa</th><th scope="col">Propietats</th><th scope="col">Què és</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Contingut</strong></td><td><code>width</code>, <code>height</code></td><td>On hi ha el text, la imatge o els fills.</td></tr>
+      <tr><td><strong>Farciment</strong> (<em>padding</em>)</td><td><code>padding</code></td><td>L'espai entre el contingut i la vora. Té el <strong>fons</strong> de l'element.</td></tr>
+      <tr><td><strong>Vora</strong> (<em>border</em>)</td><td><code>border</code></td><td>La línia que envolta el padding.</td></tr>
+      <tr><td><strong>Marge</strong> (<em>margin</em>)</td><td><code>margin</code></td><td>L'espai de <strong>fora</strong> de la vora, que separa l'element dels altres. Sempre és transparent.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <pre><code>.targeta {
+  width: 300px;
+  padding: 20px;
+  border: 5px solid #1d4ed8;
+  margin: 30px;
+}</code></pre>
+      <p>Una manera fàcil de recordar-ho: és com un quadre penjat a la paret. El <strong>contingut</strong> és el dibuix, el <strong>padding</strong> és el paspartú blanc del voltant, la <strong>vora</strong> és el marc i el <strong>marge</strong> és l'espai de paret fins al quadre del costat.</p>
+      <h2 id="mida">Quant ocupa la caixa?</h2>
+      <p>Per defecte, <code>width</code> i <code>height</code> només són la mida del <strong>contingut</strong>. El padding i la vora s'hi <strong>sumen</strong>. Amb la regla de dalt:</p>
+      <pre><code>amplada visible = 5 + 20 + 300 + 20 + 5 = 350px
+                  vora + padding + contingut + padding + vora</code></pre>
+      <p>I a més, el marge de 30px per cada costat separa la targeta dels elements del voltant: en total ocupa 410px d'espai horitzontal. El marge no forma part de la caixa visible (no té fons ni vora), però sí que ocupa lloc.</p>
+      <p>Aquest comportament es pot canviar amb <code>box-sizing: border-box</code>, que fa que <code>width</code> inclogui el padding i la vora. És tan útil que té una lliçó pròpia, «box-sizing».</p>
+      <h2 id="bloc-linia">Caixes de bloc i caixes de línia</h2>
+      <p>No totes les caixes es comporten igual. Depèn del valor de <code>display</code> (que veuràs a fons al mòdul 6). Els dos tipus bàsics:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col"></th><th scope="col">Bloc (<code>display: block</code>)</th><th scope="col">De línia (<code>display: inline</code>)</th></tr></thead>
+    <tbody>
+      <tr><td>Exemples</td><td><code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code>, <code>&lt;div&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;ul&gt;</code></td><td><code>&lt;a&gt;</code>, <code>&lt;span&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;code&gt;</code></td></tr>
+      <tr><td>Línia nova</td><td>Comença en una línia nova</td><td>Va dins del text, al costat d'altres elements</td></tr>
+      <tr><td>Amplada</td><td>Ocupa tota l'amplada disponible</td><td>Només el que fa el seu contingut</td></tr>
+      <tr><td><code>width</code> i <code>height</code></td><td>S'apliquen</td><td><strong>No</strong> s'apliquen</td></tr>
+      <tr><td>Padding, vora i marge verticals</td><td>Empenyen els altres elements</td><td>Es dibuixen, però <strong>no</strong> separen les línies de text</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>Per això, si poses <code>padding: 10px</code> a un <code>&lt;span&gt;</code> amb fons, el fons es pot encavalcar amb les línies de dalt i de baix: es dibuixa, però el navegador no deixa més espai entre línies.</p>
+      <h2 id="devtools">Veure el model de caixa a les eines de desenvolupament</h2>
+      <p>A Chrome, fes clic dret sobre un element i tria <strong>Inspecciona</strong>. A la pestanya <strong>Computed</strong> (Calculat) hi ha un diagrama amb les quatre capes i les seves mides. Quan passes el ratolí per sobre d'un element al panell d'elements, la pàgina també el pinta per capes: el contingut en blau, el padding en verd i el marge en taronja.</p>
+      <p>És l'eina més útil per entendre per què un element no queda on esperaves.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>La targeta té cada capa d'un color diferent perquè les vegis. Canvia el <code>padding</code>, la vora o el <code>margin</code> i mira com canvia la mida. El text de sota calcula l'amplada visible.</p>
+      <div class="editor" data-titol="Prova-ho: les quatre capes">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    background-color: #fde68a;   /* el marge deixa veure aquest groc */
+  }
+  .targeta {
+    width: 220px;
+    padding: 20px;
+    border: 8px solid #1d4ed8;
+    margin: 30px;
+    background-color: #bbf7d0;   /* el fons arriba fins a la vora */
+  }
+  .contingut {
+    background-color: #bfdbfe;   /* la zona del contingut */
+  }
+  .linia {
+    background-color: #fca5a5;
+    padding: 10px;
+    border: 2px solid crimson;
+  }
+&lt;/style&gt;
+
+&lt;div class="targeta"&gt;
+  &lt;div class="contingut"&gt;Contingut de 220px d'amplada&lt;/div&gt;
+&lt;/div&gt;
+&lt;p id="mida"&gt;&lt;/p&gt;
+
+&lt;p&gt;
+  Aquesta línia té un &lt;span class="linia"&gt;span amb padding de 10px&lt;/span&gt;
+  i el fons s'encavalca amb les línies del voltant, perquè les caixes de línia
+  no separen les línies de text encara que tinguin padding vertical.
+&lt;/p&gt;
+
+&lt;script&gt;
+  const t = document.querySelector(".targeta");
+  document.getElementById("mida").textContent =
+    "Amplada visible de la targeta (offsetWidth): " + t.offsetWidth + "px";
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Pensar que width és la mida total</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.columna { width: 300px; padding: 20px; border: 2px solid; }
+/* espero que faci 300px */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/* fa 300 + 40 + 4 = 344px */
+.columna { width: 300px; padding: 20px; border: 2px solid; box-sizing: border-box; }  /* ara sí, 300px */</code></pre>
+          <p>Per defecte, el padding i la vora se sumen al <code>width</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Donar width a un element de línia</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>span.etiqueta { width: 100px; height: 30px; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>span.etiqueta { display: inline-block; width: 100px; height: 30px; }</code></pre>
+          <p>Les caixes de línia ignoren <code>width</code> i <code>height</code>. Ho veuràs a la lliçó «inline-block».</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir el marge per tenir més fons</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.boto { background: navy; margin: 10px; }  /* esperava un botó més gran */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.boto { background: navy; padding: 10px; }</code></pre>
+          <p>El fons arriba fins a la vora, no al marge. Per fer més gran la zona pintada, padding.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Cada element és una caixa amb quatre capes: contingut, padding, vora i marge.</li>
+          <li>El padding té el fons de l'element; el marge és transparent i separa l'element dels altres.</li>
+          <li>Per defecte, <code>width</code> i <code>height</code> són només el contingut: el padding i la vora s'hi sumen.</li>
+          <li>Les caixes de bloc ocupen tota l'amplada i accepten <code>width</code>; les de línia van dins del text i no.</li>
+          <li>Les eines de desenvolupament mostren el model de caixa de cada element.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".targeta", "propietat": "width", "valor": "260px", "missatge": ".targeta amb width: 260px"},
+          {"css": ".targeta", "propietat": ["padding-top"], "valor": "16px", "missatge": ".targeta amb padding: 16px"},
+          {"css": ".targeta", "propietat": "padding-left", "valor": "16px", "missatge": ".targeta amb padding de 16px també als costats"},
+          {"css": ".targeta", "propietat": "border-top-width", "valor": "4px", "missatge": ".targeta amb una vora de 4px"},
+          {"css": ".targeta", "propietat": "border-top-style", "valor": "solid", "missatge": ".targeta amb una vora sòlida (solid)"},
+          {"css": ".targeta", "propietat": "border-top-color", "valor": "#0f766e", "missatge": ".targeta amb una vora de color #0f766e"},
+          {"css": ".targeta", "propietat": "margin-top", "valor": "24px", "missatge": ".targeta amb margin: 24px"},
+          {"css": ".targeta", "propietat": "background-color", "valor": "#ccfbf1", "missatge": ".targeta amb fons #ccfbf1"},
+          {"patro": "Amplada visible: 300px", "missatge": "l’amplada visible correcta al paràgraf #resposta (4 + 16 + 260 + 16 + 4)"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">La targeta de l'alumne delegat</h3>
+        <p><strong>Enunciat:</strong> dona a la <code>.targeta</code> aquest model de caixa:
+<ol>
+  <li><code>width: 260px</code>.</li>
+  <li><code>padding: 16px</code>.</li>
+  <li>Vora: <code>4px solid #0f766e</code>.</li>
+  <li><code>margin: 24px</code>.</li>
+  <li>Fons <code>#ccfbf1</code>.</li>
+</ol>
+Després, al paràgraf <code>#resposta</code>, escriu quina <strong>amplada visible</strong> (contingut + padding + vora) tindrà la targeta, en píxels, per exemple: <code>300px</code>.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;div class="targeta"&gt;
+  &lt;h2&gt;Pau Soler&lt;/h2&gt;
+  &lt;p&gt;Delegat de 1r de DAW&lt;/p&gt;
+&lt;/div&gt;
+&lt;p id="resposta"&gt;Amplada visible: ???&lt;/p&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Pots escriure la vora en una línia: <code>border: 4px solid #0f766e;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Per calcular l'amplada visible, suma la vora i el padding dels <strong>dos</strong> costats.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>4 + 16 + 260 + 16 + 4 = ?</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  .targeta {
+    width: 260px;
+    padding: 16px;
+    border: 4px solid #0f766e;
+    margin: 24px;
+    background-color: #ccfbf1;
+  }
+&lt;/style&gt;
+
+&lt;div class="targeta"&gt;
+  &lt;h2&gt;Pau Soler&lt;/h2&gt;
+  &lt;p&gt;Delegat de 1r de DAW&lt;/p&gt;
+&lt;/div&gt;
+&lt;p id="resposta"&gt;Amplada visible: 300px&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> L'amplada visible és 4 + 16 + 260 + 16 + 4 = 300px, perquè el padding i la vora se sumen al <code>width</code> per tots dos costats. El marge de 24px no es compta en aquesta amplada: és espai de fora.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin és l'ordre de les capes, de dins cap a fora?</legend>
+          <label><input type="radio" name="q1" value="a"> Contingut, vora, padding, marge</label>
+          <label><input type="radio" name="q1" value="b"> Contingut, padding, vora, marge</label>
+          <label><input type="radio" name="q1" value="c"> Marge, padding, vora, contingut</label>
+          <p class="explicacio">El padding és entre el contingut i la vora; el marge, a fora.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quina capa té el color de fons de l'element?</legend>
+          <label><input type="radio" name="q2" value="a"> Només el contingut</label>
+          <label><input type="radio" name="q2" value="b"> El contingut i el padding (i sota la vora)</label>
+          <label><input type="radio" name="q2" value="c"> També el marge</label>
+          <p class="explicacio">El marge sempre és transparent.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>3. Un <code>div</code> té <code>width: 200px; padding: 10px; border: 1px solid</code>. Quina amplada visible té?</legend>
+          <label><input type="radio" name="q3" value="a"> 200px</label>
+          <label><input type="radio" name="q3" value="b"> 211px</label>
+          <label><input type="radio" name="q3" value="c"> 222px</label>
+          <p class="explicacio">1 + 10 + 200 + 10 + 1 = 222px.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Per què <code>width: 100px</code> no fa res en un <code>&lt;span&gt;</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Perquè és una caixa de línia</label>
+          <label><input type="radio" name="q4" value="b"> Perquè els span no tenen model de caixa</label>
+          <label><input type="radio" name="q4" value="c"> Perquè cal escriure-ho en %</label>
+          <p class="explicacio">Les caixes de línia ignoren <code>width</code> i <code>height</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. On pots veure el diagrama del model de caixa d'un element a Chrome?</legend>
+          <label><input type="radio" name="q5" value="a"> A la pestanya Computed de les eines de desenvolupament</label>
+          <label><input type="radio" name="q5" value="b"> Al codi font de la pàgina</label>
+          <label><input type="radio" name="q5" value="c"> Enlloc</label>
+          <p class="explicacio">Inspecciona l'element i obre Computed.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Introduction">Introducció al model de caixa</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model">El model de caixa (aprendre)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-sizing">box-sizing</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taules · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Com fer taules en HTML: table, tr, th i td, les seccions thead, tbody i tfoot, i quan s&#x27;ha de fer servir una taula.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-05-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Taules</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="25"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com es construeix una taula amb <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code> i <code>&lt;td&gt;</code>.</li>
+          <li>La diferència entre una cel·la de capçalera i una de dades.</li>
+          <li>Com agrupar files amb <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code> i <code>&lt;tfoot&gt;</code>.</li>
+          <li>Quan s'ha de fer servir una taula i quan no.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="quan">Quan fer servir una taula</h2>
+      <p>Una taula serveix per mostrar <strong>dades tabulars</strong>: informació organitzada en files i columnes, on té sentit llegir tant en horitzontal com en vertical. Un horari, unes notes, una comparativa de preus o els resultats d'una lliga són dades tabulars.</p>
+      <div class="caixa caixa-avis">
+  <p class="caixa-titol">Les taules no són per maquetar</p>
+  <p>Fa anys es feien servir taules per col·locar les parts d'una pàgina (menú a l'esquerra, contingut a la dreta...). Avui això es fa amb CSS (flexbox i grid). Una taula usada per maquetar confon els lectors de pantalla, que l'anuncien com a taula de dades, i s'adapta malament als mòbils.</p>
+</div>
+      <h2 id="estructura">L'estructura bàsica</h2>
+      <pre><code>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Mòdul&lt;/th&gt;
+    &lt;th&gt;Hores&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Programació&lt;/td&gt;
+    &lt;td&gt;165&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Bases de dades&lt;/td&gt;
+    &lt;td&gt;165&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+      <ul>
+  <li><code>&lt;table&gt;</code> conté tota la taula.</li>
+  <li><code>&lt;tr&gt;</code> (<i lang="en">table row</i>) és una <strong>fila</strong>.</li>
+  <li><code>&lt;td&gt;</code> (<i lang="en">table data</i>) és una <strong>cel·la de dades</strong>.</li>
+  <li><code>&lt;th&gt;</code> (<i lang="en">table header</i>) és una <strong>cel·la de capçalera</strong>: el títol d'una columna o d'una fila.</li>
+</ul>
+      <p>Fixa't que <strong>no hi ha cap element per a les columnes</strong>: la taula es construeix fila a fila, i les columnes surten de la posició de les cel·les. La primera cel·la de cada fila és la primera columna, la segona és la segona, i així successivament. Per això totes les files han de tenir el mateix nombre de cel·les (a la lliçó 3 veuràs com combinar-ne).</p>
+      <p>Dins d'una cel·la hi pot anar text, enllaços, imatges, llistes i fins i tot una altra taula.</p>
+      <h2 id="th">th: capçaleres de columna i de fila</h2>
+      <p><code>&lt;th&gt;</code> no és només «negreta centrada» (que és el seu aspecte per defecte): indica que aquella cel·la és el <strong>títol</strong> de les dades de la seva columna o fila. Els lectors de pantalla ho fan servir per llegir cada dada amb la seva capçalera. Una capçalera pot anar a dalt (columnes) o a l'esquerra (files):</p>
+      <pre><code>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;&lt;/th&gt;
+    &lt;th&gt;Dilluns&lt;/th&gt;
+    &lt;th&gt;Dimarts&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;th&gt;8:00&lt;/th&gt;
+    &lt;td&gt;Programació&lt;/td&gt;
+    &lt;td&gt;Bases de dades&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+      <h2 id="seccions">thead, tbody i tfoot</h2>
+      <p>Les files es poden agrupar en tres seccions:</p>
+      <ul>
+  <li><code>&lt;thead&gt;</code>: les files de capçalera.</li>
+  <li><code>&lt;tbody&gt;</code>: el cos, amb les dades. Pot haver-n'hi més d'un per separar grups de files.</li>
+  <li><code>&lt;tfoot&gt;</code>: el peu, per exemple amb els totals.</li>
+</ul>
+      <pre><code>&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;Producte&lt;/th&gt;&lt;th&gt;Preu&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;Ratolí&lt;/td&gt;&lt;td&gt;15 €&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Teclat&lt;/td&gt;&lt;td&gt;35 €&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;&lt;th&gt;Total&lt;/th&gt;&lt;td&gt;50 €&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+      <p>No canvien gaire l'aspecte, però donen estructura: ajuden l'accessibilitat, permeten donar estil a cada part amb CSS i, en imprimir una taula llarga, alguns navegadors repeteixen el <code>&lt;thead&gt;</code> a cada pàgina.</p>
+      <p>Un detall curiós: si no escrius <code>&lt;tbody&gt;</code>, el navegador l'afegeix automàticament. Si mires el codi amb les eines per a desenvolupadors (<kbd>F12</kbd>), l'hi veuràs encara que no l'hagis escrit.</p>
+      <p>Per defecte, les taules no tenen vores: l'aspecte es controla amb CSS, que veuràs a la <a href="02-estil-taules.html">lliçó següent</a>. Als exemples d'aquesta lliçó hi ha una regla CSS mínima perquè es vegin les cel·les.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Afegeix una fila nova al <code>&lt;tbody&gt;</code> amb un altre mòdul. Després prova de deixar una fila amb una cel·la de menys i mira què passa.</p>
+      <div class="editor" data-titol="Prova-ho: una taula">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  th, td { border: 1px solid #999; padding: 6px 10px; }
+&lt;/style&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Mòdul&lt;/th&gt;
+      &lt;th&gt;Curs&lt;/th&gt;
+      &lt;th&gt;Hores&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Programació&lt;/td&gt;
+      &lt;td&gt;1r&lt;/td&gt;
+      &lt;td&gt;165&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Llenguatges de marques&lt;/td&gt;
+      &lt;td&gt;1r&lt;/td&gt;
+      &lt;td&gt;99&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Total&lt;/th&gt;
+      &lt;td&gt;&lt;/td&gt;
+      &lt;td&gt;264&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Posar cel·les fora d'una fila</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;table&gt;
+  &lt;td&gt;Programació&lt;/td&gt;
+  &lt;td&gt;165&lt;/td&gt;
+&lt;/table&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Programació&lt;/td&gt;
+    &lt;td&gt;165&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+          <p>Les cel·les sempre van dins d'un <code>&lt;tr&gt;</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir th per fer negreta</h3>
+          <p>Si una cel·la no és el títol d'una fila o d'una columna, és un <code>&lt;td&gt;</code>, encara que la vulguis en negreta. La negreta es posa amb CSS.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Files amb un nombre diferent de cel·les</h3>
+          <p>Si una fila té menys cel·les que les altres, la taula queda descompensada i les dades es desplacen de columna. Compta les cel·les de cada fila.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir una taula per maquetar</h3>
+          <p>Si el que vols és posar dues coses una al costat de l'altra, no és una taula: és feina del CSS.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Les taules són per a dades tabulars, no per maquetar.</li>
+          <li><code>&lt;table&gt;</code> > <code>&lt;tr&gt;</code> (fila) > <code>&lt;td&gt;</code> (dada) o <code>&lt;th&gt;</code> (capçalera).</li>
+          <li>No hi ha elements de columna: les columnes surten de la posició de les cel·les.</li>
+          <li><code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code> i <code>&lt;tfoot&gt;</code> agrupen files; si no poses <code>&lt;tbody&gt;</code>, el navegador l'afegeix.</li>
+          <li>Les vores i els espais es posen amb CSS.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "table thead tr th", "minim": 3, "missatge": "Una fila de capçalera amb tres th dins del thead"},
+          {"selector": "table tbody tr", "minim": 3, "missatge": "Almenys tres files al tbody"},
+          {"selector": "tbody tr > th:first-child", "minim": 3, "noBuit": true, "missatge": "L’hora de cada fila com a th (capçalera de fila)"},
+          {"selector": "tbody td", "minim": 6, "noBuit": true, "missatge": "Almenys sis cel·les de dades amb text"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">L'horari de la setmana</h3>
+        <p><strong>Enunciat:</strong> fes una taula amb l'horari de dos dies d'un cicle (inventat):</p>
+      <ol>
+  <li>Un <code>&lt;thead&gt;</code> amb una fila de capçaleres: una cel·la buida a la cantonada, «Dilluns» i «Dimarts».</li>
+  <li>Un <code>&lt;tbody&gt;</code> amb almenys tres files, una per franja horària. La primera cel·la de cada fila és l'hora, marcada com a capçalera de fila.</li>
+  <li>Les altres cel·les, amb el nom del mòdul.</li>
+</ol>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>La cel·la de la cantonada és un <code>&lt;th&gt;&lt;/th&gt;</code> buit: així la primera columna queda alineada amb les hores.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Cada fila del cos comença amb <code>&lt;th&gt;8:00&lt;/th&gt;</code> i continua amb dos <code>&lt;td&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;&lt;/th&gt;
+      &lt;th&gt;Dilluns&lt;/th&gt;
+      &lt;th&gt;Dimarts&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;th&gt;8:00&lt;/th&gt;
+      &lt;td&gt;Programació&lt;/td&gt;
+      &lt;td&gt;Bases de dades&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th&gt;9:00&lt;/th&gt;
+      &lt;td&gt;Programació&lt;/td&gt;
+      &lt;td&gt;Sistemes informàtics&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th&gt;10:00&lt;/th&gt;
+      &lt;td&gt;Llenguatges de marques&lt;/td&gt;
+      &lt;td&gt;Entorns de desenvolupament&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> les hores i els dies són capçaleres (<code>&lt;th&gt;</code>), així que cada mòdul queda identificat per una fila i una columna. Totes les files tenen tres cel·les, i les seccions <code>&lt;thead&gt;</code> i <code>&lt;tbody&gt;</code> separen la capçalera de les dades.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin element representa una fila?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>&lt;td&gt;</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>&lt;tr&gt;</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>&lt;th&gt;</code></label>
+          <p class="explicacio"><code>&lt;tr&gt;</code> és <i lang="en">table row</i>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Com es defineixen les columnes d'una taula HTML?</legend>
+          <label><input type="radio" name="q2" value="a"> Amb un element <code>&lt;tc&gt;</code> per cada columna</label>
+          <label><input type="radio" name="q2" value="b"> Amb l'atribut <code>columns</code> de <code>&lt;table&gt;</code></label>
+          <label><input type="radio" name="q2" value="c"> Per la posició de les cel·les dins de cada fila</label>
+          <p class="explicacio">La taula es construeix fila a fila.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Quan és correcte fer servir <code>&lt;th&gt;</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Per a la cel·la que és el títol d'una fila o d'una columna</label>
+          <label><input type="radio" name="q3" value="b"> Per a qualsevol cel·la que vulguis en negreta</label>
+          <label><input type="radio" name="q3" value="c"> Només a la primera fila</label>
+          <p class="explicacio">També pot ser la primera cel·la d'una fila.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Vols posar el menú a l'esquerra i el contingut a la dreta. Què fas servir?</legend>
+          <label><input type="radio" name="q4" value="a"> Una taula de dues columnes</label>
+          <label><input type="radio" name="q4" value="b"> CSS (per exemple flexbox o grid)</label>
+          <label><input type="radio" name="q4" value="c"> Dos <code>&lt;tbody&gt;</code></label>
+          <p class="explicacio">Les taules són per a dades, no per maquetar.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table">L'element table</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics">Fonaments de les taules HTML (guia)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

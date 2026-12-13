@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tooltips · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Un tooltip (o rètol d&#x27;ajuda) és un petit text que apareix en passar el ratolí o en arribar amb el teclat a un element. Com fer-lo amb CSS, com posar-hi una fletxa, i què demanen les WCAG perquè sigui accessible.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-09-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Tooltips</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com col·locar un tooltip a sobre d'un element amb <code>position</code>.</li>
+          <li>Com mostrar-lo amb <code>:hover</code> i amb el focus del teclat.</li>
+          <li>Com dibuixar la fletxa amb un pseudoelement.</li>
+          <li>Quines condicions d'accessibilitat ha de complir.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="html">L'HTML</h2>
+      <p>El text del tooltip ha de ser <strong>text real</strong> a l'HTML, connectat amb l'element per <code>aria-describedby</code>, perquè els lectors de pantalla el puguin llegir:</p>
+      <pre><code>&lt;span class="ajuda"&gt;
+  &lt;button type="button" aria-label="Ajuda sobre el DNI" aria-describedby="ajuda-dni"&gt;?&lt;/button&gt;
+  &lt;span class="tooltip" role="tooltip" id="ajuda-dni"&gt;Escriu els 8 números i la lletra&lt;/span&gt;
+&lt;/span&gt;</code></pre>
+      <p>El tooltip va <strong>al costat</strong> del botó, no a dins: si fos a dins, el seu text passaria a formar part del nom del botó. Tots dos van dins d'un contenidor (<code>.ajuda</code>), que fa de referència per a la posició i detecta el ratolí i el focus.</p>
+      <div class="caixa caixa-nota"><p class="caixa-titol">I l'atribut title?</p><p><code>title="..."</code> mostra un tooltip del navegador sense CSS, però no apareix amb el teclat ni als mòbils, no s'hi pot donar estil i triga a aparèixer. No hi confiïs informació important.</p></div>
+      <h2 id="posicio">Posició</h2>
+      <p>El patró de sempre: el contenidor <code>relative</code> i el tooltip <code>absolute</code>, aquí <strong>a sobre</strong> i centrat.</p>
+      <pre><code>.ajuda {
+  position: relative;
+  display: inline-block;
+}
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);   /* a sobre, amb 8px de separació */
+  left: 50%;
+  transform: translateX(-50%);/* centrat respecte al pare */
+  width: max-content;
+  max-width: 200px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #1e293b;
+  color: white;
+  font-size: 0.875rem;
+}</code></pre>
+      <p><code>left: 50%</code> posa la vora esquerra del tooltip al centre del contenidor, i <code>translateX(-50%)</code> el mou enrere la meitat de la seva amplada. <code>width: max-content</code> fa que s'ajusti al text, fins a <code>max-width</code>.</p>
+      <h2 id="mostrar">Mostrar i amagar</h2>
+      <pre><code>.tooltip {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.ajuda:hover .tooltip,
+.ajuda:focus-within .tooltip {
+  visibility: visible;
+  opacity: 1;
+}</code></pre>
+      <p>Amb <code>visibility</code> i <code>opacity</code> (en lloc de <code>display</code>), el canvi es pot animar suaument. <code>:focus-within</code> fa que també aparegui quan el botó de dins rep el focus amb la tecla Tab. I com que el tooltip és dins de <code>.ajuda</code>, el ratolí hi pot passar per sobre sense que desaparegui.</p>
+      <h2 id="fletxa">La fletxa</h2>
+      <p>Una caixa sense mida amb vores gruixudes dibuixa un triangle a cada costat. Si només una vora té color, queda una fletxa:</p>
+      <pre><code>.tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;                  /* sota del tooltip */
+  left: 50%;
+  margin-left: -6px;
+  border: 6px solid transparent;
+  border-top-color: #1e293b;  /* només la de dalt: fletxa cap avall */
+}</code></pre>
+      <h2 id="wcag">Accessibilitat: WCAG 1.4.13</h2>
+      <p>El criteri 1.4.13 (nivell AA), «Contingut en passar el ratolí o en rebre el focus», demana que el contingut que apareix així sigui:</p>
+      <ul>
+  <li><strong>Descartable</strong>: l'usuari el pot tancar sense moure el ratolí ni el focus (normalment amb la tecla Esc). Això necessita JavaScript.</li>
+  <li><strong>Sobrevolable</strong>: es pot moure el punter <strong>a sobre del tooltip</strong> sense que desaparegui (per exemple, per ampliar-lo amb una lupa). Per això el tooltip no ha d'estar separat del seu element per un buit on es perd el <code>:hover</code>, o cal tapar el buit.</li>
+  <li><strong>Persistent</strong>: no desapareix sol fins que l'usuari se'n va o el tanca.</li>
+</ul>
+      <p>I sobretot: el que diu un tooltip no hauria de ser imprescindible. Si l'usuari ho ha de saber per omplir un camp, escriu-ho a la vista, al costat del camp.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Passa el ratolí pel botó «?» o arriba-hi amb Tab. Canvia <code>bottom</code> per <code>top</code> i la fletxa perquè surti a sota.</p>
+      <div class="editor" data-titol="Prova-ho: un tooltip amb fletxa">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    padding-top: 70px;
+    font-family: system-ui, sans-serif;
+  }
+  label {
+    display: block;
+  }
+  .ajuda {
+    position: relative;
+    display: inline-block;
+  }
+  .ajuda button {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 50%;
+    background: #0f766e;
+    color: white;
+    font: inherit;
+    font-weight: bold;
+    cursor: help;
+  }
+  .tooltip {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 200px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: #1e293b;
+    color: white;
+    font-size: 0.875rem;
+    font-weight: normal;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .tooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -6px;
+    border: 6px solid transparent;
+    border-top-color: #1e293b;
+  }
+  .ajuda:hover .tooltip,
+  .ajuda:focus-within .tooltip {
+    visibility: visible;
+    opacity: 1;
+  }
+&lt;/style&gt;
+
+&lt;label for="dni"&gt;DNI&lt;/label&gt;
+&lt;input id="dni" aria-describedby="ajuda-dni"&gt;
+&lt;span class="ajuda"&gt;
+  &lt;button type="button" aria-label="Ajuda sobre el DNI" aria-describedby="ajuda-dni"&gt;?&lt;/button&gt;
+  &lt;span class="tooltip" role="tooltip" id="ajuda-dni"&gt;Escriu els 8 números i la lletra, sense espais&lt;/span&gt;
+&lt;/span&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Només :hover</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.ajuda:hover .tooltip { visibility: visible; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.ajuda:hover .tooltip,
+.ajuda:focus-within .tooltip { visibility: visible; }</code></pre>
+          <p>Amb el teclat, el tooltip no apareixeria mai.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Tooltip en un element que no rep el focus</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;span class="ajuda"&gt;? &lt;span class="tooltip"&gt;...&lt;/span&gt;&lt;/span&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;span class="ajuda"&gt;
+  &lt;button type="button" aria-label="Ajuda" aria-describedby="t1"&gt;?&lt;/button&gt;
+  &lt;span class="tooltip" role="tooltip" id="t1"&gt;...&lt;/span&gt;
+&lt;/span&gt;</code></pre>
+          <p>Un <code>span</code> no rep el focus amb el teclat; un botó, sí.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Informació imprescindible només al tooltip</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;input id="data"&gt; &lt;span class="ajuda"&gt;&lt;button&gt;?&lt;/button&gt; &lt;span class="tooltip"&gt;Format: dd/mm/aaaa&lt;/span&gt;&lt;/span&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;label for="data"&gt;Data (dd/mm/aaaa)&lt;/label&gt; &lt;input id="data"&gt;</code></pre>
+          <p>El que l'usuari ha de saber, millor a la vista.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Text real a l'HTML, al costat del botó (no a dins), enllaçat amb <code>aria-describedby</code> i amb <code>role="tooltip"</code>.</li>
+          <li>Pare <code>relative</code>; tooltip <code>absolute</code>, <code>bottom: 100%</code> (a sobre) i centrat amb <code>left: 50%</code> + <code>translateX(-50%)</code>.</li>
+          <li>Amagat amb <code>visibility: hidden; opacity: 0</code>; visible amb <code>:hover</code> i <code>:focus-within</code> al contenidor.</li>
+          <li>Fletxa: un <code>::after</code> sense mida amb una sola vora de color.</li>
+          <li>WCAG 1.4.13: descartable, sobrevolable i persistent. No hi posis informació imprescindible.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".ajuda", "propietat": "position", "valor": "relative", "missatge": ".ajuda amb position: relative"},
+          {"css": ".ajuda", "propietat": "display", "valor": "inline-block", "missatge": ".ajuda amb display: inline-block"},
+          {"css": ".tooltip", "propietat": "position", "valor": "absolute", "missatge": ".tooltip amb position: absolute"},
+          {"css": ".tooltip", "propietat": "bottom", "valor": "100%", "missatge": ".tooltip amb bottom: 100%"},
+          {"css": ".tooltip", "propietat": "left", "valor": "50%", "missatge": ".tooltip amb left: 50%"},
+          {"css": ".tooltip", "propietat": "visibility", "valor": "hidden", "missatge": ".tooltip amb visibility: hidden"},
+          {"css": ".tooltip", "propietat": "opacity", "valor": "0", "missatge": ".tooltip amb opacity: 0"},
+          {"css": [".ajuda:hover .tooltip", ".ajuda:focus-within .tooltip"], "tots": true, "propietat": "visibility", "valor": "visible", "missatge": "una regla amb .ajuda:hover .tooltip i .ajuda:focus-within .tooltip i visibility: visible"},
+          {"css": [".ajuda:hover .tooltip", ".ajuda:focus-within .tooltip"], "tots": true, "propietat": "opacity", "valor": "1", "missatge": "la mateixa regla amb opacity: 1"},
+          {"css": ".tooltip::after", "propietat": "content", "valors": ["\"\"", "’’"], "missatge": ".tooltip::after amb content: \"\""},
+          {"css": ".tooltip::after", "propietat": "position", "valor": "absolute", "missatge": ".tooltip::after amb position: absolute"},
+          {"css": ".tooltip::after", "propietat": "top", "valor": "100%", "missatge": ".tooltip::after amb top: 100%"},
+          {"css": ".tooltip::after", "propietat": "border-left-color", "valor": "transparent", "missatge": ".tooltip::after amb border: 6px solid transparent"},
+          {"css": ".tooltip::after", "propietat": "border-top-color", "valor": "#1e293b", "missatge": ".tooltip::after amb border-top-color: #1e293b"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">L'ajuda del formulari de matrícula</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>.ajuda</code> (el contenidor): <code>position: relative</code> i <code>display: inline-block</code>.</li>
+  <li><code>.tooltip</code>: <code>position: absolute</code>, <code>bottom: 100%</code>, <code>left: 50%</code>, <code>visibility: hidden</code> i <code>opacity: 0</code>.</li>
+  <li>Una sola regla amb <code>.ajuda:hover .tooltip</code> i <code>.ajuda:focus-within .tooltip</code>: <code>visibility: visible</code> i <code>opacity: 1</code>.</li>
+  <li>La fletxa (<code>.tooltip::after</code>): <code>content: ""</code>, <code>position: absolute</code>, <code>top: 100%</code>, <code>border: 6px solid transparent</code> i <code>border-top-color: #1e293b</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    padding-top: 80px;
+    font-family: system-ui, sans-serif;
+  }
+  label {
+    display: block;
+  }
+  .ajuda button {
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    background: #4338ca;
+    color: white;
+    font: inherit;
+  }
+  .tooltip {
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 200px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: #1e293b;
+    color: white;
+    font-size: 0.875rem;
+  }
+  .tooltip::after {
+    left: 50%;
+    margin-left: -6px;
+  }
+&lt;/style&gt;
+
+&lt;label for="nia"&gt;Identificador de l'alumne (IDALU)&lt;/label&gt;
+&lt;input id="nia" aria-describedby="ajuda-nia"&gt;
+&lt;span class="ajuda"&gt;
+  &lt;button type="button" aria-label="Ajuda sobre l'IDALU" aria-describedby="ajuda-nia"&gt;?&lt;/button&gt;
+  &lt;span class="tooltip" role="tooltip" id="ajuda-nia"&gt;El trobaràs al resguard de la matrícula de l'any passat&lt;/span&gt;
+&lt;/span&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Completa les regles que ja hi ha i afegeix la que mostra el tooltip.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>border-top-color</code> ha d'anar <strong>després</strong> de <code>border</code>, perquè la drecera no la torni a posar transparent.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Arriba al botó amb la tecla Tab per comprovar el <code>:focus-within</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    padding-top: 80px;
+    font-family: system-ui, sans-serif;
+  }
+  label {
+    display: block;
+  }
+  .ajuda {
+    position: relative;
+    display: inline-block;
+  }
+  .ajuda button {
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    background: #4338ca;
+    color: white;
+    font: inherit;
+  }
+  .tooltip {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 200px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: #1e293b;
+    color: white;
+    font-size: 0.875rem;
+    visibility: hidden;
+    opacity: 0;
+  }
+  .tooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -6px;
+    border: 6px solid transparent;
+    border-top-color: #1e293b;
+  }
+  .ajuda:hover .tooltip,
+  .ajuda:focus-within .tooltip {
+    visibility: visible;
+    opacity: 1;
+  }
+&lt;/style&gt;
+
+&lt;label for="nia"&gt;Identificador de l'alumne (IDALU)&lt;/label&gt;
+&lt;input id="nia" aria-describedby="ajuda-nia"&gt;
+&lt;span class="ajuda"&gt;
+  &lt;button type="button" aria-label="Ajuda sobre l'IDALU" aria-describedby="ajuda-nia"&gt;?&lt;/button&gt;
+  &lt;span class="tooltip" role="tooltip" id="ajuda-nia"&gt;El trobaràs al resguard de la matrícula de l'any passat&lt;/span&gt;
+&lt;/span&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> El tooltip és fora del flux, just a sobre del botó i centrat. Està amagat fins que el ratolí passa pel contenidor o el botó rep el focus del teclat. Com que és dins del contenidor i enganxat al botó (<code>bottom: 100%</code>, sense buit), el punter hi pot passar per sobre sense que desaparegui. La fletxa és un triangle fet amb la vora de dalt d'una caixa sense mida.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>1. Per què el text del tooltip ha de ser a l'HTML i enllaçat amb <code>aria-describedby</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Perquè els lectors de pantalla el puguin llegir</label>
+          <label><input type="radio" name="q1" value="b"> Perquè sigui més gran</label>
+          <label><input type="radio" name="q1" value="c"> Perquè és obligatori a CSS</label>
+          <p class="explicacio">El contingut de <code>content</code> o de <code>title</code> no és fiable per a tothom.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Com es dibuixa la fletxa d'un tooltip?</legend>
+          <label><input type="radio" name="q2" value="a"> Amb una imatge obligatòriament</label>
+          <label><input type="radio" name="q2" value="b"> Amb un pseudoelement sense mida amb una sola vora de color</label>
+          <label><input type="radio" name="q2" value="c"> Amb <code>arrow: down</code></label>
+          <p class="explicacio">Les vores d'una caixa sense mida són triangles.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Què vol dir que un tooltip ha de ser «sobrevolable» (WCAG 1.4.13)?</legend>
+          <label><input type="radio" name="q3" value="a"> Que es pot moure el punter a sobre seu sense que desaparegui</label>
+          <label><input type="radio" name="q3" value="b"> Que té una animació</label>
+          <label><input type="radio" name="q3" value="c"> Que surt a sobre de l'element</label>
+          <p class="explicacio">També ha de ser descartable i persistent.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Per què <code>title</code> no és un bon tooltip?</legend>
+          <label><input type="radio" name="q4" value="a"> Perquè no apareix amb el teclat ni als mòbils</label>
+          <label><input type="radio" name="q4" value="b"> Perquè no és HTML vàlid</label>
+          <label><input type="radio" name="q4" value="c"> Perquè és massa ràpid</label>
+          <p class="explicacio">A més, no s'hi pot donar estil.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html">Contingut en passar el ratolí o rebre el focus (WCAG 1.4.13)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/tooltip_role">Rol tooltip (MDN)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

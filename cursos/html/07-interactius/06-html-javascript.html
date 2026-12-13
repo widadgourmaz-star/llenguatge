@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML i JavaScript · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Com s&#x27;afegeix JavaScript a una pàgina HTML: l&#x27;element script (intern, extern, defer, async i mòduls), noscript, i com JavaScript troba elements, en canvia el contingut, l&#x27;estil i els atributs, i respon a esdeveniments.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-07-06">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>HTML i JavaScript</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com afegir JavaScript a una pàgina amb <code>&lt;script&gt;</code>, intern o en un fitxer extern.</li>
+          <li>Què fan <code>defer</code>, <code>async</code> i <code>type="module"</code>, i on posar l'script.</li>
+          <li>Com JavaScript troba un element i en canvia el text, l'estil i els atributs.</li>
+          <li>Com respondre a un clic amb <code>addEventListener</code> (i per què no amb <code>onclick</code> a l'HTML).</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-fa">Què aporta JavaScript</h2>
+      <p>HTML diu <strong>què</strong> hi ha a la pàgina; CSS, <strong>com es veu</strong>; JavaScript, <strong>com es comporta</strong>. Amb JavaScript la pàgina pot reaccionar a l'usuari: validar un formulari, mostrar i amagar coses, carregar dades sense recarregar, fer un joc. Aquí veuràs com es connecta amb l'HTML; el llenguatge en si l'aprendràs al curs de JavaScript.</p>
+      <h2 id="script">L'element script</h2>
+      <p>El codi pot anar <strong>dins</strong> de l'element <code>&lt;script&gt;</code>, o en un <strong>fitxer extern</strong> <code>.js</code> enllaçat amb <code>src</code>:</p>
+      <pre><code>&lt;!-- Intern --&gt;
+&lt;script&gt;
+  console.log("Hola des de JavaScript");
+&lt;/script&gt;
+
+&lt;!-- Extern: el codi és al fitxer js/app.js --&gt;
+&lt;script src="js/app.js" defer&gt;&lt;/script&gt;</code></pre>
+      <p>Igual que amb el CSS, el millor és el <strong>fitxer extern</strong>: es reaprofita a totes les pàgines i el navegador el guarda a la memòria cau. Un <code>&lt;script&gt;</code> amb <code>src</code> ha d'anar buit (el codi que posis a dins s'ignora), i sempre necessita l'etiqueta de tancament <code>&lt;/script&gt;</code>.</p>
+      <h2 id="on">On el poso? defer, async i mòduls</h2>
+      <p>El navegador llegeix l'HTML de dalt a baix. Quan troba un <code>&lt;script&gt;</code> normal, s'atura, l'executa i després continua. Per això, un script al <code>&lt;head&gt;</code> sense res més no troba els elements del <code>&lt;body&gt;</code>: encara no existeixen.</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Opció</th><th scope="col">Què passa</th><th scope="col">Quan fer-la servir</th></tr></thead>
+    <tbody>
+      <tr><td><code>&lt;script src="..." defer&gt;</code> al <code>&lt;head&gt;</code></td><td>Es descarrega mentre es llegeix l'HTML i s'executa quan l'HTML s'ha acabat de llegir, en l'ordre en què apareixen.</td><td><strong>L'opció recomanada</strong> per a la majoria de scripts.</td></tr>
+      <tr><td><code>&lt;script src="..." async&gt;</code></td><td>Es descarrega en paral·lel i s'executa tan bon punt arriba, sense esperar l'HTML i sense ordre garantit.</td><td>Scripts independents que no toquen la pàgina, com unes estadístiques.</td></tr>
+      <tr><td><code>&lt;script type="module" src="..."&gt;</code></td><td>Un mòdul de JavaScript (pot fer servir <code>import</code>). Es comporta com <code>defer</code> automàticament.</td><td>Codi organitzat en mòduls.</td></tr>
+      <tr><td><code>&lt;script&gt;</code> just abans de <code>&lt;/body&gt;</code></td><td>Quan s'executa, tot l'HTML de sobre ja existeix.</td><td>La manera clàssica; també és correcta. Als editors de CodiClar ho fem així.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>En els scripts normals (no mòduls), <code>defer</code> i <code>async</code> només funcionen si l'script és extern (amb <code>src</code>).</p>
+      <h2 id="dom">Trobar un element i canviar-lo</h2>
+      <p>Quan el navegador llegeix l'HTML, en fa un arbre d'objectes, el <strong>DOM</strong>, que JavaScript pot llegir i modificar. El més habitual és buscar un element per l'<code>id</code> i canviar-ne alguna cosa:</p>
+      <pre><code>&lt;p id="salutacio"&gt;Hola!&lt;/p&gt;
+
+&lt;script&gt;
+  const p = document.getElementById("salutacio");
+
+  p.textContent = "Bon dia, DAW!";         // canvia el text
+  p.style.color = "darkgreen";              // canvia un estil
+  p.setAttribute("title", "Missatge del dia"); // posa un atribut
+  p.classList.add("destacat");              // afegeix una classe
+&lt;/script&gt;</code></pre>
+      <ul>
+  <li><code>document.getElementById("id")</code> troba l'element amb aquell <code>id</code>. Amb <code>document.querySelector("selector CSS")</code> pots fer servir qualsevol selector, com <code>".avis"</code> o <code>"nav a"</code>.</li>
+  <li><code>textContent</code> canvia el text. Existeix també <code>innerHTML</code>, que interpreta el text com a HTML: no l'usis mai amb dades que hagi escrit l'usuari, perquè s'hi podria colar codi maliciós.</li>
+  <li><code>style.propietat</code> canvia un estil concret. Sovint és més net afegir o treure una classe amb <code>classList</code> i deixar l'estil al CSS.</li>
+</ul>
+      <h2 id="esdeveniments">Respondre a l'usuari: esdeveniments</h2>
+      <p>Un <strong>esdeveniment</strong> és una cosa que passa: un clic, una tecla, un canvi en un camp, la càrrega de la pàgina. Amb <code>addEventListener</code> dius quin codi s'ha d'executar quan passi:</p>
+      <pre><code>&lt;button type="button" id="canvia"&gt;Canvia el missatge&lt;/button&gt;
+&lt;p id="missatge"&gt;Encara no has clicat.&lt;/p&gt;
+
+&lt;script&gt;
+  const boto = document.getElementById("canvia");
+  boto.addEventListener("click", () =&gt; {
+    document.getElementById("missatge").textContent = "Has clicat el botó!";
+  });
+&lt;/script&gt;</code></pre>
+      <p>Alguns esdeveniments habituals: <code>click</code>, <code>input</code> (el text d'un camp canvia), <code>change</code> (un camp canvia i perd el focus o es tria una opció), <code>submit</code> (s'envia un formulari), <code>keydown</code> (es prem una tecla), <code>DOMContentLoaded</code> (l'HTML s'ha acabat de llegir).</p>
+      <div class="caixa caixa-avis">
+  <p class="caixa-titol">No posis JavaScript dins dels atributs HTML</p>
+  <p>Trobaràs codi com <code>&lt;button onclick="fes()"&gt;</code>. Funciona, però barreja l'HTML amb el JavaScript i obliga a repetir l'atribut a cada element. Es considera una mala pràctica: deixa l'HTML net i connecta els esdeveniments des del JavaScript amb <code>addEventListener</code>.</p>
+</div>
+      <h2 id="noscript">noscript</h2>
+      <p>L'element <code>&lt;noscript&gt;</code> mostra contingut <strong>només si JavaScript està desactivat</strong> o no es pot executar:</p>
+      <pre><code>&lt;noscript&gt;
+  &lt;p&gt;Aquesta calculadora necessita JavaScript. Activa'l al navegador per fer-la servir.&lt;/p&gt;
+&lt;/noscript&gt;</code></pre>
+      <p>Millor encara: fes que el contingut important funcioni sense JavaScript, i fes servir JavaScript per millorar-lo.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Prem els botons. Mira el codi: l'HTML no té cap <code>onclick</code>, tot es connecta des de l'script. Prova de canviar els colors o el text.</p>
+      <div class="editor" data-titol="Prova-ho: canviar la pàgina amb JavaScript">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  .fosc { background-color: #1f2937; color: #f9fafb; }
+&lt;/style&gt;
+
+&lt;h1 id="titol"&gt;Benvinguts a DAW&lt;/h1&gt;
+&lt;p id="missatge"&gt;Encara no has clicat cap botó.&lt;/p&gt;
+
+&lt;button type="button" id="text"&gt;Canvia el text&lt;/button&gt;
+&lt;button type="button" id="color"&gt;Canvia el color&lt;/button&gt;
+&lt;button type="button" id="mode"&gt;Mode fosc&lt;/button&gt;
+
+&lt;p&gt;Escriu el teu nom: &lt;input type="text" id="nom"&gt;&lt;/p&gt;
+&lt;p id="salutacio"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const missatge = document.getElementById("missatge");
+
+  document.getElementById("text").addEventListener("click", () =&gt; {
+    missatge.textContent = "El text ha canviat amb textContent.";
+  });
+
+  document.getElementById("color").addEventListener("click", () =&gt; {
+    document.getElementById("titol").style.color = "crimson";
+  });
+
+  document.getElementById("mode").addEventListener("click", () =&gt; {
+    document.body.classList.toggle("fosc");
+  });
+
+  document.getElementById("nom").addEventListener("input", (e) =&gt; {
+    document.getElementById("salutacio").textContent = "Hola, " + e.target.value + "!";
+  });
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Script al head sense defer</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;head&gt;
+  &lt;script src="app.js"&gt;&lt;/script&gt;
+&lt;/head&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;head&gt;
+  &lt;script src="app.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;</code></pre>
+          <p>Sense <code>defer</code>, el codi s'executa abans que existeixin els elements del <code>&lt;body&gt;</code>, i <code>getElementById</code> torna <code>null</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Codi dins d'un script amb src</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;script src="app.js"&gt;
+  alert("Hola");
+&lt;/script&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;script src="app.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  alert("Hola");
+&lt;/script&gt;</code></pre>
+          <p>Si hi ha <code>src</code>, el contingut s'ignora.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Atributs onclick a l'HTML</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;button onclick="canvia()"&gt;Canvia&lt;/button&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;button type="button" id="canvia"&gt;Canvia&lt;/button&gt;
+&lt;script&gt;
+  document.getElementById("canvia").addEventListener("click", canvia);
+&lt;/script&gt;</code></pre>
+          <p>L'HTML queda net i l'esdeveniment es connecta des del JavaScript.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir innerHTML amb text de l'usuari</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>salutacio.innerHTML = "Hola, " + nom.value;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>salutacio.textContent = "Hola, " + nom.value;</code></pre>
+          <p>Amb <code>innerHTML</code>, si l'usuari escriu codi HTML, s'interpreta. <code>textContent</code> el mostra com a text.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>&lt;script&gt;</code> afegeix JavaScript: intern, o extern amb <code>src</code> (millor).</li>
+          <li>Al <code>&lt;head&gt;</code>, fes servir <code>defer</code>; <code>async</code> per a scripts independents; <code>type="module"</code> ja és diferit.</li>
+          <li><code>getElementById</code> i <code>querySelector</code> troben elements; <code>textContent</code>, <code>style</code>, <code>setAttribute</code> i <code>classList</code> els canvien.</li>
+          <li><code>addEventListener("click", ...)</code> respon a l'usuari; evita <code>onclick</code> a l'HTML.</li>
+          <li><code>&lt;noscript&gt;</code> mostra contingut quan JavaScript no funciona.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "p#places", "noBuit": true, "missatge": "Un paràgraf amb id=\"places\""},
+          {"selector": "button#inscriu[type=\"button\"]", "noBuit": true, "missatge": "Un botó de tipus button amb id=\"inscriu\""},
+          {"selector": "noscript", "missatge": "Un element noscript"},
+          {"patro": "addEventListener(", "missatge": "Un addEventListener per escoltar el clic"},
+          {"patro": "click", "missatge": "L’esdeveniment click"},
+          {"patro": "textContent", "missatge": "Actualitzar el text amb textContent"},
+          {"patro": "disabled=true", "missatge": "Desactivar el botó amb disabled = true"},
+          {"noConte": "onclick", "missatge": "Sense onclick a l’HTML (fes servir addEventListener)"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">El comptador de places</h3>
+        <p><strong>Enunciat:</strong> a la pàgina d'inscripció a una xerrada queden 3 places. Fes que:
+<ol>
+  <li>Hi hagi un paràgraf amb l'<code>id</code> <code>places</code> amb el text «Places lliures: 3».</li>
+  <li>Hi hagi un botó «M'inscric» de tipus <code>button</code>, amb l'<code>id</code> <code>inscriu</code>.</li>
+  <li>Amb un script (i <code>addEventListener</code>, <strong>sense</strong> <code>onclick</code> a l'HTML), cada clic resti una plaça i actualitzi el text del paràgraf amb <code>textContent</code>.</li>
+  <li>Quan les places arribin a 0, el botó quedi desactivat (<code>disabled = true</code>).</li>
+  <li>Hi hagi un <code>&lt;noscript&gt;</code> que avisi que cal JavaScript.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Xerrada: seguretat a la web&lt;/h1&gt;
+
+</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Guarda les places en una variable: <code>let places = 3;</code>. Dins del clic, fes <code>places--;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Actualitza el text: <code>document.getElementById("places").textContent = "Places lliures: " + places;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Després: <code>if (places === 0) { boto.disabled = true; }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Xerrada: seguretat a la web&lt;/h1&gt;
+
+&lt;p id="places"&gt;Places lliures: 3&lt;/p&gt;
+&lt;button type="button" id="inscriu"&gt;M'inscric&lt;/button&gt;
+
+&lt;noscript&gt;
+  &lt;p&gt;Per inscriure't cal tenir JavaScript activat.&lt;/p&gt;
+&lt;/noscript&gt;
+
+&lt;script&gt;
+  let places = 3;
+  const boto = document.getElementById("inscriu");
+  const text = document.getElementById("places");
+
+  boto.addEventListener("click", () =&gt; {
+    places--;
+    text.textContent = "Places lliures: " + places;
+    if (places === 0) {
+      boto.disabled = true;
+    }
+  });
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> la variable <code>places</code> guarda el comptador. <code>addEventListener("click", ...)</code> executa la funció a cada clic: resta una plaça, actualitza el paràgraf amb <code>textContent</code> i, quan arriba a 0, desactiva el botó amb la propietat <code>disabled</code>. L'HTML no té cap <code>onclick</code>, i el <code>&lt;noscript&gt;</code> avisa qui no té JavaScript.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Tens <code>&lt;script src="app.js"&gt;&lt;/script&gt;</code> al <code>&lt;head&gt;</code> i <code>getElementById</code> torna <code>null</code>. Per què?</legend>
+          <label><input type="radio" name="q1" value="a"> El fitxer no existeix</label>
+          <label><input type="radio" name="q1" value="b"> L'script s'executa abans que el navegador hagi llegit el <code>&lt;body&gt;</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>getElementById</code> no funciona al <code>&lt;head&gt;</code></label>
+          <p class="explicacio">Afegeix-hi <code>defer</code> o posa l'script al final del <code>&lt;body&gt;</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quina diferència hi ha entre <code>defer</code> i <code>async</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Cap</label>
+          <label><input type="radio" name="q2" value="b"> <code>defer</code> s'executa quan l'HTML s'ha llegit i en ordre; <code>async</code>, tan bon punt arriba</label>
+          <label><input type="radio" name="q2" value="c"> <code>async</code> només funciona amb scripts interns</label>
+          <p class="explicacio">Per a la majoria de scripts, <code>defer</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quina és la manera recomanada de respondre a un clic?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>onclick</code> a l'HTML</label>
+          <label><input type="radio" name="q3" value="b"> <code>addEventListener("click", ...)</code> des del JavaScript</label>
+          <label><input type="radio" name="q3" value="c"> Un enllaç amb <code>href="javascript:..."</code></label>
+          <p class="explicacio">Manté l'HTML net i es pot connectar a molts elements.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Per què és millor <code>textContent</code> que <code>innerHTML</code> per mostrar el que ha escrit l'usuari?</legend>
+          <label><input type="radio" name="q4" value="a"> Perquè és més ràpid d'escriure</label>
+          <label><input type="radio" name="q4" value="b"> Perquè no interpreta el text com a HTML</label>
+          <label><input type="radio" name="q4" value="c"> Perquè canvia el color</label>
+          <p class="explicacio">Així no s'hi pot colar codi.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_is_JavaScript">Què és JavaScript? (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script">L'element script</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/noscript">L'element noscript</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener">addEventListener</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

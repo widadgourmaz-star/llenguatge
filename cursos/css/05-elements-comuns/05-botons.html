@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Botons · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Com fer botons clars i accessibles: mida, padding, vores i cantonades, font heretada, el cursor, els estats (:hover, :active, :focus-visible, :disabled), enllaços amb aspecte de botó i grups de botons.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-05-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Botons</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com treure l'aspecte per defecte d'un botó i donar-li el teu.</li>
+          <li>Com mostrar els estats d'un botó: a sobre, prement, amb focus i desactivat.</li>
+          <li>Quan cal un <code>&lt;button&gt;</code> i quan un enllaç, encara que semblin iguals.</li>
+          <li>Quina mida mínima ha de tenir un botó perquè sigui fàcil de prémer.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="base">Un botó amb estil</h2>
+      <p>El navegador dona als botons una vora grisa, un fons gris i una font pròpia. Una base habitual per canviar-ho:</p>
+      <pre><code>.boto {
+  padding: 10px 20px;
+  border: none;               /* treu la vora del navegador */
+  border-radius: 8px;
+  background-color: #1d4ed8;
+  color: white;
+  font: inherit;              /* la lletra de la pàgina */
+  font-weight: 600;
+  cursor: pointer;            /* la mà en passar-hi el ratolí */
+}</code></pre>
+      <ul>
+  <li><code>font: inherit</code>: com els camps de formulari, els botons <strong>no hereten</strong> la font de la pàgina si no ho dius.</li>
+  <li><code>cursor: pointer</code>: el cursor de la mà indica que es pot clicar. Els navegadors no el posen per defecte als botons.</li>
+  <li>El text i el fons necessiten <strong>contrast</strong> (4.5:1 per al text normal), com qualsevol text.</li>
+</ul>
+      <h2 id="mida">Mida: fàcil de prémer</h2>
+      <p>Un botó petit costa d'encertar amb el dit o amb el ratolí si tens poca precisió. El criteri 2.5.8 de les WCAG (nivell AA) demana que els objectius tinguin com a mínim <strong>24 × 24 píxels CSS</strong> (o prou espai al voltant); el 2.5.5 (nivell AAA) en recomana <strong>44 × 44</strong>. Amb un bon <code>padding</code> ho aconsegueixes sense esforç.</p>
+      <p>Per fer un botó que ocupi tota l'amplada (per exemple, en un mòbil), fes servir <code>width: 100%</code> (o <code>display: block</code> amb <code>width: 100%</code>).</p>
+      <h2 id="estats">Els estats d'un botó</h2>
+      <p>Un bon botó respon al que fa l'usuari:</p>
+      <pre><code>.boto:hover {                /* el ratolí és a sobre */
+  background-color: #1e40af;
+}
+.boto:active {               /* s'està prement */
+  background-color: #1e3a8a;
+}
+.boto:focus-visible {        /* s'hi ha arribat amb el teclat */
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+.boto:disabled {             /* té l'atribut disabled */
+  opacity: 0.5;
+  cursor: not-allowed;
+}</code></pre>
+      <ul>
+  <li><code>:hover</code> no existeix a les pantalles tàctils: no hi posis res imprescindible.</li>
+  <li>Has tret la vora? <strong>No treguis el focus</strong>. <code>:focus-visible</code> mostra el contorn quan l'usuari navega amb el teclat (lliçó de contorn).</li>
+  <li>Un botó <code>disabled</code> no es pot clicar ni rep el focus, però <code>:hover</code> s'hi continua aplicant. Si no vols que canviï de color, fes servir <code>.boto:hover:not(:disabled)</code>.</li>
+</ul>
+      <div class="caixa caixa-nota"><p class="caixa-titol">Transicions</p><p>Per fer que el canvi de color sigui suau, afegeix <code>transition: background-color 0.2s;</code> al botó. Les transicions s'expliquen a fons al mòdul d'efectes i moviment.</p></div>
+      <h2 id="variants">Variants: principal, secundari, de vora</h2>
+      <p>És habitual tenir un botó principal (fons de color) i un de secundari (només vora). Amb dues classes ho resols sense repetir codi:</p>
+      <pre><code>.boto-vora {
+  border: 2px solid #1d4ed8;
+  background-color: transparent;
+  color: #1d4ed8;
+}</code></pre>
+      <p>Al HTML: <code>&lt;button class="boto boto-vora"&gt;Cancel·la&lt;/button&gt;</code>. La segona regla va després i guanya on hi ha conflicte (veuràs per què al mòdul de la cascada).</p>
+      <h2 id="semantica">Botó o enllaç?</h2>
+      <p>Amb CSS, un enllaç pot semblar un botó i un botó pot semblar un enllaç. Però <strong>el que fa</strong> decideix l'etiqueta:</p>
+      <ul>
+  <li>Porta a una altra pàgina o a un altre lloc? → <code>&lt;a href="..."&gt;</code>.</li>
+  <li>Fa una acció a la mateixa pàgina (enviar, obrir, tancar, afegir)? → <code>&lt;button&gt;</code>.</li>
+</ul>
+      <p>Un enllaç amb aspecte de botó necessita <code>display: inline-block</code> (perquè el padding vertical ocupi espai) i <code>text-decoration: none</code>:</p>
+      <pre><code>a.boto {
+  display: inline-block;
+  text-decoration: none;
+}</code></pre>
+      <h2 id="grups">Grups de botons</h2>
+      <p>Per posar diversos botons junts amb espai regular, el més senzill és un contenidor flexible amb <code>gap</code> (Flexbox s'explica al seu mòdul):</p>
+      <pre><code>.grup {
+  display: flex;
+  gap: 8px;
+}</code></pre>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Passa el ratolí per sobre, prem-los i arriba-hi amb la tecla Tab. Treu <code>disabled</code> de l'últim botó.</p>
+      <div class="editor" data-titol="Prova-ho: botons amb estats">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .grup {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .boto {
+    padding: 10px 20px;
+    border: 2px solid #1d4ed8;
+    border-radius: 8px;
+    background-color: #1d4ed8;
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .boto:hover:not(:disabled) {
+    background-color: #1e40af;
+  }
+  .boto:active:not(:disabled) {
+    background-color: #1e3a8a;
+  }
+  .boto:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+  }
+  .boto:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .boto-vora {
+    background-color: transparent;
+    color: #1d4ed8;
+  }
+  .boto-vora:hover:not(:disabled) {
+    background-color: #eff6ff;
+  }
+  a.boto {
+    display: inline-block;
+    text-decoration: none;
+  }
+&lt;/style&gt;
+
+&lt;div class="grup"&gt;
+  &lt;button class="boto" type="button"&gt;Desa&lt;/button&gt;
+  &lt;button class="boto boto-vora" type="button"&gt;Cancel·la&lt;/button&gt;
+  &lt;a class="boto" href="#"&gt;Veure el temari&lt;/a&gt;
+  &lt;button class="boto" type="button" disabled&gt;Envia&lt;/button&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Treure el focus amb la vora</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.boto { border: none; outline: none; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.boto { border: none; }
+.boto:focus-visible { outline: 3px solid #f59e0b; }</code></pre>
+          <p>Sense focus visible, qui fa servir el teclat no sap on és.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Un div que fa de botó</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;div class="boto" onclick="desa()"&gt;Desa&lt;/div&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;button class="boto" type="button" onclick="desa()"&gt;Desa&lt;/button&gt;</code></pre>
+          <p>Un <code>&lt;div&gt;</code> no rep el focus ni respon a Intro i Espai. El <code>&lt;button&gt;</code> ho fa sol.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Enllaç-botó sense inline-block</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>a.boto { padding: 10px 20px; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>a.boto { display: inline-block; padding: 10px 20px; }</code></pre>
+          <p>En un element en línia, el padding vertical no aparta les línies del voltant i el botó se superposa.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Botons minúsculs</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.boto { padding: 2px 4px; font-size: 11px; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.boto { padding: 10px 20px; }</code></pre>
+          <p>Els objectius de menys de 24 × 24 píxels costen d'encertar.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Base: <code>padding</code>, <code>border: none</code> o una vora pròpia, <code>border-radius</code>, colors amb contrast, <code>font: inherit</code> i <code>cursor: pointer</code>.</li>
+          <li>Estats: <code>:hover</code>, <code>:active</code>, <code>:focus-visible</code> i <code>:disabled</code> (amb <code>opacity</code> i <code>cursor: not-allowed</code>).</li>
+          <li>No treguis mai el focus visible.</li>
+          <li>Mida mínima: 24 × 24 píxels (WCAG AA); millor 44 × 44.</li>
+          <li>Si porta a un altre lloc, <code>&lt;a&gt;</code>; si fa una acció, <code>&lt;button&gt;</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".boto", "propietat": "padding-top", "valor": "10px", "missatge": ".boto amb padding: 10px 20px"},
+          {"css": ".boto", "propietat": "padding-left", "valor": "20px", "missatge": ".boto amb 20px de padding als costats"},
+          {"css": ".boto", "propietat": "border-top-style", "valor": "none", "missatge": ".boto amb border: none"},
+          {"css": ".boto", "propietat": "border-top-left-radius", "valor": "8px", "missatge": ".boto amb border-radius: 8px"},
+          {"css": ".boto", "propietat": "background-color", "valor": "#0f766e", "missatge": ".boto amb background-color: #0f766e"},
+          {"css": ".boto", "propietat": "color", "valor": "white", "missatge": ".boto amb color: white"},
+          {"css": ".boto", "propietat": "font-family", "valor": "inherit", "missatge": ".boto amb font: inherit"},
+          {"css": ".boto", "propietat": "cursor", "valor": "pointer", "missatge": ".boto amb cursor: pointer"},
+          {"css": [".boto:hover", ".boto:hover:not(:disabled)", ".boto:not(:disabled):hover"], "propietat": "background-color", "valor": "#115e59", "missatge": ".boto:hover amb background-color: #115e59"},
+          {"css": ".boto:focus-visible", "propietat": "outline-style", "valor": "solid", "missatge": ".boto:focus-visible amb outline: 3px solid #f59e0b"},
+          {"css": ".boto:focus-visible", "propietat": "outline-color", "valor": "#f59e0b", "missatge": "el contorn del focus de color #f59e0b"},
+          {"css": ".boto:focus-visible", "propietat": "outline-width", "valor": "3px", "missatge": "el contorn del focus de 3px"},
+          {"css": ".boto:disabled", "propietat": "opacity", "valor": "0.5", "missatge": ".boto:disabled amb opacity: 0.5"},
+          {"css": ".boto:disabled", "propietat": "cursor", "valor": "not-allowed", "missatge": ".boto:disabled amb cursor: not-allowed"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Els botons de la votació del delegat de classe</h3>
+        <p><strong>Enunciat:</strong> dona estil als botons de classe <code>boto</code>:
+<ol>
+  <li><code>.boto</code>: <code>padding: 10px 20px</code>, <code>border: none</code>, <code>border-radius: 8px</code>, <code>background-color: #0f766e</code>, <code>color: white</code>, <code>font: inherit</code> i <code>cursor: pointer</code>.</li>
+  <li><code>.boto:hover</code>: <code>background-color: #115e59</code>.</li>
+  <li><code>.boto:focus-visible</code>: <code>outline: 3px solid #f59e0b</code>.</li>
+  <li><code>.boto:disabled</code>: <code>opacity: 0.5</code> i <code>cursor: not-allowed</code>.</li>
+</ol>
+Si vols, pots escriure <code>.boto:hover:not(:disabled)</code> en lloc de <code>.boto:hover</code>.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h2&gt;Vota el delegat de classe&lt;/h2&gt;
+&lt;p&gt;
+  &lt;button class="boto" type="button"&gt;Marta Vidal&lt;/button&gt;
+  &lt;button class="boto" type="button"&gt;Pau Soler&lt;/button&gt;
+  &lt;button class="boto" type="button" disabled&gt;Votació tancada&lt;/button&gt;
+&lt;/p&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>border: none;</code> treu la vora; <code>font: inherit;</code> posa la lletra de la pàgina.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>:disabled</code> s'aplica als botons que tenen l'atribut <code>disabled</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>outline</code> és una drecera: amplada, estil i color, com <code>border</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  .boto {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #0f766e;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+  }
+  .boto:hover {
+    background-color: #115e59;
+  }
+  .boto:focus-visible {
+    outline: 3px solid #f59e0b;
+  }
+  .boto:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+&lt;/style&gt;
+
+&lt;h2&gt;Vota el delegat de classe&lt;/h2&gt;
+&lt;p&gt;
+  &lt;button class="boto" type="button"&gt;Marta Vidal&lt;/button&gt;
+  &lt;button class="boto" type="button"&gt;Pau Soler&lt;/button&gt;
+  &lt;button class="boto" type="button" disabled&gt;Votació tancada&lt;/button&gt;
+&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Els botons tenen una mida còmoda, contrast suficient (blanc sobre #0f766e) i la lletra de la pàgina. Responen al ratolí, mostren un contorn clar quan s'hi arriba amb el teclat, i el botó desactivat es veu més clar i amb el cursor de prohibit.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin cursor indica que un element es pot clicar?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>cursor: text</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>cursor: pointer</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>cursor: default</code></label>
+          <p class="explicacio"><code>pointer</code> és la mà. Els navegadors no el posen sols als botons.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Quin estat s'aplica quan s'arriba a un botó amb la tecla Tab?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>:hover</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>:active</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>:focus-visible</code></label>
+          <p class="explicacio"><code>:focus-visible</code> s'activa quan el navegador creu que cal mostrar el focus, com amb el teclat.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Un element que obre una altra pàgina, quina etiqueta ha de ser?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>&lt;button&gt;</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>&lt;a href&gt;</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>&lt;div&gt;</code></label>
+          <p class="explicacio">Si porta a un altre lloc, és un enllaç, encara que sembli un botó.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quina és la mida mínima d'un objectiu segons el criteri 2.5.8 de les WCAG (AA)?</legend>
+          <label><input type="radio" name="q4" value="a"> 16 × 16 píxels CSS</label>
+          <label><input type="radio" name="q4" value="b"> 24 × 24 píxels CSS</label>
+          <label><input type="radio" name="q4" value="c"> 100 × 40 píxels CSS</label>
+          <p class="explicacio">El criteri 2.5.5 (AAA) en recomana 44 × 44.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button">Estil de botons (MDN, <button>)</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html">Mida de l'objectiu (WCAG 2.5.8)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:disabled">:disabled</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>max-width · Curs de CSS · CodiClar</title>
+  <meta name="description" content="La propietat max-width: per què és millor que width per a pantalles de totes les mides, com fer imatges que no surten del contenidor, com limitar l&#x27;amplada de les línies de text, i qui guanya entre width, min-width i max-width.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-03-06">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>max-width</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="30"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Per què <code>max-width</code> funciona millor que <code>width</code> en pantalles petites.</li>
+          <li>Com fer que les imatges no surtin mai del seu contenidor.</li>
+          <li>Com limitar l'amplada del text perquè es llegeixi bé.</li>
+          <li>Quina propietat guanya quan <code>width</code>, <code>min-width</code> i <code>max-width</code> no coincideixen.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="problema">El problema de width</h2>
+      <p>Imagina un contingut amb <code>width: 800px</code> i <code>margin: 0 auto</code>. En un ordinador queda centrat i perfecte. Però en un mòbil de 390px d'ample, la caixa continua fent 800px: <strong>no hi cap</strong>, i apareix una barra de desplaçament horitzontal.</p>
+      <h2 id="max-width">La solució: max-width</h2>
+      <p><code>max-width</code> vol dir «com a màxim aquesta amplada». Si hi ha espai, l'element arriba fins al màxim; si no, s'encongeix:</p>
+      <pre><code>.contingut {
+  max-width: 800px;
+  margin: 0 auto;
+}</code></pre>
+      <ul>
+  <li>En una pantalla de 1400px: fa 800px i queda centrat.</li>
+  <li>En un mòbil de 390px: fa 390px (tota l'amplada), sense barra horitzontal.</li>
+</ul>
+      <p>És una de les regles més útils de tot el CSS, i la base del disseny adaptable.</p>
+      <h2 id="imatges">Imatges que no surten del contenidor</h2>
+      <p>Una imatge de 1200px dins d'una columna de 400px <strong>es desborda</strong>. La regla clàssica per evitar-ho:</p>
+      <pre><code>img {
+  max-width: 100%;
+  height: auto;
+}</code></pre>
+      <p>La imatge es mostra a la seva mida natural si hi cap; si no, s'encongeix fins a l'amplada del contenidor, i <code>height: auto</code> en manté la proporció. Moltes webs posen aquesta regla al principi del seu CSS.</p>
+      <h2 id="text">Línies de text que es llegeixen bé</h2>
+      <p>Les línies de text massa llargues cansen: costa trobar l'inici de la línia següent. Les pautes WCAG (criteri 1.4.8, nivell AAA) recomanen que un bloc de text no faci més de <strong>80 caràcters</strong> d'ample.</p>
+      <p>La unitat <code>ch</code> és l'amplada del caràcter «0» de la font, i va molt bé per a això:</p>
+      <pre><code>article {
+  max-width: 70ch;   /* unes 70 lletres per línia, aproximadament */
+  margin: 0 auto;
+}</code></pre>
+      <h2 id="qui-guanya">width, min-width i max-width: qui guanya?</h2>
+      <p>Si no coincideixen, l'ordre de prioritat és:</p>
+      <ol>
+  <li><code>min-width</code> guanya sempre (fins i tot sobre <code>max-width</code>).</li>
+  <li><code>max-width</code> guanya sobre <code>width</code>.</li>
+  <li><code>width</code> s'aplica si està entre els dos límits.</li>
+</ol>
+      <pre><code>.caixa {
+  width: 1000px;
+  max-width: 600px;   /* guanya: fa 600px */
+}
+.altra {
+  max-width: 300px;
+  min-width: 400px;   /* guanya: fa 400px */
+}</code></pre>
+      <p>Amb l'alçada passa el mateix: <code>min-height</code> guanya sobre <code>max-height</code>, i <code>max-height</code> sobre <code>height</code>.</p>
+      <div class="caixa caixa-nota"><p class="caixa-titol">width i max-width junts</p><p>Una combinació útil: <code>width: 90%; max-width: 800px;</code>. En pantalles petites deixa un 5 % d'aire a cada costat, i en les grans no passa de 800px.</p></div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Arrossega la vora de la finestra o fes servir el mode mòbil de les eines de desenvolupament (o redueix l'amplada del resultat). La caixa de <code>width</code> es desborda; la de <code>max-width</code>, no.</p>
+      <div class="editor" data-titol="Prova-ho: width contra max-width">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .caixa {
+    background-color: #dbeafe;
+    border: 2px solid #1d4ed8;
+    padding: 8px;
+    margin: 0 auto 12px;
+  }
+  .fixa {
+    width: 700px;
+  }
+  .maxima {
+    max-width: 700px;
+  }
+  article {
+    max-width: 40ch;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+&lt;/style&gt;
+
+&lt;div class="caixa fixa"&gt;width: 700px (en una pantalla estreta surt fora)&lt;/div&gt;
+&lt;div class="caixa maxima"&gt;max-width: 700px (s'encongeix si cal)&lt;/div&gt;
+
+&lt;article&gt;
+  &lt;p&gt;Aquest article té max-width: 40ch, i per això cada línia té unes 40 lletres. Prova de canviar-ho a 100ch i mira com costa més seguir el text.&lt;/p&gt;
+  &lt;img src="exemple/paisatge.svg" alt="Paisatge de muntanya amb un llac" width="800" height="400"&gt;
+&lt;/article&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Amplada fixa per al contenidor principal</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.contingut { width: 960px; margin: 0 auto; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.contingut { max-width: 960px; margin: 0 auto; }</code></pre>
+          <p>En pantalles petites, el <code>width</code> fix crea una barra de desplaçament horitzontal.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Imatges sense límit</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>img { width: 1200px; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>img { max-width: 100%; height: auto; }</code></pre>
+          <p>Les imatges han de poder encongir-se fins a l'amplada del contenidor.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>max-width sense height: auto</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>img { max-width: 100%; }
+&lt;img src="foto.jpg" width="800" height="400"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>img { max-width: 100%; height: auto; }</code></pre>
+          <p>Si l'HTML té <code>height</code>, la imatge s'encongeix d'ample però no d'alt i es deforma.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Text a tota l'amplada de la pantalla</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>article { width: 100%; }  /* línies de 200 caràcters en pantalles grans */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>article { max-width: 70ch; margin: 0 auto; }</code></pre>
+          <p>Les línies massa llargues costen de llegir.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>max-width</code> limita l'amplada però deixa encongir l'element: no hi ha barra horitzontal en pantalles petites.</li>
+          <li><code>max-width</code> + <code>margin: 0 auto</code> és la manera habitual de centrar el contingut d'una pàgina.</li>
+          <li><code>img { max-width: 100%; height: auto; }</code> evita que les imatges surtin del contenidor.</li>
+          <li>Per llegir bé, limita el text a unes 70 lletres per línia amb <code>max-width: 70ch</code> (WCAG AAA: com a màxim 80).</li>
+          <li>Si no coincideixen, <code>min-width</code> guanya sobre <code>max-width</code>, i <code>max-width</code> sobre <code>width</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".blog", "propietat": "max-width", "valor": "900px", "missatge": ".blog amb max-width: 900px"},
+          {"css": ".blog", "propietat": "width", "cap": true, "missatge": "que .blog ja no tingui width (no hi cap al mòbil)"},
+          {"css": ".blog", "propietat": "margin-left", "valor": "auto", "missatge": ".blog amb margin: 0 auto"},
+          {"css": "article", "propietat": "max-width", "valor": "65ch", "missatge": "article amb max-width: 65ch"},
+          {"css": "img", "propietat": "max-width", "valor": "100%", "missatge": "img amb max-width: 100%"},
+          {"css": "img", "propietat": "height", "valor": "auto", "missatge": "img amb height: auto"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">El blog de la classe al mòbil</h3>
+        <p><strong>Enunciat:</strong> el blog de la classe es veu malament al mòbil. Arregla'l amb <code>max-width</code>:
+<ol>
+  <li><code>.blog</code>: canvia el <code>width: 900px</code> per <code>max-width: 900px</code> i mantén el <code>margin: 0 auto</code>.</li>
+  <li><code>article</code>: <code>max-width: 65ch</code>.</li>
+  <li>Totes les <code>img</code>: <code>max-width: 100%</code> i <code>height: auto</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  .blog {
+    width: 900px;
+    margin: 0 auto;
+    font-family: system-ui, sans-serif;
+  }
+&lt;/style&gt;
+
+&lt;div class="blog"&gt;
+  &lt;h1&gt;El blog de 1r de DAW&lt;/h1&gt;
+  &lt;article&gt;
+    &lt;h2&gt;Sortida al centre de dades&lt;/h2&gt;
+    &lt;p&gt;Dimarts vam visitar un centre de dades. Vam veure com es refreden els servidors, com es fan les còpies de seguretat i com es controla qui hi pot entrar.&lt;/p&gt;
+    &lt;img src="exemple/servidor.svg" alt="Il·lustració d'un armari de servidors" width="800" height="400"&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>A <code>.blog</code>, canvia <code>width</code> per <code>max-width</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Regla nova: <code>article { max-width: 65ch; }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>La regla clàssica de les imatges: <code>img { max-width: 100%; height: auto; }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  .blog {
+    max-width: 900px;
+    margin: 0 auto;
+    font-family: system-ui, sans-serif;
+  }
+  article {
+    max-width: 65ch;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+&lt;/style&gt;
+
+&lt;div class="blog"&gt;
+  &lt;h1&gt;El blog de 1r de DAW&lt;/h1&gt;
+  &lt;article&gt;
+    &lt;h2&gt;Sortida al centre de dades&lt;/h2&gt;
+    &lt;p&gt;Dimarts vam visitar un centre de dades. Vam veure com es refreden els servidors, com es fan les còpies de seguretat i com es controla qui hi pot entrar.&lt;/p&gt;
+    &lt;img src="exemple/servidor.svg" alt="Il·lustració d'un armari de servidors" width="800" height="400"&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> El blog ara fa 900px en pantalles grans i s'encongeix en les petites. La imatge, que a l'HTML diu 800 × 400, s'adapta a l'amplada de l'article i manté la proporció gràcies a <code>height: auto</code>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Un element té <code>max-width: 600px</code> en una pantalla de 400px. Quina amplada té?</legend>
+          <label><input type="radio" name="q1" value="a"> 600px, amb barra de desplaçament</label>
+          <label><input type="radio" name="q1" value="b"> 400px (l'espai disponible)</label>
+          <label><input type="radio" name="q1" value="c"> 0</label>
+          <p class="explicacio"><code>max-width</code> és un màxim: si no hi ha espai, s'encongeix.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quina és la regla clàssica per a imatges adaptables?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>img { width: 100%; height: 100%; }</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>img { max-width: 100%; height: auto; }</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>img { max-height: 100%; }</code></label>
+          <p class="explicacio">S'encongeix si cal i manté la proporció.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Una caixa té <code>width: 800px</code> i <code>max-width: 500px</code>. Quina amplada té?</legend>
+          <label><input type="radio" name="q3" value="a"> 800px</label>
+          <label><input type="radio" name="q3" value="b"> 500px</label>
+          <label><input type="radio" name="q3" value="c"> 650px</label>
+          <p class="explicacio"><code>max-width</code> guanya sobre <code>width</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. I si té <code>max-width: 300px</code> i <code>min-width: 400px</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> 300px</label>
+          <label><input type="radio" name="q4" value="b"> 400px</label>
+          <label><input type="radio" name="q4" value="c"> Depèn de l'ordre</label>
+          <p class="explicacio"><code>min-width</code> guanya sempre.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. Per a què serveix <code>max-width: 70ch</code> en un article?</legend>
+          <label><input type="radio" name="q5" value="a"> Per limitar les línies a unes 70 lletres i que es llegeixin millor</label>
+          <label><input type="radio" name="q5" value="b"> Per fer-lo de 70 píxels</label>
+          <label><input type="radio" name="q5" value="c"> Per tenir 70 paràgrafs com a màxim</label>
+          <p class="explicacio"><code>ch</code> és l'amplada del caràcter «0».</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs i del W3C (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/max-width">max-width</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/min-width">min-width</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html">WCAG: presentació visual (1.4.8)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

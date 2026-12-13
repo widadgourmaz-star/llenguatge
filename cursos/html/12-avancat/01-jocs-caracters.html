@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jocs de caràcters · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Com guarda l&#x27;ordinador el text: jocs de caràcters i codificacions (ASCII, ISO-8859-1, Windows-1252, Unicode i UTF-8), per què surten caràcters estranys com «Ã©» i com evitar-ho amb meta charset i desant els fitxers en UTF-8.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-12-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Jocs de caràcters</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què és un joc de caràcters i què és una codificació.</li>
+          <li>D'on venen ASCII, ISO-8859-1 i Windows-1252, i per què avui es fa servir Unicode amb UTF-8.</li>
+          <li>Què és un punt de codi (com <code>U+00E0</code>) i quants bytes ocupa cada caràcter en UTF-8.</li>
+          <li>Per què apareixen caràcters estranys (<code>Ã©</code>, <code>�</code>) i com evitar-ho.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">Text i números</h2>
+      <p>Un ordinador només guarda números (bytes). Per guardar text, cal un acord que digui quin número correspon a cada caràcter: la <code>A</code> és el 65, la <code>a</code> és el 97… Aquest acord és un <strong>joc de caràcters</strong>, i la manera de convertir aquells números en bytes és la <strong>codificació</strong>.</p>
+      <p>Si qui escriu el fitxer i qui el llegeix fan servir la mateixa codificació, tot va bé. Si no, apareixen caràcters estranys. Per això és important entendre-ho, sobretot en català, amb accents, <code>ç</code> i <code>l·l</code>.</p>
+      <h2 id="historia">Una mica d'història</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Joc de caràcters</th><th scope="col">Caràcters</th><th scope="col">Què hi ha</th></tr></thead>
+    <tbody>
+      <tr><td><strong>ASCII</strong> (anys 60)</td><td>128 (del 0 al 127)</td><td>Lletres angleses sense accents, xifres, signes de puntuació i caràcters de control. No hi ha <code>à</code> ni <code>ç</code>.</td></tr>
+      <tr><td><strong>ISO-8859-1</strong> (Latin-1)</td><td>256</td><td>ASCII més els caràcters de les llengües de l'Europa occidental, com <code>à</code>, <code>é</code>, <code>ç</code>, <code>ñ</code>.</td></tr>
+      <tr><td><strong>Windows-1252</strong> (a vegades dit «ANSI»)</td><td>256</td><td>La versió de Microsoft de Latin-1, amb alguns caràcters més, com <code>€</code> i les cometes tipogràfiques.</td></tr>
+      <tr><td><strong>Unicode</strong></td><td>Més d'un milió de posicions possibles</td><td>Tots els sistemes d'escriptura del món, símbols i emojis.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>Amb només 256 caràcters no hi caben totes les llengües, i cada zona del món tenia els seus jocs. <strong>Unicode</strong> ho va resoldre amb un únic catàleg per a tothom.</p>
+      <h2 id="unicode">Unicode i els punts de codi</h2>
+      <p>A Unicode, cada caràcter té un número, el <strong>punt de codi</strong>, que s'escriu <code>U+</code> i el número en hexadecimal:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Caràcter</th><th scope="col">Punt de codi</th><th scope="col">Bytes en UTF-8</th></tr></thead>
+    <tbody>
+      <tr><td><code>A</code></td><td><code>U+0041</code></td><td><code>41</code> (1 byte)</td></tr>
+      <tr><td><code>à</code></td><td><code>U+00E0</code></td><td><code>C3 A0</code> (2 bytes)</td></tr>
+      <tr><td><code>€</code></td><td><code>U+20AC</code></td><td><code>E2 82 AC</code> (3 bytes)</td></tr>
+      <tr><td>😀</td><td><code>U+1F600</code></td><td><code>F0 9F 98 80</code> (4 bytes)</td></tr>
+    </tbody>
+  </table>
+</div>
+      <h2 id="utf8">UTF-8</h2>
+      <p>Unicode diu quin número té cada caràcter; <strong>UTF-8</strong> és la codificació que diu com es guarden aquests números en bytes. És la codificació més utilitzada a la web i té dues grans avantatges:</p>
+      <ul>
+  <li><strong>Mida variable:</strong> cada caràcter ocupa d'<strong>1 a 4 bytes</strong>. Els caràcters més habituals en anglès n'ocupen 1, <code>à</code> o <code>ç</code> n'ocupen 2, <code>€</code> 3, i els emojis 4.</li>
+  <li><strong>Compatible amb ASCII:</strong> els 128 primers caràcters són idèntics als d'ASCII i ocupen 1 byte. Un text ASCII ja és un text UTF-8 vàlid.</li>
+</ul>
+      <p>En HTML5, <strong>UTF-8 és l'única codificació vàlida</strong>. Sempre.</p>
+      <h2 id="caracters-estranys">Per què surten caràcters estranys</h2>
+      <p>Si un fitxer desat en UTF-8 es llegeix com si fos Windows-1252, cada byte es converteix en un caràcter. La <code>é</code> (bytes <code>C3 A9</code>) es veu com <code>Ã©</code>, i la <code>ç</code> (<code>C3 A7</code>), com <code>Ã§</code>. Aquest embolic té fins i tot un nom: <em>mojibake</em>.</p>
+      <p>Al revés, si un fitxer desat en Latin-1 es llegeix com a UTF-8, els bytes dels accents no formen caràcters UTF-8 vàlids i el navegador hi posa el caràcter de substitució <code>�</code>.</p>
+      <h2 id="solucio">Com evitar-ho: dues coses</h2>
+      <p><strong>1. Declara la codificació</strong> amb <code>&lt;meta charset="utf-8"&gt;</code>. Ha de ser <strong>dins dels primers 1024 bytes</strong> del document; per això es posa com a primer element del <code>&lt;head&gt;</code>:</p>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Pàgina&lt;/title&gt;
+&lt;/head&gt;</code></pre>
+      <p><strong>2. Desa el fitxer en UTF-8.</strong> La declaració no converteix res: només diu com s'ha de llegir. Si el fitxer es desa en una altra codificació, continuaràs veient caràcters estranys. Els editors moderns, com el teu, ja desen en UTF-8 per defecte; ho pots comprovar a la barra d'estat inferior, on posa <code>UTF-8</code>. Si un fitxer antic surt malament, des d'allà mateix el pots tornar a obrir o desar amb una altra codificació.</p>
+      <div class="caixa caixa-nota">
+  <p class="caixa-titol">I el servidor?</p>
+  <p>Un servidor web pot enviar la codificació a la capçalera HTTP <code>Content-Type: text/html; charset=utf-8</code>. Si n'envia una de diferent de la del <code>&lt;meta&gt;</code>, mana la del servidor. Si mai et passa, revisa la configuració del servidor.</p>
+</div>
+      <p>Si un caràcter no es pot escriure amb el teclat, pots fer servir una <strong>referència numèrica</strong> amb el punt de codi: <code>&amp;#x20AC;</code> (hexadecimal) o <code>&amp;#8364;</code> (decimal) mostren <code>€</code>. Ho vas veure a la lliçó <a href="../02-text/06-entitats.html">Entitats</a>.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Escriu el text que vulguis: la taula mostra el punt de codi i els bytes UTF-8 de cada caràcter. A sota veuràs com es veuria si un navegador llegís aquells bytes com a Windows-1252.</p>
+      <div class="editor" data-titol="Prova-ho: dins de cada caràcter">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid #9ca3af; padding: .25rem .5rem; text-align: left; }
+  code { font-size: 1rem; }
+&lt;/style&gt;
+
+&lt;label for="text"&gt;Text:&lt;/label&gt;
+&lt;input type="text" id="text" value="Plaça, 2€ 😀" size="30"&gt;
+
+&lt;p id="total"&gt;&lt;/p&gt;
+&lt;table&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Caràcter&lt;/th&gt;&lt;th&gt;Punt de codi&lt;/th&gt;&lt;th&gt;Bytes UTF-8&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody id="files"&gt;&lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;Llegit com a Windows-1252: &lt;strong id="mal"&gt;&lt;/strong&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const camp = document.getElementById("text");
+  const codificador = new TextEncoder(); // passa text a bytes UTF-8
+
+  function hex(n) {
+    return n.toString(16).toUpperCase().padStart(2, "0");
+  }
+
+  function mostra() {
+    const files = document.getElementById("files");
+    files.textContent = "";
+    for (const c of camp.value) {
+      const punt = "U+" + c.codePointAt(0).toString(16).toUpperCase().padStart(4, "0");
+      const bytes = [...codificador.encode(c)].map(hex).join(" ");
+      const tr = document.createElement("tr");
+      for (const valor of [c === " " ? "(espai)" : c, punt, bytes]) {
+        const td = document.createElement("td");
+        td.textContent = valor;
+        tr.append(td);
+      }
+      files.append(tr);
+    }
+    const totalBytes = codificador.encode(camp.value).length;
+    document.getElementById("total").textContent =
+      [...camp.value].length + " caràcters, " + totalBytes + " bytes en UTF-8.";
+    document.getElementById("mal").textContent =
+      new TextDecoder("windows-1252").decode(codificador.encode(camp.value));
+  }
+
+  camp.addEventListener("input", mostra);
+  mostra();
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Posar el meta charset tard</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;head&gt;
+  &lt;title&gt;Pàgina&lt;/title&gt;
+  &lt;link rel="stylesheet" href="estils.css"&gt;
+  &lt;!-- molt contingut... --&gt;
+  &lt;meta charset="utf-8"&gt;
+&lt;/head&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Pàgina&lt;/title&gt;
+  &lt;link rel="stylesheet" href="estils.css"&gt;
+&lt;/head&gt;</code></pre>
+          <p>Ha d'estar dins dels primers 1024 bytes. Posa'l el primer del <code>&lt;head&gt;</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir una codificació antiga</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;meta charset="iso-8859-1"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;meta charset="utf-8"&gt;</code></pre>
+          <p>En HTML5, l'única codificació vàlida és UTF-8.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Declarar UTF-8 però desar en una altra codificació</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;!-- El fitxer està desat en Windows-1252 --&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;p&gt;Plaça&lt;/p&gt;  &lt;!-- es veu: Pla�a --&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;!-- El fitxer està desat en UTF-8 (barra d'estat de l'editor) --&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;p&gt;Plaça&lt;/p&gt;</code></pre>
+          <p>El <code>&lt;meta&gt;</code> diu com llegir el fitxer, però no el converteix: el fitxer s'ha de desar en UTF-8.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Substituir tots els accents per entitats</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p&gt;Pla&amp;ccedil;a de l&amp;#39;Ajuntament, cam&amp;iacute; de l&amp;#39;escola&lt;/p&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p&gt;Plaça de l'Ajuntament, camí de l'escola&lt;/p&gt;</code></pre>
+          <p>Amb UTF-8 pots escriure els caràcters directament. Les entitats només calen per als caràcters reservats (<code>&amp;lt;</code>, <code>&amp;amp;</code>) o els que no pots teclejar.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Un joc de caràcters assigna un número a cada caràcter; la codificació diu com es guarda en bytes.</li>
+          <li>ASCII té 128 caràcters; ISO-8859-1 i Windows-1252, 256; Unicode, tots els de totes les llengües.</li>
+          <li>Cada caràcter Unicode té un punt de codi (<code>U+00E0</code>). En UTF-8 ocupa d'1 a 4 bytes, i és compatible amb ASCII.</li>
+          <li>UTF-8 és l'única codificació vàlida en HTML5: <code>&lt;meta charset="utf-8"&gt;</code>, primer element del <code>&lt;head&gt;</code>.</li>
+          <li>Caràcters estranys (<code>Ã©</code>, <code>�</code>) volen dir que no coincideixen la codificació del fitxer i la de lectura: desa en UTF-8.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "html[lang=\"ca\"]", "missatge": "L’element html amb lang=\"ca\""},
+          {"selector": "head > meta[charset=\"utf-8\" i]:first-child", "missatge": "meta charset=\"utf-8\" com a primer element del head"},
+          {"selector": "head > title", "noBuit": true, "missatge": "Un title dins del head"},
+          {"selector": "table caption", "noBuit": true, "missatge": "Una taula amb caption"},
+          {"selector": "table tr", "minim": 3, "missatge": "Almenys 3 files a la taula"},
+          {"patro": "U+00E7", "missatge": "El punt de codi de la ç (U+00E7)"},
+          {"patro": "C3 A7", "missatge": "Els bytes UTF-8 de la ç (C3 A7)"},
+          {"patro": "U+20AC", "missatge": "El punt de codi de l’euro (U+20AC)"},
+          {"patro": "E2 82 AC", "missatge": "Els bytes UTF-8 de l’euro (E2 82 AC)"},
+          {"patro": "U+1F600", "missatge": "El punt de codi de l’emoji 😀 (U+1F600)"},
+          {"patro": "F0 9F 98 80", "missatge": "Els bytes UTF-8 de l’emoji 😀 (F0 9F 98 80)"},
+          {"patro": "&amp;#x20AC;", "missatge": "L’euro escrit amb la referència &amp;#x20AC;"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">La fitxa de caràcters</h3>
+        <p><strong>Enunciat:</strong> fes un document complet que serveixi de fitxa de caràcters. Fes servir l'eina del «Prova-ho» per trobar les dades.
+<ol>
+  <li>Document complet: <code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;html lang="ca"&gt;</code>, <code>&lt;head&gt;</code> i <code>&lt;body&gt;</code>.</li>
+  <li>El <strong>primer</strong> element del <code>&lt;head&gt;</code> ha de ser <code>&lt;meta charset="utf-8"&gt;</code>; després, un <code>&lt;title&gt;</code>.</li>
+  <li>Una taula amb un <code>&lt;caption&gt;</code> i una fila per a cada un d'aquests caràcters: <code>ç</code>, <code>€</code> i 😀. Columnes: caràcter, punt de codi (com <code>U+0041</code>) i bytes UTF-8 (com <code>41</code>).</li>
+  <li>Sota la taula, un paràgraf que mostri el símbol de l'euro escrit amb la referència numèrica hexadecimal <code>&amp;#x20AC;</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;!DOCTYPE html&gt;
+</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Escriu <code>ç€😀</code> al camp del «Prova-ho» i copia el que surt a la taula.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Fes servir <code>&lt;th scope="col"&gt;</code> a la fila de capçalera i <code>&lt;td&gt;</code> a les altres.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>La referència <code>&amp;#x20AC;</code> s'escriu tal qual dins del paràgraf: el navegador hi mostrarà <code>€</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Fitxa de caràcters&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;table&gt;
+    &lt;caption&gt;Tres caràcters i com es guarden en UTF-8&lt;/caption&gt;
+    &lt;tr&gt;&lt;th scope="col"&gt;Caràcter&lt;/th&gt;&lt;th scope="col"&gt;Punt de codi&lt;/th&gt;&lt;th scope="col"&gt;Bytes UTF-8&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;ç&lt;/td&gt;&lt;td&gt;U+00E7&lt;/td&gt;&lt;td&gt;C3 A7&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;€&lt;/td&gt;&lt;td&gt;U+20AC&lt;/td&gt;&lt;td&gt;E2 82 AC&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;😀&lt;/td&gt;&lt;td&gt;U+1F600&lt;/td&gt;&lt;td&gt;F0 9F 98 80&lt;/td&gt;&lt;/tr&gt;
+  &lt;/table&gt;
+  &lt;p&gt;L'euro amb referència numèrica: &amp;#x20AC;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> el <code>&lt;meta charset="utf-8"&gt;</code> és el primer del <code>&lt;head&gt;</code>, dins dels primers 1024 bytes. La taula mostra que cada caràcter ocupa més o menys bytes: la <code>ç</code>, 2; l'euro, 3; l'emoji, 4. La referència <code>&amp;#x20AC;</code> fa servir el punt de codi de l'euro en hexadecimal.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quina és l'única codificació vàlida en HTML5?</legend>
+          <label><input type="radio" name="q1" value="a"> ISO-8859-1</label>
+          <label><input type="radio" name="q1" value="b"> UTF-8</label>
+          <label><input type="radio" name="q1" value="c"> Windows-1252</label>
+          <p class="explicacio">Per això es declara <code>&lt;meta charset="utf-8"&gt;</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quants bytes ocupa la lletra <code>à</code> en UTF-8?</legend>
+          <label><input type="radio" name="q2" value="a"> 1</label>
+          <label><input type="radio" name="q2" value="b"> 2</label>
+          <label><input type="radio" name="q2" value="c"> 4</label>
+          <p class="explicacio"><code>C3 A0</code>. Els caràcters ASCII n'ocupen 1, i els emojis, 4.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Una pàgina mostra «canÃ§Ã³» en lloc de «cançó». Què ha passat?</legend>
+          <label><input type="radio" name="q3" value="a"> El text UTF-8 s'ha llegit amb una altra codificació, com Windows-1252</label>
+          <label><input type="radio" name="q3" value="b"> Falta una entitat</label>
+          <label><input type="radio" name="q3" value="c"> El navegador no té la lletra</label>
+          <p class="explicacio">Cada byte dels caràcters de 2 bytes s'ha llegit com un caràcter separat.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. On ha d'anar el <code>&lt;meta charset&gt;</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Al final del <code>&lt;body&gt;</code></label>
+          <label><input type="radio" name="q4" value="b"> Dins dels primers 1024 bytes: el primer element del <code>&lt;head&gt;</code></label>
+          <label><input type="radio" name="q4" value="c"> On sigui del <code>&lt;head&gt;</code></label>
+          <p class="explicacio">Així el navegador sap com llegir el document des del principi.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. Has posat <code>&lt;meta charset="utf-8"&gt;</code> però continuen sortint <code>�</code>. Què pot passar?</legend>
+          <label><input type="radio" name="q5" value="a"> Que el fitxer no està desat en UTF-8</label>
+          <label><input type="radio" name="q5" value="b"> Que falta el <code>&lt;title&gt;</code></label>
+          <label><input type="radio" name="q5" value="c"> Que cal escriure <code>UTF8</code> sense guió</label>
+          <p class="explicacio">El <code>&lt;meta&gt;</code> no converteix el fitxer: desa'l en UTF-8 des de l'editor.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/UTF-8">UTF-8 (glossari)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta">L'element meta (charset)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/TextEncoder">TextEncoder</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comentaris · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Com s'escriuen els comentaris en HTML, per a què serveixen, on es poden posar i què no s'hi ha de posar mai.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-01-07">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Comentaris</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="10"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com s'escriu un comentari en HTML, d'una línia o de diverses.</li>
+          <li>Per a què serveixen: explicar el codi i desactivar-ne parts temporalment.</li>
+          <li>Les regles que cal respectar: no es poden niuar ni posar dins d'una etiqueta.</li>
+          <li>Per què mai s'hi ha de posar informació privada.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="sintaxi">Com s'escriu un comentari</h2>
+      <p>Un <strong>comentari</strong> és text que el navegador ignora quan mostra la pàgina. Comença amb <code>&lt;!--</code> i acaba amb <code>--&gt;</code>:</p>
+<pre><code>&lt;!-- Això és un comentari --&gt;
+&lt;p&gt;Això sí que es veu.&lt;/p&gt;</code></pre>
+      <p>Un comentari pot ocupar una sola línia o diverses:</p>
+<pre><code>&lt;!--
+  Secció de contacte
+  Pendent: afegir el telèfon de secretaria
+--&gt;</code></pre>
+
+      <h2 id="per-a-que">Per a què serveixen</h2>
+      <h3 id="explicar">1. Explicar el codi</h3>
+      <p>Serveixen per deixar notes a qui llegirà el codi més endavant, que sovint seràs tu mateix. Per exemple, per marcar on comença i on acaba cada part d'una pàgina llarga:</p>
+<pre><code>&lt;!-- ===== Capçalera ===== --&gt;
+&lt;h1&gt;Institut Exemple&lt;/h1&gt;
+
+&lt;!-- ===== Notícies ===== --&gt;
+&lt;p&gt;Comença el curs.&lt;/p&gt;</code></pre>
+      <p>Un bon comentari explica el <strong>perquè</strong>, no el que ja diu el codi. <code>&lt;!-- Paràgraf --&gt;</code> damunt d'un <code>&lt;p&gt;</code> no aporta res.</p>
+
+      <h3 id="desactivar">2. Desactivar codi temporalment</h3>
+      <p>Si vols amagar una part sense esborrar-la, l'envoltes amb un comentari. Això s'anomena <strong>comentar el codi</strong>, i és molt útil per buscar errors:</p>
+<pre><code>&lt;p&gt;Horari de matí&lt;/p&gt;
+&lt;!-- &lt;p&gt;Horari de tarda&lt;/p&gt; --&gt;</code></pre>
+      <div class="caixa caixa-nota">
+        <p class="caixa-titol">Drecera de teclat</p>
+        <p>A Visual Studio Code i als editors basats en ell, com Antigravity, <kbd>Ctrl</kbd> + <kbd>/</kbd> (a Windows i Linux) comenta o descomenta la línia on ets o les línies seleccionades. L'editor ja posa el tipus de comentari correcte segons el llenguatge.</p>
+      </div>
+
+      <h2 id="regles">Les regles</h2>
+      <ul>
+        <li><strong>No es poden niuar.</strong> El primer <code>--&gt;</code> que el navegador troba tanca el comentari, encara que hagis obert un altre <code>&lt;!--</code> a dins.</li>
+        <li><strong>No es poden posar dins d'una etiqueta.</strong> Un comentari només pot anar entre elements o dins del contingut d'un element, mai entre els atributs.</li>
+        <li><strong>No funcionen dins de <code>&lt;title&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;script&gt;</code> ni <code>&lt;style&gt;</code>.</strong> Aquests elements tracten el contingut com a text, així que el "comentari" es mostraria o es llegiria tal qual. Dins d'un <code>&lt;style&gt;</code> o d'un <code>&lt;script&gt;</code> es fan servir els comentaris de CSS i JavaScript, que veuràs en aquells cursos.</li>
+      </ul>
+
+      <h2 id="privacitat">Els comentaris no són secrets</h2>
+      <p>El navegador no mostra els comentaris a la pàgina, però <strong>sí que els rep</strong>: formen part del fitxer HTML. Qualsevol persona els pot llegir amb <kbd>Ctrl</kbd> + <kbd>U</kbd> o amb les eines per a desenvolupadors. Per tant, mai no hi posis contrasenyes, dades personals ni informació interna.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Descomenta el segon paràgraf traient <code>&lt;!--</code> i <code>--&gt;</code>. Després prova de posar un comentari dins d'un altre i observa quin text apareix a la pàgina.</p>
+      <div class="editor" data-titol="Prova-ho: comentaris">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false"><!-- ===== Horari ===== -->
+<h1>Horari de dilluns</h1>
+
+<p>8:00 Programació</p>
+<!-- <p>9:00 Bases de dades</p> -->
+<p>10:00 Sistemes informàtics</p>
+
+<!-- Comentari exterior <!-- comentari interior --> aquest text es veurà! --></textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Niuar comentaris</h3>
+          <p>El primer <code>--&gt;</code> tanca el comentari i la resta queda com a text visible a la pàgina.</p>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;!-- Secció antiga
+  &lt;p&gt;Text&lt;/p&gt; &lt;!-- revisar --&gt;
+--&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;!-- Secció antiga (revisar)
+  &lt;p&gt;Text&lt;/p&gt;
+--&gt;</code></pre>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Comentari dins d'una etiqueta</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;img src="logo.png" &lt;!-- logotip nou --&gt; alt="Logotip"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;!-- logotip nou --&gt;
+&lt;img src="logo.png" alt="Logotip"&gt;</code></pre>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Oblidar el tancament</h3>
+          <p>Si no tanques el comentari amb <code>--&gt;</code>, tot el que ve després queda comentat i desapareix de la pàgina.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Deixar informació privada en un comentari</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;!-- Usuari de la base de dades: admin / contrasenya: 1234 --&gt;</code></pre>
+          <p>Els comentaris es poden llegir des del navegador. Aquesta informació no ha d'estar mai a l'HTML.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Els comentaris s'escriuen entre <code>&lt;!--</code> i <code>--&gt;</code> i poden ocupar diverses línies.</li>
+          <li>Serveixen per explicar el codi i per desactivar-ne parts temporalment.</li>
+          <li>No es poden niuar ni posar dins d'una etiqueta.</li>
+          <li>No es mostren a la pàgina, però qualsevol persona els pot llegir al codi font.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"patro": "<!--", "missatge": "Almenys un comentari"},
+          {"selector": "h1", "noBuit": true, "missatge": "El títol h1 continua visible"},
+          {"selector": "p", "minim": 2, "maxim": 2, "missatge": "Exactament dos paràgrafs visibles (el del dimecres ha d’estar comentat)"},
+          {"noConte": "contrasenya", "missatge": "Cap contrasenya al codi"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">Neteja el codi d'un company</h3>
+        <p><strong>Enunciat:</strong> un company t'ha passat aquest codi. Arregla'l:</p>
+        <ol>
+          <li>Afegeix un comentari a la primera línia que digui de què tracta la pàgina.</li>
+          <li>El paràgraf del dimecres encara no està confirmat: <strong>comenta'l</strong> perquè no es vegi, sense esborrar-lo.</li>
+          <li>Esborra el comentari amb la contrasenya: no pot quedar enlloc del codi.</li>
+        </ol>
+        <p><strong>Resultat esperat:</strong> el títol i dos paràgrafs (dilluns i divendres).</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"><h1>Sortides del trimestre</h1>
+<!-- contrasenya del campus: Primavera2026 -->
+<p>Dilluns: visita a un centre de dades.</p>
+<p>Dimecres: xerrada sobre ciberseguretat.</p>
+<p>Divendres: fira de l'ocupació.</p></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Per comentar el paràgraf, posa <code>&lt;!--</code> just abans de <code>&lt;p&gt;</code> i <code>--&gt;</code> just després de <code>&lt;/p&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>La contrasenya s'ha d'<strong>esborrar</strong>, no comentar: un comentari continua sent visible al codi font.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;!-- Pàgina amb les sortides del trimestre --&gt;
+&lt;h1&gt;Sortides del trimestre&lt;/h1&gt;
+&lt;p&gt;Dilluns: visita a un centre de dades.&lt;/p&gt;
+&lt;!-- &lt;p&gt;Dimecres: xerrada sobre ciberseguretat.&lt;/p&gt; --&gt;
+&lt;p&gt;Divendres: fira de l'ocupació.&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> el primer comentari explica la pàgina. El paràgraf del dimecres continua al codi, però el navegador l'ignora, i el podràs recuperar traient les marques. La contrasenya ha desaparegut del tot, perquè els comentaris es poden llegir al codi font.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>1. Quina és la sintaxi correcta d'un comentari HTML?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>// comentari</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>/* comentari */</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>&lt;!-- comentari --&gt;</code></label>
+          <p class="explicacio"><code>//</code> i <code>/* */</code> són comentaris de JavaScript i CSS. En HTML es fa servir <code>&lt;!-- --&gt;</code>.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Un usuari pot llegir els comentaris HTML d'una pàgina?</legend>
+          <label><input type="radio" name="q2" value="a"> Sí, mirant el codi font o les eines per a desenvolupadors</label>
+          <label><input type="radio" name="q2" value="b"> No, el servidor els elimina abans d'enviar la pàgina</label>
+          <label><input type="radio" name="q2" value="c"> Només si té permisos d'administrador</label>
+          <p class="explicacio">Els comentaris formen part del fitxer HTML que rep el navegador.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què passa amb <code>&lt;!-- A &lt;!-- B --&gt; C --&gt;</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> No es veu res</label>
+          <label><input type="radio" name="q3" value="b"> Es veu el text <code>C --&gt;</code></label>
+          <label><input type="radio" name="q3" value="c"> Es veu el text <code>B</code></label>
+          <p class="explicacio">El primer <code>--&gt;</code> tanca el comentari, així que <code>C --&gt;</code> queda fora i es mostra com a text.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>4. Quin d'aquests comentaris és més útil?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>&lt;!-- Això és un paràgraf --&gt;</code> damunt d'un <code>&lt;p&gt;</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>&lt;!-- Codi --&gt;</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>&lt;!-- Ocult fins que confirmin la data de l'examen --&gt;</code></label>
+          <p class="explicacio">Un bon comentari explica el perquè d'una decisió, no repeteix el que ja diu el codi.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Comments">HTML comments</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

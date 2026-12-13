@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Referència · CodiClar</title>
+  <meta name="description" content="Llistes de consulta ràpida de CodiClar: etiquetes i atributs HTML, propietats, selectors i funcions CSS, i objectes, sentències, DOM i esdeveniments de JavaScript.">
+  <link rel="stylesheet" href="../assets/css/estil.css">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/temari.js" defer></script>
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body data-arrel="../" data-pagina="referencia">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <main id="contingut" class="contenidor referencia">
+    <h1>Referència</h1>
+    <p class="entradeta">Llistes per consultar ràpidament què fa cada etiqueta, propietat o mètode, si funciona a tots els navegadors i a quina lliçó s'explica. Cada pàgina té un cercador.</p>
+
+    <h2 id="html">HTML</h2>
+    <ul class="ref-targetes">
+      <li>
+        <h3><a href="html-etiquetes.html">Etiquetes HTML</a></h3>
+        <p>Tots els elements, de <code>&lt;html&gt;</code> a <code>&lt;template&gt;</code>, i els obsolets que no has de fer servir. 129 entrades.</p>
+      </li>
+      <li>
+        <h3><a href="html-atributs.html">Atributs HTML</a></h3>
+        <p>Els atributs globals, els de cada element i tots els tipus d'<code>&lt;input&gt;</code>. 164 entrades.</p>
+      </li>
+    </ul>
+
+    <h2 id="css">CSS</h2>
+    <ul class="ref-targetes">
+      <li>
+        <h3><a href="css-propietats.html">Propietats CSS</a></h3>
+        <p>Totes les propietats estàndard, agrupades per temes: color, caixa, text, flexbox, graella, animacions... 487 entrades.</p>
+      </li>
+      <li>
+        <h3><a href="css-selectors.html">Selectors CSS</a></h3>
+        <p>Selectors bàsics, combinadors, pseudoclasses i pseudoelements. 108 entrades.</p>
+      </li>
+      <li>
+        <h3><a href="css-funcions.html">Valors, funcions i regles @</a></h3>
+        <p>Unitats, funcions com <code>calc()</code> o <code>rgb()</code>, regles com <code>@media</code> i les característiques de les media queries. 208 entrades.</p>
+      </li>
+    </ul>
+
+    <h2 id="javascript">JavaScript</h2>
+    <ul class="ref-targetes">
+      <li>
+        <h3><a href="js-objectes.html">Objectes de JavaScript</a></h3>
+        <p>Array, String, Number, Math, Date, Object, JSON, Promise, Map, Set i la resta, amb els seus mètodes. 399 entrades.</p>
+      </li>
+      <li>
+        <h3><a href="js-sentencies.html">Sentències i operadors</a></h3>
+        <p><code>let</code>, <code>if</code>, <code>for</code>, <code>try...catch</code>, <code>class</code>... i tots els operadors. 109 entrades.</p>
+      </li>
+      <li>
+        <h3><a href="js-dom.html">DOM i navegador</a></h3>
+        <p><code>window</code>, <code>document</code>, els elements, la consola, <code>localStorage</code>, <code>location</code> i altres Web APIs. 219 entrades.</p>
+      </li>
+      <li>
+        <h3><a href="js-esdeveniments.html">Esdeveniments</a></h3>
+        <p>Ratolí, teclat, formularis, pàgina, vídeo, arrossegar... i les propietats de l'objecte <code>event</code>. 119 entrades.</p>
+      </li>
+    </ul>
+
+    <h2 id="disponibilitat">Què vol dir «Disponibilitat»</h2>
+    <p>Fem servir l'indicador <strong>Baseline</strong>, que és el que fan servir MDN i els navegadors per dir si una cosa ja es pot fer servir sense por:</p>
+    <ul>
+      <li><span class="estat ampli">Tots els navegadors</span>: fa més de 30 mesos que funciona a Chrome, Edge, Firefox i Safari (també als mòbils).</li>
+      <li><span class="estat recent">Recent</span>: ja funciona a l'última versió de tots, però fa poc. Pot ser que algú amb un navegador antic no ho vegi.</li>
+      <li><span class="estat limitat">Limitat</span>: encara falta algun navegador. Comprova-ho a MDN abans de fer-ho servir, o prepara una alternativa.</li>
+      <li><span class="estat obsolet">Obsolet</span>: no l'has de fer servir en codi nou.</li>
+    </ul>
+    <p>Les dades són de <a href="https://github.com/web-platform-dx/web-features">web-features</a> i <a href="https://github.com/mdn/browser-compat-data">MDN browser-compat-data</a>, de desembre del 2026. Els enllaços dels noms porten a la documentació de <a href="https://developer.mozilla.org/">MDN</a> (en anglès).</p>
+  </main>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

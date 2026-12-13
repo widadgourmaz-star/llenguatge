@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paràgrafs · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Paràgrafs, salts de línia, separadors temàtics i text preformatat: quan fer servir p, br, hr i pre.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-02-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Paràgrafs</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="15"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com es divideix un text en paràgrafs amb <code>&lt;p&gt;</code>.</li>
+          <li>Quan és correcte un salt de línia amb <code>&lt;br&gt;</code> i quan no.</li>
+          <li>Per a què serveix realment <code>&lt;hr&gt;</code>.</li>
+          <li>Com conservar els espais i salts de línia amb <code>&lt;pre&gt;</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="p">L'element p</h2>
+      <p>L'element <code>&lt;p&gt;</code> representa un <strong>paràgraf</strong>: un bloc de text sobre una idea. És un element de bloc: comença en una línia nova i el navegador hi deixa un espai a dalt i a baix.</p>
+<pre><code>&lt;p&gt;El cicle de DAW dura dos cursos.&lt;/p&gt;
+&lt;p&gt;Inclou un període de formació a l'empresa.&lt;/p&gt;</code></pre>
+      <p>Recorda que el navegador redueix tots els espais i salts de línia del codi a un sol espai. Per tant, la manera de separar dos paràgrafs no és deixar línies en blanc al codi, sinó fer dos elements <code>&lt;p&gt;</code>.</p>
+      <p>Un paràgraf només pot contenir text i elements de text (com <code>&lt;strong&gt;</code>, <code>&lt;a&gt;</code> o <code>&lt;br&gt;</code>). Si a dins hi comença un element de bloc, com un títol o una llista, el navegador tanca el paràgraf automàticament.</p>
+
+      <h2 id="br">Salts de línia: br</h2>
+      <p><code>&lt;br&gt;</code> fa un salt de línia <strong>dins</strong> d'un mateix bloc de text. És correcte quan la divisió en línies forma part del contingut, com en un poema o una adreça:</p>
+<pre><code>&lt;p&gt;
+  Institut Exemple&lt;br&gt;
+  Carrer Major, 1&lt;br&gt;
+  08000 Barcelona
+&lt;/p&gt;</code></pre>
+      <div class="caixa caixa-avis">
+        <p class="caixa-titol">No facis paràgrafs amb br</p>
+        <p>No facis servir <code>&lt;br&gt;</code> (ni paràgrafs buits) per separar blocs de text o per deixar espai. Els lectors de pantalla poden anunciar el salt, però no tracten el text com a paràgrafs separats. Fes un <code>&lt;p&gt;</code> per a cada paràgraf i, si vols més o menys espai, canvia'l amb la propietat CSS <code>margin</code>.</p>
+      </div>
+
+      <h2 id="hr">Canvis de tema: hr</h2>
+      <p><code>&lt;hr&gt;</code> representa una <strong>separació temàtica</strong>: per exemple, un canvi d'escena en una història o un canvi de tema dins d'una secció. Els navegadors el mostren com una línia horitzontal, però el seu significat és el canvi de tema, no la línia.</p>
+<pre><code>&lt;p&gt;...i així va acabar la primera avaluació.&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;La segona avaluació va començar amb un projecte en equip.&lt;/p&gt;</code></pre>
+      <p>Si només vols dibuixar una línia per decorar, fes-ho amb CSS, per exemple amb una vora a l'element.</p>
+
+      <h2 id="pre">Text preformatat: pre</h2>
+      <p>L'element <code>&lt;pre&gt;</code> és l'excepció a la regla dels espais: el text de dins es mostra <strong>exactament</strong> com l'has escrit, amb tots els espais i salts de línia, i normalment amb una font d'amplada fixa. És útil per a codi font, sortides de programes o dibuixos amb caràcters.</p>
+<pre><code>&lt;pre&gt;
+Nom       Nota
+Anna      8,5
+Biel      7
+&lt;/pre&gt;</code></pre>
+      <p>Al mòdul següent veuràs com combinar-lo amb <code>&lt;code&gt;</code> per mostrar codi.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Compara com es mostra el text del primer paràgraf i el del <code>&lt;pre&gt;</code>: tots dos tenen els mateixos espais al codi.</p>
+      <div class="editor" data-titol="Prova-ho: p, br, hr i pre">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false"><p>Nom       Nota
+Anna      8,5
+Biel      7</p>
+
+<pre>Nom       Nota
+Anna      8,5
+Biel      7</pre>
+
+<hr>
+
+<p>Institut Exemple<br>Carrer Major, 1<br>08000 Barcelona</p></textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Separar paràgrafs amb br</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p&gt;Primer paràgraf.&lt;br&gt;&lt;br&gt;Segon paràgraf.&lt;/p&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p&gt;Primer paràgraf.&lt;/p&gt;
+&lt;p&gt;Segon paràgraf.&lt;/p&gt;</code></pre>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Paràgrafs buits per deixar espai</h3>
+          <p>Un <code>&lt;p&gt;&lt;/p&gt;</code> buit no té significat. L'espai entre elements es controla amb CSS.</p>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p&gt;Text&lt;/p&gt;
+&lt;p&gt;&lt;/p&gt;
+&lt;p&gt;&lt;/p&gt;
+&lt;p&gt;Més text&lt;/p&gt;</code></pre>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Fer servir hr només per decorar</h3>
+          <p>Si entre els dos blocs no hi ha un canvi de tema, el <code>&lt;hr&gt;</code> no hi va. Per a una línia decorativa, fes servir CSS.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Cada paràgraf és un element <code>&lt;p&gt;</code>. Les línies en blanc del codi no separen paràgrafs.</li>
+          <li><code>&lt;br&gt;</code> és per a salts de línia que formen part del contingut, com en poemes i adreces.</li>
+          <li><code>&lt;hr&gt;</code> marca un canvi de tema; la línia és només el seu aspecte per defecte.</li>
+          <li><code>&lt;pre&gt;</code> conserva els espais i salts de línia tal com estan al codi.</li>
+          <li>L'espai entre blocs es controla amb CSS, no amb <code>&lt;br&gt;</code> ni paràgrafs buits.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "h1", "noBuit": true, "missatge": "Un títol h1"},
+          {"selector": "p", "minim": 3, "noBuit": true, "missatge": "Almenys tres paràgrafs amb text"},
+          {"selector": "p:empty", "minim": 0, "maxim": 0, "missatge": "Cap paràgraf buit (sense res a dins)"},
+          {"selector": "hr", "minim": 1, "maxim": 1, "missatge": "Un sol hr entre les dues parts"},
+          {"selector": "p br", "minim": 2, "missatge": "L’adreça amb almenys dos salts de línia br"},
+          {"selector": "pre", "noBuit": true, "missatge": "L’horari dins d’un pre"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La pàgina d'una empresa de pràctiques</h3>
+        <p><strong>Enunciat:</strong> fes la pàgina d'una empresa (inventada) on podries fer les pràctiques:</p>
+        <ol>
+          <li>Un <code>&lt;h1&gt;</code> amb el nom de l'empresa.</li>
+          <li>Dos paràgrafs que expliquin a què es dedica.</li>
+          <li>Un <code>&lt;hr&gt;</code> per marcar el canvi de tema: de la presentació a la informació pràctica.</li>
+          <li>Un paràgraf amb l'adreça, amb un salt de línia per a cada línia de l'adreça (almenys tres línies).</li>
+          <li>L'horari setmanal dins d'un <code>&lt;pre&gt;</code>, amb les columnes alineades amb espais.</li>
+        </ol>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>L'adreça és un sol paràgraf: les línies es separen amb <code>&lt;br&gt;</code>, no amb diversos <code>&lt;p&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Dins del <code>&lt;pre&gt;</code> no cal cap etiqueta: escriu les files i alinea les columnes amb espais, com ho faries en un fitxer de text.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Serveis Web Exemple&lt;/h1&gt;
+&lt;p&gt;Desenvolupem botigues en línia per a comerços petits.&lt;/p&gt;
+&lt;p&gt;Treballem amb HTML, CSS, JavaScript i PHP.&lt;/p&gt;
+
+&lt;hr&gt;
+
+&lt;p&gt;
+  Serveis Web Exemple&lt;br&gt;
+  Avinguda de la Tecnologia, 10&lt;br&gt;
+  17000 Girona
+&lt;/p&gt;
+
+&lt;pre&gt;
+Dia         Horari
+Dilluns     9:00 - 14:00
+Dimecres    9:00 - 14:00
+Divendres   9:00 - 13:00
+&lt;/pre&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> cada idea té el seu paràgraf, el <code>&lt;hr&gt;</code> marca el canvi de la presentació a la informació pràctica, l'adreça és un sol paràgraf amb salts de línia que formen part del contingut, i el <code>&lt;pre&gt;</code> manté l'alineació de l'horari.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>1. Com separes dos paràgrafs?</legend>
+          <label><input type="radio" name="q1" value="a"> Deixant una línia en blanc al codi</label>
+          <label><input type="radio" name="q1" value="b"> Amb dos <code>&lt;br&gt;</code> seguits</label>
+          <label><input type="radio" name="q1" value="c"> Escrivint cada paràgraf dins del seu propi <code>&lt;p&gt;</code></label>
+          <p class="explicacio">Les línies en blanc s'ignoren i els <code>&lt;br&gt;</code> no creen paràgrafs reals.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. En quin cas és correcte fer servir <code>&lt;br&gt;</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Per separar les línies d'una adreça postal</label>
+          <label><input type="radio" name="q2" value="b"> Per deixar espai entre dues seccions</label>
+          <label><input type="radio" name="q2" value="c"> Per separar paràgrafs</label>
+          <p class="explicacio"><code>&lt;br&gt;</code> és per a salts de línia que formen part del contingut, com en adreces i poemes.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què representa <code>&lt;hr&gt;</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Una línia decorativa</label>
+          <label><input type="radio" name="q3" value="b"> Un canvi de tema entre blocs de contingut</label>
+          <label><input type="radio" name="q3" value="c"> El final de la pàgina</label>
+          <p class="explicacio"><code>&lt;hr&gt;</code> té un significat semàntic: una separació temàtica.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>4. Quin element mostra el text amb tots els espais i salts de línia del codi?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>&lt;p&gt;</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>&lt;br&gt;</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>&lt;pre&gt;</code></label>
+          <p class="explicacio"><code>&lt;pre&gt;</code> és l'excepció a la regla dels espais en blanc.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/p">L'element p</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/br">L'element br</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/hr">L'element hr</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/pre">L'element pre</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

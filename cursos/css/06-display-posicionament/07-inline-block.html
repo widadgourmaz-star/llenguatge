@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>inline-block · Curs de CSS · CodiClar</title>
+  <meta name="description" content="display: inline-block barreja el millor dels dos mons: l&#x27;element va dins de la línia com un text, però accepta amplada, alçada, marges i padding com un bloc. També veuràs vertical-align i l&#x27;espai que apareix entre elements inline-block.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-06-07">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>inline-block</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="30"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què aporta <code>inline-block</code> respecte a <code>inline</code> i <code>block</code>.</li>
+          <li>Quan és útil: etiquetes, enllaços de menú, botons.</li>
+          <li>Com alinear elements en línia amb <code>vertical-align</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">Què és inline-block</h2>
+      <p>Un element amb <code>display: inline-block</code>:</p>
+      <ul>
+  <li>Es col·loca <strong>en línia</strong>, al costat del text i dels altres elements en línia, sense saltar de línia.</li>
+  <li>Però per dins es comporta com un <strong>bloc</strong>: accepta <code>width</code> i <code>height</code>, i els marges i el padding verticals aparten les línies del voltant.</li>
+</ul>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th></th><th><code>inline</code></th><th><code>inline-block</code></th><th><code>block</code></th></tr></thead>
+  <tbody>
+    <tr><td>Salta de línia</td><td>No</td><td>No</td><td>Sí</td></tr>
+    <tr><td><code>width</code> i <code>height</code></td><td>No</td><td>Sí</td><td>Sí</td></tr>
+    <tr><td>Marges i padding verticals aparten el voltant</td><td>No</td><td>Sí</td><td>Sí</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Els <code>&lt;button&gt;</code>, els <code>&lt;input&gt;</code> i els <code>&lt;select&gt;</code> ja funcionen així per defecte.</p>
+      <h2 id="usos">Usos habituals</h2>
+      <p><strong>Etiquetes</strong> dins d'un text:</p>
+      <pre><code>.etiqueta {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #ccfbf1;
+}</code></pre>
+      <p><strong>Enllaços que semblen botons</strong>: amb <code>inline</code>, el padding vertical tapa les línies de sobre i de sota; amb <code>inline-block</code>, les aparta (lliçó de botons).</p>
+      <pre><code>.menu a {
+  display: inline-block;
+  padding: 10px 16px;
+}</code></pre>
+      <p><strong>Elements amb amplada fixa en una fila</strong>, per exemple un grup de caselles. Per a dissenys en fila més complexos, Flexbox és més potent.</p>
+      <h2 id="espai">L'espai entre elements</h2>
+      <p>Entre dos elements <code>inline-block</code> hi apareix un petit espai, encara que no hi hagis posat cap marge. És l'<strong>espai en blanc de l'HTML</strong> (el salt de línia entre les etiquetes), que es dibuixa com un espai de text, igual que entre dues paraules. Si et molesta, fes servir Flexbox amb <code>gap</code>, que no en té.</p>
+      <h2 id="vertical-align">vertical-align</h2>
+      <p><code>vertical-align</code> alinea un element en línia o <code>inline-block</code> respecte a la línia de text on és (no serveix per centrar blocs):</p>
+      <ul>
+  <li><code>baseline</code> (per defecte): la base de l'element, a la base del text. Per això una imatge en línia deixa un petit espai a sota, el lloc de les lletres que baixen (g, p, q).</li>
+  <li><code>middle</code>: el centre de l'element, a l'altura de la línia base del text més la meitat de l'alçada de les minúscules (més o menys, el centre de les lletres petites).</li>
+  <li><code>top</code> / <code>bottom</code>: a dalt o a baix de tot de la línia.</li>
+  <li><code>text-top</code> / <code>text-bottom</code>, <code>sub</code> / <code>super</code>, o una longitud.</li>
+</ul>
+      <pre><code>.icona {
+  vertical-align: middle;   /* la icona centrada amb el text */
+}</code></pre>
+      <p>També funciona a les cel·les de taula (<code>top</code>, <code>middle</code>, <code>bottom</code>).</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia <code>inline-block</code> per <code>inline</code> a <code>.menu a</code> i fixa't en el padding. Canvia el <code>vertical-align</code> de la icona.</p>
+      <div class="editor" data-titol="Prova-ho: inline, inline-block i block">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .menu a {
+    display: inline-block;
+    padding: 10px 16px;
+    background: #0f766e;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+  }
+  .etiqueta {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #ccfbf1;
+    font-size: 0.85rem;
+  }
+  .icona {
+    width: 24px;
+    vertical-align: middle;
+  }
+&lt;/style&gt;
+
+&lt;p&gt;Un paràgraf abans del menú, perquè vegis si el padding el tapa o l'aparta.&lt;/p&gt;
+&lt;nav class="menu"&gt;
+  &lt;a href="#"&gt;Inici&lt;/a&gt;
+  &lt;a href="#"&gt;Cursos&lt;/a&gt;
+  &lt;a href="#"&gt;Glossari&lt;/a&gt;
+&lt;/nav&gt;
+&lt;p&gt;Un paràgraf després del menú.&lt;/p&gt;
+
+&lt;p&gt;Temes: &lt;span class="etiqueta"&gt;HTML&lt;/span&gt; &lt;span class="etiqueta"&gt;CSS&lt;/span&gt; &lt;span class="etiqueta"&gt;JavaScript&lt;/span&gt;&lt;/p&gt;
+
+&lt;p&gt;&lt;img class="icona" src="exemple/portatil.svg" alt=""&gt; Aula d'informàtica&lt;/p&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Mida en un element en línia</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.etiqueta { width: 80px; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.etiqueta { display: inline-block; width: 80px; }</code></pre>
+          <p><code>inline</code> ignora <code>width</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>vertical-align per centrar un bloc</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.caixa { vertical-align: middle; }  /* en un div */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/* Fes servir Flexbox o Grid (lliçó d'alineació) */</code></pre>
+          <p><code>vertical-align</code> només afecta elements en línia i cel·les de taula.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Sumar amplades al 100 %</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.columna { display: inline-block; width: 50%; }  /* no hi caben dues */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.fila { display: flex; }
+.columna { width: 50%; }</code></pre>
+          <p>L'espai en blanc entre elements s'afegeix al 50 % + 50 % i la segona baixa de línia.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>inline-block</code>: en línia per fora, bloc per dins (accepta <code>width</code>, <code>height</code>, marges i padding).</li>
+          <li>Útil per a etiquetes, enllaços de menú amb padding i elements petits en fila.</li>
+          <li>Entre elements <code>inline-block</code> hi ha l'espai en blanc de l'HTML.</li>
+          <li><code>vertical-align</code> alinea elements en línia: <code>baseline</code>, <code>middle</code>, <code>top</code>, <code>bottom</code>...</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".etiqueta", "propietat": "display", "valor": "inline-block", "missatge": ".etiqueta amb display: inline-block"},
+          {"css": ".etiqueta", "propietat": "padding-top", "valor": "4px", "missatge": ".etiqueta amb padding: 4px 10px"},
+          {"css": ".etiqueta", "propietat": "padding-left", "valor": "10px", "missatge": ".etiqueta amb 10px de padding als costats"},
+          {"css": ".etiqueta", "propietat": "margin-bottom", "valor": "6px", "missatge": ".etiqueta amb margin-bottom: 6px"},
+          {"css": ".boto", "propietat": "display", "valor": "inline-block", "missatge": ".boto amb display: inline-block"},
+          {"css": ".boto", "propietat": "width", "valor": "120px", "missatge": ".boto amb width: 120px"},
+          {"css": ".boto", "propietat": "text-align", "valor": "center", "missatge": ".boto amb text-align: center"},
+          {"css": ".avatar", "propietat": "vertical-align", "valor": "middle", "missatge": ".avatar amb vertical-align: middle"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">Les etiquetes del fòrum de l'institut</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>.etiqueta</code>: <code>display: inline-block</code>, <code>padding: 4px 10px</code> i <code>margin-bottom: 6px</code>.</li>
+  <li><code>.boto</code>: <code>display: inline-block</code>, <code>width: 120px</code> i <code>text-align: center</code>.</li>
+  <li><code>.avatar</code>: <code>vertical-align: middle</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .etiqueta {
+    border-radius: 999px;
+    background: #e0e7ff;
+  }
+  .boto {
+    padding: 8px 0;
+    background: #4338ca;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+  }
+  .avatar {
+    width: 32px;
+    border-radius: 50%;
+  }
+&lt;/style&gt;
+
+&lt;h2&gt;Dubte: com centro un div?&lt;/h2&gt;
+&lt;p&gt;&lt;img class="avatar" src="exemple/paisatge-quadrat.svg" alt=""&gt; Publicat per Pau Soler&lt;/p&gt;
+&lt;p&gt;
+  &lt;span class="etiqueta"&gt;CSS&lt;/span&gt;
+  &lt;span class="etiqueta"&gt;Disseny&lt;/span&gt;
+  &lt;span class="etiqueta"&gt;Principiant&lt;/span&gt;
+&lt;/p&gt;
+&lt;p&gt;
+  &lt;a class="boto" href="#"&gt;Respon&lt;/a&gt;
+  &lt;a class="boto" href="#"&gt;Segueix&lt;/a&gt;
+&lt;/p&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Sense <code>inline-block</code>, el <code>width</code> dels enllaços no faria res.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>vertical-align</code> va a la imatge, no al paràgraf.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .etiqueta {
+    display: inline-block;
+    padding: 4px 10px;
+    margin-bottom: 6px;
+    border-radius: 999px;
+    background: #e0e7ff;
+  }
+  .boto {
+    display: inline-block;
+    width: 120px;
+    text-align: center;
+    padding: 8px 0;
+    background: #4338ca;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+  }
+  .avatar {
+    width: 32px;
+    border-radius: 50%;
+    vertical-align: middle;
+  }
+&lt;/style&gt;
+
+&lt;h2&gt;Dubte: com centro un div?&lt;/h2&gt;
+&lt;p&gt;&lt;img class="avatar" src="exemple/paisatge-quadrat.svg" alt=""&gt; Publicat per Pau Soler&lt;/p&gt;
+&lt;p&gt;
+  &lt;span class="etiqueta"&gt;CSS&lt;/span&gt;
+  &lt;span class="etiqueta"&gt;Disseny&lt;/span&gt;
+  &lt;span class="etiqueta"&gt;Principiant&lt;/span&gt;
+&lt;/p&gt;
+&lt;p&gt;
+  &lt;a class="boto" href="#"&gt;Respon&lt;/a&gt;
+  &lt;a class="boto" href="#"&gt;Segueix&lt;/a&gt;
+&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Les etiquetes i els botons continuen en fila, però ara respecten el padding, el marge i l'amplada, perquè són <code>inline-block</code>. Els dos botons fan exactament 120 píxels, i l'avatar queda centrat amb el text del costat en lloc de sobresortir per dalt.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què accepta un element <code>inline-block</code> que un <code>inline</code> no accepta?</legend>
+          <label><input type="radio" name="q1" value="a"> Color de text</label>
+          <label><input type="radio" name="q1" value="b"> <code>width</code> i <code>height</code></label>
+          <label><input type="radio" name="q1" value="c"> Enllaços</label>
+          <p class="explicacio">També els marges i el padding verticals funcionen com en un bloc.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. D'on surt l'espai petit entre dos elements <code>inline-block</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> D'un marge per defecte</label>
+          <label><input type="radio" name="q2" value="b"> De l'espai en blanc de l'HTML entre les etiquetes</label>
+          <label><input type="radio" name="q2" value="c"> D'un error del navegador</label>
+          <p class="explicacio">Es dibuixa com un espai de text.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>3. Quin és el valor per defecte de <code>vertical-align</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>middle</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>top</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>baseline</code></label>
+          <p class="explicacio">Per això les imatges deixen un espai a sota.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Serveix <code>vertical-align: middle</code> per centrar un <code>&lt;div&gt;</code> dins d'un altre?</legend>
+          <label><input type="radio" name="q4" value="a"> Sí</label>
+          <label><input type="radio" name="q4" value="b"> No: només afecta elements en línia i cel·les de taula</label>
+          <p class="explicacio">Per centrar blocs, Flexbox o Grid.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/display">display</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/vertical-align">vertical-align</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

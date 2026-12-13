@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodiClar · Aprèn desenvolupament web, ben explicat</title>
+  <meta name="description" content="Cursos d'HTML, CSS i JavaScript en català, amb explicacions clares, exemples per provar i activitats amb correcció.">
+  <link rel="stylesheet" href="assets/css/estil.css">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script src="assets/js/temari.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body data-arrel="" data-pagina="inici">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <main id="contingut">
+    <section class="portada">
+      <div class="contenidor">
+        <h1>Aprèn desenvolupament web, ben explicat.</h1>
+        <p class="entradeta">Cursos complets d'HTML, CSS i JavaScript en català. Cada tema té una explicació directa, exemples que pots modificar al moment i activitats amb correcció automàtica.</p>
+        <div class="accions">
+          <a class="boto" href="cursos/html/01-introduccio/01-que-es-html.html">Comença per HTML</a>
+          <a class="boto boto-secundari" href="prova.html">Obre l'editor de codi</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contenidor" aria-labelledby="titol-cursos">
+      <h2 id="titol-cursos">Els cursos</h2>
+      <p>Et recomanem seguir-los en aquest ordre: primer l'estructura, després la presentació i finalment el comportament.</p>
+      <div class="graella-cursos">
+        <article class="targeta targeta-curs curs-html">
+          <span class="etiqueta-curs">Estructura</span>
+          <h3>HTML</h3>
+          <p>Text, enllaços, imatges, taules, formularis, semàntica, accessibilitat i APIs del navegador.</p>
+          <p class="xifres" data-xifres-curs="html"></p>
+          <a class="boto" href="cursos/html/index.html">Veure el curs d'HTML</a>
+        </article>
+        <article class="targeta targeta-curs curs-css">
+          <span class="etiqueta-curs">Presentació</span>
+          <h3>CSS</h3>
+          <p>Colors, tipografia, model de caixa, posicionament, Flexbox, Grid, disseny adaptable i animacions.</p>
+          <p class="xifres" data-xifres-curs="css"></p>
+          <a class="boto" href="cursos/css/index.html">Veure el curs de CSS</a>
+        </article>
+        <article class="targeta targeta-curs curs-js">
+          <span class="etiqueta-curs">Comportament</span>
+          <h3>JavaScript</h3>
+          <p>Variables, funcions, arrays, objectes, classes, DOM, esdeveniments, fetch, asincronia i mòduls.</p>
+          <p class="xifres" data-xifres-curs="js"></p>
+          <a class="boto" href="cursos/js/index.html">Veure el curs de JavaScript</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="contenidor" aria-labelledby="titol-metode">
+      <h2 id="titol-metode">Com funciona cada lliçó</h2>
+      <p>Totes les lliçons segueixen el mateix ordre, perquè sempre sàpigues on trobar cada cosa.</p>
+      <ol class="passos">
+        <li class="targeta">
+          <h3>Objectiu i explicació</h3>
+          <p>Què aprendràs i per què serveix, sense rodejos i amb exemples de codi comentats.</p>
+        </li>
+        <li class="targeta">
+          <h3>Prova-ho</h3>
+          <p>Un editor dins la lliçó per canviar el codi i veure el resultat a l'instant.</p>
+        </li>
+        <li class="targeta">
+          <h3>Errors típics</h3>
+          <p>Els errors més habituals, amb el codi incorrecte i la manera correcta de fer-ho.</p>
+        </li>
+        <li class="targeta">
+          <h3>Activitat i qüestionari</h3>
+          <p>Un exercici amb comprovació automàtica, pistes, solució comentada i preguntes de repàs.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="contenidor" aria-labelledby="titol-fonts">
+      <h2 id="titol-fonts">Informació verificada</h2>
+      <p>Cada lliçó es contrasta amb la documentació de referència <a href="https://developer.mozilla.org/en-US/">MDN Web Docs</a> abans de publicar-se, i enllaça a les pàgines oficials per si vols ampliar. Si un detall no està verificat, no es publica.</p>
+    </section>
+  </main>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

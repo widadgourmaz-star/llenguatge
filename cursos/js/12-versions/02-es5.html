@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ES5 · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="ES5 (2009) va ser la versió de JavaScript durant sis anys i encara la trobaràs en molt de codi. Què va portar (mode estricte, JSON, mètodes d&#x27;array i d&#x27;objecte, bind) i com s&#x27;escrivia el codi abans d&#x27;ES6: var, funcions constructores, prototype i el patró IIFE.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-12-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>ES5</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="55"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Saber què va portar ES5 i per què va ser important.</li>
+          <li>Entendre què fa el mode estricte (<code>"use strict"</code>).</li>
+          <li>Reconèixer com s'escrivia el codi abans d'ES6: <code>var</code>, funcions constructores, <code>prototype</code> i IIFE.</li>
+          <li>Poder llegir i mantenir codi escrit en ES5.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">ES5: el JavaScript de 2009 a 2015</h2>
+      <p>Després de deu anys amb ES3 i de l'abandonament d'ES4, el <strong>desembre de 2009</strong> es va publicar <strong>ES5</strong> (i una revisió, ES5.1, el 2011). No canviava la manera d'escriure JavaScript, però hi afegia moltes eines útils i un <strong>mode estricte</strong>.</p>
+      <p>Fins a ES6, aquest era el JavaScript de tots els navegadors. Per això encara el trobaràs en tutorials antics, en biblioteques com jQuery i en molts projectes que mantenen les empreses.</p>
+      <h2 id="strict">El mode estricte</h2>
+      <p>Si un script o una funció comença amb la directiva <strong><code>"use strict";</code></strong>, s'executa en <strong>mode estricte</strong>: algunes coses que abans fallaven en silenci passen a donar errors.</p>
+      <pre><code>"use strict";
+
+nota = 7;           // ReferenceError: nota is not defined (sense mode estricte, crearia una global)
+
+function f() {
+  return this;
+}
+f();                // undefined (sense mode estricte, seria window)</code></pre>
+      <p>El mode estricte també prohibeix, entre d'altres:</p>
+      <ul>
+        <li>Paràmetres repetits: <code>function f(a, a) {}</code>.</li>
+        <li>La instrucció <code>with</code>.</li>
+        <li>Els números octals antics com <code>010</code>.</li>
+        <li>Esborrar coses que no es poden esborrar (<code>delete Object.prototype</code>).</li>
+      </ul>
+      <p>Avui, els <strong>mòduls</strong> i les <strong>classes</strong> ja funcionen sempre en mode estricte, i no cal escriure-ho.</p>
+      <h2 id="novetats">Les novetats d'ES5</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Grup</th><th>Novetats</th></tr></thead>
+  <tbody>
+    <tr><td>JSON</td><td>l'objecte <code>JSON</code>, amb <code>JSON.parse</code> i <code>JSON.stringify</code></td></tr>
+    <tr><td>Arrays</td><td><code>Array.isArray</code>, <code>forEach</code>, <code>map</code>, <code>filter</code>, <code>reduce</code>, <code>reduceRight</code>, <code>every</code>, <code>some</code>, <code>indexOf</code>, <code>lastIndexOf</code></td></tr>
+    <tr><td>Objectes</td><td><code>Object.keys</code>, <code>Object.create</code>, <code>Object.defineProperty</code>, <code>Object.getPrototypeOf</code>, <code>Object.freeze</code>, <code>Object.seal</code></td></tr>
+    <tr><td>Funcions</td><td><code>Function.prototype.bind</code></td></tr>
+    <tr><td>Textos</td><td><code>trim()</code> i accedir als caràcters amb <code>[ ]</code>: <code>"hola"[0]</code></td></tr>
+    <tr><td>Dates</td><td><code>Date.now()</code> i <code>toISOString()</code></td></tr>
+    <tr><td>Sintaxi</td><td><em>getters</em> i <em>setters</em> (<code>get</code> i <code>set</code>) als objectes, una coma després de l'última propietat d'un objecte, paraules reservades com a nom de propietat (<code>obj.class</code>)</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Abans d'ES5, per recórrer o filtrar un array calia un bucle <code>for</code>, i per llegir JSON, una biblioteca. Moltes d'aquestes novetats ja les has fet servir al curs.</p>
+      <h2 id="estil">Com s'escrivia el codi en ES5</h2>
+      <p>Sense <code>let</code>, <code>const</code>, fletxes ni classes, el codi ES5 té un aspecte diferent. Aquestes són les formes que hi trobaràs:</p>
+      <p><strong>Només <code>var</code></strong>, amb àmbit de funció (no de bloc):</p>
+      <pre><code>for (var i = 0; i &lt; 3; i++) { }
+console.log(i);   // 3: i existeix fora del bucle</code></pre>
+      <p><strong>Funcions anònimes</strong> on avui hi hauria fletxes:</p>
+      <pre><code>var aprovats = alumnes.filter(function (a) {
+  return a.nota &gt;= 5;
+});</code></pre>
+      <p><strong>Concatenació</strong> en lloc de plantilles de text:</p>
+      <pre><code>var text = "Hola, " + nom + ". Tens un " + nota + ".";</code></pre>
+      <p><strong>Funcions constructores i <code>prototype</code></strong> en lloc de classes. Una funció cridada amb <code>new</code> crea un objecte, i els mètodes es posen al seu <code>prototype</code> perquè els comparteixin tots els objectes:</p>
+      <pre><code>function Alumne(nom, nota) {
+  this.nom = nom;
+  this.nota = nota;
+}
+
+Alumne.prototype.aprovat = function () {
+  return this.nota &gt;= 5;
+};
+
+var marta = new Alumne("Marta", 7);
+marta.aprovat();   // true</code></pre>
+      <p>És el que fa una <code>class</code> per dins: la sintaxi de classes d'ES6 crea exactament això.</p>
+      <p><strong><code>var self = this</code></strong> o <strong><code>bind</code></strong>, perquè dins d'una funció normal <code>this</code> canvia:</p>
+      <pre><code>function Comptador() {
+  this.valor = 0;
+  var self = this;
+  setInterval(function () {
+    self.valor++;      // amb this.valor no funcionaria
+  }, 1000);
+}</code></pre>
+      <p><strong>El patró IIFE</strong> (<em>Immediately Invoked Function Expression</em>) per simular mòduls: una funció que s'executa en el moment, perquè les seves variables no siguin globals, i que torna només el que vol fer públic:</p>
+      <pre><code>var Notes = (function () {
+  var notes = [];             // privada
+
+  function afegeix(n) {
+    notes.push(n);
+  }
+
+  function mitjana() {
+    var suma = notes.reduce(function (a, b) { return a + b; }, 0);
+    return suma / notes.length;
+  }
+
+  return { afegeix: afegeix, mitjana: mitjana };   // pública
+})();
+
+Notes.afegeix(7);
+Notes.mitjana();</code></pre>
+      <p>A la lliçó següent veuràs com ES6 va canviar tot això.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Treu la línia "use strict" i compara el resultat.</p>
+      <div class="editor" data-titol="Prova-ho: mode estricte" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  "use strict";
+
+  function quiSoc() {
+    return this;
+  }
+  console.log("this en una funció:", quiSoc());
+
+  try {
+    notaFinal = 8;
+    console.log("S'ha creat una global:", window.notaFinal);
+  } catch (error) {
+    console.log(error.name + ": " + error.message);
+  }
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Tot aquest codi és ES5. Fixa't en var, function, prototype i la IIFE.</p>
+      <div class="editor" data-titol="Prova-ho: codi ES5" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  function Alumne(nom, nota) {
+    this.nom = nom;
+    this.nota = nota;
+  }
+
+  Alumne.prototype.descripcio = function () {
+    return this.nom + ": " + this.nota;
+  };
+
+  var alumnes = [new Alumne("Marta", 7), new Alumne("Pau", 4.5), new Alumne("Laia", 9)];
+
+  alumnes.forEach(function (a) {
+    console.log(a.descripcio());
+  });
+
+  var notes = alumnes.map(function (a) { return a.nota; });
+  console.log("Totes aprovades?", notes.every(function (n) { return n &gt;= 5; }));
+  console.log("Claus:", Object.keys(alumnes[0]));
+  console.log("descripcio és pròpia?", alumnes[0].hasOwnProperty("descripcio"));
+
+  var Comptador = (function () {
+    var total = 0;
+    return {
+      suma: function () { total++; return total; }
+    };
+  })();
+  Comptador.suma();
+  console.log("Comptador:", Comptador.suma(), "| total des de fora:", typeof total);
+
+  var saluda = function () { return "Hola, " + this.nom; };
+  var saludaMarta = saluda.bind(alumnes[0]);
+  console.log(saludaMarta());
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Posar els mètodes dins del constructor</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>function Alumne(nom) {
+  this.nom = nom;
+  this.saluda = function () { ... };   // una còpia per objecte
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>function Alumne(nom) {
+  this.nom = nom;
+}
+Alumne.prototype.saluda = function () { ... };   // compartida</code></pre>
+          <p>Al <code>prototype</code>, tots els objectes comparteixen el mateix mètode.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Oblidar el new</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>var a = Alumne("Marta", 7);   // a és undefined</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>var a = new Alumne("Marta", 7);</code></pre>
+          <p>Sense <code>new</code>, la funció no crea cap objecte (i en mode no estricte, <code>this</code> és <code>window</code>).</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer servir this dins d'un callback</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>setTimeout(function () {
+  this.valor++;   // this no és l'objecte
+}, 1000);</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>var self = this;
+setTimeout(function () {
+  self.valor++;
+}, 1000);</code></pre>
+          <p>En ES5, guarda <code>this</code> en una variable o fes servir <code>bind</code>. En ES6, una fletxa.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>ES5 (2009) va afegir el mode estricte, <code>JSON</code>, els mètodes d'array (<code>forEach</code>, <code>map</code>, <code>filter</code>, <code>reduce</code>...), <code>Object.keys</code>, <code>bind</code> i <code>trim</code>.</li>
+          <li><code>"use strict"</code> converteix errors silenciosos en errors de veritat; els mòduls i les classes ja hi són sempre.</li>
+          <li>En ES5 només hi ha <code>var</code> i funcions anònimes; els textos es concatenen amb <code>+</code>.</li>
+          <li>Les "classes" d'ES5 són funcions constructores amb els mètodes al <code>prototype</code>.</li>
+          <li><code>var self = this</code> o <code>bind</code> resolen el problema de <code>this</code> als callbacks.</li>
+          <li>Les IIFE simulen mòduls: amaguen les variables i tornen només la part pública.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "(function(){ var a = new Alumne(&#39;Ona&#39;, 6); return a.nom === &#39;Ona&#39; &amp;&amp; a.nota === 6; })()", "missatge": "new Alumne(nom, nota) guarda el nom i la nota"},
+          {"js": "typeof Alumne.prototype.aprovat === &#39;function&#39; &amp;&amp; new Alumne(&#39;Ona&#39;, 5).aprovat() === true &amp;&amp; new Alumne(&#39;Nil&#39;, 4.9).aprovat() === false", "missatge": "aprovat() és al prototype i funciona (el 5 aprova)"},
+          {"js": "typeof Alumne.prototype.descripcio === &#39;function&#39; &amp;&amp; new Alumne(&#39;Ona&#39;, 6).descripcio() === &#39;Ona: 6 (aprovat)&#39; &amp;&amp; new Alumne(&#39;Nil&#39;, 3).descripcio() === &#39;Nil: 3 (suspès)&#39;", "missatge": "descripcio() és al prototype i torna el text correcte"},
+          {"js": "Object.keys(new Alumne(&#39;Ona&#39;, 6)).join() === &#39;nom,nota&#39;", "missatge": "Els mètodes no són propietats de cada objecte (són al prototype)"},
+          {"js": "(function(){ var n = nomsAprovats(alumnes); return Array.isArray(n) &amp;&amp; n.join() === &#39;Marta Vidal,Laia Puig&#39; &amp;&amp; nomsAprovats([new Alumne(&#39;Nil&#39;, 2)]).length === 0; })()", "missatge": "nomsAprovats torna els noms dels aprovats"},
+          {"consola": ["Marta Vidal: 7 (aprovat)", "Pau Soler: 4.5 (suspès)", "Laia Puig: 9 (aprovat)"], "exacte": true, "missatge": "La consola mostra la descripció dels tres alumnes"},
+          {"patro": ".filter(", "missatge": "Fas servir filter"},
+          {"patro": ".map(", "missatge": "Fas servir map"},
+          {"noConte": "=>", "missatge": "No fas servir fletxes"},
+          {"noConte": "let ", "missatge": "No fas servir let"},
+          {"noConte": "const ", "missatge": "No fas servir const"},
+          {"noConte": "class ", "missatge": "No fas servir class"},
+          {"noConte": "`", "missatge": "No fas servir plantilles de text"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Escriu-ho com el 2010</h3>
+        <p>Has d'afegir una funcionalitat a un projecte antic que només fa servir ES5. Escriu el codi <strong>sense</strong> <code>let</code>, <code>const</code>, fletxes (<code>=&gt;</code>), <code>class</code> ni plantilles de text (accents greus):</p>
+      <ol>
+        <li>Completa la funció constructora <code>Alumne(nom, nota)</code> perquè guardi <code>nom</code> i <code>nota</code> a l'objecte.</li>
+        <li>Afegeix a <code>Alumne.prototype</code> el mètode <code>aprovat()</code>, que torna <code>true</code> si la nota és 5 o més.</li>
+        <li>Afegeix a <code>Alumne.prototype</code> el mètode <code>descripcio()</code>, que torna un text com <strong>Marta Vidal: 7 (aprovat)</strong> o <strong>Pau Soler: 4.5 (suspès)</strong>.</li>
+        <li>Escriu la funció <code>nomsAprovats(alumnes)</code>, que torna un array amb els noms dels aprovats, fent servir <code>filter</code> i <code>map</code>.</li>
+      </ol>
+      <p>Al final, mostra a la consola la descripció de cada alumne de <code>alumnes</code>, en ordre.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  "use strict";
+
+  function Alumne(nom, nota) {
+
+  }
+
+  // 2. Alumne.prototype.aprovat
+
+
+  // 3. Alumne.prototype.descripcio
+
+
+  // 4. nomsAprovats(alumnes)
+
+
+  var alumnes = [
+    new Alumne("Marta Vidal", 7),
+    new Alumne("Pau Soler", 4.5),
+    new Alumne("Laia Puig", 9)
+  ];
+
+  // Mostra la descripció de cada alumne
+
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Al constructor: <code>this.nom = nom;</code> i <code>this.nota = nota;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>Alumne.prototype.aprovat = function () { return this.nota &gt;= 5; };</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>A <code>descripcio</code>, fes servir <code>this.aprovat()</code> i concatena: <code>this.nom + ": " + this.nota + (this.aprovat() ? " (aprovat)" : " (suspès)")</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 4</summary>
+          <div><p><code>nomsAprovats</code>: <code>return alumnes.filter(function (a) { return a.aprovat(); }).map(function (a) { return a.nom; });</code>. Per mostrar: <code>alumnes.forEach(function (a) { console.log(a.descripcio()); });</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  "use strict";
+
+  function Alumne(nom, nota) {
+    this.nom = nom;
+    this.nota = nota;
+  }
+
+  Alumne.prototype.aprovat = function () {
+    return this.nota &gt;= 5;
+  };
+
+  Alumne.prototype.descripcio = function () {
+    return this.nom + ": " + this.nota + (this.aprovat() ? " (aprovat)" : " (suspès)");
+  };
+
+  function nomsAprovats(alumnes) {
+    return alumnes
+      .filter(function (a) { return a.aprovat(); })
+      .map(function (a) { return a.nom; });
+  }
+
+  var alumnes = [
+    new Alumne("Marta Vidal", 7),
+    new Alumne("Pau Soler", 4.5),
+    new Alumne("Laia Puig", 9)
+  ];
+
+  alumnes.forEach(function (a) {
+    console.log(a.descripcio());
+  });
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> La funció constructora fa el paper del <code>constructor</code> d'una classe: amb <code>new</code>, <code>this</code> és l'objecte nou. Els mètodes van a <code>Alumne.prototype</code>, de manera que tots els alumnes els comparteixen i no són propietats pròpies de cada objecte (per això <code>Object.keys</code> només dona <code>nom</code> i <code>nota</code>). <code>filter</code>, <code>map</code> i <code>forEach</code> són d'ES5, però sense fletxes reben funcions anònimes amb <code>return</code>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. En quin any es va publicar ES5?</legend>
+          <label><input type="radio" name="q1" value="a"> 1999</label>
+          <label><input type="radio" name="q1" value="b"> 2009</label>
+          <label><input type="radio" name="q1" value="c"> 2015</label>
+          <label><input type="radio" name="q1" value="d"> 2005</label>
+          <p class="explicacio">ES5.1 és del 2011.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què passa en mode estricte amb <code>x = 5;</code> si <code>x</code> no està declarada?</legend>
+          <label><input type="radio" name="q2" value="a"> Es crea una variable global</label>
+          <label><input type="radio" name="q2" value="b"> ReferenceError</label>
+          <label><input type="radio" name="q2" value="c"> x val undefined</label>
+          <label><input type="radio" name="q2" value="d"> No passa res</label>
+          <p class="explicacio">Sense mode estricte, es crearia una global sense voler.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quin d'aquests mètodes va arribar amb ES5?</legend>
+          <label><input type="radio" name="q3" value="a"> Array.prototype.includes</label>
+          <label><input type="radio" name="q3" value="b"> Array.prototype.map</label>
+          <label><input type="radio" name="q3" value="c"> Array.prototype.at</label>
+          <label><input type="radio" name="q3" value="d"> Array.from</label>
+          <p class="explicacio">includes és d'ES2016, Array.from d'ES2015 i at d'ES2022.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. En ES5, on es posen els mètodes que comparteixen tots els objectes d'un constructor?</legend>
+          <label><input type="radio" name="q4" value="a"> Dins del constructor, amb this</label>
+          <label><input type="radio" name="q4" value="b"> A Constructor.prototype</label>
+          <label><input type="radio" name="q4" value="c"> A window</label>
+          <label><input type="radio" name="q4" value="d"> A Object.keys</label>
+          <p class="explicacio">És el que fan les classes per dins.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Per a què servia el patró IIFE?</legend>
+          <label><input type="radio" name="q5" value="a"> Per fer bucles</label>
+          <label><input type="radio" name="q5" value="b"> Per amagar variables i simular mòduls</label>
+          <label><input type="radio" name="q5" value="c"> Per crear classes</label>
+          <label><input type="radio" name="q5" value="d"> Per llegir JSON</label>
+          <p class="explicacio">Les variables de la funció no són globals.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode">MDN: Mode estricte</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain">MDN: Herència i cadena de prototips</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/IIFE">MDN: IIFE</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

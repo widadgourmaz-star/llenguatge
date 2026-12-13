@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessibilitat · Curs de CSS · CodiClar</title>
+  <meta name="description" content="El que el CSS pot fer (o espatllar) per a l&#x27;accessibilitat: contrast de text i de components, el focus visible i que no quedi tapat, no fer servir només el color, espaiat de text, amagar contingut correctament, el contingut generat, el mode de colors forçats i la mida dels objectius, amb els criteris WCAG de cada cosa.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-15-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Accessibilitat</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="55"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Comprovar el contrast del text i dels components (WCAG 1.4.3 i 1.4.11).</li>
+          <li>Fer un focus ben visible que no quedi tapat (2.4.7 i 2.4.11).</li>
+          <li>Amagar contingut de la manera correcta segons a qui l'amagues.</li>
+          <li>Fer que la pàgina funcioni amb espaiat de text i colors forçats.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="contrast">Contrast</h2>
+      <p>Ho vas veure al curs d'HTML (lliçó <a href="../../html/10-accessibilitat/06-contrast.html">Contrast</a>). En resum:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Criteri</th><th>Nivell</th><th>Relació mínima</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1.4.3</strong> Contrast (mínim): text normal</td><td>AA</td><td>4,5:1</td></tr>
+    <tr><td><strong>1.4.3</strong> Text gran (24px, o 18,66px en negreta)</td><td>AA</td><td>3:1</td></tr>
+    <tr><td><strong>1.4.11</strong> Contrast no textual: vores de camps, icones, indicadors de focus</td><td>AA</td><td>3:1</td></tr>
+    <tr><td><strong>1.4.6</strong> Contrast (millorat)</td><td>AAA</td><td>7:1</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Les eines de desenvolupador mostren la relació de contrast en triar un color, i també la trobaràs a la pestanya d'accessibilitat. Compte amb el text sobre imatges: el contrast canvia a cada punt de la foto.</p>
+      <h2 id="focus">El focus</h2>
+      <p>Qui navega amb el teclat necessita veure <strong>on és</strong>. El criteri <strong>2.4.7 Focus visible</strong> (AA) ho demana.</p>
+      <pre><code>/* MAI sense substitut */
+a:focus { outline: none; }
+
+/* Bé: un focus clar, només quan cal (teclat) */
+a:focus-visible {
+  outline: 3px solid #0f766e;
+  outline-offset: 2px;
+}</code></pre>
+      <p><code>outline</code> és millor que <code>border</code> per al focus: no ocupa espai i no mou res. <code>outline-offset</code> el separa una mica de l'element.</p>
+      <h3>Que no quedi tapat</h3>
+      <p>El criteri <strong>2.4.11 Focus no tapat (mínim)</strong> (AA, nou a WCAG 2.2) demana que l'element amb el focus no quedi <strong>completament</strong> amagat per contingut de la pàgina, com una capçalera fixa (<code>position: sticky</code> o <code>fixed</code>). La solució que proposen les WCAG és <code>scroll-padding</code>:</p>
+      <pre><code>html {
+  scroll-padding-top: 80px;   /* l'alçada de la capçalera fixa */
+}</code></pre>
+      <p>Ara, quan el navegador desplaça la pàgina per mostrar un element (amb el tabulador o un enllaç a un <code>#id</code>), deixa 80px lliures a dalt.</p>
+      <h2 id="color">No només el color</h2>
+      <p>El criteri <strong>1.4.1 Ús del color</strong> (A): el color no pot ser l'<strong>única</strong> manera de transmetre una informació. Exemples:</p>
+      <ul>
+        <li>Els enllaços dins d'un text han de tenir alguna cosa més que el color: normalment, el <strong>subratllat</strong>.</li>
+        <li>Un camp amb error: a més de la vora vermella, una icona i un missatge.</li>
+        <li>Un gràfic: a més dels colors, etiquetes o patrons.</li>
+      </ul>
+      <h2 id="espaiat">Espaiat de text</h2>
+      <p>El criteri <strong>1.4.12 Espaiat del text</strong> (AA): si una persona augmenta l'espaiat (amb una extensió o un full d'estils propi) fins a aquests valors, no s'ha de perdre contingut:</p>
+      <ul>
+        <li>Interlineat: 1,5 vegades la mida de la lletra.</li>
+        <li>Espai després dels paràgrafs: 2 vegades.</li>
+        <li>Espai entre lletres: 0,12 vegades.</li>
+        <li>Espai entre paraules: 0,16 vegades.</li>
+      </ul>
+      <p>Això es trenca sobretot amb <strong>alçades fixes</strong> en caixes de text i amb <code>overflow: hidden</code>. Fes servir <code>min-height</code> i deixa que el text creixi.</p>
+      <h2 id="amagar">Amagar contingut</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Vols amagar-ho...</th><th>Com</th></tr></thead>
+  <tbody>
+    <tr><td>A tothom</td><td><code>display: none</code>, <code>visibility: hidden</code> o l'atribut <code>hidden</code>. Els lectors de pantalla tampoc no ho llegeixen.</td></tr>
+    <tr><td>Només de la vista (però que el lector de pantalla ho llegeixi)</td><td>La classe «visualment amagat» (a sota).</td></tr>
+    <tr><td>Només del lector de pantalla (decoració)</td><td><code>aria-hidden="true"</code> a l'HTML. No és cosa de CSS.</td></tr>
+  </tbody>
+</table>
+</div>
+      <pre><code>.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}</code></pre>
+      <p>Útil per a etiquetes de botons amb icona, títols per a lectors de pantalla o enllaços «Salta al contingut». No facis servir <code>opacity: 0</code> ni <code>font-size: 0</code> per a això: tenen efectes estranys.</p>
+      <h2 id="generat">Contingut generat</h2>
+      <p>El text de <code>::before</code> i <code>::after</code> (<code>content: "Nou"</code>) <strong>el llegeixen</strong> molts lectors de pantalla, però no es pot seleccionar ni copiar, i si el CSS no es carrega, desapareix. Fes-lo servir per a decoració o informació repetida; la informació important, a l'HTML.</p>
+      <h2 id="forced">Colors forçats</h2>
+      <p>Algunes persones fan servir el <strong>mode de contrast</strong> de Windows: el navegador substitueix els teus colors pels del sistema. Es detecta amb <code>@media (forced-colors: active)</code> (tots els navegadors principals des del 2022). Dos consells:</p>
+      <ul>
+        <li>Els <strong>fons</strong> i les <strong>ombres</strong> (<code>box-shadow</code>) desapareixen: un botó que només es distingeix pel fons deixa de semblar un botó. Afegeix-li una vora (pot ser transparent: en aquest mode es pinta).</li>
+        <li>Si fas el focus amb <code>box-shadow</code>, afegeix-hi <code>outline: 2px solid transparent</code>: en colors forçats l'<code>outline</code> es veu.</li>
+      </ul>
+      <h2 id="objectius">Mida dels objectius</h2>
+      <p>El criteri <strong>2.5.8 Mida de l'objectiu (mínim)</strong> (AA) demana que els botons i enllaços (excepte els que van dins d'un text) facin almenys <strong>24×24 píxels CSS</strong>, o que hi hagi prou espai al voltant. Ho vas veure al mòdul de components.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Fes clic a la vista prèvia i prem el tabulador: amb <code>scroll-padding-top</code>, els enllaços de més avall no queden tapats per la capçalera fixa. Treu-lo i torna-ho a provar.</p>
+      <div class="editor" data-titol="Prova-ho: focus i scroll-padding">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  html {
+    scroll-padding-top: 60px;
+  }
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    padding: 12px;
+    background: #134e4a;
+    color: white;
+  }
+  p {
+    margin: 0;
+    padding: 24px 12px;
+  }
+  a:focus-visible {
+    outline: 3px solid #0f766e;
+    outline-offset: 2px;
+  }
+&lt;/style&gt;
+
+&lt;header&gt;Capçalera fixa&lt;/header&gt;
+&lt;p&gt;&lt;a href="#"&gt;Enllaç 1&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="#"&gt;Enllaç 2&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="#"&gt;Enllaç 3&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="#"&gt;Enllaç 4&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="#"&gt;Enllaç 5&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="#"&gt;Enllaç 6&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="#"&gt;Enllaç 7&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="#"&gt;Enllaç 8&lt;/a&gt;&lt;/p&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Treure el focus</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>*:focus { outline: none; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>:focus-visible { outline: 3px solid #0f766e; outline-offset: 2px; }</code></pre>
+          <p>Sense focus visible, amb el teclat no saps on ets (2.4.7).</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Enllaços només de color</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>p a { color: #0f766e; text-decoration: none; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>p a { color: #0f766e; text-decoration: underline; }</code></pre>
+          <p>El color no pot ser l'única pista (1.4.1).</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Alçada fixa en text</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.targeta p { height: 3em; overflow: hidden; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.targeta p { min-height: 3em; }</code></pre>
+          <p>Amb més espaiat (1.4.12), el text es tallaria.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Amagar etiquetes amb display: none</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.etiqueta { display: none; }   /* i el botó amb icona es queda sense nom */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.etiqueta { /* classe .sr-only */ }</code></pre>
+          <p><code>display: none</code> l'amaga també al lector de pantalla.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Informació important al ::before</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.preu::before { content: "Oferta: "; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p class="preu"&gt;&lt;strong&gt;Oferta:&lt;/strong&gt; 10 €&lt;/p&gt;</code></pre>
+          <p>El contingut generat no es pot copiar i desapareix sense CSS.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Contrast: 4,5:1 per al text (1.4.3), 3:1 per al text gran i els components (1.4.11).</li>
+          <li>Mai <code>outline: none</code> sense substitut; <code>:focus-visible</code> amb un <code>outline</code> clar (2.4.7).</li>
+          <li><code>scroll-padding-top</code> perquè el focus no quedi sota una capçalera fixa (2.4.11).</li>
+          <li>El color no és l'única pista (1.4.1): subratlla els enllaços del text.</li>
+          <li>Sense alçades fixes en text (1.4.12). <code>.sr-only</code> per amagar només de la vista.</li>
+          <li>En colors forçats, fons i ombres desapareixen: vores i <code>outline</code> transparents.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ["a:focus", "*:focus", ":focus"], "propietat": "outline-style", "valor": "none", "cap": true, "missatge": "Sense outline: none al focus"},
+          {"css": "a:focus-visible", "propietat": "outline-style", "valor": "solid", "missatge": "a:focus-visible amb outline: 3px solid #0f766e (estil)"},
+          {"css": "a:focus-visible", "propietat": "outline-width", "valor": "3px", "missatge": "a:focus-visible amb outline: 3px solid #0f766e (gruix)"},
+          {"css": "a:focus-visible", "propietat": "outline-color", "valor": "#0f766e", "missatge": "a:focus-visible amb outline: 3px solid #0f766e (color)"},
+          {"css": "a:focus-visible", "propietat": "outline-offset", "valor": "2px", "missatge": "a:focus-visible amb outline-offset: 2px"},
+          {"css": "html", "propietat": ["scroll-padding-top", "scroll-padding-block-start", "scroll-padding"], "valor": "80px", "missatge": "html amb scroll-padding-top: 80px"},
+          {"css": ".contingut a", "propietat": ["text-decoration-line", "text-decoration"], "valor": "underline", "missatge": ".contingut a amb text-decoration: underline"},
+          {"css": ".sr-only", "propietat": "position", "valor": "absolute", "missatge": ".sr-only amb position: absolute"},
+          {"css": ".sr-only", "propietat": "width", "valor": "1px", "missatge": ".sr-only amb width: 1px"},
+          {"css": ".sr-only", "propietat": "height", "valor": "1px", "missatge": ".sr-only amb height: 1px"},
+          {"css": ".sr-only", "propietat": "overflow", "valor": "hidden", "missatge": ".sr-only amb overflow: hidden"},
+          {"css": ".sr-only", "propietat": "clip-path", "valor": "inset(50%)", "missatge": ".sr-only amb clip-path: inset(50%)"},
+          {"css": ".sr-only", "propietat": "white-space", "valor": "nowrap", "missatge": ".sr-only amb white-space: nowrap"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">Fes accessible la web de la biblioteca</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li>Treu la regla <code>a:focus { outline: none; }</code> i crea <code>a:focus-visible</code> amb <code>outline: 3px solid #0f766e</code> i <code>outline-offset: 2px</code>.</li>
+  <li><code>html</code>: <code>scroll-padding-top: 80px</code> (la capçalera fixa fa uns 80px).</li>
+  <li><code>.contingut a</code>: <code>text-decoration: underline</code>.</li>
+  <li><code>.sr-only</code>: <code>position: absolute</code>, <code>width: 1px</code>, <code>height: 1px</code>, <code>overflow: hidden</code>, <code>clip-path: inset(50%)</code> i <code>white-space: nowrap</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+    padding: 8px 16px;
+    background: #134e4a;
+    color: white;
+  }
+  header a {
+    color: white;
+  }
+  a:focus {
+    outline: none;
+  }
+  .contingut {
+    padding: 16px;
+  }
+  .contingut a {
+    color: #0f766e;
+    text-decoration: none;
+  }
+  .cerca {
+    padding: 6px 10px;
+    border: 1px solid white;
+    border-radius: 6px;
+    background: none;
+    color: white;
+  }
+&lt;/style&gt;
+
+&lt;header&gt;
+  &lt;strong&gt;Biblioteca&lt;/strong&gt;
+  &lt;a href="#horari"&gt;Horari&lt;/a&gt;
+  &lt;a href="#normes"&gt;Normes&lt;/a&gt;
+  &lt;button class="cerca" type="button"&gt;🔍&lt;span class="sr-only"&gt;Cerca al catàleg&lt;/span&gt;&lt;/button&gt;
+&lt;/header&gt;
+&lt;main class="contingut"&gt;
+  &lt;h1&gt;Biblioteca de l'institut&lt;/h1&gt;
+  &lt;p&gt;Pots consultar el &lt;a href="#"&gt;catàleg en línia&lt;/a&gt; i reservar llibres des de casa.&lt;/p&gt;
+  &lt;h2 id="horari"&gt;Horari&lt;/h2&gt;
+  &lt;p&gt;De dilluns a divendres, de 8:00 a 17:00.&lt;/p&gt;
+  &lt;h2 id="normes"&gt;Normes&lt;/h2&gt;
+  &lt;p&gt;Silenci a la sala de lectura. Els préstecs duren dues setmanes i es poden &lt;a href="#"&gt;renovar en línia&lt;/a&gt;.&lt;/p&gt;
+&lt;/main&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>L'<code>outline</code> verd no es veuria sobre la capçalera fosca: pots afegir <code>header a:focus-visible { outline-color: white; }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Ara mateix, el text «Cerca al catàleg» es veu al costat de la lupa: amb <code>.sr-only</code> deixarà de veure's però el lector de pantalla el llegirà com a nom del botó.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Per provar el focus, fes clic a la vista prèvia i prem el tabulador.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 4</summary>
+          <div><p>Prova els enllaços «Horari» i «Normes»: amb <code>scroll-padding-top</code>, el títol de la secció no queda sota la capçalera.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  html {
+    scroll-padding-top: 80px;
+  }
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+    padding: 8px 16px;
+    background: #134e4a;
+    color: white;
+  }
+  header a {
+    color: white;
+  }
+  a:focus-visible {
+    outline: 3px solid #0f766e;
+    outline-offset: 2px;
+  }
+  header a:focus-visible {
+    outline-color: white;   /* sobre el fons fosc, el verd no es veuria */
+  }
+  .contingut {
+    padding: 16px;
+  }
+  .contingut a {
+    color: #0f766e;
+    text-decoration: underline;
+  }
+  .cerca {
+    padding: 6px 10px;
+    border: 1px solid white;
+    border-radius: 6px;
+    background: none;
+    color: white;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+&lt;/style&gt;
+
+&lt;header&gt;
+  &lt;strong&gt;Biblioteca&lt;/strong&gt;
+  &lt;a href="#horari"&gt;Horari&lt;/a&gt;
+  &lt;a href="#normes"&gt;Normes&lt;/a&gt;
+  &lt;button class="cerca" type="button"&gt;🔍&lt;span class="sr-only"&gt;Cerca al catàleg&lt;/span&gt;&lt;/button&gt;
+&lt;/header&gt;
+&lt;main class="contingut"&gt;
+  &lt;h1&gt;Biblioteca de l'institut&lt;/h1&gt;
+  &lt;p&gt;Pots consultar el &lt;a href="#"&gt;catàleg en línia&lt;/a&gt; i reservar llibres des de casa.&lt;/p&gt;
+  &lt;h2 id="horari"&gt;Horari&lt;/h2&gt;
+  &lt;p&gt;De dilluns a divendres, de 8:00 a 17:00.&lt;/p&gt;
+  &lt;h2 id="normes"&gt;Normes&lt;/h2&gt;
+  &lt;p&gt;Silenci a la sala de lectura. Els préstecs duren dues setmanes i es poden &lt;a href="#"&gt;renovar en línia&lt;/a&gt;.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Ara, amb el teclat es veu clarament on és el focus (en blanc a la capçalera, perquè el verd no tindria prou contrast sobre el fons fosc: criteri 1.4.11) i, en saltar a una secció, el títol no queda sota la capçalera. Els enllaços del text es distingeixen també pel subratllat, no només pel color. I el botó de cerca mostra només la lupa, però el lector de pantalla l'anuncia com «Cerca al catàleg».</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin contrast mínim demana la WCAG 1.4.3 (AA) per al text normal?</legend>
+          <label><input type="radio" name="q1" value="a"> 3:1</label>
+          <label><input type="radio" name="q1" value="b"> 4,5:1</label>
+          <label><input type="radio" name="q1" value="c"> 7:1</label>
+          <p class="explicacio">3:1 és per al text gran i els components; 7:1 és AAA.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Una capçalera fixa tapa l'enllaç que té el focus. Quina propietat ho arregla?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>z-index</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>scroll-padding-top</code> a <code>html</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>overflow: hidden</code></label>
+          <p class="explicacio">És la tècnica que proposen les WCAG per al criteri 2.4.11.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>3. Com amagues un text de la vista però no del lector de pantalla?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>display: none</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>visibility: hidden</code></label>
+          <label><input type="radio" name="q3" value="c"> Amb la classe visualment amagat (<code>.sr-only</code>)</label>
+          <p class="explicacio">Les altres dues l'amaguen a tothom.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Per què és un problema <code>.caixa { height: 100px; overflow: hidden; }</code> amb text a dins?</legend>
+          <label><input type="radio" name="q4" value="a"> Si s'augmenta l'espaiat del text, es talla (1.4.12)</label>
+          <label><input type="radio" name="q4" value="b"> Perquè és lent</label>
+          <label><input type="radio" name="q4" value="c"> No és cap problema</label>
+          <p class="explicacio">Fes servir <code>min-height</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. En mode de colors forçats, un botó només es distingia pel color de fons. Què passa?</legend>
+          <label><input type="radio" name="q5" value="a"> Es veu igual</label>
+          <label><input type="radio" name="q5" value="b"> El fons desapareix i no sembla un botó: cal una vora</label>
+          <label><input type="radio" name="q5" value="c"> El navegador l'amaga</label>
+          <p class="explicacio">Una vora, encara que sigui transparent, es pinta en aquest mode.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/CSS_and_JavaScript">CSS i JavaScript accessibles (MDN)</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html">WCAG 2.4.11 Focus no tapat</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html">WCAG 1.4.12 Espaiat del text</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/forced-colors">forced-colors</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

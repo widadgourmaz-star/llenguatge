@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@supports · Curs de CSS · CodiClar</title>
+  <meta name="description" content="La regla @supports aplica CSS només si el navegador entén una propietat, un valor o un selector: la sintaxi, els operadors not, and i or, la funció selector(), i com fer millora progressiva, amb una versió que funciona a tot arreu i una de millor per als navegadors que ho permeten.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-13-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>@supports</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Escriure una consulta <code>@supports</code> per a una propietat i un valor.</li>
+          <li>Combinar condicions amb <code>not</code>, <code>and</code> i <code>or</code>, i provar selectors amb <code>selector()</code>.</li>
+          <li>Saber quan n'hi ha prou amb la cascada i quan cal <code>@supports</code>.</li>
+          <li>Aplicar la millora progressiva: base per a tothom, millora per a qui la suporta.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">Què és @supports</h2>
+      <p>Quan un navegador troba una declaració que no entén, simplement <strong>la ignora</strong>. <code>@supports</code> aprofita això per preguntar-li: «entens això?». Si la resposta és sí, aplica el CSS de dins; si no, el salta.</p>
+      <pre><code>@supports (display: grid) {
+  .galeria {
+    display: grid;
+  }
+}</code></pre>
+      <p>Es diu una <strong>consulta de característiques</strong> (<em>feature query</em>). Funciona a tots els navegadors des del 2015. Fixa't que es pregunta per una <strong>característica concreta</strong>, no per quin navegador és: és molt més fiable que intentar endevinar-ho.</p>
+      <h2 id="sintaxi">La sintaxi</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Forma</th><th>Exemple</th><th>Es compleix si...</th></tr></thead>
+  <tbody>
+    <tr><td>Declaració</td><td><code>@supports (gap: 1rem)</code></td><td>El navegador entén aquesta propietat <strong>amb aquest valor</strong>. Sempre entre parèntesis.</td></tr>
+    <tr><td><code>not</code></td><td><code>@supports not (display: grid)</code></td><td><strong>No</strong> l'entén.</td></tr>
+    <tr><td><code>and</code></td><td><code>@supports (display: grid) and (gap: 1rem)</code></td><td>Les entén <strong>totes dues</strong>.</td></tr>
+    <tr><td><code>or</code></td><td><code>@supports (backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))</code></td><td>N'entén <strong>almenys una</strong>.</td></tr>
+    <tr><td><code>selector()</code></td><td><code>@supports selector(:has(img))</code></td><td>Entén aquest <strong>selector</strong>.</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Si barreges <code>and</code> i <code>or</code>, has de posar parèntesis per dir l'ordre; si no, tota la regla és invàlida i s'ignora:</p>
+      <pre><code>@supports (display: grid) and ((gap: 1rem) or (grid-gap: 1rem)) { ... }</code></pre>
+      <h2 id="cascada">Quan no cal @supports</h2>
+      <p>Si només és <strong>una</strong> declaració, la cascada ja fa la feina: escriu primer la versió antiga i després la nova. El navegador que no entén la segona es queda amb la primera.</p>
+      <pre><code>.capcalera {
+  background: #134e4a;                       /* per a tothom */
+  background: color-mix(in srgb, #134e4a 80%, black);   /* si l'entén, guanya */
+}</code></pre>
+      <p><code>@supports</code> és útil quan <strong>diverses</strong> declaracions depenen d'una de sola: per exemple, si fas servir <code>subgrid</code>, també canvies el <code>display</code> i les files que ocupa cada targeta. Sense <code>subgrid</code>, aquests altres canvis espatllarien el disseny.</p>
+      <h2 id="millora">Millora progressiva</h2>
+      <p>La idea és:</p>
+      <ol>
+        <li>Escriu una versió <strong>base</strong> que funcioni a tots els navegadors i sigui correcta, encara que sigui més senzilla.</li>
+        <li>Dins de <code>@supports</code>, afegeix la <strong>millora</strong> per als navegadors que la permetin.</li>
+      </ol>
+      <p>Ningú es queda sense poder fer servir la pàgina; alguns la veuen una mica millor.</p>
+      <div class="caixa caixa-nota">
+Des de JavaScript es pot fer la mateixa pregunta amb <code>CSS.supports("display", "grid")</code> o <code>CSS.supports("selector(:has(a))")</code>, que retornen <code>true</code> o <code>false</code>.
+</div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Cada línia només es posa verda si el navegador entén la característica. Canvia les condicions: inventa't una propietat (<code>(color-invent: red)</code>), prova <code>not</code>, o un selector que no existeixi.</p>
+      <div class="editor" data-titol="Prova-ho: què entén el teu navegador">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  li {
+    margin: 4px 0;
+    padding: 6px 10px;
+    border-radius: 4px;
+    background: #fee2e2;
+  }
+  li::after {
+    content: " · no";
+  }
+  @supports (display: grid) {
+    .grid { background: #bbf7d0; }
+    .grid::after { content: " · sí"; }
+  }
+  @supports (grid-template-rows: subgrid) {
+    .subgrid { background: #bbf7d0; }
+    .subgrid::after { content: " · sí"; }
+  }
+  @supports selector(:has(a)) {
+    .has { background: #bbf7d0; }
+    .has::after { content: " · sí"; }
+  }
+  @supports (color-invent: red) {
+    .invent { background: #bbf7d0; }
+    .invent::after { content: " · sí"; }
+  }
+&lt;/style&gt;
+
+&lt;ul&gt;
+  &lt;li class="grid"&gt;display: grid&lt;/li&gt;
+  &lt;li class="subgrid"&gt;grid-template-rows: subgrid&lt;/li&gt;
+  &lt;li class="has"&gt;selector(:has(a))&lt;/li&gt;
+  &lt;li class="invent"&gt;color-invent: red (no existeix)&lt;/li&gt;
+&lt;/ul&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Declaració sense parèntesis</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>@supports display: grid { ... }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>@supports (display: grid) { ... }</code></pre>
+          <p>La condició va entre parèntesis.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>and i or sense parèntesis</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>@supports (a: b) and (c: d) or (e: f) { ... }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>@supports (a: b) and ((c: d) or (e: f)) { ... }</code></pre>
+          <p>Si no, la regla és invàlida i s'ignora tota.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Preguntar només per la propietat</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>@supports (grid-template-rows) { ... }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>@supports (grid-template-rows: subgrid) { ... }</code></pre>
+          <p>Cal una propietat <strong>i</strong> un valor.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Posar la versió base dins de not</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>@supports not (display: grid) { .galeria { float: left; } }
+/* un navegador molt antic que no entén @supports no veu la base */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.galeria .foto { float: left; }   /* base, a fora */
+@supports (display: grid) { ... }   /* millora */</code></pre>
+          <p>La base, sempre fora de <code>@supports</code>.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>@supports (propietat: valor) { ... }</code> aplica CSS només si el navegador l'entén.</li>
+          <li><code>not</code>, <code>and</code>, <code>or</code> (amb parèntesis si es barregen) i <code>selector()</code> per als selectors.</li>
+          <li>Pregunta per característiques, no per navegadors.</li>
+          <li>Per a una sola declaració, n'hi ha prou amb la cascada: primer l'antiga, després la nova.</li>
+          <li>Millora progressiva: una base per a tothom, fora de <code>@supports</code>; la millora, a dins.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".targeta", "propietat": "display", "valor": "flex", "missatge": "Base: .targeta amb display: flex"},
+          {"css": ".targeta", "propietat": "flex-direction", "valor": "column", "missatge": "Base: .targeta amb flex-direction: column"},
+          {"css": ".targeta .boto", "propietat": ["margin-top", "margin-block-start"], "valor": "auto", "missatge": "Base: .targeta .boto amb margin-top: auto"},
+          {"css": ".targeta", "suports": "subgrid", "propietat": "display", "valor": "grid", "missatge": "@supports (grid-template-rows: subgrid) amb .targeta { display: grid }"},
+          {"css": ".targeta", "suports": "subgrid", "propietat": "grid-row-start", "valor": "span 3", "missatge": "@supports amb .targeta { grid-row: span 3 }"},
+          {"css": ".targeta", "suports": "subgrid", "propietat": "grid-template-rows", "valor": "subgrid", "missatge": "@supports amb .targeta { grid-template-rows: subgrid }"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">Les targetes de tallers, alineades amb subgrid</h3>
+        <p>Cada targeta té un títol, un text i un botó. Com que els textos tenen llargades diferents, els botons queden a alçades diferents. Arregla-ho en dues capes.</p>
+      <p><strong>Enunciat:</strong>
+<ol>
+  <li><strong>Base</strong> (fora de <code>@supports</code>): <code>.targeta</code> amb <code>display: flex</code> i <code>flex-direction: column</code>, i <code>.targeta .boto</code> amb <code>margin-top: auto</code> (així el botó baixa al final de la targeta).</li>
+  <li><strong>Millora</strong>: dins de <code>@supports (grid-template-rows: subgrid)</code>, <code>.targeta</code> amb <code>display: grid</code>, <code>grid-row: span 3</code> i <code>grid-template-rows: subgrid</code> (així també els títols i els textos queden alineats entre targetes).</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    padding: 16px;
+  }
+  .targetes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+  }
+  .targeta {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+  }
+  .targeta h3 {
+    margin: 0;
+  }
+  .targeta p {
+    margin: 0;
+  }
+  .boto {
+    justify-self: start;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: #0f766e;
+    color: white;
+    text-decoration: none;
+  }
+&lt;/style&gt;
+
+&lt;div class="targetes"&gt;
+  &lt;article class="targeta"&gt;
+    &lt;h3&gt;Web&lt;/h3&gt;
+    &lt;p&gt;HTML i CSS.&lt;/p&gt;
+    &lt;a class="boto" href="#"&gt;M'apunto&lt;/a&gt;
+  &lt;/article&gt;
+  &lt;article class="targeta"&gt;
+    &lt;h3&gt;Seguretat informàtica a casa&lt;/h3&gt;
+    &lt;p&gt;Contrasenyes, verificació en dos passos i còpies de seguretat, amb exemples reals.&lt;/p&gt;
+    &lt;a class="boto" href="#"&gt;M'apunto&lt;/a&gt;
+  &lt;/article&gt;
+  &lt;article class="targeta"&gt;
+    &lt;h3&gt;Xarxes&lt;/h3&gt;
+    &lt;p&gt;Configura un router des de zero.&lt;/p&gt;
+    &lt;a class="boto" href="#"&gt;M'apunto&lt;/a&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>La base pot anar a la mateixa regla <code>.targeta</code> que ja hi ha.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>La consulta és <code>@supports (grid-template-rows: subgrid) { ... }</code>, amb una regla <code>.targeta</code> a dins.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Amb subgrid, el <code>gap</code> de 16px de <code>.targetes</code> també separa el títol, el text i el botó: si el vols més petit, posa <code>row-gap: 8px</code> a la targeta dins de <code>@supports</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    padding: 16px;
+  }
+  .targetes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+  }
+  .targeta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+  }
+  .targeta h3 {
+    margin: 0;
+  }
+  .targeta p {
+    margin: 0;
+  }
+  .targeta .boto {
+    margin-top: auto;
+  }
+  .boto {
+    align-self: flex-start;
+    justify-self: start;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: #0f766e;
+    color: white;
+    text-decoration: none;
+  }
+  @supports (grid-template-rows: subgrid) {
+    .targeta {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: 8px;
+    }
+  }
+&lt;/style&gt;
+
+&lt;div class="targetes"&gt;
+  &lt;article class="targeta"&gt;
+    &lt;h3&gt;Web&lt;/h3&gt;
+    &lt;p&gt;HTML i CSS.&lt;/p&gt;
+    &lt;a class="boto" href="#"&gt;M'apunto&lt;/a&gt;
+  &lt;/article&gt;
+  &lt;article class="targeta"&gt;
+    &lt;h3&gt;Seguretat informàtica a casa&lt;/h3&gt;
+    &lt;p&gt;Contrasenyes, verificació en dos passos i còpies de seguretat, amb exemples reals.&lt;/p&gt;
+    &lt;a class="boto" href="#"&gt;M'apunto&lt;/a&gt;
+  &lt;/article&gt;
+  &lt;article class="targeta"&gt;
+    &lt;h3&gt;Xarxes&lt;/h3&gt;
+    &lt;p&gt;Configura un router des de zero.&lt;/p&gt;
+    &lt;a class="boto" href="#"&gt;M'apunto&lt;/a&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Tots els navegadors veuen la base: cada targeta és una columna flex i el <code>margin-top: auto</code> envia el botó a baix, així els botons queden alineats. Els navegadors que entenen <code>subgrid</code> (avui, tots els principals) van més enllà: cada targeta ocupa tres files de la graella del pare i les fa servir per al títol, el text i el botó, de manera que els textos també comencen a la mateixa alçada encara que un títol ocupi dues línies. Si un navegador no l'entén, salta tot el bloc i la base continua funcionant.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què fa un navegador amb una regla dins de <code>@supports (propietat-inventada: 1)</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> L'aplica igualment</label>
+          <label><input type="radio" name="q1" value="b"> No l'aplica</label>
+          <label><input type="radio" name="q1" value="c"> Mostra un error a la pàgina</label>
+          <p class="explicacio">La condició no es compleix.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quina d'aquestes consultes és vàlida?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>@supports (a: 1) and (b: 2) or (c: 3)</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>@supports (a: 1) and ((b: 2) or (c: 3))</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>@supports a: 1</code></label>
+          <p class="explicacio">Barrejant <code>and</code> i <code>or</code> calen parèntesis, i la declaració sempre va entre parèntesis.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Vols fer servir un color nou amb una alternativa per a navegadors antics. Què és el més senzill?</legend>
+          <label><input type="radio" name="q3" value="a"> Dues declaracions seguides: primer l'antiga, després la nova</label>
+          <label><input type="radio" name="q3" value="b"> Detectar el navegador amb JavaScript</label>
+          <label><input type="radio" name="q3" value="c"> Fer dos fulls d'estil</label>
+          <p class="explicacio">La que no s'entén s'ignora; per a una sola declaració no cal <code>@supports</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Com es comprova si el navegador entén el selector <code>:has()</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>@supports (:has(a))</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>@supports selector(:has(a))</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>@media (:has)</code></label>
+          <p class="explicacio">Per a selectors hi ha la funció <code>selector()</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@supports">@supports</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Subgrid">Subgrid (MDN)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

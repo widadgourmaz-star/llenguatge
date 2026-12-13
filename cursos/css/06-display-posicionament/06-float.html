@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>float · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Com fer que el text envolti una imatge amb float, com aturar l&#x27;envoltament amb clear i com evitar que el contenidor «s&#x27;encongeixi» amb display: flow-root. També per què avui ja no es fa servir float per maquetar pàgines.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-06-06">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>float</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="30"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com fer que el text envolti una imatge.</li>
+          <li>Com fer que un element comenci per sota dels elements flotants amb <code>clear</code>.</li>
+          <li>Com fer que un contenidor inclogui els seus fills flotants.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="float">float: el text al voltant</h2>
+      <p><code>float</code> treu un element del flux normal i l'empeny a l'esquerra o a la dreta del seu contenidor. El text i els elements en línia que vénen després l'<strong>envolten</strong>, com en una revista.</p>
+      <pre><code>.foto {
+  float: right;          /* left | right | none */
+  width: 200px;
+  margin: 0 0 12px 16px; /* espai entre la foto i el text */
+}</code></pre>
+      <p>Valors: <code>left</code>, <code>right</code>, <code>none</code> (per defecte), i els lògics <code>inline-start</code> i <code>inline-end</code>.</p>
+      <div class="caixa caixa-nota"><p class="caixa-titol">float ja no serveix per maquetar</p><p>Fa anys, les columnes de les pàgines es feien amb <code>float</code>, i era complicat i fràgil. Avui, per col·locar blocs en files i columnes fes servir <strong>Flexbox</strong> i <strong>Grid</strong>. <code>float</code> queda per al que va ser pensat: text que envolta una imatge o una cita destacada.</p></div>
+      <h2 id="clear">clear: tornar a començar a sota</h2>
+      <p>Si un element no ha d'envoltar el flotant, sinó començar <strong>per sota</strong> d'aquest, fes servir <code>clear</code>:</p>
+      <pre><code>.peu {
+  clear: both;           /* left | right | both | none */
+}</code></pre>
+      <p><code>clear: left</code> baixa l'element per sota dels flotants de l'esquerra; <code>right</code>, dels de la dreta; <code>both</code>, de tots.</p>
+      <h2 id="contenidor">El contenidor que s'encongeix</h2>
+      <p>Com que el flotant ha sortit del flux, el seu contenidor no el compta per calcular l'alçada. Si la foto és més alta que el text, sobresurt per sota de la caixa (la vora o el fons de la caixa no l'inclouen).</p>
+      <p>La solució moderna és <code>display: flow-root</code> al contenidor: crea un nou context de format de bloc, que <strong>inclou</strong> els flotants.</p>
+      <pre><code>.article {
+  display: flow-root;
+}</code></pre>
+      <p>Abans es feia amb el truc «clearfix» (un <code>::after</code> amb <code>clear: both</code>) o amb <code>overflow: auto</code>. Si el trobes en codi antic, ja saps què fa; en codi nou, fes servir <code>flow-root</code>.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia <code>float: right</code> per <code>left</code>. Treu <code>display: flow-root</code> de <code>.article</code> i mira què passa amb la vora. Treu <code>clear: both</code> del peu.</p>
+      <div class="editor" data-titol="Prova-ho: float i clear">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    max-width: 32rem;
+  }
+  .article {
+    display: flow-root;
+    padding: 10px;
+    border: 2px solid #0f766e;
+  }
+  .foto {
+    float: right;
+    width: 140px;
+    margin: 0 0 8px 12px;
+  }
+  .peu {
+    clear: both;
+    color: #475569;
+  }
+&lt;/style&gt;
+
+&lt;div class="article"&gt;
+  &lt;img class="foto" src="exemple/paisatge-quadrat.svg" alt="Muntanya amb el sol al darrere"&gt;
+  &lt;p&gt;Divendres, l'alumnat de primer va pujar a la muntanya. Va fer sol tot el dia i el grup va arribar al cim abans de dinar.&lt;/p&gt;
+&lt;/div&gt;
+&lt;p class="peu"&gt;Text: Pau Soler&lt;/p&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Maquetar columnes amb float</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.menu { float: left; width: 25%; }
+.contingut { float: left; width: 75%; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.pagina { display: grid; grid-template-columns: 1fr 3fr; }</code></pre>
+          <p>Grid i Flexbox fan les columnes sense els problemes dels flotants.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>El flotant surt del contenidor</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.article { border: 1px solid; }  /* la foto sobresurt per sota */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.article { border: 1px solid; display: flow-root; }</code></pre>
+          <p>El contenidor no compta l'alçada dels flotants si no ho dius.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Flotant enganxat al text</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.foto { float: right; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.foto { float: right; margin: 0 0 12px 16px; }</code></pre>
+          <p>Sense marge, el text toca la imatge i costa de llegir.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>float: left | right</code> empeny l'element a un costat i el text l'envolta.</li>
+          <li><code>clear: both</code> fa que un element comenci per sota dels flotants.</li>
+          <li><code>display: flow-root</code> fa que el contenidor inclogui els flotants.</li>
+          <li>Per maquetar files i columnes, Flexbox i Grid, no <code>float</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".foto", "propietat": "float", "valors": ["left", "inline-start"], "missatge": ".foto amb float: left"},
+          {"css": ".foto", "propietat": ["margin-right", "margin-inline-end"], "valor": "16px", "missatge": ".foto amb margin-right: 16px"},
+          {"css": ".noticia", "propietat": "display", "valor": "flow-root", "missatge": ".noticia amb display: flow-root"},
+          {"css": ".signatura", "propietat": "clear", "valor": "both", "missatge": ".signatura amb clear: both"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">La notícia de la sortida a la muntanya</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>.foto</code>: <code>float: left</code> i <code>margin-right: 16px</code>.</li>
+  <li><code>.noticia</code>: <code>display: flow-root</code> (la vora ha d'incloure la foto).</li>
+  <li><code>.signatura</code>: <code>clear: both</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    max-width: 34rem;
+  }
+  .noticia {
+    padding: 10px;
+    border: 2px solid #16a34a;
+  }
+  .foto {
+    width: 150px;
+  }
+&lt;/style&gt;
+
+&lt;div class="noticia"&gt;
+  &lt;img class="foto" src="exemple/paisatge-quadrat.svg" alt="El cim de la muntanya un dia de sol"&gt;
+  &lt;h2&gt;Sortida de 1r a la muntanya&lt;/h2&gt;
+  &lt;p&gt;El grup va arribar al cim a les 12.&lt;/p&gt;
+&lt;/div&gt;
+&lt;p class="signatura"&gt;Text: Marta Vidal, 1r de DAW&lt;/p&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>El marge va al costat on hi ha el text: a la dreta de la foto.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>flow-root</code> és un valor de <code>display</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    max-width: 34rem;
+  }
+  .noticia {
+    display: flow-root;
+    padding: 10px;
+    border: 2px solid #16a34a;
+  }
+  .foto {
+    float: left;
+    width: 150px;
+    margin-right: 16px;
+  }
+  .signatura {
+    clear: both;
+  }
+&lt;/style&gt;
+
+&lt;div class="noticia"&gt;
+  &lt;img class="foto" src="exemple/paisatge-quadrat.svg" alt="El cim de la muntanya un dia de sol"&gt;
+  &lt;h2&gt;Sortida de 1r a la muntanya&lt;/h2&gt;
+  &lt;p&gt;El grup va arribar al cim a les 12.&lt;/p&gt;
+&lt;/div&gt;
+&lt;p class="signatura"&gt;Text: Marta Vidal, 1r de DAW&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> El títol i el text envolten la foto per la dreta, amb 16 píxels d'aire. Com que el text és més curt que la foto, sense <code>flow-root</code> la foto sortiria per sota de la vora verda; ara la vora la inclou. La signatura comença sempre per sota.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>1. Què fa <code>float: right</code> en una imatge?</legend>
+          <label><input type="radio" name="q1" value="a"> La posa a la dreta i el text l'envolta</label>
+          <label><input type="radio" name="q1" value="b"> La centra</label>
+          <label><input type="radio" name="q1" value="c"> L'amaga</label>
+          <p class="explicacio">L'element surt del flux i s'empeny cap a la dreta.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quina propietat fa que un element comenci per sota dels flotants?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>float: none</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>clear: both</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>display: block</code></label>
+          <p class="explicacio"><code>clear</code> no envolta: baixa l'element.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Quina és la manera moderna de fer que un contenidor inclogui els seus flotants?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>display: flow-root</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>float: both</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>height: 100%</code></label>
+          <p class="explicacio">Abans es feia amb el truc «clearfix».</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Per fer una pàgina de tres columnes avui, què és millor?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>float</code></label>
+          <label><input type="radio" name="q4" value="b"> Grid o Flexbox</label>
+          <label><input type="radio" name="q4" value="c"> <code>position: absolute</code></label>
+          <p class="explicacio"><code>float</code> va ser pensat per envoltar imatges amb text.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/float">float</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clear">clear</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Floats">Flotants (MDN Learn)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

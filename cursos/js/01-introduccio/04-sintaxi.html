@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sintaxi · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Les regles bàsiques per escriure JavaScript: valors literals i variables, operadors i expressions, paraules clau, noms vàlids (identificadors), majúscules i camelCase.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-01-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Sintaxi</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="40"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Distingir valors literals, variables, operadors i expressions.</li>
+          <li>Escriure noms de variables vàlids i saber per què altres no ho són.</li>
+          <li>Recordar que JavaScript distingeix majúscules i minúscules.</li>
+          <li>Fer servir l'estil camelCase per als noms.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que">Què és la sintaxi</h2>
+      <p>La <strong>sintaxi</strong> són les regles d'escriptura d'un llenguatge, com la gramàtica d'un idioma. Si te les saltes, el navegador no entén el codi i mostra un <code>SyntaxError</code> a la consola, sense executar res del script.</p>
+      <h2 id="valors">Valors: literals i variables</h2>
+      <p>Un programa treballa amb <strong>valors</strong>. N'hi ha de dos tipus:</p>
+      <ul>
+        <li><strong>Literals</strong>: valors escrits directament al codi.</li>
+        <li><strong>Variables</strong>: noms que guarden valors.</li>
+      </ul>
+      <pre><code>17          // un número
+3.5         // un número amb decimals: punt, no coma
+"Marta"     // un text (string), entre cometes dobles
+'Vidal'     // o simples
+`Hola`      // o accents greus (els veurem a la lliçó de strings)
+true        // un valor lògic (booleà): true o false</code></pre>
+      <p>Les <strong>variables</strong> es creen amb <code>let</code> o <code>const</code> (en parlarem a fons al mòdul següent):</p>
+      <pre><code>let edat = 17;
+const nom = "Marta";</code></pre>
+      <p>El signe <code>=</code> vol dir <strong>assignar</strong>: guarda el valor de la dreta a la variable de l'esquerra. No vol dir «és igual a».</p>
+      <h2 id="operadors">Operadors i expressions</h2>
+      <p>Els <strong>operadors</strong> fan operacions amb valors: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>... Una <strong>expressió</strong> és una combinació de valors, variables i operadors que es calcula i dona un resultat:</p>
+      <pre><code>5 * 10              // 50
+edat + 1            // 18
+"Marta" + " " + "Vidal"   // "Marta Vidal": amb textos, + els enganxa</code></pre>
+      <h2 id="clau">Paraules clau</h2>
+      <p>Les <strong>paraules clau</strong> (<em>keywords</em>) són paraules reservades del llenguatge que indiquen una acció: <code>let</code> i <code>const</code> creen variables, <code>if</code> pren decisions, <code>function</code> crea funcions, <code>return</code> torna un valor... No les pots fer servir com a noms de variable.</p>
+      <h2 id="identificadors">Identificadors: els noms</h2>
+      <p>Els noms de variables i funcions s'anomenen <strong>identificadors</strong>. Regles:</p>
+      <ul>
+        <li>Poden tenir lletres, xifres, <code>_</code> i <code>$</code>.</li>
+        <li><strong>No poden començar amb una xifra</strong>: <code>nota1</code> sí, <code>1nota</code> no.</li>
+        <li>No poden tenir espais ni guions: <code>primer-nom</code> es llegeix com «primer menys nom».</li>
+        <li>No poden ser paraules reservades: <code>let</code>, <code>const</code>, <code>if</code>, <code>class</code>, <code>return</code>, <code>function</code>...</li>
+      </ul>
+      <pre><code>let nomComplet;     // correcte
+let _intern;        // correcte
+let $preu;          // correcte
+let nota2;          // correcte
+
+let 2nota;          // SyntaxError: comença amb xifra
+let nom complet;    // SyntaxError: té un espai
+let primer-nom;     // SyntaxError: té un guió
+let class;          // SyntaxError: paraula reservada</code></pre>
+      <p>JavaScript accepta lletres de qualsevol idioma (<code>let preuAmbIVA</code> o fins i tot <code>let alçada</code>), però és millor fer servir només lletres sense accents: és més fàcil d'escriure en qualsevol teclat i és el costum habitual.</p>
+      <h2 id="majuscules">Majúscules i minúscules</h2>
+      <p>JavaScript <strong>distingeix majúscules i minúscules</strong>. <code>nom</code>, <code>Nom</code> i <code>NOM</code> són tres variables diferents, i <code>Let</code> no és una paraula clau (la paraula clau és <code>let</code>).</p>
+      <pre><code>let nom = "Pau";
+console.log(Nom);   // ReferenceError: Nom is not defined</code></pre>
+      <h2 id="camelcase">camelCase</h2>
+      <p>Quan un nom té diverses paraules, en JavaScript s'escriu en <strong>camelCase</strong>: la primera paraula en minúscules i les següents amb majúscula inicial, sense espais.</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Estil</th><th>Exemple</th><th>On es fa servir</th></tr></thead>
+  <tbody>
+    <tr><td>camelCase</td><td><code>nomComplet</code></td><td>Variables i funcions en JavaScript</td></tr>
+    <tr><td>PascalCase</td><td><code>AlumneNou</code></td><td>Classes en JavaScript</td></tr>
+    <tr><td>guions (kebab-case)</td><td><code>nom-complet</code></td><td>Classes CSS i noms de fitxer, mai en JavaScript</td></tr>
+    <tr><td>guions baixos (snake_case)</td><td><code>nom_complet</code></td><td>Vàlid, però poc habitual en JavaScript</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Ho trobaràs a tot arreu, començant pel mateix llenguatge: <code>getElementById</code>, <code>textContent</code>, <code>addEventListener</code>.</p>
+      <h2 id="espais">Espais i salts de línia</h2>
+      <p>JavaScript ignora els espais repetits i els salts de línia entre les peces del codi. Aquestes dues línies són iguals:</p>
+      <pre><code>let total=preu*quantitat;
+let total = preu * quantitat;</code></pre>
+      <p>Fes servir espais al voltant dels operadors: el codi es llegeix molt millor. Ho veurem a la guia d'estil.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia els valors de les variables i torna a executar.</p>
+      <div class="editor" data-titol="Prova-ho: literals, variables i expressions" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  let nom = "Marta";
+  let cognom = "Vidal";
+  let edat = 17;
+
+  console.log(nom + " " + cognom);
+  console.log(edat + 1);
+  console.log(5 * 10, 7 / 2, 3.5 + 1);
+  console.log(true, "un text", 42);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Aquest codi no s'executa gens: mira la consola. Canvia <code>primer-nom</code> per <code>primerNom</code> a les dues línies.</p>
+      <div class="editor" data-titol="Prova-ho: un error de sintaxi" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  console.log("Aquesta línia tampoc s'executa");
+  let primer-nom = "Pau";
+  console.log(primer-nom);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Arregla l'error canviant <code>Edat</code> per <code>edat</code>.</p>
+      <div class="editor" data-titol="Prova-ho: majúscules" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  let edat = 18;
+  console.log("L'edat és", edat);
+  console.log("L'any vinent tindrà", Edat + 1);
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Noms amb guions</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>let nota-final = 8;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>let notaFinal = 8;</code></pre>
+          <p>El guió és l'operador de restar.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Noms que comencen amb xifra</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>let 1rCurs = "DAW";</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>let primerCurs = "DAW";</code></pre>
+          <p>Un identificador no pot començar amb una xifra.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Decimals amb coma</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>let preu = 12,5;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>let preu = 12.5;</code></pre>
+          <p>Els decimals van amb punt. La coma té un altre significat (separa variables): aquí dona un SyntaxError.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Majúscules diferents</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>let nomAlumne = "Pau";
+console.log(nomalumne);</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>let nomAlumne = "Pau";
+console.log(nomAlumne);</code></pre>
+          <p><code>nomalumne</code> i <code>nomAlumne</code> són noms diferents: ReferenceError.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Paraula reservada com a nom</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>let class = "1r DAW";</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>let grup = "1r DAW";</code></pre>
+          <p><code>class</code> és una paraula clau.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Valors literals (<code>17</code>, <code>"Marta"</code>, <code>true</code>) i variables (<code>let</code>, <code>const</code>).</li>
+          <li><code>=</code> assigna; no compara.</li>
+          <li>Una expressió combina valors i operadors i dona un resultat.</li>
+          <li>Identificadors: lletres, xifres, <code>_</code> i <code>$</code>; no comencen amb xifra, sense espais ni guions, sense paraules reservades.</li>
+          <li>JavaScript distingeix majúscules i minúscules.</li>
+          <li>Noms en camelCase: <code>notaFinal</code>, <code>nomComplet</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors (de sintaxi ni de referència)"},
+          {"consola": "Marta Vidal té 17 anys", "exacte": true, "missatge": "La consola mostra «Marta Vidal té 17 anys»"},
+          {"js": "nomAlumne === &#39;Marta&#39; &amp;&amp; cognomAlumne === &#39;Vidal&#39; &amp;&amp; edatAlumne === 17", "missatge": "Existeixen les variables nomAlumne, cognomAlumne i edatAlumne amb els valors originals"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">Arregla els noms</h3>
+        <p>Aquest codi hauria d'escriure a la consola <strong>Marta Vidal té 17 anys</strong>, però té errors de sintaxi en els noms de les variables. Arregla'ls:</p>
+      <ul>
+        <li>Fes servir els noms <strong><code>nomAlumne</code></strong>, <strong><code>cognomAlumne</code></strong> i <strong><code>edatAlumne</code></strong> (camelCase).</li>
+        <li>No canviïs els valors ni el text que es mostra.</li>
+      </ul>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  let nom-alumne = "Marta";
+  let 1cognom = "Vidal";
+  let Edat_alumne = 17;
+
+  console.log(nom-alumne + " " + 1cognom + " té " + edatAlumne + " anys");
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>nom-alumne</code> té un guió (es llegeix com una resta) i <code>1cognom</code> comença amb una xifra.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>Edat_alumne</code> és vàlid, però a la línia del <code>console.log</code> es fa servir <code>edatAlumne</code>: han de coincidir exactament.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Canvia els noms a les declaracions i també dins del <code>console.log</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  let nomAlumne = "Marta";
+  let cognomAlumne = "Vidal";
+  let edatAlumne = 17;
+
+  console.log(nomAlumne + " " + cognomAlumne + " té " + edatAlumne + " anys");
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Els tres noms segueixen les regles (no comencen amb xifra i no tenen guions) i l'estil camelCase. Com que JavaScript distingeix majúscules, el nom ha de ser idèntic allà on es declara i allà on es fa servir.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>1. Quin d'aquests noms de variable és vàlid?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>2nota</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>nota-final</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>notaFinal</code></label>
+          <label><input type="radio" name="q1" value="d"> <code>nota final</code></label>
+          <p class="explicacio">No comença amb xifra i no té espais ni guions.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què vol dir <code>=</code> a <code>let edat = 17;</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Compara si edat és 17</label>
+          <label><input type="radio" name="q2" value="b"> Assigna el valor 17 a la variable edat</label>
+          <label><input type="radio" name="q2" value="c"> Suma 17 a edat</label>
+          <label><input type="radio" name="q2" value="d"> Res, és decoratiu</label>
+          <p class="explicacio"><code>=</code> és l'operador d'assignació.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>3. Si declares <code>let nom = "Pau";</code>, què passa amb <code>console.log(Nom);</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Mostra Pau</label>
+          <label><input type="radio" name="q3" value="b"> Mostra undefined</label>
+          <label><input type="radio" name="q3" value="c"> ReferenceError: Nom no existeix</label>
+          <label><input type="radio" name="q3" value="d"> Mostra nom</label>
+          <p class="explicacio">JavaScript distingeix majúscules: <code>Nom</code> és un altre nom.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>4. Quin és l'estil habitual per a noms de variables en JavaScript?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>nom-complet</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>NomComplet</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>nomComplet</code></label>
+          <label><input type="radio" name="q4" value="d"> <code>NOMCOMPLET</code></label>
+          <p class="explicacio">camelCase. PascalCase (<code>NomComplet</code>) es reserva per a les classes.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Quin és el resultat de l'expressió <code>"Pau" + " " + "Soler"</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> Un error</label>
+          <label><input type="radio" name="q5" value="b"> <code>"Pau Soler"</code></label>
+          <label><input type="radio" name="q5" value="c"> <code>"PauSoler"</code></label>
+          <label><input type="radio" name="q5" value="d"> <code>0</code></label>
+          <p class="explicacio">Amb textos, <code>+</code> els enganxa, i el text del mig és un espai.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types">MDN: Gramàtica i tipus (en anglès)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Lexical_grammar">MDN: Gramàtica lèxica: identificadors i paraules reservades</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

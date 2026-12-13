@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Especificitat · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Quan diverses regles donen valors diferents a la mateixa propietat, quina guanya? La cascada i l&#x27;especificitat: com es calcula el pes d&#x27;un selector, com es compara i com mantenir-lo baix perquè el CSS sigui fàcil de canviar.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-07-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Especificitat</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="45"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>En quin ordre decideix el navegador quina declaració guanya.</li>
+          <li>Com calcular l'especificitat d'un selector (id, classe, element).</li>
+          <li>Què passa amb l'atribut <code>style</code>, <code>*</code>, <code>:is()</code>, <code>:not()</code> i <code>:where()</code>.</li>
+          <li>Com escriure selectors fàcils de sobreescriure.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="cascada">La cascada</h2>
+      <p>Sovint, diverses regles volen donar un valor a la mateixa propietat del mateix element. El navegador ho resol amb la <strong>cascada</strong>, que mira, per ordre:</p>
+      <ol>
+  <li><strong>L'origen i la importància</strong>: els estils del navegador, els teus, i els que tenen <code>!important</code> (lliçó següent).</li>
+  <li><strong>Les capes</strong> (<code>@layer</code>), si n'hi ha (lliçó següent).</li>
+  <li><strong>L'especificitat</strong> del selector: el més específic guanya.</li>
+  <li><strong>L'ordre</strong>: amb tot l'anterior igual, guanya l'última regla del codi.</li>
+</ol>
+      <p>Ja coneixes el punt 4 (lliçó de com s'afegeix el CSS) i una primera idea del 3 (lliçó de selectors). Aquí aprendràs a calcular-lo.</p>
+      <h2 id="calcul">Com es calcula</h2>
+      <p>L'especificitat d'un selector són <strong>tres números</strong>, que s'escriuen (A, B, C):</p>
+      <ul>
+  <li><strong>A</strong>: quants <strong>id</strong> té (<code>#menu</code>).</li>
+  <li><strong>B</strong>: quantes <strong>classes</strong>, <strong>atributs</strong> (<code>[type="email"]</code>) i <strong>pseudoclasses</strong> (<code>:hover</code>, <code>:nth-child()</code>).</li>
+  <li><strong>C</strong>: quants <strong>elements</strong> (<code>p</code>, <code>a</code>) i <strong>pseudoelements</strong> (<code>::before</code>).</li>
+</ul>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Selector</th><th>A (id)</th><th>B (classe)</th><th>C (element)</th></tr></thead>
+  <tbody>
+    <tr><td><code>p</code></td><td>0</td><td>0</td><td>1</td></tr>
+    <tr><td><code>article p</code></td><td>0</td><td>0</td><td>2</td></tr>
+    <tr><td><code>.nota</code></td><td>0</td><td>1</td><td>0</td></tr>
+    <tr><td><code>p.nota</code></td><td>0</td><td>1</td><td>1</td></tr>
+    <tr><td><code>a:hover</code></td><td>0</td><td>1</td><td>1</td></tr>
+    <tr><td><code>.menu li a</code></td><td>0</td><td>1</td><td>2</td></tr>
+    <tr><td><code>input[type="email"]:focus</code></td><td>0</td><td>2</td><td>1</td></tr>
+    <tr><td><code>#menu</code></td><td>1</td><td>0</td><td>0</td></tr>
+    <tr><td><code>#menu a.actiu</code></td><td>1</td><td>1</td><td>1</td></tr>
+    <tr><td><code>li::marker</code></td><td>0</td><td>0</td><td>2</td></tr>
+  </tbody>
+</table>
+</div>
+      <h2 id="comparar">Com es compara</h2>
+      <p>Es compara <strong>columna per columna</strong>, d'esquerra a dreta, com les paraules del diccionari:</p>
+      <ol>
+  <li>Guanya el que té més <strong>id</strong>.</li>
+  <li>Si empaten, el que té més <strong>classes</strong>.</li>
+  <li>Si empaten, el que té més <strong>elements</strong>.</li>
+  <li>Si encara empaten, l'<strong>últim</strong> del codi.</li>
+</ol>
+      <p>Una columna de l'esquerra sempre pesa més que qualsevol quantitat de la dreta: (0, 1, 0) guanya (0, 0, 15), i (1, 0, 0) guanya (0, 20, 0). Les columnes no se sumen com un número de tres xifres.</p>
+      <h2 id="especials">Casos especials</h2>
+      <ul>
+  <li><code>*</code> (universal) i els combinadors (espai, <code>&gt;</code>, <code>+</code>, <code>~</code>) <strong>no compten</strong>.</li>
+  <li>L'atribut <strong><code>style</code></strong> de l'HTML guanya qualsevol selector del CSS, tingui els id que tingui.</li>
+  <li><code>:is()</code>, <code>:not()</code> i <code>:has()</code> no compten per ells mateixos: compten com el selector <strong>més específic</strong> de dins. <code>:not(#tancat)</code> pesa com un id.</li>
+  <li><code>:where()</code> sempre pesa <strong>zero</strong>, amb el que hi hagi a dins. És útil per a estils base fàcils de canviar.</li>
+  <li>L'herència no té especificitat: qualsevol regla que seleccioni l'element guanya el valor heretat.</li>
+</ul>
+      <h2 id="consells">Consells</h2>
+      <div class="caixa caixa-nota"><p class="caixa-titol">Especificitat baixa</p><p>Com més específic és un selector, més específic ha de ser el que el vulgui canviar, i el CSS es converteix en una cursa. Fes servir <strong>classes</strong> per donar estil, evita els <strong>id</strong> al CSS (deixa'ls per als enllaços interns i el JavaScript) i no encadenis més selectors dels necessaris: <code>.menu a</code> millor que <code>body header nav ul li a</code>.</p></div>
+      <p>Les eines del desenvolupador del navegador (F12) mostren totes les regles que afecten un element, amb les guanyadores a dalt i les perdedores ratllades. I si passes el ratolí per sobre d'un selector, en mostren l'especificitat.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Les quatre regles donen color al mateix enllaç. Esborra-les una a una, començant per la més específica, i mira quina guanya cada vegada.</p>
+      <div class="editor" data-titol="Prova-ho: quina regla guanya">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    font-size: 1.2rem;
+  }
+  #menu a {           /* (1, 0, 1) */
+    color: crimson;
+  }
+  .menu .actiu {      /* (0, 2, 0) */
+    color: #7c3aed;
+  }
+  nav a {             /* (0, 0, 2) */
+    color: #0f766e;
+  }
+  a {                 /* (0, 0, 1) */
+    color: #f59e0b;
+  }
+&lt;/style&gt;
+
+&lt;nav id="menu" class="menu"&gt;
+  &lt;a class="actiu" href="#"&gt;Quin color tinc?&lt;/a&gt;
+&lt;/nav&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Sumar com un número</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>/* (0, 0, 11) = 11 &gt; (0, 1, 0) = 10 ? */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/* (0, 1, 0) guanya: es compara columna per columna */</code></pre>
+          <p>Una classe guanya qualsevol quantitat d'elements.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Id al CSS</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>#capcalera { background: navy; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.capcalera { background: navy; }</code></pre>
+          <p>Un id és molt difícil de sobreescriure; una classe no.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Selectors massa llargs</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>body main section article p.nota { color: crimson; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.nota { color: crimson; }</code></pre>
+          <p>Més llarg = més específic = més difícil de canviar, i depèn de l'estructura de l'HTML.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>La cascada decideix: origen i importància, capes, especificitat i, finalment, l'ordre.</li>
+          <li>Especificitat (A, B, C): id; classes, atributs i pseudoclasses; elements i pseudoelements.</li>
+          <li>Es compara columna per columna: un id guanya qualsevol nombre de classes.</li>
+          <li><code>*</code> i els combinadors no compten; <code>:where()</code> pesa zero; <code>:is()</code>, <code>:not()</code> i <code>:has()</code> compten com el seu argument més específic.</li>
+          <li>L'atribut <code>style</code> guanya qualsevol selector. Mantén l'especificitat baixa: classes, no id.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"patro": "#menu a {\n    color: #475569;\n  }", "missatge": "que la regla #menu a de la plantilla continuï igual"},
+          {"patro": ".targeta p {\n    color: #1e293b;\n  }", "missatge": "que la regla .targeta p de la plantilla continuï igual"},
+          {"css": ["#menu .actiu", "#menu a.actiu", "nav#menu a.actiu", "nav#menu .actiu", "#menu > .actiu", "#menu > a.actiu"], "propietat": "color", "valor": "crimson", "missatge": "una regla prou específica per a l’enllaç actiu (per exemple, #menu .actiu) amb color: crimson"},
+          {"css": [".targeta .nota", ".targeta p.nota", "p.nota", "div.targeta p.nota", ".targeta > .nota", ".targeta > p.nota"], "propietat": "color", "valor": "#b45309", "missatge": "una regla per a la nota (per exemple, .targeta .nota) amb color: #b45309"},
+          {"noConte": "!important", "missatge": "que no facis servir !important"},
+          {"noConte": "style=\"", "missatge": "que no facis servir l’atribut style"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">El menú que no canviava de color</h3>
+        <p><strong>Enunciat:</strong> el CSS de l'inici <strong>no es pot modificar</strong> (ve d'una plantilla). Afegeix regles noves al final del <code>&lt;style&gt;</code> perquè:
+<ol>
+  <li>L'enllaç amb la classe <code>actiu</code> del menú sigui de color <code>crimson</code>. Pista: <code>.actiu</code> sol no n'hi ha prou.</li>
+  <li>El paràgraf amb la classe <code>nota</code> de la targeta sigui de color <code>#b45309</code>.</li>
+</ol>
+Sense fer servir <code>!important</code> ni l'atribut <code>style</code>.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  #menu a {
+    color: #475569;
+  }
+  .targeta p {
+    color: #1e293b;
+  }
+  /* Escriu les regles noves aquí sota */
+
+&lt;/style&gt;
+
+&lt;nav id="menu"&gt;
+  &lt;a href="#"&gt;Inici&lt;/a&gt;
+  &lt;a class="actiu" href="#"&gt;Cursos&lt;/a&gt;
+  &lt;a href="#"&gt;Contacte&lt;/a&gt;
+&lt;/nav&gt;
+&lt;div class="targeta"&gt;
+  &lt;p&gt;Curs de CSS de l'Institut Exemple.&lt;/p&gt;
+  &lt;p class="nota"&gt;Places limitades.&lt;/p&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>#menu a</code> té especificitat (1, 0, 1). El teu selector ha de tenir un id i alguna cosa més: <code>#menu .actiu</code> és (1, 1, 0).</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p><code>.targeta p</code> és (0, 1, 1). <code>.targeta .nota</code> és (0, 2, 0), i guanya.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Si tens dues regles amb la mateixa especificitat, guanya l'última.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  #menu a {
+    color: #475569;
+  }
+  .targeta p {
+    color: #1e293b;
+  }
+  /* Escriu les regles noves aquí sota */
+  #menu .actiu {
+    color: crimson;
+  }
+  .targeta .nota {
+    color: #b45309;
+  }
+&lt;/style&gt;
+
+&lt;nav id="menu"&gt;
+  &lt;a href="#"&gt;Inici&lt;/a&gt;
+  &lt;a class="actiu" href="#"&gt;Cursos&lt;/a&gt;
+  &lt;a href="#"&gt;Contacte&lt;/a&gt;
+&lt;/nav&gt;
+&lt;div class="targeta"&gt;
+  &lt;p&gt;Curs de CSS de l'Institut Exemple.&lt;/p&gt;
+  &lt;p class="nota"&gt;Places limitades.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>.actiu</code> sol té (0, 1, 0) i perd contra <code>#menu a</code> (1, 0, 1), perquè l'id pesa més que qualsevol classe. <code>#menu .actiu</code> (1, 1, 0) empata en id i guanya en classes. A la targeta, <code>.targeta .nota</code> (0, 2, 0) guanya <code>.targeta p</code> (0, 1, 1). Això també mostra per què és millor no fer servir id al CSS: obliguen a fer més específic tot el que ve després.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>1. Quina especificitat té <code>.menu li a</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> (0, 1, 2)</label>
+          <label><input type="radio" name="q1" value="b"> (0, 3, 0)</label>
+          <label><input type="radio" name="q1" value="c"> (1, 1, 1)</label>
+          <p class="explicacio">Una classe i dos elements.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Quin guanya: <code>.nota</code> (0, 1, 0) o <code>body main article section div p</code> (0, 0, 6)?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>.nota</code></label>
+          <label><input type="radio" name="q2" value="b"> El llarg, perquè té més selectors</label>
+          <label><input type="radio" name="q2" value="c"> L'últim del codi</label>
+          <p class="explicacio">Es compara columna per columna: la classe pesa més.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quina especificitat té <code>:where(#menu) a</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> (1, 0, 1)</label>
+          <label><input type="radio" name="q3" value="b"> (0, 0, 1)</label>
+          <label><input type="radio" name="q3" value="c"> (0, 1, 1)</label>
+          <p class="explicacio"><code>:where()</code> sempre pesa zero.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Dues regles tenen exactament la mateixa especificitat. Quina guanya?</legend>
+          <label><input type="radio" name="q4" value="a"> La primera</label>
+          <label><input type="radio" name="q4" value="b"> L'última del codi</label>
+          <label><input type="radio" name="q4" value="c"> Cap de les dues</label>
+          <p class="explicacio">L'ordre decideix quan tot l'altre empata.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity">Especificitat (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Handling_conflicts">Gestionar conflictes (MDN Learn)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Introduction">La cascada (MDN)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atributs del formulari · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Els atributs de l&#x27;element form: action, method (GET i POST), target, autocomplete, novalidate, enctype, accept-charset i name, i els atributs form* dels botons que els canvien.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-08-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Atributs del formulari</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="30"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què fan <code>action</code> i <code>method</code>, i quan fer servir GET o POST.</li>
+          <li>Què fan <code>target</code>, <code>autocomplete</code>, <code>novalidate</code> i <code>enctype</code>.</li>
+          <li>Com canviar on i com s'envia el formulari des d'un botó concret (<code>formaction</code>, <code>formmethod</code>...).</li>
+          <li>Com connectar un camp que és fora del <code>&lt;form&gt;</code> amb l'atribut <code>form</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="action">action: on s'envia</h2>
+      <p><code>action</code> és l'adreça (URL) que rebrà les dades. Pot ser relativa (<code>/inscripcio</code>, <code>processa.php</code>) o absoluta (<code>https://www.exemple.cat/inscripcio</code>). Si no hi poses <code>action</code>, les dades s'envien a la mateixa pàgina on és el formulari.</p>
+      <h2 id="method">method: GET o POST</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col"></th><th scope="col"><code>method="get"</code></th><th scope="col"><code>method="post"</code></th></tr></thead>
+    <tbody>
+      <tr><td>On van les dades</td><td>A l'<strong>adreça</strong>, després d'un <code>?</code>: <code>/cerca?q=html&amp;curs=1</code></td><td>Al <strong>cos</strong> de la petició HTTP, no a l'adreça</td></tr>
+      <tr><td>Es veuen a la barra d'adreces</td><td>Sí</td><td>No</td></tr>
+      <tr><td>Es poden desar a les adreces d'interès o compartir</td><td>Sí</td><td>No</td></tr>
+      <tr><td>Quantitat de dades</td><td>Limitada (la llargada de les adreces té límit)</td><td>Gran; també fitxers</td></tr>
+      <tr><td>Quan fer-lo servir</td><td>Cerques i filtres: demanar dades sense canviar res</td><td>Inicis de sessió, registres, comandes: enviar dades que canvien alguna cosa, o que són privades</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>Si no poses <code>method</code>, és <code>get</code>.</p>
+      <div class="caixa caixa-avis">
+  <p class="caixa-titol">Mai contrasenyes amb GET</p>
+  <p>Amb GET, la contrasenya quedaria escrita a la barra d'adreces, a l'historial del navegador i als registres del servidor. Fes servir sempre <code>post</code> per a dades privades.</p>
+</div>
+      <p>Compte: POST <strong>no xifra</strong> res; només posa les dades en un altre lloc de la petició. El que protegeix les dades pel camí és que la web faci servir <code>https</code>.</p>
+      <h2 id="altres">Altres atributs</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Atribut</th><th scope="col">Què fa</th></tr></thead>
+    <tbody>
+      <tr><td><code>target</code></td><td>On es mostra la resposta del servidor: <code>_self</code> (la mateixa pestanya, per defecte), <code>_blank</code> (una pestanya nova), o el <code>name</code> d'un iframe.</td></tr>
+      <tr><td><code>autocomplete</code></td><td><code>on</code> (per defecte) deixa que el navegador ompli els camps amb dades desades; <code>off</code> li demana que no ho faci. Es pot posar també a cada camp.</td></tr>
+      <tr><td><code>novalidate</code></td><td>Envia el formulari sense fer les comprovacions automàtiques del navegador (camps obligatoris, format del correu...). Ho veuràs a la lliçó de validació.</td></tr>
+      <tr><td><code>enctype</code></td><td>Com es codifiquen les dades amb POST. El valor per defecte és <code>application/x-www-form-urlencoded</code>. Per enviar <strong>fitxers</strong> cal <code>multipart/form-data</code>. (Hi ha també <code>text/plain</code>, només per fer proves.)</td></tr>
+      <tr><td><code>accept-charset</code></td><td>La codificació de caràcters de l'enviament. L'únic valor vàlid avui és <code>UTF-8</code>, que ja és el que es fa servir si la pàgina és en UTF-8: no cal posar-lo.</td></tr>
+      <tr><td><code>name</code></td><td>Un nom per al formulari, que es pot fer servir des de JavaScript (<code>document.forms.nom</code>).</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>Un formulari per pujar fitxers:</p>
+      <pre><code>&lt;form action="/puja" method="post" enctype="multipart/form-data"&gt;
+  &lt;label for="treball"&gt;Treball (PDF)&lt;/label&gt;
+  &lt;input type="file" id="treball" name="treball" accept=".pdf"&gt;
+  &lt;button type="submit"&gt;Puja&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+      <h2 id="form-botons">Atributs dels botons: formaction, formmethod...</h2>
+      <p>Un botó d'enviar pot canviar, només per a ell, el que diu el <code>&lt;form&gt;</code>. És útil quan un formulari té dos botons que han de fer coses diferents:</p>
+      <pre><code>&lt;form action="/article/desa" method="post"&gt;
+  &lt;label for="text"&gt;Text&lt;/label&gt;
+  &lt;textarea id="text" name="text"&gt;&lt;/textarea&gt;
+
+  &lt;button type="submit"&gt;Publica&lt;/button&gt;
+  &lt;button type="submit" formaction="/article/esborrany"&gt;Desa com a esborrany&lt;/button&gt;
+  &lt;button type="submit" formaction="/article/previsualitza" formtarget="_blank" formnovalidate&gt;Previsualitza&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+      <p>Els atributs són <code>formaction</code>, <code>formmethod</code>, <code>formenctype</code>, <code>formtarget</code> i <code>formnovalidate</code>. Funcionen a <code>&lt;button type="submit"&gt;</code>, <code>&lt;input type="submit"&gt;</code> i <code>&lt;input type="image"&gt;</code>.</p>
+      <h2 id="atribut-form">Camps fora del formulari: l'atribut form</h2>
+      <p>Normalment, els camps van dins del <code>&lt;form&gt;</code>. Si per la maquetació un camp o un botó ha de quedar a fora, l'atribut <code>form</code> amb l'<code>id</code> del formulari el connecta:</p>
+      <pre><code>&lt;form id="cerca" action="/cerca" method="get"&gt;
+  &lt;label for="q"&gt;Cerca&lt;/label&gt;
+  &lt;input type="search" id="q" name="q"&gt;
+&lt;/form&gt;
+
+&lt;!-- Fora del form, però hi pertany --&gt;
+&lt;button type="submit" form="cerca"&gt;Cerca&lt;/button&gt;</code></pre>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Escriu alguna cosa a cada formulari i envia'l: amb GET, mira com quedaria l'adreça. Prova el segon botó del segon formulari, que té un altre <code>formaction</code>.</p>
+      <div class="editor" data-titol="Prova-ho: GET, POST i formaction">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;h2&gt;Cerca (GET)&lt;/h2&gt;
+&lt;form action="/cerca" method="get"&gt;
+  &lt;label for="q"&gt;Cerca&lt;/label&gt;
+  &lt;input type="search" id="q" name="q"&gt;
+  &lt;select name="curs" aria-label="Curs"&gt;
+    &lt;option value="1"&gt;Primer&lt;/option&gt;
+    &lt;option value="2"&gt;Segon&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;button type="submit"&gt;Cerca&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;h2&gt;Inici de sessió (POST)&lt;/h2&gt;
+&lt;form action="/sessio" method="post"&gt;
+  &lt;label for="usuari"&gt;Usuari&lt;/label&gt;
+  &lt;input type="text" id="usuari" name="usuari"&gt;
+  &lt;label for="contrasenya"&gt;Contrasenya&lt;/label&gt;
+  &lt;input type="password" id="contrasenya" name="contrasenya"&gt;
+  &lt;button type="submit"&gt;Entra&lt;/button&gt;
+  &lt;button type="submit" formaction="/recupera"&gt;He oblidat la contrasenya&lt;/button&gt;
+&lt;/form&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Contrasenyes amb GET</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;form action="/sessio"&gt;
+  &lt;input type="password" name="contrasenya"&gt;
+&lt;/form&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;form action="/sessio" method="post"&gt;
+  &lt;input type="password" name="contrasenya"&gt;
+&lt;/form&gt;</code></pre>
+          <p>Sense <code>method</code>, és GET: la contrasenya aniria a l'adreça.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Pujar fitxers sense enctype</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;form action="/puja" method="post"&gt;
+  &lt;input type="file" name="treball"&gt;
+&lt;/form&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;form action="/puja" method="post" enctype="multipart/form-data"&gt;
+  &lt;input type="file" name="treball"&gt;
+&lt;/form&gt;</code></pre>
+          <p>Sense <code>multipart/form-data</code>, només s'envia el nom del fitxer, no el contingut.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Pensar que POST és segur</h3>
+          <p>POST amaga les dades de la barra d'adreces, però no les xifra. Sense <code>https</code>, qualsevol que intercepti la connexió les pot llegir.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Posar un form dins d'un altre</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;form action="/a"&gt;
+  &lt;form action="/b"&gt;...&lt;/form&gt;
+&lt;/form&gt;</code></pre>
+          <p>No es poden niuar formularis. Si un camp ha de pertànyer a un altre formulari, fes servir l'atribut <code>form</code>.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>action</code>: on s'envien les dades (per defecte, la mateixa pàgina).</li>
+          <li><code>method</code>: <code>get</code> (per defecte, dades a l'adreça; per a cerques) o <code>post</code> (dades al cos; per a dades privades o que canvien coses).</li>
+          <li>Per enviar fitxers: <code>method="post"</code> i <code>enctype="multipart/form-data"</code>.</li>
+          <li><code>target</code>, <code>autocomplete</code> i <code>novalidate</code> canvien on es mostra la resposta, l'autocompletat i la validació.</li>
+          <li><code>formaction</code>, <code>formmethod</code>... canvien l'enviament per a un sol botó; l'atribut <code>form</code> connecta un camp de fora.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "form[action=\"/cataleg\"]:not([method]), form[action=\"/cataleg\"][method=\"get\" i]", "missatge": "Un form de cerca amb action=\"/cataleg\" i method=\"get\""},
+          {"selector": "form[action=\"/cataleg\"] input[type=\"search\"][name=\"q\"][id]", "missatge": "Un camp search amb name=\"q\" i id"},
+          {"selector": "form[action=\"/proposta\"][method=\"post\" i][enctype=\"multipart/form-data\" i]", "missatge": "Un form amb action=\"/proposta\", method=\"post\" i enctype=\"multipart/form-data\""},
+          {"selector": "form[action=\"/proposta\"] input[name=\"titol\"]", "missatge": "Un camp amb name=\"titol\""},
+          {"selector": "form[action=\"/proposta\"] input[type=\"file\"][name=\"portada\"]", "missatge": "Un camp de fitxer amb name=\"portada\""},
+          {"selector": "form[action=\"/proposta\"] [formaction=\"/esborrany\"]", "noBuit": true, "missatge": "Un botó amb formaction=\"/esborrany\""},
+          {"selector": "form[action=\"/proposta\"] button", "minim": 2, "missatge": "Dos botons al segon formulari"},
+          {"selector": "label[for]", "minim": 3, "noBuit": true, "missatge": "Una etiqueta per a cada camp (tres)"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Dos formularis per a la biblioteca</h3>
+        <p><strong>Enunciat:</strong> fes dos formularis per a la web de la biblioteca de l'institut:
+<ol>
+  <li>Un formulari de <strong>cerca</strong> que enviï a <code>/cataleg</code> amb <code>get</code> i que tingui un camp de tipus <code>search</code> amb <code>name="q"</code> i la seva etiqueta.</li>
+  <li>Un formulari per <strong>proposar un llibre</strong> que enviï a <code>/proposta</code> amb <code>post</code>, amb un camp de text <code>titol</code> i un camp de fitxer <code>portada</code> (amb etiquetes), preparat per enviar fitxers.</li>
+  <li>En aquest segon formulari, dos botons d'enviar: «Envia la proposta» i «Desa per després», que ha d'enviar a <code>/esborrany</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Biblioteca&lt;/h1&gt;
+
+</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>La cerca: <code>&lt;form action="/cataleg" method="get"&gt;</code> amb <code>&lt;input type="search" id="q" name="q"&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Per enviar fitxers, el <code>&lt;form&gt;</code> necessita <code>method="post"</code> i <code>enctype="multipart/form-data"</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>El segon botó: <code>&lt;button type="submit" formaction="/esborrany"&gt;Desa per després&lt;/button&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h1&gt;Biblioteca&lt;/h1&gt;
+
+&lt;form action="/cataleg" method="get"&gt;
+  &lt;label for="q"&gt;Cerca al catàleg&lt;/label&gt;
+  &lt;input type="search" id="q" name="q"&gt;
+  &lt;button type="submit"&gt;Cerca&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;h2&gt;Proposa un llibre&lt;/h2&gt;
+&lt;form action="/proposta" method="post" enctype="multipart/form-data"&gt;
+  &lt;p&gt;
+    &lt;label for="titol"&gt;Títol del llibre&lt;/label&gt;
+    &lt;input type="text" id="titol" name="titol"&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;label for="portada"&gt;Foto de la portada&lt;/label&gt;
+    &lt;input type="file" id="portada" name="portada" accept="image/*"&gt;
+  &lt;/p&gt;
+  &lt;button type="submit"&gt;Envia la proposta&lt;/button&gt;
+  &lt;button type="submit" formaction="/esborrany"&gt;Desa per després&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> la cerca fa servir GET perquè només demana dades i així l'adreça amb la cerca es pot desar o compartir. La proposta fa servir POST i <code>multipart/form-data</code> perquè inclou un fitxer. El segon botó canvia, només per a ell, l'adreça d'enviament amb <code>formaction</code>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin mètode fa servir un formulari sense atribut <code>method</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>post</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>get</code></label>
+          <label><input type="radio" name="q1" value="c"> Cap: no s'envia</label>
+          <p class="explicacio">Per això cal posar <code>method="post"</code> quan hi ha dades privades.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Per a què és més adequat GET?</legend>
+          <label><input type="radio" name="q2" value="a"> Per a un inici de sessió</label>
+          <label><input type="radio" name="q2" value="b"> Per a una cerca o un filtre</label>
+          <label><input type="radio" name="q2" value="c"> Per pujar fitxers</label>
+          <p class="explicacio">Les dades van a l'adreça, que es pot desar o compartir.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què cal per poder enviar fitxers?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>method="get"</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>method="post"</code> i <code>enctype="multipart/form-data"</code></label>
+          <label><input type="radio" name="q3" value="c"> Només <code>&lt;input type="file"&gt;</code></label>
+          <p class="explicacio">Sense aquest <code>enctype</code>, només s'envia el nom del fitxer.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Un formulari té dos botons d'enviar i un ha d'enviar a una altra adreça. Què fas servir en aquest botó?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>formaction</code></label>
+          <label><input type="radio" name="q4" value="b"> Un altre <code>&lt;form&gt;</code> a dins</label>
+          <label><input type="radio" name="q4" value="c"> <code>target</code></label>
+          <p class="explicacio"><code>formaction</code> substitueix l'<code>action</code> del formulari només per a aquell botó.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Sending_and_retrieving_form_data">Enviar les dades d'un formulari (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form">L'element form</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

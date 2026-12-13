@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comentaris · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Com s&#x27;escriuen els comentaris en CSS amb /* */, per a què serveixen (organitzar el fitxer, explicar decisions, desactivar regles), per què // no és un comentari en CSS i què passa si oblides tancar-ne un.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-01-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Comentaris</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="20"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com escriure comentaris de CSS, d'una línia o de diverses.</li>
+          <li>Per a què serveixen: organitzar, explicar i desactivar regles temporalment.</li>
+          <li>Per què <code>//</code> no funciona com a comentari en CSS i què pot espatllar.</li>
+          <li>Què passa si oblides tancar un comentari.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="sintaxi">Com s'escriuen</h2>
+      <p>En CSS només hi ha una manera d'escriure comentaris: comencen amb <code>/*</code> i acaben amb <code>*/</code>. Poden ocupar una línia o moltes, i poden anar entre regles o dins d'una regla:</p>
+      <pre><code>/* Colors principals de la web */
+h1 {
+  color: #1d4ed8; /* el blau de l'institut */
+}
+
+/*
+  Aquesta secció és per a la pàgina de contacte.
+  Revisar-la quan canviï el formulari.
+*/</code></pre>
+      <p>El navegador ignora tot el que hi ha dins d'un comentari. Fixa't que en HTML els comentaris són <code>&lt;!-- --&gt;</code>, i en CSS, <code>/* */</code>: dins d'un <code>&lt;style&gt;</code>, fes servir els de CSS.</p>
+      <h2 id="usos">Per a què serveixen</h2>
+      <ul>
+  <li><strong>Organitzar el fitxer en seccions.</strong> Un full d'estils real té centenars de línies; amb uns títols és fàcil trobar cada part:</li>
+</ul>
+      <pre><code>/* =====================
+   1. Estils generals
+   ===================== */
+body { font-family: system-ui, sans-serif; }
+
+/* =====================
+   2. Capçalera i menú
+   ===================== */
+.menu { background-color: #1f2937; }</code></pre>
+      <ul>
+  <li><strong>Explicar per què</strong>, no què. <code>/* color vermell */</code> al costat de <code>color: red</code> no aporta res; <code>/* contrast mínim 4.5:1 sobre el fons fosc */</code> sí.</li>
+  <li><strong>Desactivar una regla o una declaració</strong> temporalment per provar com queda sense:</li>
+</ul>
+      <pre><code>.targeta {
+  padding: 1rem;
+  /* box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); */
+}</code></pre>
+      <p>Igual que amb l'HTML, els comentaris del CSS són <strong>visibles</strong> per a qualsevol persona que obri les eines de desenvolupament: no hi posis res privat.</p>
+      <h2 id="barres">Compte: // no és un comentari en CSS</h2>
+      <p>En JavaScript (i en molts altres llenguatges) <code>//</code> comença un comentari d'una línia. En CSS, <strong>no</strong>. El navegador intenta llegir-ho com a CSS, no ho entén, i ho llença juntament amb el que hi ha enganxat:</p>
+      <pre><code>// Títols
+h1 { color: #1d4ed8; }   /* ✗ aquesta regla NO s'aplica */
+
+p {
+  color: #374151;
+  // font-size: 18px;      ✗ aquí només es perd aquesta declaració
+  line-height: 1.6;
+}</code></pre>
+      <p>Entre regles, el <code>// Títols</code> passa a formar part del selector de la regla següent, que deixa de ser vàlid: es perd <strong>tota la regla</strong>. Dins d'una regla, es perd la declaració fins al següent punt i coma. Per això sembla que «funciona a mitges», i és un error difícil de veure.</p>
+      <h2 id="sense-tancar">Comentaris sense tancar i comentaris niats</h2>
+      <ul>
+  <li>Si oblides el <code>*/</code>, el comentari continua fins al següent <code>*/</code> que trobi... o fins al final del fitxer. Tot el CSS que hi hagi entremig queda desactivat.</li>
+  <li>Els comentaris <strong>no es poden niar</strong>: el primer <code>*/</code> tanca el comentari, encara que n'hi hagi un altre de dins.</li>
+</ul>
+      <pre><code>/* Desactivo aquest bloc:
+.menu {
+  color: white; /* text blanc */
+}
+*/
+/* ✗ el comentari s'ha tancat a «text blanc */»: el «}» i el «*/» que queden fan nosa */</code></pre>
+      <p>L'editor de codi t'ajuda molt: pinta els comentaris d'un altre color, i molts editors comenten o descomenten la línia amb <strong>Ctrl + /</strong> (en Mac, Cmd + /), posant <code>/* */</code> correctament.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Hi ha una regla desactivada amb un comentari i una altra amb un <code>//</code> que la trenca sense voler. Descomenta l'ombra i arregla el <code>//</code> (canvia'l per <code>/* */</code>) per veure com tornen a funcionar.</p>
+      <div class="editor" data-titol="Prova-ho: comentaris que desactiven">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  /* ========== Generals ========== */
+  body {
+    font-family: system-ui, sans-serif;
+  }
+
+  /* ========== Targetes ========== */
+  .targeta {
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 1rem;
+    max-width: 20rem;
+    /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); */
+  }
+
+  // Títol de la targeta
+  .targeta h2 {
+    color: #1d4ed8;
+    margin-top: 0;
+  }
+&lt;/style&gt;
+
+&lt;div class="targeta"&gt;
+  &lt;h2&gt;Xerrada de ciberseguretat&lt;/h2&gt;
+  &lt;p&gt;Dijous a les 11 h, a la sala d'actes.&lt;/p&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Fer servir // per comentar</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>// Menú
+.menu { background-color: navy; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/* Menú */
+.menu { background-color: navy; }</code></pre>
+          <p>En CSS, <code>//</code> no és un comentari: la regla següent es perd.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Comentaris d'HTML dins del CSS</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;style&gt;
+  &lt;!-- Títols --&gt;
+  h1 { color: navy; }
+&lt;/style&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;style&gt;
+  /* Títols */
+  h1 { color: navy; }
+&lt;/style&gt;</code></pre>
+          <p>Dins de <code>&lt;style&gt;</code> o d'un fitxer <code>.css</code> es fan servir els comentaris de CSS.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Oblidar el */</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>/* Colors
+h1 { color: navy; }
+p { color: gray; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/* Colors */
+h1 { color: navy; }
+p { color: gray; }</code></pre>
+          <p>Sense tancar, el comentari s'empassa tot el CSS fins al final.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Comentaris que repeteixen el codi</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>h1 {
+  color: red; /* color vermell */
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>h1 {
+  color: #b91c1c; /* vermell més fosc: el vermell pur no arribava al contrast mínim */
+}</code></pre>
+          <p>Explica el motiu de les decisions, no el que ja es veu.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Els comentaris de CSS s'escriuen <code>/* així */</code>, d'una o de diverses línies, i el navegador els ignora.</li>
+          <li>Serveixen per organitzar en seccions, explicar el perquè i desactivar regles temporalment.</li>
+          <li><code>//</code> no és un comentari en CSS: fa perdre la regla o la declaració que hi ha enganxada.</li>
+          <li>Els comentaris no es poden niar, i un comentari sense tancar desactiva tot el que ve després.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"noConte": "//", "missatge": "Cap comentari fet amb //"},
+          {"css": "h1", "propietat": "color", "valor": "#1d4ed8", "missatge": "La regla h1 torna a funcionar"},
+          {"css": ".avis", "propietat": "background-color", "valor": "#fef3c7", "missatge": "La regla .avis torna a funcionar"},
+          {"css": ".provisional", "cap": true, "missatge": "La regla .provisional desactivada amb un comentari"},
+          {"patro": ".provisional {", "missatge": "La regla .provisional encara hi és, dins d’un comentari (no l’esborris)"},
+          {"patro": "/*", "missatge": "Comentaris de CSS amb /* */"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">Endreça el full d'estils</h3>
+        <p><strong>Enunciat:</strong> el CSS del codi inicial té problemes amb els comentaris. Arregla'l:
+<ol>
+  <li>Canvia els comentaris fets amb <code>//</code> per comentaris de CSS (<code>/* */</code>), perquè les regles de <code>h1</code> i de <code>.avis</code> tornin a funcionar.</li>
+  <li>Afegeix un comentari de secció abans de les regles, per exemple <code>/* ===== Estils generals ===== */</code>.</li>
+  <li>Desactiva amb un comentari tota la regla <code>.provisional</code> (que no s'apliqui, però que es pugui recuperar).</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  // Títols
+  h1 {
+    color: #1d4ed8;
+  }
+
+  // Avisos importants
+  .avis {
+    background-color: #fef3c7;
+    padding: 8px;
+  }
+
+  .provisional {
+    border: 3px dashed red;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Secretaria&lt;/h1&gt;
+&lt;p class="avis provisional"&gt;La secretaria tanca a les 14 h.&lt;/p&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>// Títols</code> es converteix en <code>/* Títols */</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Per desactivar la regla sencera: posa <code>/*</code> abans de <code>.provisional {</code> i <code>*/</code> després de la <code>}</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Comprova que no hi quedi cap <code>//</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  /* ===== Estils generals ===== */
+
+  /* Títols */
+  h1 {
+    color: #1d4ed8;
+  }
+
+  /* Avisos importants */
+  .avis {
+    background-color: #fef3c7;
+    padding: 8px;
+  }
+
+  /*
+  .provisional {
+    border: 3px dashed red;
+  }
+  */
+&lt;/style&gt;
+
+&lt;h1&gt;Secretaria&lt;/h1&gt;
+&lt;p class="avis provisional"&gt;La secretaria tanca a les 14 h.&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> amb <code>/* */</code>, els textos de les seccions ja no es barregen amb els selectors i les regles de <code>h1</code> i <code>.avis</code> tornen a funcionar. La regla <code>.provisional</code> queda dins d'un comentari: no s'aplica, però és fàcil de recuperar.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin és un comentari vàlid en CSS?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>// comentari</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>/* comentari */</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>&lt;!-- comentari --&gt;</code></label>
+          <p class="explicacio">És l'única sintaxi de comentaris de CSS.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Tens <code>// Menú</code> en una línia i, a sota, <code>.menu { color: white; }</code>. Què passa?</legend>
+          <label><input type="radio" name="q2" value="a"> Res, el comentari s'ignora</label>
+          <label><input type="radio" name="q2" value="b"> La regla <code>.menu</code> no s'aplica</label>
+          <label><input type="radio" name="q2" value="c"> Només s'ignora <code>color</code></label>
+          <p class="explicacio">El <code>//</code> passa a formar part del selector, que deixa de ser vàlid.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Per a què és útil comentar una declaració?</legend>
+          <label><input type="radio" name="q3" value="a"> Per desactivar-la temporalment sense esborrar-la</label>
+          <label><input type="radio" name="q3" value="b"> Per fer-la més important</label>
+          <label><input type="radio" name="q3" value="c"> Per amagar-la als usuaris</label>
+          <p class="explicacio">Els comentaris es veuen igualment a les eines de desenvolupament.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Què passa si un comentari no es tanca?</legend>
+          <label><input type="radio" name="q4" value="a"> El navegador el tanca al final de la línia</label>
+          <label><input type="radio" name="q4" value="b"> S'ignora tot el CSS fins al següent <code>*/</code> o fins al final</label>
+          <label><input type="radio" name="q4" value="c"> Res</label>
+          <p class="explicacio">Per això cal tancar sempre amb <code>*/</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Syntax/Comments">Comentaris de CSS</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Syntax/Error_handling">Gestió d'errors de CSS</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

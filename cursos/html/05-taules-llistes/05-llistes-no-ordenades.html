@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Llistes no ordenades · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Llistes no ordenades amb ul i li: llistes niades, el tipus de vinyeta amb CSS i com fer un menú de navegació amb una llista.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-05-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Llistes no ordenades</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="20"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com fer una llista de vinyetes amb <code>&lt;ul&gt;</code> i <code>&lt;li&gt;</code>.</li>
+          <li>Com posar una llista dins d'una altra.</li>
+          <li>Com canviar o treure les vinyetes amb CSS.</li>
+          <li>Per què els menús de navegació es fan amb llistes, i com posar-los en horitzontal.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="ul">ul i li</h2>
+      <p>Una <strong>llista no ordenada</strong> és un conjunt d'elements on l'ordre no importa: els ingredients d'una recepta, els requisits d'un curs, les funcions d'un programa. Es fa amb <code>&lt;ul&gt;</code> (<i lang="en">unordered list</i>) i un <code>&lt;li&gt;</code> (<i lang="en">list item</i>) per a cada element:</p>
+      <pre><code>&lt;ul&gt;
+  &lt;li&gt;Portàtil amb 8 GB de RAM com a mínim&lt;/li&gt;
+  &lt;li&gt;Editor de codi instal·lat&lt;/li&gt;
+  &lt;li&gt;Compte de GitHub&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+      <p>Per defecte, el navegador hi posa una vinyeta (un punt) i un marge a l'esquerra. Els lectors de pantalla anuncien que és una llista i quants elements té («llista, 3 elements»), que és una informació molt útil.</p>
+      <p>Dins de <code>&lt;ul&gt;</code> <strong>només</strong> hi pot haver <code>&lt;li&gt;</code>. Dins de cada <code>&lt;li&gt;</code>, en canvi, hi pot anar gairebé qualsevol cosa: text, enllaços, imatges, paràgrafs o una altra llista.</p>
+      <h2 id="niades">Llistes niades</h2>
+      <p>Per fer una subllista, posa una llista nova <strong>dins</strong> d'un <code>&lt;li&gt;</code>, abans de tancar-lo:</p>
+      <pre><code>&lt;ul&gt;
+  &lt;li&gt;Frontend
+    &lt;ul&gt;
+      &lt;li&gt;HTML&lt;/li&gt;
+      &lt;li&gt;CSS&lt;/li&gt;
+      &lt;li&gt;JavaScript&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Backend&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+      <p>El navegador canvia la vinyeta en cada nivell (punt, cercle, quadrat) per ajudar a veure la jerarquia.</p>
+      <h2 id="vinyetes">Canviar les vinyetes</h2>
+      <p>L'antic atribut <code>type</code> de <code>&lt;ul&gt;</code> és obsolet. Ara la vinyeta es tria amb la propietat CSS <code>list-style-type</code>:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Valor</th><th scope="col">Vinyeta</th></tr></thead>
+    <tbody>
+      <tr><td><code>disc</code></td><td>Punt ple (per defecte)</td></tr>
+      <tr><td><code>circle</code></td><td>Cercle buit</td></tr>
+      <tr><td><code>square</code></td><td>Quadrat</td></tr>
+      <tr><td><code>none</code></td><td>Sense vinyeta</td></tr>
+    </tbody>
+  </table>
+</div>
+      <pre><code>ul.requisits { list-style-type: square; }</code></pre>
+      <p>També pots fer servir un caràcter com a vinyeta (<code>list-style-type: "✓ ";</code>) o una imatge (<code>list-style-image</code>). Ho veuràs al curs de CSS.</p>
+      <h2 id="menu">Menús de navegació</h2>
+      <p>Un menú és una llista d'enllaços, així que la manera correcta de fer-lo és amb una llista dins d'un <code>&lt;nav&gt;</code>:</p>
+      <pre><code>&lt;nav&gt;
+  &lt;ul class="menu"&gt;
+    &lt;li&gt;&lt;a href="index.html"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="cicles.html"&gt;Cicles&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="contacte.html"&gt;Contacte&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+      <p>Un lector de pantalla anunciarà «navegació, llista, 3 elements», i l'usuari sabrà quantes opcions té. Per posar-lo en horitzontal i treure les vinyetes, n'hi ha prou amb unes línies de CSS:</p>
+      <pre><code>.menu {
+  list-style-type: none;   /* sense vinyetes */
+  margin: 0;
+  padding: 0;              /* treu el marge esquerre per defecte */
+  display: flex;           /* els li un al costat de l'altre */
+  gap: 16px;               /* espai entre opcions */
+}</code></pre>
+      <p><code>display: flex</code> és part de flexbox, que veuràs a fons al curs de CSS. De moment, recorda que així es fan els menús horitzontals.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia <code>square</code> per <code>circle</code> o <code>none</code>. Afegeix una opció al menú i un element més a la subllista.</p>
+      <div class="editor" data-titol="Prova-ho: llistes no ordenades">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  .requisits { list-style-type: square; }
+  .menu { list-style-type: none; margin: 0; padding: 0; display: flex; gap: 16px; }
+  .menu a { text-decoration: none; }
+&lt;/style&gt;
+
+&lt;nav&gt;
+  &lt;ul class="menu"&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Cicles&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Contacte&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+
+&lt;h2&gt;Què necessites per al curs&lt;/h2&gt;
+&lt;ul class="requisits"&gt;
+  &lt;li&gt;Un portàtil&lt;/li&gt;
+  &lt;li&gt;Programari:
+    &lt;ul&gt;
+      &lt;li&gt;Un editor de codi&lt;/li&gt;
+      &lt;li&gt;Un navegador actualitzat&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Ganes d'aprendre&lt;/li&gt;
+&lt;/ul&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Text o altres elements directament dins de ul</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;ul&gt;
+  &lt;h3&gt;Requisits&lt;/h3&gt;
+  &lt;li&gt;Portàtil&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;h3&gt;Requisits&lt;/h3&gt;
+&lt;ul&gt;
+  &lt;li&gt;Portàtil&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+          <p>Els fills directes de <code>&lt;ul&gt;</code> només poden ser <code>&lt;li&gt;</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>La subllista fora del li</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;ul&gt;
+  &lt;li&gt;Frontend&lt;/li&gt;
+  &lt;ul&gt;
+    &lt;li&gt;HTML&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/ul&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;ul&gt;
+  &lt;li&gt;Frontend
+    &lt;ul&gt;
+      &lt;li&gt;HTML&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+          <p>La subllista ha d'anar dins del <code>&lt;li&gt;</code> al qual pertany.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Fer una llista amb guions i br</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p&gt;- Portàtil&lt;br&gt;- Editor&lt;br&gt;- Navegador&lt;/p&gt;</code></pre>
+          <p>Visualment sembla una llista, però no ho és: el lector de pantalla no l'anuncia i no es pot donar estil a cada element.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>&lt;ul&gt;</code> per a llistes on l'ordre no importa; un <code>&lt;li&gt;</code> per element.</li>
+          <li>Dins de <code>&lt;ul&gt;</code> només hi ha <code>&lt;li&gt;</code>; dins de <code>&lt;li&gt;</code>, gairebé qualsevol cosa.</li>
+          <li>Subllistes: una llista nova dins del <code>&lt;li&gt;</code>, abans de tancar-lo.</li>
+          <li>Vinyetes amb <code>list-style-type</code> (<code>disc</code>, <code>circle</code>, <code>square</code>, <code>none</code>).</li>
+          <li>Menús: <code>&lt;nav&gt;</code> + <code>&lt;ul&gt;</code> + <code>&lt;li&gt;</code> + <code>&lt;a&gt;</code>; en horitzontal amb <code>display: flex</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "nav > ul > li > a", "minim": 4, "noBuit": true, "missatge": "Un nav amb una llista de quatre enllaços"},
+          {"patro": "none", "missatge": "El menú sense vinyetes (list-style-type: none)"},
+          {"patro": "flex", "missatge": "El menú en horitzontal (display: flex)"},
+          {"patro": "square", "missatge": "La llista de temes amb vinyetes square"},
+          {"selector": "ul > li > ul > li", "minim": 2, "noBuit": true, "missatge": "Una subllista dins d’un li, amb dos subtemes"},
+          {"selector": "ul > ul, ul > p, ul > h2, ul > h3, ul > a", "minim": 0, "maxim": 0, "missatge": "Dins de ul, només elements li"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">El menú i els continguts d'un curs</h3>
+        <p><strong>Enunciat:</strong> fes la part de dalt de la pàgina d'un curs de ciberseguretat (inventat):</p>
+      <ol>
+  <li>Un menú de navegació (<code>&lt;nav&gt;</code>) amb una llista de quatre enllaços, en horitzontal i sense vinyetes.</li>
+  <li>Un títol i una llista amb els temes del curs. Almenys un dels temes ha de tenir una subllista amb dos o més subtemes.</li>
+  <li>La llista de temes amb vinyetes quadrades.</li>
+</ol>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Fes servir dues classes, una per al menú i una altra per als temes, per poder donar-los estils diferents.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>La subllista va dins del <code>&lt;li&gt;</code>: <code>&lt;li&gt;Xarxes &lt;ul&gt;&lt;li&gt;...&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  .menu { list-style-type: none; margin: 0; padding: 0; display: flex; gap: 16px; }
+  .temes { list-style-type: square; }
+&lt;/style&gt;
+
+&lt;nav&gt;
+  &lt;ul class="menu"&gt;
+    &lt;li&gt;&lt;a href="index.html"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="temari.html"&gt;Temari&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="calendari.html"&gt;Calendari&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="contacte.html"&gt;Contacte&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+
+&lt;h1&gt;Curs de ciberseguretat&lt;/h1&gt;
+&lt;ul class="temes"&gt;
+  &lt;li&gt;Contrasenyes i autenticació&lt;/li&gt;
+  &lt;li&gt;Seguretat en xarxes
+    &lt;ul&gt;
+      &lt;li&gt;Tallafocs&lt;/li&gt;
+      &lt;li&gt;VPN&lt;/li&gt;
+      &lt;li&gt;Wi-Fi segura&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Còpies de seguretat&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> el menú és una llista d'enllaços dins d'un <code>&lt;nav&gt;</code>, i amb tres propietats CSS queda en horitzontal i sense vinyetes. Els temes són una altra llista, amb la seva classe, i la subllista és dins del <code>&lt;li&gt;</code> del tema al qual pertany.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quins elements poden ser fills directes de <code>&lt;ul&gt;</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Qualsevol element</label>
+          <label><input type="radio" name="q1" value="b"> Només <code>&lt;li&gt;</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>&lt;li&gt;</code> i <code>&lt;p&gt;</code></label>
+          <p class="explicacio">El contingut va dins de cada <code>&lt;li&gt;</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. On va una subllista?</legend>
+          <label><input type="radio" name="q2" value="a"> Dins del <code>&lt;li&gt;</code> al qual pertany</label>
+          <label><input type="radio" name="q2" value="b"> Just després del <code>&lt;/li&gt;</code>, dins del <code>&lt;ul&gt;</code></label>
+          <label><input type="radio" name="q2" value="c"> En un <code>&lt;ul&gt;</code> a part, després de la llista</label>
+          <p class="explicacio">Així queda clar de quin element és la subllista.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Com treus les vinyetes d'una llista?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>&lt;ul type="none"&gt;</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>list-style-type: none;</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>bullets: off;</code></label>
+          <p class="explicacio">L'atribut <code>type</code> de <code>&lt;ul&gt;</code> és obsolet.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Per què es fa un menú amb una llista?</legend>
+          <label><input type="radio" name="q4" value="a"> Perquè és obligatori</label>
+          <label><input type="radio" name="q4" value="b"> Perquè és un conjunt d'enllaços, i el lector de pantalla anuncia quantes opcions hi ha</label>
+          <label><input type="radio" name="q4" value="c"> Perquè és l'única manera de posar enllaços en horitzontal</label>
+          <p class="explicacio">L'aspecte horitzontal es fa amb CSS.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ul">L'element ul</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/li">L'element li</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/list-style-type">La propietat list-style-type</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

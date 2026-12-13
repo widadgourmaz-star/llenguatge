@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vídeos de YouTube · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Com incrustar un vídeo de YouTube amb un iframe: l&#x27;adreça d&#x27;incrustació, el mode de privacitat millorada, els paràmetres (autoplay, loop, start, controls), els atributs allow i referrerpolicy, i com fer-lo adaptable.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-09-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Vídeos de YouTube</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="25"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com incrustar un vídeo de YouTube amb l'adreça d'incrustació correcta.</li>
+          <li>Quins paràmetres es poden afegir a l'adreça.</li>
+          <li>Què fan els atributs <code>allow</code>, <code>allowfullscreen</code> i <code>referrerpolicy</code>.</li>
+          <li>Com fer que el vídeo s'adapti a l'amplada de la pantalla.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="per-que">Per què no amb video?</h2>
+      <p>Pujar vídeos al teu servidor ocupa molt d'espai i consumeix molta transferència. Per això és habitual publicar-los a YouTube (o a Vimeo) i <strong>incrustar-los</strong> a la pàgina. YouTube no et dona el fitxer: et dona un reproductor, que es posa dins d'un <code>&lt;iframe&gt;</code>.</p>
+      <h2 id="codi">El codi d'incrustació</h2>
+      <p>La manera més segura d'obtenir-lo és des del mateix YouTube: sota el vídeo, «Comparteix» → «Insereix». Et dona un codi com aquest:</p>
+      <pre><code>&lt;iframe width="560" height="315"
+        src="https://www.youtube.com/embed/IDENTIFICADOR"
+        title="Títol del vídeo"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen&gt;&lt;/iframe&gt;</code></pre>
+      <ul>
+  <li>L'adreça és <code>https://www.youtube.com/embed/</code> + l'<strong>identificador</strong> del vídeo. A l'adreça normal <code>https://www.youtube.com/watch?v=abc123XYZ00</code>, l'identificador és el que va després de <code>v=</code>. Si poses l'adreça <code>watch?v=...</code> a l'iframe, no funcionarà: YouTube no deixa incrustar la pàgina normal.</li>
+  <li><code>title</code>: canvia'l pel títol real del vídeo. Com a tot iframe, és el que dirà el lector de pantalla.</li>
+  <li><code>allow</code>: quines funcions del navegador pot fer servir el reproductor (reproducció automàtica, imatge sobre imatge, porta-retalls...).</li>
+  <li><code>allowfullscreen</code>: permet el botó de pantalla completa.</li>
+  <li><code>referrerpolicy="strict-origin-when-cross-origin"</code>: fa que el navegador digui a YouTube des de quina web es mira el vídeo. YouTube ho necessita: si la teva pàgina no l'envia, el reproductor pot mostrar un error («Error 153») en lloc del vídeo.</li>
+</ul>
+      <p>Per la mateixa raó, si obres la pàgina directament des del disc (<code>file://</code>), és possible que el vídeo no es carregui. Prova-la amb un servidor local (per exemple, l'extensió Live Server de l'editor) o ja publicada.</p>
+      <h2 id="privacitat">Mode de privacitat millorada</h2>
+      <p>Si canvies <code>www.youtube.com</code> per <code>www.youtube-nocookie.com</code>, YouTube no desa informació del visitant fins que aquest no reprodueix el vídeo. És una bona opció per a webs d'institut:</p>
+      <pre><code>src="https://www.youtube-nocookie.com/embed/IDENTIFICADOR"</code></pre>
+      <h2 id="parametres">Paràmetres</h2>
+      <p>S'afegeixen a l'adreça després d'un <code>?</code>, i se separen amb <code>&amp;</code>:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Paràmetre</th><th scope="col">Què fa</th></tr></thead>
+    <tbody>
+      <tr><td><code>start=90</code></td><td>Comença al segon 90.</td></tr>
+      <tr><td><code>end=120</code></td><td>S'atura al segon 120 (comptat des del principi del vídeo).</td></tr>
+      <tr><td><code>autoplay=1</code></td><td>Comença sol. Els navegadors només ho permeten sense so, per això se sol combinar amb <code>mute=1</code>.</td></tr>
+      <tr><td><code>loop=1&amp;playlist=IDENTIFICADOR</code></td><td>Repeteix el vídeo. Per a un sol vídeo, cal posar també <code>playlist</code> amb el mateix identificador.</td></tr>
+      <tr><td><code>controls=0</code></td><td>Amaga els controls del reproductor (no es recomana: l'usuari no el pot aturar).</td></tr>
+      <tr><td><code>cc_load_policy=1</code></td><td>Mostra els subtítols per defecte.</td></tr>
+      <tr><td><code>rel=0</code></td><td>En acabar, els vídeos relacionats són del mateix canal (no es poden treure del tot).</td></tr>
+    </tbody>
+  </table>
+</div>
+      <pre><code>&lt;!-- Comença al minut 1 i mostra els subtítols --&gt;
+src="https://www.youtube-nocookie.com/embed/IDENTIFICADOR?start=60&amp;cc_load_policy=1"</code></pre>
+      <h2 id="adaptable">Un vídeo adaptable</h2>
+      <p>Amb <code>width="560"</code>, el vídeo no cap en un mòbil. La propietat CSS <code>aspect-ratio</code> el fa ocupar tota l'amplada i manté la proporció 16:9:</p>
+      <pre><code>.video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}</code></pre>
+      <pre><code>&lt;iframe class="video" src="https://www.youtube-nocookie.com/embed/IDENTIFICADOR"
+        title="Presentació del cicle de DAW" ...&gt;&lt;/iframe&gt;</code></pre>
+      <h2 id="altres">I object o embed?</h2>
+      <p>En tutorials antics veuràs vídeos incrustats amb <code>&lt;object&gt;</code> o <code>&lt;embed&gt;</code>. YouTube ja no ho fa servir: fes servir sempre <code>&lt;iframe&gt;</code>.</p>
+      <div class="caixa caixa-nota">
+  <p class="caixa-titol">Als editors de CodiClar</p>
+  <p>Els editors d'aquesta web s'executen en un iframe aïllat i sense adreça d'origen, i per això YouTube no hi funciona. A l'exemple de sota, un iframe amb <code>srcdoc</code> fa el paper del vídeo perquè vegis com s'adapta; per provar un vídeo real, copia el codi en un fitxer teu i obre'l amb un servidor local.</p>
+</div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Fes la finestra estreta i ampla: el requadre manté sempre la proporció 16:9. Treu l'<code>aspect-ratio</code> i mira la diferència.</p>
+      <div class="editor" data-titol="Prova-ho: un iframe 16:9 adaptable">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  .video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    background: #111;
+  }
+  main { max-width: 640px; margin: auto; font-family: sans-serif; }
+&lt;/style&gt;
+
+&lt;main&gt;
+  &lt;h1&gt;Presentació del cicle&lt;/h1&gt;
+  &lt;iframe class="video" title="Requadre que fa el paper del vídeo"
+          srcdoc="&lt;body style='margin:0;display:grid;place-items:center;height:100vh;background:#111;color:#fff;font-family:sans-serif'&gt;&lt;p&gt;Aquí aniria el vídeo de YouTube (16:9)&lt;/p&gt;&lt;/body&gt;"&gt;&lt;/iframe&gt;
+  &lt;p&gt;El vídeo ocupa tota l'amplada i manté la proporció.&lt;/p&gt;
+&lt;/main&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Posar l'adreça normal del vídeo</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;iframe src="https://www.youtube.com/watch?v=abc123XYZ00"&gt;&lt;/iframe&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;iframe src="https://www.youtube-nocookie.com/embed/abc123XYZ00" title="..."&gt;&lt;/iframe&gt;</code></pre>
+          <p>Cal l'adreça d'incrustació, amb <code>/embed/</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Autoplay amb so</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>?autoplay=1</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>?autoplay=1&amp;mute=1</code></pre>
+          <p>Sense silenciar-lo, el navegador no el deixarà començar sol.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Loop sense playlist</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>?loop=1</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>?loop=1&amp;playlist=abc123XYZ00</code></pre>
+          <p>Per repetir un sol vídeo, <code>playlist</code> ha de tenir el seu identificador.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Treure el referrerpolicy o el title</h3>
+          <p>Si esborres atributs del codi que dona YouTube per «netejar-lo», pots trencar el reproductor (sense <code>referrerpolicy</code>) o l'accessibilitat (sense <code>title</code>).</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Els vídeos de YouTube s'incrusten amb un <code>&lt;iframe&gt;</code> i l'adreça <code>/embed/IDENTIFICADOR</code>.</li>
+          <li><code>youtube-nocookie.com</code> és el mode de privacitat millorada.</li>
+          <li>Paràmetres: <code>start</code>, <code>end</code>, <code>autoplay=1&amp;mute=1</code>, <code>loop=1&amp;playlist=ID</code>, <code>controls</code>, <code>cc_load_policy</code>.</li>
+          <li>Mantén <code>title</code>, <code>allow</code>, <code>allowfullscreen</code> i <code>referrerpolicy="strict-origin-when-cross-origin"</code>.</li>
+          <li>Adaptable amb <code>width: 100%; height: auto; aspect-ratio: 16 / 9;</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "iframe[src^=\"https://www.youtube-nocookie.com/embed/abc123XYZ00\"]", "missatge": "Un iframe amb l’adreça https://www.youtube-nocookie.com/embed/abc123XYZ00"},
+          {"selector": "iframe[src*=\"start=30\"]", "missatge": "El paràmetre start=30"},
+          {"selector": "iframe[src*=\"cc_load_policy=1\"]", "missatge": "El paràmetre cc_load_policy=1"},
+          {"selector": "iframe[title]:not([title=\"\"])", "missatge": "Un title descriptiu"},
+          {"selector": "iframe[allowfullscreen]", "missatge": "L’atribut allowfullscreen"},
+          {"selector": "iframe[referrerpolicy=\"strict-origin-when-cross-origin\"]", "missatge": "referrerpolicy=\"strict-origin-when-cross-origin\""},
+          {"selector": "iframe.video", "missatge": "L’iframe amb la classe video"},
+          {"patro": "aspect-ratio: 16 / 9", "missatge": "aspect-ratio: 16 / 9 al CSS"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">El vídeo de la jornada de portes obertes</h3>
+        <p><strong>Enunciat:</strong> escriu el codi per incrustar el vídeo de YouTube amb l'identificador <code>abc123XYZ00</code> (és inventat: a l'editor no es veurà, però el codi ha de ser correcte):
+<ol>
+  <li>Fes servir el <strong>mode de privacitat millorada</strong>.</li>
+  <li>El vídeo ha de començar al segon 30 i mostrar els subtítols per defecte.</li>
+  <li>Posa-hi un <code>title</code> descriptiu, <code>allowfullscreen</code> i <code>referrerpolicy="strict-origin-when-cross-origin"</code>.</li>
+  <li>Fes-lo adaptable amb una classe <code>video</code> i <code>aspect-ratio: 16 / 9</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h1&gt;Jornada de portes obertes&lt;/h1&gt;
+
+</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>L'adreça: <code>https://www.youtube-nocookie.com/embed/abc123XYZ00?start=30&amp;cc_load_policy=1</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>El CSS: <code>.video { width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  .video { width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; }
+&lt;/style&gt;
+
+&lt;h1&gt;Jornada de portes obertes&lt;/h1&gt;
+
+&lt;iframe class="video"
+        src="https://www.youtube-nocookie.com/embed/abc123XYZ00?start=30&amp;cc_load_policy=1"
+        title="Vídeo de la jornada de portes obertes"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen&gt;&lt;/iframe&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> l'adreça <code>/embed/</code> del domini <code>youtube-nocookie.com</code> dona el reproductor en mode de privacitat millorada, i els paràmetres després del <code>?</code> (separats amb <code>&amp;</code>) fan començar el vídeo al segon 30 amb subtítols. El <code>title</code> el fa accessible, <code>referrerpolicy</code> deixa que YouTube sàpiga des d'on es mira, i <code>aspect-ratio</code> el fa adaptable.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quina adreça has de posar a l'iframe?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>https://www.youtube.com/watch?v=ID</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>https://www.youtube.com/embed/ID</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>https://youtu.be/ID</code></label>
+          <p class="explicacio">La de <code>/embed/</code> (o la de <code>youtube-nocookie.com</code>).</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Com fas que un vídeo de YouTube comenci al minut 2?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>?start=120</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>?time=2</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>?start=2</code></label>
+          <p class="explicacio"><code>start</code> va en segons.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Què fa <code>youtube-nocookie.com</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Treu la publicitat</label>
+          <label><input type="radio" name="q3" value="b"> No desa informació del visitant fins que reprodueix el vídeo</label>
+          <label><input type="radio" name="q3" value="c"> Fa el vídeo més ràpid</label>
+          <p class="explicacio">És el mode de privacitat millorada.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Com fas que l'iframe d'un vídeo ocupi tota l'amplada i mantingui la proporció?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>width: 100%; height: auto; aspect-ratio: 16 / 9;</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>width: 560px;</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>height: 100%;</code></label>
+          <p class="explicacio"><code>aspect-ratio</code> calcula l'alçada a partir de l'amplada.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial (en anglès):</p>
+      <ul>
+        <li><a href="https://developers.google.com/youtube/player_parameters">Paràmetres del reproductor de YouTube</a></li>
+        <li><a href="https://support.google.com/youtube/answer/171780">Inserir vídeos i llistes (ajuda de YouTube)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe">L'element iframe</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/aspect-ratio">aspect-ratio</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Outline · Curs de CSS · CodiClar</title>
+  <meta name="description" content="La propietat outline: en què es diferencia de la vora, els seus estils i l&#x27;outline-offset, i sobretot per què és essencial per indicar el focus del teclat i com personalitzar-lo amb :focus-visible sense fer malbé l&#x27;accessibilitat.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-03-08">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Outline</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="30"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>En què es diferencia l'<code>outline</code> de la vora.</li>
+          <li>Com s'escriuen l'estil, el gruix, el color i l'<code>outline-offset</code>.</li>
+          <li>Per què l'indicador de focus és imprescindible per a qui navega amb teclat.</li>
+          <li>Com personalitzar el focus amb <code>:focus-visible</code> en lloc d'eliminar-lo.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">Què és l'outline</h2>
+      <p>L'<strong>outline</strong> (contorn) és una línia que es dibuixa <strong>fora de la vora</strong> d'un element. S'assembla a una vora, però amb diferències importants:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col"></th><th scope="col">Vora (<code>border</code>)</th><th scope="col">Outline</th></tr></thead>
+    <tbody>
+      <tr><td>Ocupa espai</td><td>Sí: forma part de la mida i mou els altres elements.</td><td><strong>No</strong>: es dibuixa per sobre, sense moure res.</td></tr>
+      <tr><td>Costats</td><td>Cada costat pot ser diferent.</td><td>Igual a tot el voltant (no hi ha <code>outline-left</code>).</td></tr>
+      <tr><td>Ús principal</td><td>Decoració i separació.</td><td>Indicar el <strong>focus</strong> del teclat.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>Com que no ocupa espai, l'outline pot quedar <strong>a sobre</strong> dels elements del voltant.</p>
+      <h2 id="propietats">Les propietats</h2>
+      <p>Igual que la vora: estil, gruix i color, i una abreujada:</p>
+      <pre><code>.destacat {
+  outline-style: solid;    /* els mateixos estils que border-style, i també auto */
+  outline-width: 3px;
+  outline-color: #f59e0b;
+}
+
+/* el mateix, abreujat */
+.destacat {
+  outline: 3px solid #f59e0b;
+}</code></pre>
+      <p>I una propietat que la vora no té: <code>outline-offset</code>, la <strong>distància</strong> entre la vora i l'outline. Pot ser negativa (l'outline queda per dins).</p>
+      <pre><code>.destacat {
+  outline: 3px solid #f59e0b;
+  outline-offset: 4px;
+}</code></pre>
+      <p>Als navegadors actuals, l'outline segueix les cantonades arrodonides de <code>border-radius</code>.</p>
+      <h2 id="focus">L'indicador de focus</h2>
+      <p>Moltes persones naveguen <strong>amb el teclat</strong>, sense ratolí: persones amb discapacitat motora, usuaris de lectors de pantalla, o simplement qui prefereix el tabulador. Quan premen <kbd>Tab</kbd>, el <strong>focus</strong> passa a l'enllaç, el botó o el camp següent, i el navegador hi dibuixa un <strong>outline</strong> perquè sàpiguen on són.</p>
+      <p>Sense aquest indicador, és com fer servir el ratolí amb el cursor invisible. Les pautes WCAG ho exigeixen (criteri 2.4.7, nivell AA: el focus ha de ser visible).</p>
+      <div class="caixa caixa-avis"><p class="caixa-titol">No escriguis mai només «outline: none»</p><p>És molt habitual trobar <code>*:focus { outline: none; }</code> en webs, perquè algú va trobar lleig el contorn en clicar un botó. Això deixa sense indicador de focus a tothom que fa servir el teclat. Si treus l'outline del navegador, <strong>posa'n un altre de ben visible</strong>.</p></div>
+      <h2 id="focus-visible">Personalitzar el focus amb :focus-visible</h2>
+      <p>Les pseudoclasses (les veuràs al mòdul 8) permeten donar estil a un element quan té el focus:</p>
+      <ul>
+  <li><code>:focus</code>: sempre que l'element té el focus, també quan l'has clicat amb el ratolí.</li>
+  <li><code>:focus-visible</code>: quan el navegador considera que <strong>cal mostrar</strong> el focus. Normalment, quan arribes amb el teclat, però no quan cliques un botó amb el ratolí.</li>
+</ul>
+      <p>Per això, la manera recomanada de personalitzar el focus és amb <code>:focus-visible</code>:</p>
+      <pre><code>a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}</code></pre>
+      <p>Així, qui fa servir el ratolí no veu el contorn en clicar, i qui fa servir el teclat té un indicador clar, amb els colors de la web.</p>
+      <div class="caixa caixa-nota"><p class="caixa-titol">Un bon indicador de focus</p><p>Fes-lo prou gruixut (2px o més) i amb bon contrast amb el fons: al nivell AAA, les WCAG 2.2 (criteri 2.4.13) demanen un contrast d'almenys 3:1 entre l'aspecte amb focus i sense focus. Els camps de text sí que mostren el focus també amb el ratolí, perquè necessites saber on escriuràs.</p></div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Clica dins del resultat i prem <kbd>Tab</kbd> diverses vegades: el focus passa pels enllaços i els botons. Els de la dreta tenen un <code>:focus-visible</code> personalitzat; el «Sense focus» té <code>outline: none</code> i no saps quan hi ets.</p>
+      <div class="editor" data-titol="Prova-ho: outline i focus">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .comparacio span {
+    display: inline-block;
+    padding: 8px;
+    margin: 8px;
+    background-color: #dbeafe;
+  }
+  .amb-vora {
+    border: 4px solid #1d4ed8;
+  }
+  .amb-outline {
+    outline: 4px solid #1d4ed8;
+  }
+  .offset {
+    outline: 3px dashed #f59e0b;
+    outline-offset: 6px;
+  }
+  .propi:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+  }
+  .dolent:focus {
+    outline: none;
+  }
+&lt;/style&gt;
+
+&lt;p class="comparacio"&gt;
+  &lt;span&gt;Normal&lt;/span&gt;&lt;span class="amb-vora"&gt;Amb vora&lt;/span&gt;&lt;span class="amb-outline"&gt;Amb outline&lt;/span&gt;&lt;span class="offset"&gt;outline-offset&lt;/span&gt;
+&lt;/p&gt;
+&lt;p&gt;La vora empeny els veïns; l'outline no.&lt;/p&gt;
+
+&lt;p&gt;
+  &lt;a href="#"&gt;Enllaç (focus del navegador)&lt;/a&gt; ·
+  &lt;a href="#" class="propi"&gt;Enllaç (focus propi)&lt;/a&gt; ·
+  &lt;button class="propi"&gt;Botó (focus propi)&lt;/button&gt; ·
+  &lt;button class="dolent"&gt;Sense focus&lt;/button&gt;
+&lt;/p&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Eliminar el focus sense substitut</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>*:focus { outline: none; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>*:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }</code></pre>
+          <p>Sense indicador de focus, qui navega amb el teclat no sap on és. WCAG 2.4.7.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar que l'outline ocupi espai</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.actiu { outline: 10px solid navy; }  /* tapa el text del costat */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.actiu { outline: 3px solid navy; outline-offset: 2px; }  /* o fes servir border */</code></pre>
+          <p>L'outline no aparta els elements: es dibuixa a sobre.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Buscar outline-left</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.camp { outline-left: 3px solid red; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.camp { border-left: 3px solid red; }</code></pre>
+          <p>L'outline és igual a tot el voltant. Per a un sol costat, vora.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Indicador de focus poc visible</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>button:focus-visible { outline: 1px dotted #e5e7eb; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>button:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }</code></pre>
+          <p>Un focus fi i de color clar costa molt de veure.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>L'outline es dibuixa fora de la vora, no ocupa espai i és igual a tots els costats.</li>
+          <li><code>outline: gruix estil color</code> i <code>outline-offset</code> per separar-lo de la vora.</li>
+          <li>L'outline és l'indicador de focus del teclat: mai l'eliminis sense posar-ne un altre (WCAG 2.4.7).</li>
+          <li>Personalitza'l amb <code>:focus-visible</code>, que es mostra en navegar amb el teclat i no en clicar amb el ratolí.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": "*:focus", "propietat": "outline-style", "valor": "none", "cap": true, "missatge": "que ja no hi hagi *:focus { outline: none; }"},
+          {"css": [":focus", "*:focus", "a:focus", "button:focus", "a:focus-visible", "button:focus-visible", "*:focus-visible"], "propietat": "outline-style", "valor": "none", "cap": true, "missatge": "que cap regla de focus elimini l’outline"},
+          {"css": ["a:focus-visible", "button:focus-visible"], "tots": true, "propietat": "outline-width", "valor": "3px", "missatge": "una regla amb a:focus-visible i button:focus-visible amb un outline de 3px"},
+          {"css": ["a:focus-visible", "button:focus-visible"], "tots": true, "propietat": "outline-style", "valor": "solid", "missatge": "l’outline de focus sòlid (solid)"},
+          {"css": ["a:focus-visible", "button:focus-visible"], "tots": true, "propietat": "outline-color", "valor": "#f59e0b", "missatge": "l’outline de focus de color #f59e0b"},
+          {"css": ["a:focus-visible", "button:focus-visible"], "tots": true, "propietat": "outline-offset", "valor": "2px", "missatge": "outline-offset: 2px als enllaços i botons"},
+          {"css": "input:focus", "propietat": "outline-width", "valor": "2px", "missatge": "input:focus amb un outline de 2px"},
+          {"css": "input:focus", "propietat": "outline-color", "valor": "#1d4ed8", "missatge": "input:focus amb un outline de color #1d4ed8"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">El focus de la web de la biblioteca</h3>
+        <p><strong>Enunciat:</strong> la web de la biblioteca té un CSS que elimina el focus. Arregla-ho:
+<ol>
+  <li>Esborra la regla <code>*:focus { outline: none; }</code>.</li>
+  <li>Afegeix un focus propi per als enllaços i els botons, <strong>en una sola regla</strong> amb els selectors <code>a:focus-visible</code> i <code>button:focus-visible</code>: <code>outline: 3px solid #f59e0b</code> i <code>outline-offset: 2px</code>.</li>
+  <li>Els camps <code>input:focus</code>: <code>outline: 2px solid #1d4ed8</code>.</li>
+</ol>
+Després, prova-ho al resultat prement <kbd>Tab</kbd>.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  *:focus {
+    outline: none;
+  }
+  a,
+  button {
+    color: #1d4ed8;
+  }
+&lt;/style&gt;
+
+&lt;nav&gt;
+  &lt;a href="#"&gt;Catàleg&lt;/a&gt; ·
+  &lt;a href="#"&gt;Préstecs&lt;/a&gt; ·
+  &lt;a href="#"&gt;Horaris&lt;/a&gt;
+&lt;/nav&gt;
+&lt;form&gt;
+  &lt;label for="cerca"&gt;Cerca un llibre&lt;/label&gt;
+  &lt;input id="cerca" type="search"&gt;
+  &lt;button&gt;Cerca&lt;/button&gt;
+&lt;/form&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Esborra tota la regla de <code>*:focus</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Dos selectors separats per una coma: <code>a:focus-visible, button:focus-visible { ... }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>outline: 3px solid #f59e0b;</code> i <code>outline-offset: 2px;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  a,
+  button {
+    color: #1d4ed8;
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+  }
+  input:focus {
+    outline: 2px solid #1d4ed8;
+  }
+&lt;/style&gt;
+
+&lt;nav&gt;
+  &lt;a href="#"&gt;Catàleg&lt;/a&gt; ·
+  &lt;a href="#"&gt;Préstecs&lt;/a&gt; ·
+  &lt;a href="#"&gt;Horaris&lt;/a&gt;
+&lt;/nav&gt;
+&lt;form&gt;
+  &lt;label for="cerca"&gt;Cerca un llibre&lt;/label&gt;
+  &lt;input id="cerca" type="search"&gt;
+  &lt;button&gt;Cerca&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Ara qui navega amb el teclat veu un contorn taronja ben clar a cada enllaç i botó, separat 2px de l'element. Amb <code>:focus-visible</code>, el contorn no surt quan cliques el botó amb el ratolí, però el camp de cerca mostra sempre el focus, perquè cal saber on s'escriu.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>1. Quina diferència hi ha entre l'outline i la vora?</legend>
+          <label><input type="radio" name="q1" value="a"> L'outline no ocupa espai i no mou els altres elements</label>
+          <label><input type="radio" name="q1" value="b"> L'outline només es pot posar a un costat</label>
+          <label><input type="radio" name="q1" value="c"> Cap, són iguals</label>
+          <p class="explicacio">L'outline es dibuixa per sobre, fora de la vora.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què fa <code>outline-offset: 4px</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Fa l'outline de 4px de gruix</label>
+          <label><input type="radio" name="q2" value="b"> Separa l'outline 4px de la vora</label>
+          <label><input type="radio" name="q2" value="c"> Mou l'element 4px</label>
+          <p class="explicacio">És la distància entre la vora i l'outline.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Per què és un problema <code>*:focus { outline: none; }</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Perquè fa la pàgina més lenta</label>
+          <label><input type="radio" name="q3" value="b"> Perquè qui navega amb el teclat no veu on té el focus</label>
+          <label><input type="radio" name="q3" value="c"> Perquè no és CSS vàlid</label>
+          <p class="explicacio">Incompleix WCAG 2.4.7 (focus visible).</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Quan es mostra normalment un estil amb <code>:focus-visible</code> en un botó?</legend>
+          <label><input type="radio" name="q4" value="a"> Quan hi arribes amb el teclat</label>
+          <label><input type="radio" name="q4" value="b"> Quan el cliques amb el ratolí</label>
+          <label><input type="radio" name="q4" value="c"> Sempre</label>
+          <p class="explicacio">En clicar amb el ratolí, el navegador normalment no el mostra.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs i del W3C (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/outline">outline</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/outline-offset">outline-offset</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html">WCAG 2.2: focus visible (2.4.7)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

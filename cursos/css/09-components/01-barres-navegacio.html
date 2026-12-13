@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barres de navegació · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Com fer una barra de navegació horitzontal o vertical a partir d&#x27;una llista d&#x27;enllaços: l&#x27;HTML correcte, treure els estils de la llista, enllaços amb una bona àrea de clic, l&#x27;enllaç de la pàgina actual amb aria-current i una barra que es queda fixa a dalt.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-09-01">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Barres de navegació</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="45"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Quin HTML fa servir una barra de navegació accessible.</li>
+          <li>Com convertir una llista en una barra horitzontal o vertical.</li>
+          <li>Com marcar la pàgina actual amb <code>aria-current</code> i donar-li estil.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="html">L'HTML</h2>
+      <p>Una barra de navegació és una <strong>llista d'enllaços</strong> dins d'un <code>&lt;nav&gt;</code>:</p>
+      <pre><code>&lt;nav aria-label="Principal"&gt;
+  &lt;ul class="menu"&gt;
+    &lt;li&gt;&lt;a href="index.html"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="cursos.html" aria-current="page"&gt;Cursos&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="contacte.html"&gt;Contacte&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+      <ul>
+  <li><code>&lt;nav&gt;</code> diu que és una zona de navegació. Si n'hi ha més d'una a la pàgina, <code>aria-label</code> les distingeix («Principal», «Peu de pàgina»).</li>
+  <li>La llista fa que els lectors de pantalla anunciïn «llista, 3 elements».</li>
+  <li><code>aria-current="page"</code> marca l'enllaç de la pàgina on ets. Els lectors de pantalla diuen «pàgina actual», i el pots fer servir com a selector.</li>
+</ul>
+      <h2 id="netejar">Treure l'estil de llista</h2>
+      <pre><code>.menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}</code></pre>
+      <h2 id="horitzontal">Barra horitzontal</h2>
+      <p>La manera actual de posar els elements en fila és Flexbox (el veuràs a fons al seu mòdul): <code>display: flex</code> al contenidor posa els fills l'un al costat de l'altre, i <code>gap</code> hi posa espai.</p>
+      <pre><code>.menu {
+  display: flex;
+  flex-wrap: wrap;          /* si no hi caben, passen a la línia següent */
+  gap: 4px;
+}
+.menu a {
+  display: block;           /* tota la caixa és clicable */
+  padding: 10px 16px;
+  text-decoration: none;
+  color: white;
+  border-radius: 6px;
+}
+.menu a:hover {
+  background-color: rgb(255 255 255 / 15%);
+}</code></pre>
+      <p>Per què <code>display: block</code> i padding a l'<strong>enllaç</strong> (i no al <code>li</code>)? Perquè així l'àrea on es pot clicar és tota la caixa, no només les lletres.</p>
+      <h2 id="actual">La pàgina actual</h2>
+      <p>Amb un selector d'atribut, l'estil va lligat a l'atribut accessible, sense cap classe extra:</p>
+      <pre><code>.menu a[aria-current="page"] {
+  background-color: white;
+  color: #0f766e;
+}</code></pre>
+      <p>No ho diguis només amb el color: el canvi de fons o un subratllat gruixut també ajuden qui no distingeix bé els colors.</p>
+      <h2 id="vertical">Barra vertical</h2>
+      <p>Sense <code>display: flex</code>, els <code>li</code> ja són un a sota de l'altre. Només cal donar amplada al menú i <code>display: block</code> als enllaços:</p>
+      <pre><code>.lateral {
+  width: 200px;
+}
+.lateral a {
+  display: block;
+  padding: 8px 12px;
+}</code></pre>
+      <h2 id="fixa">Barra fixa a dalt</h2>
+      <p>Amb <code>position: sticky</code> i <code>top: 0</code> (lliçó de position), la barra es queda a dalt quan fas desplaçament. Afegeix-hi un <code>z-index</code> perquè el contingut passi per sota.</p>
+      <p>Als mòbils, quan hi ha molts enllaços, es fa servir un menú que s'obre amb un botó («hamburguesa»). Per obrir-lo i tancar-lo cal JavaScript (o l'element <code>&lt;details&gt;</code>), i ho veuràs al curs de JavaScript.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia l'<code>aria-current</code> a un altre enllaç. Fes la finestra estreta: amb <code>flex-wrap</code>, els enllaços passen a la línia següent.</p>
+      <div class="editor" data-titol="Prova-ho: barra horitzontal i vertical">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .barra {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 8px;
+    background: #0f766e;
+  }
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .menu a {
+    display: block;
+    padding: 10px 16px;
+    border-radius: 6px;
+    color: white;
+    text-decoration: none;
+  }
+  .menu a:hover {
+    background-color: rgb(255 255 255 / 15%);
+  }
+  .menu a:focus-visible {
+    outline: 3px solid #fde68a;
+  }
+  .menu a[aria-current="page"] {
+    background-color: white;
+    color: #0f766e;
+  }
+  .lateral {
+    width: 200px;
+    margin: 16px;
+    padding: 0;
+    list-style: none;
+    border: 1px solid #cbd5e1;
+  }
+  .lateral a {
+    display: block;
+    padding: 8px 12px;
+    color: #1e293b;
+    text-decoration: none;
+  }
+  .lateral li + li {
+    border-top: 1px solid #cbd5e1;
+  }
+  .lateral a:hover {
+    background: #f1f5f9;
+  }
+&lt;/style&gt;
+
+&lt;nav class="barra" aria-label="Principal"&gt;
+  &lt;ul class="menu"&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#" aria-current="page"&gt;Cursos&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Glossari&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Contacte&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+
+&lt;nav aria-label="Lliçons"&gt;
+  &lt;ul class="lateral"&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Introducció&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Selectors&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Colors&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Padding al li en lloc de l'enllaç</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.menu li { padding: 10px 16px; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.menu a { display: block; padding: 10px 16px; }</code></pre>
+          <p>Només es pot clicar sobre el text, no sobre tota la caixa.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Classe .actiu sense semàntica</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;a class="actiu" href="cursos.html"&gt;Cursos&lt;/a&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;a aria-current="page" href="cursos.html"&gt;Cursos&lt;/a&gt;</code></pre>
+          <p><code>aria-current</code> també informa els lectors de pantalla, i serveix de selector.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Enllaços sense llista ni nav</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;div class="menu"&gt;&lt;a&gt;Inici&lt;/a&gt; | &lt;a&gt;Cursos&lt;/a&gt;&lt;/div&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;nav aria-label="Principal"&gt;&lt;ul class="menu"&gt;...&lt;/ul&gt;&lt;/nav&gt;</code></pre>
+          <p>La llista i el <code>&lt;nav&gt;</code> donen estructura per als lectors de pantalla.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Treure el focus</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.menu a:focus { outline: none; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.menu a:focus-visible { outline: 3px solid #fde68a; }</code></pre>
+          <p>Qui navega amb el teclat necessita veure on és.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>&lt;nav aria-label&gt;</code> + <code>&lt;ul&gt;</code> + <code>&lt;a&gt;</code>; la pàgina actual amb <code>aria-current="page"</code>.</li>
+          <li>Neteja la llista: <code>list-style: none; margin: 0; padding: 0</code>.</li>
+          <li>Horitzontal: <code>display: flex</code> (amb <code>gap</code> i <code>flex-wrap</code>) a la llista.</li>
+          <li><code>display: block</code> i padding a l'enllaç perquè tota la caixa sigui clicable.</li>
+          <li>Estil de la pàgina actual amb <code>a[aria-current="page"]</code>; barra fixa amb <code>position: sticky</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".menu", "propietat": "display", "valor": "flex", "missatge": ".menu amb display: flex"},
+          {"css": ".menu", "propietat": ["column-gap", "gap"], "valor": "8px", "missatge": ".menu amb gap: 8px"},
+          {"css": ".menu", "propietat": "list-style-type", "valor": "none", "missatge": ".menu amb list-style: none"},
+          {"css": ".menu", "propietat": "margin-top", "valor": "0", "missatge": ".menu amb margin: 0"},
+          {"css": ".menu", "propietat": "padding-left", "valor": "0", "missatge": ".menu amb padding: 0"},
+          {"css": ".menu a", "propietat": "display", "valor": "block", "missatge": ".menu a amb display: block"},
+          {"css": ".menu a", "propietat": "padding-top", "valor": "10px", "missatge": ".menu a amb padding: 10px 16px"},
+          {"css": ".menu a", "propietat": "padding-left", "valor": "16px", "missatge": ".menu a amb 16px de padding als costats"},
+          {"css": ".menu a", "propietat": "color", "valor": "white", "missatge": ".menu a amb color: white"},
+          {"css": ".menu a", "propietat": "text-decoration-line", "valor": "none", "missatge": ".menu a amb text-decoration: none"},
+          {"css": ".menu a:hover", "propietat": "background-color", "valor": "#4338ca", "missatge": ".menu a:hover amb background-color: #4338ca"},
+          {"css": [".menu a[aria-current=\"page\"]", ".menu a[aria-current=page]", ".menu [aria-current=\"page\"]", "a[aria-current=\"page\"]", "[aria-current=\"page\"]"], "propietat": "background-color", "valor": "white", "missatge": "l’enllaç actual (a[aria-current=\"page\"]) amb background-color: white"},
+          {"css": [".menu a[aria-current=\"page\"]", ".menu a[aria-current=page]", ".menu [aria-current=\"page\"]", "a[aria-current=\"page\"]", "[aria-current=\"page\"]"], "propietat": "color", "valor": "#312e81", "missatge": "l’enllaç actual amb color: #312e81"},
+          {"css": "nav", "propietat": "position", "valor": "sticky", "missatge": "nav amb position: sticky"},
+          {"css": "nav", "propietat": "top", "valor": "0", "missatge": "nav amb top: 0"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">El menú de la web del cicle</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>.menu</code>: <code>display: flex</code>, <code>gap: 8px</code>, <code>list-style: none</code>, <code>margin: 0</code> i <code>padding: 0</code>.</li>
+  <li><code>.menu a</code>: <code>display: block</code>, <code>padding: 10px 16px</code>, <code>color: white</code> i <code>text-decoration: none</code>.</li>
+  <li><code>.menu a:hover</code>: <code>background-color: #4338ca</code>.</li>
+  <li>L'enllaç de la pàgina actual (<code>.menu a[aria-current="page"]</code>): <code>background-color: white</code> i <code>color: #312e81</code>.</li>
+  <li><code>nav</code>: <code>position: sticky</code> i <code>top: 0</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  nav {
+    padding: 8px;
+    background: #312e81;
+  }
+  .menu a {
+    border-radius: 6px;
+  }
+&lt;/style&gt;
+
+&lt;nav aria-label="Principal"&gt;
+  &lt;ul class="menu"&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#" aria-current="page"&gt;Mòduls&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Pràctiques&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Professorat&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+&lt;main style="padding: 16px; height: 600px"&gt;
+  &lt;h1&gt;Mòduls del cicle de DAW&lt;/h1&gt;
+&lt;/main&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>display: flex</code> va a la llista (<code>.menu</code>), no als <code>li</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Un selector d'atribut s'escriu entre claudàtors: <code>a[aria-current="page"]</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>La regla de l'enllaç actual ha d'anar després de <code>.menu a</code> perquè guanyi el <code>color</code> (o ser més específica: ho és).</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  nav {
+    position: sticky;
+    top: 0;
+    padding: 8px;
+    background: #312e81;
+  }
+  .menu {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .menu a {
+    display: block;
+    padding: 10px 16px;
+    border-radius: 6px;
+    color: white;
+    text-decoration: none;
+  }
+  .menu a:hover {
+    background-color: #4338ca;
+  }
+  .menu a[aria-current="page"] {
+    background-color: white;
+    color: #312e81;
+  }
+&lt;/style&gt;
+
+&lt;nav aria-label="Principal"&gt;
+  &lt;ul class="menu"&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Inici&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#" aria-current="page"&gt;Mòduls&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Pràctiques&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Professorat&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+&lt;main style="padding: 16px; height: 600px"&gt;
+  &lt;h1&gt;Mòduls del cicle de DAW&lt;/h1&gt;
+&lt;/main&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> La llista es converteix en una fila d'enllaços amb espai regular. Cada enllaç és una caixa clicable sencera, el <code>:hover</code> la il·lumina i l'enllaç de la pàgina actual es distingeix pel fons blanc, gràcies al mateix atribut que informa els lectors de pantalla. La barra es queda a dalt en fer desplaçament.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin atribut marca l'enllaç de la pàgina on ets?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>class="actiu"</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>aria-current="page"</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>selected</code></label>
+          <p class="explicacio">També el pots fer servir com a selector.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Per què es posa <code>display: block</code> i padding a l'enllaç i no al <code>li</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Perquè tota la caixa sigui clicable</label>
+          <label><input type="radio" name="q2" value="b"> Perquè els <code>li</code> no admeten padding</label>
+          <label><input type="radio" name="q2" value="c"> Per l'especificitat</label>
+          <p class="explicacio">L'àrea de clic és la de l'enllaç.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Quina propietat posa els elements de la llista en fila?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>display: flex</code> a la llista</label>
+          <label><input type="radio" name="q3" value="b"> <code>float: left</code> a la llista</label>
+          <label><input type="radio" name="q3" value="c"> <code>text-align: center</code></label>
+          <p class="explicacio">Amb <code>gap</code> per a l'espai entre elements.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Per a què serveix <code>aria-label</code> al <code>&lt;nav&gt;</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Per canviar-ne el color</label>
+          <label><input type="radio" name="q4" value="b"> Per distingir les diverses zones de navegació d'una pàgina</label>
+          <label><input type="radio" name="q4" value="c"> Per amagar-lo</label>
+          <p class="explicacio">Per exemple, «Principal» i «Peu de pàgina».</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling/Styling_links">Estil dels enllaços i menús (MDN Learn)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current">aria-current</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

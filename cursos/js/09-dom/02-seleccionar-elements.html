@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seleccionar elements · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Trobar els elements de la pàgina: getElementById, querySelector i querySelectorAll amb selectors CSS, getElementsByClassName i getElementsByTagName, NodeList i HTMLCollection, cerques dins d&#x27;un element, closest i matches.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-09-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Seleccionar elements</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="55"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Seleccionar un element amb <code>getElementById</code> i <code>querySelector</code>.</li>
+          <li>Seleccionar-ne molts amb <code>querySelectorAll</code> i recórrer-los.</li>
+          <li>Fer servir qualsevol selector CSS per buscar elements.</li>
+          <li>Entendre la diferència entre <code>NodeList</code> i <code>HTMLCollection</code>, i entre col·leccions estàtiques i vives.</li>
+          <li>Fer servir <code>closest</code> i <code>matches</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="perque">Primer, trobar l'element</h2>
+      <p>Abans de llegir o canviar qualsevol cosa de la pàgina, cal <strong>trobar</strong> l'element. Per a això hi ha diversos mètodes. Els dos més moderns, <code>querySelector</code> i <code>querySelectorAll</code>, accepten <strong>qualsevol selector CSS</strong>, així que tot el que vas aprendre al curs de CSS et serveix aquí.</p>
+      <h2 id="id">getElementById</h2>
+      <p>Busca l'element amb un <code>id</code> concret. Com que els <code>id</code> han de ser únics, torna <strong>un element</strong> o <strong><code>null</code></strong> si no el troba:</p>
+      <pre><code>const titol = document.getElementById("titol");   // sense #</code></pre>
+      <p>És el mètode més ràpid i clar quan l'element té <code>id</code>. Fixa't que el nom no porta <code>#</code>.</p>
+      <h2 id="queryselector">querySelector</h2>
+      <p>Torna el <strong>primer</strong> element que coincideix amb el selector CSS, o <code>null</code>:</p>
+      <pre><code>document.querySelector("#titol");          // per id (amb #)
+document.querySelector(".producte");       // el primer de la classe
+document.querySelector("ul li");           // el primer li dins d'un ul
+document.querySelector("li.oferta");       // un li amb la classe oferta
+document.querySelector("[data-preu]");     // el primer amb aquest atribut
+document.querySelector("input[type=email]");
+document.querySelector("li:last-child");   // amb pseudoclasses</code></pre>
+      <h2 id="queryselectorall">querySelectorAll</h2>
+      <p>Torna <strong>tots</strong> els elements que coincideixen, en una <strong><code>NodeList</code></strong> (si no n'hi ha cap, una llista buida, mai <code>null</code>):</p>
+      <pre><code>const ofertes = document.querySelectorAll(".oferta");
+
+ofertes.length;      // quants n'hi ha
+ofertes[0];          // el primer
+
+ofertes.forEach((el) =&gt; console.log(el.textContent));
+for (const el of ofertes) { ... }</code></pre>
+      <p>Una <code>NodeList</code> <strong>no és un array</strong>: té <code>length</code>, índexs, <code>forEach</code> i es pot recórrer amb <code>for...of</code>, però no té <code>map</code>, <code>filter</code>... Per fer-los servir, converteix-la:</p>
+      <pre><code>const noms = Array.from(ofertes).map((el) =&gt; el.textContent);
+// o bé: [...ofertes].map(...)</code></pre>
+      <p>Pots combinar diversos selectors amb comes, com al CSS: <code>document.querySelectorAll("h2, h3")</code>.</p>
+      <h2 id="dins">Buscar dins d'un element</h2>
+      <p><code>querySelector</code> i <code>querySelectorAll</code> també són mètodes de <strong>cada element</strong>: així només busquen <strong>dins</strong> d'aquell element.</p>
+      <pre><code>const llista = document.getElementById("productes");
+const items = llista.querySelectorAll("li");   // només els li de la llista</code></pre>
+      <p>És més ràpid i evita trobar elements d'altres parts de la pàgina.</p>
+      <h2 id="antics">getElementsByClassName i getElementsByTagName</h2>
+      <p>Són mètodes més antics, encara molt habituals:</p>
+      <pre><code>document.getElementsByClassName("producte");   // sense punt
+document.getElementsByTagName("li");
+document.getElementsByName("email");           // per l'atribut name</code></pre>
+      <p>Tornen una <strong><code>HTMLCollection</code></strong>, que és <strong>viva</strong>: si afegeixes o esborres elements a la pàgina, la col·lecció s'actualitza sola. La <code>NodeList</code> de <code>querySelectorAll</code>, en canvi, és <strong>estàtica</strong>: és una foto del moment en què la vas demanar.</p>
+      <pre><code>const vius = document.getElementsByTagName("li");
+const foto = document.querySelectorAll("li");
+document.querySelector("ul").append(document.createElement("li"));
+vius.length;   // ha augmentat
+foto.length;   // igual que abans</code></pre>
+      <p>Una <code>HTMLCollection</code> no té <code>forEach</code> (però sí <code>for...of</code>). En codi nou, normalment es fan servir <code>querySelector</code> i <code>querySelectorAll</code>.</p>
+      <h2 id="null">Quan no es troba res</h2>
+      <p>Si l'element no existeix, <code>getElementById</code> i <code>querySelector</code> tornen <code>null</code>, i fer-hi qualsevol cosa dona un error:</p>
+      <pre><code>document.querySelector("#botó").addEventListener(...);
+// TypeError: Cannot read properties of null (reading 'addEventListener')</code></pre>
+      <p>És l'error més habitual amb el DOM. Causes típiques: el selector està mal escrit (has oblidat el <code>#</code> o el <code>.</code>, o hi has posat un <code>#</code> a <code>getElementById</code>), l'element no existeix encara (l'script s'executa massa d'hora), o l'<code>id</code> és diferent (les majúscules compten). Si l'element pot no existir, comprova-ho:</p>
+      <pre><code>const avis = document.querySelector(".avis");
+if (avis) {
+  avis.remove();
+}</code></pre>
+      <h2 id="closest">closest i matches</h2>
+      <ul>
+        <li><strong><code>element.matches(selector)</code></strong> diu si l'element coincideix amb un selector (<code>true</code> o <code>false</code>).</li>
+        <li><strong><code>element.closest(selector)</code></strong> busca <strong>cap amunt</strong>: torna el mateix element o l'avantpassat més proper que coincideix amb el selector, o <code>null</code>.</li>
+      </ul>
+      <pre><code>const item = document.querySelector(".producte");
+item.matches(".oferta");    // true o false
+item.closest("ul");         // la llista que el conté</code></pre>
+      <p><code>closest</code> és molt útil amb els esdeveniments: quan es fa clic en un botó dins d'una fila d'una taula, <code>boto.closest("tr")</code> et dona la fila.</p>
+      <h2 id="quin">Quin faig servir?</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Vull...</th><th>Mètode</th></tr></thead>
+  <tbody>
+    <tr><td>Un element amb <code>id</code></td><td><code>getElementById("id")</code></td></tr>
+    <tr><td>El primer que compleix un selector</td><td><code>querySelector("selector")</code></td></tr>
+    <tr><td>Tots els que compleixen un selector</td><td><code>querySelectorAll("selector")</code></td></tr>
+    <tr><td>L'avantpassat més proper</td><td><code>element.closest("selector")</code></td></tr>
+  </tbody>
+</table>
+</div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Prova altres selectors CSS a <code>querySelector</code> i <code>querySelectorAll</code>.</p>
+      <div class="editor" data-titol="Prova-ho: seleccionar" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;h2 id="titol"&gt;Botiga de l'institut&lt;/h2&gt;
+&lt;ul id="productes"&gt;
+  &lt;li class="producte oferta" data-preu="12"&gt;Samarreta&lt;/li&gt;
+  &lt;li class="producte"&gt;Dessuadora&lt;/li&gt;
+  &lt;li class="producte oferta" data-preu="3"&gt;Bolígraf&lt;/li&gt;
+  &lt;li class="producte esgotat"&gt;Gorra&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p class="nota"&gt;Preus amb IVA inclòs.&lt;/p&gt;
+
+&lt;script&gt;
+  console.log(document.getElementById("titol").textContent);
+  console.log(document.querySelector(".oferta").textContent);
+  console.log(document.querySelector("li:last-child").textContent);
+
+  const ofertes = document.querySelectorAll(".oferta");
+  console.log("Ofertes:", ofertes.length);
+  ofertes.forEach((el) =&gt; console.log("-", el.textContent, el.dataset.preu + " €"));
+
+  console.log(document.querySelector(".no-existeix"));
+&lt;/script&gt;</textarea>
+      </div>
+      <p><code>map</code> no existeix a la NodeList: per això es converteix amb <code>Array.from</code>.</p>
+      <div class="editor" data-titol="Prova-ho: NodeList i arrays" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;h2 id="titol"&gt;Botiga de l'institut&lt;/h2&gt;
+&lt;ul id="productes"&gt;
+  &lt;li class="producte oferta" data-preu="12"&gt;Samarreta&lt;/li&gt;
+  &lt;li class="producte"&gt;Dessuadora&lt;/li&gt;
+  &lt;li class="producte oferta" data-preu="3"&gt;Bolígraf&lt;/li&gt;
+  &lt;li class="producte esgotat"&gt;Gorra&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p class="nota"&gt;Preus amb IVA inclòs.&lt;/p&gt;
+
+&lt;script&gt;
+  const items = document.querySelectorAll("#productes li");
+  const noms = Array.from(items).map((el) =&gt; el.textContent);
+  console.log(noms);
+  console.log([...items].filter((el) =&gt; !el.matches(".esgotat")).length, "disponibles");
+
+  const vius = document.getElementsByTagName("li");
+  const foto = document.querySelectorAll("li");
+  document.getElementById("productes").append(document.createElement("li"));
+  console.log("Viva:", vius.length, "Estàtica:", foto.length);
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Busca cap amunt a partir d'un element.</p>
+      <div class="editor" data-titol="Prova-ho: closest" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;h2 id="titol"&gt;Botiga de l'institut&lt;/h2&gt;
+&lt;ul id="productes"&gt;
+  &lt;li class="producte oferta" data-preu="12"&gt;Samarreta&lt;/li&gt;
+  &lt;li class="producte"&gt;Dessuadora&lt;/li&gt;
+  &lt;li class="producte oferta" data-preu="3"&gt;Bolígraf&lt;/li&gt;
+  &lt;li class="producte esgotat"&gt;Gorra&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p class="nota"&gt;Preus amb IVA inclòs.&lt;/p&gt;
+
+&lt;script&gt;
+  const boli = document.querySelectorAll(".producte")[2];
+  console.log(boli.textContent, "és oferta?", boli.matches(".oferta"));
+  console.log("La llista:", boli.closest("ul").id);
+  console.log("Un div?", boli.closest("div"));
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>El # a getElementById</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>document.getElementById("#titol");   // null</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>document.getElementById("titol");
+document.querySelector("#titol");</code></pre>
+          <p><code>getElementById</code> rep el nom; <code>querySelector</code>, un selector.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Oblidar el punt de la classe</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>document.querySelector("oferta");   // busca una etiqueta &lt;oferta&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>document.querySelector(".oferta");</code></pre>
+          <p>Com al CSS: <code>.classe</code>, <code>#id</code>, <code>etiqueta</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Tractar una llista com un element</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>document.querySelectorAll(".oferta").textContent = "Rebaixat";   // no fa res</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>document.querySelectorAll(".oferta").forEach((el) =&gt; {
+  el.textContent = "Rebaixat";
+});</code></pre>
+          <p><code>querySelectorAll</code> torna una llista: cal recórrer-la.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>map sobre una NodeList</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>document.querySelectorAll("li").map(...);   // TypeError: map is not a function</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>Array.from(document.querySelectorAll("li")).map(...);</code></pre>
+          <p>Converteix-la en array.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>getElementById("id")</code> → un element o <code>null</code>.</li>
+          <li><code>querySelector(selector)</code> → el primer que coincideix o <code>null</code>; <code>querySelectorAll(selector)</code> → una <code>NodeList</code> (pot ser buida).</li>
+          <li>Accepten qualsevol selector CSS, i es poden fer servir sobre un element per buscar a dins.</li>
+          <li>Una <code>NodeList</code> té <code>forEach</code> i <code>for...of</code>; per a <code>map</code> o <code>filter</code>, <code>Array.from</code>.</li>
+          <li><code>getElementsByClassName</code> i <code>getElementsByTagName</code> tornen col·leccions vives.</li>
+          <li><code>matches</code> comprova un selector; <code>closest</code> busca l'avantpassat més proper.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "compta(&#39;.oferta&#39;) === 2 &amp;&amp; compta(&#39;li&#39;) === 4 &amp;&amp; compta(&#39;#productes .producte:not(.esgotat)&#39;) === 3 &amp;&amp; compta(&#39;.gorra&#39;) === 0", "missatge": "compta torna 2, 4, 3 i 0"},
+          {"js": "(function(){ const r = textos(&#39;.oferta&#39;); return Array.isArray(r) &amp;&amp; r.join(&#39;|&#39;) === &#39;Samarreta|Bolígraf&#39;; })()", "missatge": "textos(&#39;.oferta&#39;) torna [\"Samarreta\", \"Bolígraf\"]"},
+          {"js": "(function(){ const r = textos(&#39;h2, .nota&#39;); return Array.isArray(r) &amp;&amp; r.join(&#39;|&#39;) === \"Botiga de l&#39;institut|Preus amb IVA inclòs.\"; })()", "missatge": "textos funciona amb qualsevol selector"},
+          {"js": "(function(){ const r = textos(&#39;.cap&#39;); return Array.isArray(r) &amp;&amp; r.length === 0; })()", "missatge": "textos torna un array buit si no troba res"},
+          {"js": "primer(&#39;.esgotat&#39;) === &#39;Gorra&#39; &amp;&amp; primer(&#39;[data-preu]&#39;) === &#39;Samarreta&#39; &amp;&amp; primer(&#39;.gorra&#39;) === &#39;No trobat&#39;", "missatge": "primer torna «Gorra», «Samarreta» i «No trobat»"},
+          {"patro": "querySelectorAll(", "missatge": "Fas servir querySelectorAll"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Explorar la botiga</h3>
+        <p>Escriu tres funcions que rebin un <strong>selector CSS</strong> i treballin amb els elements de la pàgina:</p>
+      <ol>
+        <li><code>compta(selector)</code>: torna quants elements coincideixen amb el selector.</li>
+        <li><code>textos(selector)</code>: torna un <strong>array</strong> amb el text (<code>textContent</code>, sense espais als extrems) de cada element que coincideix.</li>
+        <li><code>primer(selector)</code>: torna el text del primer element que coincideix o, si no n'hi ha cap, <strong>No trobat</strong>.</li>
+      </ol>
+      <p>Per exemple, <code>compta(".oferta")</code> → <code>2</code>, <code>textos(".oferta")</code> → <code>["Samarreta", "Bolígraf"]</code> i <code>primer(".gorra")</code> → <code>"No trobat"</code>.</p>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;h2 id="titol"&gt;Botiga de l'institut&lt;/h2&gt;
+&lt;ul id="productes"&gt;
+  &lt;li class="producte oferta" data-preu="12"&gt;Samarreta&lt;/li&gt;
+  &lt;li class="producte"&gt;Dessuadora&lt;/li&gt;
+  &lt;li class="producte oferta" data-preu="3"&gt;Bolígraf&lt;/li&gt;
+  &lt;li class="producte esgotat"&gt;Gorra&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p class="nota"&gt;Preus amb IVA inclòs.&lt;/p&gt;
+
+&lt;script&gt;
+  function compta(selector) {
+
+  }
+
+  function textos(selector) {
+
+  }
+
+  function primer(selector) {
+
+  }
+
+  console.log(compta(".oferta"));
+  console.log(textos(".oferta"));
+  console.log(primer(".esgotat"));
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>compta: <code>return document.querySelectorAll(selector).length;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>textos: <code>Array.from(document.querySelectorAll(selector)).map((el) =&gt; el.textContent.trim())</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>primer: guarda <code>document.querySelector(selector)</code> en una constant. Si és <code>null</code>, torna "No trobat"; si no, el seu text.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;h2 id="titol"&gt;Botiga de l'institut&lt;/h2&gt;
+&lt;ul id="productes"&gt;
+  &lt;li class="producte oferta" data-preu="12"&gt;Samarreta&lt;/li&gt;
+  &lt;li class="producte"&gt;Dessuadora&lt;/li&gt;
+  &lt;li class="producte oferta" data-preu="3"&gt;Bolígraf&lt;/li&gt;
+  &lt;li class="producte esgotat"&gt;Gorra&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p class="nota"&gt;Preus amb IVA inclòs.&lt;/p&gt;
+
+&lt;script&gt;
+  function compta(selector) {
+    return document.querySelectorAll(selector).length;
+  }
+
+  function textos(selector) {
+    return Array.from(document.querySelectorAll(selector)).map((el) =&gt; el.textContent.trim());
+  }
+
+  function primer(selector) {
+    const element = document.querySelector(selector);
+    if (element === null) {
+      return "No trobat";
+    }
+    return element.textContent.trim();
+  }
+
+  console.log(compta(".oferta"));
+  console.log(textos(".oferta"));
+  console.log(primer(".esgotat"));
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>querySelectorAll</code> torna sempre una NodeList (buida si no troba res), així que <code>length</code> funciona en tots els casos. Per fer servir <code>map</code> cal convertir-la en array. <code>querySelector</code> torna <code>null</code> quan no troba res, i per això cal comprovar-ho abans de llegir <code>textContent</code>; si no, es produiria un <code>TypeError</code>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què torna <code>document.querySelector(".x")</code> si no hi ha cap element amb la classe x?</legend>
+          <label><input type="radio" name="q1" value="a"> Una llista buida</label>
+          <label><input type="radio" name="q1" value="b"> null</label>
+          <label><input type="radio" name="q1" value="c"> undefined</label>
+          <label><input type="radio" name="q1" value="d"> Un error</label>
+          <p class="explicacio">querySelectorAll tornaria una llista buida.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Quina crida és correcta?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>getElementById("#menu")</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>querySelector("menu")</code> per a id="menu"</label>
+          <label><input type="radio" name="q2" value="c"> <code>querySelector("#menu")</code></label>
+          <label><input type="radio" name="q2" value="d"> <code>getElementById(".menu")</code></label>
+          <p class="explicacio">getElementById rep el nom sense #.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>3. Què NO té una NodeList?</legend>
+          <label><input type="radio" name="q3" value="a"> length</label>
+          <label><input type="radio" name="q3" value="b"> forEach</label>
+          <label><input type="radio" name="q3" value="c"> map</label>
+          <label><input type="radio" name="q3" value="d"> índexs [0]</label>
+          <p class="explicacio">Cal convertir-la amb Array.from.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quina col·lecció s'actualitza sola quan afegeixes elements?</legend>
+          <label><input type="radio" name="q4" value="a"> La de querySelectorAll</label>
+          <label><input type="radio" name="q4" value="b"> La de getElementsByTagName</label>
+          <label><input type="radio" name="q4" value="c"> Totes dues</label>
+          <label><input type="radio" name="q4" value="d"> Cap</label>
+          <p class="explicacio">HTMLCollection és viva; la NodeList de querySelectorAll, estàtica.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Què fa <code>boto.closest("tr")</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> Busca un tr dins del botó</label>
+          <label><input type="radio" name="q5" value="b"> Busca el tr més proper cap amunt (el que el conté)</label>
+          <label><input type="radio" name="q5" value="c"> Crea un tr</label>
+          <label><input type="radio" name="q5" value="d"> Busca el tr següent</label>
+          <p class="explicacio">closest busca en els avantpassats.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector">MDN: Document.querySelector()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelectorAll">MDN: Document.querySelectorAll()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/closest">MDN: Element.closest()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/NodeList">MDN: NodeList</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

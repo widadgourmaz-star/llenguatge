@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animacions · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Animacions amb fotogrames clau: la regla @keyframes, les propietats animation-* (nom, durada, corba, retard, repeticions, direcció, fill-mode i play-state), la forma curta, la diferència amb les transicions i com fer animacions accessibles (WCAG 2.2.2, 2.3.1 i prefers-reduced-motion).">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-11-04">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Animacions</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="50"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Definir una animació amb <code>@keyframes</code> i aplicar-la amb <code>animation</code>.</li>
+          <li>Fer-la repetir, anar i tornar, i quedar-se al final.</li>
+          <li>Saber quan va millor una transició i quan una animació.</li>
+          <li>Fer animacions que es puguin aturar i que respectin el moviment reduït.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="diferencia">Transició o animació?</h2>
+      <p>Una <strong>transició</strong> va d'un valor a un altre quan alguna cosa <strong>canvia</strong> (un <code>:hover</code>, una classe). Una <strong>animació</strong> no necessita cap canvi: comença sola en carregar-se, pot tenir <strong>molts passos</strong> i es pot repetir.</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th></th><th>Transició</th><th>Animació</th></tr></thead>
+  <tbody>
+    <tr><td>Quan comença</td><td>Quan canvia un valor</td><td>Tota sola (o quan s'aplica la classe)</td></tr>
+    <tr><td>Passos</td><td>Dos: inici i final</td><td>Tants com vulguis</td></tr>
+    <tr><td>Es repeteix</td><td>No</td><td>Sí, si vols</td></tr>
+    <tr><td>Exemples</td><td>Botons, menús, targetes que pugen</td><td>Indicador de càrrega, avís que apareix, icona que crida l'atenció</td></tr>
+  </tbody>
+</table>
+</div>
+      <h2 id="keyframes">@keyframes</h2>
+      <p>Una animació té dues parts: els <strong>fotogrames clau</strong>, amb un nom, i la propietat <code>animation</code> a l'element.</p>
+      <pre><code>@keyframes apareix {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.avis {
+  animation: apareix 0.5s ease-out;
+}</code></pre>
+      <p><code>from</code> és el mateix que <code>0%</code> i <code>to</code>, que <code>100%</code>. Pots posar els passos que vulguis amb percentatges, i diversos percentatges poden compartir regla:</p>
+      <pre><code>@keyframes batec {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.15); }
+}</code></pre>
+      <h2 id="propietats">Les propietats animation-*</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Propietat</th><th>Per defecte</th><th>Valors</th></tr></thead>
+  <tbody>
+    <tr><td><code>animation-name</code></td><td><code>none</code></td><td>El nom de la regla <code>@keyframes</code>.</td></tr>
+    <tr><td><code>animation-duration</code></td><td><code>0s</code></td><td>Quant dura una volta. Amb <code>0s</code> no es veu res.</td></tr>
+    <tr><td><code>animation-timing-function</code></td><td><code>ease</code></td><td>Les mateixes corbes que les transicions: <code>linear</code>, <code>ease-out</code>, <code>steps()</code>...</td></tr>
+    <tr><td><code>animation-delay</code></td><td><code>0s</code></td><td>Quant s'espera abans de començar.</td></tr>
+    <tr><td><code>animation-iteration-count</code></td><td><code>1</code></td><td>Quantes voltes: un número o <code>infinite</code>.</td></tr>
+    <tr><td><code>animation-direction</code></td><td><code>normal</code></td><td><code>reverse</code> (al revés), <code>alternate</code> (anar i tornar), <code>alternate-reverse</code>.</td></tr>
+    <tr><td><code>animation-fill-mode</code></td><td><code>none</code></td><td>Què es veu abans i després (a sota).</td></tr>
+    <tr><td><code>animation-play-state</code></td><td><code>running</code></td><td><code>paused</code> l'atura on és.</td></tr>
+  </tbody>
+</table>
+</div>
+      <h3>animation-fill-mode</h3>
+      <p>Per defecte, l'animació <strong>no deixa rastre</strong>: abans de començar i quan acaba, l'element té els seus estils normals. Per això, sovint, en acabar «salta» a l'estat de l'inici.</p>
+      <ul>
+        <li><code>forwards</code>: en acabar, es queda amb els valors de l'<strong>últim</strong> fotograma.</li>
+        <li><code>backwards</code>: durant el retard, ja té els valors del <strong>primer</strong> fotograma (si no, es veu l'element i després desapareix per començar).</li>
+        <li><code>both</code>: les dues coses.</li>
+      </ul>
+      <h3>La forma curta</h3>
+      <pre><code>/* nom  durada  corba  retard  repeticions  direcció  fill-mode */
+animation: batec 1.2s ease-in-out 0.5s infinite alternate both;
+
+/* diverses animacions, separades per comes */
+animation: apareix 0.4s ease-out, batec 2s 0.4s infinite;</code></pre>
+      <p>Igual que a les transicions, el <strong>primer</strong> temps és la durada i el <strong>segon</strong>, el retard. MDN recomana posar el <strong>nom al final</strong> (<code>animation: 1s infinite batec</code>): si un nom coincideix amb una paraula clau, com <code>linear</code> o <code>forwards</code>, el navegador l'agafa com a paraula clau.</p>
+      <h2 id="accessibilitat">Animacions accessibles</h2>
+      <p>El moviment pot marejar, distreure o, en el pitjor cas, provocar una crisi epilèptica. Les WCAG ho recullen en tres criteris:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Criteri</th><th>Nivell</th><th>Què demana</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2.2.2</strong> Posar en pausa, aturar, amagar</td><td>A</td><td>Si una cosa es mou, parpelleja o es desplaça <strong>sola</strong>, dura <strong>més de 5 segons</strong> i es mostra amb altre contingut, hi ha d'haver una manera d'aturar-la, posar-la en pausa o amagar-la (si no és essencial).</td></tr>
+    <tr><td><strong>2.3.1</strong> Tres flaixos</td><td>A</td><td>Res no pot fer més de <strong>tres flaixos per segon</strong> (llevat que siguin prou petits i suaus per estar per sota dels llindars).</td></tr>
+    <tr><td><strong>2.3.3</strong> Animació per interaccions</td><td>AAA</td><td>El moviment que provoca una interacció s'ha de poder desactivar, si no és essencial.</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Un <strong>indicador de càrrega</strong> que gira mentre la pàgina encara no es pot fer servir es pot considerar essencial: la mateixa explicació de la 2.2.2 ho diu dels preloaders. Una cinta d'avisos o un bàner que es mou al costat del contingut, no.</p>
+      <p>Amb CSS:</p>
+      <pre><code>/* Pausa quan el ratolí o el focus hi són a sobre */
+.cinta:hover,
+.cinta:focus-within {
+  animation-play-state: paused;
+}
+
+/* Sense animacions de moviment per a qui ho ha demanat */
+@media (prefers-reduced-motion: reduce) {
+  .avis {
+    animation: none;
+  }
+}</code></pre>
+      <div class="caixa caixa-nota">
+El <code>:hover</code> ajuda, però no compleix la 2.2.2 tot sol: amb una pantalla tàctil o amb el teclat no sempre hi pots fer «hover». Per a una animació llarga, el més segur és un botó de pausa (amb JavaScript, que veuràs al curs de JS) o que s'aturi sola abans dels 5 segons.
+</div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Les quatre boles fan la mateixa animació. Canvia <code>alternate</code> per <code>reverse</code>, el nombre de voltes, o treu el <code>forwards</code> de l'última i mira on es queda.</p>
+      <div class="editor" data-titol="Prova-ho: direcció, repeticions i fill-mode">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  @keyframes avanca {
+    from { transform: translateX(0); }
+    to   { transform: translateX(220px); }
+  }
+  .fila {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 12px;
+  }
+  .fila code {
+    width: 150px;
+    font-size: 0.8rem;
+  }
+  .bola {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #0f766e;
+    animation: avanca 1.5s ease-in-out;
+  }
+  .b1 { animation-iteration-count: infinite; }
+  .b2 { animation-iteration-count: infinite; animation-direction: alternate; }
+  .b3 { animation-iteration-count: 2; }
+  .b4 { animation-fill-mode: forwards; }
+&lt;/style&gt;
+
+&lt;div class="fila"&gt;&lt;code&gt;infinite&lt;/code&gt;&lt;div class="bola b1"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="fila"&gt;&lt;code&gt;infinite alternate&lt;/code&gt;&lt;div class="bola b2"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="fila"&gt;&lt;code&gt;2 voltes&lt;/code&gt;&lt;div class="bola b3"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="fila"&gt;&lt;code&gt;forwards&lt;/code&gt;&lt;div class="bola b4"&gt;&lt;/div&gt;&lt;/div&gt;</textarea>
+      </div>
+      <p>La cinta es desplaça sola. Passa-hi el ratolí per sobre o fes clic a l'enllaç amb el tabulador: s'atura. Prova també <code>steps(8)</code> en lloc de <code>linear</code>.</p>
+      <div class="editor" data-titol="Prova-ho: una cinta d'avisos que s'atura">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  @keyframes desplaca {
+    from { transform: translateX(100%); }
+    to   { transform: translateX(-100%); }
+  }
+  .marc {
+    overflow: hidden;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #f8fafc;
+  }
+  .cinta {
+    padding: 10px;
+    white-space: nowrap;
+    animation: desplaca 12s linear infinite;
+  }
+  .cinta:hover,
+  .cinta:focus-within {
+    animation-play-state: paused;
+  }
+&lt;/style&gt;
+
+&lt;div class="marc"&gt;
+  &lt;p class="cinta"&gt;Inscripcions obertes fins divendres · &lt;a href="#"&gt;Consulta els tallers&lt;/a&gt; · Places limitades&lt;/p&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar la durada</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.avis { animation: apareix; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.avis { animation: apareix 0.5s; }</code></pre>
+          <p>La durada per defecte és <code>0s</code>: no es veu res.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>El nom no coincideix</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>@keyframes Apareix { ... }
+.avis { animation: apareix 0.5s; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>@keyframes apareix { ... }
+.avis { animation: apareix 0.5s; }</code></pre>
+          <p>Els noms distingeixen majúscules i minúscules.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Salta a l'inici en acabar</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.barra { animation: omple 2s; }   /* en acabar, torna a 0 */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.barra { animation: omple 2s forwards; }</code></pre>
+          <p>Sense <code>forwards</code>, en acabar l'element torna als seus estils normals.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Parpelleig ràpid</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>@keyframes alerta { 50% { opacity: 0; } }
+.urgent { animation: alerta 0.2s infinite; }   /* 5 flaixos per segon */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.urgent { border-left: 6px solid #b91c1c; font-weight: bold; }</code></pre>
+          <p>Més de tres flaixos per segon incompleix la 2.3.1 i pot provocar crisis. Per destacar, millor color, vora o icona.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Animació infinita sense aturador</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.cinta { animation: desplaca 10s linear infinite; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.cinta { animation: desplaca 10s linear infinite; }
+.cinta:hover, .cinta:focus-within { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .cinta { animation: none; } }</code></pre>
+          <p>Si dura més de 5 segons, s'ha de poder aturar (2.2.2).</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Una animació són fotogrames clau (<code>@keyframes nom { from {...} to {...} }</code>) i la propietat <code>animation</code>.</li>
+          <li><code>from</code> = <code>0%</code> i <code>to</code> = <code>100%</code>; pots afegir passos amb percentatges.</li>
+          <li>Sense durada no es veu res; <code>infinite</code> repeteix sempre; <code>alternate</code> va i torna.</li>
+          <li><code>forwards</code> es queda amb l'últim fotograma; <code>backwards</code> aplica el primer durant el retard.</li>
+          <li>Si es mou sola més de 5 segons, s'ha de poder aturar (WCAG 2.2.2); mai més de tres flaixos per segon (2.3.1).</li>
+          <li><code>prefers-reduced-motion: reduce</code> per treure les animacions de moviment.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"keyframes": "gira", "missatge": "Hi ha la regla @keyframes gira"},
+          {"css": ["@keyframes gira to", "@keyframes gira 100%"], "propietat": ["transform", "rotate"], "valors": ["rotate(360deg)", "rotate(1turn)", "360deg", "1turn"], "missatge": "@keyframes gira amb to { transform: rotate(360deg) }"},
+          {"css": ".carregant", "propietat": "animation-name", "valor": "gira", "missatge": ".carregant amb l’animació gira"},
+          {"css": ".carregant", "propietat": "animation-duration", "valor": "1s", "missatge": ".carregant amb una durada d’1s"},
+          {"css": ".carregant", "propietat": "animation-timing-function", "valor": "linear", "missatge": ".carregant amb la corba linear"},
+          {"css": ".carregant", "propietat": "animation-iteration-count", "valor": "infinite", "missatge": ".carregant amb infinite"},
+          {"keyframes": "apareix", "missatge": "Hi ha la regla @keyframes apareix"},
+          {"css": "@keyframes apareix from", "propietat": "opacity", "valor": "0", "missatge": "@keyframes apareix: from amb opacity: 0"},
+          {"css": "@keyframes apareix from", "propietat": "transform", "valors": ["translateY(10px)", "translate(0, 10px)", "translate(0px, 10px)"], "missatge": "@keyframes apareix: from amb transform: translateY(10px)"},
+          {"css": "@keyframes apareix to", "propietat": "opacity", "valor": "1", "missatge": "@keyframes apareix: to amb opacity: 1"},
+          {"css": ".avis", "propietat": "animation-name", "valor": "apareix", "missatge": ".avis amb l’animació apareix"},
+          {"css": ".avis", "propietat": "animation-duration", "valor": "0.5s", "missatge": ".avis amb una durada de 0.5s"},
+          {"css": ".avis", "propietat": "animation-delay", "valor": "1s", "missatge": ".avis amb un retard d’1s"},
+          {"css": ".avis", "propietat": "animation-fill-mode", "valors": ["both", "backwards"], "missatge": ".avis amb animation-fill-mode both (perquè no es vegi durant el retard)"},
+          {"css": ".avis", "media": "prefers-reduced-motion", "propietat": "animation-name", "valor": "none", "missatge": "@media (prefers-reduced-motion: reduce) amb .avis { animation: none }"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">La pàgina d'inscripció: càrrega i avís</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li>Crea <code>@keyframes gira</code> amb un <code>to</code> que tingui <code>transform: rotate(360deg)</code>.</li>
+  <li><code>.carregant</code>: <code>animation: gira 1s linear infinite</code>.</li>
+  <li>Crea <code>@keyframes apareix</code>: <code>from</code> amb <code>opacity: 0</code> i <code>transform: translateY(10px)</code>; <code>to</code> amb <code>opacity: 1</code> i <code>transform: translateY(0)</code>.</li>
+  <li><code>.avis</code>: <code>animation: apareix 0.5s ease-out 1s both</code> (apareix al cap d'1 segon, i abans no es veu).</li>
+  <li>Dins de <code>@media (prefers-reduced-motion: reduce)</code>: <code>.avis</code> amb <code>animation: none</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    padding: 24px;
+  }
+  .estat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .carregant {
+    width: 24px;
+    height: 24px;
+    border: 4px solid #cbd5e1;
+    border-top-color: #0f766e;
+    border-radius: 50%;
+  }
+  .avis {
+    margin-top: 16px;
+    padding: 12px;
+    border-left: 4px solid #0f766e;
+    background: #f0fdfa;
+  }
+&lt;/style&gt;
+
+&lt;div class="estat"&gt;
+  &lt;div class="carregant" aria-hidden="true"&gt;&lt;/div&gt;
+  &lt;p&gt;Carregant els tallers...&lt;/p&gt;
+&lt;/div&gt;
+&lt;p class="avis"&gt;Recorda: la inscripció tanca divendres a les 14:00.&lt;/p&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>A la forma curta, el primer temps és la durada (0.5s) i el segon, el retard (1s).</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Sense <code>both</code> (o <code>backwards</code>), l'avís es veu durant el primer segon, desapareix i torna a aparèixer.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Les regles <code>@keyframes</code> poden anar a qualsevol lloc del <code>&lt;style&gt;</code>; la <code>@media</code>, millor al final.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    padding: 24px;
+  }
+  @keyframes gira {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes apareix {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .estat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .carregant {
+    width: 24px;
+    height: 24px;
+    border: 4px solid #cbd5e1;
+    border-top-color: #0f766e;
+    border-radius: 50%;
+    animation: gira 1s linear infinite;
+  }
+  .avis {
+    margin-top: 16px;
+    padding: 12px;
+    border-left: 4px solid #0f766e;
+    background: #f0fdfa;
+    animation: apareix 0.5s ease-out 1s both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .avis {
+      animation: none;
+    }
+  }
+&lt;/style&gt;
+
+&lt;div class="estat"&gt;
+  &lt;div class="carregant" aria-hidden="true"&gt;&lt;/div&gt;
+  &lt;p&gt;Carregant els tallers...&lt;/p&gt;
+&lt;/div&gt;
+&lt;p class="avis"&gt;Recorda: la inscripció tanca divendres a les 14:00.&lt;/p&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> El cercle gira a velocitat constant (<code>linear</code>) sense parar mentre es carrega. L'avís espera un segon i llavors puja i es fa visible; gràcies a <code>both</code>, durant aquell segon ja és invisible i, en acabar, es queda visible. Qui ha demanat reduir el moviment veu l'avís directament. El cercle té <code>aria-hidden</code> perquè el text «Carregant...» ja diu el mateix.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què passa amb <code>animation: apareix;</code> sense cap temps?</legend>
+          <label><input type="radio" name="q1" value="a"> Dura 1 segon</label>
+          <label><input type="radio" name="q1" value="b"> No es veu res: la durada per defecte és 0s</label>
+          <label><input type="radio" name="q1" value="c"> Error de sintaxi</label>
+          <p class="explicacio">Cal una durada.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Què fa <code>animation-direction: alternate</code> amb <code>infinite</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Va i torna</label>
+          <label><input type="radio" name="q2" value="b"> Va al revés</label>
+          <label><input type="radio" name="q2" value="c"> Alterna entre dues animacions</label>
+          <p class="explicacio">Una volta endavant, la següent enrere.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Una animació acaba i l'element torna a l'estat de l'inici. Què falta?</legend>
+          <label><input type="radio" name="q3" value="a"> <code>animation-fill-mode: forwards</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>animation-iteration-count: 1</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>animation-play-state: paused</code></label>
+          <p class="explicacio"><code>forwards</code> el deixa amb l'últim fotograma.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Una cinta d'avisos es desplaça sola tota l'estona. Què demana la WCAG 2.2.2?</legend>
+          <label><input type="radio" name="q4" value="a"> Res, si és bonica</label>
+          <label><input type="radio" name="q4" value="b"> Una manera d'aturar-la, posar-la en pausa o amagar-la</label>
+          <label><input type="radio" name="q4" value="c"> Que vagi més ràpid</label>
+          <p class="explicacio">Perquè comença sola, dura més de 5 segons i està amb altre contingut.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. Quants flaixos per segon són el màxim segons la WCAG 2.3.1?</legend>
+          <label><input type="radio" name="q5" value="a"> Tres</label>
+          <label><input type="radio" name="q5" value="b"> Deu</label>
+          <label><input type="radio" name="q5" value="c"> No hi ha límit</label>
+          <p class="explicacio">Més de tres pot provocar crisis epilèptiques.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation">animation</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@keyframes">@keyframes</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations/Using">Fer servir animacions (MDN)</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html">WCAG 2.2.2 Posar en pausa, aturar, amagar</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html">WCAG 2.3.1 Tres flaixos</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

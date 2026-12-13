@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El contenidor grid · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Les propietats del contenidor grid: files amb grid-template-rows i grid-auto-rows, minmax(), columnes que s&#x27;adapten soles amb repeat(auto-fill) i auto-fit, l&#x27;ordre de col·locació amb grid-auto-flow, i l&#x27;alineació amb justify-items, align-items, place-items, justify-content i align-content.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-13-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>El contenidor grid</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="55"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Controlar l'alçada de les files amb <code>grid-template-rows</code> i <code>grid-auto-rows</code>.</li>
+          <li>Fer pistes amb mida mínima i màxima amb <code>minmax()</code>.</li>
+          <li>Fer una graella que s'adapta sense media queries amb <code>auto-fill</code> o <code>auto-fit</code>.</li>
+          <li>Alinear els elements dins de les cel·les i la graella dins del contenidor.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="files">Les files</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Propietat</th><th>Exemple</th><th>Què fa</th></tr></thead>
+  <tbody>
+    <tr><td><code>grid-template-rows</code></td><td><code>80px 1fr 60px</code></td><td>Defineix les files <strong>explícites</strong>, com <code>grid-template-columns</code> amb les columnes.</td></tr>
+    <tr><td><code>grid-auto-rows</code></td><td><code>150px</code></td><td>L'alçada de les files que Grid crea <strong>sol</strong> (les implícites), quan hi ha més elements que cel·les.</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Per a una galeria o una llista de targetes, normalment només defineixes les columnes, i <code>grid-auto-rows</code> per a l'alçada de totes les files.</p>
+      <h2 id="minmax">minmax()</h2>
+      <p><code>minmax(mínim, màxim)</code> fa que una pista no sigui mai més petita que el mínim ni més gran que el màxim:</p>
+      <pre><code>grid-auto-rows: minmax(120px, auto);   /* almenys 120px, i més si el contingut ho necessita */
+grid-template-columns: minmax(200px, 300px) 1fr;</code></pre>
+      <p>Amb <code>auto</code> com a màxim, la pista creix amb el contingut: així el text no se surt de la cel·la.</p>
+      <h2 id="auto-fill">Columnes automàtiques: auto-fill i auto-fit</h2>
+      <p>En lloc d'un número, <code>repeat()</code> accepta <code>auto-fill</code> o <code>auto-fit</code>: el navegador hi posa <strong>tantes columnes com hi càpiguen</strong>. Combinat amb <code>minmax()</code>, és la graella adaptable més curta que existeix:</p>
+      <pre><code>.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}</code></pre>
+      <p>Cada columna fa com a mínim 200px; quan n'hi cap una més, s'afegeix; l'espai que sobra es reparteix (<code>1fr</code>). En un mòbil, una columna; en una pantalla gran, cinc o sis. A diferència de Flexbox amb <code>wrap</code>, <strong>totes les targetes fan la mateixa amplada</strong>, també les de l'última fila.</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Valor</th><th>Si hi ha menys elements que columnes possibles</th></tr></thead>
+  <tbody>
+    <tr><td><code>auto-fill</code></td><td>Les columnes buides <strong>es mantenen</strong>: els elements conserven la mida i queda espai buit a la dreta.</td></tr>
+    <tr><td><code>auto-fit</code></td><td>Les columnes buides <strong>es plegen</strong> (fan 0): els elements creixen i omplen tota l'amplada.</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>La diferència només es veu quan hi ha pocs elements. Si n'hi ha prou per omplir la fila, fan el mateix.</p>
+      <h2 id="flux">grid-auto-flow</h2>
+      <p>Diu com es col·loquen els elements que no tenen posició:</p>
+      <ul>
+        <li><code>row</code> (per defecte): omple fila a fila.</li>
+        <li><code>column</code>: omple columna a columna (crea columnes noves en lloc de files).</li>
+        <li><code>dense</code>: si un element gran deixa un forat, els elements petits que vénen després el poden omplir. Aleshores alguns elements <strong>apareixen fora d'ordre</strong>: no ho facis servir si l'ordre importa, perquè el lector de pantalla i el tabulador segueixen l'HTML.</li>
+      </ul>
+      <h2 id="alinear">Alinear</h2>
+      <p>Grid té dos nivells d'alineació, i a cada nivell, una propietat per a cada eix:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Què alinees</th><th>Horitzontal (eix de les files)</th><th>Vertical (eix de les columnes)</th><th>Les dues</th></tr></thead>
+  <tbody>
+    <tr><td>Cada element <strong>dins de la seva cel·la</strong></td><td><code>justify-items</code></td><td><code>align-items</code></td><td><code>place-items</code></td></tr>
+    <tr><td>Tota la <strong>graella dins del contenidor</strong> (si és més petita)</td><td><code>justify-content</code></td><td><code>align-content</code></td><td><code>place-content</code></td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Valors: <code>start</code>, <code>end</code>, <code>center</code>, <code>stretch</code> (per defecte, els elements omplen la cel·la). Per a <code>-content</code>, també <code>space-between</code>, <code>space-around</code> i <code>space-evenly</code>.</p>
+      <p>El truc més curt de CSS per centrar una cosa:</p>
+      <pre><code>.portada {
+  display: grid;
+  place-items: center;
+  min-height: 300px;
+}</code></pre>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Les dues graelles tenen només tres targetes. Fes la finestra ampla: amb <code>auto-fill</code> queda espai buit; amb <code>auto-fit</code> les targetes s'estiren. Afegeix-hi més targetes i mira com s'igualen.</p>
+      <div class="editor" data-titol="Prova-ho: auto-fill i auto-fit">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .graella {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding: 8px;
+    border: 2px dashed #94a3b8;
+  }
+  .fill { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  .fit  { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+  .graella div {
+    padding: 16px;
+    border-radius: 6px;
+    background: #ccfbf1;
+    text-align: center;
+  }
+&lt;/style&gt;
+
+&lt;p&gt;auto-fill&lt;/p&gt;
+&lt;div class="graella fill"&gt;&lt;div&gt;1&lt;/div&gt;&lt;div&gt;2&lt;/div&gt;&lt;div&gt;3&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;auto-fit&lt;/p&gt;
+&lt;div class="graella fit"&gt;&lt;div&gt;1&lt;/div&gt;&lt;div&gt;2&lt;/div&gt;&lt;div&gt;3&lt;/div&gt;&lt;/div&gt;</textarea>
+      </div>
+      <p>Canvia <code>justify-items</code> i <code>align-items</code> (<code>start</code>, <code>end</code>, <code>center</code>, <code>stretch</code>). Després prova <code>place-items: center</code>.</p>
+      <div class="editor" data-titol="Prova-ho: alinear dins de les cel·les">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  .graella {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 100px;
+    gap: 8px;
+    justify-items: start;
+    align-items: center;
+    padding: 8px;
+    border: 2px dashed #94a3b8;
+    background: repeating-linear-gradient(45deg, #f8fafc 0 8px, #e2e8f0 8px 16px);
+  }
+  .graella div {
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: #0f766e;
+    color: white;
+  }
+&lt;/style&gt;
+
+&lt;div class="graella"&gt;
+  &lt;div&gt;A&lt;/div&gt;&lt;div&gt;B&lt;/div&gt;&lt;div&gt;C&lt;/div&gt;&lt;div&gt;D&lt;/div&gt;&lt;div&gt;E&lt;/div&gt;&lt;div&gt;F&lt;/div&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Files fixes que tallen el text</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.graella { grid-auto-rows: 120px; }   /* el text llarg sobresurt */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.graella { grid-auto-rows: minmax(120px, auto); }</code></pre>
+          <p>Amb <code>minmax(..., auto)</code>, la fila creix si cal.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>auto-fill sense minmax</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>grid-template-columns: repeat(auto-fill, 1fr);</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));</code></pre>
+          <p>Amb <code>auto-fill</code> i <code>auto-fit</code> cal una mida mínima concreta; només <code>1fr</code> no és vàlid.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>dense amb contingut ordenat</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.noticies { grid-auto-flow: dense; }   /* les notícies surten desordenades */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.noticies { grid-auto-flow: row; }</code></pre>
+          <p><code>dense</code> pot canviar l'ordre visual: només per a coses on l'ordre no importa.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Confondre -items i -content</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.graella { justify-content: center; }   /* i esperar centrar dins de cada cel·la */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.graella { justify-items: center; }</code></pre>
+          <p><code>-items</code>: dins de cada cel·la. <code>-content</code>: tota la graella dins del contenidor.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>grid-template-rows</code> per a les files explícites; <code>grid-auto-rows</code> per a les que Grid crea sol.</li>
+          <li><code>minmax(mínim, màxim)</code>; amb <code>auto</code> de màxim, la pista creix amb el contingut.</li>
+          <li><code>repeat(auto-fill, minmax(200px, 1fr))</code>: tantes columnes com hi càpiguen, totes iguals.</li>
+          <li><code>auto-fit</code> plega les columnes buides; <code>auto-fill</code> les manté.</li>
+          <li><code>grid-auto-flow: dense</code> omple forats però pot desordenar.</li>
+          <li><code>justify-items</code>/<code>align-items</code>/<code>place-items</code>: dins de la cel·la. <code>justify-content</code>/<code>align-content</code>: la graella sencera.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".xifres", "propietat": "display", "valor": "grid", "missatge": ".xifres amb display: grid"},
+          {"css": ".xifres", "propietat": "grid-template-columns", "valors": ["repeat(3, 1fr)", "1fr 1fr 1fr"], "missatge": ".xifres amb grid-template-columns: repeat(3, 1fr)"},
+          {"css": ".xifra", "propietat": "display", "valor": "grid", "missatge": ".xifra amb display: grid"},
+          {"css": ".xifra", "propietat": "align-items", "valor": "center", "missatge": ".xifra amb place-items: center (vertical)"},
+          {"css": ".xifra", "propietat": "justify-items", "valor": "center", "missatge": ".xifra amb place-items: center (horitzontal)"},
+          {"css": ".xifra", "propietat": "min-height", "valor": "100px", "missatge": ".xifra amb min-height: 100px"},
+          {"css": ".galeria", "propietat": "display", "valor": "grid", "missatge": ".galeria amb display: grid"},
+          {"css": ".galeria", "propietat": "grid-template-columns", "valor": "repeat(auto-fill, minmax(180px, 1fr))", "missatge": ".galeria amb grid-template-columns: repeat(auto-fill, minmax(180px, 1fr))"},
+          {"css": ".galeria", "propietat": "grid-auto-rows", "valor": "minmax(120px, auto)", "missatge": ".galeria amb grid-auto-rows: minmax(120px, auto)"},
+          {"css": ".galeria", "propietat": ["column-gap", "gap"], "valor": "12px", "missatge": ".galeria amb gap: 12px"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La galeria de projectes de l'alumnat</h3>
+        <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>.xifres</code>: <code>display: grid</code> i <code>grid-template-columns: repeat(3, 1fr)</code>.</li>
+  <li><code>.xifra</code>: <code>display: grid</code>, <code>place-items: center</code> i <code>min-height: 100px</code> (el número, centrat a la caixa).</li>
+  <li><code>.galeria</code>: <code>display: grid</code>, <code>grid-template-columns: repeat(auto-fill, minmax(180px, 1fr))</code>, <code>grid-auto-rows: minmax(120px, auto)</code> i <code>gap: 12px</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    padding: 16px;
+  }
+  .xifres {
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .xifra {
+    border-radius: 8px;
+    background: #134e4a;
+    color: white;
+  }
+  .xifra p {
+    margin: 0;
+    text-align: center;
+  }
+  .xifra strong {
+    display: block;
+    font-size: 2rem;
+  }
+  .projecte {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+  }
+  .projecte h3 {
+    margin: 0 0 4px;
+    font-size: 1rem;
+  }
+  .projecte p {
+    margin: 0;
+    color: #475569;
+  }
+&lt;/style&gt;
+
+&lt;div class="xifres"&gt;
+  &lt;div class="xifra"&gt;&lt;p&gt;&lt;strong&gt;24&lt;/strong&gt; projectes&lt;/p&gt;&lt;/div&gt;
+  &lt;div class="xifra"&gt;&lt;p&gt;&lt;strong&gt;3&lt;/strong&gt; cursos&lt;/p&gt;&lt;/div&gt;
+  &lt;div class="xifra"&gt;&lt;p&gt;&lt;strong&gt;1&lt;/strong&gt; jornada&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="galeria"&gt;
+  &lt;article class="projecte"&gt;&lt;h3&gt;Web del menjador&lt;/h3&gt;&lt;p&gt;Menús de la setmana amb HTML i CSS.&lt;/p&gt;&lt;/article&gt;
+  &lt;article class="projecte"&gt;&lt;h3&gt;Estació meteorològica&lt;/h3&gt;&lt;p&gt;Sensors de temperatura i humitat connectats a una placa, amb un tauler web que mostra les dades de les últimes 24 hores.&lt;/p&gt;&lt;/article&gt;
+  &lt;article class="projecte"&gt;&lt;h3&gt;Joc de preguntes&lt;/h3&gt;&lt;p&gt;Preguntes sobre la història del barri.&lt;/p&gt;&lt;/article&gt;
+  &lt;article class="projecte"&gt;&lt;h3&gt;Inventari de l'aula&lt;/h3&gt;&lt;p&gt;Base de dades dels ordinadors.&lt;/p&gt;&lt;/article&gt;
+  &lt;article class="projecte"&gt;&lt;h3&gt;Xarxa de l'institut&lt;/h3&gt;&lt;p&gt;Plànol i configuració.&lt;/p&gt;&lt;/article&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>place-items: center</code> és la forma curta de <code>align-items: center</code> i <code>justify-items: center</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Fes la vista prèvia més estreta o més ampla per veure com canvia el nombre de columnes.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>L'estació meteorològica té més text: amb <code>minmax(120px, auto)</code>, la seva fila creix.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+    padding: 16px;
+  }
+  .xifres {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .xifra {
+    display: grid;
+    place-items: center;
+    min-height: 100px;
+    border-radius: 8px;
+    background: #134e4a;
+    color: white;
+  }
+  .xifra p {
+    margin: 0;
+    text-align: center;
+  }
+  .xifra strong {
+    display: block;
+    font-size: 2rem;
+  }
+  .galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    grid-auto-rows: minmax(120px, auto);
+    gap: 12px;
+  }
+  .projecte {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+  }
+  .projecte h3 {
+    margin: 0 0 4px;
+    font-size: 1rem;
+  }
+  .projecte p {
+    margin: 0;
+    color: #475569;
+  }
+&lt;/style&gt;
+
+&lt;div class="xifres"&gt;
+  &lt;div class="xifra"&gt;&lt;p&gt;&lt;strong&gt;24&lt;/strong&gt; projectes&lt;/p&gt;&lt;/div&gt;
+  &lt;div class="xifra"&gt;&lt;p&gt;&lt;strong&gt;3&lt;/strong&gt; cursos&lt;/p&gt;&lt;/div&gt;
+  &lt;div class="xifra"&gt;&lt;p&gt;&lt;strong&gt;1&lt;/strong&gt; jornada&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="galeria"&gt;
+  &lt;article class="projecte"&gt;&lt;h3&gt;Web del menjador&lt;/h3&gt;&lt;p&gt;Menús de la setmana amb HTML i CSS.&lt;/p&gt;&lt;/article&gt;
+  &lt;article class="projecte"&gt;&lt;h3&gt;Estació meteorològica&lt;/h3&gt;&lt;p&gt;Sensors de temperatura i humitat connectats a una placa, amb un tauler web que mostra les dades de les últimes 24 hores.&lt;/p&gt;&lt;/article&gt;
+  &lt;article class="projecte"&gt;&lt;h3&gt;Joc de preguntes&lt;/h3&gt;&lt;p&gt;Preguntes sobre la història del barri.&lt;/p&gt;&lt;/article&gt;
+  &lt;article class="projecte"&gt;&lt;h3&gt;Inventari de l'aula&lt;/h3&gt;&lt;p&gt;Base de dades dels ordinadors.&lt;/p&gt;&lt;/article&gt;
+  &lt;article class="projecte"&gt;&lt;h3&gt;Xarxa de l'institut&lt;/h3&gt;&lt;p&gt;Plànol i configuració.&lt;/p&gt;&lt;/article&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Cada xifra és una petita graella d'una cel·la, i <code>place-items: center</code> hi centra el paràgraf en les dues direccions. La galeria té tantes columnes de 180px o més com hi caben, totes de la mateixa amplada, i cada fila fa com a mínim 120px però creix si un projecte té més text.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quina propietat dona alçada a les files que Grid crea automàticament?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>grid-template-rows</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>grid-auto-rows</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>row-gap</code></label>
+          <p class="explicacio"><code>grid-template-rows</code> només defineix les explícites.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què fa <code>minmax(120px, auto)</code> en una fila?</legend>
+          <label><input type="radio" name="q2" value="a"> Exactament 120px</label>
+          <label><input type="radio" name="q2" value="b"> Almenys 120px, i més si el contingut ho necessita</label>
+          <label><input type="radio" name="q2" value="c"> Com a màxim 120px</label>
+          <p class="explicacio">Evita que el text se surti de la cel·la.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Una graella <code>repeat(auto-fit, minmax(150px, 1fr))</code> té només dos elements en una pantalla ampla. Què passa?</legend>
+          <label><input type="radio" name="q3" value="a"> Els dos elements s'estiren i omplen tota l'amplada</label>
+          <label><input type="radio" name="q3" value="b"> Fan 150px i queda espai buit</label>
+          <label><input type="radio" name="q3" value="c"> Es posen un sota l'altre</label>
+          <p class="explicacio"><code>auto-fit</code> plega les columnes buides. Amb <code>auto-fill</code> quedaria espai buit.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quina propietat centra cada element dins de la seva cel·la, en horitzontal?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>justify-content</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>justify-items</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>text-align</code></label>
+          <p class="explicacio"><code>justify-content</code> mou tota la graella.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>5. Per què pot ser un problema <code>grid-auto-flow: dense</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> Perquè és lent</label>
+          <label><input type="radio" name="q5" value="b"> Perquè pot mostrar els elements en un ordre diferent del de l'HTML</label>
+          <label><input type="radio" name="q5" value="c"> Perquè no funciona amb <code>gap</code></label>
+          <p class="explicacio">El lector de pantalla i el tabulador segueixen l'HTML.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/grid-auto-rows">grid-auto-rows</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/minmax">minmax()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/repeat">repeat(): auto-fill i auto-fit</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Box_alignment">Alinear a Grid (MDN)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

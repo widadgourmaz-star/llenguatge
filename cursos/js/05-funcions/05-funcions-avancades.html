@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funcions avançades · Curs de JavaScript · CodiClar</title>
+  <meta name="description" content="Funcions que reben o tornen funcions (callbacks i funcions d&#x27;ordre superior), recursivitat, funcions que s&#x27;executen soles (IIFE), call, apply i bind, i funcions generadores amb yield.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="js" data-leccio="js-05-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-js">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Funcions avançades</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="65"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Passar funcions com a argument (callbacks) i escriure funcions d'ordre superior.</li>
+          <li>Resoldre un problema amb una funció recursiva i saber-ne el límit.</li>
+          <li>Reconèixer una IIFE i saber per què s'havia fet servir.</li>
+          <li>Fer servir <code>call</code>, <code>apply</code> i <code>bind</code> per triar el <code>this</code>.</li>
+          <li>Escriure una funció generadora amb <code>function*</code> i <code>yield</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="callbacks">Callbacks</h2>
+      <p>Com que les funcions són valors, una funció pot rebre'n una altra com a argument i cridar-la quan toqui. La funció que es passa s'anomena <strong>callback</strong> ('crida de tornada'):</p>
+      <pre><code>function repeteix(vegades, accio) {
+  for (let i = 1; i &lt;= vegades; i++) {
+    accio(i);
+  }
+}
+
+repeteix(3, (n) =&gt; console.log("Volta " + n));
+// Volta 1, Volta 2, Volta 3</code></pre>
+      <p>Ja n'has fet servir: <code>addEventListener("click", callback)</code> i <code>setTimeout(callback, 1000)</code> reben un callback que el navegador crida més tard.</p>
+      <h2 id="ordre">Funcions d'ordre superior</h2>
+      <p>Una <strong>funció d'ordre superior</strong> és la que rep una funció com a argument, en torna una, o totes dues coses. Permeten escriure codi general i decidir el detall en cada crida:</p>
+      <pre><code>function aplica(llista, transformacio) {
+  const resultat = [];
+  for (const element of llista) {
+    resultat.push(transformacio(element));
+  }
+  return resultat;
+}
+
+aplica([1, 2, 3], (n) =&gt; n * 10);          // [10, 20, 30]
+aplica(["marta", "pau"], (t) =&gt; t.toUpperCase());   // ["MARTA", "PAU"]</code></pre>
+      <p>Els arrays ja porten mètodes d'ordre superior com <code>map</code>, <code>filter</code> i <code>reduce</code>, que veuràs al mòdul de col·leccions. Les funcions que <strong>tornen</strong> funcions, com les de la lliçó d'àmbit, també ho són.</p>
+      <h2 id="recursivitat">Recursivitat</h2>
+      <p>Una funció <strong>recursiva</strong> es crida a si mateixa. Serveix per a problemes que es poden dividir en una versió més petita del mateix problema. Sempre necessita:</p>
+      <ol>
+        <li>Un <strong>cas base</strong>: la situació en què ja no es torna a cridar.</li>
+        <li>Un <strong>pas recursiu</strong>: es crida a si mateixa amb un problema més petit, que s'acosta al cas base.</li>
+      </ol>
+      <pre><code>function compteEnrere(n) {
+  if (n === 0) {               // cas base
+    console.log("Enlairament!");
+    return;
+  }
+  console.log(n);
+  compteEnrere(n - 1);         // pas recursiu
+}
+
+compteEnrere(3);   // 3, 2, 1, Enlairament!</code></pre>
+      <p>Un exemple clàssic és el factorial (5! = 5 × 4 × 3 × 2 × 1):</p>
+      <pre><code>function factorial(n) {
+  if (n &lt;= 1) return 1;
+  return n * factorial(n - 1);
+}
+
+factorial(5);   // 120</code></pre>
+      <p>Cada crida queda pendent fins que acaba la següent, i el navegador les guarda en una pila (<em>call stack</em>) de mida limitada. Si no hi ha cas base, o n'hi ha massa crides, surt l'error <code>RangeError: Maximum call stack size exceeded</code> (a Chrome i Edge) o <code>InternalError: too much recursion</code> (a Firefox). Per a repeticions simples, un bucle és més senzill; la recursivitat brilla amb estructures niades, com carpetes dins de carpetes o elements dins d'elements de l'HTML.</p>
+      <h2 id="iife">IIFE: funcions que s'executen soles</h2>
+      <p>Una <strong>IIFE</strong> (<em>Immediately Invoked Function Expression</em>) és una expressió de funció que es crida just en crear-la:</p>
+      <pre><code>(function () {
+  const secret = "només aquí";
+  console.log("M'executo sola");
+})();
+
+(() =&gt; {
+  console.log("També amb fletxa");
+})();</code></pre>
+      <p>Els primers parèntesis fan que la funció sigui una expressió; els últims <code>()</code> la criden. Abans de <code>let</code>, <code>const</code> i els mòduls, era la manera de crear un àmbit privat i no omplir l'àmbit global de variables. Avui n'hi ha prou amb un bloc o un mòdul, però la trobaràs en molt de codi existent.</p>
+      <h2 id="this">call, apply i bind</h2>
+      <p>Dins d'una funció normal, <code>this</code> és l'objecte "propietari" de la crida: a <code>alumne.presenta()</code>, <code>this</code> és <code>alumne</code>. Ho veuràs a fons al mòdul d'objectes. Aquests tres mètodes, que tenen totes les funcions, permeten <strong>triar quin és el <code>this</code></strong>:</p>
+      <pre><code>function presenta(salutacio, signe) {
+  return salutacio + ", soc " + this.nom + signe;
+}
+
+const marta = { nom: "Marta" };
+
+presenta.call(marta, "Hola", "!");      // "Hola, soc Marta!"
+presenta.apply(marta, ["Hola", "!"]);   // el mateix, amb els arguments en un array
+
+const presentaMarta = presenta.bind(marta);
+presentaMarta("Bon dia", ".");          // "Bon dia, soc Marta."</code></pre>
+      <ul>
+        <li><strong><code>call(this, arg1, arg2, ...)</code></strong> crida la funció ara, amb els arguments separats.</li>
+        <li><strong><code>apply(this, [arg1, arg2, ...])</code></strong> crida la funció ara, amb els arguments en un array.</li>
+        <li><strong><code>bind(this, ...)</code></strong> <strong>no la crida</strong>: torna una funció nova amb el <code>this</code> (i, si vols, els primers arguments) fixats. Molt útil quan has de passar un mètode com a callback i no vols perdre el <code>this</code>.</li>
+      </ul>
+      <p>Si la funció no fa servir <code>this</code>, es passa <code>null</code>. Per exemple, abans del <code>...</code> es feia <code>Math.max.apply(null, notes)</code>; avui s'escriu <code>Math.max(...notes)</code>.</p>
+      <p>Recorda que les funcions fletxa no tenen el seu propi <code>this</code>: <code>call</code>, <code>apply</code> i <code>bind</code> no el canvien.</p>
+      <h2 id="generadores">Funcions generadores</h2>
+      <p>Una funció normal s'executa de cop fins al final. Una <strong>funció generadora</strong>, declarada amb <code>function*</code>, es pot <strong>aturar i reprendre</strong>. Cada <code>yield</code> ('cedeix') entrega un valor i s'atura fins que se'n demana un altre:</p>
+      <pre><code>function* semafor() {
+  yield "verd";
+  yield "groc";
+  yield "vermell";
+}
+
+const s = semafor();    // encara no s'executa res
+s.next();   // { value: "verd", done: false }
+s.next();   // { value: "groc", done: false }
+s.next();   // { value: "vermell", done: false }
+s.next();   // { value: undefined, done: true }</code></pre>
+      <p>Cridar la funció no executa el codi: torna un <strong>objecte generador</strong>. Cada <code>next()</code> executa fins al <code>yield</code> següent i torna un objecte amb el valor (<code>value</code>) i si ja s'ha acabat (<code>done</code>).</p>
+      <p>Els generadors són <strong>iterables</strong>: es poden recórrer amb <code>for...of</code> o desplegar amb <code>...</code>:</p>
+      <pre><code>for (const color of semafor()) {
+  console.log(color);   // verd, groc, vermell
+}
+
+[...semafor()];   // ["verd", "groc", "vermell"]</code></pre>
+      <p>Com que només calculen el valor quan se'ls demana, poden representar seqüències <strong>infinites</strong> sense penjar la pàgina, sempre que no en demanis infinits valors:</p>
+      <pre><code>function* idsNous() {
+  let n = 1;
+  while (true) {
+    yield "ID-" + n;
+    n++;
+  }
+}
+
+const ids = idsNous();
+ids.next().value;   // "ID-1"
+ids.next().value;   // "ID-2"</code></pre>
+      <p>No facis <code>[...idsNous()]</code> ni un <code>for...of</code> sense <code>break</code> amb un generador infinit: no acabaria mai.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia la funció que es passa a <code>aplica</code>.</p>
+      <div class="editor" data-titol="Prova-ho: callbacks" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  function aplica(llista, transformacio) {
+    const resultat = [];
+    for (const element of llista) {
+      resultat.push(transformacio(element));
+    }
+    return resultat;
+  }
+
+  console.log(aplica([1, 2, 3], (n) =&gt; n * 10));
+  console.log(aplica(["marta", "pau"], (t) =&gt; t.toUpperCase()));
+  console.log(aplica([4.5, 7.25], Math.round));
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Prova <code>factorial(20)</code> i <code>factorial(170)</code>. Després treu el cas base de <code>compteEnrere</code> i mira l'error.</p>
+      <div class="editor" data-titol="Prova-ho: recursivitat" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  function compteEnrere(n) {
+    if (n === 0) {
+      console.log("Enlairament!");
+      return;
+    }
+    console.log(n);
+    compteEnrere(n - 1);
+  }
+
+  function factorial(n) {
+    if (n &lt;= 1) return 1;
+    return n * factorial(n - 1);
+  }
+
+  compteEnrere(3);
+  console.log("5! =", factorial(5));
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Crea un altre objecte amb un <code>nom</code> i fes-lo servir de <code>this</code>.</p>
+      <div class="editor" data-titol="Prova-ho: call, apply i bind" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  function presenta(salutacio, signe) {
+    return salutacio + ", soc " + this.nom + signe;
+  }
+
+  const marta = { nom: "Marta" };
+  const pau = { nom: "Pau" };
+
+  console.log(presenta.call(marta, "Hola", "!"));
+  console.log(presenta.apply(pau, ["Bon dia", "."]));
+
+  const presentaPau = presenta.bind(pau);
+  console.log(presentaPau("Ei", "!!"));
+&lt;/script&gt;</textarea>
+      </div>
+      <p>Afegeix un altre <code>yield</code> al semàfor i demana més valors a <code>ids</code>.</p>
+      <div class="editor" data-titol="Prova-ho: generadors" data-consola>
+<textarea class="editor-codi" aria-label="Codi de l'exemple" spellcheck="false">&lt;script&gt;
+  function* semafor() {
+    yield "verd";
+    yield "groc";
+    yield "vermell";
+  }
+
+  const s = semafor();
+  console.log(s.next());
+  console.log(s.next());
+  console.log(s.next());
+  console.log(s.next());
+
+  console.log([...semafor()]);
+
+  function* idsNous() {
+    let n = 1;
+    while (true) {
+      yield "ID-" + n;
+      n++;
+    }
+  }
+
+  const ids = idsNous();
+  console.log(ids.next().value, ids.next().value, ids.next().value);
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Recursivitat sense cas base</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>function compte(n) {
+  console.log(n);
+  compte(n - 1);   // no s'atura mai
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>function compte(n) {
+  if (n === 0) return;
+  console.log(n);
+  compte(n - 1);
+}</code></pre>
+          <p>Sense cas base, la pila s'omple i surt un <code>RangeError</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Esperar que bind cridi la funció</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>presenta.bind(marta, "Hola", "!");   // no fa res visible</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const f = presenta.bind(marta);
+f("Hola", "!");
+// o, per cridar-la ara:
+presenta.call(marta, "Hola", "!");</code></pre>
+          <p><code>bind</code> torna una funció nova; <code>call</code> i <code>apply</code> criden ara.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Oblidar l'asterisc del generador</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>function colors() {
+  yield "verd";   // SyntaxError
+}</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>function* colors() {
+  yield "verd";
+}</code></pre>
+          <p><code>yield</code> només es pot fer servir dins de <code>function*</code>.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Cridar el generador i esperar el valor</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>function* nums() { yield 1; }
+console.log(nums());   // un objecte generador, no 1</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>const g = nums();
+console.log(g.next().value);   // 1</code></pre>
+          <p>Cridar-la torna el generador; els valors s'obtenen amb <code>next()</code> o <code>for...of</code>.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Un callback és una funció que es passa a una altra perquè la cridi.</li>
+          <li>Una funció d'ordre superior rep o torna funcions.</li>
+          <li>Una funció recursiva es crida a si mateixa i necessita un cas base.</li>
+          <li>Una IIFE <code>(function () { ... })();</code> s'executa en crear-se; servia per tenir un àmbit privat.</li>
+          <li><code>call</code> i <code>apply</code> criden la funció amb el <code>this</code> que vulguis; <code>bind</code> en torna una còpia amb el <code>this</code> fixat.</li>
+          <li><code>function*</code> crea un generador; cada <code>yield</code> entrega un valor quan es demana amb <code>next()</code> o <code>for...of</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"senseErrors": true, "missatge": "El codi s&#39;executa sense errors"},
+          {"js": "typeof sumaXifres === &#39;function&#39; &amp;&amp; sumaXifres(2026) === 10 &amp;&amp; sumaXifres(7) === 7 &amp;&amp; sumaXifres(99999) === 45 &amp;&amp; sumaXifres(10) === 1", "missatge": "sumaXifres torna 10, 7, 45 i 1 per a 2026, 7, 99999 i 10"},
+          {"js": "typeof sumaXifres === &#39;function&#39; &amp;&amp; sumaXifres.toString().split(&#39;sumaXifres&#39;).length > 2", "missatge": "sumaXifres es crida a si mateixa (és recursiva)"},
+          {"js": "typeof torns === &#39;function&#39; &amp;&amp; Object.prototype.toString.call(torns) === &#39;[object GeneratorFunction]&#39;", "missatge": "torns és una funció generadora (function*)"},
+          {"js": "(function(){ const t = torns([&#39;Marta&#39;, &#39;Pau&#39;, &#39;Laia&#39;]); const r = []; for (let i = 0; i < 7; i++) r.push(t.next().value); return r.join(&#39;,&#39;) === &#39;Marta,Pau,Laia,Marta,Pau,Laia,Marta&#39;; })()", "missatge": "torns([&#39;Marta&#39;, &#39;Pau&#39;, &#39;Laia&#39;]) dona Marta, Pau, Laia, Marta, Pau, Laia, Marta…"},
+          {"js": "(function(){ const t = torns([&#39;A&#39;, &#39;B&#39;]); for (let i = 0; i < 1000; i++) { if (t.next().done) return false; } return t.next().value === &#39;A&#39;; })()", "missatge": "torns no s&#39;acaba mai (1.000 valors seguits i continua)"},
+          {"consola": "10", "exacte": true, "missatge": "La consola mostra 10"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">Recursivitat i generadors</h3>
+        <p>Aquesta activitat té dues parts.</p>
+      <p><strong>1. Suma de xifres, recursiva.</strong> Escriu <code>sumaXifres(n)</code> que torni la suma de les xifres d'un enter positiu: <code>sumaXifres(2026)</code> torna <code>10</code> (2 + 0 + 2 + 6). Ha de ser <strong>recursiva</strong>:</p>
+      <ul>
+        <li>Cas base: si <code>n</code> és més petit que 10, torna <code>n</code>.</li>
+        <li>Pas recursiu: l'última xifra (<code>n % 10</code>) més <code>sumaXifres</code> de la resta del número (<code>Math.floor(n / 10)</code>).</li>
+      </ul>
+      <p><strong>2. Torns infinits.</strong> Escriu un generador <code>torns(noms)</code> que vagi donant els noms de l'array <strong>en ordre i tornant a començar</strong> quan s'acabin, sense parar mai:</p>
+      <pre><code>const t = torns(["Marta", "Pau", "Laia"]);
+t.next().value;   // "Marta"
+t.next().value;   // "Pau"
+t.next().value;   // "Laia"
+t.next().value;   // "Marta"</code></pre>
+
+        <div class="editor" data-titol="El teu codi" data-consola>
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;script&gt;
+  // 1. sumaXifres
+
+
+  // 2. torns
+
+
+  // Quan hagis escrit les dues funcions, treu les dues barres d'aquestes tres línies:
+  // console.log(sumaXifres(2026));
+  // const t = torns(["Marta", "Pau", "Laia"]);
+  // console.log(t.next().value, t.next().value, t.next().value, t.next().value);
+&lt;/script&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p><code>function sumaXifres(n) { if (n &lt; 10) return n; return n % 10 + sumaXifres(Math.floor(n / 10)); }</code></p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>El generador es declara amb <code>function* torns(noms) { ... }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Dins del generador: un índex <code>let i = 0;</code> i un <code>while (true) { yield noms[i]; ... }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 4</summary>
+          <div><p>Recorda treure les <code>//</code> de les tres últimes línies per veure els resultats a la consola.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 5</summary>
+          <div><p>Per tornar a començar, fes <code>i = (i + 1) % noms.length;</code> o posa <code>i = 0</code> quan arribi a <code>noms.length</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;script&gt;
+  function sumaXifres(n) {
+    if (n &lt; 10) {
+      return n;
+    }
+    return n % 10 + sumaXifres(Math.floor(n / 10));
+  }
+
+  function* torns(noms) {
+    let i = 0;
+    while (true) {
+      yield noms[i];
+      i = (i + 1) % noms.length;
+    }
+  }
+
+  console.log(sumaXifres(2026));
+  const t = torns(["Marta", "Pau", "Laia"]);
+  console.log(t.next().value, t.next().value, t.next().value, t.next().value);
+&lt;/script&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> <code>sumaXifres(2026)</code> és 6 + <code>sumaXifres(202)</code>, que és 2 + <code>sumaXifres(20)</code>, que és 0 + <code>sumaXifres(2)</code>, i aquí arriba al cas base (2 < 10). Sumant de tornada: 2 + 0 + 2 + 6 = 10. El generador té un <code>while (true)</code>, però no penja la pàgina perquè cada <code>yield</code> l'atura fins al <code>next()</code> següent. L'operador <code>%</code> fa que l'índex torni a 0 en arribar a la mida de l'array.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>1. Què és un callback?</legend>
+          <label><input type="radio" name="q1" value="a"> Una funció que es passa a una altra perquè la cridi</label>
+          <label><input type="radio" name="q1" value="b"> Una funció que es crida a si mateixa</label>
+          <label><input type="radio" name="q1" value="c"> Un error de funció</label>
+          <label><input type="radio" name="q1" value="d"> Una variable global</label>
+          <p class="explicacio">Per exemple, la funció que rep addEventListener.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Què li cal sempre a una funció recursiva?</legend>
+          <label><input type="radio" name="q2" value="a"> Un bucle for</label>
+          <label><input type="radio" name="q2" value="b"> Un cas base</label>
+          <label><input type="radio" name="q2" value="c"> Un return de text</label>
+          <label><input type="radio" name="q2" value="d"> Un paràmetre rest</label>
+          <p class="explicacio">Sense cas base, es crida infinitament fins que la pila s'omple.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Quina diferència hi ha entre <code>call</code> i <code>bind</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> Cap</label>
+          <label><input type="radio" name="q3" value="b"> <code>call</code> crida ara; <code>bind</code> torna una funció nova</label>
+          <label><input type="radio" name="q3" value="c"> <code>bind</code> crida ara; <code>call</code> torna una funció nova</label>
+          <label><input type="radio" name="q3" value="d"> <code>call</code> només funciona amb fletxes</label>
+          <p class="explicacio">bind fixa el this i torna una còpia de la funció.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>4. Què torna cridar una funció generadora, <code>semafor()</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> El primer valor</label>
+          <label><input type="radio" name="q4" value="b"> Un array amb tots els valors</label>
+          <label><input type="radio" name="q4" value="c"> Un objecte generador</label>
+          <label><input type="radio" name="q4" value="d"> undefined</label>
+          <p class="explicacio">Els valors s'obtenen amb next() o amb for...of.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>5. Què torna <code>next()</code> quan el generador ja ha acabat?</legend>
+          <label><input type="radio" name="q5" value="a"> <code>{ value: undefined, done: true }</code></label>
+          <label><input type="radio" name="q5" value="b"> Un error</label>
+          <label><input type="radio" name="q5" value="c"> <code>null</code></label>
+          <label><input type="radio" name="q5" value="d"> El primer valor un altre cop</label>
+          <p class="explicacio">done: true indica que no hi ha més valors.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/Callback_function">MDN: Callback (glossari)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/Recursion">MDN: Recursivitat (glossari)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/IIFE">MDN: IIFE (glossari)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/bind">MDN: Function.prototype.bind()</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function*">MDN: function*</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators">MDN: Iteradors i generadors (guia)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

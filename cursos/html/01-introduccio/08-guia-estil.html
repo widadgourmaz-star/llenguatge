@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guia d'estil · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Les convencions per escriure HTML net i coherent: minúscules, cometes, sagnat, noms de classes, atributs booleans i formatadors de codi.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-01-08">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Guia d'estil</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="20"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Per què el codi ha de seguir unes normes d'estil, encara que el navegador accepti gairebé qualsevol cosa.</li>
+          <li>Les convencions que farem servir a tot el curs.</li>
+          <li>Com un formatador de codi et pot ajudar a aplicar-les automàticament.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="per-que">Per què cal una guia d'estil</h2>
+      <p>Ja has vist que els navegadors són molt tolerants: accepten majúscules, valors sense cometes i etiquetes sense tancar. Que funcioni, però, no vol dir que estigui bé. En un equip, o quan tornis al teu codi dies després, un estil <strong>coherent</strong> fa que el codi es llegeixi més ràpid i que els errors es vegin abans.</p>
+      <p>Una <strong>guia d'estil</strong> és un conjunt de normes que un equip acorda seguir. Les de CodiClar es basen en les de la documentació de MDN i en les que has anat veient en aquest mòdul.</p>
+
+      <h2 id="normes">Les normes de CodiClar</h2>
+
+      <h3 id="document">1. Document complet</h3>
+      <p>Tota pàgina comença amb el DOCTYPE i té <code>lang</code>, <code>charset</code>, <code>viewport</code> i un <code>title</code> descriptiu.</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Títol descriptiu&lt;/title&gt;
+  &lt;/head&gt;</code></pre>
+      <p>El DOCTYPE no distingeix majúscules: <code>&lt;!DOCTYPE html&gt;</code> i <code>&lt;!doctype html&gt;</code> són equivalents. Tria'n una forma i fes-la servir sempre.</p>
+
+      <h3 id="minuscules">2. Minúscules</h3>
+      <p>Noms d'elements i d'atributs, sempre en minúscules.</p>
+      <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;P CLASS="Destacat"&gt;Text&lt;/P&gt;</code></pre>
+      <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p class="destacat"&gt;Text&lt;/p&gt;</code></pre>
+
+      <h3 id="cometes">3. Valors entre cometes dobles</h3>
+<pre><code>&lt;img src="images/logo.png" alt="Logotip de l'institut"&gt;</code></pre>
+
+      <h3 id="booleans">4. Atributs booleans sense valor</h3>
+      <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;button disabled="disabled"&gt;Envia&lt;/button&gt;</code></pre>
+      <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;button disabled&gt;Envia&lt;/button&gt;</code></pre>
+
+      <h3 id="tancar">5. Tancar tots els elements que no són buits</h3>
+      <p>Encara que en alguns casos sigui opcional, tanca sempre <code>&lt;p&gt;</code>, <code>&lt;li&gt;</code> i la resta d'elements. Els elements buits, sense barra final: <code>&lt;br&gt;</code>, <code>&lt;img&gt;</code>.</p>
+
+      <h3 id="sagnat">6. Sagnat de dos espais</h3>
+      <p>Cada nivell de niuament, dos espais més. Cada element de bloc, en una línia nova. Els elements curts de dins d'un text, com <code>&lt;strong&gt;</code>, es queden a la mateixa línia.</p>
+      <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;section&gt;&lt;h2&gt;Horari&lt;/h2&gt;&lt;p&gt;Dilluns &lt;strong&gt;no&lt;/strong&gt; hi ha classe.&lt;/p&gt;&lt;/section&gt;</code></pre>
+      <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;section&gt;
+  &lt;h2&gt;Horari&lt;/h2&gt;
+  &lt;p&gt;Dilluns &lt;strong&gt;no&lt;/strong&gt; hi ha classe.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+
+      <h3 id="noms">7. Noms de classes i id descriptius, amb guions</h3>
+      <p>Que diguin <em>què és</em> l'element, no com es veu, en minúscules i amb les paraules separades per guions.</p>
+      <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;p class="caixaVermellaGran"&gt;...&lt;/p&gt;</code></pre>
+      <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;p class="avis-urgent"&gt;...&lt;/p&gt;</code></pre>
+
+      <h3 id="caracters">8. Caràcters reals en lloc d'entitats</h3>
+      <p>Amb UTF-8 pots escriure directament <code>à</code>, <code>ç</code>, <code>l·l</code> o <code>©</code>. Només cal fer servir referències de caràcter per als caràcters especials de l'HTML, com <code>&amp;lt;</code> per escriure <code>&lt;</code> com a text. Ho veuràs a fons al mòdul 2.</p>
+
+      <h3 id="imatges">9. Sempre alt a les imatges</h3>
+      <p>Descriptiu si la imatge aporta informació, buit (<code>alt=""</code>) si és decorativa.</p>
+
+      <h3 id="fitxers">10. Noms de fitxers en minúscules, sense espais i amb guions</h3>
+      <p><code>horari-classes.html</code>, <code>images/logo-institut.png</code>.</p>
+
+      <h2 id="formatador">Deixa que l'editor t'ajudi</h2>
+      <p>No cal aplicar totes les normes a mà. Un <strong>formatador de codi</strong> reordena el sagnat i els salts de línia automàticament. Visual Studio Code en porta un per a HTML: obre la paleta d'ordres amb <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> i busca <em>Format Document</em>. Un formatador molt utilitzat és <strong>Prettier</strong>, que també es fa servir a MDN. Alguns formatadors afegeixen la barra final als elements buits (<code>&lt;br /&gt;</code>): ja saps que en HTML no canvia res.</p>
+      <p>El formatador s'encarrega de l'aspecte, però no pot decidir per tu els noms de les classes, els textos alternatius ni si el codi té sentit. Això continua sent feina teva.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Aquest codi funciona, però incompleix gairebé totes les normes. Arregla'l a l'editor: el resultat no canviarà, però el codi serà molt més fàcil de llegir.</p>
+      <div class="editor" data-titol="Prova-ho: posa ordre">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false"><SECTION ID=Noticies><H2>Notícies</H2><P CLASS=textGran>Comença el curs el dia 12.<BR>Horari de matí.</P></SECTION></textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Barrejar estils</h3>
+          <p>Si en un fitxer uns valors porten cometes simples i d'altres dobles, o uns elements estan en majúscules i d'altres no, el codi costa més de llegir. El més important d'una guia d'estil és ser coherent.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Sagnat desordenat</h3>
+          <p>Un sagnat que no correspon al niuament fa creure que un element és dins d'un altre quan no ho és. Fes servir el formatador de l'editor.</p>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;section&gt;
+&lt;h2&gt;Títol&lt;/h2&gt;
+    &lt;p&gt;Text&lt;/p&gt;
+  &lt;/section&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;section&gt;
+  &lt;h2&gt;Títol&lt;/h2&gt;
+  &lt;p&gt;Text&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+        </article>
+        <article class="error-tipic">
+          <h3>Noms de classe que descriuen l'aspecte</h3>
+          <p>Si una classe es diu <code>text-vermell</code> i el disseny canvia a blau, el nom deixa de tenir sentit. Un nom com <code>avis-urgent</code> continua sent correcte encara que canviï el color.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Una guia d'estil fa el codi coherent i fàcil de llegir, encara que el navegador accepti codi desordenat.</li>
+          <li>A CodiClar: document complet, minúscules, cometes dobles, booleans sense valor, tots els elements tancats i sagnat de dos espais.</li>
+          <li>Noms de classes i <code>id</code> descriptius, en minúscules i amb guions.</li>
+          <li>Un formatador de codi aplica el sagnat automàticament, però els noms i els continguts els decideixes tu.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"noConte": "<SECTION", "missatge": "Elements en minúscules (section)"},
+          {"noConte": "<H2", "missatge": "Elements en minúscules (h2)"},
+          {"noConte": "<P", "missatge": "Elements en minúscules (p)"},
+          {"noConte": "<BR", "missatge": "Elements en minúscules (br)"},
+          {"noConte": "CLASS=", "missatge": "Atributs en minúscules (class)"},
+          {"noConte": "class=avis", "missatge": "El valor de class entre cometes"},
+          {"noConte": "disabled=", "missatge": "L’atribut booleà disabled sense valor"},
+          {"noConte": "<br/>", "missatge": "Els elements buits sense barra final"},
+          {"selector": "p.avis-urgent", "missatge": "La classe avisUrgent canviada per avis-urgent"},
+          {"selector": "button[disabled]", "missatge": "El botó continua desactivat"},
+          {"selector": "section > h2 + p", "missatge": "L’estructura es manté: h2 i després p dins de la secció"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">Passa el codi a net</h3>
+        <p><strong>Enunciat:</strong> reescriu aquest codi seguint la guia d'estil de CodiClar. El resultat a la pàgina ha de ser el mateix.</p>
+        <ul>
+          <li>Tot en minúscules i tots els valors entre cometes dobles.</li>
+          <li>La classe <code>avisUrgent</code> ha de passar a dir-se <code>avis-urgent</code>.</li>
+          <li>L'atribut booleà sense valor i l'element buit sense barra final.</li>
+          <li>Sagnat de dos espais, amb cada element de bloc en una línia.</li>
+        </ul>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"><SECTION><H2>Inscripcions</H2><P CLASS=avisUrgent>Termini: divendres<br/>A secretaria</P><button disabled="disabled">Inscriu-te</button></SECTION></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Comença separant el codi en línies: una per a <code>&lt;section&gt;</code>, una per al <code>&lt;h2&gt;</code>, una per al paràgraf, una per al botó i una per tancar la secció. Després sagna amb dos espais el que és a dins de la secció.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>El botó comprova que no quedi cap <code>&lt;P</code>, <code>&lt;BR</code> ni <code>CLASS=</code> en majúscules, ni <code>&lt;br/&gt;</code> amb barra. Fes servir la cerca de l'editor (<kbd>Ctrl</kbd> + <kbd>F</kbd>) per trobar-los.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;section&gt;
+  &lt;h2&gt;Inscripcions&lt;/h2&gt;
+  &lt;p class="avis-urgent"&gt;Termini: divendres&lt;br&gt;A secretaria&lt;/p&gt;
+  &lt;button disabled&gt;Inscriu-te&lt;/button&gt;
+&lt;/section&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> l'estructura és la mateixa (la secció conté un títol, un paràgraf i un botó), però ara es llegeix d'un cop d'ull. El sagnat mostra què hi ha dins de la secció, el nom de la classe segueix el format amb guions, <code>disabled</code> no porta valor i <code>&lt;br&gt;</code> no porta barra.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Si el navegador accepta <code>&lt;P CLASS=nota&gt;</code>, per què no s'ha d'escriure així?</legend>
+          <label><input type="radio" name="q1" value="a"> Perquè als navegadors nous deixarà de funcionar</label>
+          <label><input type="radio" name="q1" value="b"> Perquè trenca la coherència del codi i els valors sense cometes poden provocar errors</label>
+          <label><input type="radio" name="q1" value="c"> Perquè els cercadors no indexen les majúscules</label>
+          <p class="explicacio">L'estil coherent fa el codi més fàcil de llegir i mantenir, i les cometes eviten errors quan el valor té espais.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Quin nom de classe segueix millor la guia?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>class="LletraBlava"</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>class="lletra_blava"</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>class="titol-seccio"</code></label>
+          <p class="explicacio">Descriu què és l'element (no com es veu), en minúscules i amb guions.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Què fa un formatador de codi com Prettier?</legend>
+          <label><input type="radio" name="q3" value="a"> Ordena automàticament el sagnat i els salts de línia segons unes normes</label>
+          <label><input type="radio" name="q3" value="b"> Corregeix els errors de contingut i els textos alternatius</label>
+          <label><input type="radio" name="q3" value="c"> Publica la web en un servidor</label>
+          <p class="explicacio">El formatador s'encarrega de l'aspecte del codi. El contingut i els noms són responsabilitat teva.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Com s'escriu un atribut booleà segons la guia?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>&lt;input required="required"&gt;</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>&lt;input required&gt;</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>&lt;input required="true"&gt;</code></label>
+          <p class="explicacio">Els atributs booleans s'escriuen sense valor: n'hi ha prou que hi siguin.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Code_style_guide/HTML">MDN: Guidelines for writing HTML code examples</a></li>
+        <li><a href="https://prettier.io/">Prettier</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

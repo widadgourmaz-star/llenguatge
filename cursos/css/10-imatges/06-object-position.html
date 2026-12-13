@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>object-position · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Quan object-fit retalla una imatge, object-position decideix quina part se&#x27;n veu: al centre (per defecte), a dalt, a un costat o en un punt exacte.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-10-06">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>object-position</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="25"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què fa <code>object-position</code> i quan es nota.</li>
+          <li>Com s'escriuen les posicions: paraules clau, percentatges i longituds.</li>
+          <li>Com mantenir visible la part important d'una foto.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-fa">Què fa</h2>
+      <p>Amb <code>object-fit: cover</code>, el que sobra es retalla per igual pels dos costats: la imatge queda <strong>centrada</strong>. Si la part important de la foto (una cara, un rètol) no és al centre, pot quedar tallada.</p>
+      <p><code>object-position</code> mou el contingut dins de la caixa. Funciona com <code>background-position</code> (lliçó de fons):</p>
+      <pre><code>.retrat {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  object-position: top;      /* manté la part de dalt: les cares */
+}</code></pre>
+      <h2 id="valors">Com s'escriu</h2>
+      <ul>
+  <li><strong>Paraules clau</strong>: <code>top</code>, <code>bottom</code>, <code>left</code>, <code>right</code>, <code>center</code>, i combinacions: <code>left top</code>, <code>right bottom</code>...</li>
+  <li><strong>Percentatges</strong>: <code>object-position: 30% 20%</code>. El primer és l'horitzontal i el segon el vertical. <code>0% 0%</code> alinea la cantonada de dalt a l'esquerra de la imatge amb la de la caixa; <code>100% 100%</code>, la de baix a la dreta; <code>50% 50%</code> és el valor per defecte (centrat).</li>
+  <li><strong>Longituds</strong>: <code>object-position: 10px 20px</code>, a partir de la cantonada de dalt a l'esquerra.</li>
+  <li><strong>Desplaçaments des d'una vora</strong>: <code>right 10px bottom 20px</code>.</li>
+</ul>
+      <p>Si només n'escrius un, l'altre és <code>center</code>: <code>object-position: left</code> = <code>left center</code>.</p>
+      <h2 id="quan">Quan es nota</h2>
+      <p>Només quan hi ha part de la imatge fora de la caixa (<code>cover</code>, <code>none</code>) o espai buit (<code>contain</code>, <code>scale-down</code>). Amb <code>contain</code>, <code>object-position</code> mou la imatge dins de les franges: <code>object-position: left</code> l'enganxa a l'esquerra.</p>
+      <div class="caixa caixa-nota"><p class="caixa-titol">Imatges diferents per a pantalles diferents</p><p>Si en un mòbil la foto retallada perd el que importa, <code>object-position</code> en una media query pot ajudar. Però si la composició ha de ser molt diferent, l'HTML té una eina millor: <code>&lt;picture&gt;</code> amb diverses <code>&lt;source&gt;</code>, per servir una foto retallada expressament per a cada mida (curs d'HTML).</p></div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>La mateixa imatge horitzontal en caixes estretes. Canvia els valors d'<code>object-position</code> i mira quina part de la foto es manté.</p>
+      <div class="editor" data-titol="Prova-ho: quina part es veu">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .fila {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  figure {
+    margin: 0;
+    text-align: center;
+    font-size: 0.85rem;
+  }
+  .fila img {
+    display: block;
+    width: 90px;
+    height: 140px;
+    object-fit: cover;
+    border: 1px solid #94a3b8;
+  }
+&lt;/style&gt;
+
+&lt;div class="fila"&gt;
+  &lt;figure&gt;&lt;img src="exemple/paisatge.svg" alt="" style="object-position: left"&gt;&lt;figcaption&gt;left&lt;/figcaption&gt;&lt;/figure&gt;
+  &lt;figure&gt;&lt;img src="exemple/paisatge.svg" alt="" style="object-position: center"&gt;&lt;figcaption&gt;center&lt;/figcaption&gt;&lt;/figure&gt;
+  &lt;figure&gt;&lt;img src="exemple/paisatge.svg" alt="" style="object-position: 80% 50%"&gt;&lt;figcaption&gt;80% 50%&lt;/figcaption&gt;&lt;/figure&gt;
+  &lt;figure&gt;&lt;img src="exemple/paisatge.svg" alt="" style="object-position: right"&gt;&lt;figcaption&gt;right&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>object-position sense object-fit</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>img { width: 200px; height: 200px; object-position: top; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>img { width: 200px; height: 200px; object-fit: cover; object-position: top; }</code></pre>
+          <p>Amb <code>fill</code> (per defecte) la imatge s'estira i no sobra res: no hi ha res a moure.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Ordre dels percentatges</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>object-position: 0% 100%;  /* esperant dalt a la dreta */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>object-position: 100% 0%;  /* horitzontal, vertical */</code></pre>
+          <p>Primer l'horitzontal i després el vertical.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Confondre-la amb background-position</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>img { background-position: top; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>img { object-position: top; }</code></pre>
+          <p><code>background-position</code> mou la imatge de fons; <code>object-position</code>, el contingut de l'<code>&lt;img&gt;</code>.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>object-position</code> tria quina part es veu quan <code>object-fit</code> retalla o deixa espai.</li>
+          <li>Valor per defecte: <code>50% 50%</code> (centrat).</li>
+          <li>Paraules clau (<code>top</code>, <code>left</code>...), percentatges (horitzontal, vertical) o longituds.</li>
+          <li>Per a composicions molt diferents segons la pantalla, <code>&lt;picture&gt;</code> a l'HTML.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".equip img", "propietat": "width", "valor": "120px", "missatge": ".equip img amb width: 120px"},
+          {"css": ".equip img", "propietat": "height", "valor": "160px", "missatge": ".equip img amb height: 160px"},
+          {"css": ".equip img", "propietat": "object-fit", "valor": "cover", "missatge": ".equip img amb object-fit: cover"},
+          {"css": [".esquerra", "img.esquerra", ".equip .esquerra"], "propietat": "object-position", "valors": ["left", "left center", "0% 50%", "0% center"], "missatge": ".esquerra amb object-position: left"},
+          {"css": [".dreta", "img.dreta", ".equip .dreta"], "propietat": "object-position", "valors": ["right", "right center", "100% 50%", "100% center"], "missatge": ".dreta amb object-position: right"},
+          {"css": [".punt", "img.punt", ".equip .punt"], "propietat": "object-position", "valor": "75% 50%", "missatge": ".punt amb object-position: 75% 50%"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">Les fotos de l'equip directiu</h3>
+        <p><strong>Enunciat:</strong> les fotos són horitzontals i les caixes, estretes.
+<ol>
+  <li><code>.equip img</code>: <code>width: 120px</code>, <code>height: 160px</code> i <code>object-fit: cover</code>.</li>
+  <li><code>.esquerra</code>: <code>object-position: left</code>.</li>
+  <li><code>.dreta</code>: <code>object-position: right</code>.</li>
+  <li><code>.punt</code>: <code>object-position: 75% 50%</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .equip {
+    display: flex;
+    gap: 12px;
+  }
+  .equip figure {
+    margin: 0;
+    text-align: center;
+  }
+  .equip img {
+    display: block;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Equip directiu&lt;/h1&gt;
+&lt;div class="equip"&gt;
+  &lt;figure&gt;
+    &lt;img class="esquerra" src="exemple/paisatge.svg" alt="Foto de Marta Vidal"&gt;
+    &lt;figcaption&gt;Marta Vidal, directora&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure&gt;
+    &lt;img class="dreta" src="exemple/paisatge.svg" alt="Foto de Pau Soler"&gt;
+    &lt;figcaption&gt;Pau Soler, cap d'estudis&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure&gt;
+    &lt;img class="punt" src="exemple/paisatge.svg" alt="Foto de la secretària"&gt;
+    &lt;figcaption&gt;Secretaria&lt;/figcaption&gt;
+  &lt;/figure&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Sense <code>object-fit: cover</code>, <code>object-position</code> no es nota.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Primer el valor horitzontal i després el vertical.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    font-family: system-ui, sans-serif;
+  }
+  .equip {
+    display: flex;
+    gap: 12px;
+  }
+  .equip figure {
+    margin: 0;
+    text-align: center;
+  }
+  .equip img {
+    display: block;
+    width: 120px;
+    height: 160px;
+    object-fit: cover;
+  }
+  .esquerra {
+    object-position: left;
+  }
+  .dreta {
+    object-position: right;
+  }
+  .punt {
+    object-position: 75% 50%;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Equip directiu&lt;/h1&gt;
+&lt;div class="equip"&gt;
+  &lt;figure&gt;
+    &lt;img class="esquerra" src="exemple/paisatge.svg" alt="Foto de Marta Vidal"&gt;
+    &lt;figcaption&gt;Marta Vidal, directora&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure&gt;
+    &lt;img class="dreta" src="exemple/paisatge.svg" alt="Foto de Pau Soler"&gt;
+    &lt;figcaption&gt;Pau Soler, cap d'estudis&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure&gt;
+    &lt;img class="punt" src="exemple/paisatge.svg" alt="Foto de la secretària"&gt;
+    &lt;figcaption&gt;Secretaria&lt;/figcaption&gt;
+  &lt;/figure&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Les tres caixes tenen la mateixa mida i la imatge les omple sense deformar-se. Com que la foto és més ampla que la caixa, <code>object-position</code> tria quina franja es veu: l'esquerra, la dreta o un punt al 75 % de l'amplada (on hi ha el sol).</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin és el valor per defecte d'<code>object-position</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>0 0</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>50% 50%</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>top left</code></label>
+          <p class="explicacio">La imatge queda centrada.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quan es nota <code>object-position</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Sempre</label>
+          <label><input type="radio" name="q2" value="b"> Quan <code>object-fit</code> retalla la imatge o hi deixa espai</label>
+          <label><input type="radio" name="q2" value="c"> Només amb vídeos</label>
+          <p class="explicacio">Amb <code>fill</code> no sobra ni falta res.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Què vol dir <code>object-position: 100% 0%</code>?</legend>
+          <label><input type="radio" name="q3" value="a"> A dalt a la dreta</label>
+          <label><input type="radio" name="q3" value="b"> A baix a l'esquerra</label>
+          <label><input type="radio" name="q3" value="c"> Al centre</label>
+          <p class="explicacio">Primer horitzontal (100% = dreta), després vertical (0% = dalt).</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/object-position">object-position</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

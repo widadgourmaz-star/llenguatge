@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Imatges · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="L'element img: src, alt, width i height, càrrega diferida, formats d'imatge, imatges com a enllaç i figure amb figcaption.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-04-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Imatges</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="25"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Com inserir una imatge amb <code>&lt;img&gt;</code>.</li>
+          <li>Com escriure un bon text alternatiu, i quan ha d'estar buit.</li>
+          <li>Per què s'indiquen <code>width</code> i <code>height</code>, i què fa <code>loading="lazy"</code>.</li>
+          <li>Quin format d'imatge triar.</li>
+          <li>Com fer una imatge amb enllaç i una imatge amb peu de foto.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="img">L'element img</h2>
+<pre><code>&lt;img src="img/aula.jpg" alt="Alumnes treballant amb ordinadors a l'aula" width="800" height="533"&gt;</code></pre>
+      <ul>
+        <li><code>&lt;img&gt;</code> és un element <strong>buit</strong>: no té etiqueta de tancament.</li>
+        <li><code>src</code> és la ruta de la imatge (relativa o absoluta, com has vist a la lliçó anterior).</li>
+        <li><code>alt</code> és el <strong>text alternatiu</strong>.</li>
+        <li><code>width</code> i <code>height</code> són l'amplada i l'alçada en píxels, <strong>sense unitat</strong>.</li>
+      </ul>
+      <div class="caixa caixa-nota">
+        <p class="caixa-titol">Imatges de prova de CodiClar</p>
+        <p>Als editors d'aquest curs pots fer servir unes imatges de prova escrivint <code>src="exemple/nom.svg"</code>. N'hi ha aquestes: <code>portatil.svg</code>, <code>servidor.svg</code>, <code>paisatge.svg</code>, <code>paisatge-quadrat.svg</code>, <code>planta.svg</code>, <code>patro.svg</code> i <code>logo.svg</code>. Només funcionen dins dels editors de CodiClar: a la teva web faràs servir les teves imatges.</p>
+      </div>
+
+      <h2 id="alt">El text alternatiu: alt</h2>
+      <p>El text de <code>alt</code> substitueix la imatge quan no es pot veure: el llegeix un lector de pantalla, es mostra si la imatge no carrega i l'utilitzen els cercadors. Per escriure'l, pregunta't: <strong>«si hagués de descriure aquesta imatge per telèfon, en aquest context, què diria?»</strong></p>
+      <ul>
+        <li>Descriu el contingut i la <strong>funció</strong>, no el fitxer: <code>alt="Gràfic: les matrícules de DAW han pujat un 20 % des del 2024"</code>.</li>
+        <li>No comencis amb «Imatge de...»: el lector de pantalla ja anuncia que és una imatge.</li>
+        <li>Si la imatge és un <strong>enllaç</strong>, l'<code>alt</code> ha de dir on porta: <code>alt="Inici"</code> per a un logotip que porta a la portada.</li>
+        <li>Si la imatge és només <strong>decorativa</strong> (no aporta informació), posa <code>alt=""</code> (buit). Així el lector de pantalla la salta.</li>
+        <li><strong>No treguis mai l'atribut</strong>. Sense <code>alt</code>, molts lectors de pantalla llegeixen el nom del fitxer, per exemple «IMG_2034 punt jpg».</li>
+      </ul>
+<pre><code>&lt;!-- Informativa --&gt;
+&lt;img src="img/horari.png" alt="Horari: dilluns a dijous de 8 a 14:30, divendres de 8 a 13"&gt;
+
+&lt;!-- Decorativa --&gt;
+&lt;img src="img/separador.svg" alt=""&gt;</code></pre>
+      <p>L'atribut <code>title</code> (text emergent amb el ratolí) <strong>no</strong> substitueix <code>alt</code>.</p>
+
+      <h2 id="mides">width, height i loading</h2>
+      <p>Mentre la imatge es descarrega, el navegador no sap quant ocupa. Si no ho indiques, primer posa el text i, quan arriba la imatge, l'empeny tot cap avall: la pàgina «salta». Amb <code>width</code> i <code>height</code>, el navegador pot <strong>reservar l'espai</strong> des del principi (calcula la proporció de la imatge).</p>
+      <p>Posa-hi les mides reals de la imatge. Si després vols que es vegi més petita, fes-ho amb CSS, per exemple <code>max-width: 100%; height: auto;</code> perquè s'adapti a pantalles estretes mantenint la proporció.</p>
+      <p>L'atribut <code>loading="lazy"</code> fa que el navegador no descarregui la imatge fins que l'usuari s'hi apropa fent scroll. Estalvia dades i fa que la pàgina carregui abans. No el posis a les imatges que es veuen de seguida, a dalt de tot, perquè les retardaria.</p>
+<pre><code>&lt;img src="img/galeria-3.jpg" alt="Equip guanyador del hackató" width="600" height="400" loading="lazy"&gt;</code></pre>
+
+      <h2 id="formats">Quin format?</h2>
+      <div class="taula-contenidor">
+        <table class="taula">
+          <thead>
+            <tr><th scope="col">Format</th><th scope="col">Ideal per a</th><th scope="col">Detalls</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>JPEG (<code>.jpg</code>)</td><td>Fotografies</td><td>Compressió amb pèrdua; sense transparència</td></tr>
+            <tr><td>PNG (<code>.png</code>)</td><td>Captures de pantalla, gràfics amb text</td><td>Sense pèrdua; admet transparència</td></tr>
+            <tr><td>GIF (<code>.gif</code>)</td><td>Animacions senzilles</td><td>Només 256 colors</td></tr>
+            <tr><td>SVG (<code>.svg</code>)</td><td>Logotips, icones, diagrames</td><td>Vectorial: es veu nítid a qualsevol mida</td></tr>
+            <tr><td>WebP (<code>.webp</code>)</td><td>Fotos i gràfics</td><td>Fitxers més petits que JPEG i PNG; transparència i animació</td></tr>
+            <tr><td>AVIF (<code>.avif</code>)</td><td>Fotos i gràfics</td><td>Encara més compressió; transparència i animació</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Les versions actuals dels navegadors principals admeten WebP i AVIF, però MDN recomana oferir també un format clàssic (JPEG o PNG) de reserva per als navegadors antics. A la lliçó <a href="06-picture.html">L'element picture</a> veuràs com oferir un format modern amb un de clàssic com a reserva.</p>
+
+      <h2 id="enllac">Una imatge com a enllaç</h2>
+      <p>Posa l'<code>&lt;img&gt;</code> dins d'un <code>&lt;a&gt;</code>. Recorda que l'<code>alt</code> fa de text de l'enllaç:</p>
+<pre><code>&lt;a href="index.html"&gt;
+  &lt;img src="img/logo.svg" alt="Institut Exemple: inici" width="120" height="40"&gt;
+&lt;/a&gt;</code></pre>
+
+      <h2 id="figure">Imatge amb peu: figure i figcaption</h2>
+      <p>Quan una imatge (o un gràfic, un fragment de codi...) té un <strong>peu</strong> o llegenda, s'agrupen amb <code>&lt;figure&gt;</code> i <code>&lt;figcaption&gt;</code>:</p>
+<pre><code>&lt;figure&gt;
+  &lt;img src="img/rack.jpg" alt="Armari de servidors amb els cables etiquetats" width="600" height="400"&gt;
+  &lt;figcaption&gt;El nou armari de servidors del CPD de l'institut.&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+      <p>El peu i l'<code>alt</code> fan feines diferents: el peu el veu tothom i afegeix context; l'<code>alt</code> descriu la imatge per a qui no la veu. No els copiïs iguals.</p>
+      <p>Per alinear o envoltar imatges amb text es fa servir CSS (<code>float</code>, <code>flexbox</code>...), que veuràs al curs de CSS. Els antics atributs <code>align</code>, <code>border</code>, <code>hspace</code> i <code>vspace</code> d'<code>&lt;img&gt;</code> són obsolets.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Canvia <code>portatil.svg</code> per <code>noexisteix.svg</code> per veure què passa amb el text alternatiu quan una imatge no carrega.</p>
+      <div class="editor" data-titol="Prova-ho: imatges">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false"><style>
+  img { max-width: 100%; height: auto; }
+  figure { border: 1px solid #ccc; padding: 8px; margin: 0 0 16px; }
+</style>
+
+<figure>
+  <img src="exemple/portatil.svg" alt="Portàtil amb el codi html a la pantalla" width="400" height="260">
+  <figcaption>El portàtil de l'aula 2, preparat per a la classe.</figcaption>
+</figure>
+
+<a href="#">
+  <img src="exemple/logo.svg" alt="CodiClar: inici" width="64" height="64">
+</a>
+
+<img src="exemple/servidor.svg" alt="" width="100" height="150"></textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar l'alt o escriure-hi el nom del fitxer</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;img src="img/IMG_2034.jpg"&gt;
+&lt;img src="img/IMG_2034.jpg" alt="IMG_2034.jpg"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;img src="img/IMG_2034.jpg" alt="Classe de xarxes muntant cables de categoria 6"&gt;</code></pre>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Unitats a width i height</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;img src="logo.png" alt="Logo" width="120px" height="40px"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;img src="logo.png" alt="Logo" width="120" height="40"&gt;</code></pre>
+          <p>Els atributs HTML de mida són nombres enters, en píxels. Les unitats van al CSS.</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Fer servir una imatge gegant reduïda</h3>
+          <p>Una foto de 4000 píxels i 5 MB mostrada a 400 píxels es descarrega sencera igualment. Redueix-la abans de pujar-la (o fes servir imatges adaptables, a la lliçó de <code>picture</code>).</p>
+        </article>
+
+        <article class="error-tipic">
+          <h3>Text dins d'una imatge</h3>
+          <p>Un cartell fet com a imatge amb tot el text a dins no es pot seleccionar, traduir ni ampliar bé, i els cercadors no el llegeixen. Si el text és important, escriu-lo en HTML.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>&lt;img src="..." alt="..." width="..." height="..."&gt;</code>; és un element buit.</li>
+          <li><code>alt</code> descriu el contingut i la funció; buit (<code>alt=""</code>) si és decorativa; mai absent.</li>
+          <li><code>width</code> i <code>height</code> (sense unitats) eviten que la pàgina salti.</li>
+          <li><code>loading="lazy"</code> per a imatges que queden avall.</li>
+          <li>JPEG fotos, PNG captures, SVG icones i logos, WebP/AVIF per estalviar pes.</li>
+          <li><code>&lt;figure&gt;</code> + <code>&lt;figcaption&gt;</code> per a imatges amb peu.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "img:not([alt])", "minim": 0, "maxim": 0, "missatge": "Totes les imatges amb l’atribut alt"},
+          {"selector": "a img[alt]:not([alt=\"\"])", "missatge": "Un logotip amb enllaç i un alt que digui on porta"},
+          {"selector": "figure img[alt]:not([alt=\"\"])", "missatge": "Una imatge informativa dins d’un figure"},
+          {"selector": "figure figcaption", "noBuit": true, "missatge": "Un peu de foto amb figcaption"},
+          {"selector": "img[alt=\"\"]", "missatge": "Una imatge decorativa amb alt buit"},
+          {"selector": "img[width][height]", "minim": 3, "missatge": "Les tres imatges amb width i height"},
+          {"selector": "img[loading=\"lazy\"]", "missatge": "Una imatge amb loading=\"lazy\""},
+          {"noConte": "px\"", "missatge": "Sense unitats als atributs width i height"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La pàgina del CPD</h3>
+        <p><strong>Enunciat:</strong> fes una pàgina que presenti el centre de processament de dades (CPD) de l'institut, amb les imatges de prova:</p>
+        <ol>
+          <li>A dalt, el logotip (<code>exemple/logo.svg</code>, 64 × 64) com a enllaç a la portada (<code>index.html</code>).</li>
+          <li>Un títol i un paràgraf.</li>
+          <li>La imatge <code>exemple/servidor.svg</code> (200 × 300) dins d'un <code>&lt;figure&gt;</code> amb un peu, i amb càrrega diferida.</li>
+          <li>La imatge <code>exemple/patro.svg</code> (40 × 40) com a element purament decoratiu al final.</li>
+        </ol>
+        <p>Totes les imatges han de tenir <code>alt</code> (adequat a la seva funció), <code>width</code> i <code>height</code>.</p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false"></textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>L'<code>alt</code> del logotip no descriu el dibuix, sinó on porta: per exemple «Institut Exemple: inici».</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>La imatge decorativa porta <code>alt=""</code> (dues cometes seguides), no cap text.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;a href="index.html"&gt;
+  &lt;img src="exemple/logo.svg" alt="Institut Exemple: inici" width="64" height="64"&gt;
+&lt;/a&gt;
+
+&lt;h1&gt;El nostre CPD&lt;/h1&gt;
+&lt;p&gt;Aquí hi ha els servidors que fan funcionar la xarxa del centre.&lt;/p&gt;
+
+&lt;figure&gt;
+  &lt;img src="exemple/servidor.svg" alt="Servidor en un armari, amb dos llums verds i un de groc"
+       width="200" height="300" loading="lazy"&gt;
+  &lt;figcaption&gt;El servidor principal. El llum groc indica una actualització pendent.&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;img src="exemple/patro.svg" alt="" width="40" height="40"&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> cada <code>alt</code> fa la feina que toca: el del logotip diu on porta l'enllaç, el del servidor descriu el que s'hi veu (amb el detall dels llums, que és informació), i el del patró és buit perquè és decoració. Totes tenen les seves mides reals, i la imatge de més avall es carrega de manera diferida.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin <code>alt</code> és el més adequat per a una línia decorativa entre seccions?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>alt="Línia decorativa"</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>alt=""</code></label>
+          <label><input type="radio" name="q1" value="c"> Treure l'atribut <code>alt</code></label>
+          <p class="explicacio">L'<code>alt</code> buit diu al lector de pantalla que la salti. Sense l'atribut, podria llegir el nom del fitxer.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Per què s'indiquen <code>width</code> i <code>height</code>?</legend>
+          <label><input type="radio" name="q2" value="a"> Són obligatoris perquè la imatge es vegi</label>
+          <label><input type="radio" name="q2" value="b"> Comprimeixen la imatge</label>
+          <label><input type="radio" name="q2" value="c"> Perquè el navegador reservi l'espai i la pàgina no salti en carregar</label>
+          <p class="explicacio">La imatge es veu igualment sense ells, però la pàgina es mou quan arriba.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Quin format és millor per a un logotip que s'ha de veure nítid a qualsevol mida?</legend>
+          <label><input type="radio" name="q3" value="a"> SVG</label>
+          <label><input type="radio" name="q3" value="b"> JPEG</label>
+          <label><input type="radio" name="q3" value="c"> GIF</label>
+          <p class="explicacio">SVG és vectorial: no perd qualitat quan s'amplia.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Un logotip enllaça a la portada. Què ha de dir el seu <code>alt</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> «Logotip blau amb lletres blanques»</label>
+          <label><input type="radio" name="q4" value="b"> On porta l'enllaç, per exemple «Inici»</label>
+          <label><input type="radio" name="q4" value="c"> Res: <code>alt=""</code></label>
+          <p class="explicacio">Si la imatge és l'únic contingut d'un enllaç, el seu <code>alt</code> és el text de l'enllaç.</p>
+        </fieldset>
+
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>5. Què fa <code>loading="lazy"</code>?</legend>
+          <label><input type="radio" name="q5" value="a"> Redueix la qualitat de la imatge</label>
+          <label><input type="radio" name="q5" value="b"> Mostra la imatge en blanc i negre fins que es clica</label>
+          <label><input type="radio" name="q5" value="c"> Retarda la descàrrega fins que la imatge és a prop de la zona visible</label>
+          <p class="explicacio">Per això no s'ha de posar a les imatges que es veuen de seguida.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img">L'element img (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/figure">L'element figure (MDN)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types">Tipus i formats d'imatge (MDN)</a></li>
+        <li><a href="https://www.w3.org/WAI/tutorials/images/decision-tree/">Arbre de decisió per a l'alt (W3C WAI)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

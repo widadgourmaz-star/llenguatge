@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maquetació d'una web completa · Curs de CSS · CodiClar</title>
+  <meta name="description" content="Projecte final del curs de CSS: maquetar una web sencera pas a pas, des de l&#x27;esbós fins a les proves. Planificar les parts, escriure l&#x27;HTML semàntic, la base del CSS, l&#x27;estructura amb Grid i Flexbox, els components, l&#x27;adaptació al mòbil i la revisió d&#x27;accessibilitat.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-15-03">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Maquetació d'una web completa</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="75"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Planificar una pàgina abans d'escriure codi.</li>
+          <li>Triar Flexbox o Grid per a cada part de la pàgina.</li>
+          <li>Organitzar el CSS d'un projecte de manera que es pugui mantenir.</li>
+          <li>Revisar el resultat a diferents mides i amb el teclat.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="pla">1. Planifica abans d'escriure</h2>
+      <p>Abans d'obrir l'editor, dibuixa la pàgina en un paper (o en una eina de disseny) amb <strong>caixes</strong>: capçalera, menú, portada, seccions, peu. És el que es diu un <strong>esbós</strong> o <em>wireframe</em>. Fes-ne dos: un per al mòbil i un per a l'ordinador. Així decideixes:</p>
+      <ul>
+        <li>Quines <strong>parts</strong> té la pàgina i en quin <strong>ordre</strong> s'han de llegir (serà l'ordre de l'HTML).</li>
+        <li>Quines parts són <strong>files</strong> d'elements (Flexbox) i quines són <strong>graelles</strong> (Grid).</li>
+        <li>Quins <strong>components</strong> es repeteixen (targetes, botons): seran classes reutilitzables.</li>
+      </ul>
+      <h2 id="html">2. HTML semàntic</h2>
+      <p>Escriu tot l'HTML <strong>abans</strong> del CSS, amb els elements que diuen què és cada cosa: <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code> amb títol, <code>article</code>, <code>footer</code>. Una pàgina amb bon HTML ja és llegible sense CSS, i és accessible des del principi.</p>
+      <h2 id="base">3. La base del CSS</h2>
+      <pre><code>/* 1. Reinici */
+*, *::before, *::after { box-sizing: border-box; }
+img { max-width: 100%; height: auto; }
+
+/* 2. Variables */
+:root {
+  --color-principal: #0f766e;
+  --color-fosc: #134e4a;
+  --espai: 1rem;
+}
+
+/* 3. Elements base */
+body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.6; }
+a:focus-visible { outline: 3px solid var(--color-principal); outline-offset: 2px; }</code></pre>
+      <h2 id="ordre">4. Un ordre per al CSS</h2>
+      <p>En un projecte real, el CSS creix molt. Un ordre habitual, de més general a més concret:</p>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Bloc</th><th>Què hi va</th></tr></thead>
+  <tbody>
+    <tr><td>Reinici i variables</td><td><code>box-sizing</code>, imatges, <code>:root</code></td></tr>
+    <tr><td>Elements base</td><td><code>body</code>, títols, enllaços, focus</td></tr>
+    <tr><td>Estructura</td><td>Capçalera, <code>main</code>, seccions, peu: Grid i Flexbox</td></tr>
+    <tr><td>Components</td><td>Targetes, botons, avisos</td></tr>
+    <tr><td>Utilitats</td><td><code>.sr-only</code> i similars</td></tr>
+    <tr><td>Media queries</td><td>Al final, o al costat de cada bloc</td></tr>
+  </tbody>
+</table>
+</div>
+      <p>Amb <code>@layer</code> (mòdul de cascada) pots fer explícit aquest ordre i no dependre de la posició al fitxer. I per a projectes grans, es divideix en diversos fitxers (amb <code>&lt;link&gt;</code> o amb una eina com Sass, a la lliçó següent).</p>
+      <h2 id="estructura">5. L'estructura</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Part</th><th>Eina</th><th>Per què</th></tr></thead>
+  <tbody>
+    <tr><td>Barra de dalt</td><td>Flexbox + <code>position: sticky</code></td><td>Logotip i menú en fila, que baixa si no hi cap; sempre visible.</td></tr>
+    <tr><td>Portada</td><td>Grid + <code>place-items: center</code></td><td>Centrar el títol en les dues direccions.</td></tr>
+    <tr><td>Targetes</td><td>Grid + <code>auto-fit</code> + <code>minmax()</code></td><td>Columnes que s'adapten soles.</td></tr>
+    <tr><td>Dues columnes d'informació</td><td>Grid + media query</td><td>Una sota l'altra al mòbil, al costat a l'ordinador.</td></tr>
+    <tr><td>Peu</td><td>Grid + <code>auto-fit</code></td><td>Blocs d'enllaços que es reparteixen sols.</td></tr>
+  </tbody>
+</table>
+</div>
+      <h2 id="proves">6. Proves</h2>
+      <p>Abans de donar-la per acabada, repassa la llista de la lliçó <strong>Plantilles</strong>: 320px sense desplaçament horitzontal, zoom del 200%, tot el recorregut amb el tabulador (el focus es veu i no queda sota la barra fixa), contrast, mode fosc si en té, i un validador:</p>
+      <ul>
+        <li><strong>HTML:</strong> el validador del W3C (validator.w3.org).</li>
+        <li><strong>CSS:</strong> el validador de CSS del W3C (jigsaw.w3.org/css-validator).</li>
+        <li><strong>Accessibilitat:</strong> la pestanya Lighthouse de Chrome o extensions com WAVE o axe ajuden, però no ho detecten tot: prova-ho també amb el teclat.</li>
+      </ul>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Abans de posar contingut, és útil veure l'estructura amb caixes de colors, com en un esbós. Canvia l'amplada de la vista prèvia i mira com es reorganitza.</p>
+      <div class="editor" data-titol="Prova-ho: l'esquelet amb caixes">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .caixa {
+    padding: 12px;
+    border: 2px dashed #64748b;
+    border-radius: 6px;
+    background: #f8fafc;
+  }
+  .barra {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .heroi {
+    display: grid;
+    place-items: center;
+    min-height: 140px;
+    margin: 8px 0;
+  }
+  .tallers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+  }
+  .info {
+    display: grid;
+    gap: 8px;
+    margin: 8px 0;
+  }
+  @media (min-width: 600px) {
+    .info { grid-template-columns: 1fr 1fr; }
+  }
+&lt;/style&gt;
+
+&lt;div class="barra caixa"&gt;&lt;span&gt;logotip&lt;/span&gt;&lt;span&gt;menú&lt;/span&gt;&lt;/div&gt;
+&lt;div class="heroi caixa"&gt;portada&lt;/div&gt;
+&lt;div class="tallers"&gt;
+  &lt;div class="caixa"&gt;targeta&lt;/div&gt;&lt;div class="caixa"&gt;targeta&lt;/div&gt;&lt;div class="caixa"&gt;targeta&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="info"&gt;&lt;div class="caixa"&gt;horari&lt;/div&gt;&lt;div class="caixa"&gt;com arribar&lt;/div&gt;&lt;/div&gt;
+&lt;div class="caixa"&gt;peu&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Començar pel CSS</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>/* Escriure CSS i anar afegint &lt;div&gt; a mesura que cal */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/* 1. Esbós 2. HTML semàntic complet 3. CSS */</code></pre>
+          <p>Amb l'HTML fet, el CSS només s'ocupa de l'aspecte.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Un div per a tot</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;div class="menu"&gt;...&lt;/div&gt;
+&lt;div class="peu"&gt;...&lt;/div&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;nav aria-label="Principal"&gt;...&lt;/nav&gt;
+&lt;footer&gt;...&lt;/footer&gt;</code></pre>
+          <p>Els elements semàntics donen estructura als lectors de pantalla.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Valors repetits per tot el CSS</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.boto { background: #0f766e; }
+.titol { color: #0f766e; }
+.vora { border-color: #0f766e; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>:root { --color-principal: #0f766e; }
+.boto { background: var(--color-principal); }</code></pre>
+          <p>Amb variables, canviar el color és canviar una línia.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Provar només a la teva pantalla</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>/* «A mi em funciona» */</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/* 320px, zoom 200%, teclat, validadors */</code></pre>
+          <p>Cada persona fa servir la web d'una manera diferent.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Primer un esbós (mòbil i ordinador), després tot l'HTML semàntic, després el CSS.</li>
+          <li>Base: reinici, variables, elements base i focus visible.</li>
+          <li>Ordre del CSS: de general a concret (base, estructura, components, utilitats).</li>
+          <li>Flexbox per a files d'elements; Grid per a graelles i estructures.</li>
+          <li>Prova a 320px, amb zoom, amb el teclat i amb els validadors del W3C.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": ".barra", "propietat": "position", "valor": "sticky", "missatge": ".barra amb position: sticky"},
+          {"css": ".barra", "propietat": "top", "valor": "0", "missatge": ".barra amb top: 0"},
+          {"css": ".barra", "propietat": "display", "valor": "flex", "missatge": ".barra amb display: flex"},
+          {"css": ".barra", "propietat": "flex-wrap", "valor": "wrap", "missatge": ".barra amb flex-wrap: wrap"},
+          {"css": ".barra", "propietat": "justify-content", "valor": "space-between", "missatge": ".barra amb justify-content: space-between"},
+          {"css": ".barra", "propietat": "align-items", "valor": "center", "missatge": ".barra amb align-items: center"},
+          {"css": ".heroi", "propietat": "display", "valor": "grid", "missatge": ".heroi amb display: grid"},
+          {"css": ".heroi", "propietat": "align-items", "valor": "center", "missatge": ".heroi amb place-items: center"},
+          {"css": ".heroi", "propietat": "justify-items", "valor": "center", "missatge": ".heroi amb place-items: center"},
+          {"css": ".heroi", "propietat": "min-height", "valor": "300px", "missatge": ".heroi amb min-height: 300px"},
+          {"css": ".tallers", "propietat": "display", "valor": "grid", "missatge": ".tallers amb display: grid"},
+          {"css": ".tallers", "propietat": "grid-template-columns", "valor": "repeat(auto-fit, minmax(240px, 1fr))", "missatge": ".tallers amb grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))"},
+          {"css": ".tallers", "propietat": ["column-gap", "gap"], "valor": "24px", "missatge": ".tallers amb gap: 24px"},
+          {"css": ".info", "propietat": "display", "valor": "grid", "missatge": ".info amb display: grid"},
+          {"css": ".info", "media": "800px", "propietat": "grid-template-columns", "valor": "1fr 1fr", "missatge": "@media (min-width: 800px) amb .info { grid-template-columns: 1fr 1fr }"},
+          {"css": ".peu", "propietat": "display", "valor": "grid", "missatge": ".peu amb display: grid"},
+          {"css": ".peu", "propietat": "grid-template-columns", "valor": "repeat(auto-fit, minmax(200px, 1fr))", "missatge": ".peu amb grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))"},
+          {"css": "a:focus-visible", "propietat": ["outline-style", "outline"], "conte": "solid", "missatge": "a:focus-visible amb outline: 3px solid var(--color-principal)"}
+        ]'>
+        <span class="nivell nivell-repte">Repte</span>
+        <h3 id="titol-activitat">Projecte final: la web de la jornada de tecnologia</h3>
+        <p>L'HTML, les variables i els colors ja hi són. Fes l'estructura.</p>
+      <p><strong>Enunciat:</strong>
+<ol>
+  <li><code>.barra</code>: <code>position: sticky</code>, <code>top: 0</code>, <code>display: flex</code>, <code>flex-wrap: wrap</code>, <code>justify-content: space-between</code> i <code>align-items: center</code>.</li>
+  <li><code>.heroi</code>: <code>display: grid</code>, <code>place-items: center</code> i <code>min-height: 300px</code>.</li>
+  <li><code>.tallers</code>: <code>display: grid</code>, <code>grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))</code> i <code>gap: 24px</code>.</li>
+  <li><code>.info</code>: <code>display: grid</code> i, dins de <code>@media (min-width: 800px)</code>, <code>grid-template-columns: 1fr 1fr</code>.</li>
+  <li><code>.peu</code>: <code>display: grid</code> i <code>grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))</code>.</li>
+  <li><code>a:focus-visible</code>: <code>outline: 3px solid var(--color-principal)</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  *, *::before, *::after { box-sizing: border-box; }
+  img { max-width: 100%; height: auto; }
+  :root {
+    --color-principal: #0f766e;
+    --color-fosc: #134e4a;
+    --espai: 1rem;
+  }
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+  }
+  .barra {
+    gap: var(--espai);
+    padding: var(--espai);
+    background: var(--color-fosc);
+    color: white;
+  }
+  .barra ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espai);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .barra a {
+    color: white;
+  }
+  .heroi {
+    padding: var(--espai);
+    background: #f0fdfa;
+    text-align: center;
+  }
+  section {
+    padding: var(--espai);
+  }
+  .tallers article {
+    padding: var(--espai);
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+  }
+  .info {
+    gap: var(--espai);
+  }
+  .peu {
+    gap: var(--espai);
+    padding: var(--espai);
+    background: #f1f5f9;
+  }
+  .peu h2 {
+    margin: 0;
+    font-size: 1rem;
+  }
+&lt;/style&gt;
+
+&lt;header class="barra"&gt;
+  &lt;strong&gt;Jornada Tech&lt;/strong&gt;
+  &lt;nav aria-label="Principal"&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#tallers"&gt;Tallers&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#info"&gt;Informació&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#contacte"&gt;Contacte&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;div class="heroi"&gt;
+    &lt;div&gt;
+      &lt;h1&gt;Jornada de tecnologia 2027&lt;/h1&gt;
+      &lt;p&gt;Institut Exemple · 14 de maig · Entrada lliure&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;section id="tallers" aria-labelledby="titol-tallers"&gt;
+    &lt;h2 id="titol-tallers"&gt;Tallers&lt;/h2&gt;
+    &lt;div class="tallers"&gt;
+      &lt;article&gt;&lt;h3&gt;Web&lt;/h3&gt;&lt;p&gt;Fes la teva primera pàgina amb HTML i CSS.&lt;/p&gt;&lt;/article&gt;
+      &lt;article&gt;&lt;h3&gt;Xarxes&lt;/h3&gt;&lt;p&gt;Configura un router des de zero.&lt;/p&gt;&lt;/article&gt;
+      &lt;article&gt;&lt;h3&gt;Robòtica&lt;/h3&gt;&lt;p&gt;Programa un robot seguidor de línies.&lt;/p&gt;&lt;/article&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+  &lt;section id="info" class="info" aria-label="Informació pràctica"&gt;
+    &lt;div&gt;&lt;h2&gt;Horari&lt;/h2&gt;&lt;p&gt;De 9:00 a 14:00. Els tallers duren una hora.&lt;/p&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;h2&gt;Com arribar&lt;/h2&gt;&lt;img src="exemple/planta.svg" width="600" height="300" alt="Plànol: Aula 1, Aula 2 i Biblioteca, d'esquerra a dreta"&gt;&lt;/div&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+&lt;footer class="peu" id="contacte"&gt;
+  &lt;div&gt;&lt;h2&gt;Organitza&lt;/h2&gt;&lt;p&gt;Departament d'Informàtica&lt;/p&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;h2&gt;Contacte&lt;/h2&gt;&lt;p&gt;jornada@exemple.cat&lt;/p&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;h2&gt;Adreça&lt;/h2&gt;&lt;p&gt;Carrer de l'Exemple, 1&lt;/p&gt;&lt;/div&gt;
+&lt;/footer&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Moltes regles ja existeixen: afegeix-hi les declaracions que falten en lloc de crear-ne de noves.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>El focus sobre la barra fosca es veurà millor en blanc: pots afegir <code>.barra a:focus-visible { outline-color: white; }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>Prova-ho a diverses amplades i amb el tabulador. Amb la barra fixa, potser et caldrà <code>scroll-padding-top</code> a <code>html</code> (lliçó d'accessibilitat).</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  *, *::before, *::after { box-sizing: border-box; }
+  img { max-width: 100%; height: auto; }
+  :root {
+    --color-principal: #0f766e;
+    --color-fosc: #134e4a;
+    --espai: 1rem;
+  }
+  html {
+    scroll-padding-top: 5rem;
+  }
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+  }
+  a:focus-visible {
+    outline: 3px solid var(--color-principal);
+    outline-offset: 2px;
+  }
+  .barra {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--espai);
+    padding: var(--espai);
+    background: var(--color-fosc);
+    color: white;
+  }
+  .barra ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espai);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .barra a {
+    color: white;
+  }
+  .barra a:focus-visible {
+    outline-color: white;
+  }
+  .heroi {
+    display: grid;
+    place-items: center;
+    min-height: 300px;
+    padding: var(--espai);
+    background: #f0fdfa;
+    text-align: center;
+  }
+  section {
+    padding: var(--espai);
+  }
+  .tallers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+  .tallers article {
+    padding: var(--espai);
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+  }
+  .info {
+    display: grid;
+    gap: var(--espai);
+  }
+  .peu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--espai);
+    padding: var(--espai);
+    background: #f1f5f9;
+  }
+  .peu h2 {
+    margin: 0;
+    font-size: 1rem;
+  }
+  @media (min-width: 800px) {
+    .info {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+&lt;/style&gt;
+
+&lt;header class="barra"&gt;
+  &lt;strong&gt;Jornada Tech&lt;/strong&gt;
+  &lt;nav aria-label="Principal"&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#tallers"&gt;Tallers&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#info"&gt;Informació&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#contacte"&gt;Contacte&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;div class="heroi"&gt;
+    &lt;div&gt;
+      &lt;h1&gt;Jornada de tecnologia 2027&lt;/h1&gt;
+      &lt;p&gt;Institut Exemple · 14 de maig · Entrada lliure&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;section id="tallers" aria-labelledby="titol-tallers"&gt;
+    &lt;h2 id="titol-tallers"&gt;Tallers&lt;/h2&gt;
+    &lt;div class="tallers"&gt;
+      &lt;article&gt;&lt;h3&gt;Web&lt;/h3&gt;&lt;p&gt;Fes la teva primera pàgina amb HTML i CSS.&lt;/p&gt;&lt;/article&gt;
+      &lt;article&gt;&lt;h3&gt;Xarxes&lt;/h3&gt;&lt;p&gt;Configura un router des de zero.&lt;/p&gt;&lt;/article&gt;
+      &lt;article&gt;&lt;h3&gt;Robòtica&lt;/h3&gt;&lt;p&gt;Programa un robot seguidor de línies.&lt;/p&gt;&lt;/article&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+  &lt;section id="info" class="info" aria-label="Informació pràctica"&gt;
+    &lt;div&gt;&lt;h2&gt;Horari&lt;/h2&gt;&lt;p&gt;De 9:00 a 14:00. Els tallers duren una hora.&lt;/p&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;h2&gt;Com arribar&lt;/h2&gt;&lt;img src="exemple/planta.svg" width="600" height="300" alt="Plànol: Aula 1, Aula 2 i Biblioteca, d'esquerra a dreta"&gt;&lt;/div&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+&lt;footer class="peu" id="contacte"&gt;
+  &lt;div&gt;&lt;h2&gt;Organitza&lt;/h2&gt;&lt;p&gt;Departament d'Informàtica&lt;/p&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;h2&gt;Contacte&lt;/h2&gt;&lt;p&gt;jornada@exemple.cat&lt;/p&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;h2&gt;Adreça&lt;/h2&gt;&lt;p&gt;Carrer de l'Exemple, 1&lt;/p&gt;&lt;/div&gt;
+&lt;/footer&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> Has fet una web completa amb les eines de tot el curs: una barra fixa amb Flexbox, una portada centrada amb Grid, targetes i peu que s'adapten sols amb <code>auto-fit</code>, i una secció que passa de una a dues columnes amb una media query. La solució afegeix dos detalls d'accessibilitat: el focus en blanc sobre la barra fosca i <code>scroll-padding-top</code> perquè els enllaços interns no deixin el títol sota la barra.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què és el primer que s'hauria de fer en maquetar una web?</legend>
+          <label><input type="radio" name="q1" value="a"> Escriure el CSS</label>
+          <label><input type="radio" name="q1" value="b"> Un esbós de les parts per al mòbil i l'ordinador</label>
+          <label><input type="radio" name="q1" value="c"> Triar un framework</label>
+          <p class="explicacio">Després, l'HTML semàntic i, al final, el CSS.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Per a una barra amb el logotip a l'esquerra i el menú a la dreta, què és més natural?</legend>
+          <label><input type="radio" name="q2" value="a"> Flexbox amb <code>justify-content: space-between</code></label>
+          <label><input type="radio" name="q2" value="b"> Una taula</label>
+          <label><input type="radio" name="q2" value="c"> <code>float</code></label>
+          <p class="explicacio">És una fila d'elements.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. En quin ordre s'acostuma a organitzar el CSS d'un projecte?</legend>
+          <label><input type="radio" name="q3" value="a"> De concret a general</label>
+          <label><input type="radio" name="q3" value="b"> De general a concret: base, estructura, components, utilitats</label>
+          <label><input type="radio" name="q3" value="c"> Per ordre alfabètic</label>
+          <p class="explicacio"><code>@layer</code> pot fer explícit aquest ordre.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>4. Quina eina comprova si el CSS és vàlid?</legend>
+          <label><input type="radio" name="q4" value="a"> El validador de CSS del W3C</label>
+          <label><input type="radio" name="q4" value="b"> Lighthouse només</label>
+          <label><input type="radio" name="q4" value="c"> Cap</label>
+          <p class="explicacio">jigsaw.w3.org/css-validator.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://jigsaw.w3.org/css-validator/">Validador de CSS del W3C</a></li>
+        <li><a href="https://validator.w3.org/">Validador d'HTML del W3C</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Organizing">Organitzar el CSS (MDN)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

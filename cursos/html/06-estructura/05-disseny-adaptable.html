@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disseny adaptable · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="Com fer que una pàgina es vegi bé en qualsevol pantalla: l&#x27;etiqueta meta viewport, imatges fluides, unitats relatives, consultes de mèdia i l&#x27;enfocament mobile first.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/imatges.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-06-05">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Disseny adaptable</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="35"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què és el disseny adaptable (<em>responsive web design</em>).</li>
+          <li>Per què tota pàgina necessita l'etiqueta <code>&lt;meta name="viewport"&gt;</code>.</li>
+          <li>Com fer que les imatges no surtin mai del seu contenidor.</li>
+          <li>Com fer servir unitats relatives (<code>%</code>, <code>rem</code>, <code>vw</code>) i consultes de mèdia (<code>@media</code>).</li>
+          <li>Què vol dir dissenyar primer per al mòbil (<em>mobile first</em>).</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">Què és el disseny adaptable</h2>
+      <p>Una mateixa pàgina s'obre en mòbils, tauletes, portàtils i pantalles grans. El <strong>disseny adaptable</strong> (en anglès, <i lang="en">responsive web design</i>) vol dir que <strong>la mateixa pàgina, amb el mateix HTML</strong>, s'adapta a l'amplada de cada pantalla: en un mòbil, una columna; en un portàtil, dues o tres.</p>
+      <p>No es fa amb una pàgina diferent per a cada aparell, sinó amb quatre peces que treballen juntes:</p>
+      <ol>
+  <li>L'etiqueta <code>&lt;meta name="viewport"&gt;</code>.</li>
+  <li>Imatges i elements que no superen l'amplada del seu contenidor.</li>
+  <li>Unitats i maquetacions flexibles (<code>%</code>, <code>fr</code>, <code>rem</code>...).</li>
+  <li>Consultes de mèdia (<code>@media</code>) per canviar el disseny a partir de certes amplades.</li>
+</ol>
+      <h2 id="viewport">1. L'etiqueta meta viewport</h2>
+      <p>Els navegadors dels mòbils, per poder mostrar webs antigues pensades per a l'ordinador, fan veure que la pantalla és molt més ampla del que és (sovint, <strong>980 píxels</strong>) i després ho redueixen tot. Resultat: la pàgina es veu minúscula i les teves consultes de mèdia per a pantalles estretes no s'apliquen mai.</p>
+      <p>Ho soluciones amb aquesta línia dins del <code>&lt;head&gt;</code>. Ha d'anar a <strong>totes</strong> les pàgines:</p>
+      <pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code></pre>
+      <ul>
+  <li><code>width=device-width</code>: l'amplada de la pàgina és l'amplada real de la pantalla de l'aparell.</li>
+  <li><code>initial-scale=1</code>: la pàgina comença al 100 % de zoom, sense reduir-se.</li>
+</ul>
+      <div class="caixa caixa-avis">
+  <p class="caixa-titol">No bloquegis el zoom</p>
+  <p>A internet trobaràs exemples amb <code>user-scalable=no</code> o <code>maximum-scale=1</code>. Impedir que l'usuari faci zoom deixa sense poder llegir la pàgina les persones amb baixa visió. No ho facis.</p>
+</div>
+      <h2 id="imatges">2. Imatges fluides</h2>
+      <p>Una imatge de 800 píxels dins d'un mòbil de 390 sobresurt i obliga a fer desplaçament horitzontal. La regla que ho evita:</p>
+      <pre><code>img {
+  max-width: 100%;
+  height: auto;
+}</code></pre>
+      <ul>
+  <li><code>max-width: 100%</code>: la imatge es fa petita si el contenidor és més estret que ella, però <strong>mai es fa més gran</strong> que la seva mida original (així no es pixela).</li>
+  <li><code>height: auto</code>: l'alçada s'ajusta per mantenir la proporció, encara que hagis posat <code>width</code> i <code>height</code> a l'HTML.</li>
+</ul>
+      <p>Compara-ho amb <code>width: 100%</code>: la imatge ocupa sempre tota l'amplada, i si el contenidor és més gran que la imatge, l'estira i es veu borrosa.</p>
+      <p>Si vols que el navegador carregui <strong>una imatge diferent</strong> segons la pantalla, ja coneixes l'element <code>&lt;picture&gt;</code> del mòdul 4. També existeixen els atributs <code>srcset</code> i <code>sizes</code> d'<code>&lt;img&gt;</code>, que deixen triar al navegador entre diverses mides del mateix fitxer; els trobaràs a l'enllaç de MDN del final.</p>
+      <h2 id="unitats">3. Unitats relatives</h2>
+      <p>Les mides fixes en píxels no s'adapten. Aquestes, sí:</p>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Unitat</th><th scope="col">Relativa a</th><th scope="col">Ús típic</th></tr></thead>
+    <tbody>
+      <tr><td><code>%</code></td><td>La mida del contenidor</td><td>Amplades de blocs i imatges</td></tr>
+      <tr><td><code>fr</code></td><td>L'espai lliure d'una graella (Grid)</td><td>Columnes</td></tr>
+      <tr><td><code>rem</code></td><td>La mida de lletra de l'element arrel (<code>&lt;html&gt;</code>)</td><td>Mides de text, marges i espais</td></tr>
+      <tr><td><code>em</code></td><td>La mida de lletra de l'element mateix</td><td>Espais que han de créixer amb el text</td></tr>
+      <tr><td><code>vw</code> / <code>vh</code></td><td>1 % de l'amplada / alçada de la finestra</td><td>Elements que depenen de la mida de la pantalla</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p><strong>Text que s'adapta a la pantalla.</strong> Pots fer que un títol sigui més gran en pantalles grans amb <code>vw</code>, però <strong>mai només amb <code>vw</code></strong>: el text fixat només amb unitats de la finestra no creix quan l'usuari fa zoom. Suma-hi una part en <code>rem</code>:</p>
+      <pre><code>h1 {
+  font-size: calc(1.5rem + 4vw);
+}</code></pre>
+      <h2 id="media">4. Consultes de mèdia</h2>
+      <p>Una <strong>consulta de mèdia</strong> (<i lang="en">media query</i>) aplica unes regles CSS només si es compleix una condició:</p>
+      <pre><code>/* Només quan la finestra fa 700 píxels o més */
+@media (min-width: 700px) {
+  .targetes {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}</code></pre>
+      <ul>
+  <li><code>(min-width: 700px)</code>: a partir de 700 píxels d'amplada.</li>
+  <li><code>(max-width: 700px)</code>: fins a 700 píxels d'amplada.</li>
+  <li><code>(orientation: landscape)</code>: quan la pantalla és més ampla que alta (horitzontal).</li>
+  <li><code>print</code>: quan s'imprimeix la pàgina. Per exemple, <code>@media print { nav { display: none; } }</code> amaga el menú en paper.</li>
+</ul>
+      <p>L'amplada on el disseny canvia es diu <strong>punt de ruptura</strong> (<i lang="en">breakpoint</i>). No el triïs pensant en un model de mòbil concret: fes la finestra estreta i ampla, i posa un punt de ruptura allà on el contingut comença a veure's malament.</p>
+      <h2 id="mobile-first">Primer el mòbil (mobile first)</h2>
+      <p>Hi ha dues maneres d'organitzar les consultes:</p>
+      <ul>
+  <li><strong>Primer l'ordinador:</strong> el CSS base és per a pantalles grans, i amb <code>max-width</code> es corregeix per als mòbils.</li>
+  <li><strong>Primer el mòbil (<i lang="en">mobile first</i>):</strong> el CSS base és per a pantalles estretes (normalment, una sola columna), i amb <code>min-width</code> s'hi <em>afegeixen</em> columnes quan hi ha espai.</li>
+</ul>
+      <p>Es recomana la segona: el disseny d'una columna és el més simple, i a partir d'aquí només afegeixes coses.</p>
+      <pre><code>/* Base: mòbil, una columna */
+.targetes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+/* Tauleta: dues columnes */
+@media (min-width: 600px) {
+  .targetes { grid-template-columns: 1fr 1fr; }
+}
+
+/* Ordinador: tres columnes */
+@media (min-width: 900px) {
+  .targetes { grid-template-columns: 1fr 1fr 1fr; }
+}</code></pre>
+      <h2 id="provar">Com provar-ho</h2>
+      <p>No cal tenir deu mòbils. Les eines de desenvolupament del navegador (<kbd>F12</kbd>) tenen un <strong>mode adaptable</strong>: a Chrome i a Firefox s'obre amb <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>M</kbd> i et deixa veure la pàgina amb l'amplada que vulguis. També pots fer la finestra del navegador estreta.</p>
+      <div class="caixa caixa-nota">
+  <p class="caixa-titol">I els frameworks?</p>
+  <p>Hi ha biblioteques de CSS ja fetes, com Bootstrap, que porten graelles adaptables preparades. Són útils, però per dins fan servir exactament el que has vist aquí: primer aprèn la base.</p>
+</div>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Fes la finestra del navegador estreta i ampla i mira com canvia el nombre de columnes. Prova de canviar els punts de ruptura (<code>500px</code> i <code>800px</code>).</p>
+      <div class="editor" data-titol="Prova-ho: primer el mòbil">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body { font-family: sans-serif; margin: 1rem; }
+  h1 { font-size: calc(1.2rem + 2vw); }
+  img { max-width: 100%; height: auto; }
+
+  .targetes {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .targetes article { background: #e8eefc; padding: 1rem; border-radius: 8px; }
+
+  @media (min-width: 500px) {
+    .targetes { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 800px) {
+    .targetes { grid-template-columns: 1fr 1fr 1fr; }
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Cicles formatius&lt;/h1&gt;
+&lt;img src="exemple/paisatge.svg" alt="Paisatge de muntanyes" width="800" height="400"&gt;
+
+&lt;div class="targetes"&gt;
+  &lt;article&gt;&lt;h2&gt;DAW&lt;/h2&gt;&lt;p&gt;Desenvolupament d'aplicacions web.&lt;/p&gt;&lt;/article&gt;
+  &lt;article&gt;&lt;h2&gt;DAM&lt;/h2&gt;&lt;p&gt;Desenvolupament d'aplicacions multiplataforma.&lt;/p&gt;&lt;/article&gt;
+  &lt;article&gt;&lt;h2&gt;ASIX&lt;/h2&gt;&lt;p&gt;Administració de sistemes informàtics en xarxa.&lt;/p&gt;&lt;/article&gt;
+&lt;/div&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Oblidar l'etiqueta viewport</h3>
+          <p>A l'ordinador tot sembla correcte, però al mòbil la pàgina es veu minúscula i les consultes de mèdia per a pantalles estretes no funcionen.</p>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code></pre>
+          <p>Posa-la al <code>&lt;head&gt;</code> de totes les pàgines.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Bloquejar el zoom</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no"&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code></pre>
+          <p>Impedir el zoom és un problema greu d'accessibilitat.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Estirar les imatges amb width: 100%</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>img { width: 100%; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>img { max-width: 100%; height: auto; }</code></pre>
+          <p>Amb <code>width</code> la imatge s'estira més enllà de la seva mida i es pixela; amb <code>max-width</code> només es fa petita quan cal.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Text només amb vw</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>p { font-size: 2vw; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>h1 { font-size: calc(1.5rem + 4vw); }</code></pre>
+          <p>Amb <code>vw</code> sol, el text no creix quan l'usuari fa zoom, i en un mòbil queda petitíssim. Per al text normal, <code>rem</code>.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>Disseny adaptable: el mateix HTML s'adapta a qualsevol amplada de pantalla.</li>
+          <li><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code> a totes les pàgines, i sense bloquejar el zoom.</li>
+          <li><code>img { max-width: 100%; height: auto; }</code> perquè les imatges no sobresurtin.</li>
+          <li>Unitats relatives: <code>%</code>, <code>fr</code>, <code>rem</code>, <code>em</code>, <code>vw</code>. El text mai només amb <code>vw</code>.</li>
+          <li><code>@media (min-width: ...)</code> aplica regles a partir d'una amplada. Primer el mòbil, i després hi afegeixes columnes.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"selector": "head meta[name=\"viewport\"][content*=\"width=device-width\"]", "missatge": "L’etiqueta meta viewport amb width=device-width dins del head"},
+          {"noConte": "user-scalable", "missatge": "No bloquejar el zoom (treu user-scalable)"},
+          {"patro": "max-width: 100%", "missatge": "Les imatges amb max-width: 100%"},
+          {"patro": "height: auto", "missatge": "Les imatges amb height: auto, per mantenir la proporció"},
+          {"noConte": "500px 500px", "missatge": "Treure les dues columnes fixes de 500px"},
+          {"patro": "grid-template-columns: 1fr;", "missatge": "Una sola columna per defecte (grid-template-columns: 1fr;)"},
+          {"patro": "@media (min-width: 700px)", "missatge": "Una consulta @media (min-width: 700px)"},
+          {"patro": "grid-template-columns: 1fr 1fr", "missatge": "Dues columnes (1fr 1fr) dins de la consulta"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">Fes adaptable la pàgina del cicle</h3>
+        <p><strong>Enunciat:</strong> aquesta pàgina només es veu bé a l'ordinador. Fes-la adaptable:
+<ol>
+  <li>Afegeix l'etiqueta <code>&lt;meta name="viewport"&gt;</code> correcta al <code>&lt;head&gt;</code> (sense bloquejar el zoom).</li>
+  <li>Fes que les imatges no superin mai l'amplada del contenidor i mantinguin la proporció.</li>
+  <li>Primer el mòbil: canvia <code>.columnes</code> perquè per defecte tingui <strong>una sola columna</strong> (<code>1fr</code>).</li>
+  <li>Afegeix una consulta de mèdia perquè, <strong>a partir de 700 píxels</strong>, <code>.columnes</code> tingui dues columnes iguals (<code>1fr 1fr</code>).</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Cicle de DAW&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: sans-serif; margin: 1rem; }
+    .columnes {
+      display: grid;
+      grid-template-columns: 500px 500px;
+      gap: 1rem;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Cicle de DAW&lt;/h1&gt;
+  &lt;img src="exemple/paisatge.svg" alt="Paisatge de muntanyes" width="800" height="400"&gt;
+  &lt;div class="columnes"&gt;
+    &lt;section&gt;
+      &lt;h2&gt;Primer curs&lt;/h2&gt;
+      &lt;p&gt;Programació, bases de dades, llenguatges de marques i sistemes informàtics.&lt;/p&gt;
+    &lt;/section&gt;
+    &lt;section&gt;
+      &lt;h2&gt;Segon curs&lt;/h2&gt;
+      &lt;p&gt;Desenvolupament web en entorn client i servidor, desplegament i disseny d'interfícies.&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>La línia de la viewport és <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>Per a les imatges: <code>img { max-width: 100%; height: auto; }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p>La consulta va després de la regla base: <code>@media (min-width: 700px) { .columnes { grid-template-columns: 1fr 1fr; } }</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ca"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Cicle de DAW&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: sans-serif; margin: 1rem; }
+    img { max-width: 100%; height: auto; }
+    .columnes {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    @media (min-width: 700px) {
+      .columnes { grid-template-columns: 1fr 1fr; }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Cicle de DAW&lt;/h1&gt;
+  &lt;img src="exemple/paisatge.svg" alt="Paisatge de muntanyes" width="800" height="400"&gt;
+  &lt;div class="columnes"&gt;
+    &lt;section&gt;
+      &lt;h2&gt;Primer curs&lt;/h2&gt;
+      &lt;p&gt;Programació, bases de dades, llenguatges de marques i sistemes informàtics.&lt;/p&gt;
+    &lt;/section&gt;
+    &lt;section&gt;
+      &lt;h2&gt;Segon curs&lt;/h2&gt;
+      &lt;p&gt;Desenvolupament web en entorn client i servidor, desplegament i disseny d'interfícies.&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> la <code>viewport</code> fa que el mòbil faci servir la seva amplada real; <code>max-width: 100%</code> impedeix que la imatge de 800 píxels sobresurti, i <code>height: auto</code> en manté la proporció. El CSS base és per al mòbil (una columna) i la consulta <code>min-width</code> hi afegeix la segona columna quan hi ha prou espai. L'HTML no ha canviat.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Què passa en un mòbil si la pàgina no té l'etiqueta <code>&lt;meta name="viewport"&gt;</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Res: el navegador ja ho fa sol</label>
+          <label><input type="radio" name="q1" value="b"> El navegador fa veure que la pantalla és molt més ampla i ho redueix tot</label>
+          <label><input type="radio" name="q1" value="c"> La pàgina no es carrega</label>
+          <p class="explicacio">Sovint fa servir una amplada virtual de 980 píxels; la pàgina es veu petita i les consultes per a mòbil no s'apliquen.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>2. Quina diferència hi ha entre <code>width: 100%</code> i <code>max-width: 100%</code> en una imatge?</legend>
+          <label><input type="radio" name="q2" value="a"> Cap</label>
+          <label><input type="radio" name="q2" value="b"> <code>max-width</code> la fa petita quan cal però no l'estira més enllà de la seva mida</label>
+          <label><input type="radio" name="q2" value="c"> <code>max-width</code> amaga la imatge en mòbils</label>
+          <p class="explicacio"><code>width: 100%</code> l'estira sempre fins a l'amplada del contenidor.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. En un disseny mobile first, com s'escriuen normalment les consultes de mèdia?</legend>
+          <label><input type="radio" name="q3" value="a"> Amb <code>min-width</code>, per afegir columnes quan hi ha espai</label>
+          <label><input type="radio" name="q3" value="b"> Amb <code>max-width</code>, per treure columnes en pantalles petites</label>
+          <label><input type="radio" name="q3" value="c"> Amb <code>orientation: portrait</code></label>
+          <p class="explicacio">El CSS base és per al mòbil; <code>min-width</code> hi afegeix coses a partir d'una amplada.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Per què no s'ha de posar la mida del text només amb <code>vw</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> Perquè els navegadors no l'entenen</label>
+          <label><input type="radio" name="q4" value="b"> Perquè el text no creix quan l'usuari fa zoom</label>
+          <label><input type="radio" name="q4" value="c"> Perquè només funciona en mòbils</label>
+          <p class="explicacio">Combina-ho amb <code>rem</code>, per exemple <code>calc(1.5rem + 4vw)</code>.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design">Disseny adaptable (guia)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport">L'etiqueta meta viewport</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using">Fer servir consultes de mèdia</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images">Imatges adaptables (srcset i sizes)</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

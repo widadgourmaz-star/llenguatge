@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>position · Curs de CSS · CodiClar</title>
+  <meta name="description" content="La propietat position treu un element del seu lloc normal o el fixa a la pantalla: static, relative, absolute, fixed i sticky, i respecte a què es col·loca cadascun.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="css" data-leccio="css-06-02">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-css">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>position</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="45"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què és el flux normal de la pàgina.</li>
+          <li>Què fan els cinc valors de <code>position</code>.</li>
+          <li>Respecte a quina caixa es col·loca un element amb <code>position: absolute</code>.</li>
+          <li>Quan fer servir <code>fixed</code> i quan <code>sticky</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="flux">El flux normal</h2>
+      <p>Si no fas res, el navegador col·loca els elements en el <strong>flux normal</strong>: els blocs un a sota de l'altre i els elements en línia dins del text, en l'ordre de l'HTML. Gairebé sempre és el que vols.</p>
+      <p><code>position</code> serveix per a les excepcions: una insígnia a la cantonada d'una targeta, una capçalera que es queda a dalt, un botó que sempre es veu. Amb <code>position</code> (diferent de <code>static</code>), les propietats de desplaçament <code>top</code>, <code>right</code>, <code>bottom</code> i <code>left</code> diuen on va l'element. En aquesta lliçó en veuràs l'ús bàsic; a la següent, els detalls.</p>
+      <h2 id="valors">Els cinc valors</h2>
+      <div class="taula-contenidor">
+<table class="taula">
+  <thead><tr><th>Valor</th><th>Ocupa el seu lloc?</th><th>Es col·loca respecte a...</th></tr></thead>
+  <tbody>
+    <tr><td><code>static</code></td><td>Sí</td><td>El flux normal. És el valor per defecte; <code>top</code>, <code>left</code>... no hi fan res.</td></tr>
+    <tr><td><code>relative</code></td><td>Sí (el lloc original)</td><td>El seu propi lloc normal.</td></tr>
+    <tr><td><code>absolute</code></td><td>No</td><td>L'avantpassat posicionat més proper (vegeu més avall).</td></tr>
+    <tr><td><code>fixed</code></td><td>No</td><td>La finestra del navegador: no es mou quan fas desplaçament.</td></tr>
+    <tr><td><code>sticky</code></td><td>Sí</td><td>Va amb el flux fins que, en fer desplaçament, arriba al llindar (<code>top: 0</code>, per exemple); aleshores s'hi enganxa mentre el seu pare és visible.</td></tr>
+  </tbody>
+</table>
+</div>
+      <h2 id="relative">relative</h2>
+      <p>L'element es mou respecte al seu lloc normal, però <strong>el forat es manté</strong>: els altres elements no s'hi mouen a sobre.</p>
+      <pre><code>.pujat {
+  position: relative;
+  top: -4px;      /* 4px més amunt d'on seria */
+}</code></pre>
+      <p>El seu ús principal, però, no és moure'l: és fer de <strong>referència</strong> per als fills amb <code>position: absolute</code>.</p>
+      <h2 id="absolute">absolute</h2>
+      <p>L'element <strong>surt del flux</strong>: els altres fan com si no hi fos. Es col·loca respecte al <strong>bloc contenidor</strong>, que és el seu avantpassat més proper amb un <code>position</code> diferent de <code>static</code>. Si no n'hi ha cap, es col·loca respecte al <strong>bloc contenidor inicial</strong>: un rectangle de la mida de la finestra situat al principi del document (per això no es queda quiet en fer desplaçament, a diferència de <code>fixed</code>).</p>
+      <p>El patró més habitual: el pare <code>relative</code>, el fill <code>absolute</code>.</p>
+      <pre><code>.targeta {
+  position: relative;      /* la referència */
+}
+.insignia {
+  position: absolute;
+  top: 8px;
+  right: 8px;              /* a la cantonada de dalt a la dreta de la targeta */
+}</code></pre>
+      <div class="caixa caixa-nota"><p class="caixa-titol">Sense pare posicionat</p><p>Si oblides <code>position: relative</code> al pare, la insígnia busca més amunt i acaba a la cantonada de la pàgina. És l'error més freqüent amb <code>absolute</code>.</p></div>
+      <h2 id="fixed">fixed</h2>
+      <p>L'element surt del flux i es col·loca respecte a la <strong>finestra</strong> (el <em>viewport</em>): quan fas desplaçament, es queda quiet. Serveix per a un botó «Torna amunt» o una barra de galetes.</p>
+      <pre><code>.amunt {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+}</code></pre>
+      <p>Compte: tapa el que hi ha a sota. Si poses una barra <code>fixed</code> a dalt, afegeix un <code>padding-top</code> al <code>body</code> perquè no tapi el principi de la pàgina. Hi ha una excepció: si un avantpassat té <code>transform</code>, <code>filter</code> o <code>perspective</code>, l'element <code>fixed</code> es col·loca respecte a aquest avantpassat i no respecte a la finestra.</p>
+      <h2 id="sticky">sticky</h2>
+      <p>L'element es comporta com <code>relative</code> fins que el desplaçament el porta al llindar que has indicat; aleshores s'hi queda enganxat, <strong>però només dins del seu pare</strong>: quan el pare desapareix de la pantalla, se'n va amb ell.</p>
+      <pre><code>.capcalera {
+  position: sticky;
+  top: 0;            /* imprescindible: sense llindar no s'enganxa */
+}</code></pre>
+      <p>Si no s'enganxa, revisa dues coses: que tingui <code>top</code> (o <code>bottom</code>...), i que cap avantpassat tingui <code>overflow: hidden</code> o <code>auto</code>, perquè aleshores s'enganxa a aquell avantpassat i no a la finestra.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Fes desplaçament dins de la vista prèvia: la capçalera s'enganxa i el botó no es mou. Treu <code>position: relative</code> de <code>.targeta</code> i mira on va la insígnia.</p>
+      <div class="editor" data-titol="Prova-ho: posicionament">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  .capcalera {
+    position: sticky;
+    top: 0;
+    padding: 10px;
+    background: #0f766e;
+    color: white;
+  }
+  .targeta {
+    position: relative;
+    margin: 16px;
+    padding: 24px 16px 16px;
+    border: 1px solid #94a3b8;
+    border-radius: 8px;
+  }
+  .insignia {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #f59e0b;
+    font-size: 0.8rem;
+  }
+  .pujat {
+    position: relative;
+    top: -4px;
+    color: crimson;
+  }
+  .amunt {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+  }
+  .llarg {
+    height: 600px;
+    margin: 16px;
+  }
+&lt;/style&gt;
+
+&lt;header class="capcalera"&gt;Capçalera enganxosa&lt;/header&gt;
+&lt;div class="targeta"&gt;
+  &lt;span class="insignia"&gt;Nou&lt;/span&gt;
+  Targeta amb una insígnia. Aquesta paraula està &lt;span class="pujat"&gt;pujada&lt;/span&gt; 4 píxels.
+&lt;/div&gt;
+&lt;p class="llarg"&gt;Contingut llarg per poder fer desplaçament...&lt;/p&gt;
+&lt;a class="amunt" href="#"&gt;↑ Amunt&lt;/a&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>absolute sense pare posicionat</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.insignia { position: absolute; top: 0; right: 0; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.targeta { position: relative; }
+.insignia { position: absolute; top: 0; right: 0; }</code></pre>
+          <p>Sense referència, la insígnia es col·loca respecte a la pàgina.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>sticky sense llindar</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.capcalera { position: sticky; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.capcalera { position: sticky; top: 0; }</code></pre>
+          <p>Sense <code>top</code> (o <code>bottom</code>...), no s'enganxa mai.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Maquetar tota la pàgina amb absolute</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.menu { position: absolute; top: 80px; left: 0; }
+.contingut { position: absolute; top: 80px; left: 200px; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>/* Flux normal, Flexbox o Grid */</code></pre>
+          <p>Fora del flux, els elements se superposen quan el contingut o la pantalla canvien de mida.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Una barra fixed que tapa el contingut</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>.barra { position: fixed; top: 0; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>.barra { position: fixed; top: 0; }
+body { padding-top: 60px; }</code></pre>
+          <p>La barra surt del flux i el contingut comença a sota seu.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li><code>static</code> (per defecte): flux normal.</li>
+          <li><code>relative</code>: es mou respecte al seu lloc i manté el forat. Fa de referència per als fills <code>absolute</code>.</li>
+          <li><code>absolute</code>: fora del flux, respecte a l'avantpassat posicionat més proper.</li>
+          <li><code>fixed</code>: fora del flux, respecte a la finestra; no es mou en fer desplaçament.</li>
+          <li><code>sticky</code>: s'enganxa al llindar (<code>top: 0</code>) mentre el seu pare és visible.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"css": "header", "propietat": "position", "valor": "sticky", "missatge": "header amb position: sticky"},
+          {"css": "header", "propietat": "top", "valor": "0", "missatge": "header amb top: 0"},
+          {"css": ".jugador", "propietat": "position", "valor": "relative", "missatge": ".jugador amb position: relative"},
+          {"css": ".insignia", "propietat": "position", "valor": "absolute", "missatge": ".insignia amb position: absolute"},
+          {"css": ".insignia", "propietat": "top", "valor": "8px", "missatge": ".insignia amb top: 8px"},
+          {"css": ".insignia", "propietat": "right", "valor": "8px", "missatge": ".insignia amb right: 8px"},
+          {"css": ".inscripcio", "propietat": "position", "valor": "fixed", "missatge": ".inscripcio amb position: fixed"},
+          {"css": ".inscripcio", "propietat": "bottom", "valor": "16px", "missatge": ".inscripcio amb bottom: 16px"},
+          {"css": ".inscripcio", "propietat": "right", "valor": "16px", "missatge": ".inscripcio amb right: 16px"}
+        ]'>
+        <span class="nivell nivell-mitja">Mitjà</span>
+        <h3 id="titol-activitat">La pàgina del torneig d'escacs</h3>
+        <p><strong>Enunciat:</strong> col·loca els elements de la pàgina del torneig:
+<ol>
+  <li><code>header</code>: <code>position: sticky</code> i <code>top: 0</code>.</li>
+  <li><code>.jugador</code>: <code>position: relative</code> (la referència de la insígnia).</li>
+  <li><code>.insignia</code>: <code>position: absolute</code>, <code>top: 8px</code> i <code>right: 8px</code>.</li>
+  <li><code>.inscripcio</code>: <code>position: fixed</code>, <code>bottom: 16px</code> i <code>right: 16px</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  header {
+    padding: 10px;
+    background: #1e293b;
+    color: white;
+  }
+  .jugador {
+    margin: 16px;
+    padding: 24px 16px 16px;
+    border: 1px solid #94a3b8;
+  }
+  .insignia {
+    background: #f59e0b;
+    padding: 2px 8px;
+  }
+&lt;/style&gt;
+
+&lt;header&gt;Torneig d'escacs de l'Institut Exemple&lt;/header&gt;
+&lt;div class="jugador"&gt;
+  &lt;span class="insignia"&gt;Campiona&lt;/span&gt;
+  &lt;h2&gt;Marta Vidal&lt;/h2&gt;
+  &lt;p&gt;Puntuació: 6,5 de 7&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="jugador"&gt;
+  &lt;h2&gt;Pau Soler&lt;/h2&gt;
+  &lt;p&gt;Puntuació: 5 de 7&lt;/p&gt;
+&lt;/div&gt;
+&lt;p style="height: 500px"&gt;Partides de la propera ronda...&lt;/p&gt;
+&lt;a class="inscripcio" href="#"&gt;Inscriu-t'hi&lt;/a&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Afegeix les propietats a les regles que ja existeixen i crea la de <code>.inscripcio</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>El pare de la insígnia ha de tenir <code>position: relative</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 3</summary>
+          <div><p><code>sticky</code> necessita un llindar: <code>top: 0</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    padding: 10px;
+    background: #1e293b;
+    color: white;
+  }
+  .jugador {
+    position: relative;
+    margin: 16px;
+    padding: 24px 16px 16px;
+    border: 1px solid #94a3b8;
+  }
+  .insignia {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #f59e0b;
+    padding: 2px 8px;
+  }
+  .inscripcio {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+  }
+&lt;/style&gt;
+
+&lt;header&gt;Torneig d'escacs de l'Institut Exemple&lt;/header&gt;
+&lt;div class="jugador"&gt;
+  &lt;span class="insignia"&gt;Campiona&lt;/span&gt;
+  &lt;h2&gt;Marta Vidal&lt;/h2&gt;
+  &lt;p&gt;Puntuació: 6,5 de 7&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="jugador"&gt;
+  &lt;h2&gt;Pau Soler&lt;/h2&gt;
+  &lt;p&gt;Puntuació: 5 de 7&lt;/p&gt;
+&lt;/div&gt;
+&lt;p style="height: 500px"&gt;Partides de la propera ronda...&lt;/p&gt;
+&lt;a class="inscripcio" href="#"&gt;Inscriu-t'hi&lt;/a&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> La insígnia es col·loca a la cantonada de la seva targeta perquè <code>.jugador</code> és el seu avantpassat posicionat. La capçalera s'enganxa a dalt en fer desplaçament, i l'enllaç d'inscripció es queda sempre a la cantonada de baix a la dreta de la finestra.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Respecte a què es col·loca un element amb <code>position: absolute</code>?</legend>
+          <label><input type="radio" name="q1" value="a"> Respecte al seu pare, sempre</label>
+          <label><input type="radio" name="q1" value="b"> Respecte a l'avantpassat més proper amb <code>position</code> diferent de <code>static</code></label>
+          <label><input type="radio" name="q1" value="c"> Respecte a la finestra</label>
+          <p class="explicacio">Si no n'hi ha cap, respecte al bloc contenidor inicial (la mida de la finestra, al principi del document).</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>2. Quin valor manté el forat al lloc original de l'element?</legend>
+          <label><input type="radio" name="q2" value="a"> <code>relative</code></label>
+          <label><input type="radio" name="q2" value="b"> <code>absolute</code></label>
+          <label><input type="radio" name="q2" value="c"> <code>fixed</code></label>
+          <p class="explicacio"><code>absolute</code> i <code>fixed</code> treuen l'element del flux.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="a">
+          <legend>3. Per què una capçalera amb <code>position: sticky</code> no s'enganxa?</legend>
+          <label><input type="radio" name="q3" value="a"> Perquè li falta <code>top: 0</code></label>
+          <label><input type="radio" name="q3" value="b"> Perquè <code>sticky</code> només funciona en taules</label>
+          <label><input type="radio" name="q3" value="c"> Perquè cal <code>z-index</code></label>
+          <p class="explicacio">També pot passar si un avantpassat té <code>overflow: hidden</code> o <code>auto</code>.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quin és el valor per defecte de <code>position</code>?</legend>
+          <label><input type="radio" name="q4" value="a"> <code>relative</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>static</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>normal</code></label>
+          <p class="explicacio">Amb <code>static</code>, <code>top</code>, <code>left</code>... no hi fan res.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial de MDN Web Docs (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position">position</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Positioning">Posicionament (MDN Learn)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Display/Containing_block">El bloc contenidor</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>

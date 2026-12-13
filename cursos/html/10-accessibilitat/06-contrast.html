@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contrast de color · Curs d'HTML · CodiClar</title>
+  <meta name="description" content="El contrast entre el text i el fons: la relació de contrast, els mínims de les WCAG (4,5:1, 3:1 i 7:1), el contrast dels controls i del focus, no transmetre informació només amb el color, i com comprovar-ho.">
+  <link rel="stylesheet" href="../../../assets/css/estil.css">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../../assets/js/temari.js" defer></script>
+  <script src="../../../assets/js/main.js" defer></script>
+  <script src="../../../assets/js/prova.js" defer></script>
+</head>
+<body data-arrel="../../../" data-pagina="leccio" data-curs="html" data-leccio="html-10-06">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <div class="disposicio-leccio curs-html">
+    <aside class="barra-lateral" id="barra-lateral" aria-label="Temari del curs"></aside>
+
+    <main id="contingut" class="leccio">
+      <button type="button" class="boto boto-petit boto-secundari boto-temari" id="boto-temari" aria-expanded="false" aria-controls="barra-lateral">Mostra el temari</button>
+      <nav class="molla" id="molla" aria-label="Ets aquí"></nav>
+
+      <h1>Contrast de color</h1>
+      <p class="info-leccio" id="info-leccio" data-minuts="30"></p>
+
+      <!-- 1. QUÈ APRENDRÀS -->
+      <section class="caixa caixa-objectiu" aria-labelledby="objectiu">
+        <p class="caixa-titol" id="objectiu">Què aprendràs</p>
+        <ul>
+          <li>Què és la relació de contrast i com es llegeix (de 1:1 a 21:1).</li>
+          <li>Quins mínims demanen les WCAG per al text, el text gran i els controls.</li>
+          <li>Per què no s'ha de transmetre informació només amb el color.</li>
+          <li>Com comprovar el contrast amb les eines del navegador.</li>
+        </ul>
+      </section>
+
+      <!-- 2. EXPLICACIÓ -->
+      <h2 id="que-es">La relació de contrast</h2>
+      <p>El <strong>contrast</strong> és la diferència de lluminositat entre el text i el fons. Es mesura amb una <strong>relació de contrast</strong>, que va de <strong>1:1</strong> (cap diferència: blanc sobre blanc) a <strong>21:1</strong> (el màxim: negre sobre blanc).</p>
+      <p>Un contrast baix fa que el text costi de llegir a persones amb baixa visió, a persones grans, en pantalles de poca qualitat i a tothom quan fa sol. El gris clar sobre blanc, tan de moda, és el problema més habitual de les webs.</p>
+      <h2 id="minims">Els mínims de les WCAG</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Què</th><th scope="col">Nivell AA (el que demana la llei)</th><th scope="col">Nivell AAA</th></tr></thead>
+    <tbody>
+      <tr><td>Text normal</td><td><strong>4,5:1</strong></td><td>7:1</td></tr>
+      <tr><td>Text gran (com a mínim 18 punts, uns 24 px; o 14 punts en negreta, uns 18,7 px)</td><td><strong>3:1</strong></td><td>4,5:1</td></tr>
+      <tr><td>Controls i gràfics: vores de camps, icones, indicador de focus, línies d'un gràfic</td><td><strong>3:1</strong> respecte al que tenen al costat</td><td></td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>No cal complir-ho per al text decoratiu, els logotips o els controls desactivats.</p>
+      <h2 id="exemples">Alguns exemples sobre fons blanc</h2>
+      <div class="taula-contenidor">
+  <table class="taula">
+    <thead><tr><th scope="col">Color del text</th><th scope="col">Contrast amb el blanc</th><th scope="col">Text normal (AA)</th></tr></thead>
+    <tbody>
+      <tr><td><span style="color:#9ca3af"><code>#9ca3af</code> (gris clar)</span></td><td>2,54:1</td><td>No</td></tr>
+      <tr><td><span style="color:#767676"><code>#767676</code> (gris mitjà)</span></td><td>4,54:1</td><td>Sí, just</td></tr>
+      <tr><td><span style="color:#4b5563"><code>#4b5563</code> (gris fosc)</span></td><td>7,56:1</td><td>Sí (també AAA)</td></tr>
+      <tr><td><span style="color:#ef4444"><code>#ef4444</code> (vermell viu)</span></td><td>3,76:1</td><td>Només text gran</td></tr>
+      <tr><td><span style="color:#b91c1c"><code>#b91c1c</code> (vermell fosc)</span></td><td>6,47:1</td><td>Sí</td></tr>
+      <tr><td><span style="color:#f59e0b"><code>#f59e0b</code> (taronja)</span></td><td>2,15:1</td><td>No</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p>I al revés, text blanc sobre un botó: sobre <code>#60a5fa</code> (blau clar) fa 2,54:1 (no passa); sobre <code>#1d4ed8</code> (blau fosc), 6,70:1.</p>
+      <h2 id="nomes-color">No només amb el color</h2>
+      <p>Un altre criteri de les WCAG (1.4.1, nivell A): <strong>el color no pot ser l'única manera</strong> de donar una informació. Hi ha persones que no distingeixen el vermell del verd, i la pàgina també es pot imprimir en blanc i negre.</p>
+      <ul>
+  <li>Un error de formulari: no només una vora vermella; també un text «Error: ...» o una icona.</li>
+  <li>Els enllaços dins d'un text: subratllats (o amb una altra marca a més del color).</li>
+  <li>Un gràfic: les línies amb formes o patrons diferents, i una llegenda.</li>
+  <li>Un estat (en línia / desconnectat): el color i també la paraula.</li>
+</ul>
+      <h2 id="comprovar">Com comprovar-ho</h2>
+      <ul>
+  <li><strong>Eines del navegador:</strong> a Chrome i a Firefox (<kbd>F12</kbd>), selecciona un element i clica la mostra de color de la propietat <code>color</code>: el selector mostra la relació de contrast i si compleix AA i AAA.</li>
+  <li><strong>Lighthouse</strong> o extensions com axe DevTools i WAVE detecten els textos amb poc contrast de tota la pàgina.</li>
+  <li><strong>Comprovadors en línia</strong>, com el de WebAIM: hi poses els dos colors i et dona la relació.</li>
+</ul>
+      <h2 id="preferencies">Preferències de l'usuari</h2>
+      <p>L'usuari pot dir al sistema que vol més contrast o un tema fosc, i el CSS ho pot detectar amb consultes de mèdia:</p>
+      <pre><code>@media (prefers-contrast: more) {
+  body { color: #000; }
+}
+@media (prefers-color-scheme: dark) {
+  body { background: #111827; color: #f9fafb; }
+}</code></pre>
+      <p>En el tema fosc també cal complir els mateixos mínims de contrast.</p>
+
+      <!-- 3. PROVA-HO -->
+      <h2 id="prova">Prova-ho</h2>
+      <p>Tria dos colors i mira la relació de contrast. La fórmula és la de les WCAG. Prova el gris clar <code>#9ca3af</code> sobre blanc, i després <code>#4b5563</code>.</p>
+      <div class="editor" data-titol="Prova-ho: calculadora de contrast">
+<textarea class="editor-codi" aria-label="Codi HTML de l'exemple" spellcheck="false">&lt;style&gt;
+  body { font-family: sans-serif; }
+  #mostra { padding: 1rem; border: 1px solid #ccc; font-size: 1.1rem; margin: 0.5rem 0; }
+  #mostra .gran { font-size: 1.6rem; }
+&lt;/style&gt;
+
+&lt;p&gt;
+  &lt;label for="text"&gt;Text&lt;/label&gt; &lt;input type="color" id="text" value="#9ca3af"&gt;
+  &lt;label for="fons"&gt;Fons&lt;/label&gt; &lt;input type="color" id="fons" value="#ffffff"&gt;
+&lt;/p&gt;
+&lt;div id="mostra"&gt;
+  &lt;p&gt;Text normal de mostra.&lt;/p&gt;
+  &lt;p class="gran"&gt;Text gran de mostra&lt;/p&gt;
+&lt;/div&gt;
+&lt;p id="resultat" role="status"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  function lluminositat(hex) {
+    const c = [1, 3, 5].map((i) =&gt; parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map((v) =&gt; (v &lt;= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function actualitza() {
+    const t = document.getElementById("text").value;
+    const f = document.getElementById("fons").value;
+    const [a, b] = [lluminositat(t), lluminositat(f)].sort((x, y) =&gt; y - x);
+    const ratio = (a + 0.05) / (b + 0.05);
+    const mostra = document.getElementById("mostra");
+    mostra.style.color = t;
+    mostra.style.backgroundColor = f;
+    document.getElementById("resultat").textContent =
+      "Contrast " + ratio.toFixed(2) + ":1. Text normal AA: " + (ratio &gt;= 4.5 ? "sí" : "no") +
+      ". Text gran AA: " + (ratio &gt;= 3 ? "sí" : "no") + ". Text normal AAA: " + (ratio &gt;= 7 ? "sí" : "no") + ".";
+  }
+  document.getElementById("text").addEventListener("input", actualitza);
+  document.getElementById("fons").addEventListener("input", actualitza);
+  actualitza();
+&lt;/script&gt;</textarea>
+      </div>
+
+      <!-- 4. ERRORS TÍPICS -->
+      <h2 id="errors">Errors típics</h2>
+      <div class="errors">
+        <article class="error-tipic">
+          <h3>Gris clar sobre blanc</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>p { color: #9ca3af; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>p { color: #4b5563; }</code></pre>
+          <p>2,54:1 no arriba al mínim de 4,5:1.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Errors només en vermell</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>&lt;input class="error"&gt;  &lt;!-- només la vora vermella --&gt;</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>&lt;input aria-invalid="true" aria-describedby="e1"&gt;
+&lt;p id="e1"&gt;Error: escriu un correu vàlid.&lt;/p&gt;</code></pre>
+          <p>Qui no distingeix el vermell no sap que hi ha un error.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Text sobre una imatge</h3>
+          <p>El contrast d'un text sobre una foto canvia a cada punt de la imatge. Posa el text sobre una capa de color semitransparent o en una zona sense imatge.</p>
+        </article>
+        <article class="error-tipic">
+          <h3>Focus de color clar</h3>
+          <span class="etiqueta-mal">Malament</span>
+<pre><code>:focus-visible { outline: 3px solid #f59e0b; }</code></pre>
+          <span class="etiqueta-be">Bé</span>
+<pre><code>:focus-visible { outline: 3px solid #b45309; }</code></pre>
+          <p>L'indicador de focus també necessita 3:1 respecte al fons: el taronja clar sobre blanc fa 2,15:1.</p>
+        </article>
+      </div>
+
+      <!-- 5. RESUM -->
+      <section class="caixa caixa-resum" aria-labelledby="resum">
+        <p class="caixa-titol" id="resum">Resum</p>
+        <ul>
+          <li>La relació de contrast va de 1:1 a 21:1.</li>
+          <li>AA: 4,5:1 per al text normal, 3:1 per al text gran i per a controls, icones i focus. AAA: 7:1.</li>
+          <li>El color no pot ser l'única manera de donar una informació.</li>
+          <li>Comprova-ho amb el selector de color de les eines del navegador, Lighthouse o un comprovador en línia.</li>
+        </ul>
+      </section>
+
+      <!-- 6. ACTIVITAT -->
+      <h2 id="activitat">Activitat</h2>
+      <section class="activitat" aria-labelledby="titol-activitat"
+        data-comprova='[
+          {"patro": ".data { color: #4b5563", "missatge": "El text .data amb #4b5563"},
+          {"noConte": "#9ca3af", "missatge": "Treure el gris #9ca3af"},
+          {"patro": "background: #1d4ed8", "missatge": "El fons del botó amb #1d4ed8"},
+          {"noConte": "#60a5fa", "missatge": "Treure el blau clar #60a5fa"},
+          {"selector": "p.error", "noBuit": true, "missatge": "El missatge d’error"},
+          {"patro": "class=\"error\">Error:", "missatge": "El text «Error:» al principi del missatge"},
+          {"noConte": "text-decoration: none", "missatge": "Treure el text-decoration: none de l’enllaç"}
+        ]'>
+        <span class="nivell nivell-facil">Fàcil</span>
+        <h3 id="titol-activitat">Arregla la targeta de l'avís</h3>
+        <p><strong>Enunciat:</strong> aquesta targeta no compleix els mínims de contrast ni el criteri del color. Arregla-la:
+<ol>
+  <li>El text <code>.data</code> és <code>#9ca3af</code> (2,54:1): canvia'l per <code>#4b5563</code> (7,56:1).</li>
+  <li>El botó té el text blanc sobre <code>#60a5fa</code> (2,54:1): canvia el fons per <code>#1d4ed8</code> (6,70:1).</li>
+  <li>L'error només es marca amb el color: afegeix al principi del missatge el text «Error:».</li>
+  <li>L'enllaç no està subratllat: treu el <code>text-decoration: none</code>.</li>
+</ol></p>
+
+        <div class="editor" data-titol="El teu codi">
+<textarea class="editor-codi" aria-label="El teu codi per a l'activitat" spellcheck="false">&lt;style&gt;
+  .targeta { border: 1px solid #ddd; padding: 1rem; font-family: sans-serif; }
+  .data { color: #9ca3af; }
+  .boto { background: #60a5fa; color: #ffffff; border: none; padding: 0.5rem 1rem; }
+  .error { color: #b91c1c; }
+  a { color: #1d4ed8; text-decoration: none; }
+&lt;/style&gt;
+
+&lt;div class="targeta"&gt;
+  &lt;p class="data"&gt;12 de setembre&lt;/p&gt;
+  &lt;p&gt;Comença el curs. Consulta l'&lt;a href="horari.html"&gt;horari de primer&lt;/a&gt;.&lt;/p&gt;
+  &lt;p class="error"&gt;No s'ha pogut carregar el calendari.&lt;/p&gt;
+  &lt;button type="button" class="boto"&gt;Torna-ho a provar&lt;/button&gt;
+&lt;/div&gt;</textarea>
+        </div>
+
+        <button type="button" class="boto boto-comprova">Comprova</button>
+        <div class="resultat-comprovacio" aria-live="polite"></div>
+
+        <details class="desplegable">
+          <summary>Pista 1</summary>
+          <div><p>Només cal canviar els dos colors del CSS i esborrar <code>text-decoration: none;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Pista 2</summary>
+          <div><p>El missatge: <code>&lt;p class="error"&gt;Error: no s'ha pogut carregar el calendari.&lt;/p&gt;</code>.</p></div>
+        </details>
+        <details class="desplegable">
+          <summary>Solució comentada</summary>
+          <div>
+<pre><code>&lt;style&gt;
+  .targeta { border: 1px solid #ddd; padding: 1rem; font-family: sans-serif; }
+  .data { color: #4b5563; }
+  .boto { background: #1d4ed8; color: #ffffff; border: none; padding: 0.5rem 1rem; }
+  .error { color: #b91c1c; }
+  a { color: #1d4ed8; }
+&lt;/style&gt;
+
+&lt;div class="targeta"&gt;
+  &lt;p class="data"&gt;12 de setembre&lt;/p&gt;
+  &lt;p&gt;Comença el curs. Consulta l'&lt;a href="horari.html"&gt;horari de primer&lt;/a&gt;.&lt;/p&gt;
+  &lt;p class="error"&gt;Error: no s'ha pogut carregar el calendari.&lt;/p&gt;
+  &lt;button type="button" class="boto"&gt;Torna-ho a provar&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Per què funciona:</strong> els dos colors nous superen el mínim de 4,5:1 per al text normal (7,56:1 i 6,70:1). L'error ara es reconeix pel text, no només pel vermell, i l'enllaç es distingeix del text del voltant pel subratllat, no només pel color.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 7. QÜESTIONARI -->
+      <h2 id="questionari">Comprova què has après</h2>
+      <form class="questionari" onsubmit="return false">
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>1. Quin contrast mínim demanen les WCAG (nivell AA) per al text normal?</legend>
+          <label><input type="radio" name="q1" value="a"> 3:1</label>
+          <label><input type="radio" name="q1" value="b"> 4,5:1</label>
+          <label><input type="radio" name="q1" value="c"> 7:1</label>
+          <p class="explicacio">3:1 és per al text gran i els controls; 7:1, per al nivell AAA.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="c">
+          <legend>2. Quina relació té el negre sobre blanc?</legend>
+          <label><input type="radio" name="q2" value="a"> 1:1</label>
+          <label><input type="radio" name="q2" value="b"> 10:1</label>
+          <label><input type="radio" name="q2" value="c"> 21:1</label>
+          <p class="explicacio">És el contrast màxim possible.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>3. Un formulari marca els errors només posant la vora del camp en vermell. Què falla?</legend>
+          <label><input type="radio" name="q3" value="a"> Res</label>
+          <label><input type="radio" name="q3" value="b"> La informació depèn només del color</label>
+          <label><input type="radio" name="q3" value="c"> El vermell no té prou contrast</label>
+          <p class="explicacio">Cal un text o una icona a més del color.</p>
+        </fieldset>
+        <fieldset class="pregunta" data-correcta="b">
+          <legend>4. Quin contrast necessita l'indicador de focus respecte al fons?</legend>
+          <label><input type="radio" name="q4" value="a"> Cap</label>
+          <label><input type="radio" name="q4" value="b"> Com a mínim 3:1</label>
+          <label><input type="radio" name="q4" value="c"> 21:1</label>
+          <p class="explicacio">Com els altres elements gràfics de la interfície.</p>
+        </fieldset>
+
+        <button type="button" class="boto boto-corregeix">Corregeix</button>
+        <p class="puntuacio" aria-live="polite"></p>
+      </form>
+
+      <!-- 8. PER SABER-NE MÉS -->
+      <h2 id="mes">Per saber-ne més</h2>
+      <p>Documentació oficial (en anglès):</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable/Color_contrast">Contrast de color (MDN)</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">Criteri 1.4.3: Contrast mínim (W3C)</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html">Criteri 1.4.11: Contrast d'elements no textuals (W3C)</a></li>
+        <li><a href="https://webaim.org/resources/contrastchecker/">Comprovador de contrast de WebAIM</a></li>
+      </ul>
+
+      <div class="final-leccio">
+        <div><button type="button" class="boto boto-completada" id="boto-completada" aria-pressed="false">Marca la lliçó com a completada</button></div>
+        <nav class="navegacio-leccions" id="navegacio-leccions" aria-label="Lliçons"></nav>
+      </div>
+    </main>
+  </div>
+
+  <footer data-component="peu"></footer>
+</body>
+</html>
