@@ -1,0 +1,9 @@
+Tipografies de CodiClar (subconjunt llatí, descarregades de Google Fonts)
+
+archivo-var.woff2          Archivo            © The Archivo Project Authors
+plex-sans-var.woff2        IBM Plex Sans      © IBM Corp.
+plex-sans-italic.woff2     IBM Plex Sans      © IBM Corp.
+jetbrains-mono-var.woff2   JetBrains Mono     © The JetBrains Mono Project Authors
+
+Totes tres es distribueixen amb la llicència SIL Open Font License 1.1
+(text complet a LLICENCIA-OFL.txt).
