@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pàgina no trobada · CodiClar</title>
+  <meta name="robots" content="noindex">
+  <script>
+    /* La 404 es pot servir des de qualsevol carpeta: totes les rutes parteixen de l'arrel de la web */
+    (function () {
+      var arrel = location.pathname.indexOf("/llenguatge/") === 0 ? "/llenguatge/" : "/";
+      document.write('<base href="' + arrel + '">');
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/estil.css">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script src="assets/js/temari.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body data-arrel="" data-pagina="404">
+  <a class="salt-contingut" href="#contingut">Salta al contingut</a>
+  <header data-component="capcalera"></header>
+
+  <main id="contingut" class="p404">
+    <p class="p404-num" aria-hidden="true"><span class="obre">&lt;</span><span class="xifra">4</span><span class="xifra">0</span><span class="xifra">4</span><span class="tanca">/&gt;</span></p>
+    <pre class="p404-consola" aria-hidden="true"><span class="err">Uncaught ReferenceError: aquestaPagina is not defined</span>
+<span class="suau">    at navegador.obre (</span><span id="ruta-404">ruta</span><span class="suau">)</span>
+<span class="suau">    at tu.fesClic (enllaç trencat)</span></pre>
+    <h1>Aquesta pàgina no existeix</h1>
+    <p>Pot ser que l'adreça tingui una errada o que la lliçó hagi canviat de lloc. Com amb qualsevol error, la solució és tornar a un punt que sí que funciona.</p>
+    <div class="accions">
+      <a class="boto" href="index.html">Torna a l'inici <span class="fletxa" aria-hidden="true">→</span></a>
+      <a class="enllac-codi" href="cursos/html/index.html"><span class="signe" aria-hidden="true">&lt;&gt;</span> Curs d'HTML</a>
+      <a class="enllac-codi" href="cursos/css/index.html"><span class="signe" aria-hidden="true">{}</span> Curs de CSS</a>
+      <a class="enllac-codi" href="cursos/js/index.html"><span class="signe" aria-hidden="true">()</span> Curs de JavaScript</a>
+    </div>
+  </main>
+
+  <footer data-component="peu"></footer>
+  <script>document.getElementById("ruta-404").textContent = location.pathname;</script>
+</body>
+</html>

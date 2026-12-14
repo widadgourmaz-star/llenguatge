@@ -94,7 +94,7 @@
     };
 
     addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return;
+      if (e.pointerType === "touch" || e.pointerType === "pen") return;
       x = e.clientX; y = e.clientY;
       const objectiu = e.target instanceof Element ? e.target : null;
       const amaga = objectiu && objectiu.closest(ignora);
@@ -104,6 +104,10 @@
     }, { passive: true });
     addEventListener("pointerdown", () => cursor.classList.add("premut"));
     addEventListener("pointerup", () => cursor.classList.remove("premut"));
-    document.documentElement.addEventListener("pointerleave", () => cursor.classList.remove("visible"));
+    // Només s'amaga quan el ratolí surt de la finestra
+    document.addEventListener("mouseout", (e) => {
+      const fora = e.clientX <= 0 || e.clientY <= 0 || e.clientX >= innerWidth - 1 || e.clientY >= innerHeight - 1;
+      if (!e.relatedTarget && fora) cursor.classList.remove("visible");
+    });
   }
 })();

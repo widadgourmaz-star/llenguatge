@@ -842,7 +842,8 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
 .nom-omplert {
   position: absolute;
   inset: 0;
-  overflow: hidden;
+  overflow: clip;
+  overflow-clip-margin: 0.25em;
   color: var(--color-curs);
 }
 .nom-omplert > span { display: block; }
@@ -1092,7 +1093,7 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
       padding: var(--s-6) 0 var(--s-4);
       display: flex;
       flex-direction: column;
-      overflow: hidden;
+      overflow: clip;
     }
     .metode-fix .escena-cap { max-width: 90rem; width: 100%; margin: 0 auto var(--s-4); padding: 0 var(--marge); }
     .metode-fix .escena-cap h2 { font-size: var(--t-4); }
@@ -1320,7 +1321,7 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
 @keyframes gira { from { transform: rotate(-14deg) translateY(30%); opacity: 0; } }
 @keyframes deriva { from { transform: translateX(12vw); } to { transform: translateX(-8vw); } }
 @keyframes segella { from { transform: rotate(-60deg) scale(1.6); opacity: 0; } to { transform: rotate(-12deg) scale(1); opacity: 1; } }
-@keyframes encen { from { opacity: 0.18; } }
+@keyframes encen { from { opacity: 0.5; } }
 @keyframes creix { from { transform: scale(0.86); transform-origin: left bottom; } to { transform: scale(1); transform-origin: left bottom; } }
 
 /* Alternativa sense scroll-driven animations: apareixen amb IntersectionObserver */
@@ -1390,7 +1391,7 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
   width: 0;
   transition: width var(--d-entrada) var(--ease-sortida);
 }
-.text-progres { font-family: var(--font-codi); font-size: var(--t--1) !important; color: var(--text-suau); margin: var(--s-1) 0 0; }
+.text-progres { max-width: none !important; font-family: var(--font-codi); font-size: var(--t--1) !important; color: var(--text-suau); margin: var(--s-1) 0 0; }
 
 .llista-moduls { display: grid; gap: 0; margin: 0 0 var(--s-8); counter-reset: modul; }
 .modul.targeta {
@@ -2064,7 +2065,7 @@ code, pre, kbd, .editor-codi { font-variant-ligatures: none; font-feature-settin
 .ref-targetes h3 a { text-decoration: none; }
 /* Tota la fitxa és clicable, però l'enllaç continua sent el títol */
 .ref-targetes h3 a::after { content: ""; position: absolute; inset: 0; }
-.ref-targetes h3 a::before { content: "→ "; color: var(--accent-text); font-family: var(--font-codi); font-weight: 400; display: inline-block; transition: transform var(--d-micro) var(--ease-sortida); }
+.ref-targetes h3 a::before { content: "→"; margin-right: 0.35em; color: var(--accent-text); font-family: var(--font-codi); font-weight: 400; display: inline-block; transition: transform var(--d-micro) var(--ease-sortida); }
 .ref-targetes li:hover h3 a::before { transform: translateX(0.25em); }
 .ref-targetes li:focus-within { outline: 3px solid var(--accent); outline-offset: -3px; }
 .ref-targetes li:focus-within a:focus-visible { outline: none; }
@@ -2159,7 +2160,7 @@ code, pre, kbd, .editor-codi { font-variant-ligatures: none; font-feature-settin
   column-gap: var(--s-3);
   align-content: center;
 }
-.p404-num {
+.p404 .p404-num {
   grid-column: 1 / -1;
   margin: 0;
   font-family: var(--font-display);
@@ -2170,6 +2171,8 @@ code, pre, kbd, .editor-codi { font-variant-ligatures: none; font-feature-settin
   letter-spacing: -0.06em;
   display: flex;
   align-items: baseline;
+  max-width: none;
+  color: var(--text);
 }
 .p404-num .obre, .p404-num .tanca { font-family: var(--font-codi); font-weight: 300; font-size: 0.45em; color: var(--accent); }
 .p404-num .xifra { display: inline-block; }
@@ -2182,6 +2185,7 @@ code, pre, kbd, .editor-codi { font-variant-ligatures: none; font-feature-settin
 @keyframes tentineja { 0%, 70%, 100% { transform: none; } 76% { transform: rotate(-8deg) translateY(-4%); } 84% { transform: rotate(5deg); } 92% { transform: rotate(-2deg); } }
 .p404-consola {
   grid-column: 1 / -1;
+  min-width: 0;
   margin: var(--s-4) 0 var(--s-3);
   padding: var(--s-2) var(--s-3);
   background: var(--codi-fons);
