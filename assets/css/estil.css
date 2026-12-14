@@ -193,6 +193,7 @@ body::after {
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
+  word-spacing: 0.06em;
   font-weight: 750;
   line-height: 1.08;
   letter-spacing: -0.02em;
@@ -377,7 +378,7 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
   top: 0;
   z-index: 50;
   height: var(--alcada-capcalera);
-  background: color-mix(in srgb, var(--fons) 94%, transparent);
+  background: var(--fons);
   border-bottom: 1px solid var(--text);
   view-transition-name: capcalera;
 }
@@ -581,7 +582,7 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
   margin-bottom: var(--s-8);
 }
 .num-escena {
-  grid-column: 1 / span 2;
+  grid-column: 1 / -1;
   margin: 0;
   font-family: var(--font-codi);
   font-size: var(--t--1);
@@ -590,7 +591,7 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
   padding-top: 0.6em;
 }
 .escena-cap h2 {
-  grid-column: 3 / span 7;
+  grid-column: 1 / -1;
   margin: 0;
   font-size: var(--t-5);
   font-stretch: 80%;
@@ -599,13 +600,15 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
   line-height: 0.92;
 }
 .escena-cap p {
-  grid-column: 3 / span 6;
+  grid-column: 1 / -1;
   margin: 0;
   color: var(--text-suau);
   max-width: 48ch;
 }
 @media (min-width: 900px) {
-  .escena-cap p { grid-column: 9 / span 4; }
+  .escena-cap .num-escena { grid-column: 1 / span 2; grid-row: 1; }
+  .escena-cap h2 { grid-column: 3 / span 6; grid-row: 1; }
+  .escena-cap p { grid-column: 9 / span 4; grid-row: 1; }
 }
 
 /* ---------- Ganxo: portada ---------- */
@@ -646,11 +649,12 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
   grid-row: 2;
   margin: 0;
   max-width: none;
-  font-size: min(var(--t-6), 12.4vw);
+  font-size: min(var(--t-6), 12.4vw, 19svh);
   font-weight: 800;
   font-stretch: 72%;
   line-height: 0.86;
   letter-spacing: -0.045em;
+  word-spacing: 0.08em;
   text-wrap: initial;
 }
 .portada h1 .linia { display: block; overflow: clip; padding-bottom: 0.06em; margin-bottom: -0.06em; }
@@ -822,7 +826,7 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
   grid-column: 1 / -1;
   position: relative;
   margin: 0;
-  font-size: clamp(3.5rem, 13vw, 10rem);
+  font-size: clamp(3.5rem, 16vw, 10rem);
   font-weight: 850;
   font-stretch: 75%;
   line-height: 0.85;
@@ -858,7 +862,7 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
 .curs .signe-mobil {
   position: absolute;
   right: 0;
-  top: var(--s-6);
+  top: calc(var(--s-6) + 2.5rem);
   font-family: var(--font-codi);
   font-size: var(--t-3);
   color: var(--color-curs);
@@ -901,7 +905,8 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
   font-size: 0.8rem;
   line-height: 1.6;
 }
-.especimen-codi code { position: absolute; inset: 0; padding: var(--s-2); white-space: pre; }
+.especimen-codi { background: var(--codi-fons); font-family: var(--font-codi); }
+.especimen-codi code { position: absolute; inset: 0; padding: var(--s-2); white-space: pre; background: none; border-radius: 0; font-size: inherit; }
 .especimen-escenari { position: relative; height: 20rem; overflow: hidden; }
 .capa-fase {
   position: absolute;
@@ -1141,9 +1146,9 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
 
 .escena-verificada { padding: var(--s-16) 0 var(--s-8); position: relative; isolation: isolate; }
 .escena-verificada .escena-interior { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-3); }
-.escena-verificada .num-escena { grid-column: 1 / span 2; }
+.escena-verificada .num-escena { grid-column: 1 / -1; }
 .escena-verificada h2 {
-  grid-column: 3 / -1;
+  grid-column: 1 / -1;
   margin: 0 0 var(--s-4);
   font-family: var(--font-codi);
   font-size: var(--t--1);
@@ -1163,7 +1168,11 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
   max-width: 26ch;
   text-wrap: pretty;
 }
-@media (min-width: 900px) { .declaracio { grid-column: 3 / -1; } }
+@media (min-width: 900px) {
+  .declaracio, .escena-verificada h2 { grid-column: 3 / -1; }
+  .escena-verificada .num-escena { grid-column: 1 / span 2; grid-row: 1; }
+  .escena-verificada h2 { grid-row: 1; }
+}
 .declaracio a { text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
 .mdn-gegant {
   position: absolute;
@@ -1198,7 +1207,7 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
   transform: rotate(-12deg);
 }
 .segell b { display: block; font-size: 1.8rem; line-height: 1; }
-@media (max-width: 700px) { .segell { width: 5.5rem; height: 5.5rem; top: var(--s-8); } .segell b { font-size: 1.3rem; } }
+@media (max-width: 700px) { .segell { width: 5.5rem; height: 5.5rem; top: auto; bottom: var(--s-2); } .segell b { font-size: 1.3rem; } }
 
 /* ---------- Final: crida a l'acció ---------- */
 
@@ -1230,6 +1239,7 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
   font-stretch: 75%;
   line-height: 0.88;
   letter-spacing: -0.05em;
+  word-spacing: 0.1em;
   text-decoration: none;
   color: var(--text);
   isolation: isolate;
@@ -1275,7 +1285,13 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
     .nom-omplert > span { animation: tinta-dins linear both; animation-timeline: view(); animation-range: entry 40% cover 45%; }
 
     /* El número de cada pas entra girant */
-    .pas-num { animation: gira linear both; animation-timeline: view(inline); animation-range: entry 0% entry 90%; }
+    .pas-num { animation: gira linear both; animation-timeline: view(); animation-range: entry 10% entry 90%; }
+    @media (min-width: 900px) {
+      .pas:first-child .pas-num { animation: none; }
+      .pas:nth-child(2) .pas-num { animation-timeline: --metode; animation-range: contain 2% contain 22%; }
+      .pas:nth-child(3) .pas-num { animation-timeline: --metode; animation-range: contain 30% contain 52%; }
+      .pas:nth-child(4) .pas-num { animation-timeline: --metode; animation-range: contain 58% contain 80%; }
+    }
 
     /* MDN gegant i segell */
     .mdn-gegant { animation: deriva linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }

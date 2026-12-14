@@ -654,4 +654,9 @@
   afegeixBotonsCopia();
   preparaActivitats();
   preparaQuestionaris();
+
+  // Efectes visuals (cursor, aparicions...). Opcionals: si no es carreguen, la web funciona igual.
+  if (!document.querySelector("script[src$='efectes.js']")) {
+    document.body.append(crea("script", { src: arrel + "assets/js/efectes.js", defer: true }));
+  }
 })();
