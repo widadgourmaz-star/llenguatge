@@ -8,7 +8,7 @@ Editorial suís amb ànima de programador. Retícula tècnica de 12 columnes tre
 
 - **Adjectius:** precisa, tècnica, viva.
 - **Per què encaixa:** el temari explica com es construeix una web per capes (estructura → presentació → comportament). La portada fa exactament això amb un element: primer HTML nu, després estilat amb CSS i finalment interactiu amb JS.
-- **Element firma:** l'«espècimen», un element que es construeix mentre fas scroll pels tres cursos, i els claudàtors `<` `/>` gegants que emmarquen les seccions.
+- **Element firma:** l'«espècimen», un element que es construeix mentre fas scroll pels tres cursos, i les **cotes d'especificació** del titular de portada: la pàgina anota el seu propi CSS com un plànol tècnic.
 
 Direccions descartades: *Quadern de pràctiques* (paper i tinta de correcció, massa escolar per al to «professional» que es busca) i *Manual tècnic dels 70* (molta personalitat, però la nostàlgia competeix amb el contingut).
 
@@ -81,10 +81,10 @@ L'accent `#E8470E` **no** es fa servir mai com a color de text petit sobre el fo
 | Moment | Què hi ha | Què sent l'usuari | Animació que ho reforça |
 |---|---|---|---|
 | **Loader** | `<CodiClar/>` s'obre com una etiqueta | «Això és codi i està viu» | Els claudàtors se separen i el nom puja (≈1 s, una vegada per sessió) |
-| **Inici: ganxo** | Titular gegant asimètric, en tres línies desplaçades | Impacte i claredat: sé de què va en 2 s | Les línies entren escalonades; en sortir es desplacen en direccions oposades. Tres capes de fons (claudàtor gegant, retícula, fragments de codi) a velocitats diferents |
+| **Inici: ganxo** | Titular gegant asimètric, en tres línies desplaçades, acotat amb el seu CSS | Impacte i claredat: sé de què va en 2 s | Les línies entren escalonades; en sortir es desplacen en direccions oposades. Tres capes (calderó ¶ gegant, retícula, cotes) a velocitats diferents |
 | **Escena 1: Els cursos** | HTML → CSS → JS com a files tipogràfiques, amb l'espècimen fixat al costat | «Entenc l'ordre: cada capa construeix sobre l'anterior» | L'espècimen es construeix: HTML nu → estilat → interactiu. Cada nom de curs s'omple de tinta en entrar |
 | **Escena 2: Com funciona cada lliçó** | Els 4 passos en una pista horitzontal fixada | Ritme i previsibilitat: «sempre sabré on és cada cosa» | Secció fixada (*pin*) amb desplaçament horitzontal lligat al scroll i una barra de progrés |
-| **Escena 3: Informació verificada** | Declaració tipogràfica gran amb «MDN» gegant al fons | Confiança | Les paraules s'encenen una a una amb el scroll; segell que gira i s'assenta |
+| **Escena 3: Informació verificada** | Declaració tipogràfica gran amb «MDN» gegant al fons | Confiança | Les paraules s'encenen una a una amb el scroll; «MDN» gegant que deriva en sentit contrari |
 | **Final: crida a l'acció** | «Comença per HTML» a tota amplada | Ganes de començar ara | L'enllaç creix fins a escala 1; en passar-hi el ratolí la tinta l'omple i la fletxa avança |
 
 Les lliçons no tenen efectes de scroll: s'hi ve a llegir i a programar. Hi canvien la tipografia, el color i els detalls (numeració de seccions, caixes, editor).
@@ -99,3 +99,22 @@ Les lliçons no tenen efectes de scroll: s'hi ve a llegir i a programar. Hi canv
 ## 5. Tecnologia
 
 Cap dependència nova. Animacions lligades al scroll amb **CSS scroll-driven animations** (`animation-timeline: view()`), amb una alternativa sense efectes per als navegadors que encara no les suporten. Una mica de JS propi (`assets/js/efectes.js`, menys de 4 KB) per al cursor, l'espècimen i l'alternativa d'aparició amb `IntersectionObserver`. Transicions entre pàgines amb la View Transitions API entre documents (només CSS; si el navegador no la suporta, la navegació és normal).
+
+## 6. Autocrítica (fase 5)
+
+| Criteri | Abans de corregir | Després |
+|---|---|---|
+| Disseny | 8 | 8,5 |
+| Originalitat | 7 | 8 |
+| Usabilitat | 8 | 8,5 |
+| Rendiment | 9 | 9 |
+
+Coses que semblaven genèriques i com s'han corregit:
+
+1. **Fitxetes de codi flotants i girades** al hero (decorat típic de portfoli) → cotes d'especificació alineades a la retícula que descriuen el titular real.
+2. **Claudàtors `</>` gegants** (la icona més tòpica de la programació) → calderó `¶`.
+3. **Menú numerat 01–07** (tic d'Awwwards, soroll en una web d'estudi) → menú net.
+4. **Segell circular «verificat»** (badge de plantilla) → eliminat.
+5. **Quadrat taronja arbitrari** a l'espècimen → l'espècimen mostra només el que el seu CSS declara.
+
+Pendent per a una iteració futura: precarregar les tipografies també a les 235 lliçons (ara només ho fa la portada) per baixar el LCP de les lliçons de 3,2 s a uns 2,5 s en mòbil lent.
