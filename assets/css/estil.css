@@ -431,12 +431,6 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
   font-size: 0.82rem;
   font-weight: 500;
 }
-.menu-principal a::before {
-  content: counter(menu, decimal-leading-zero);
-  font-size: 0.68rem;
-  color: var(--text-suau);
-  opacity: 0.7;
-}
 .menu-principal a::after {
   content: "";
   position: absolute;
@@ -486,7 +480,6 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
   .menu-principal ul { flex-direction: column; }
   .menu-principal li { border-bottom: 1px solid var(--vora); }
   .menu-principal a { padding: 0.9rem 0; font-family: var(--font-display); font-size: var(--t-1); font-weight: 700; letter-spacing: -0.02em; }
-  .menu-principal a::before { font-family: var(--font-codi); font-size: 0.75rem; font-weight: 500; min-width: 2.2em; }
   .menu-principal a::after { left: 0; right: auto; width: 2.5rem; bottom: 0.6rem; }
 }
 @keyframes desplega { from { opacity: 0; transform: translateY(-0.75rem); } }
@@ -616,7 +609,7 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
 .portada {
   position: relative;
   min-height: calc(100svh - var(--alcada-capcalera));
-  padding: var(--s-8) 0 var(--s-6);
+  padding: var(--s-6) 0 var(--s-4);
   display: flex;
   align-items: flex-end;
   isolation: isolate;
@@ -649,7 +642,7 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
   grid-row: 2;
   margin: 0;
   max-width: none;
-  font-size: min(var(--t-6), 12.4vw, 19svh);
+  font-size: min(var(--t-6), 12.4vw, 16.5svh);
   font-weight: 800;
   font-stretch: 72%;
   line-height: 0.86;
@@ -661,6 +654,12 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
 .portada h1 .linia > span { display: inline-block; }
 .portada h1 .l1 { padding-left: 33.3%; }
 .portada h1 .l3 { padding-left: 16.6%; }
+@media (max-width: 699px) {
+  .portada { min-height: 0; padding-top: var(--s-8); }
+  .portada h1 { font-size: 13.4vw; }
+  .portada h1 .l1 { padding-left: 24%; }
+  .portada h1 .l3 { padding-left: 0; }
+}
 .portada h1 em {
   font-style: normal;
   color: var(--accent-text);
@@ -719,9 +718,9 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
   font-family: var(--font-display);
   font-weight: 200;
   font-stretch: 62%;
-  font-size: min(78vh, 62vw);
+  font-size: min(92vh, 70vw);
   line-height: 0.8;
-  letter-spacing: -0.08em;
+  letter-spacing: 0;
   color: transparent;
   -webkit-text-stroke: 1px var(--vora-forta);
   opacity: 0.55;
@@ -737,29 +736,26 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
   mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 70%, transparent);
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 70%, transparent);
 }
-.capa-primer {
-  inset: 0;
-  margin: 0;
+.cota {
+  grid-row: 2;
+  grid-column: 1 / span 4;
+  align-self: start;
+  display: none;
+  align-items: center;
+  gap: var(--s-1);
+  margin: 2.2vw 0 0;
   font-family: var(--font-codi);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: var(--text-suau);
-}
-.capa-primer span {
-  position: absolute;
   white-space: nowrap;
-  padding: 0.2rem 0.5rem;
-  background: var(--fons-targeta);
-  border: 1px solid var(--vora);
 }
-.capa-primer span:nth-child(1) { left: 58%; top: 14%; transform: rotate(-4deg); }
-.capa-primer span:nth-child(2) { left: 80%; top: 34%; transform: rotate(3deg); }
-.capa-primer span:nth-child(3) { left: 8%; top: 22%; transform: rotate(2deg); }
-.capa-primer span:nth-child(4) { left: 70%; top: 6%; transform: rotate(-2deg); color: var(--accent-text); }
-@media (max-width: 700px) {
-  .capa-primer span:nth-child(n+3) { display: none; }
-  .capa-primer span:nth-child(1) { left: 46%; top: 8%; }
-  .capa-primer span:nth-child(2) { left: 52%; top: 20%; }
-}
+.cota span { padding: 0.05rem 0.4rem; background: var(--text); color: var(--fons); }
+/* Línia de cota que apunta a la part del titular que descriu */
+.cota::after { content: ""; flex: 1; min-width: var(--s-2); border-top: 1px solid currentColor; }
+.cota::before { content: ""; order: 2; width: 5px; height: 5px; background: currentColor; transform: rotate(45deg); margin-left: -6px; }
+.cota-accent { grid-row: 3; grid-column: 1 / span 5; margin-top: var(--s-2); align-self: start; }
+.cota-accent span { background: var(--accent-text); color: var(--fons); }
+@media (min-width: 900px) { .cota { display: flex; } }
 
 /* Entrada de la portada (temps, una vegada) */
 @media (prefers-reduced-motion: no-preference) {
@@ -767,11 +763,12 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
   .portada h1 .l1 > span { animation-delay: 80ms; }
   .portada h1 .l2 > span { animation-delay: 160ms; }
   .portada h1 .l3 > span { animation-delay: 240ms; }
-  .portada-meta, .portada .entradeta, .portada .accions, .portada-capes {
+  .portada-meta, .portada .entradeta, .portada .accions, .portada-capes, .cota {
     animation: apareix var(--d-entrada) var(--ease-sortida) both;
   }
   .portada .entradeta { animation-delay: 380ms; }
   .portada .accions { animation-delay: 460ms; }
+  .cota { animation-delay: 620ms; }
   .portada-capes { animation-duration: 1200ms; animation-delay: 200ms; }
 
   .amb-loader .portada h1 .linia > span,
@@ -945,15 +942,6 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
   background: var(--text);
   color: var(--fons);
   border: 0;
-}
-.fase-css::after {
-  content: "";
-  position: absolute;
-  right: var(--s-3);
-  top: var(--s-3);
-  width: 4.5rem;
-  height: 4.5rem;
-  background: var(--accent);
 }
 .fase-js { background: var(--fons-targeta); }
 .fase-js .e-boto { position: relative; display: inline-flex; gap: var(--s-1); align-items: center; }
@@ -1189,26 +1177,6 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
   color: var(--primari-clar);
   pointer-events: none;
 }
-.segell {
-  position: absolute;
-  right: var(--marge);
-  top: var(--s-12);
-  width: 7.5rem;
-  height: 7.5rem;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  border: 1.5px solid var(--exit);
-  border-radius: 50%;
-  color: var(--exit);
-  font-family: var(--font-codi);
-  font-size: 0.7rem;
-  font-weight: 700;
-  line-height: 1.25;
-  transform: rotate(-12deg);
-}
-.segell b { display: block; font-size: 1.8rem; line-height: 1; }
-@media (max-width: 700px) { .segell { width: 5.5rem; height: 5.5rem; top: auto; bottom: var(--s-2); } .segell b { font-size: 1.3rem; } }
 
 /* ---------- Final: crida a l'acció ---------- */
 
@@ -1270,7 +1238,7 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
     .portada { view-timeline: --portada block; }
     .capa-fons { animation: capa-lenta linear both; animation-timeline: --portada; animation-range: exit 0% exit 100%; }
     .capa-reixa { animation: capa-mitja linear both; animation-timeline: --portada; animation-range: exit 0% exit 100%; }
-    .capa-primer { animation: capa-rapida linear both; animation-timeline: --portada; animation-range: exit 0% exit 100%; }
+    .cota { animation: capa-rapida linear both; animation-timeline: --portada; animation-range: exit 0% exit 100%; }
     .portada h1 .l1 { animation: linia-esq linear both; animation-timeline: --portada; animation-range: exit 0% exit 100%; }
     .portada h1 .l3 { animation: linia-dre linear both; animation-timeline: --portada; animation-range: exit 0% exit 100%; }
 
@@ -1296,7 +1264,6 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
 
     /* MDN gegant i segell */
     .mdn-gegant { animation: deriva linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
-    .segell { animation: segella linear both; animation-timeline: view(); animation-range: entry 20% cover 40%; }
 
     /* Les paraules de la declaració s'encenen una a una */
     .declaracio { view-timeline: --declaracio block; }
@@ -1312,7 +1279,7 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
 }
 @keyframes capa-lenta { to { transform: translateY(18vh) rotate(-6deg); } }
 @keyframes capa-mitja { to { transform: translateY(32vh); opacity: 0; } }
-@keyframes capa-rapida { to { transform: translateY(-40vh); } }
+@keyframes capa-rapida { to { transform: translateY(-30vh); opacity: 0; } }
 @keyframes linia-esq { to { transform: translateX(-12vw); } }
 @keyframes linia-dre { to { transform: translateX(8vw); } }
 @keyframes revela { from { opacity: 0; transform: translateY(3rem); } }
@@ -1320,7 +1287,6 @@ a:hover .fletxa, .boto:hover .fletxa { transform: translateX(0.35em); }
 @keyframes tinta-dins { from { transform: translateX(101%); } }
 @keyframes gira { from { transform: rotate(-14deg) translateY(30%); opacity: 0; } }
 @keyframes deriva { from { transform: translateX(12vw); } to { transform: translateX(-8vw); } }
-@keyframes segella { from { transform: rotate(-60deg) scale(1.6); opacity: 0; } to { transform: rotate(-12deg) scale(1); opacity: 1; } }
 @keyframes encen { from { opacity: 0.5; } }
 @keyframes creix { from { transform: scale(0.86); transform-origin: left bottom; } to { transform: scale(1); transform-origin: left bottom; } }
 

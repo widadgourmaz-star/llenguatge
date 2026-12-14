@@ -37,9 +37,8 @@
     <!-- GANXO -->
     <section class="portada" aria-labelledby="titol-portada">
       <div class="portada-capes" aria-hidden="true">
-        <span class="capa capa-fons">&lt;/&gt;</span>
+        <span class="capa capa-fons">¶</span>
         <div class="capa capa-reixa"></div>
-        <p class="capa capa-primer"><span>&lt;h1&gt;Hola&lt;/h1&gt;</span><span>display: grid;</span><span>const clar = true;</span><span>// ben explicat</span></p>
       </div>
 
       <div class="portada-graella">
@@ -49,6 +48,8 @@
           <span class="linia l2"><span>desenvolupament</span></span>
           <span class="linia l3"><span>web, <em>ben explicat.</em><span class="cursor-text" aria-hidden="true"></span></span></span>
         </h1>
+        <p class="cota cota-titol" aria-hidden="true"><span>h1</span> Archivo 800 · font-stretch: 72%</p>
+        <p class="cota cota-accent" aria-hidden="true"><span>em</span> color: var(--accent-text)</p>
         <p class="entradeta">Cursos complets d'HTML, CSS i JavaScript en català. Cada tema té una explicació directa, exemples que pots modificar al moment i activitats amb correcció automàtica.</p>
         <div class="accions">
           <a class="boto" href="cursos/html/01-introduccio/01-que-es-html.html">Comença per HTML <span class="fletxa" aria-hidden="true">→</span></a>
@@ -108,10 +109,9 @@
 <span class="k">&lt;h1&gt;</span>Hola, món<span class="k">&lt;/h1&gt;</span>
 <span class="k">&lt;p&gt;</span>El meu primer element.<span class="k">&lt;/p&gt;</span>
 <span class="k">&lt;button&gt;</span>Clics: 0<span class="k">&lt;/button&gt;</span></code><code class="codi-css"><span class="c">/* 2. la presentació */</span>
-<span class="k">h1</span> { <span class="p">font</span>: <span class="s">850 2.6rem Archivo</span>; }
-<span class="k">button</span> {
-  <span class="p">background</span>: <span class="s">#121212</span>; <span class="p">color</span>: <span class="s">#eeebe4</span>;
-}</code><code class="codi-js"><span class="c">// 3. el comportament</span>
+<span class="k">h1</span>     { <span class="p">font</span>: <span class="s">850 2.6rem Archivo</span>; }
+<span class="k">p</span>      { <span class="p">color</span>: <span class="s">#55514a</span>; }
+<span class="k">button</span> { <span class="p">background</span>: <span class="s">#121212</span>; <span class="p">color</span>: <span class="s">#eeebe4</span>; }</code><code class="codi-js"><span class="c">// 3. el comportament</span>
 <span class="k">let</span> clics = <span class="s">0</span>;
 boto.<span class="p">addEventListener</span>(<span class="s">"click"</span>, () =&gt; {
   boto.textContent = <span class="s">`Clics: ${++clics}`</span>;
@@ -187,7 +187,6 @@ boto.<span class="p">addEventListener</span>(<span class="s">"click"</span>, () 
     <!-- ESCENA 3 · INFORMACIÓ VERIFICADA -->
     <section class="escena-verificada" aria-labelledby="titol-fonts">
       <span class="mdn-gegant" aria-hidden="true">MDN</span>
-      <div class="segell" aria-hidden="true"><span><b>✓</b>verificat<br>amb MDN</span></div>
       <div class="escena-interior">
         <p class="num-escena" aria-hidden="true">03 — Rigor</p>
         <h2 id="titol-fonts">Informació verificada</h2>
